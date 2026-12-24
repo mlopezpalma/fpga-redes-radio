@@ -3,6 +3,37 @@
   "capitulo": 1,
   "id": "01a-contador-led",
   "prompt": "Escribe en Verilog-2005 sintetizable el módulo led_respira #(N=25, W=8) con entradas clk y rst (reset síncrono, activo alto) y salidas registradas led_parpadeo y led_respira. Un contador libre de N bits suma 1 por ciclo. led_parpadeo toma el bit N-1 del contador antes del flanco. brillo son los bits N-2 … N-1-W del contador, invertidos bit a bit si el bit N-1 vale 1. led_respira vale (cuenta[W-1:0] < brillo), también con la cuenta de antes del flanco. Debe pasar tb/test_led.py, que compara bit a bit con modelo.py usando el envoltorio led_respira_prueba (N=12, W=4) (adjuntos).",
-  "banco": "hdl/01a-contador-led"
+  "banco": "hdl/01a-contador-led",
+  "tipo": "nucleo"
+ },
+ {
+  "capitulo": 1,
+  "id": "01a-ip",
+  "tipo": "ip",
+  "prompt": "Escribe hdl/01a-contador-led/ip.yaml con el formato documentado en la cabecera de herramientas/ip.py (adjunta) y sin tocar el RTL del núcleo. Núcleo led_respira #(N=25, W=8) de rtl/led_respira.v: clk, rst síncrono activo alto, salidas led_parpadeo y led_respira. La IP se llama led_respira, versión 1.0; N y W se exponen como parámetros. Registros: CTRL.EN (rw, reset 0) que tiene el núcleo en reset mientras vale 0 (habilita); LED con PARPADEO y RESPIRA (ro, de las dos salidas). Conduits led_parpadeo y led_respira. Sin flujos ni interrupciones. Prueba: N=12, W=4 y un caso de conduits de 8192 ciclos desde CTRL.EN contra modelo.salidas(). Juez: herramientas/ip.py hdl/01a-contador-led --banco (AXI4-Lite, Avalon-MM y Wishbone).",
+  "banco": "hdl/01a-contador-led",
+  "juez": "ip"
+ },
+ {
+  "capitulo": 1,
+  "id": "01a-integracion",
+  "tipo": "integracion",
+  "prompt": "Escribe el Tcl de Vivado 2024.2 (empieza con set_param general.maxThreads 4) que recibe en argv la carpeta del repositorio de IP y la de salida, crea un proyecto para xck26-sfvc784-2LV-c con board_part xilinx.com:kv260_som:part0:1.4 y un diseño de bloques kv260 con zynq_ultra_ps_e (preset de la placa, M_AXI_HPM0_FPD de 32 bits, pl_clk0 a 100 MHz, pl_ps_irq0 habilitada), proc_sys_reset y SmartConnect. Coloca libro-fpga:libro:led_respira_axi:1.0 como led_respira_0, conecta su s_axi a M_AXI_HPM0_FPD con apply_bd_automation (SmartConnect nuevo), su aclk a pl_clk0 y su aresetn a peripheral_aresetn; saca led_parpadeo y led_respira a puertos externos de un bit con make_bd_pins_external. Asigna direcciones con assign_bd_address, valida con validate_bd_design y guarda el diseño. Sin síntesis ni bitstream. Juez: herramientas/ip_vivado.py, que lo ejecuta y exige que valide.",
+  "banco": "hdl/01a-contador-led",
+  "juez": "vivado"
+ },
+ {
+  "capitulo": 1,
+  "id": "01-e9-respira-cuadratica",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 sintetizable respira_cuadratica #(N=25, W=8) con clk, rst (síncrono, activo alto) y la salida registrada led_respira. Contador libre de N bits; b son los bits N-2 … N-1-W de la cuenta, invertidos si el bit N-1 vale 1 (el triángulo de 01a); el brillo es (b*b) >> W, de W bits; led_respira = (cuenta[W-1:0] < brillo), con la cuenta de antes del flanco. Debe pasar tb/test_respira_cuadratica.py con N=12, W=4, que compara bit a bit con modelo.py (adjuntos).",
+  "banco": "soluciones/01-e9-respira-cuadratica"
+ },
+ {
+  "capitulo": 1,
+  "id": "01-e10-divisor-exacto",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 sintetizable divisor #(M=13500000, B=$clog2(M)) con clk, rst (síncrono, activo alto) y la salida registrada led. Un contador de B bits cuenta de 0 a M-1 y vuelve a 0; cada vez que vuelve, led se invierte: periodo de 2M ciclos (1 Hz con 27 MHz). El reset pone cuenta y led a 0. Debe pasar tb/test_divisor.py con M=5, que comprueba el periodo y compara con modelo.py (adjuntos).",
+  "banco": "soluciones/01-e10-divisor-exacto"
  }
 ]

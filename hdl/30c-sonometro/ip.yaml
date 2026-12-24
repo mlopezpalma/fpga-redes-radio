@@ -1,0 +1,48 @@
+# 30c-sonometro como IP: las muestras entran por flujo; el nivel sale por flujo y por registro, con interrupción.
+# Una salida por cada 2^K entradas: sin crédito (el FIFO de salida se llena 2^K veces más despacio que la entrada).
+nombre: sonometro
+titulo: Sonómetro en dBFS
+descripcion: Nivel eficaz en dBFS de ventanas de 4096 muestras, en dieciseisavos de dB, con log2 por tabla
+version: "1.0"
+nucleo:
+  modulo: sonometro
+  ficheros: [rtl/sonometro.v]
+  datos: [rtl/log2_tabla.hex]
+  reloj: clk
+  reset: rst
+parametros:
+  W: {valor: 16, descripcion: bits de la muestra}
+  K: {valor: 12, expone: true, descripcion: "ventana de 2^K muestras"}
+  T: {valor: 6, descripcion: bits de dirección de la tabla del log2}
+  F: {valor: 8, descripcion: bits fraccionarios del log2}
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: IRQ_EN, acceso: rw, reset: 0, descripcion: "1 deja salir NUEVO por irq"}
+  - nombre: ESTADO
+    descripcion: Estado; los w1c se borran escribiendo 1
+    campos:
+      - {nombre: NUEVO, acceso: w1c, pone: nivel_val, descripcion: "Hay un nivel nuevo"}
+      - {nombre: DESB, acceso: w1c, pone: "@nivel.desborde", descripcion: "Un nivel no cabía en el FIFO de salida"}
+  - {nombre: NIVEL, acceso: ro, puerto: nivel, captura: nivel_val, descripcion: "Último nivel, 1/16 dB con signo (0 = fondo de escala)"}
+  - {nombre: VENTANA, acceso: const, valor: "1 << K", descripcion: "Muestras por ventana (2^K)"}
+flujos:
+  entrada:
+    - {nombre: x, datos: x, valido: x_val, signo: true}
+  salida:
+    - {nombre: nivel, datos: nivel, valido: nivel_val, fifo: 4, signo: true}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.NUEVO, ESTADO.DESB], habilita: CTRL.IRQ_EN}
+prueba:
+  flujo:
+    - nombre: tonos
+      entradas: {x: "[round(a * 32767 * math.sin(2 * math.pi * 0.01 * n)) for a in (1.0, 0.1, 0.01) for n in range(4096)]"}
+      salidas: {nivel: "modelo.niveles(x)"}
+    - nombre: ruido
+      entradas: {x: "azar(8192, -32768, 32767, 30)"}
+      salidas: {nivel: "modelo.niveles(x)"}
+  interrupcion:
+    - nombre: irq
+      provoca: {flujo: {x: "azar(4096, -1000, 1000, 31)"}}
+      ciclos: 9000

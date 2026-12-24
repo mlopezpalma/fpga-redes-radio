@@ -1,0 +1,56 @@
+# 34a-uart como IP: registros, flujo (tx entra, rx sale), conduits (txd, rxd) e interrupción.
+nombre: uart
+titulo: UART 8N1 con sobremuestreo
+descripcion: UART 8N1 con sobremuestreo x16; bytes por AXI4-Stream y estado e interrupción por registros
+version: "1.0"
+nucleo:
+  modulo: uart
+  ficheros: [rtl/uart.v]
+  reloj: clk
+  reset: rst
+parametros:
+  F_CLK: {valor: 100000000, expone: true, descripcion: frecuencia del reloj en Hz}
+  BAUD: {valor: 115200, expone: true, descripcion: baudios}
+  OS: {valor: 16, descripcion: ticks por bit}
+  ACC: {valor: 16, descripcion: bits del acumulador de ticks}
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: IRQ_EN, acceso: rw, reset: 0, descripcion: "1 deja salir RX, ERR y DESB por irq"}
+  - nombre: ESTADO
+    descripcion: Estado; los w1c se borran escribiendo 1
+    campos:
+      - {nombre: RX, acceso: w1c, pone: rx_val, descripcion: "Ha llegado un byte bueno"}
+      - {nombre: ERR, acceso: w1c, pone: rx_err, descripcion: "Bit de parada a 0"}
+      - {nombre: DESB, acceso: w1c, pone: "@rx.desborde", descripcion: "Un byte recibido no cabía en el FIFO"}
+      - {nombre: TX_LISTO, acceso: ro, puerto: tx_listo, descripcion: "El emisor acepta un byte"}
+  - {nombre: OCUP_RX, acceso: ro, puerto: "@rx.ocupacion", descripcion: "Bytes en el FIFO de recepción"}
+flujos:
+  entrada:
+    - {nombre: tx, datos: tx_dato, valido: tx_val, listo: tx_listo}
+  salida:
+    - {nombre: rx, datos: rx_dato, valido: rx_val, fifo: 16}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.RX, ESTADO.ERR, ESTADO.DESB], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: txd, puerto: txd, descripcion: "línea de transmisión (reposo a 1)"}
+  - {nombre: rxd, puerto: rxd, descripcion: "línea de recepción (reposo a 1)", reposo: 1}
+prueba:
+  parametros: {F_CLK: 2000000, BAUD: 62500}   # 32 ciclos por bit: el banco dura segundos
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: eco
+      ciclos: 30000            # 40 bytes de 320 ciclos, con huecos y contrapresión
+      entradas: {tx: "[0x55, 0x00, 0xFF, 0xA5, 0x5A, 0x0F] + azar(34, 0, 255, 29)"}
+      salidas:
+        rx: |
+          inc = modelo.incremento(F_CLK, BAUD, OS, ACC)
+          n = 12 * 10 * 32 * (len(tx) + 2)
+          txd, _, _ = modelo.simula(n, tx=tx, inc=inc)
+          _, _, rec = modelo.simula(n, rxd=[1] + txd[:-1], inc=inc)
+          resultado = [b for _, b in rec]
+  interrupcion:
+    - nombre: irq
+      provoca: {flujo: {tx: [0x5A]}}
+      ciclos: 1500

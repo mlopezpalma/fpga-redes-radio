@@ -1,0 +1,245 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "14a-avalon-mm",
+ "nombre": "div",
+ "titulo": "Divisor entero de 32 bits",
+ "version": "1.0",
+ "id": "0x14A00100",
+ "vlnv": "libro-fpga:libro:div_axi:1.0",
+ "nucleo": "divisor_avalon",
+ "lenguaje": "verilog",
+ "ancho_direccion": 5,
+ "tamano": 32,
+ "parametros": {
+  "W": {
+   "valor": 32,
+   "expone": false,
+   "descripcion": "bits del dividendo y del divisor"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": {
+  "bus": "avalon",
+  "variante": "avalon",
+  "error": false,
+  "fuera_lee_cero": true
+ },
+ "hls": false,
+ "avalon": {
+  "espera": true,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "div_axi",
+  "avalon": "div_avalon",
+  "wb": "div_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 32 bytes, 5 bits de dirección; puente al bus avalon del núcleo"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 8 palabras, waitrequest; el bus nativo del núcleo"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 8 palabras; puente al bus avalon del núcleo"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 14A, versión 1.0",
+   "reset": 346030336,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 346030336,
+     "descripcion": "Identificador: 14A, versión 1.0",
+     "reloj": null,
+     "liga": "346030336",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 4,
+   "descripcion": "Estado",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "OCUPADO",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "1 mientras divide",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    },
+    {
+     "nombre": "POR_CERO",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "La última división fue entre 0",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "DIVIDENDO",
+   "desp": 8,
+   "descripcion": "Dividendo",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "Dividendo",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "DIVISOR",
+   "desp": 12,
+   "descripcion": "Divisor; escribirlo lanza la división",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "Divisor; escribirlo lanza la división",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "COCIENTE",
+   "desp": 16,
+   "descripcion": "Cociente",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Cociente",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "RESTO",
+   "desp": 20,
+   "descripcion": "Resto",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Resto",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [],
+ "flujos": {
+  "entrada": [],
+  "salida": []
+ },
+ "conduits": []
+}

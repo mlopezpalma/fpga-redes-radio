@@ -1,0 +1,43 @@
+# 43a-nco como IP: la palabra de sintonía por registro; seno y coseno salen en cada ciclo como conduits
+# (el núcleo no tiene valid: van al DAC o al mezclador a la frecuencia del reloj).
+nombre: nco
+titulo: NCO de 32 bits con tabla de un cuarto de onda
+descripcion: Oscilador controlado numéricamente; acumulador de 32 bits, tabla de 2^12 fases y salida de 16 bits
+version: "1.0"
+nucleo:
+  modulo: nco
+  ficheros: [rtl/nco.v]
+  datos: [rtl/tabla_cuarto.hex]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  N: {valor: 32, descripcion: bits del acumulador de fase}
+  P: {valor: 12, descripcion: bits de fase que direccionan la tabla}
+  A: {valor: 16, descripcion: bits de la amplitud}
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: EN, acceso: rw, reset: 0, descripcion: "1 oscila; 0 tiene el acumulador a cero"}
+  - {nombre: FCW, acceso: rw, puerto: fcw, reset: 0, descripcion: "Palabra de sintonía: f = FCW·f_clk/2^32"}
+conduits:
+  - {nombre: seno, puerto: seno, descripcion: "seno con signo, una muestra por ciclo"}
+  - {nombre: coseno, puerto: coseno, descripcion: "coseno con signo, una muestra por ciclo"}
+prueba:
+  conduit:
+    - nombre: tono_lento
+      programa: {FCW: 0x01234567}
+      arranque: CTRL.EN
+      ciclos: 600
+      salidas: &nco |
+        k = 3
+        s0, c0 = modelo.nco(0, 1)
+        s, c = modelo.nco(programa['FCW'], ciclos)
+        resultado = {'seno': [int(v) & 0xFFFF for v in (list(s0) * k + list(s))[:ciclos]],
+                     'coseno': [int(v) & 0xFFFF for v in (list(c0) * k + list(c))[:ciclos]]}
+    - nombre: tono_rapido
+      programa: {FCW: 0x3F000001}
+      arranque: CTRL.EN
+      ciclos: 600
+      salidas: *nco

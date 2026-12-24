@@ -1,0 +1,63 @@
+# 59d-anomalias como IP: cada muestra de la IMU (giróscopo y ángulo del acelerómetro) entra por AXI4-Stream; salen
+# el residuo con el ángulo estimado, una palabra por muestra, y la clase de cada trama. El Kalman de 40b tarda menos
+# de 100 ciclos por muestra y no tiene listo: la IP admite una muestra cada 100 ciclos (intervalo). herramientas/ip.py saca ip/.
+nombre: anomalias
+titulo: Detector de anomalías de un robot
+descripcion: Kalman de 40b, residuo y clasificador de 31c por tramas de 64 muestras; IMU, residuo y clase por AXI4-Stream
+version: "1.0"
+nucleo:
+  modulo: anomalias
+  ficheros: [../40b-kalman/rtl/kalman.v, ../31c-clasificador/rtl/clasificador.v, rtl/anomalias.v]
+  datos: [rtl/pesos1.hex, rtl/pesos2.hex, rtl/sesgos1.hex, rtl/sesgos2.hex, rtl/red.vh]
+  reloj: clk
+  reset: rst
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: IRQ_EN, acceso: rw, reset: 0, descripcion: "1 deja salir TRAMA y los desbordes por irq"}
+  - nombre: ESTADO
+    descripcion: Estado; los w1c se borran escribiendo 1
+    campos:
+      - {nombre: TRAMA, acceso: w1c, pone: val_sal, descripcion: "Se ha clasificado una trama"}
+      - {nombre: DESB_RES, acceso: w1c, pone: "@res.desborde", descripcion: "Un residuo no cabía en su FIFO"}
+      - {nombre: DESB_CLS, acceso: w1c, pone: "@cls.desborde", descripcion: "Una clase no cabía en su FIFO"}
+flujos:
+  entrada:
+    # tdata = {z, w}: el giróscopo w (16 bits con signo) en los bits bajos y el ángulo z (32 bits) encima
+    - {nombre: imu, datos: [w, z], valido: val_ent, intervalo: 100}
+  salida:
+    # tdata = {θ, r}: el residuo r (16 bits) en los bits bajos y el ángulo estimado θ (32 bits) encima
+    - {nombre: res, datos: [r, theta], valido: r_val, fifo: 16}
+    # tdata = {logit, clase}: la clase en los bits 1:0 y el logit (24 bits con signo) encima
+    - {nombre: cls, datos: [clase, punt], valido: val_sal, fifo: 4}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.TRAMA, ESTADO.DESB_RES, ESTADO.DESB_CLS], habilita: CTRL.IRQ_EN}
+prueba:
+  flujo:
+    - nombre: cuatro_clases
+      entradas:
+        imu: |
+          import numpy as np
+          m = modelo.secuencia([0, 1, 2, 3], np.random.default_rng(53))
+          rm, rt = modelo.cadena(m, modelo.cargar_pesos())
+          resultado = [(int(w) & 0xFFFF) | (int(z) & 0xFFFFFFFF) << 16 for w, z in m]
+          ref_res = [(int(r) & 0xFFFF) | (int(th) & 0xFFFFFFFF) << 16 for th, r in rm]
+          ref_cls = [int(c) | (int(p) & 0xFFFFFF) << 2 for _, c, p in rt]
+      salidas: {res: ref_res, cls: ref_cls}
+      ciclos: 40000
+    - nombre: aleatoria
+      entradas:
+        imu: |
+          r_ = random.Random(53)
+          m = [(r_.randrange(-32768, 32768), r_.randrange(-(1 << 22), 1 << 22)) for _ in range(128)]
+          rm, rt = modelo.cadena(m, modelo.cargar_pesos())
+          resultado = [(int(w) & 0xFFFF) | (int(z) & 0xFFFFFFFF) << 16 for w, z in m]
+          ref_res = [(int(r) & 0xFFFF) | (int(th) & 0xFFFFFFFF) << 16 for th, r in rm]
+          ref_cls = [int(c) | (int(p) & 0xFFFFFF) << 2 for _, c, p in rt]
+      salidas: {res: ref_res, cls: ref_cls}
+      ciclos: 20000
+  interrupcion:
+    - nombre: irq
+      provoca: {flujo: {imu: "[k << 20 for k in range(64)]"}}
+      ciclos: 9000

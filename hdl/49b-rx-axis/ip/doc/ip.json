@@ -1,0 +1,397 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "49b-rx-axis",
+ "nombre": "rx_axis",
+ "titulo": "Ruta de recepción del AD9361 al DMA",
+ "version": "1.0",
+ "id": "0x49B00100",
+ "vlnv": "libro-fpga:libro:rx_axis_axi:1.0",
+ "nucleo": "rx_axis",
+ "lenguaje": "verilog",
+ "ancho_direccion": 5,
+ "tamano": 32,
+ "parametros": {
+  "R": {
+   "valor": 8,
+   "expone": false,
+   "descripcion": "factor de diezmado del CIC"
+  },
+  "N": {
+   "valor": 4,
+   "expone": false,
+   "descripcion": "etapas del CIC"
+  },
+  "PAQ": {
+   "valor": 256,
+   "expone": true,
+   "descripcion": "muestras por paquete (tlast)"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "rx_axis_axi",
+  "avalon": "rx_axis_avalon",
+  "wb": "rx_axis_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 32 bytes, 5 bits de dirección"
+   },
+   {
+    "nombre": "m_axis_iq",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 32,
+    "descripcion": "datos de rx_axis.m_axis_tdata (32 bits); contrapresión del núcleo; tlast = m_axis_tlast",
+    "tlast": true,
+    "reloj": null
+   },
+   {
+    "nombre": "d_r",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 6,
+    "descripcion": "palabra de 6 bits del flanco de subida (IDDR)"
+   },
+   {
+    "nombre": "d_f",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 6,
+    "descripcion": "palabra de 6 bits del flanco de bajada (IDDR)"
+   },
+   {
+    "nombre": "fr_r",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "RX_FRAME en el flanco de subida"
+   },
+   {
+    "nombre": "fr_f",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "RX_FRAME en el flanco de bajada"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 8 palabras, readLatency 1"
+   },
+   {
+    "nombre": "aso_iq",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 32,
+    "descripcion": "datos de rx_axis.m_axis_tdata (32 bits); contrapresión del núcleo; tlast = m_axis_tlast",
+    "tlast": true,
+    "reloj": null
+   },
+   {
+    "nombre": "coe_d_r",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 6,
+    "descripcion": "palabra de 6 bits del flanco de subida (IDDR)"
+   },
+   {
+    "nombre": "coe_d_f",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 6,
+    "descripcion": "palabra de 6 bits del flanco de bajada (IDDR)"
+   },
+   {
+    "nombre": "coe_fr_r",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "RX_FRAME en el flanco de subida"
+   },
+   {
+    "nombre": "coe_fr_f",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "RX_FRAME en el flanco de bajada"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 8 palabras"
+   },
+   {
+    "nombre": "source_iq",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 32,
+    "descripcion": "datos de rx_axis.m_axis_tdata (32 bits); contrapresión del núcleo; tlast = m_axis_tlast",
+    "tlast": true,
+    "reloj": null
+   },
+   {
+    "nombre": "d_r",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 6,
+    "descripcion": "palabra de 6 bits del flanco de subida (IDDR)"
+   },
+   {
+    "nombre": "d_f",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 6,
+    "descripcion": "palabra de 6 bits del flanco de bajada (IDDR)"
+   },
+   {
+    "nombre": "fr_r",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "RX_FRAME en el flanco de subida"
+   },
+   {
+    "nombre": "fr_f",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "RX_FRAME en el flanco de bajada"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 49B, versión 1.0",
+   "reset": 1236271360,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 1236271360,
+     "descripcion": "Identificador: 49B, versión 1.0",
+     "reloj": null,
+     "liga": "1236271360",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "FORMA",
+   "desp": 4,
+   "descripcion": "Muestras por paquete (PAQ)",
+   "reset": 256,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 15,
+     "acceso": "const",
+     "reset": 256,
+     "descripcion": "Muestras por paquete (PAQ)",
+     "reloj": null,
+     "liga": "PAQ",
+     "expr": "PAQ"
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 8,
+   "descripcion": "Control",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "MODO2R",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "0: 1R1T; 1: 2R2T (se usa el canal 1)",
+     "reloj": null,
+     "liga": "modo2r",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 12,
+   "descripcion": "Estado",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "ENG",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Enganchado a la trama",
+     "reloj": null,
+     "liga": "eng",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "DESBORDE",
+   "desp": 16,
+   "descripcion": "Muestras perdidas porque el DMA no estaba listo",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 15,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Muestras perdidas porque el DMA no estaba listo",
+     "reloj": null,
+     "liga": "desborde",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [],
+ "flujos": {
+  "entrada": [],
+  "salida": [
+   {
+    "nombre": "iq",
+    "partes": [
+     "m_axis_tdata"
+    ],
+    "valido": "m_axis_tvalid",
+    "listo": "m_axis_tready",
+    "ultimo": "m_axis_tlast",
+    "upartes": [],
+    "signo": null,
+    "ancho": 32,
+    "ancho_e": "32",
+    "dw": 32,
+    "dw_e": "32",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": true,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": null,
+    "credito": null,
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   }
+  ]
+ },
+ "conduits": [
+  {
+   "nombre": "d_r",
+   "puerto": "d_r",
+   "dir": "input",
+   "ancho": 6,
+   "descripcion": "palabra de 6 bits del flanco de subida (IDDR)",
+   "reposo": null
+  },
+  {
+   "nombre": "d_f",
+   "puerto": "d_f",
+   "dir": "input",
+   "ancho": 6,
+   "descripcion": "palabra de 6 bits del flanco de bajada (IDDR)",
+   "reposo": null
+  },
+  {
+   "nombre": "fr_r",
+   "puerto": "fr_r",
+   "dir": "input",
+   "ancho": 1,
+   "descripcion": "RX_FRAME en el flanco de subida",
+   "reposo": null
+  },
+  {
+   "nombre": "fr_f",
+   "puerto": "fr_f",
+   "dir": "input",
+   "ancho": 1,
+   "descripcion": "RX_FRAME en el flanco de bajada",
+   "reposo": null
+  }
+ ]
+}

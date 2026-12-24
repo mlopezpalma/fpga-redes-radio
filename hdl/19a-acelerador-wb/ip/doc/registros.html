@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- GENERADO por herramientas/ip.py desde ip.yaml: no editar a mano. -->
+<html lang="es"><head><meta charset="utf-8"><title>punto: mapa de registros</title></head><body>
+<h1>punto: mapa de registros</h1>
+<p>Producto escalar int8 por Wishbone</p>
+<table border="1"><tr><th>Desp.</th><th>Registro</th><th>Campo</th><th>Bits</th><th>Acceso</th><th>Reset</th><th>Qué hace</th></tr>
+<tr><td>0x00</td><td>ID</td><td>VALOR</td><td>31:0</td><td>constante</td><td>0x19A00100</td><td>Identificador: 19A, versión 1.0</td></tr>
+<tr><td>0x04</td><td>CTRL</td><td>BORRA</td><td>0</td><td>escribir 1 da un pulso</td><td>0x0</td><td>1 borra ACC y N</td></tr>
+<tr><td>0x08</td><td>A</td><td>VALOR</td><td>31:0</td><td>lectura y escritura</td><td>0x0</td><td>Cuatro int8 (byte 0 en 7:0)</td></tr>
+<tr><td>0x0C</td><td>B</td><td>VALOR</td><td>31:0</td><td>lectura y escritura</td><td>0x0</td><td>Cuatro int8; escribirlo suma A0·B0+…+A3·B3 a ACC</td></tr>
+<tr><td>0x10</td><td>ACC</td><td>VALOR</td><td>31:0</td><td>solo lectura</td><td>0x0</td><td>Acumulador con signo (da la vuelta)</td></tr>
+<tr><td>0x14</td><td>N</td><td>VALOR</td><td>31:0</td><td>solo lectura</td><td>0x0</td><td>Escrituras de B desde el último borrado</td></tr>
+<tr><td>0x18</td><td>DESPL</td><td>VALOR</td><td>4:0</td><td>lectura y escritura</td><td>0x0</td><td>Desplazamiento de RES</td></tr>
+<tr><td>0x1C</td><td>RES</td><td>VALOR</td><td>7:0</td><td>solo lectura</td><td>0x0</td><td>min(max(ACC >>> DESPL, 0), 127)</td></tr>
+</table></body></html>

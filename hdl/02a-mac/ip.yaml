@@ -1,0 +1,49 @@
+# 02a-mac como IP: cada palabra del flujo de entrada lleva una pareja (a, b) y, en tuser, clr (la primera pareja de
+# una suma nueva); cada palabra del flujo de salida es el acumulador tras esa pareja.
+nombre: mac
+titulo: Multiplicador-acumulador de 16 × 16 bits
+descripcion: MAC con signo de 16 × 16 bits y acumulador de 40 bits, segmentado en tres etapas como un bloque DSP
+version: "1.0"
+nucleo:
+  modulo: mac
+  ficheros: [rtl/mac.v]
+  reloj: clk
+  reset: rst
+parametros:
+  WA: {valor: 16, descripcion: bits de a}
+  WB: {valor: 16, descripcion: bits de b}
+  WACC: {valor: 40, descripcion: bits del acumulador}
+registros:
+  - nombre: FORMA
+    descripcion: Anchos del núcleo
+    campos:
+      - {nombre: WA, acceso: const, valor: WA, ancho: 8, descripcion: "Bits de a"}
+      - {nombre: WB, acceso: const, valor: WB, ancho: 8, descripcion: "Bits de b"}
+      - {nombre: WACC, acceso: const, valor: WACC, ancho: 8, descripcion: "Bits del acumulador"}
+  - nombre: ESTADO
+    descripcion: Estado del flujo de salida
+    campos:
+      - {nombre: OCUPACION, acceso: ro, puerto: "@acc.ocupacion", descripcion: "Sumas en el FIFO de salida"}
+flujos:
+  entrada:
+    - {nombre: ab, datos: [a, b], valido: en, usuario: clr}
+  salida:
+    - {nombre: acc, datos: acc, valido: val, fifo: 16, credito: ab, signo: true}
+prueba:
+  flujo:
+    # palabra = b << 16 | a (a en los bits bajos) y tuser = clr; la referencia es modelo.mac()
+    - nombre: producto_escalar
+      entradas:
+        ab: "[(b & 0xFFFF) << 16 | (a & 0xFFFF) for a, b in zip(azar(64, -32768, 32767, 2), azar(64, -32768, 32767, 3))]"
+        ab.usuario: "[int(k % 8 == 0) for k in range(64)]"
+      salidas: {acc: "[s[0] for s in modelo.mac([(1, int(k % 8 == 0), modelo.envuelve(w & 0xFFFF, 16), modelo.envuelve(w >> 16, 16)) for k, w in enumerate(ab)], WACC)]"}
+    - nombre: extremos
+      entradas:
+        ab: "[(b & 0xFFFF) << 16 | (a & 0xFFFF) for a, b in [(-32768, -32768)] * 40 + [(32767, -32768)] * 40]"
+        ab.usuario: "[int(k == 0) for k in range(80)]"
+      salidas: {acc: "[s[0] for s in modelo.mac([(1, int(k == 0), modelo.envuelve(w & 0xFFFF, 16), modelo.envuelve(w >> 16, 16)) for k, w in enumerate(ab)], WACC)]"}
+    - nombre: aleatoria
+      entradas:
+        ab: "[(b & 0xFFFF) << 16 | (a & 0xFFFF) for a, b in zip(azar(3000, -32768, 32767, 4), azar(3000, -32768, 32767, 5))]"
+        ab.usuario: "[int(c < 0.1) for c in (lambda r: [r.random() for _ in range(3000)])(random.Random(6))]"
+      salidas: {acc: "[s[0] for s in modelo.mac([(1, u, modelo.envuelve(w & 0xFFFF, 16), modelo.envuelve(w >> 16, 16)) for w, u in zip(ab, (lambda r: [int(r.random() < 0.1) for _ in range(3000)])(random.Random(6)))], WACC)]"}

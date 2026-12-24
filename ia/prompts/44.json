@@ -3,6 +3,37 @@
   "capitulo": 44,
   "id": "44a-ddc",
   "prompt": "Escribe en Verilog-2005 el módulo ddc #(WX=12, WM=18, R=16, NC=4, NF=21, WA=36, COEF=\"ddc_comp.hex\") con los puertos de hdl/44a-ddc/rtl/ddc.v. Instancia sin modificarlos nco (43a, N=32, P=12, A=16), cic_dec (29a) y fir_ts (26a). Retrasa x 3 ciclos para alinearla con su fase; I = x·cos y Q = -x·sen, redondeados (+2^(S-1), >>> S) con S = WX+15-WM; el CIC solo cuenta muestras posteriores al reset; tras el FIR, sale la segunda de cada dos muestras. Debe pasar tb/test_ddc.py, que compara bit a bit con modelo.py (adjuntos).",
-  "banco": "hdl/44a-ddc"
+  "banco": "hdl/44a-ddc",
+  "tipo": "nucleo"
+ },
+ {
+  "capitulo": 44,
+  "id": "44-e9-ddc-un-bit",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 el módulo ddc1 #(WM=18, R=16, NC=4, NF=21, WA=36, COEF=\"ddc_comp.hex\"): el DDC de 44a para la entrada de un bit de 44b (b = 1 vale +1 y b = 0 vale −1), sin multiplicadores en el mezclador: elige cos o −cos y −sen o sen del NCO, ampliados a WM bits sin redondeo; reutiliza por su ruta nco (43a), cic_dec (29a) y fir_ts (26a). Puertos: clk, rst (síncrono, alto), fcw[31:0], b; y_i e y_q con signo de WM bits, y_val. Escribe el modelo reutilizando el de 44a. Juez: el banco de soluciones/44-e9-ddc-un-bit, con el bit de un sigma-delta y con bits al azar, bit a bit.",
+  "banco": "soluciones/44-e9-ddc-un-bit"
+ },
+ {
+  "capitulo": 44,
+  "id": "44-e10-sd-r64",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 el módulo sd_lvds_r64, un envoltorio de sd_lvds de hdl/44b-sd-lvds (y su CIC de 29a) que fije R = 64, N = 2 y WOUT = 12 sin tocar 44b. Puertos: clk, rst (síncrono, alto), comp (receptor LVDS); fb (a la red RC), y con signo de 12 bits, y_val. Calcula los bits internos B y la escala, y escribe el modelo con el de 44b. Juez: el banco de soluciones/44-e10-sd-r64, que cierra el bucle analógico RC y compara bit a bit.",
+  "banco": "soluciones/44-e10-sd-r64"
+ },
+ {
+  "capitulo": 44,
+  "id": "44a-ip",
+  "tipo": "ip",
+  "prompt": "Escribe el ip.yaml (formato en la cabecera de herramientas/ip.py) que convierte en IP el núcleo ddc de hdl/44a-ddc sin tocar su RTL; se compila con hdl/43a-nco/rtl/nco.v, hdl/29a-cic/rtl/cic_dec.v y hdl/26a-fir/rtl/fir_ts.v y lee rtl/ddc_comp.hex y rtl/tabla_cuarto.hex. Núcleo: clk; rst síncrono activo alto; WX = 12, WM = 18, R = 16, NC = 4, NF = 21, WA = 36; fcw[31:0] con signo; x con signo de 12 bits, una muestra por ciclo y sin valid; y_i e y_q con signo de 18 bits con y_val, una salida cada 32 entradas, sin contrapresión. Pide: x como conduit; un flujo de salida y con datos [y_i, y_q] y FIFO de 16; FCW (rw) con reset 0x40000000 (f_s/4); ESTADO con ocupación y desborde. Prueba: sin escribir FCW (el NCO corre desde el reset), tres flujos con x por conduit (un tono a 0,26·f_s, la entrada al límite alternando −2048 y 2047, y 3072 muestras al azar) contra modelo.ddc, con los ciclos de reposo que pasan entre el reset y el comienzo de la lista y comparando solo las primeras salidas (prefijo). Juez: herramientas/ip.py hdl/44a-ddc --banco, en AXI, Avalon y Wishbone.",
+  "banco": "hdl/44a-ddc",
+  "juez": "ip"
+ },
+ {
+  "capitulo": 44,
+  "id": "44a-driver",
+  "tipo": "integracion",
+  "prompt": "Escribe en C99, solo con las macros y funciones de hdl/44a-ddc/ip/sw/ddc.h (adjunto), un fichero ddc_canal.c con: int ddc_sintoniza(uintptr_t base, double f_hz, double fs_hz), que devuelve -1 si ddc_comprueba falla o |f_hz| ≥ fs_hz/2 y, si no, escribe FCW = round(f_hz/fs_hz·2^32) en complemento a dos de 32 bits; e int ddc_perdidas(uintptr_t base), que devuelve 1 y borra el aviso si el FIFO de salida ha desbordado, y 0 si no. Sin direcciones escritas a mano. Juez: gcc -std=c99 -Wall -Wextra -Werror -c ddc_canal.c -I hdl/44a-ddc/ip/sw.",
+  "banco": "hdl/44a-ddc",
+  "juez": "gcc"
  }
 ]

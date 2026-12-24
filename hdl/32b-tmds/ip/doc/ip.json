@@ -1,0 +1,264 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "32b-tmds",
+ "nombre": "tmds",
+ "titulo": "Codificador TMDS de un canal",
+ "version": "1.0",
+ "id": "0x32B00100",
+ "vlnv": "libro-fpga:libro:tmds_axi:1.0",
+ "nucleo": "tmds",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {},
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "tmds_axi",
+  "avalon": "tmds_avalon",
+  "wb": "tmds_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "de",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "1 en el píxel visible"
+   },
+   {
+    "nombre": "c",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 2,
+    "descripcion": "control {C1, C0} durante el borrado"
+   },
+   {
+    "nombre": "d",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 8,
+    "descripcion": "componente de color"
+   },
+   {
+    "nombre": "q",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 10,
+    "descripcion": "carácter TMDS; q[0] sale primero hacia el serializador"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "coe_de",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "1 en el píxel visible"
+   },
+   {
+    "nombre": "coe_c",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 2,
+    "descripcion": "control {C1, C0} durante el borrado"
+   },
+   {
+    "nombre": "coe_d",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 8,
+    "descripcion": "componente de color"
+   },
+   {
+    "nombre": "coe_q",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 10,
+    "descripcion": "carácter TMDS; q[0] sale primero hacia el serializador"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "de",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "1 en el píxel visible"
+   },
+   {
+    "nombre": "c",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 2,
+    "descripcion": "control {C1, C0} durante el borrado"
+   },
+   {
+    "nombre": "d",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 8,
+    "descripcion": "componente de color"
+   },
+   {
+    "nombre": "q",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 10,
+    "descripcion": "carácter TMDS; q[0] sale primero hacia el serializador"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 32B, versión 1.0",
+   "reset": 850395392,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 850395392,
+     "descripcion": "Identificador: 32B, versión 1.0",
+     "reloj": null,
+     "liga": "850395392",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 4,
+   "descripcion": "Control",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "EN",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 codifica; 0 tiene el núcleo en reset",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": "CTRL.EN",
+ "interrupciones": [],
+ "flujos": {
+  "entrada": [],
+  "salida": []
+ },
+ "conduits": [
+  {
+   "nombre": "de",
+   "puerto": "de",
+   "dir": "input",
+   "ancho": 1,
+   "descripcion": "1 en el píxel visible",
+   "reposo": 1
+  },
+  {
+   "nombre": "c",
+   "puerto": "c",
+   "dir": "input",
+   "ancho": 2,
+   "descripcion": "control {C1, C0} durante el borrado",
+   "reposo": null
+  },
+  {
+   "nombre": "d",
+   "puerto": "d",
+   "dir": "input",
+   "ancho": 8,
+   "descripcion": "componente de color",
+   "reposo": 165
+  },
+  {
+   "nombre": "q",
+   "puerto": "q",
+   "dir": "output",
+   "ancho": 10,
+   "descripcion": "carácter TMDS; q[0] sale primero hacia el serializador",
+   "reposo": null
+  }
+ ]
+}

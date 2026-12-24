@@ -3,6 +3,44 @@
   "capitulo": 32,
   "id": "32b-tmds",
   "prompt": "Escribe en Verilog-2005 sintetizable el módulo tmds con los puertos de hdl/32b-tmds/rtl/tmds.v (clk, rst, de, c[1:0] = {C1, C0}, d[7:0], q[9:0]): el codificador TMDS de la norma DVI 1.0, figura 3-5, segmentado en dos etapas (latencia 2). Etapa 1: q_m con XOR o XNOR encadenadas, XNOR si N1(d) > 4 o si N1(d) = 4 y d[0] = 0, y q_m[8] = 1 con XOR. Etapa 2: inversión de q_m[7:0] según la disparidad acumulada cnt (con signo, de -8 a 8) y la de q_m[7:0]. Con de = 0, cnt = 0 y q es el carácter de control de c: 00 → 10'b1101010100, 01 → 10'b0010101011, 10 → 10'b0101010100, 11 → 10'b1010101011 (q[9:0]; q[0] se transmite primero). rst síncrono, activo alto: cnt = 0 y q = carácter de control 00. Debe pasar tb/test_tmds.py, que compara cada carácter bit a bit con modelo.py (adjuntos).",
-  "banco": "hdl/32b-tmds"
+  "banco": "hdl/32b-tmds",
+  "tipo": "nucleo"
+ },
+ {
+  "capitulo": 32,
+  "id": "32c-ip",
+  "tipo": "ip",
+  "prompt": "Escribe el ip.yaml (formato en la cabecera de herramientas/ip.py) que convierte en IP el núcleo dvi_patron de hdl/32c-dvi-patron sin tocar su RTL (ficheros ../32a-vga-timing/rtl/vga_timing.v, ../32b-tmds/rtl/tmds.v, rtl/patron.v y rtl/dvi_patron.v). Núcleo: parámetros de temporización H_ACT, H_FP, H_SYNC, H_BP, V_ACT, V_FP, V_SYNC, V_BP, H_POL y V_POL (640 × 480 por defecto, todos expuestos); clk es el reloj de píxel; rst síncrono alto; sel[1:0] elige el patrón; salidas tmds0, tmds1 y tmds2 de 10 bits, un carácter por ciclo, sin valid. Pide: CTRL.EN que tenga el núcleo en reset mientras valga 0, PATRON (rw) ligado a sel y los tres caracteres como conduits. En prueba, con una pantalla de 16 × 6 (prueba.parametros), dos casos de conduit contra modelo.salidas. Juez: herramientas/ip.py hdl/32c-dvi-patron --banco, que prueba la IP por AXI4-Lite + AXI4-Stream, Avalon y Wishbone.",
+  "banco": "hdl/32c-dvi-patron",
+  "juez": "ip"
+ },
+ {
+  "capitulo": 32,
+  "id": "32c-bd",
+  "tipo": "integracion",
+  "prompt": "Escribe el Tcl que crea el diseño de bloques de la Kria KV260 (parte xck26-sfvc784-2LV-c, placa xilinx.com:kv260_som:part0:1.4): el PS zynq_ultra_ps_e con el preset de la placa, M_AXI_HPM0_FPD de 32 bits y pl_clk0 a 100 MHz; un AXI SmartConnect y un Processor System Reset por apply_bd_automation, con la IP libro-fpga:libro:dvi_patron_axi:1.0, cuyo repositorio se pasa como primer argumento. Un Clocking Wizard (clk_wiz 6.0) da desde pl_clk0 el reloj de píxel de 25,175 MHz y el de bit, cinco veces más rápido, con su propio Processor System Reset para el dominio de píxel; la IP funciona con el reloj de píxel, y su s_axi cruza de dominio por el SmartConnect (dos entradas de reloj); los tres conduits tmds0..2 a puertos externos de 10 bits (los serializadores OSERDESE3 quedan fuera). assign_bd_address y validate_bd_design sin errores. Empieza con set_param general.maxThreads 4. Juez: Vivado 2024.2 en modo batch (como herramientas/ip_vivado.py): el diseño debe validar y la IP debe quedar en el mapa de M_AXI_HPM0_FPD.",
+  "banco": "hdl/32c-dvi-patron",
+  "juez": "vivado"
+ },
+ {
+  "capitulo": 32,
+  "id": "32-e9-tmds-decodificador",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 el módulo tmds_dec: el decodificador TMDS. Puertos: clk, rst, q[9:0] (q[0] llegó primero); de, c[1:0] y d[7:0] registrados, un ciclo después. Los cuatro caracteres de control dan de = 0 y su {C1, C0}; cualquier otro, de = 1 y el byte: invierte los bits 7:0 si q[9] = 1 y deshace el XOR (q[8] = 1) o el XNOR (q[8] = 0) en cadena. El banco codifica con el modelo de 32b los 256 bytes desde varias disparidades, los cuatro controles y 10 000 caracteres al azar, y comprueba que se recupera la entrada. Juez: el banco de soluciones/32-e9-tmds-decodificador.",
+  "banco": "soluciones/32-e9-tmds-decodificador"
+ },
+ {
+  "capitulo": 32,
+  "id": "32-e10-svga",
+  "tipo": "ejercicio",
+  "prompt": "Da los parámetros de vga_timing de 32a (H_ACT, H_FP, H_SYNC, H_BP, V_ACT, V_FP, V_SYNC, V_BP, H_POL, V_POL) para 800 × 600 a 60 Hz (VESA, reloj de 40 MHz, pulsos positivos) como la línea parametros: del fpga.yaml, sin tocar el Verilog. El banco de 32a, con esa temporización, comprueba dos cuadros y las medidas de periodos y pulsos. Juez: el banco de soluciones/32-e10-svga.",
+  "banco": "soluciones/32-e10-svga"
+ },
+ {
+  "capitulo": 32,
+  "id": "32-e11-cnt4",
+  "tipo": "ejercicio",
+  "prompt": "Cambia el codificador tmds de 32b (puertos clk, rst, de, c[1:0], d[7:0], q[9:0]; latencia de 2 ciclos) para guardar la disparidad acumulada dividida entre 2 en un registro de 4 bits con signo en vez de cnt completo, sin cambiar ningún carácter de la salida ni la latencia. Debe pasar el banco de 32b sin tocarlo. Juez: el banco de soluciones/32-e11-cnt4.",
+  "banco": "soluciones/32-e11-cnt4"
  }
 ]

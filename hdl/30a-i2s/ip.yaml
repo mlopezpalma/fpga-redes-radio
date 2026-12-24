@@ -1,0 +1,48 @@
+# 30a-i2s como IP: maestro I2S estéreo. Lo que se envía entra por un flujo que el núcleo pide («pide»: ya tomó el
+# par, pon el siguiente) con un FIFO delante; lo recibido sale por otro flujo. Cada palabra lleva el par estéreo:
+# izquierdo en los 24 bits bajos, derecho en los altos. bclk, lrck y las dos líneas de datos son conduits.
+nombre: i2s
+titulo: Maestro I2S estéreo
+descripcion: Maestro I2S con bclk y lrck generados, tramas de 64 bclk, muestras de 24 bits en los dos sentidos
+version: "1.0"
+nucleo:
+  modulo: i2s
+  ficheros: [rtl/i2s.v]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  W: {valor: 24, descripcion: "bits de muestra (≤ 32)"}
+  DIV: {valor: 4, expone: true, descripcion: ciclos de clk por medio bclk}
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: EN, acceso: rw, reset: 0, descripcion: "1 genera bclk y lrck; 0 tiene el núcleo en reset"}
+      - {nombre: IRQ_EN, acceso: rw, reset: 0, descripcion: "1 deja salir SUBD y DESB por irq"}
+  - nombre: ESTADO
+    descripcion: Estado; los w1c se borran escribiendo 1
+    campos:
+      - {nombre: SUBD, acceso: w1c, pone: "@tx.subdesborde", descripcion: "El núcleo pidió un par y el FIFO de envío estaba vacío"}
+      - {nombre: DESB, acceso: w1c, pone: "@rx.desborde", descripcion: "Un par recibido no cabía en el FIFO"}
+      - {nombre: OCUP_TX, acceso: ro, puerto: "@tx.ocupacion", bits: "10:8", descripcion: "Pares en el FIFO de envío"}
+flujos:
+  entrada:
+    - {nombre: tx, datos: [izq, der], pide: pide, fifo: 4, descripcion: "pares que se envían; izquierdo en los bits bajos"}
+  salida:
+    - {nombre: rx, datos: [izq_rx, der_rx], valido: val_rx, fifo: 16, descripcion: "pares recibidos; izquierdo en los bits bajos"}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.SUBD, ESTADO.DESB], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: bclk, puerto: bclk, descripcion: "reloj de bit"}
+  - {nombre: lrck, puerto: lrck, descripcion: "selección de canal: 0 izquierdo, 1 derecho"}
+  - {nombre: sd_out, puerto: sd_out, descripcion: "datos hacia el códec (DAC)"}
+  - {nombre: sd_in, puerto: sd_in, descripcion: "datos del códec (ADC)"}
+prueba:
+  bucle: {sd_in: sd_out}
+  flujo:
+    - nombre: eco
+      programa: {CTRL.EN: 1}
+      prefijo: true
+      entradas: {tx: "[(a & 0xFFFFFF) | (b & 0xFFFFFF) << 24 for a, b in zip(azar(12, -(1 << 23), (1 << 23) - 1, 30), azar(12, -(1 << 23), (1 << 23) - 1, 31))]"}
+      salidas: {rx: "tx[:8]"}

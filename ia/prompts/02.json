@@ -3,6 +3,37 @@
   "capitulo": 2,
   "id": "02a-mac",
   "prompt": "Escribe en Verilog-2005 sintetizable el módulo mac #(WA=16, WB=16, WACC=40) con los puertos de hdl/02a-mac/rtl/mac.v: multiplicador-acumulador con signo en tres etapas (registros de a y b; registro del producto; acumulador). Si clr acompaña a la pareja, el acumulador carga el producto en vez de sumarlo; si en vale 0, no cambia. val sigue a en con 3 ciclos de latencia. rst síncrono borra acc y la validez. El acumulador envuelve en complemento a dos. Debe pasar tb/test_mac.py, que compara cada ciclo con modelo.py (adjuntos).",
-  "banco": "hdl/02a-mac"
+  "banco": "hdl/02a-mac",
+  "tipo": "nucleo"
+ },
+ {
+  "capitulo": 2,
+  "id": "02a-ip",
+  "tipo": "ip",
+  "prompt": "Escribe hdl/02a-mac/ip.yaml con el formato documentado en la cabecera de herramientas/ip.py (adjunta) y sin tocar el RTL del núcleo. Núcleo mac #(WA=16, WB=16, WACC=40) de rtl/mac.v: clk, rst síncrono activo alto, en (hay pareja), clr (primera pareja de una suma nueva), a y b con signo, acc (con signo, WACC bits) y val; latencia 3 y sin contrapresión. IP mac 1.0. Flujo de entrada ab: tdata = {b, a} (a en los bits bajos), tvalid a en y tuser = clr. Flujo de salida acc: tdata = acc (con signo), tvalid = val, FIFO de 16 y crédito sobre ab. Registros: FORMA con WA, WB y WACC (const, 8 bits cada uno) y ESTADO.OCUPACION (ro, @acc.ocupacion). Prueba: un producto escalar con clr cada 8 parejas, los extremos y 3000 parejas al azar contra modelo.mac(). Juez: herramientas/ip.py hdl/02a-mac --banco.",
+  "banco": "hdl/02a-mac",
+  "juez": "ip"
+ },
+ {
+  "capitulo": 2,
+  "id": "02a-integracion",
+  "tipo": "integracion",
+  "prompt": "Escribe el Tcl de Vivado 2024.2 (empieza con set_param general.maxThreads 4) que recibe en argv la carpeta del repositorio de IP y la de salida, crea un proyecto para xck26-sfvc784-2LV-c con board_part xilinx.com:kv260_som:part0:1.4 y un diseño de bloques kv260 con zynq_ultra_ps_e (preset de la placa, M_AXI_HPM0_FPD de 32 bits, pl_clk0 a 100 MHz, pl_ps_irq0 habilitada), proc_sys_reset y SmartConnect. Coloca libro-fpga:libro:mac_axi:1.0 como mac_0, con s_axi en M_AXI_HPM0_FPD por apply_bd_automation (SmartConnect nuevo) y aclk/aresetn de pl_clk0 y peripheral_aresetn. Añade un axi_dma sin Scatter Gather con MM2S de 32 bits de flujo a s_axis_ab (IP Integrator ata a 0 el tuser que el DMA no tiene) y S2MM de 64 bits desde m_axis_acc, cuyos 40 bits rellena a 64 un axis_subset_converter; los maestros del DMA a S_AXI_HP0_FPD por otro SmartConnect, su S_AXI_LITE en el del PS y sus dos interrupciones, por un xlconcat, a pl_ps_irq0. assign_bd_address, validate_bd_design y guardar. Juez: herramientas/ip_vivado.py, que exige que valide.",
+  "banco": "hdl/02a-mac",
+  "juez": "vivado"
+ },
+ {
+  "capitulo": 2,
+  "id": "02-e10-mac48",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 sintetizable el módulo mac #(WA=18, WB=18, WACC=48) con los puertos de 02a: clk, rst (síncrono, activo alto), en, clr, a y b con signo, acc (con signo, WACC bits) y val. Tres etapas como el bloque DSP: registros de a y b; registro del producto de WA+WB bits; acumulador, que carga el producto si clr acompaña a la pareja y no cambia si en vale 0; val sigue a en con 3 ciclos de latencia; el acumulador envuelve en complemento a dos. Debe pasar tb/test_mac.py, con los extremos del nuevo M_max y el desbordamiento uno más allá, contra modelo.py (adjuntos).",
+  "banco": "soluciones/02-e10-mac48"
+ },
+ {
+  "capitulo": 2,
+  "id": "02-e11-ram-lat1",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 sintetizable el módulo ram #(AW=10, W=16) con los puertos de 02b: clk, rst (solo borra la validez), we, waddr, wdata, re, raddr, rdata y rval. RAM de doble puerto simple inferida en BRAM, sin registro de salida: rdata = mem[raddr] un ciclo después de re, con rval; si se lee y se escribe la misma dirección a la vez sale el dato anterior. Debe pasar tb/test_ram.py, con la latencia 1 en modelo.py (adjuntos).",
+  "banco": "soluciones/02-e11-ram-lat1"
  }
 ]

@@ -1,0 +1,312 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "47b-gardner",
+ "nombre": "gardner",
+ "titulo": "Recuperación de reloj de Gardner",
+ "version": "1.0",
+ "id": "0x47B00100",
+ "vlnv": "libro-fpga:libro:gardner_axi:1.0",
+ "nucleo": "gardner",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {
+  "W": {
+   "valor": 12,
+   "expone": false,
+   "descripcion": "bits de la entrada"
+  },
+  "F": {
+   "valor": 16,
+   "expone": false,
+   "descripcion": "bits de fracción del contador y del paso"
+  },
+  "MU": {
+   "valor": 12,
+   "expone": false,
+   "descripcion": "bits de μ"
+  },
+  "GP": {
+   "valor": 11,
+   "expone": false,
+   "descripcion": "proporcional: e >>> GP"
+  },
+  "GI": {
+   "valor": 18,
+   "expone": false,
+   "descripcion": "integral: (Σe) >>> GI"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "gardner_axi",
+  "avalon": "gardner_avalon",
+  "wb": "gardner_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "m_axis_s",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de gardner.sal (15 bits, con signo); FIFO de 64 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "ent",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 12,
+    "descripcion": "muestra de entrada con signo, una por ciclo (dos por símbolo)"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "aso_s",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de gardner.sal (15 bits, con signo); FIFO de 64 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "coe_ent",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 12,
+    "descripcion": "muestra de entrada con signo, una por ciclo (dos por símbolo)"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "source_s",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de gardner.sal (15 bits, con signo); FIFO de 64 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "ent",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 12,
+    "descripcion": "muestra de entrada con signo, una por ciclo (dos por símbolo)"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 47B, versión 1.0",
+   "reset": 1202716928,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 1202716928,
+     "descripcion": "Identificador: 47B, versión 1.0",
+     "reloj": null,
+     "liga": "1202716928",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ERR",
+   "desp": 4,
+   "descripcion": "Salida del detector de Gardner del último símbolo, con signo",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Salida del detector de Gardner del último símbolo, con signo",
+     "reloj": null,
+     "liga": "err",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "PASO",
+   "desp": 8,
+   "descripcion": "Fracción de símbolo por muestra (2^F = 1 símbolo)",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 15,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Fracción de símbolo por muestra (2^F = 1 símbolo)",
+     "reloj": null,
+     "liga": "paso",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 12,
+   "descripcion": "Estado del flujo de salida",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "OCUPACION",
+     "lsb": 0,
+     "msb": 6,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Símbolos en el FIFO de salida",
+     "reloj": null,
+     "liga": "@s.ocupacion",
+     "expr": null
+    },
+    {
+     "nombre": "DESB",
+     "lsb": 8,
+     "msb": 8,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Un símbolo no cabía en el FIFO; escribir 1 borra",
+     "reloj": null,
+     "liga": "@s.desborde",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [],
+ "flujos": {
+  "entrada": [],
+  "salida": [
+   {
+    "nombre": "s",
+    "partes": [
+     "sal"
+    ],
+    "valido": "sal_val",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": true,
+    "ancho": 15,
+    "ancho_e": "15",
+    "dw": 16,
+    "dw_e": "16",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": 64,
+    "credito": null,
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   }
+  ]
+ },
+ "conduits": [
+  {
+   "nombre": "ent",
+   "puerto": "ent",
+   "dir": "input",
+   "ancho": 12,
+   "descripcion": "muestra de entrada con signo, una por ciclo (dos por símbolo)",
+   "reposo": null
+  }
+ ]
+}

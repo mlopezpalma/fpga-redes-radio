@@ -3,6 +3,37 @@
   "capitulo": 8,
   "id": "08a-suma-ventana-vhdl",
   "prompt": "Traduce a VHDL-2008 sintetizable (ieee.numeric_std, sin std_logic_arith) el módulo SystemVerilog hdl/07a-suma-ventana/rtl/suma_ventana.sv, con la misma entidad suma_ventana: genéricos W (12), N (8) y ARQ (2: 0 cadena, 1 árbol, 2 árbol segmentado); puertos clk, rst, ent_val, x signed(W-1 downto 0), sal_val e y signed(W+clog2(N)-1 downto 0), con clog2 en un paquete suma_ventana_pkg. Reset síncrono activo alto que borra el registro de desplazamiento y las señales de validez; y sin reset. El mismo comportamiento ciclo a ciclo: latencia 2 en ARQ 0 y 1, y 2 + clog2(N) en ARQ 2. Debe pasar con GHDL (--std=08) el banco cocotb de hdl/07a-suma-ventana/tb/test_suma_ventana.py, que compara cada suma con modelo.py y comprueba la latencia (adjuntos).",
-  "banco": "hdl/08a-suma-ventana-vhdl"
+  "banco": "hdl/08a-suma-ventana-vhdl",
+  "tipo": "nucleo"
+ },
+ {
+  "capitulo": 8,
+  "id": "08b-ip",
+  "tipo": "ip",
+  "prompt": "Escribe hdl/08b-producto-q/ip.yaml con el formato documentado en la cabecera de herramientas/ip.py (adjunta) y sin tocar el RTL del núcleo. Núcleo producto_q #(W=16, F=15) de rtl/producto_q.v: clk, rst, a y b (con signo) e y (con signo, registrada), latencia 2, sin válido: multiplica cada ciclo. IP producto_q 1.0, un coprocesador por registros: CTRL.EN (rw, reset 0, habilita: el núcleo en reset mientras vale 0); FORMA con W y F (const, 8 bits cada uno); A y B (rw, reset 0, a los puertos a y b); Y (ro). Conduit y. Prueba: cuatro casos de conduits de 6 ciclos desde CTRL.EN (0,5·0,5, un empate, -1·-1 que satura y dos negativos) contra modelo.producto(). Juez: herramientas/ip.py hdl/08b-producto-q --banco.",
+  "banco": "hdl/08b-producto-q",
+  "juez": "ip"
+ },
+ {
+  "capitulo": 8,
+  "id": "08b-integracion",
+  "tipo": "integracion",
+  "prompt": "Escribe en C99 para Linux (con /dev/mem y mmap) producto.c con la función int16_t producto_q15(uintptr_t base, int16_t a, int16_t b), que escribe A y B de la IP producto_q de 08b, lee Y y lo devuelve con signo, y un main que comprueba el ID con producto_q_comprueba(), pone CTRL.EN a 1 y compara 1000 productos al azar (semilla 1) con el mismo cálculo en C (redondeo al par de a·b/2^15 y saturación a 16 bits), e imprime cuántos coinciden. La base llega como argumento en hexadecimal. La cabecera generada (adjunta) define <N>_<REG>_OFS, <N>_<REG>_<CAMPO>_POS y _MSK y las funciones de acceso; no inventes nombres. Debe compilar sin avisos con gcc -std=c99 -Wall -Wextra -Werror -c junto a la cabecera.",
+  "banco": "hdl/08b-producto-q",
+  "juez": "gcc"
+ },
+ {
+  "capitulo": 8,
+  "id": "08-e9-producto-arriba",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en VHDL-2008 la entidad producto_arriba (generic W: positive := 16; F: positive := 15) con clk, rst, a y b (signed W bits) e y (signed W bits, registrada), y su versión Verilog-2005 con los mismos puertos. Producto exacto registrado; luego redondeo con el empate hacia arriba (sumar 2^(F-1) y desplazar F bits) y saturación a W bits; latencia 2, como 08b. Debe pasar tb/test_producto_arriba.py, que comprueba los cuatro empates y 2000 productos aleatorios contra modelo.py (adjuntos), con GHDL y con Icarus.",
+  "banco": "soluciones/08-e9-producto-arriba"
+ },
+ {
+  "capitulo": 8,
+  "id": "08-e10-producto-vuelta",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en VHDL-2008 la entidad producto_vuelta (generic W: positive := 16; F: natural := 15) con clk, rst, a, b (signed W bits), y (signed W bits) y desb, y su versión Verilog-2005. Como 08b (producto exacto registrado, redondeo al par al quitar F bits, latencia 2), pero el resultado da la vuelta a W bits en vez de saturar y desb vale 1, en el mismo ciclo que y, cuando el resultado no cabía. Debe pasar tb/test_producto_vuelta.py con los extremos y 2000 productos aleatorios, y y desb bit a bit contra modelo.py (adjuntos).",
+  "banco": "soluciones/08-e10-producto-vuelta"
  }
 ]

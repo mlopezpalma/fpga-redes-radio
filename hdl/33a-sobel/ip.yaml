@@ -1,0 +1,32 @@
+# 33a-sobel como IP: flujo de píxeles al estilo AXI4-Stream de vídeo (tuser = primer píxel de la imagen).
+nombre: sobel
+titulo: Filtro de Sobel
+descripcion: Magnitud del gradiente de Sobel (|gx| + |gy|, saturada) sobre una ventana 3 × 3 con dos líneas en BRAM
+version: "1.0"
+nucleo:
+  modulo: sobel
+  ficheros: [rtl/ventana3x3.v, rtl/sobel.v]
+  reloj: clk
+  reset: rst
+parametros:
+  ANCHO: {valor: 640, descripcion: píxeles por línea}
+  BPP: {valor: 8, descripcion: bits por píxel}
+registros:
+  - {nombre: ANCHO, acceso: const, valor: ANCHO, ancho: 12, descripcion: "Píxeles por línea (ANCHO)"}
+  - nombre: ESTADO
+    descripcion: Estado del flujo de salida
+    campos:
+      - {nombre: OCUPACION, acceso: ro, puerto: "@y.ocupacion", descripcion: "Píxeles en el FIFO de salida"}
+flujos:
+  entrada:
+    - {nombre: x, datos: pix_e, valido: val_e, usuario: sof_e, descripcion: "píxeles en orden de barrido; tuser = primer píxel"}
+  salida:
+    - {nombre: y, datos: pix_s, valido: val_s, usuario: sof_s, fifo: 16, credito: x}
+prueba:
+  flujo:
+    - nombre: rampa
+      entradas: {x: "[(3 * c + 7 * f) % 256 for f in range(8) for c in range(ANCHO)]"}
+      salidas: {y: "modelo.sobel([x[f * ANCHO:(f + 1) * ANCHO] for f in range(8)])"}
+    - nombre: aleatoria
+      entradas: {x: "azar(6 * ANCHO, 0, 255, 33)"}
+      salidas: {y: "modelo.sobel([x[f * ANCHO:(f + 1) * ANCHO] for f in range(6)])"}

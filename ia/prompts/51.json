@@ -3,6 +3,37 @@
   "capitulo": 51,
   "id": "51a-neurona",
   "prompt": "Escribe en Verilog-2005 sintetizable el módulo neurona #(BX=8, BW=8, NLOG=8, BM=16, WA=BX+BW+NLOG+1) con los puertos de hdl/51a-neurona/rtl/neurona.v. Un par (x sin signo, w con signo) por ciclo con val; primero carga sesgo + x*w; ultimo cierra la neurona. Requantiza: y = sat(floor(acc*m0/2^desp + 1/2), 0, 2^BX - 1), con m0 sin signo y 1 ≤ desp ≤ 63. Cinco etapas: x*w, acumulador, acc*m0, desplazamiento de desp-1 bits, redondeo y recorte; latencia 5 desde ultimo; neuronas seguidas sin huecos; rst solo borra la validez. Debe pasar tb/test_neurona.py, que compara con modelo.py (adjuntos).",
-  "banco": "hdl/51a-neurona"
+  "banco": "hdl/51a-neurona",
+  "tipo": "nucleo"
+ },
+ {
+  "capitulo": 51,
+  "id": "51a-neurona-ip",
+  "tipo": "ip",
+  "juez": "ip",
+  "banco": "hdl/51a-neurona",
+  "prompt": "Escribe el ip.yaml de la neurona #(BX=8, BW=8, NLOG=8, BM=16) con WA = BX + BW + NLOG + 1 (reloj clk, reset rst): entradas val, primero, ultimo, x[BX-1:0] sin signo, w[BW-1:0] con signo, sesgo[WA-1:0] con signo (se lee con primero), m0[BM-1:0] y desp[5:0]; salidas y[BX-1:0] y val_sal, LATENCIA = 5 ciclos tras ultimo, sin contrapresión. m0 y desp son de la capa: registros M0 y DESP (rw). Los pares entran por s_axis_par con tdata = {sesgo, w, x} (x en los bits bajos), tvalid = val, tuser = primero y tlast = ultimo; y sale por m_axis_y (8 bits) con un FIFO de 16. ESTADO: Y (w1c, val_sal) y DESB (w1c); irq = (Y o DESB) y CTRL.IRQ_EN. Formato de ip.yaml (herramientas/ip.py): nombre, titulo, version, nucleo {modulo, ficheros, datos, reloj, reset}, parametros, registros (acceso rw, ro, w1c, const o pulso, cada campo ligado a un puerto del núcleo, a @<flujo>.ocupacion o a @<flujo>.desborde; los desplazamientos los pone el generador y el ID va en 0x00), flujos de entrada y salida (datos: un puerto o una lista de puertos, el primero en los bits bajos; valido; listo, o sin listo y con fifo; ultimo; usuario), interrupciones {fuente, habilita}, conduits y prueba (estímulos y referencia de modelo.py). Juez: herramientas/ip.py hdl/51a-neurona --banco (registros, flujos e interrupción por AXI4-Lite + AXI4-Stream, Avalon y Wishbone, contra modelo.py)."
+ },
+ {
+  "capitulo": 51,
+  "id": "51a-neurona-integracion",
+  "tipo": "integracion",
+  "juez": "gcc",
+  "banco": "hdl/51a-neurona",
+  "prompt": "Escribe en C99, para Linux en la KV260 con la IP mapeada por /dev/uio0 (mmap de su rango), un driver que use solo la cabecera generada ip/sw/neurona.h (funciones <n>_comprueba, <n>_<reg>_<campo>, <n>_pon_<reg>_<campo>, <n>_borra_<reg>_<campo>, y las macros de desplazamientos y máscaras). Función int neurona_programa(uintptr_t base, double M) que comprueba el ID, calcula m0 (16 bits) y desp (1 a 63) tales que M ≈ m0·2^-desp con 2^15 ≤ m0 < 2^16 (redondeado), los escribe en M0 y DESP y devuelve 0, o -1 si desp cae fuera de 1 a 63 (M ≥ 2^15 o M < 2^-48). Usa frexp; nada de bucles sobre desp. Juez: gcc -std=c99 -Wall -Werror contra hdl/51a-neurona/ip/sw/neurona.h y neurona.c, y un main de prueba que simula el mapa con un vector."
+ },
+ {
+  "capitulo": 51,
+  "id": "51-e9-sigmoide-tramos",
+  "tipo": "ejercicio",
+  "banco": "soluciones/51-e9-sigmoide-tramos",
+  "prompt": "Escribe en Verilog-2005 el módulo sigmoide: entradas clk, rst, val y a[11:0] con signo (Q4.8: x = a/256 en [-8, 8)); salidas y[7:0] sin signo (σ(x) en unidades de 1/256, saturada a 255) y val_sal, en tres etapas (latencia 3). 16 tramos de anchura 1: k = (a + 2048) >> 8, f = a & 255, c[k] = round(2^16·σ(k - 8)) para k = 0..16, d[k] = c[k+1] - c[k], v = c[k] + ((d[k]·f) >> 8) e y = min((v + 128) >> 8, 255); las tablas c y d, en ROM (base.hex de 20 bits y pendiente.hex de 16). El banco prueba las 4096 entradas contra el modelo y contra la sigmoide real con la cota de error del capítulo. Reset síncrono rst activo a nivel alto. No uses SystemVerilog. Juez: el banco cocotb de soluciones/51-e9-sigmoide-tramos contra su modelo.py."
+ },
+ {
+  "capitulo": 51,
+  "id": "51-e10-requant-potencia",
+  "tipo": "ejercicio",
+  "banco": "soluciones/51-e10-requant-potencia",
+  "prompt": "Escribe en Verilog-2005 el módulo neurona_pot2 #(BX=8, BW=8, NLOG=8, WA=BX+BW+NLOG+1): la neurona de 51a sin m0: M = 2^-desp. Entradas clk, rst, val, primero, ultimo, x[BX-1:0] sin signo, w[BW-1:0] con signo, sesgo[WA-1:0] con signo (se lee con primero) y desp[5:0] (1 a 63); salidas y[BX-1:0] y val_sal. acc = sesgo + Σ x·w; y = min(max(floor(acc/2^desp + 1/2), 0), 2^BX - 1). Latencia 4 desde ultimo (una etapa menos que 51a, sin el multiplicador de requantización). Reset síncrono rst activo a nivel alto. No uses SystemVerilog. Juez: el banco cocotb de soluciones/51-e10-requant-potencia contra su modelo.py."
  }
 ]

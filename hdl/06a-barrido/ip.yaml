@@ -1,0 +1,37 @@
+# 06a-barrido como IP: el barrido de LED con su botón de pausa; LED y botón son conduits.
+nombre: barrido
+titulo: Barrido de LED con pausa
+descripcion: Barrido de ida y vuelta por N_LED LED, un paso cada DIV ciclos; el botón, con antirrebote, lo pausa
+version: "1.0"
+nucleo:
+  modulo: barrido
+  ficheros: [rtl/barrido.v]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  N_LED: {valor: 6, descripcion: LED de la placa}
+  DIV: {valor: 2700000, expone: true, descripcion: ciclos de reloj por paso del barrido}
+  M: {valor: 20, expone: true, descripcion: bits del antirrebote (2^M ciclos quieto)}
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: EN, acceso: rw, reset: 0, descripcion: "1 barre; 0 tiene el núcleo en reset"}
+  - nombre: ESTADO
+    descripcion: Estado
+    campos:
+      - {nombre: LED, acceso: ro, puerto: led, descripcion: "LED encendidos ahora"}
+      - {nombre: PAUSA, acceso: ro, puerto: pausa, bits: "8", descripcion: "1 si el barrido está en pausa"}
+conduits:
+  - {nombre: boton, puerto: boton, descripcion: "botón de pausa (1 = pulsado; asíncrono)", reposo: 0}
+  - {nombre: led, puerto: led, descripcion: "los N_LED LED (1 = encendido)"}
+prueba:
+  parametros: {DIV: 4, M: 3}     # los del banco del núcleo
+  conduit:
+    - nombre: barrido
+      arranque: CTRL.EN
+      ciclos: 120
+      salidas: |
+        b = modelo.Barrido(N_LED, DIV, M)
+        resultado = {"led": [b.paso(0)[0] for _ in range(ciclos)]}

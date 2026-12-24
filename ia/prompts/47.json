@@ -3,6 +3,37 @@
   "capitulo": 47,
   "id": "47a-costas",
   "prompt": "Escribe en Verilog-2005 el módulo costas #(W=12, GP=14, GI=8) con los puertos de hdl/47a-costas/rtl/costas.v. Instancia nco (N=32, P=12, A=16) de hdl/43a-nco con fcw = registro fcw_r. Una muestra por ciclo; todo con reset síncrono rst. Etapa 1: cuatro productos ent·cos y ent·sen; etapa 2: sal_i = (pii+pqs)[W+15:15], sal_q = (pqc−pis)[W+15:15]; etapa 3: err = sgn(sal_i)·sal_q − qpsk·sgn(sal_q)·sal_i con sgn(0) = +1; etapa 4: frec += err<<<GI y fcw_r = fcw0 + (err<<<GP) + frec (frec anterior). Debe pasar tb/test_costas.py, que compara cada ciclo con modelo.py.",
-  "banco": "hdl/47a-costas"
+  "banco": "hdl/47a-costas",
+  "tipo": "nucleo"
+ },
+ {
+  "capitulo": 47,
+  "id": "47-e9-agc-log",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 el módulo agc_log #(W=12, GW=16, GF=8, SL=15, REF=512): el AGC de 47c con corrección multiplicativa g += g·(REF − |y|)·2^-SL, con el segundo producto y g ≥ 1 siempre (si g llegara a 0 el lazo no saldría). Puertos: clk, rst (síncrono, alto), ent con signo de W bits (una muestra por ciclo); sal con signo de W bits (saturada) y gan[GW-1:0] sin signo (2^GF es ganancia 1). Escribe también modelo.py bit a bit. Juez: el banco de soluciones/47-e9-agc-log, el de 47c adaptado, con picos de 100 y 1000.",
+  "banco": "soluciones/47-e9-agc-log"
+ },
+ {
+  "capitulo": 47,
+  "id": "47-e10-gardner-lineal",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 el módulo gardner_lineal #(W=12, F=16, MU=12, GP=11, GI=18): el recuperador de reloj de 47b con el interpolador lineal x_m + μ·(x_{m+1} − x_m) en lugar de la parábola de Farrow, sin cambiar la latencia. Puertos: clk, rst (síncrono, alto), ent con signo de W bits (una muestra por ciclo, dos por símbolo); sal con signo de W+3 bits y sal_val (el interpolante en el símbolo), err con signo de 32 bits (detector de Gardner) y paso[F-1:0] (fracción de símbolo por muestra). Lazo PI: e >>> GP y (Σe) >>> GI, como en 47b. Escribe también modelo.py bit a bit. Juez: el banco de soluciones/47-e10-gardner-lineal, con el mismo lazo que 47b.",
+  "banco": "soluciones/47-e10-gardner-lineal"
+ },
+ {
+  "capitulo": 47,
+  "id": "47a-ip",
+  "tipo": "ip",
+  "prompt": "Escribe el ip.yaml (formato en la cabecera de herramientas/ip.py) que convierte en IP el núcleo costas de hdl/47a-costas sin tocar su RTL; se compila con hdl/43a-nco/rtl/nco.v y lee rtl/tabla_cuarto.hex. Núcleo: clk; rst síncrono activo alto; W = 12, GP = 14, GI = 8; qpsk (0: BPSK, 1: QPSK); fcw0[31:0]; ent_i y ent_q con signo de 12 bits, una muestra por ciclo y sin valid; sal_i y sal_q con signo de 13 bits, err de 14 y frec de 32. Pide: CTRL con EN (habilita) y QPSK (rw); FCW0 (rw); FREC (ro); ent_i (reposo 700), ent_q (reposo 0), sal_i, sal_q y err como conduits. Prueba: dos casos de conduit de 4000 ciclos desde que EN pasa a 1, BPSK con FCW0 = 0x00200000 y QPSK con FCW0 = 0xFFF00000, contra modelo.ejecuta con la entrada constante (700, 0). Juez: herramientas/ip.py hdl/47a-costas --banco, en AXI, Avalon y Wishbone.",
+  "banco": "hdl/47a-costas",
+  "juez": "ip"
+ },
+ {
+  "capitulo": 47,
+  "id": "47a-driver",
+  "tipo": "integracion",
+  "prompt": "Escribe en C99, solo con las macros y funciones de hdl/47a-costas/ip/sw/costas.h (adjunto), un fichero costas_mide.c con: int costas_arranca(uintptr_t base, int qpsk, uint32_t fcw0), que devuelve -1 si costas_comprueba falla y, si no, pone EN a 0, escribe QPSK y FCW0 y pone EN a 1; y double costas_desvio_hz(uintptr_t base, double fs_hz), que lee FREC como entero de 32 bits con signo y devuelve el desvío de frecuencia que ha corregido el lazo, FREC·fs_hz/2^32. Sin direcciones escritas a mano. Juez: gcc -std=c99 -Wall -Wextra -Werror -c costas_mide.c -I hdl/47a-costas/ip/sw.",
+  "banco": "hdl/47a-costas",
+  "juez": "gcc"
  }
 ]

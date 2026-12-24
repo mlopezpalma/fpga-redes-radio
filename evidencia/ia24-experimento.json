@@ -1,0 +1,622 @@
+{
+ "descripcion": "Experimento del Libro-024 (2026-12-24): prompts de IP, integración y ejercicios, generados por modelos locales y juzgados por ip.py --banco, Vivado, gcc o el banco de la solución",
+ "orden": "~/.venvs/fpga/bin/python ia/experimento24.py",
+ "modelos": {
+  "qwen2.5-7b": "qwen2.5:7b-instruct",
+  "llama3.1-8b": "llama3.1:latest"
+ },
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "semillas": [
+  1,
+  2,
+  3
+ ],
+ "intentos_max": 4,
+ "fecha": "2026-12-24 15:33",
+ "prompts": [
+  "01-e10-divisor-exacto",
+  "01-e9-respira-cuadratica",
+  "02-e10-mac48",
+  "02-e11-ram-lat1",
+  "03-e10-horner-8",
+  "03-e9-sincronizador-3",
+  "04-e10-booth",
+  "04-e9-mac",
+  "05-e10-fifo-ocupacion",
+  "05-e9-fifo-casi-llena",
+  "06-e8-sentido",
+  "06-e9-contador-seg",
+  "07-e8-suma-recursiva",
+  "07-e9-media",
+  "08-e10-producto-vuelta",
+  "08-e9-producto-arriba",
+  "09-e10-arbitro-n5",
+  "09-e9-prioridad-fija",
+  "10-e10-con-signo",
+  "10-e9-cada-dos-capas",
+  "11-e10-fir-mano",
+  "11-e9-fir-ii2",
+  "12-e10-firma-misr",
+  "12-e9-carga-dsp",
+  "13-e10-axis-suma",
+  "13-e9-axi-lite-ciclos",
+  "14-e10-divisor-dos-bits",
+  "14-e9-contador-64",
+  "15-e10-borrar-al-leer",
+  "15-e9-histograma-segmentado",
+  "16-e8-correlador-umbral",
+  "16-e9-correlador-binario",
+  "17-e8-media-exp-k",
+  "17-e9-media-exp-carga",
+  "18-e6-frontera",
+  "18-e7-integrador-asim",
+  "18-e8-integrador-xs",
+  "19-e10-wishbone-segmentado",
+  "19-e9-acumulador-saturado",
+  "20-e10-esclavo-axi-solapado",
+  "20-e11-conmutador-sin-burbuja",
+  "21-e10-polaridad",
+  "21-e9-puente-wb",
+  "22-e10-dos-canales",
+  "22-e9-fifo",
+  "23-e10-can-sjw1",
+  "23-e9-usb-pid",
+  "24-e10-contadores",
+  "24-e9-dir-bancos",
+  "25-e10-sd-dither",
+  "25-e9-pwm",
+  "26-e10-fir-hilbert",
+  "26-e9-fir-sistolico",
+  "27-e10-suavizado",
+  "27-e9-biquad-df2t",
+  "28-e10-espectrometro",
+  "28-e9-producto-3m",
+  "29-e10-cic-interp",
+  "29-e9-cic-poda",
+  "30-e10-sonometro-pico",
+  "30-e9-i2s-ranura",
+  "31-e10-tambor",
+  "31-e9-pasatodo",
+  "32-e10-svga",
+  "32-e11-cnt4",
+  "32-e9-tmds-decodificador",
+  "33-e10-divisor",
+  "33-e9-gauss",
+  "34-e10-uart-paridad",
+  "34-e9-crc-32bits",
+  "35-e10-comprobador",
+  "35-e9-suma-udp",
+  "36-e10-prbs31",
+  "36-e9-alineador-confirma",
+  "37-e10-aleatorizador-8",
+  "37-e9-viterbi-k5",
+  "38-e10-pid-tustin",
+  "38-e9-filtro-cuadratura",
+  "39-e10-seis-pasos",
+  "39-e9-tiempo-muerto",
+  "40-e10-ultrasonidos",
+  "40-e9-complementario-k",
+  "41-e10-census",
+  "41-e9-umbral",
+  "42-e10-mezclador-complejo",
+  "42-e11-modulador-iq",
+  "43-e10-cordic-vector",
+  "43-e9-nco-fase",
+  "44-e10-sd-r64",
+  "44-e9-ddc-un-bit",
+  "45-e10-fm-producto",
+  "45-e9-am-tres-octavos",
+  "46-e10-decisor-qam16",
+  "46-e9-mod-qam16",
+  "47-e10-gardner-lineal",
+  "47-e9-agc-log",
+  "48-e10-lora-sf8",
+  "48-e9-quita-cp",
+  "49-e10-corrige-iq",
+  "49-e9-generador-lvds",
+  "50-e10-avr",
+  "50-e9-corrector",
+  "51-e10-requant-potencia",
+  "51-e9-sigmoide-tramos",
+  "52-e10-ocupacion",
+  "52-e9-rectangular",
+  "53-e10-mlp-margen",
+  "53-e9-mlp-p4",
+  "54-e10-burbujas",
+  "54-e9-relu-techo",
+  "55-e10-media2",
+  "55-e9-conv-rapida",
+  "56-e10-neurona-gamma",
+  "56-e9-popcount-seg",
+  "57-e10-w6",
+  "57-e9-rf64",
+  "58-e10-requant-segmentada",
+  "58-e9-mac-sesgo",
+  "59-e10-persistencia",
+  "59-e9-vad",
+  "60-e10-ocupacion",
+  "60-e9-so-cfar",
+  "01a-ip",
+  "02a-ip",
+  "03a-ip",
+  "04a-ip",
+  "05b-ip",
+  "06a-ip",
+  "07a-ip",
+  "08b-ip",
+  "09a-ip",
+  "10a-ip",
+  "11a-ip",
+  "12a-ip",
+  "13b-axis-ip",
+  "14a-avalon-mm-ip",
+  "15a-histograma-ip",
+  "16a-correlador-ip",
+  "17a-media-exp-ip",
+  "18a-integrador-ip",
+  "19a-acelerador-wb-ip",
+  "20b-conmutador-axis-ip",
+  "21a-pwm-axil-ip",
+  "22a-registrador-adc-ip",
+  "23a-usb-linea-ip",
+  "24a-sdram-ip",
+  "25a-ip",
+  "26a-ip",
+  "27a-ip",
+  "28a-ip",
+  "29a-ip",
+  "30c-ip",
+  "31c-ip",
+  "32c-ip",
+  "33a-ip",
+  "34b-ip",
+  "35a-ip",
+  "36c-ip",
+  "37a-ip",
+  "38c-ip",
+  "39b-ip",
+  "40a-ip",
+  "41a-ip",
+  "42a-ip",
+  "43a-ip",
+  "44a-ip",
+  "45b-ip",
+  "46b-ip",
+  "47a-ip",
+  "48b-ip",
+  "49a-lvds-iq-ip",
+  "50a-adsb-ip",
+  "51a-neurona-ip",
+  "52a-sistolico-ip",
+  "53a-mlp-mnist-ip",
+  "54a-motor-red-ip",
+  "55a-conv2d-ip",
+  "56a-bnn-ip",
+  "57a-mlp-hls4ml-ip",
+  "58a-mac-doble-ip",
+  "59a-espectrograma-ip",
+  "60a-cfar-ip",
+  "01a-integracion",
+  "02a-integracion",
+  "03a-integracion",
+  "04a-integracion",
+  "05b-integracion",
+  "06a-integracion",
+  "07a-integracion",
+  "08b-integracion",
+  "09a-integracion",
+  "10a-integracion",
+  "11a-integracion",
+  "12a-integracion",
+  "13b-axis-integracion",
+  "14a-avalon-mm-integracion",
+  "15a-histograma-integracion",
+  "16a-correlador-integracion",
+  "17a-media-exp-integracion",
+  "18a-integrador-integracion",
+  "19b-soc-picorv32-integracion",
+  "20b-conmutador-axis-integracion",
+  "21a-pwm-axil-integracion",
+  "22a-registrador-adc-integracion",
+  "23b-can-integracion",
+  "24a-sdram-integracion",
+  "25a-driver",
+  "26a-bd",
+  "27a-driver",
+  "28a-bd",
+  "29a-driver",
+  "30a-bd",
+  "31c-driver",
+  "32c-bd",
+  "33a-bd",
+  "34a-driver",
+  "35a-driver",
+  "36c-driver",
+  "37a-driver",
+  "38c-driver",
+  "39b-bd",
+  "40a-driver",
+  "41a-bd",
+  "42a-driver",
+  "43a-bd",
+  "44a-driver",
+  "45b-driver",
+  "46b-driver",
+  "47a-driver",
+  "48b-driver",
+  "49b-rx-axis-integracion",
+  "50a-adsb-integracion",
+  "51a-neurona-integracion",
+  "52a-sistolico-integracion",
+  "53a-mlp-mnist-integracion",
+  "54a-motor-red-integracion",
+  "55a-conv2d-integracion",
+  "56a-bnn-integracion",
+  "57a-mlp-hls4ml-integracion",
+  "58a-mac-doble-integracion",
+  "59a-espectrograma-integracion",
+  "60a-cfar-integracion"
+ ],
+ "no_juzgables": {
+  "03-e9-sincronizador-3": "el modelo escribe el modelo de dos relojes y el banco, y el juez sería ese mismo banco",
+  "09-e10-arbitro-n5": "el modelo escribe el banco y las propiedades de SymbiYosys; el juez sería ese mismo banco",
+  "18-e6-frontera": "el modelo escribe una prueba que debe cazar mutantes que el repositorio no tiene",
+  "23-e10-can-sjw1": "el modelo escribe el banco, y el juez sería ese mismo banco",
+  "21-e10-polaridad": "pide cambiar registros.yaml y regenerar con genera.py, varios ficheros a la vez"
+ },
+ "juzgados_en_parte": {
+  "57-e9-rf64": "solo se juzga el envoltorio Verilog: la red de hls4ml es la de la solución",
+  "57-e10-w6": "solo se juzga el envoltorio Verilog: la red de hls4ml es la de la solución",
+  "11a-ip": "solo se juzga el ip.yaml: la top C++ la escribe ip.py desde la sección hls"
+ },
+ "ip_py_fechas": [
+  "2026-12-24 15:06",
+  "2026-12-24 15:27"
+ ],
+ "nota_ip_py": "Si ip.py cambió durante el experimento (envoltorio Avalon y entrada «pide»), los jueces ip medidos antes siguen valiendo para la parte AXI; cada ejecución lleva la fecha de ip.py.",
+ "tipos_ip": [
+  "ip.yaml ilegible",
+  "ip.yaml rechazado",
+  "RTL de la IP no compila",
+  "apretón AXI",
+  "mapa de registros mal",
+  "w1c",
+  "interrupción",
+  "tready o contrapresión",
+  "datos del flujo",
+  "conduit",
+  "secuencia",
+  "interfaces distintas",
+  "prueba incompleta",
+  "sintaxis",
+  "memoria agotada al simular"
+ ],
+ "tipos_integracion": [
+  "Tcl con error",
+  "IP inexistente",
+  "puerto inexistente",
+  "Tcl que no valida",
+  "dirección fuera del rango",
+  "C que no compila",
+  "nombre que no está en la cabecera",
+  "sin la cabecera",
+  "función pedida que falta",
+  "máscara o dirección a mano",
+  "memoria agotada al validar",
+  "memoria agotada al compilar"
+ ],
+ "tipos_ejercicio": [
+  "sintaxis",
+  "no sintetizable",
+  "reset",
+  "latencia",
+  "signo",
+  "anchura",
+  "otro",
+  "memoria agotada al compilar",
+  "memoria agotada al sintetizar",
+  "memoria agotada al simular"
+ ],
+ "pasan_por_tipo": {
+  "ejercicio": {
+   "qwen2.5-7b": {
+    "ejecuciones": 2,
+    "pasan": 1,
+    "pasan_al_primero": 1
+   },
+   "llama3.1-8b": {
+    "ejecuciones": 0,
+    "pasan": 0,
+    "pasan_al_primero": 0
+   }
+  },
+  "ip": {
+   "qwen2.5-7b": {
+    "ejecuciones": 3,
+    "pasan": 0,
+    "pasan_al_primero": 0
+   },
+   "llama3.1-8b": {
+    "ejecuciones": 0,
+    "pasan": 0,
+    "pasan_al_primero": 0
+   }
+  },
+  "integracion": {
+   "qwen2.5-7b": {
+    "ejecuciones": 0,
+    "pasan": 0,
+    "pasan_al_primero": 0
+   },
+   "llama3.1-8b": {
+    "ejecuciones": 0,
+    "pasan": 0,
+    "pasan_al_primero": 0
+   }
+  }
+ },
+ "horas": {
+  "generacion": 0.46,
+  "jueces": 0.03,
+  "espera_cerrojo": 0.05,
+  "reloj": 0.49,
+  "primera": "2026-12-24 15:03",
+  "ultima": "2026-12-24 15:33"
+ },
+ "ejecuciones": [
+  {
+   "id": "07-e9-media",
+   "capitulo": 7,
+   "tipo": "ejercicio",
+   "juez": "banco",
+   "modelo": "qwen2.5-7b",
+   "semilla": 1,
+   "lenguaje": "verilog",
+   "intento_pasa": null,
+   "n_intentos": 4,
+   "compila_1": false,
+   "tipo_1": "sintaxis",
+   "tipo_final": "sintaxis",
+   "tipos": [
+    "sintaxis",
+    "sintaxis",
+    "sintaxis",
+    "sintaxis"
+   ],
+   "seg_gen": [
+    50.8,
+    37.0,
+    54.2,
+    56.2
+   ],
+   "seg_juez": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "espera_cerrojo": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "tokens": [
+    297,
+    319,
+    456,
+    487
+   ],
+   "lineas": [
+    26,
+    28,
+    32,
+    36
+   ],
+   "ip_py_fecha": [],
+   "fin": "2026-12-24 15:03"
+  },
+  {
+   "id": "11a-ip",
+   "capitulo": 11,
+   "tipo": "ip",
+   "juez": "ip-hls",
+   "modelo": "qwen2.5-7b",
+   "semilla": 1,
+   "lenguaje": "hls_ip",
+   "intento_pasa": null,
+   "n_intentos": 4,
+   "compila_1": false,
+   "tipo_1": "ip.yaml rechazado",
+   "tipo_final": "ip.yaml rechazado",
+   "tipos": [
+    "ip.yaml rechazado",
+    "ip.yaml rechazado",
+    "ip.yaml rechazado",
+    "ip.yaml rechazado"
+   ],
+   "seg_gen": [
+    83.8,
+    64.6,
+    74.2,
+    83.2
+   ],
+   "seg_juez": [
+    0.2,
+    0.2,
+    5.9,
+    25.5
+   ],
+   "espera_cerrojo": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tokens": [
+    603,
+    507,
+    557,
+    567
+   ],
+   "lineas": [
+    46,
+    46,
+    49,
+    50
+   ],
+   "ip_py_fecha": [
+    "2026-12-24 15:06"
+   ],
+   "fin": "2026-12-24 15:11"
+  },
+  {
+   "id": "21a-pwm-axil-ip",
+   "capitulo": 21,
+   "tipo": "ip",
+   "juez": "ip-yaml",
+   "modelo": "qwen2.5-7b",
+   "semilla": 1,
+   "lenguaje": "yaml",
+   "intento_pasa": null,
+   "n_intentos": 4,
+   "compila_1": false,
+   "tipo_1": "ip.yaml rechazado",
+   "tipo_final": "ip.yaml rechazado",
+   "tipos": [
+    "ip.yaml rechazado",
+    "ip.yaml rechazado",
+    "ip.yaml rechazado",
+    "ip.yaml rechazado"
+   ],
+   "seg_gen": [
+    135.0,
+    137.8,
+    149.3,
+    179.3
+   ],
+   "seg_juez": [
+    0.3,
+    0.3,
+    0.3,
+    0.3
+   ],
+   "espera_cerrojo": [
+    19.6,
+    19.7,
+    19.7,
+    20.3
+   ],
+   "tokens": [
+    947,
+    951,
+    951,
+    1067
+   ],
+   "lineas": [
+    81,
+    81,
+    81,
+    81
+   ],
+   "ip_py_fecha": [
+    "2026-12-24 15:06"
+   ],
+   "fin": "2026-12-24 15:22"
+  },
+  {
+   "id": "26a-ip",
+   "capitulo": 26,
+   "tipo": "ip",
+   "juez": "ip-envoltorio",
+   "modelo": "qwen2.5-7b",
+   "semilla": 1,
+   "lenguaje": "verilog",
+   "intento_pasa": null,
+   "n_intentos": 4,
+   "compila_1": false,
+   "tipo_1": "sintaxis",
+   "tipo_final": "sintaxis",
+   "tipos": [
+    "sintaxis",
+    "sintaxis",
+    "sintaxis",
+    "sintaxis"
+   ],
+   "seg_gen": [
+    143.3,
+    127.4,
+    134.4,
+    140.5
+   ],
+   "seg_juez": [
+    0.5,
+    0.5,
+    0.5,
+    0.5
+   ],
+   "espera_cerrojo": [
+    20.8,
+    20.2,
+    20.0,
+    26.2
+   ],
+   "tokens": [
+    1101,
+    921,
+    927,
+    929
+   ],
+   "lineas": [
+    148,
+    129,
+    129,
+    129
+   ],
+   "ip_py_fecha": [
+    "2026-12-24 15:06",
+    "2026-12-24 15:27"
+   ],
+   "fin": "2026-12-24 15:33"
+  },
+  {
+   "id": "32-e10-svga",
+   "capitulo": 32,
+   "tipo": "ejercicio",
+   "juez": "parametros",
+   "modelo": "qwen2.5-7b",
+   "semilla": 1,
+   "lenguaje": "parametros",
+   "intento_pasa": 1,
+   "n_intentos": 1,
+   "compila_1": true,
+   "tipo_1": null,
+   "tipo_final": null,
+   "tipos": [
+    null
+   ],
+   "seg_gen": [
+    9.1
+   ],
+   "seg_juez": [
+    64.2
+   ],
+   "espera_cerrojo": [
+    20.1
+   ],
+   "tokens": [
+    78
+   ],
+   "lineas": [
+    2
+   ],
+   "ip_py_fecha": [],
+   "fin": "2026-12-24 15:05"
+  }
+ ]
+}

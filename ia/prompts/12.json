@@ -3,6 +3,37 @@
   "capitulo": 12,
   "id": "12a-carga",
   "prompt": "Escribe en Verilog-2005 el módulo carga #(K=4, W=16, POLY=16'hB400, CICLOS=300) con los puertos de hdl/12a-carga/rtl/carga.v: rst síncrono activo a 1; contador de 32 bits y en = (CICLOS==0) || (cuenta!=CICLOS); K unidades con generate: LFSR de Galois l (semilla i+1, desplaza a la derecha y XOR con POLY si sale un 1), a <= a + (l ^ l de la unidad (i+1)%K), x <= x de la unidad i-1 (0 en la 0) ^ a; todo habilitado por en; firma = x de la unidad K-1; fin = (CICLOS!=0) && (cuenta==CICLOS). Debe pasar tb/test_carga.py, que compara cada ciclo con modelo.py.",
-  "banco": "hdl/12a-carga"
+  "banco": "hdl/12a-carga",
+  "tipo": "nucleo"
+ },
+ {
+  "capitulo": 12,
+  "id": "12a-ip",
+  "tipo": "ip",
+  "prompt": "Escribe hdl/12a-carga/ip.yaml con el formato documentado en la cabecera de herramientas/ip.py (adjunta) y sin tocar el RTL del núcleo. Núcleo carga #(K=16, W=16, CICLOS=65536) de rtl/carga.v: clk, rst síncrono activo alto, firma[W-1:0] y fin (1 = parada con la firma final). IP carga 1.0; K y CICLOS se exponen. Registros: CTRL con EN (rw, reset 0, habilita) e IRQ_EN (rw); ESTADO con FIN (w1c, lo pone fin) y PARADA (ro, de fin); FIRMA (ro). Interrupción irq de ESTADO.FIN habilitada por CTRL.IRQ_EN. Conduits fin y firma. Prueba: K=4, CICLOS=300, un caso de conduits de 320 ciclos contra modelo.Carga y la interrupción. Juez: herramientas/ip.py hdl/12a-carga --banco.",
+  "banco": "hdl/12a-carga",
+  "juez": "ip"
+ },
+ {
+  "capitulo": 12,
+  "id": "12a-integracion",
+  "tipo": "integracion",
+  "prompt": "Escribe en C99 para Linux autoprueba.c, que usa la cabecera generada carga.h de la IP carga de 12a: comprueba el ID con carga_comprueba(), habilita la interrupción (CTRL.IRQ_EN) y arranca la carga (CTRL.EN = 1); espera la interrupción con UIO (read() bloqueante sobre /dev/uio0, y write() de 1 para rearmarla) o, si se le pasa -s, sondeando ESTADO.FIN; lee FIRMA, la compara con la esperada (argumento en hexadecimal), borra FIN escribiendo 1 en ese bit y devuelve 0 si coincide. La cabecera generada (adjunta) define <N>_<REG>_OFS, <N>_<REG>_<CAMPO>_POS y _MSK y las funciones de acceso; no inventes nombres. Debe compilar sin avisos con gcc -std=c99 -Wall -Wextra -Werror -c junto a la cabecera.",
+  "banco": "hdl/12a-carga",
+  "juez": "gcc"
+ },
+ {
+  "capitulo": 12,
+  "id": "12-e9-carga-dsp",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 sintetizable carga_dsp #(K=4, W=16, POLY=16'hB400, CICLOS=300) con los puertos de 12a: clk, rst (síncrono, activo alto), firma[W-1:0] y fin. Como 12a (K unidades con un LFSR de Galois de W bits sembrado con i+1, cadena XOR de salida y parada a los CICLOS ciclos con fin = 1), pero cada unidad acumula en 32 bits a <= a + l * l_vecina (la unidad i+1 módulo K) y la cadena XOR lleva la mitad alta de a. Debe pasar tb/test_carga_dsp.py, con la prueba aleatoria, contra modelo.py (adjuntos).",
+  "banco": "soluciones/12-e9-carga-dsp"
+ },
+ {
+  "capitulo": 12,
+  "id": "12-e10-firma-misr",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 sintetizable carga_misr #(K=4, W=16, POLY=16'hB400, CICLOS=300) con clk, rst (síncrono, activo alto), la salida registrada firma[W-1:0] y fin: 12a con un MISR a la salida, firma <= paso_lfsr(firma) ^ x, con x la salida de la última unidad y paso_lfsr el desplazamiento de Galois con POLY; la firma se congela al parar (fin = 1). Debe pasar tb/test_carga_misr.py contra modelo.py (adjuntos).",
+  "banco": "soluciones/12-e10-firma-misr"
  }
 ]

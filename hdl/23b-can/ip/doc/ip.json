@@ -1,0 +1,485 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "23b-can",
+ "nombre": "can",
+ "titulo": "Nodo CAN 2.0A",
+ "version": "1.0",
+ "id": "0x23B00100",
+ "vlnv": "libro-fpga:libro:can_axi:1.0",
+ "nucleo": "can_nodo",
+ "lenguaje": "verilog",
+ "ancho_direccion": 6,
+ "tamano": 64,
+ "parametros": {
+  "BRP": {
+   "valor": 2,
+   "expone": true,
+   "descripcion": "ciclos de reloj por cuanto (tq)"
+  },
+  "TSEG1": {
+   "valor": 6,
+   "expone": true,
+   "descripcion": "PROP_SEG + PHASE_SEG1, en tq"
+  },
+  "TSEG2": {
+   "valor": 3,
+   "expone": true,
+   "descripcion": "PHASE_SEG2, en tq"
+  },
+  "SJW": {
+   "valor": 2,
+   "expone": true,
+   "descripcion": "salto máximo de resincronización, en tq"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "can_axi",
+  "avalon": "can_avalon",
+  "wb": "can_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 64 bytes, 6 bits de dirección"
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.HECHO o ESTADO.RX o ESTADO.ERR = 1, si CTRL.IRQ_EN = 1"
+   },
+   {
+    "nombre": "can_tx",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "hacia el transceptor (1 recesivo)"
+   },
+   {
+    "nombre": "can_rx",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "desde el transceptor (reposo recesivo)"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 16 palabras, readLatency 1"
+   },
+   {
+    "nombre": "ins_irq_irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.HECHO o ESTADO.RX o ESTADO.ERR = 1, si CTRL.IRQ_EN = 1"
+   },
+   {
+    "nombre": "coe_can_tx",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "hacia el transceptor (1 recesivo)"
+   },
+   {
+    "nombre": "coe_can_rx",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "desde el transceptor (reposo recesivo)"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 16 palabras"
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.HECHO o ESTADO.RX o ESTADO.ERR = 1, si CTRL.IRQ_EN = 1"
+   },
+   {
+    "nombre": "can_tx",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "hacia el transceptor (1 recesivo)"
+   },
+   {
+    "nombre": "can_rx",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "desde el transceptor (reposo recesivo)"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 23B, versión 1.0",
+   "reset": 598737152,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 598737152,
+     "descripcion": "Identificador: 23B, versión 1.0",
+     "reloj": null,
+     "liga": "598737152",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 4,
+   "descripcion": "Control",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "ENVIA",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "pulso",
+     "reset": 0,
+     "descripcion": "1 guarda la trama de TX_* y la envía",
+     "reloj": null,
+     "liga": "tx_pet",
+     "expr": null
+    },
+    {
+     "nombre": "IRQ_EN",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 deja salir HECHO, RX y ERR por irq",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 8,
+   "descripcion": "Estado; los w1c se borran escribiendo 1",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "PEND",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Hay una trama por enviar",
+     "reloj": null,
+     "liga": "tx_pend",
+     "expr": null
+    },
+    {
+     "nombre": "HECHO",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Trama enviada y reconocida",
+     "reloj": null,
+     "liga": "tx_hecho",
+     "expr": null
+    },
+    {
+     "nombre": "PERDIDO",
+     "lsb": 2,
+     "msb": 2,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Arbitraje perdido (se reintenta)",
+     "reloj": null,
+     "liga": "tx_perdido",
+     "expr": null
+    },
+    {
+     "nombre": "RX",
+     "lsb": 3,
+     "msb": 3,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Trama recibida sin error en RX_*",
+     "reloj": null,
+     "liga": "rx_val",
+     "expr": null
+    },
+    {
+     "nombre": "ERR",
+     "lsb": 4,
+     "msb": 4,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Error de relleno, forma, bit, CRC o sin ACK",
+     "reloj": null,
+     "liga": "rx_err",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "TX_ID",
+   "desp": 12,
+   "descripcion": "Identificador de 11 bits",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 10,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "Identificador de 11 bits",
+     "reloj": null,
+     "liga": "tx_id",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "TX_DLC",
+   "desp": 16,
+   "descripcion": "Bytes de datos (0 a 8)",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 3,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "Bytes de datos (0 a 8)",
+     "reloj": null,
+     "liga": "tx_dlc",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "TX_DATOS_ALTO",
+   "desp": 20,
+   "descripcion": "Bytes 0 a 3 (el 0 en 31:24)",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "Bytes 0 a 3 (el 0 en 31:24)",
+     "reloj": null,
+     "liga": "tx_datos[63:32]",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "TX_DATOS_BAJO",
+   "desp": 24,
+   "descripcion": "Bytes 4 a 7",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "Bytes 4 a 7",
+     "reloj": null,
+     "liga": "tx_datos[31:0]",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "RX_ID",
+   "desp": 28,
+   "descripcion": "Identificador de la última trama recibida",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 10,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Identificador de la última trama recibida",
+     "reloj": null,
+     "liga": "rx_id",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "RX_DLC",
+   "desp": 32,
+   "descripcion": "Bytes de la última trama recibida",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 3,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Bytes de la última trama recibida",
+     "reloj": null,
+     "liga": "rx_dlc",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "RX_DATOS_ALTO",
+   "desp": 36,
+   "descripcion": "Bytes 0 a 3 recibidos",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Bytes 0 a 3 recibidos",
+     "reloj": null,
+     "liga": "rx_datos[63:32]",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "RX_DATOS_BAJO",
+   "desp": 40,
+   "descripcion": "Bytes 4 a 7 recibidos",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Bytes 4 a 7 recibidos",
+     "reloj": null,
+     "liga": "rx_datos[31:0]",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [
+  {
+   "nombre": "irq",
+   "fuente": [
+    "ESTADO.HECHO",
+    "ESTADO.RX",
+    "ESTADO.ERR"
+   ],
+   "habilita": "CTRL.IRQ_EN",
+   "puerto": null
+  }
+ ],
+ "flujos": {
+  "entrada": [],
+  "salida": []
+ },
+ "conduits": [
+  {
+   "nombre": "can_tx",
+   "puerto": "can_tx",
+   "dir": "output",
+   "ancho": 1,
+   "descripcion": "hacia el transceptor (1 recesivo)",
+   "reposo": null
+  },
+  {
+   "nombre": "can_rx",
+   "puerto": "can_rx",
+   "dir": "input",
+   "ancho": 1,
+   "descripcion": "desde el transceptor (reposo recesivo)",
+   "reposo": 1
+  }
+ ]
+}

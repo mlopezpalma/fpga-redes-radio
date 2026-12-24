@@ -1,0 +1,70 @@
+# 55a-conv2d como IP: los píxeles de la imagen entran por AXI4-Stream (tuser = primer píxel) y las
+# características de la segunda capa salen por otro flujo, ocho canales por palabra. El núcleo admite un píxel
+# cada 16 ciclos como mucho y no tiene listo: la IP baja tready entre píxel y píxel (intervalo). herramientas/ip.py saca ip/.
+nombre: cnn
+titulo: Extractor convolucional de MNIST
+descripcion: Dos capas conv 3x3 con su máximo 2x2 (1 -> 4 -> 8 canales) en flujo; píxeles y características por AXI4-Stream
+version: "1.0"
+nucleo:
+  modulo: cnn
+  ficheros: [../33a-sobel/rtl/ventana3x3.v, rtl/conv3x3.v, rtl/maxpool2.v, rtl/cnn.v]
+  datos: [rtl/c1_pesos.hex, rtl/c1_req.hex, rtl/c2_pesos.hex, rtl/c2_req.hex]
+  reloj: clk
+  reset: rst
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: IRQ_EN, acceso: rw, reset: 0, descripcion: "1 deja salir CAR y DESB por irq"}
+  - nombre: ESTADO
+    descripcion: Estado; los w1c se borran escribiendo 1
+    campos:
+      - {nombre: CAR, acceso: w1c, pone: val_s, descripcion: "Ha salido una palabra de características"}
+      - {nombre: DESB, acceso: w1c, pone: "@car.desborde", descripcion: "Una palabra no cabía en el FIFO de salida"}
+  - {nombre: OCUPACION, acceso: ro, puerto: "@car.ocupacion", descripcion: "Palabras en el FIFO de salida"}
+flujos:
+  entrada:
+    - {nombre: pix, datos: pix_e, valido: val_e, usuario: sof_e, intervalo: 16}
+  salida:
+    # tdata: el canal k de la segunda capa en el byte k; tuser = primer píxel de la imagen; tlast en la última
+    # de las 5 × 5 palabras de cada imagen de 28 × 28
+    - {nombre: car, datos: pix_s, valido: val_s, usuario: sof_s, ultimo: "@cada 25", fifo: 32}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.CAR, ESTADO.DESB], habilita: CTRL.IRQ_EN}
+prueba:
+  flujo:
+    - nombre: mnist
+      entradas:
+        pix: |
+          import numpy as np
+          d = np.load(str(modelo.AQUI / "tb" / "mnist16.npz"))
+          X = d["x"].astype(np.int64)[:3]
+          R = modelo.carga_red()
+          resultado = [int(v) for img in X for v in img.reshape(-1)]
+          sof = [int(k == 0) for img in X for k in range(img.size)]
+          ref = []
+          for img in X:
+              p2 = modelo.capas(R, img)["p2"].reshape(-1, 8)
+              ref += [(sum(int(c) << (8 * k) for k, c in enumerate(f)), int(n == 0)) for n, f in enumerate(p2)]
+        pix.usuario: sof
+      salidas: {car: ref}
+    - nombre: extremos
+      entradas:
+        pix: |
+          import numpy as np
+          tab = np.array([[255 * ((y // 2 + x // 2) % 2) for x in range(28)] for y in range(28)])
+          X = [np.zeros((28, 28), np.int64), np.full((28, 28), 255), tab]
+          R = modelo.carga_red()
+          resultado = [int(v) for img in X for v in img.reshape(-1)]
+          sof = [int(k == 0) for img in X for k in range(img.size)]
+          ref = []
+          for img in X:
+              p2 = modelo.capas(R, img)["p2"].reshape(-1, 8)
+              ref += [(sum(int(c) << (8 * k) for k, c in enumerate(f)), int(n == 0)) for n, f in enumerate(p2)]
+        pix.usuario: sof
+      salidas: {car: ref}
+  interrupcion:
+    - nombre: irq
+      provoca: {flujo: {pix: "[(100, 1, 0)] + [100] * 783"}}
+      ciclos: 20000
+      espera: 14000            # que salga la imagen entera antes de borrar CAR

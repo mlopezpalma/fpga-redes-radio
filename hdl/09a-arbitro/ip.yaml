@@ -1,0 +1,39 @@
+# 09a-arbitro como IP: las peticiones entran y las concesiones salen como conduits (van a las IP que comparten
+# un recurso); la concesión actual se lee por un registro.
+nombre: arbitro
+titulo: Árbitro de turno rotatorio de 4 peticionarios
+descripcion: Árbitro de turno rotatorio (round robin) de N peticionarios con concesión registrada de un solo bit
+version: "1.0"
+nucleo:
+  modulo: arbitro
+  ficheros: [rtl/arbitro.v]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  N: {valor: 4, descripcion: peticionarios}
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: EN, acceso: rw, reset: 0, descripcion: "1 arbitra; 0 tiene el núcleo en reset (ninguna concesión)"}
+  - nombre: FORMA
+    descripcion: Forma del núcleo
+    campos:
+      - {nombre: N, acceso: const, valor: N, ancho: 8, descripcion: "Peticionarios"}
+  - nombre: ESTADO
+    descripcion: Concesión de este ciclo
+    campos:
+      - {nombre: GNT, acceso: ro, puerto: gnt, descripcion: "Concesión actual (un bit o ninguno)"}
+conduits:
+  - {nombre: req, puerto: req, descripcion: "peticiones de las N IP (nivel)", reposo: 11}
+  - {nombre: gnt, puerto: gnt, descripcion: "concesión a una de las N IP"}
+prueba:
+  conduit:
+    # peticiones fijas 1011: el turno pasa por 0, 1 y 3 y vuelve a 0
+    - nombre: rotatorio
+      arranque: CTRL.EN
+      ciclos: 24
+      salidas: |
+        a = modelo.Arbitro(N)
+        resultado = {"gnt": [a.paso(11) for _ in range(ciclos)]}

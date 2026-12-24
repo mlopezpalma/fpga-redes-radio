@@ -3,6 +3,37 @@
   "capitulo": 55,
   "id": "55a-conv2d",
   "prompt": "Escribe en Verilog-2005 sintetizable conv3x3 #(ANCHO, CI, CO, PI, PO, CAPA) con los puertos de hdl/55a-conv2d/rtl/conv3x3.v. Instancia ventana3x3 de hdl/33a-sobel con BPP = 8*CI. Para cada ventana con dentro, cópiala y haz F = (CI/PI)*(CO/PO) pasos: en cada uno, 9*PI*PO productos de píxel sin signo por peso con signo de 8 bits (ROM c<CAPA>_pesos.hex, paso k = og*CI/PI + ig); acumula con el sesgo en el primer paso; requantiza con m0 y desp de c<CAPA>_req.hex como 51a; ReLU y saturación a 8 bits; saca los CO canales juntos con val_s y sof_s en la primera salida. Debe pasar tb/test_cnn.py contra modelo.py con el top cnn.v.",
-  "banco": "hdl/55a-conv2d"
+  "banco": "hdl/55a-conv2d",
+  "tipo": "nucleo"
+ },
+ {
+  "capitulo": 55,
+  "id": "55a-conv2d-ip",
+  "tipo": "ip",
+  "juez": "ip",
+  "banco": "hdl/55a-conv2d",
+  "prompt": "Escribe el ip.yaml del extractor cnn (reloj clk, reset rst): entradas val_e, sof_e (primer píxel de la imagen) y pix_e[7:0]; salidas val_s, sof_s y pix_s[63:0] (los 8 canales de la salida de la segunda capa, un byte cada uno), sin contrapresión; las salidas c1_*, p1_* y c2_* (capas intermedias) no se usan. El núcleo admite como mucho un píxel cada 16 ciclos y no tiene listo: el flujo de entrada s_axis_pix (tdata = pix_e, tuser = sof_e) tiene que bajar tready 15 ciclos tras cada píxel aceptado. Salida m_axis_car con tdata = pix_s, tuser = sof_s, tlast generado cada 25 palabras (las 5 × 5 de una imagen de 28 × 28) y un FIFO de 32. sof_s es de nivel (se mantiene hasta el siguiente val_s): no sirve como fuente de un w1c. ESTADO: CAR (w1c, val_s) y DESB (w1c); irq = (CAR o DESB) y CTRL.IRQ_EN. Formato de ip.yaml (herramientas/ip.py): nombre, titulo, version, nucleo {modulo, ficheros, datos, reloj, reset}, parametros, registros (acceso rw, ro, w1c, const o pulso, cada campo ligado a un puerto del núcleo, a @<flujo>.ocupacion o a @<flujo>.desborde; los desplazamientos los pone el generador y el ID va en 0x00), flujos de entrada y salida (datos: un puerto o una lista de puertos, el primero en los bits bajos; valido; listo, o sin listo y con fifo; ultimo; usuario), interrupciones {fuente, habilita}, conduits y prueba (estímulos y referencia de modelo.py). Juez: herramientas/ip.py hdl/55a-conv2d --banco (registros, flujos e interrupción por AXI4-Lite + AXI4-Stream, Avalon y Wishbone, contra modelo.py)."
+ },
+ {
+  "capitulo": 55,
+  "id": "55a-conv2d-integracion",
+  "tipo": "integracion",
+  "juez": "vivado",
+  "banco": "hdl/55a-conv2d",
+  "prompt": "Escribe el Tcl de Vivado 2024.2 que crea el diseño de bloques de la Kria KV260 (parte xck26-sfvc784-2LV-c, board_part xilinx.com:kv260_som:part0:1.4), empezando por set_param general.maxThreads 4: zynq_ultra_ps_e con el preset de la placa, M_AXI_HPM0_FPD de 32 bits, pl_clk0 a 100 MHz y pl_ps_irq0; proc_sys_reset; smartconnect entre el PS y los esclavos AXI4-Lite; la IP libro-fpga:libro:cnn_axi:1.0 (s_axis_pix de 8 bits con tuser = inicio de imagen; m_axis_car de 64 bits con tuser) y un axi_dma sin Scatter Gather: MM2S de 8 bits al s_axis_pix y S2MM de 64 bits desde m_axis_car; como el DMA no lleva tuser, un axis_subset_converter pone tuser = 1 en la primera palabra de cada transferencia del MM2S, y la salida ya lleva tlast cada 25 palabras (5 × 5 píxeles de características por imagen de 28 × 28); M_AXI_MM2S y M_AXI_S2MM al S_AXI_HP0_FPD; las interrupciones por un xlconcat a pl_ps_irq0. assign_bd_address y validate_bd_design sin errores ni avisos críticos. Juez: herramientas/ip_vivado.py (validate_bd_design) con la IP ya empaquetada en el repositorio de IP."
+ },
+ {
+  "capitulo": 55,
+  "id": "55-e9-conv-rapida",
+  "tipo": "ejercicio",
+  "banco": "soluciones/55-e9-conv-rapida",
+  "prompt": "Escribe en Verilog-2005 el módulo cnn_rapida: el extractor cnn de 55a (mismos puertos: clk, rst, val_e, sof_e, pix_e[7:0]; c1_val, p1_val, c2_val, val_s, sof_s; c1_pix[31:0], p1_pix[31:0], c2_pix[63:0], pix_s[63:0]) con la segunda convolución desenrollada a PI = PO = 2 (F = 8 pasos por ventana en vez de 32), para admitir un píxel cada 4 ciclos. Usa conv3x3 y maxpool2 de 55a y ventana3x3 de 33a; genera las tablas de conv2 con modelo.py para la nueva disposición. Cada capa se compara bit a bit con el modelo. Reset síncrono rst activo a nivel alto. No uses SystemVerilog. Juez: el banco cocotb de soluciones/55-e9-conv-rapida contra su modelo.py."
+ },
+ {
+  "capitulo": 55,
+  "id": "55-e10-media2",
+  "tipo": "ejercicio",
+  "banco": "soluciones/55-e10-media2",
+  "prompt": "Escribe en Verilog-2005 el módulo media2 #(ANCHO=26, C=4) con la interfaz de maxpool2 de 55a: entradas clk, rst, val_e, sof_e (primer píxel de la imagen) y pix_e[8*C-1:0] (C canales de 8 bits sin signo, en orden de barrido); salidas registradas val_s, sof_s y pix_s[8*C-1:0], que dan, por cada bloque de 2×2 con paso 2, (a + b + c + d + 2) >> 2 en cada canal. Una memoria de media línea guarda la suma horizontal de la línea par; con líneas o columnas impares, la última fila o columna se descarta. Reset síncrono rst activo a nivel alto. No uses SystemVerilog. Juez: el banco cocotb de soluciones/55-e10-media2 contra su modelo.py."
  }
 ]

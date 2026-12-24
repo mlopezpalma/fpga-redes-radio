@@ -1,0 +1,292 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "45a-am",
+ "nombre": "am_envolvente",
+ "titulo": "Detector de envolvente AM",
+ "version": "1.0",
+ "id": "0x45A00100",
+ "vlnv": "libro-fpga:libro:am_envolvente_axi:1.0",
+ "nucleo": "am_envolvente",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {
+  "W": {
+   "valor": 16,
+   "expone": false,
+   "descripcion": "bits de I y Q"
+  },
+  "K": {
+   "valor": 10,
+   "expone": false,
+   "descripcion": "polo del bloqueador: 1 − 2^-K"
+  },
+  "F": {
+   "valor": 8,
+   "expone": false,
+   "descripcion": "bits fraccionarios del bloqueador"
+  },
+  "BS": {
+   "valor": 1,
+   "expone": false,
+   "descripcion": "β = 2^-BS"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "am_envolvente_axi",
+  "avalon": "am_envolvente_avalon",
+  "wb": "am_envolvente_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "s_axis_iq",
+    "tipo": "AXI4-Stream",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "datos que entran en am_envolvente.i_ent+q_ent (32 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "m_axis_a",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 40,
+    "descripcion": "datos de am_envolvente.audio+env_sal (36 bits); FIFO de 16 palabras y crédito sobre iq",
+    "tlast": false,
+    "reloj": null
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "asi_iq",
+    "tipo": "Avalon-ST",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "datos que entran en am_envolvente.i_ent+q_ent (32 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "aso_a",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 40,
+    "descripcion": "datos de am_envolvente.audio+env_sal (36 bits); FIFO de 16 palabras y crédito sobre iq",
+    "tlast": false,
+    "reloj": null
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "sink_iq",
+    "tipo": "flujo LiteX",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "datos que entran en am_envolvente.i_ent+q_ent (32 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "source_a",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 40,
+    "descripcion": "datos de am_envolvente.audio+env_sal (36 bits); FIFO de 16 palabras y crédito sobre iq",
+    "tlast": false,
+    "reloj": null
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 45A, versión 1.0",
+   "reset": 1168113920,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 1168113920,
+     "descripcion": "Identificador: 45A, versión 1.0",
+     "reloj": null,
+     "liga": "1168113920",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 4,
+   "descripcion": "Estado del flujo de salida",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "OCUPACION",
+     "lsb": 0,
+     "msb": 4,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Muestras en el FIFO de salida",
+     "reloj": null,
+     "liga": "@a.ocupacion",
+     "expr": null
+    },
+    {
+     "nombre": "DESB",
+     "lsb": 8,
+     "msb": 8,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Una muestra no cabía en el FIFO; escribir 1 borra",
+     "reloj": null,
+     "liga": "@a.desborde",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [],
+ "flujos": {
+  "entrada": [
+   {
+    "nombre": "iq",
+    "partes": [
+     "i_ent",
+     "q_ent"
+    ],
+    "valido": "val_ent",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 32,
+    "ancho_e": "32",
+    "dw": 32,
+    "dw_e": "32",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null
+   }
+  ],
+  "salida": [
+   {
+    "nombre": "a",
+    "partes": [
+     "audio",
+     "env_sal"
+    ],
+    "valido": "val_sal",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 36,
+    "ancho_e": "36",
+    "dw": 40,
+    "dw_e": "40",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": 16,
+    "credito": "iq",
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   }
+  ]
+ },
+ "conduits": []
+}

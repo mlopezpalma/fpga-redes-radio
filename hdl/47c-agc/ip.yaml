@@ -1,0 +1,39 @@
+# 47c-agc como IP: la muestra entra y sale como conduit (una por ciclo, sin valid: va entre el ADC o el DDC y el
+# demodulador); la ganancia se lee por registro y sale también como conduit (medida de nivel).
+nombre: agc
+titulo: Control automático de ganancia
+descripcion: AGC de un multiplicador con acumulador sin truncamiento; ganancia de 16 bits (2^8 = 1) y objetivo de |y| = 512
+version: "1.0"
+nucleo:
+  modulo: agc
+  ficheros: [rtl/agc.v]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  W: {valor: 12, descripcion: bits de la entrada y de la salida}
+  GW: {valor: 16, descripcion: bits de la ganancia}
+  GF: {valor: 8, descripcion: "fracción de g: 2^GF es ganancia 1"}
+  S: {valor: 6, descripcion: fracción extra del acumulador}
+  REF: {valor: 512, descripcion: "objetivo de la media de |y|"}
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: EN, acceso: rw, reset: 0, descripcion: "1 regula; 0 tiene el núcleo en reset (ganancia inicial)"}
+  - {nombre: GAN, acceso: ro, puerto: gan, descripcion: "Ganancia actual (2^GF = 1)"}
+conduits:
+  - {nombre: ent, puerto: ent, descripcion: "muestra de entrada con signo, una por ciclo", reposo: 300}
+  - {nombre: sal, puerto: sal, descripcion: "muestra de salida con signo, saturada"}
+  - {nombre: nivel, puerto: gan, descripcion: "ganancia actual, para un medidor de nivel"}
+prueba:
+  # el banco solo da a un conduit de entrada su valor de reposo: con una continua de 300 LSB la ganancia baja de
+  # su valor inicial hasta REF/300 y el lazo se ve entero, ciclo a ciclo
+  conduit:
+    - nombre: continua
+      arranque: CTRL.EN
+      ciclos: 3000
+      salidas: |
+        K = 0
+        sal, gan = modelo.ejecuta([300] * (ciclos + K))
+        resultado = {'sal': [int(v) & 0xFFF for v in sal[K:]], 'nivel': [int(v) for v in gan[K:]]}

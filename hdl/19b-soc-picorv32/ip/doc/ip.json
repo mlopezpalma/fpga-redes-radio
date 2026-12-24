@@ -1,0 +1,302 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "19b-soc-picorv32",
+ "nombre": "soc",
+ "titulo": "SoC PicoRV32 con acelerador",
+ "version": "1.0",
+ "id": "0x19B00100",
+ "vlnv": "libro-fpga:libro:soc_axi:1.0",
+ "nucleo": "soc",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {},
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "soc_axi",
+  "avalon": "soc_avalon",
+  "wb": "soc_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "m_axis_salida",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 32,
+    "descripcion": "datos de soc.salida (32 bits); FIFO de 16 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.DATO o ESTADO.TRAP o ESTADO.DESB = 1, si CTRL.IRQ_EN = 1"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "aso_salida",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 32,
+    "descripcion": "datos de soc.salida (32 bits); FIFO de 16 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "ins_irq_irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.DATO o ESTADO.TRAP o ESTADO.DESB = 1, si CTRL.IRQ_EN = 1"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "source_salida",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 32,
+    "descripcion": "datos de soc.salida (32 bits); FIFO de 16 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.DATO o ESTADO.TRAP o ESTADO.DESB = 1, si CTRL.IRQ_EN = 1"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 19B, versión 1.0",
+   "reset": 430964992,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 430964992,
+     "descripcion": "Identificador: 19B, versión 1.0",
+     "reloj": null,
+     "liga": "430964992",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 4,
+   "descripcion": "Control",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "EN",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 suelta el reset del SoC; 0 lo para",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    },
+    {
+     "nombre": "IRQ_EN",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 deja salir DATO, TRAP y DESB por irq",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 8,
+   "descripcion": "Estado; los w1c se borran escribiendo 1",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "DATO",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "El programa ha escrito un resultado",
+     "reloj": null,
+     "liga": "salida_val",
+     "expr": null
+    },
+    {
+     "nombre": "TRAP",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "La CPU se ha parado por un error",
+     "reloj": null,
+     "liga": "trap",
+     "expr": null
+    },
+    {
+     "nombre": "DESB",
+     "lsb": 2,
+     "msb": 2,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Un resultado no cabía en el FIFO",
+     "reloj": null,
+     "liga": "@salida.desborde",
+     "expr": null
+    },
+    {
+     "nombre": "OCUPACION",
+     "lsb": 8,
+     "msb": 12,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Resultados en el FIFO",
+     "reloj": null,
+     "liga": "@salida.ocupacion",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": "CTRL.EN",
+ "interrupciones": [
+  {
+   "nombre": "irq",
+   "fuente": [
+    "ESTADO.DATO",
+    "ESTADO.TRAP",
+    "ESTADO.DESB"
+   ],
+   "habilita": "CTRL.IRQ_EN",
+   "puerto": null
+  }
+ ],
+ "flujos": {
+  "entrada": [],
+  "salida": [
+   {
+    "nombre": "salida",
+    "partes": [
+     "salida"
+    ],
+    "valido": "salida_val",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 32,
+    "ancho_e": "32",
+    "dw": 32,
+    "dw_e": "32",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": 16,
+    "credito": null,
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   }
+  ]
+ },
+ "conduits": []
+}

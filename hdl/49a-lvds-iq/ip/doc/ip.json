@@ -1,0 +1,429 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "49a-lvds-iq",
+ "nombre": "lvds_iq",
+ "titulo": "Desentramado LVDS del AD9361",
+ "version": "1.0",
+ "id": "0x49A00100",
+ "vlnv": "libro-fpga:libro:lvds_iq_axi:1.0",
+ "nucleo": "lvds_iq",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {},
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "lvds_iq_axi",
+  "avalon": "lvds_iq_avalon",
+  "wb": "lvds_iq_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "m_axis_iq",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 48,
+    "descripcion": "datos de lvds_iq.i0+q0+i1+q1 (48 bits); FIFO de 16 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.ERR o ESTADO.DESB = 1, si CTRL.IRQ_EN = 1"
+   },
+   {
+    "nombre": "d_r",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 6,
+    "descripcion": "palabra de 6 bits del flanco de subida (IDDR)"
+   },
+   {
+    "nombre": "d_f",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 6,
+    "descripcion": "palabra de 6 bits del flanco de bajada (IDDR)"
+   },
+   {
+    "nombre": "fr_r",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "RX_FRAME en el flanco de subida"
+   },
+   {
+    "nombre": "fr_f",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "RX_FRAME en el flanco de bajada"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "aso_iq",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 48,
+    "descripcion": "datos de lvds_iq.i0+q0+i1+q1 (48 bits); FIFO de 16 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "ins_irq_irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.ERR o ESTADO.DESB = 1, si CTRL.IRQ_EN = 1"
+   },
+   {
+    "nombre": "coe_d_r",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 6,
+    "descripcion": "palabra de 6 bits del flanco de subida (IDDR)"
+   },
+   {
+    "nombre": "coe_d_f",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 6,
+    "descripcion": "palabra de 6 bits del flanco de bajada (IDDR)"
+   },
+   {
+    "nombre": "coe_fr_r",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "RX_FRAME en el flanco de subida"
+   },
+   {
+    "nombre": "coe_fr_f",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "RX_FRAME en el flanco de bajada"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "source_iq",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 48,
+    "descripcion": "datos de lvds_iq.i0+q0+i1+q1 (48 bits); FIFO de 16 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.ERR o ESTADO.DESB = 1, si CTRL.IRQ_EN = 1"
+   },
+   {
+    "nombre": "d_r",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 6,
+    "descripcion": "palabra de 6 bits del flanco de subida (IDDR)"
+   },
+   {
+    "nombre": "d_f",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 6,
+    "descripcion": "palabra de 6 bits del flanco de bajada (IDDR)"
+   },
+   {
+    "nombre": "fr_r",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "RX_FRAME en el flanco de subida"
+   },
+   {
+    "nombre": "fr_f",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "RX_FRAME en el flanco de bajada"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 49A, versión 1.0",
+   "reset": 1235222784,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 1235222784,
+     "descripcion": "Identificador: 49A, versión 1.0",
+     "reloj": null,
+     "liga": "1235222784",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 4,
+   "descripcion": "Control",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "MODO2R",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "0: 1R1T (un canal); 1: 2R2T (dos canales)",
+     "reloj": null,
+     "liga": "modo2r",
+     "expr": null
+    },
+    {
+     "nombre": "IRQ_EN",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 deja salir ERR y DESB por irq",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 8,
+   "descripcion": "Estado; los w1c se borran escribiendo 1",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "ENG",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Enganchado a la trama",
+     "reloj": null,
+     "liga": "eng",
+     "expr": null
+    },
+    {
+     "nombre": "ERR",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Una trama fuera de su sitio estando enganchado",
+     "reloj": null,
+     "liga": "err",
+     "expr": null
+    },
+    {
+     "nombre": "DESB",
+     "lsb": 2,
+     "msb": 2,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Una muestra no cabía en el FIFO de salida",
+     "reloj": null,
+     "liga": "@iq.desborde",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "OCUPACION",
+   "desp": 12,
+   "descripcion": "Muestras en el FIFO de salida",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 4,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Muestras en el FIFO de salida",
+     "reloj": null,
+     "liga": "@iq.ocupacion",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [
+  {
+   "nombre": "irq",
+   "fuente": [
+    "ESTADO.ERR",
+    "ESTADO.DESB"
+   ],
+   "habilita": "CTRL.IRQ_EN",
+   "puerto": null
+  }
+ ],
+ "flujos": {
+  "entrada": [],
+  "salida": [
+   {
+    "nombre": "iq",
+    "partes": [
+     "i0",
+     "q0",
+     "i1",
+     "q1"
+    ],
+    "valido": "val",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 48,
+    "ancho_e": "48",
+    "dw": 48,
+    "dw_e": "48",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": 16,
+    "credito": null,
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   }
+  ]
+ },
+ "conduits": [
+  {
+   "nombre": "d_r",
+   "puerto": "d_r",
+   "dir": "input",
+   "ancho": 6,
+   "descripcion": "palabra de 6 bits del flanco de subida (IDDR)",
+   "reposo": null
+  },
+  {
+   "nombre": "d_f",
+   "puerto": "d_f",
+   "dir": "input",
+   "ancho": 6,
+   "descripcion": "palabra de 6 bits del flanco de bajada (IDDR)",
+   "reposo": null
+  },
+  {
+   "nombre": "fr_r",
+   "puerto": "fr_r",
+   "dir": "input",
+   "ancho": 1,
+   "descripcion": "RX_FRAME en el flanco de subida",
+   "reposo": null
+  },
+  {
+   "nombre": "fr_f",
+   "puerto": "fr_f",
+   "dir": "input",
+   "ancho": 1,
+   "descripcion": "RX_FRAME en el flanco de bajada",
+   "reposo": null
+  }
+ ]
+}

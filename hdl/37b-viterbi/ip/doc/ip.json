@@ -1,0 +1,333 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "37b-viterbi",
+ "nombre": "viterbi",
+ "titulo": "Decodificador de Viterbi K = 7",
+ "version": "1.0",
+ "id": "0x37B00100",
+ "vlnv": "libro-fpga:libro:viterbi_axi:1.0",
+ "nucleo": "viterbi",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {
+  "K": {
+   "valor": 7,
+   "expone": false,
+   "descripcion": "longitud de restricción"
+  },
+  "Q": {
+   "valor": 3,
+   "expone": false,
+   "descripcion": "bits del símbolo blando"
+  },
+  "W": {
+   "valor": 9,
+   "expone": false,
+   "descripcion": "bits de las métricas"
+  },
+  "A": {
+   "valor": 9,
+   "expone": false,
+   "descripcion": "la trama cabe en 2^A pasos"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "viterbi_axi",
+  "avalon": "viterbi_avalon",
+  "wb": "viterbi_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "s_axis_sim",
+    "tipo": "AXI4-Stream",
+    "modo": "esclavo",
+    "ancho": 8,
+    "descripcion": "datos que entran en viterbi.r0+r1 (6 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "m_axis_bits",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de viterbi.bit_sal+pos_sal (10 bits); FIFO de 512 palabras",
+    "tlast": false,
+    "reloj": null
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "asi_sim",
+    "tipo": "Avalon-ST",
+    "modo": "esclavo",
+    "ancho": 8,
+    "descripcion": "datos que entran en viterbi.r0+r1 (6 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "aso_bits",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de viterbi.bit_sal+pos_sal (10 bits); FIFO de 512 palabras",
+    "tlast": false,
+    "reloj": null
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "sink_sim",
+    "tipo": "flujo LiteX",
+    "modo": "esclavo",
+    "ancho": 8,
+    "descripcion": "datos que entran en viterbi.r0+r1 (6 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "source_bits",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de viterbi.bit_sal+pos_sal (10 bits); FIFO de 512 palabras",
+    "tlast": false,
+    "reloj": null
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 37B, versión 1.0",
+   "reset": 934281472,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 934281472,
+     "descripcion": "Identificador: 37B, versión 1.0",
+     "reloj": null,
+     "liga": "934281472",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 4,
+   "descripcion": "Comienzo y fin de trama",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "INICIO",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "pulso",
+     "reset": 0,
+     "descripcion": "Escribir 1 empieza una trama (con el flujo parado)",
+     "reloj": null,
+     "liga": "inicio",
+     "expr": null
+    },
+    {
+     "nombre": "FIN",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "pulso",
+     "reset": 0,
+     "descripcion": "Escribir 1 tras el último símbolo empieza el rastreo",
+     "reloj": null,
+     "liga": "fin",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 8,
+   "descripcion": "Estado",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "OCUPADO",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "1 mientras rastrea",
+     "reloj": null,
+     "liga": "ocupado",
+     "expr": null
+    },
+    {
+     "nombre": "DESB",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Un bit no cabía en el FIFO; escribir 1 borra",
+     "reloj": null,
+     "liga": "@bits.desborde",
+     "expr": null
+    },
+    {
+     "nombre": "OCUPACION",
+     "lsb": 8,
+     "msb": 17,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Bits en el FIFO de salida",
+     "reloj": null,
+     "liga": "@bits.ocupacion",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [],
+ "flujos": {
+  "entrada": [
+   {
+    "nombre": "sim",
+    "partes": [
+     "r0",
+     "r1"
+    ],
+    "valido": "val_ent",
+    "listo": "~inicio & ~fin",
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 6,
+    "ancho_e": "6",
+    "dw": 8,
+    "dw_e": "8",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null
+   }
+  ],
+  "salida": [
+   {
+    "nombre": "bits",
+    "partes": [
+     "bit_sal",
+     "pos_sal"
+    ],
+    "valido": "val_sal",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 10,
+    "ancho_e": "10",
+    "dw": 16,
+    "dw_e": "16",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": 512,
+    "credito": null,
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   }
+  ]
+ },
+ "conduits": []
+}

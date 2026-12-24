@@ -1,0 +1,690 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "24a-sdram",
+ "nombre": "sdram",
+ "titulo": "Controlador de SDRAM SDR de 32 bits",
+ "version": "1.0",
+ "id": "0x24A00100",
+ "vlnv": "libro-fpga:libro:sdram_axi:1.0",
+ "nucleo": "sdram_ctrl",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {
+  "DW": {
+   "valor": 32,
+   "expone": false,
+   "descripcion": "bits del dato"
+  },
+  "BW": {
+   "valor": 2,
+   "expone": false,
+   "descripcion": "bits de banco"
+  },
+  "RW": {
+   "valor": 11,
+   "expone": false,
+   "descripcion": "bits de fila"
+  },
+  "CW": {
+   "valor": 8,
+   "expone": false,
+   "descripcion": "bits de columna"
+  },
+  "AW": {
+   "valor": 11,
+   "expone": false,
+   "descripcion": "bits de sd_a"
+  },
+  "CL": {
+   "valor": 2,
+   "expone": true,
+   "descripcion": "latencia de CAS en ciclos"
+  },
+  "TRCD": {
+   "valor": 2,
+   "expone": true,
+   "descripcion": ""
+  },
+  "TRP": {
+   "valor": 2,
+   "expone": true,
+   "descripcion": ""
+  },
+  "TRAS": {
+   "valor": 5,
+   "expone": true,
+   "descripcion": ""
+  },
+  "TRC": {
+   "valor": 6,
+   "expone": true,
+   "descripcion": ""
+  },
+  "TRRD": {
+   "valor": 2,
+   "expone": true,
+   "descripcion": ""
+  },
+  "TWR": {
+   "valor": 2,
+   "expone": true,
+   "descripcion": ""
+  },
+  "TRFC": {
+   "valor": 6,
+   "expone": true,
+   "descripcion": ""
+  },
+  "TMRD": {
+   "valor": 2,
+   "expone": true,
+   "descripcion": ""
+  },
+  "TREFI": {
+   "valor": 1560,
+   "expone": true,
+   "descripcion": "ciclos entre refrescos"
+  },
+  "TINIT": {
+   "valor": 20000,
+   "expone": true,
+   "descripcion": "ciclos de espera antes de inicializar"
+  },
+  "ABIERTA": {
+   "valor": 1,
+   "expone": true,
+   "descripcion": "1 fila abierta, 0 autoprecarga"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "sdram_axi",
+  "avalon": "sdram_avalon",
+  "wb": "sdram_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "s_axis_pet",
+    "tipo": "AXI4-Stream",
+    "modo": "esclavo",
+    "ancho": 64,
+    "descripcion": "datos que entran en sdram_ctrl.pet_dato+pet_dir+pet_mas+pet_esc (58 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "m_axis_lec",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 32,
+    "descripcion": "datos de sdram_ctrl.lec_dato (32 bits); FIFO de 64 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.DESB = 1"
+   },
+   {
+    "nombre": "sd_cs_n",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "CS#"
+   },
+   {
+    "nombre": "sd_ras_n",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "RAS#"
+   },
+   {
+    "nombre": "sd_cas_n",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "CAS#"
+   },
+   {
+    "nombre": "sd_we_n",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "WE#"
+   },
+   {
+    "nombre": "sd_ba",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 2,
+    "descripcion": "banco"
+   },
+   {
+    "nombre": "sd_a",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 11,
+    "descripcion": "dirección (fila o columna)"
+   },
+   {
+    "nombre": "sd_dqm",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 4,
+    "descripcion": "máscara de bytes"
+   },
+   {
+    "nombre": "sd_dq_o",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 32,
+    "descripcion": "dato hacia la SDRAM"
+   },
+   {
+    "nombre": "sd_dq_oe",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "1: la FPGA conduce DQ (búfer triestado fuera)"
+   },
+   {
+    "nombre": "sd_dq_i",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 32,
+    "descripcion": "dato desde la SDRAM"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "asi_pet",
+    "tipo": "Avalon-ST",
+    "modo": "esclavo",
+    "ancho": 64,
+    "descripcion": "datos que entran en sdram_ctrl.pet_dato+pet_dir+pet_mas+pet_esc (58 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "aso_lec",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 32,
+    "descripcion": "datos de sdram_ctrl.lec_dato (32 bits); FIFO de 64 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "ins_irq_irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.DESB = 1"
+   },
+   {
+    "nombre": "coe_sd_cs_n",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "CS#"
+   },
+   {
+    "nombre": "coe_sd_ras_n",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "RAS#"
+   },
+   {
+    "nombre": "coe_sd_cas_n",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "CAS#"
+   },
+   {
+    "nombre": "coe_sd_we_n",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "WE#"
+   },
+   {
+    "nombre": "coe_sd_ba",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 2,
+    "descripcion": "banco"
+   },
+   {
+    "nombre": "coe_sd_a",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 11,
+    "descripcion": "dirección (fila o columna)"
+   },
+   {
+    "nombre": "coe_sd_dqm",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 4,
+    "descripcion": "máscara de bytes"
+   },
+   {
+    "nombre": "coe_sd_dq_o",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 32,
+    "descripcion": "dato hacia la SDRAM"
+   },
+   {
+    "nombre": "coe_sd_dq_oe",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "1: la FPGA conduce DQ (búfer triestado fuera)"
+   },
+   {
+    "nombre": "coe_sd_dq_i",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 32,
+    "descripcion": "dato desde la SDRAM"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "sink_pet",
+    "tipo": "flujo LiteX",
+    "modo": "esclavo",
+    "ancho": 64,
+    "descripcion": "datos que entran en sdram_ctrl.pet_dato+pet_dir+pet_mas+pet_esc (58 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "source_lec",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 32,
+    "descripcion": "datos de sdram_ctrl.lec_dato (32 bits); FIFO de 64 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.DESB = 1"
+   },
+   {
+    "nombre": "sd_cs_n",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "CS#"
+   },
+   {
+    "nombre": "sd_ras_n",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "RAS#"
+   },
+   {
+    "nombre": "sd_cas_n",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "CAS#"
+   },
+   {
+    "nombre": "sd_we_n",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "WE#"
+   },
+   {
+    "nombre": "sd_ba",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 2,
+    "descripcion": "banco"
+   },
+   {
+    "nombre": "sd_a",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 11,
+    "descripcion": "dirección (fila o columna)"
+   },
+   {
+    "nombre": "sd_dqm",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 4,
+    "descripcion": "máscara de bytes"
+   },
+   {
+    "nombre": "sd_dq_o",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 32,
+    "descripcion": "dato hacia la SDRAM"
+   },
+   {
+    "nombre": "sd_dq_oe",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "1: la FPGA conduce DQ (búfer triestado fuera)"
+   },
+   {
+    "nombre": "sd_dq_i",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 32,
+    "descripcion": "dato desde la SDRAM"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 24A, versión 1.0",
+   "reset": 614465792,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 614465792,
+     "descripcion": "Identificador: 24A, versión 1.0",
+     "reloj": null,
+     "liga": "614465792",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 4,
+   "descripcion": "Estado",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "INICIADA",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "La SDRAM está inicializada",
+     "reloj": null,
+     "liga": "iniciada",
+     "expr": null
+    },
+    {
+     "nombre": "DESB",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Una lectura no cabía en el FIFO",
+     "reloj": null,
+     "liga": "@lec.desborde",
+     "expr": null
+    },
+    {
+     "nombre": "OCUPACION",
+     "lsb": 8,
+     "msb": 14,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Lecturas en el FIFO",
+     "reloj": null,
+     "liga": "@lec.ocupacion",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [
+  {
+   "nombre": "irq",
+   "fuente": [
+    "ESTADO.DESB"
+   ],
+   "habilita": null,
+   "puerto": null
+  }
+ ],
+ "flujos": {
+  "entrada": [
+   {
+    "nombre": "pet",
+    "partes": [
+     "pet_dato",
+     "pet_dir",
+     "pet_mas",
+     "pet_esc"
+    ],
+    "valido": "pet_val",
+    "listo": "pet_listo",
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 58,
+    "ancho_e": "58",
+    "dw": 64,
+    "dw_e": "64",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null
+   }
+  ],
+  "salida": [
+   {
+    "nombre": "lec",
+    "partes": [
+     "lec_dato"
+    ],
+    "valido": "lec_val",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 32,
+    "ancho_e": "32",
+    "dw": 32,
+    "dw_e": "32",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": 64,
+    "credito": null,
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   }
+  ]
+ },
+ "conduits": [
+  {
+   "nombre": "sd_cs_n",
+   "puerto": "sd_cs_n",
+   "dir": "output",
+   "ancho": 1,
+   "descripcion": "CS#",
+   "reposo": null
+  },
+  {
+   "nombre": "sd_ras_n",
+   "puerto": "sd_ras_n",
+   "dir": "output",
+   "ancho": 1,
+   "descripcion": "RAS#",
+   "reposo": null
+  },
+  {
+   "nombre": "sd_cas_n",
+   "puerto": "sd_cas_n",
+   "dir": "output",
+   "ancho": 1,
+   "descripcion": "CAS#",
+   "reposo": null
+  },
+  {
+   "nombre": "sd_we_n",
+   "puerto": "sd_we_n",
+   "dir": "output",
+   "ancho": 1,
+   "descripcion": "WE#",
+   "reposo": null
+  },
+  {
+   "nombre": "sd_ba",
+   "puerto": "sd_ba",
+   "dir": "output",
+   "ancho": 2,
+   "descripcion": "banco",
+   "reposo": null
+  },
+  {
+   "nombre": "sd_a",
+   "puerto": "sd_a",
+   "dir": "output",
+   "ancho": 11,
+   "descripcion": "dirección (fila o columna)",
+   "reposo": null
+  },
+  {
+   "nombre": "sd_dqm",
+   "puerto": "sd_dqm",
+   "dir": "output",
+   "ancho": 4,
+   "descripcion": "máscara de bytes",
+   "reposo": null
+  },
+  {
+   "nombre": "sd_dq_o",
+   "puerto": "sd_dq_o",
+   "dir": "output",
+   "ancho": 32,
+   "descripcion": "dato hacia la SDRAM",
+   "reposo": null
+  },
+  {
+   "nombre": "sd_dq_oe",
+   "puerto": "sd_dq_oe",
+   "dir": "output",
+   "ancho": 1,
+   "descripcion": "1: la FPGA conduce DQ (búfer triestado fuera)",
+   "reposo": null
+  },
+  {
+   "nombre": "sd_dq_i",
+   "puerto": "sd_dq_i",
+   "dir": "input",
+   "ancho": 32,
+   "descripcion": "dato desde la SDRAM",
+   "reposo": 0
+  }
+ ]
+}

@@ -3,6 +3,37 @@
   "capitulo": 40,
   "id": "40b-kalman",
   "prompt": "Escribe en Verilog-2005 sintetizable el módulo kalman con los parámetros y puertos de hdl/40b-kalman/rtl/kalman.v: filtro de Kalman de dos estados (ángulo y sesgo del giróscopo) con el ángulo en pasos del giróscopo (θ⁻ = θ + w − b); θ y b con 16 bits fraccionarios en 48 bits; P00, P01, P11 en 48 bits con 16 fraccionarios; predicción P00⁻ = P00 − 2·P01 + P11 + Q00, P01⁻ = P01 − P11, P11⁻ = P11 + Q11; K0 = P00⁻/S en Q0.24 y K1 = P01⁻/S con 24 bits de magnitud y 28 fraccionarios (saturada), por división con resto de un bit por ciclo; un único multiplicador registrado de 25 × 48 bits compartido por una máquina de estados; cada producto se redondea sumando medio LSB antes del desplazamiento aritmético; anomalía si y no cabe en 25 bits o y²·2^16 > GAMMA·S, y entonces no se corrige salvo tras NREJ rechazos seguidos; reset síncrono rst; val_sal un ciclo con theta, sesgo (Q16.16), anom y k0. Debe pasar tb/test_kalman.py, que compara cada salida bit a bit con modelo.py (adjuntos).",
-  "banco": "hdl/40b-kalman"
+  "banco": "hdl/40b-kalman",
+  "tipo": "nucleo"
+ },
+ {
+  "capitulo": 40,
+  "id": "40-e9-complementario-k",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 el módulo complementario_k: el filtro complementario de 40a con la constante de tiempo en una entrada k[3:0] (de 1 a 15; 1 − α = 2^-k) en lugar del parámetro K, con un desplazador variable y el mismo redondeo que 40a. Puertos: clk, rst (síncrono, alto), val_ent, k[3:0], w con signo de 16 bits (giróscopo, LSB), b0 con signo de 16 bits (sesgo calibrado), z con signo de 32 bits (ángulo del acelerómetro, pasos); val_sal y theta con signo de 32 bits. Escribe también modelo.py bit a bit. Juez: el banco de soluciones/40-e9-complementario-k, con 4000 muestras y k cambiando cada 100, y los tiempos de subida de un escalón con k = 2 y k = 8.",
+  "banco": "soluciones/40-e9-complementario-k"
+ },
+ {
+  "capitulo": 40,
+  "id": "40-e10-ultrasonidos",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 el módulo ultrasonidos #(T_DISP=270, PERIODO=1620000, TMAX=675000, M=6659, S=20) para el HC-SR04 con reloj de 27 MHz: disparo (TRIG) a 1 durante T_DISP ciclos cada PERIODO ciclos; ECHO sincronizado con dos biestables; cuenta los ciclos con ECHO alto y da dist_mm[15:0] = (ciclos·M) >> S (mm a 20 °C), o 0xFFFF si el eco pasa de TMAX ciclos; val_sal un ciclo con cada medida. Puertos: clk, rst (síncrono, alto), eco; disparo, val_sal, dist_mm. Calcula M para 27 MHz y escribe modelo.py. Juez: el banco de soluciones/40-e10-ultrasonidos, con ecos de 2 cm, 1 m, 4 m y 40 al azar; 1 m debe medir 1000 ± 1 mm.",
+  "banco": "soluciones/40-e10-ultrasonidos"
+ },
+ {
+  "capitulo": 40,
+  "id": "40a-ip",
+  "tipo": "ip",
+  "prompt": "Escribe el ip.yaml (formato en la cabecera de herramientas/ip.py) que convierte en IP el núcleo complementario de hdl/40a-complementario sin tocar su RTL. Núcleo: clk; rst síncrono activo alto; K = 8; val_ent con w (giróscopo, 16 bits con signo, LSB) y z (ángulo del acelerómetro, 32 bits con signo, pasos); b0 (sesgo, 16 bits con signo); val_sal y theta (32 bits con signo) un ciclo después, sin contrapresión; admite una muestra por ciclo. Pide: flujo de entrada wz con datos [w, z]; flujo de salida theta con FIFO de 16, crédito de wz y signo; un registro B0 (rw) ligado a b0; ESTADO con la ocupación y el desborde del FIFO. Prueba: 1500 muestras con w de ±500 LSB y B0 = 0, y 1500 en todo el rango con B0 = 300, contra modelo.Complementario().paso. Juez: herramientas/ip.py hdl/40a-complementario --banco, en AXI, Avalon y Wishbone.",
+  "banco": "hdl/40a-complementario",
+  "juez": "ip"
+ },
+ {
+  "capitulo": 40,
+  "id": "40a-driver",
+  "tipo": "integracion",
+  "prompt": "Escribe en C99, solo con las macros y funciones de hdl/40a-complementario/ip/sw/complementario.h (adjunto), un fichero calibra.c con int complementario_calibra(uintptr_t base, const int16_t *w, int n): con el robot quieto, recibe n ≥ 1 lecturas del giróscopo, calcula su media redondeada al entero más próximo (con acumulador de 64 bits), la satura a int16_t, la escribe en B0 con complementario_pon_b0_valor y devuelve la media; devuelve INT32_MIN si complementario_comprueba falla o n < 1. La base llega como argumento: ninguna dirección a mano. Juez: gcc -std=c99 -Wall -Wextra -Werror -c calibra.c -I hdl/40a-complementario/ip/sw.",
+  "banco": "hdl/40a-complementario",
+  "juez": "gcc"
  }
 ]

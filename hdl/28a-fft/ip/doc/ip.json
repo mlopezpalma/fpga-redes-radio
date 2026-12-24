@@ -1,0 +1,302 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "28a-fft",
+ "nombre": "fft",
+ "titulo": "FFT radix-2 en flujo de 256 puntos",
+ "version": "1.0",
+ "id": "0x28A00100",
+ "vlnv": "libro-fpga:libro:fft_axi:1.0",
+ "nucleo": "fft",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {
+  "N": {
+   "valor": 256,
+   "expone": false,
+   "descripcion": "puntos (potencia de 2)"
+  },
+  "W": {
+   "valor": 16,
+   "expone": false,
+   "descripcion": "bits de cada componente con signo"
+  },
+  "ESCALA": {
+   "valor": -1,
+   "expone": false,
+   "descripcion": "bit s = 1: la etapa s divide entre 2 (−1: todas)"
+  },
+  "INVERSA": {
+   "valor": 0,
+   "expone": true,
+   "descripcion": "1: transformada inversa"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "fft_axi",
+  "avalon": "fft_avalon",
+  "wb": "fft_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "s_axis_x",
+    "tipo": "AXI4-Stream",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "datos que entran en fft.ent_re+ent_im (32 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "m_axis_y",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 32,
+    "descripcion": "datos de fft.sal_re+sal_im (32 bits); FIFO de 1024 palabras y crédito sobre x; tuser 8 bits (sal_k); tlast cada N = 256 palabras",
+    "tlast": true,
+    "reloj": null
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "asi_x",
+    "tipo": "Avalon-ST",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "datos que entran en fft.ent_re+ent_im (32 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "aso_y",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 32,
+    "descripcion": "datos de fft.sal_re+sal_im (32 bits); FIFO de 1024 palabras y crédito sobre x; tuser 8 bits (sal_k); tlast cada N = 256 palabras",
+    "tlast": true,
+    "reloj": null
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "sink_x",
+    "tipo": "flujo LiteX",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "datos que entran en fft.ent_re+ent_im (32 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "source_y",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 32,
+    "descripcion": "datos de fft.sal_re+sal_im (32 bits); FIFO de 1024 palabras y crédito sobre x; tuser 8 bits (sal_k); tlast cada N = 256 palabras",
+    "tlast": true,
+    "reloj": null
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 28A, versión 1.0",
+   "reset": 681574656,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 681574656,
+     "descripcion": "Identificador: 28A, versión 1.0",
+     "reloj": null,
+     "liga": "681574656",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "PUNTOS",
+   "desp": 4,
+   "descripcion": "Puntos de la transformada (N)",
+   "reset": 256,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 15,
+     "acceso": "const",
+     "reset": 256,
+     "descripcion": "Puntos de la transformada (N)",
+     "reloj": null,
+     "liga": "N",
+     "expr": "N"
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 8,
+   "descripcion": "Estado del flujo de salida",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "OCUPACION",
+     "lsb": 0,
+     "msb": 10,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Bins en el FIFO de salida",
+     "reloj": null,
+     "liga": "@y.ocupacion",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [],
+ "flujos": {
+  "entrada": [
+   {
+    "nombre": "x",
+    "partes": [
+     "ent_re",
+     "ent_im"
+    ],
+    "valido": "ent_val",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 32,
+    "ancho_e": "32",
+    "dw": 32,
+    "dw_e": "32",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null
+   }
+  ],
+  "salida": [
+   {
+    "nombre": "y",
+    "partes": [
+     "sal_re",
+     "sal_im"
+    ],
+    "valido": "sal_val",
+    "listo": null,
+    "ultimo": "@cada N",
+    "upartes": [
+     "sal_k"
+    ],
+    "signo": null,
+    "ancho": 32,
+    "ancho_e": "32",
+    "dw": 32,
+    "dw_e": "32",
+    "uw_e": "8",
+    "ancho_usuario": 8,
+    "reloj": null,
+    "tiene_last": true,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": 1024,
+    "credito": "x",
+    "rel": [
+     1,
+     1
+    ],
+    "cada": "N",
+    "cada_num": 256
+   }
+  ]
+ },
+ "conduits": []
+}

@@ -1,0 +1,89 @@
+# 60a-cfar como IP: el espectro de potencia entra por AXI4-Stream, un bin por palabra con su índice; salen las
+# decisiones bin a bin y la máscara de canales ocupados por dos flujos. De aquí, herramientas/ip.py saca ip/.
+nombre: cfar
+titulo: Detector de ocupación CA-CFAR
+descripcion: CA-CFAR por bin y máscara de 15 canales sobre un espectro de 128 bins; espectro y decisiones por AXI4-Stream
+version: "1.0"
+nucleo:
+  modulo: cfar
+  ficheros: [rtl/cfar.v]
+  reloj: clk
+  reset: rst
+parametros:
+  N: {valor: 128, descripcion: bins del espectro}
+  WP: {valor: 35, descripcion: bits de la potencia}
+  H: {valor: 4, descripcion: celdas de referencia a cada lado}
+  G: {valor: 2, descripcion: celdas de guarda a cada lado}
+  FT: {valor: 8, descripcion: bits fraccionarios del umbral}
+  WT: {valor: 12, descripcion: bits del umbral}
+  TQ: {valor: 87, expone: true, descripcion: "umbral t = TQ / 2^FT"}
+  KMIN: {valor: 1, descripcion: primer bin decidido}
+  KMAX: {valor: 63, descripcion: último bin decidido}
+  CB: {valor: 4, descripcion: bins por canal}
+  C: {valor: 15, descripcion: canales}
+registros:
+  - nombre: FORMA
+    descripcion: Parámetros del detector
+    campos:
+      - {nombre: TQ, acceso: const, valor: TQ, ancho: 12, descripcion: "Umbral TQ (t = TQ / 2^FT)"}
+      - {nombre: FT, acceso: const, valor: FT, ancho: 4, descripcion: "Bits fraccionarios del umbral (FT)"}
+      - {nombre: C, acceso: const, valor: C, ancho: 8, descripcion: "Canales (C)"}
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: IRQ_EN, acceso: rw, reset: 0, descripcion: "1 deja salir MASCARA y DESB por irq"}
+  - nombre: ESTADO
+    descripcion: Estado; los w1c se borran escribiendo 1
+    campos:
+      - {nombre: MASCARA, acceso: w1c, pone: ocu_val, descripcion: "Ha salido la máscara de un espectro"}
+      - {nombre: DESB_DET, acceso: w1c, pone: "@det.desborde", descripcion: "Una decisión no cabía en su FIFO"}
+      - {nombre: DESB_OCU, acceso: w1c, pone: "@ocu.desborde", descripcion: "Una máscara no cabía en su FIFO"}
+      - {nombre: OCUPADO, acceso: ro, puerto: ocupado, descripcion: "Barriendo un espectro: la entrada espera"}
+flujos:
+  entrada:
+    # tdata = {k, potencia}: la potencia (WP bits) en los bits bajos y el índice del bin encima
+    - {nombre: esp, datos: [ent_pot, ent_k], valido: ent_val, listo: "~ocupado"}
+  salida:
+    # tdata = {k, det}: la decisión en el bit 0 y el bin en los 7:1
+    - {nombre: det, datos: [det, det_k], valido: det_val, fifo: 64}
+    - {nombre: ocu, datos: ocu_mask, valido: ocu_val, fifo: 4}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.MASCARA, ESTADO.DESB_DET, ESTADO.DESB_OCU], habilita: CTRL.IRQ_EN}
+prueba:
+  flujo:
+    - nombre: senales
+      entradas:
+        esp: |
+          import numpy as np
+          rng = np.random.default_rng(541)
+          resultado = []
+          for _ in range(3):
+              S = modelo.espectro_ruido(rng, 1)[0]
+              for c, snr in ((3, 3), (6, 6), (9, 10), (13, 20)):
+                  for d, g in ((-1, 0.5), (0, 1.0), (1, 0.5)):
+                      S[4 * c + d] += int(modelo.M * 1000 * g * 10 ** (snr / 10))
+                      S[-(4 * c + d)] = S[4 * c + d]
+              resultado += [int(v) | k << WP for k, v in enumerate(S)]
+      salidas:
+        det: |
+          S = [[w & ((1 << WP) - 1) for w in esp[e * N:(e + 1) * N]] for e in range(len(esp) // N)]
+          resultado = [d | (KMIN + i) << 1 for s in S for i, d in enumerate(modelo.cfar(s)[0])]
+        ocu: |
+          S = [[w & ((1 << WP) - 1) for w in esp[e * N:(e + 1) * N]] for e in range(len(esp) // N)]
+          resultado = [modelo.mascara(modelo.cfar(s)[0]) for s in S]
+    - nombre: ruido
+      entradas:
+        esp: |
+          import numpy as np
+          resultado = [int(v) | k << WP for S in modelo.espectro_ruido(np.random.default_rng(54), 6) for k, v in enumerate(S)]
+      salidas:
+        det: |
+          S = [[w & ((1 << WP) - 1) for w in esp[e * N:(e + 1) * N]] for e in range(len(esp) // N)]
+          resultado = [d | (KMIN + i) << 1 for s in S for i, d in enumerate(modelo.cfar(s)[0])]
+        ocu: |
+          S = [[w & ((1 << WP) - 1) for w in esp[e * N:(e + 1) * N]] for e in range(len(esp) // N)]
+          resultado = [modelo.mascara(modelo.cfar(s)[0]) for s in S]
+  interrupcion:
+    - nombre: irq
+      provoca: {flujo: {esp: "[1000 | k << 35 for k in range(128)]"}}
+      ciclos: 1500

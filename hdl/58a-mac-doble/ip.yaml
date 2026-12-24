@@ -1,0 +1,75 @@
+# 58a-mac-doble como IP: los tríos (a, w1, w2) entran por AXI4-Stream con tuser = primer trío y tlast = último;
+# salen las dos salidas requantizadas en una palabra. desp y relu, de la capa, van en CTRL. herramientas/ip.py saca ip/.
+nombre: mac_doble
+titulo: Dos productos escalares INT8 con un multiplicador
+descripcion: Dos productos escalares INT8 con un solo multiplicador (empaquetado de AMD WP486), requantización y ReLU
+version: "1.0"
+nucleo:
+  modulo: mac_doble
+  ficheros: [rtl/mac_doble.v]
+  reloj: clk
+  reset: rst
+parametros:
+  NLOG: {valor: 10, descripcion: "hasta 2^NLOG productos por salida"}
+  G: {valor: 7, descripcion: productos por grupo}
+  WA: {valor: 26, descripcion: "bits de los acumuladores (16 + NLOG)"}
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: DESP, acceso: rw, puerto: desp, reset: 0, descripcion: "Requantización: y = acc · 2^-DESP, redondeado"}
+      - {nombre: RELU, acceso: rw, puerto: relu, reset: 0, descripcion: "1 aplica la ReLU a y1 e y2"}
+      - {nombre: IRQ_EN, acceso: rw, reset: 0, descripcion: "1 deja salir Y y DESB por irq"}
+  - nombre: ESTADO
+    descripcion: Estado; los w1c se borran escribiendo 1
+    campos:
+      - {nombre: Y, acceso: w1c, pone: val_sal, descripcion: "Han salido y1 e y2 de un producto escalar"}
+      - {nombre: DESB, acceso: w1c, pone: "@y.desborde", descripcion: "Una salida no cabía en el FIFO"}
+  - {nombre: OCUPACION, acceso: ro, puerto: "@y.ocupacion", descripcion: "Salidas en el FIFO"}
+flujos:
+  entrada:
+    # tdata = {w2, w1, a}: a en los bits 7:0, w1 en los 15:8 y w2 en los 23:16, con signo
+    - {nombre: trio, datos: [a, w1, w2], valido: val, usuario: primero, ultimo: ultimo}
+  salida:
+    # tdata = {y2, y1}: y1 en los bits 7:0 e y2 en los 15:8, con signo
+    - {nombre: y, datos: [y1, y2], valido: val_sal, fifo: 16}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.Y, ESTADO.DESB], habilita: CTRL.IRQ_EN}
+prueba:
+  flujo:
+    # los tríos por el flujo, con tuser (primero) y tlast (último); la referencia es modelo.mac_doble()
+    - nombre: aleatoria
+      programa: {CTRL.DESP: 7, CTRL.RELU: 0}
+      entradas:
+        trio: |
+          r = random.Random(58)
+          resultado, pri, ult, ref = [], [], [], []
+          for _ in range(30):
+              n = r.randint(1, 50)
+              t = [tuple(r.randint(-128, 127) for _ in range(3)) for _ in range(n)]
+              resultado += [(a & 0xFF) | (w1 & 0xFF) << 8 | (w2 & 0xFF) << 16 for a, w1, w2 in t]
+              pri += [int(k == 0) for k in range(n)]
+              ult += [int(k == n - 1) for k in range(n)]
+              y1, y2, _, _ = modelo.mac_doble([x[0] for x in t], [x[1] for x in t], [x[2] for x in t], 7, 0)
+              ref.append((y1 & 0xFF) | (y2 & 0xFF) << 8)
+        trio.usuario: pri
+        trio.ultimo: ult
+      salidas: {y: ref}
+    - nombre: relu_extremos
+      programa: {CTRL.DESP: 10, CTRL.RELU: 1}
+      entradas:
+        trio: |
+          resultado, pri, ult, ref = [], [], [], []
+          for a, w1, w2, n in ((-128, -128, 127, 1024), (127, 127, -128, 1024), (-128, 127, -128, 300), (5, -3, 7, 1)):
+              resultado += [(a & 0xFF) | (w1 & 0xFF) << 8 | (w2 & 0xFF) << 16] * n
+              pri += [int(k == 0) for k in range(n)]
+              ult += [int(k == n - 1) for k in range(n)]
+              y1, y2, _, _ = modelo.mac_doble([a] * n, [w1] * n, [w2] * n, 10, 1)
+              ref.append((y1 & 0xFF) | (y2 & 0xFF) << 8)
+        trio.usuario: pri
+        trio.ultimo: ult
+      salidas: {y: ref}
+  interrupcion:
+    - nombre: irq
+      provoca: {flujo: {trio: "[(0x010101, 1, 1)]"}}
+      ciclos: 200

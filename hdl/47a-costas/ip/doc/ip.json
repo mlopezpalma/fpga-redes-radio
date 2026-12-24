@@ -1,0 +1,358 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "47a-costas",
+ "nombre": "costas",
+ "titulo": "Lazo de Costas BPSK y QPSK",
+ "version": "1.0",
+ "id": "0x47A00100",
+ "vlnv": "libro-fpga:libro:costas_axi:1.0",
+ "nucleo": "costas",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {
+  "W": {
+   "valor": 12,
+   "expone": false,
+   "descripcion": "bits de la entrada I y Q"
+  },
+  "GP": {
+   "valor": 14,
+   "expone": false,
+   "descripcion": "ganancia proporcional: err·2^GP"
+  },
+  "GI": {
+   "valor": 8,
+   "expone": false,
+   "descripcion": "ganancia integral: err·2^GI"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "costas_axi",
+  "avalon": "costas_avalon",
+  "wb": "costas_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "ent_i",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 12,
+    "descripcion": "I de entrada con signo, una muestra por ciclo"
+   },
+   {
+    "nombre": "ent_q",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 12,
+    "descripcion": "Q de entrada con signo"
+   },
+   {
+    "nombre": "sal_i",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 13,
+    "descripcion": "I corregida en fase"
+   },
+   {
+    "nombre": "sal_q",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 13,
+    "descripcion": "Q corregida en fase"
+   },
+   {
+    "nombre": "err",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 14,
+    "descripcion": "salida del detector de fase (para depurar)"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "coe_ent_i",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 12,
+    "descripcion": "I de entrada con signo, una muestra por ciclo"
+   },
+   {
+    "nombre": "coe_ent_q",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 12,
+    "descripcion": "Q de entrada con signo"
+   },
+   {
+    "nombre": "coe_sal_i",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 13,
+    "descripcion": "I corregida en fase"
+   },
+   {
+    "nombre": "coe_sal_q",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 13,
+    "descripcion": "Q corregida en fase"
+   },
+   {
+    "nombre": "coe_err",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 14,
+    "descripcion": "salida del detector de fase (para depurar)"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "ent_i",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 12,
+    "descripcion": "I de entrada con signo, una muestra por ciclo"
+   },
+   {
+    "nombre": "ent_q",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 12,
+    "descripcion": "Q de entrada con signo"
+   },
+   {
+    "nombre": "sal_i",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 13,
+    "descripcion": "I corregida en fase"
+   },
+   {
+    "nombre": "sal_q",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 13,
+    "descripcion": "Q corregida en fase"
+   },
+   {
+    "nombre": "err",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 14,
+    "descripcion": "salida del detector de fase (para depurar)"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 47A, versión 1.0",
+   "reset": 1201668352,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 1201668352,
+     "descripcion": "Identificador: 47A, versión 1.0",
+     "reloj": null,
+     "liga": "1201668352",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 4,
+   "descripcion": "Control",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "EN",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 sigue la portadora; 0 tiene el lazo en reset",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    },
+    {
+     "nombre": "QPSK",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "0: detector BPSK; 1: QPSK",
+     "reloj": null,
+     "liga": "qpsk",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "FCW0",
+   "desp": 8,
+   "descripcion": "Frecuencia nominal del NCO (palabra de sintonía)",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "Frecuencia nominal del NCO (palabra de sintonía)",
+     "reloj": null,
+     "liga": "fcw0",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "FREC",
+   "desp": 12,
+   "descripcion": "Integrador del lazo: corrección de frecuencia estimada, con signo",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Integrador del lazo: corrección de frecuencia estimada, con signo",
+     "reloj": null,
+     "liga": "frec",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": "CTRL.EN",
+ "interrupciones": [],
+ "flujos": {
+  "entrada": [],
+  "salida": []
+ },
+ "conduits": [
+  {
+   "nombre": "ent_i",
+   "puerto": "ent_i",
+   "dir": "input",
+   "ancho": 12,
+   "descripcion": "I de entrada con signo, una muestra por ciclo",
+   "reposo": 700
+  },
+  {
+   "nombre": "ent_q",
+   "puerto": "ent_q",
+   "dir": "input",
+   "ancho": 12,
+   "descripcion": "Q de entrada con signo",
+   "reposo": 0
+  },
+  {
+   "nombre": "sal_i",
+   "puerto": "sal_i",
+   "dir": "output",
+   "ancho": 13,
+   "descripcion": "I corregida en fase",
+   "reposo": null
+  },
+  {
+   "nombre": "sal_q",
+   "puerto": "sal_q",
+   "dir": "output",
+   "ancho": 13,
+   "descripcion": "Q corregida en fase",
+   "reposo": null
+  },
+  {
+   "nombre": "err",
+   "puerto": "err",
+   "dir": "output",
+   "ancho": 14,
+   "descripcion": "salida del detector de fase (para depurar)",
+   "reposo": null
+  }
+ ]
+}

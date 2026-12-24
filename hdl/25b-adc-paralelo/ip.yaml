@@ -1,0 +1,46 @@
+# 25b-adc-paralelo como IP: interfaz de un ADC paralelo. Patillas del ADC como conduit; las muestras y las sumas de
+# 2^K muestras salen por dos flujos AXI4-Stream con su FIFO; los recortes y el desborde, por registros.
+# El ADC no se puede frenar: si nadie lee el flujo, el FIFO se llena y DESB lo dice.
+nombre: adc_paralelo
+titulo: Interfaz de ADC paralelo
+descripcion: Reloj del ADC, captura de 12 bits en el flanco de bajada, paso a complemento a 2 y suma de 16 muestras
+version: "1.0"
+nucleo:
+  modulo: adc_paralelo
+  ficheros: [rtl/adc_paralelo.v]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  W: {valor: 12, descripcion: bits del ADC}
+  K: {valor: 4, descripcion: "suma de 2^K muestras"}
+  DIV: {valor: 2, expone: true, descripcion: "adc_clk = clk / DIV (par)"}
+  BINARIO: {valor: 1, expone: true, descripcion: "1: el ADC da binario natural"}
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: EN, acceso: rw, reset: 0, descripcion: "1 convierte; 0 tiene el núcleo en reset"}
+      - {nombre: IRQ_EN, acceso: rw, reset: 0, descripcion: "1 deja salir DESB por irq"}
+  - nombre: ESTADO
+    descripcion: Estado; los w1c se borran escribiendo 1
+    campos:
+      - {nombre: DESB, acceso: w1c, pone: "@muestra.desborde", descripcion: "Una muestra no cabía en el FIFO"}
+      - {nombre: DESB_SUMA, acceso: w1c, pone: "@suma.desborde", descripcion: "Una suma no cabía en el FIFO"}
+  - {nombre: RECORTES, acceso: ro, puerto: recortes, descripcion: "Muestras con OTR (fuera de rango) desde EN"}
+flujos:
+  salida:
+    - {nombre: muestra, datos: muestra, valido: val, fifo: 16, signo: true}
+    - {nombre: suma, datos: suma, valido: val_suma, fifo: 4, signo: true}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.DESB, ESTADO.DESB_SUMA], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: d_adc, puerto: d_adc, descripcion: "patillas de datos del ADC", reposo: 2048}
+  - {nombre: otr, puerto: otr, descripcion: "fuera de rango del ADC"}
+  - {nombre: adc_clk, puerto: adc_clk, descripcion: "reloj del ADC"}
+prueba:
+  conduit:
+    - nombre: reloj_adc
+      arranque: CTRL.EN
+      ciclos: 64
+      salidas: "{'adc_clk': [1 - k % 2 for k in range(ciclos)]}"

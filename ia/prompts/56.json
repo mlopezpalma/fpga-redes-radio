@@ -3,6 +3,37 @@
   "capitulo": 56,
   "id": "56a-bnn",
   "prompt": "Escribe en Verilog-2005 sintetizable el módulo bnn #(N0=784, N1=128, N2=10, S=16, P=8, BT=10) con los puertos de hdl/56a-bnn/rtl/bnn.v: red binaria 784-N1-10 (bit 1 = +1, bit 0 = -1). Recibe 98 palabras de 64 bits con ent_val (el píxel 8m+k en el byte k) y usa como entrada el bit 7 de cada píxel. Cada ciclo, P neuronas leen una palabra de P·S bits de pesos de w.hex ($readmemh, lectura síncrona) y S bits de entrada, hacen XNOR y popcount (árbol de sumadores, módulo popcount de rtl/popcount.v) y suman al contador de BT bits. Capa 1: ceil(N1/P) pasadas de N0/S trozos; al final de cada pasada h[j] = (cuenta >= T[j]) con los umbrales de t.hex (P umbrales de BT bits por palabra). Capa 2: ceil(N2/P) pasadas de N1/S trozos sobre h, z[k] = cuenta. Después, argmax (en un empate gana el índice menor), clase y punt con val_sal un ciclo y listo alto mientras espera. Latencia de modelo.ciclos() desde la última palabra hasta val_sal. Reset síncrono rst activo alto. Debe pasar tb/test_bnn.py, que compara clase, puntuación y latencia bit a bit con modelo.py (adjuntos).",
-  "banco": "hdl/56a-bnn"
+  "banco": "hdl/56a-bnn",
+  "tipo": "nucleo"
+ },
+ {
+  "capitulo": 56,
+  "id": "56a-bnn-ip",
+  "tipo": "ip",
+  "juez": "ip",
+  "banco": "hdl/56a-bnn",
+  "prompt": "Escribe el ip.yaml de la red binaria bnn #(N0=784, N1=128, N2=10, S=16, P=8, BT=10) (reloj clk, reset rst; w.hex y t.hex): entradas ent_val y ent_dato[63:0] (8 píxeles de 8 bits; la red usa el bit 7); salidas listo (tready de la entrada), val_sal, clase[3:0] y punt[BT-1:0] (coincidencias de la clase). s_axis_img: tdata = ent_dato, tvalid = ent_val, tready = listo; m_axis_c: tdata = {punt, clase} (clase en los bits bajos), FIFO de 4. FORMA const (N0, N1, N2); ESTADO: RES (w1c, val_sal), DESB (w1c) y LISTO (ro); irq = (RES o DESB) y CTRL.IRQ_EN. Formato de ip.yaml (herramientas/ip.py): nombre, titulo, version, nucleo {modulo, ficheros, datos, reloj, reset}, parametros, registros (acceso rw, ro, w1c, const o pulso, cada campo ligado a un puerto del núcleo, a @<flujo>.ocupacion o a @<flujo>.desborde; los desplazamientos los pone el generador y el ID va en 0x00), flujos de entrada y salida (datos: un puerto o una lista de puertos, el primero en los bits bajos; valido; listo, o sin listo y con fifo; ultimo; usuario), interrupciones {fuente, habilita}, conduits y prueba (estímulos y referencia de modelo.py). Juez: herramientas/ip.py hdl/56a-bnn --banco (registros, flujos e interrupción por AXI4-Lite + AXI4-Stream, Avalon y Wishbone, contra modelo.py)."
+ },
+ {
+  "capitulo": 56,
+  "id": "56a-bnn-integracion",
+  "tipo": "integracion",
+  "juez": "gcc",
+  "banco": "hdl/56a-bnn",
+  "prompt": "Escribe en C99, para Linux en la KV260 con la IP mapeada por /dev/uio0 (mmap de su rango), un driver que use solo la cabecera generada ip/sw/bnn.h (funciones <n>_comprueba, <n>_<reg>_<campo>, <n>_pon_<reg>_<campo>, <n>_borra_<reg>_<campo>, y las macros de desplazamientos y máscaras). Función int bnn_espera(uintptr_t base, unsigned ms) que sondea ESTADO.RES cada milisegundo (usleep) hasta ms milisegundos: si llega, lo borra y devuelve la OCUPACION del FIFO de resultados; si DESB está a 1, lo borra y devuelve -2; si se acaba el tiempo, -1. Y una función que imprime FORMA (N0, N1, N2) tras bnn_comprueba. Juez: gcc -std=c99 -Wall -Werror contra hdl/56a-bnn/ip/sw/bnn.h y bnn.c, y un main de prueba que simula el mapa con un vector."
+ },
+ {
+  "capitulo": 56,
+  "id": "56-e9-popcount-seg",
+  "tipo": "ejercicio",
+  "banco": "soluciones/56-e9-popcount-seg",
+  "prompt": "Escribe en Verilog-2005 el módulo popcount_seg #(N=64, W=7) (W = log2(N) + 1): entradas clk y x[N-1:0]; salida c[W-1:0], el número de unos de x, con latencia 2: la etapa 1 calcula cuatro popcount de N/4 bits y los registra; la etapa 2 los suma y registra la suma. Sin reset. El banco compara 2000 vectores al azar con la latencia de 2 ciclos. Reset síncrono rst activo a nivel alto. No uses SystemVerilog. Juez: el banco cocotb de soluciones/56-e9-popcount-seg contra su modelo.py."
+ },
+ {
+  "capitulo": 56,
+  "id": "56-e10-neurona-gamma",
+  "tipo": "ejercicio",
+  "banco": "soluciones/56-e10-neurona-gamma",
+  "prompt": "Escribe en Verilog-2005 el módulo neurona_gamma #(N=16, BT=10): neurona binaria con umbral en los dos sentidos. Entradas clk, rst, ent_val, pri (primer trozo: borra el contador), ult (último trozo: decide), x[N-1:0], w[N-1:0], umbral[BT-1:0] y neg; salidas registradas val_sal, h y cuenta[BT-1:0]. Cada ciclo con ent_val suma el popcount de XNOR(x, w); con ult, h = (cuenta ≥ umbral) si neg = 0 o h = (cuenta ≤ umbral) si neg = 1 (γ < 0 sin negar los pesos). Reset síncrono rst activo a nivel alto. No uses SystemVerilog. Juez: el banco cocotb de soluciones/56-e10-neurona-gamma contra su modelo.py."
  }
 ]

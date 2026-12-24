@@ -1,0 +1,358 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "38c-pwm",
+ "nombre": "pwm_centrado",
+ "titulo": "PWM centrado con tiempo muerto",
+ "version": "1.0",
+ "id": "0x38C00100",
+ "vlnv": "libro-fpga:libro:pwm_centrado_axi:1.0",
+ "nucleo": "pwm_centrado",
+ "lenguaje": "verilog",
+ "ancho_direccion": 5,
+ "tamano": 32,
+ "parametros": {
+  "W": {
+   "valor": 12,
+   "expone": false,
+   "descripcion": "bits del contador"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "pwm_centrado_axi",
+  "avalon": "pwm_centrado_avalon",
+  "wb": "pwm_centrado_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 32 bytes, 5 bits de dirección"
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.VALLE = 1, si CTRL.IRQ_EN = 1"
+   },
+   {
+    "nombre": "alto",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "interruptor de arriba del medio puente"
+   },
+   {
+    "nombre": "bajo",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "interruptor de abajo"
+   },
+   {
+    "nombre": "inicio",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "un ciclo en el valle (disparo del ADC)"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 8 palabras, readLatency 1"
+   },
+   {
+    "nombre": "ins_irq_irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.VALLE = 1, si CTRL.IRQ_EN = 1"
+   },
+   {
+    "nombre": "coe_alto",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "interruptor de arriba del medio puente"
+   },
+   {
+    "nombre": "coe_bajo",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "interruptor de abajo"
+   },
+   {
+    "nombre": "coe_inicio",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "un ciclo en el valle (disparo del ADC)"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 8 palabras"
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.VALLE = 1, si CTRL.IRQ_EN = 1"
+   },
+   {
+    "nombre": "alto",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "interruptor de arriba del medio puente"
+   },
+   {
+    "nombre": "bajo",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "interruptor de abajo"
+   },
+   {
+    "nombre": "inicio",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "un ciclo en el valle (disparo del ADC)"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 38C, versión 1.0",
+   "reset": 952107264,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 952107264,
+     "descripcion": "Identificador: 38C, versión 1.0",
+     "reloj": null,
+     "liga": "952107264",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 4,
+   "descripcion": "Control",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "EN",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 cuenta; 0 tiene el núcleo en reset (salidas a 0)",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    },
+    {
+     "nombre": "IRQ_EN",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 deja salir VALLE por irq",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 8,
+   "descripcion": "Estado",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALLE",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "El contador ha pasado por el valle; escribir 1 borra",
+     "reloj": null,
+     "liga": "inicio",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "PER",
+   "desp": 12,
+   "descripcion": "Medio periodo en ciclos (≥ 2)",
+   "reset": 10,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 11,
+     "acceso": "rw",
+     "reset": 10,
+     "descripcion": "Medio periodo en ciclos (≥ 2)",
+     "reloj": null,
+     "liga": "per",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CICLO",
+   "desp": 16,
+   "descripcion": "Ciclos altos a cada lado del valle",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 11,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "Ciclos altos a cada lado del valle",
+     "reloj": null,
+     "liga": "ciclo",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "TM",
+   "desp": 20,
+   "descripcion": "Tiempo muerto en ciclos",
+   "reset": 1,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 7,
+     "acceso": "rw",
+     "reset": 1,
+     "descripcion": "Tiempo muerto en ciclos",
+     "reloj": null,
+     "liga": "tm",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": "CTRL.EN",
+ "interrupciones": [
+  {
+   "nombre": "irq",
+   "fuente": [
+    "ESTADO.VALLE"
+   ],
+   "habilita": "CTRL.IRQ_EN",
+   "puerto": null
+  }
+ ],
+ "flujos": {
+  "entrada": [],
+  "salida": []
+ },
+ "conduits": [
+  {
+   "nombre": "alto",
+   "puerto": "alto",
+   "dir": "output",
+   "ancho": 1,
+   "descripcion": "interruptor de arriba del medio puente",
+   "reposo": null
+  },
+  {
+   "nombre": "bajo",
+   "puerto": "bajo",
+   "dir": "output",
+   "ancho": 1,
+   "descripcion": "interruptor de abajo",
+   "reposo": null
+  },
+  {
+   "nombre": "inicio",
+   "puerto": "inicio",
+   "dir": "output",
+   "ancho": 1,
+   "descripcion": "un ciclo en el valle (disparo del ADC)",
+   "reposo": null
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+# 16a-correlador como IP: las muestras entran por AXI4-Stream, una suma por bloque sale por otro (con FIFO, porque
+# el núcleo no frena) y el fin de bloque y el desborde van a la interrupción.
+nombre: correlador
+titulo: Correlador por bloques de 64 muestras
+descripcion: Correlación por bloques, suma de c(k)·x(k), con un chirp de 64 coeficientes en BRAM; una suma por bloque
+version: "1.0"
+nucleo:
+  modulo: correlador
+  ficheros: [rtl/correlador.v]
+  datos: [rtl/coef.hex]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  LN: {valor: 6, descripcion: "N = 2^LN muestras por bloque"}
+  B: {valor: 8, descripcion: bits de las muestras y de los coeficientes}
+  W: {valor: 22, descripcion: "bits de la suma (2B + LN)"}
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: EN, acceso: rw, reset: 1, descripcion: "0 tiene el núcleo en reset y empieza el bloque de cero"}
+      - {nombre: IRQ_EN, acceso: rw, reset: 0, descripcion: "1 deja salir BLOQUE y DESB por irq"}
+  - {nombre: MUESTRAS, acceso: const, valor: "1 << LN", ancho: 16, descripcion: "Muestras por bloque (2^LN)"}
+  - nombre: ESTADO
+    descripcion: Estado; los w1c se borran escribiendo 1
+    campos:
+      - {nombre: BLOQUE, acceso: w1c, pone: listo, descripcion: "Ha terminado un bloque"}
+      - {nombre: DESB, acceso: w1c, pone: "@y.desborde", descripcion: "Una suma no cabía en el FIFO de salida"}
+      - {nombre: OCUPACION, acceso: ro, puerto: "@y.ocupacion", bits: "12:8", descripcion: "Sumas en el FIFO de salida"}
+flujos:
+  entrada:
+    - {nombre: x, datos: x, valido: val, signo: true}
+  salida:
+    - {nombre: y, datos: y, valido: listo, fifo: 16, signo: true}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.BLOQUE, ESTADO.DESB], habilita: CTRL.IRQ_EN}
+prueba:
+  flujo:
+    - nombre: patron
+      entradas: {x: "modelo.coeficientes() * 3"}
+      salidas: {y: "modelo.bloques(x)"}
+    - nombre: extremos
+      entradas: {x: "[-128] * 64 + [127] * 64 + [-128, 127] * 32"}
+      salidas: {y: "modelo.bloques(x)"}
+    - nombre: ruido
+      entradas: {x: "modelo.lfsr8(8 * 64)"}
+      salidas: {y: "modelo.bloques(x)"}
+    - nombre: aleatoria
+      entradas: {x: "azar(40 * 64, -128, 127, 16)"}
+      salidas: {y: "modelo.bloques(x)"}
+  interrupcion:
+    - nombre: irq
+      provoca: {flujo: {x: "azar(64, -128, 127, 3)"}}
+      ciclos: 400

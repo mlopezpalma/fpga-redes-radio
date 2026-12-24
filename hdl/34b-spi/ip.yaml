@@ -1,0 +1,43 @@
+# 34b-spi como IP: maestro SPI; los bytes que salen y los que entran por AXI4-Stream, el modo por registros.
+nombre: spi
+titulo: Maestro SPI
+descripcion: Maestro SPI de los cuatro modos, palabras de 8 bits y SCK = f_clk / (2·DIV); tlast sube CS_N al acabar
+version: "1.0"
+nucleo:
+  modulo: spi
+  ficheros: [rtl/spi.v]
+  reloj: clk
+  reset: rst
+registros:
+  - nombre: MODO
+    descripcion: Modo SPI
+    campos:
+      - {nombre: CPHA, acceso: rw, puerto: cpha, reset: 0, descripcion: "0 muestrea en el primer flanco de SCK"}
+      - {nombre: CPOL, acceso: rw, puerto: cpol, reset: 0, descripcion: "Nivel de SCK en reposo"}
+  - {nombre: DIV, acceso: rw, puerto: div, reset: 50, descripcion: "Medio periodo de SCK en ciclos (≥ 1)"}
+  - nombre: ESTADO
+    descripcion: Estado
+    campos:
+      - {nombre: LISTO, acceso: ro, puerto: listo, descripcion: "1 si no hay una palabra en curso"}
+      - {nombre: OCUP_RX, acceso: ro, puerto: "@rx.ocupacion", bits: "12:8", descripcion: "Bytes en el FIFO de recepción"}
+flujos:
+  entrada:
+    - {nombre: tx, datos: tx_dato, valido: inicio, listo: listo, ultimo: ultimo, descripcion: "bytes que salen; tlast sube CS_N tras el byte"}
+  salida:
+    - {nombre: rx, datos: rx_dato, valido: rx_val, fifo: 16, credito: tx, descripcion: "un byte recibido por cada byte enviado"}
+conduits:
+  - {nombre: sck, puerto: sck, descripcion: "reloj SPI"}
+  - {nombre: mosi, puerto: mosi, descripcion: "datos hacia el esclavo"}
+  - {nombre: miso, puerto: miso, descripcion: "datos del esclavo"}
+  - {nombre: cs_n, puerto: cs_n, descripcion: "selección del esclavo, activa a 0"}
+prueba:
+  bucle: {miso: mosi}
+  flujo:
+    - nombre: modo0
+      programa: {DIV: 3}
+      entradas: {tx: "[0x00, 0xFF, 0xA5, 0x5A] + azar(40, 0, 255, 35)"}
+      salidas: {rx: "tx"}
+    - nombre: modo3
+      programa: {DIV: 2, MODO.CPOL: 1, MODO.CPHA: 1}
+      entradas: {tx: "azar(40, 0, 255, 36)"}
+      salidas: {rx: "tx"}

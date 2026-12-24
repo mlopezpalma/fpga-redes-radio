@@ -1,0 +1,74 @@
+# 50a-adsb como IP: las muestras IQ de 2 MS/s entran por AXI4-Stream y cada mensaje Mode S sale por otro flujo
+# con su síndrome CRC-24 y su largo. El umbral del preámbulo va por registro. herramientas/ip.py saca ip/.
+nombre: adsb
+titulo: Receptor Mode S / ADS-B
+descripcion: Magnitud, preámbulo, decisión PPM y síndrome CRC-24 de Mode S; IQ y mensajes por AXI4-Stream
+version: "1.0"
+nucleo:
+  modulo: adsb_rx
+  ficheros: [rtl/adsb.v, ../34c-crc/rtl/crc.v]
+  reloj: clk
+  reset: rst
+parametros:
+  W: {valor: 12, descripcion: bits con signo de I y Q}
+  K: {valor: 4, descripcion: "razón pulsos/silencio del preámbulo (potencia de 2)"}
+registros:
+  - {nombre: UMBRAL, acceso: rw, puerto: umbral, reset: 120, descripcion: "Suma mínima de los cuatro pulsos del preámbulo"}
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: IRQ_EN, acceso: rw, reset: 0, descripcion: "1 deja salir MSG y DESB por irq"}
+  - nombre: ESTADO
+    descripcion: Estado; los w1c se borran escribiendo 1
+    campos:
+      - {nombre: MSG, acceso: w1c, pone: msg_val, descripcion: "Ha llegado un mensaje"}
+      - {nombre: DESB, acceso: w1c, pone: "@msg.desborde", descripcion: "Un mensaje no cabía en el FIFO de salida"}
+  - {nombre: OCUPACION, acceso: ro, puerto: "@msg.ocupacion", descripcion: "Mensajes en el FIFO de salida"}
+flujos:
+  entrada:
+    # tdata = {Q, I}: I en los bits 11:0 y Q en los 23:12, con signo
+    - {nombre: iq, datos: [i_in, q_in], valido: val_in}
+  salida:
+    # tdata = {largo, síndrome, mensaje}: el mensaje (alineado a la izquierda) en 111:0, el síndrome en 135:112
+    # y el largo (1: 112 bits) en el 136
+    - {nombre: msg, datos: [msg, sindrome, largo], valido: msg_val, fifo: 8}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.MSG, ESTADO.DESB], habilita: CTRL.IRQ_EN}
+prueba:
+  flujo:
+    - nombre: conocidos
+      entradas:
+        iq: |
+          ms = ["8D4840D6202CC371C32CE0576098", "8D40621D58C382D690C8AC2863A7", "8D40621D58C386435CC412692AD6",
+                modelo.con_paridad("5D4840D6")]
+          i, q, _ = modelo.senal(ms, semilla=1, hueco=(300, 400))
+          resultado = [(b & 0xFFF) << 12 | (a & 0xFFF) for a, b in zip(i, q)]
+      salidas:
+        msg: |
+          iqs = [(((w & 0xFFF) ^ 0x800) - 0x800, ((w >> 12 & 0xFFF) ^ 0x800) - 0x800) for w in iq]
+          resultado = [m | s << 112 | lg << 136 for _, m, lg, s in modelo.recibe(iqs)]
+    - nombre: aleatoria
+      entradas:
+        iq: |
+          import numpy as np
+          gen = np.random.default_rng(45)
+          rng = random.Random(45)
+          i, q = [], []
+          for _ in range(12):
+              ii, qq, _ = modelo.senal([modelo.mensaje_aleatorio(gen)], amplitud=rng.uniform(15, 300),
+                                       semilla=rng.randrange(1 << 30), hueco=(20, 260))
+              i += ii
+              q += qq
+          resultado = [(b & 0xFFF) << 12 | (a & 0xFFF) for a, b in zip(i, q)]
+      salidas:
+        msg: |
+          iqs = [(((w & 0xFFF) ^ 0x800) - 0x800, ((w >> 12 & 0xFFF) ^ 0x800) - 0x800) for w in iq]
+          resultado = [m | s << 112 | lg << 136 for _, m, lg, s in modelo.recibe(iqs)]
+  interrupcion:
+    - nombre: irq
+      provoca:
+        flujo:
+          iq: |
+            i, q, _ = modelo.senal(["8D4840D6202CC371C32CE0576098"], semilla=3, hueco=(6, 7))
+            resultado = [(b & 0xFFF) << 12 | (a & 0xFFF) for a, b in zip(i, q)]
+      ciclos: 1500

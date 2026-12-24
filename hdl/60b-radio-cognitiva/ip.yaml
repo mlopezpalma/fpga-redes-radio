@@ -1,0 +1,65 @@
+# 60b-radio-cognitiva como IP: el sistema del proyecto final en una sola IP. La muestra del ADC entra como conduit
+# (una por ciclo, no se puede frenar); el barrido se pide por registro; la máscara de ocupación y cada canal
+# clasificado salen por AXI4-Stream. Instancia, por su ruta, el espectrómetro de 28-e10, el CFAR de 60a, el DDC
+# de 44a y la red de 53a. herramientas/ip.py saca ip/.
+nombre: radio_cognitiva
+titulo: Radio cognitiva
+descripcion: Detección de canales ocupados (espectrómetro y CA-CFAR) y clasificación de su modulación (DDC, rasgos y red densa)
+version: "1.0"
+nucleo:
+  modulo: radio_cognitiva
+  ficheros: [rtl/radio_cognitiva.v, rtl/rasgos.v, ../../soluciones/28-e10-espectrometro/rtl/espectrometro.v,
+             ../28a-fft/rtl/fft.v, ../60a-cfar/rtl/cfar.v, ../44a-ddc/rtl/ddc.v, ../43a-nco/rtl/nco.v,
+             ../29a-cic/rtl/cic_dec.v, ../26a-fir/rtl/fir_ts.v, ../53a-mlp-mnist/rtl/mlp.v]
+  datos: [rtl/b1.hex, rtl/b2.hex, rtl/w1.hex, rtl/w2.hex, rtl/red.vh, rtl/ddc_comp.hex, rtl/tabla_cuarto.hex,
+          rtl/w8.hex, rtl/w16.hex, rtl/w32.hex, rtl/w64.hex, rtl/w128.hex]
+  reloj: clk
+  reset: rst
+parametros:
+  C: {valor: 15, descripcion: canales de fs/32}
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: BARRE, acceso: pulso, puerto: barre, descripcion: "Escribir 1 empieza un barrido de la banda"}
+      - {nombre: IRQ_EN, acceso: rw, reset: 0, descripcion: "1 deja salir FIN y los desbordes por irq"}
+  - nombre: ESTADO
+    descripcion: Estado; los w1c se borran escribiendo 1
+    campos:
+      - {nombre: FIN, acceso: w1c, pone: fin, descripcion: "Ha terminado un barrido"}
+      - {nombre: DESB_OCU, acceso: w1c, pone: "@ocu.desborde", descripcion: "Una máscara no cabía en su FIFO"}
+      - {nombre: DESB_CLS, acceso: w1c, pone: "@cls.desborde", descripcion: "Un canal clasificado no cabía en su FIFO"}
+flujos:
+  salida:
+    - {nombre: ocu, datos: ocu_mask, valido: ocu_val, fifo: 4}
+    # tdata = {rasgos, t, logit, clase, canal}: canal en 3:0, clase en 7:4, logit en 39:8, t en 63:40, rasgos en 127:64
+    - {nombre: cls, datos: [cls_canal, cls_clase, cls_punt, cls_t, cls_rasgos], valido: cls_val, fifo: 16}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN, ESTADO.DESB_OCU, ESTADO.DESB_CLS], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: x, puerto: x, descripcion: "muestra del ADC de 12 bits con signo, una por ciclo", reposo: 0}
+prueba:
+  flujo:
+    # sin banda (el ADC en reposo a 0): la máscara sale vacía y no se clasifica ningún canal
+    - nombre: silencio
+      programa: {CTRL.BARRE: 1}
+      ciclos: 8000
+      salidas: {ocu: "[0]"}
+    # una banda con dos señales fuertes por el conduit del ADC, una muestra por ciclo. El barrido arranca al escribir
+    # CTRL.BARRE, unos ciclos antes de la primera muestra de la lista: con 20 dB por bin la máscara no cambia por ese
+    # desfase, pero los rasgos sí, así que aquí solo se compara la máscara (la clasificación la prueba tb/test_radio.py)
+    - nombre: dos_senales
+      programa: {CTRL.BARRE: 1}
+      conduits:
+        x: |
+          import numpy as np
+          import banda
+          x = banda.banda([("QPSK", 3, 20.0), ("FM", 9, 20.0)], 1024 + 4000, np.random.default_rng(5400))
+          ref = [modelo.ocupacion(x)[1]]
+          resultado = [int(v) & 0xFFF for v in x]
+      salidas: {ocu: ref}
+      ciclos: 9000
+  interrupcion:
+    - nombre: irq
+      provoca: {registros: {CTRL.BARRE: 1}}
+      ciclos: 8000

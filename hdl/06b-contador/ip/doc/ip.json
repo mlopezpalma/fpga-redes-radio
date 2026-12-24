@@ -1,0 +1,202 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "06b-contador",
+ "nombre": "contador",
+ "titulo": "Contador libre de W bits",
+ "version": "1.0",
+ "id": "0x06B00100",
+ "vlnv": "libro-fpga:libro:contador_axi:1.0",
+ "nucleo": "contador",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {
+  "W": {
+   "valor": 32,
+   "expone": true,
+   "descripcion": "bits del contador"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "contador_axi",
+  "avalon": "contador_avalon",
+  "wb": "contador_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "alto",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "bit alto del contador (patilla; f_clk/2^W)"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "coe_alto",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "bit alto del contador (patilla; f_clk/2^W)"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "alto",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "bit alto del contador (patilla; f_clk/2^W)"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 06B, versión 1.0",
+   "reset": 112197888,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 112197888,
+     "descripcion": "Identificador: 06B, versión 1.0",
+     "reloj": null,
+     "liga": "112197888",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 4,
+   "descripcion": "Control",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "EN",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 cuenta; 0 tiene el contador en reset",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 8,
+   "descripcion": "Estado",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "ALTO",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Bit alto del contador",
+     "reloj": null,
+     "liga": "alto",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": "CTRL.EN",
+ "interrupciones": [],
+ "flujos": {
+  "entrada": [],
+  "salida": []
+ },
+ "conduits": [
+  {
+   "nombre": "alto",
+   "puerto": "alto",
+   "dir": "output",
+   "ancho": 1,
+   "descripcion": "bit alto del contador (patilla; f_clk/2^W)",
+   "reposo": null
+  }
+ ]
+}

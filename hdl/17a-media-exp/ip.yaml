@@ -1,0 +1,40 @@
+# 17a-media-exp como IP: una muestra de salida por cada una de entrada; el núcleo no frena, así que la salida lleva
+# FIFO y la entrada se frena por crédito para que no desborde. TLAST cada 256 muestras, para que el S2MM de un AXI DMA
+# cierre cada transferencia.
+nombre: media_exp
+titulo: Media exponencial con signo
+descripcion: Media exponencial y += (x - y)/2^K con 4 bits de guarda, muestras de 16 bits con signo, latencia 2
+version: "1.0"
+nucleo:
+  modulo: media_exp
+  ficheros: [rtl/media_exp.v]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  W: {valor: 16, descripcion: bits de x e y, con signo}
+  K: {valor: 4, descripcion: "alfa = 2^-K"}
+  G: {valor: 4, descripcion: bits de guarda del acumulador}
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: EN, acceso: rw, reset: 1, descripcion: "0 borra el acumulador (el núcleo queda en reset)"}
+  - {nombre: K, acceso: const, valor: K, ancho: 8, descripcion: "alfa = 2^-K"}
+  - {nombre: OCUPACION, acceso: ro, puerto: "@y.ocupacion", descripcion: "Muestras en el FIFO de salida"}
+flujos:
+  entrada:
+    - {nombre: x, datos: x, valido: x_val, signo: true}
+  salida:
+    - {nombre: y, datos: y, valido: y_val, fifo: 16, credito: x, signo: true, ultimo: "@cada 256"}
+prueba:
+  flujo:
+    - nombre: escalones
+      entradas: {x: "[1000] * 40 + [-1000] * 40 + [0] * 30"}
+      salidas: {y: "[(y, None, int(k % 256 == 255)) for k, y in enumerate(y for y, v in modelo.media_exp([(1, s) for s in x] + [(0, 0)] * 3) if v)]"}
+    - nombre: extremos
+      entradas: {x: "[32767] * 200 + [-32768] * 300 + [32767] * 50"}
+      salidas: {y: "[(y, None, int(k % 256 == 255)) for k, y in enumerate(y for y, v in modelo.media_exp([(1, s) for s in x] + [(0, 0)] * 3) if v)]"}
+    - nombre: aleatoria
+      entradas: {x: "azar(4000, -32768, 32767, 1701)"}
+      salidas: {y: "[(y, None, int(k % 256 == 255)) for k, y in enumerate(y for y, v in modelo.media_exp([(1, s) for s in x] + [(0, 0)] * 3) if v)]"}

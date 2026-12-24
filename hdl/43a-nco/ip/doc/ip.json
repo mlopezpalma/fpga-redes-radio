@@ -1,0 +1,241 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "43a-nco",
+ "nombre": "nco",
+ "titulo": "NCO de 32 bits con tabla de un cuarto de onda",
+ "version": "1.0",
+ "id": "0x43A00100",
+ "vlnv": "libro-fpga:libro:nco_axi:1.0",
+ "nucleo": "nco",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {
+  "N": {
+   "valor": 32,
+   "expone": false,
+   "descripcion": "bits del acumulador de fase"
+  },
+  "P": {
+   "valor": 12,
+   "expone": false,
+   "descripcion": "bits de fase que direccionan la tabla"
+  },
+  "A": {
+   "valor": 16,
+   "expone": false,
+   "descripcion": "bits de la amplitud"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "nco_axi",
+  "avalon": "nco_avalon",
+  "wb": "nco_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "seno",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 16,
+    "descripcion": "seno con signo, una muestra por ciclo"
+   },
+   {
+    "nombre": "coseno",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 16,
+    "descripcion": "coseno con signo, una muestra por ciclo"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "coe_seno",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 16,
+    "descripcion": "seno con signo, una muestra por ciclo"
+   },
+   {
+    "nombre": "coe_coseno",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 16,
+    "descripcion": "coseno con signo, una muestra por ciclo"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "seno",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 16,
+    "descripcion": "seno con signo, una muestra por ciclo"
+   },
+   {
+    "nombre": "coseno",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 16,
+    "descripcion": "coseno con signo, una muestra por ciclo"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 43A, versión 1.0",
+   "reset": 1134559488,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 1134559488,
+     "descripcion": "Identificador: 43A, versión 1.0",
+     "reloj": null,
+     "liga": "1134559488",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 4,
+   "descripcion": "Control",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "EN",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 oscila; 0 tiene el acumulador a cero",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "FCW",
+   "desp": 8,
+   "descripcion": "Palabra de sintonía: f = FCW·f_clk/2^32",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "Palabra de sintonía: f = FCW·f_clk/2^32",
+     "reloj": null,
+     "liga": "fcw",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": "CTRL.EN",
+ "interrupciones": [],
+ "flujos": {
+  "entrada": [],
+  "salida": []
+ },
+ "conduits": [
+  {
+   "nombre": "seno",
+   "puerto": "seno",
+   "dir": "output",
+   "ancho": 16,
+   "descripcion": "seno con signo, una muestra por ciclo",
+   "reposo": null
+  },
+  {
+   "nombre": "coseno",
+   "puerto": "coseno",
+   "dir": "output",
+   "ancho": 16,
+   "descripcion": "coseno con signo, una muestra por ciclo",
+   "reposo": null
+  }
+ ]
+}

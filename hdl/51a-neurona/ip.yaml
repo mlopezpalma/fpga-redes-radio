@@ -1,0 +1,75 @@
+# 51a-neurona como IP: los pares (x, w) entran por AXI4-Stream con el sesgo de su neurona, tuser = primer par y
+# tlast = último; la escala de la capa (m0, desp) va por registros. herramientas/ip.py saca ip/.
+nombre: neurona
+titulo: Neurona cuantizada de 8 bits
+descripcion: MAC de 8 × 8 bits, requantización con m0 y desplazamiento, y ReLU saturada a 8 bits
+version: "1.0"
+nucleo:
+  modulo: neurona
+  ficheros: [rtl/neurona.v]
+  reloj: clk
+  reset: rst
+parametros:
+  BX: {valor: 8, descripcion: bits de x y de y (sin signo)}
+  BW: {valor: 8, descripcion: bits de w (con signo)}
+  NLOG: {valor: 8, descripcion: "hasta 2^NLOG entradas por neurona"}
+  BM: {valor: 16, descripcion: bits de m0}
+  WA: {valor: 25, descripcion: "bits del acumulador y del sesgo (BX + BW + NLOG + 1)"}
+registros:
+  - {nombre: M0, acceso: rw, puerto: m0, reset: 32768, descripcion: "Multiplicador de requantización: M = m0 · 2^-desp"}
+  - {nombre: DESP, acceso: rw, puerto: desp, reset: 16, descripcion: "Desplazamiento de requantización (1 a 63)"}
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: IRQ_EN, acceso: rw, reset: 0, descripcion: "1 deja salir Y y DESB por irq"}
+  - nombre: ESTADO
+    descripcion: Estado; los w1c se borran escribiendo 1
+    campos:
+      - {nombre: Y, acceso: w1c, pone: val_sal, descripcion: "Ha salido la y de una neurona"}
+      - {nombre: DESB, acceso: w1c, pone: "@y.desborde", descripcion: "Una y no cabía en el FIFO de salida"}
+  - {nombre: OCUPACION, acceso: ro, puerto: "@y.ocupacion", descripcion: "Salidas en el FIFO"}
+flujos:
+  entrada:
+    # tdata = {sesgo, w, x}: x en los bits 7:0, w en los 15:8 y el sesgo (WA bits, se lee con el primer par) encima
+    - {nombre: par, datos: [x, w, sesgo], valido: val, usuario: primero, ultimo: ultimo}
+  salida:
+    - {nombre: y, datos: y, valido: val_sal, fifo: 16}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.Y, ESTADO.DESB], habilita: CTRL.IRQ_EN}
+prueba:
+  flujo:
+    # los pares por el flujo, con tuser (primer par) y tlast (último); la referencia es modelo.neurona()
+    - nombre: dirigida
+      programa: {M0: 32768, DESP: 18}
+      entradas:
+        par: |
+          ns = [([10, 20, 30, 40], [1, -2, 3, 4], 6), ([200, 0, 255, 7], [-5, 9, -1, 2], 100),
+                ([255, 255, 255, 255], [127, 127, 127, 127], 0)]
+          pri = [int(k == 0) for xs, _, _ in ns for k in range(len(xs))]
+          ult = [int(k == len(xs) - 1) for xs, _, _ in ns for k in range(len(xs))]
+          resultado = [x | (w & 0xFF) << 8 | (b & ((1 << WA) - 1)) << 16 for xs, ws, b in ns for x, w in zip(xs, ws)]
+        par.usuario: pri
+        par.ultimo: ult
+      salidas: {y: "[28, 0, 255]"}
+    - nombre: aleatoria
+      programa: {M0: 45000, DESP: 22}
+      entradas:
+        par: |
+          r = random.Random(46)
+          resultado, pri, ult, ref = [], [], [], []
+          for _ in range(30):
+              n = r.randint(1, 40)
+              b = r.randint(-5000, 5000)
+              xs = [r.randint(0, 255) for _ in range(n)]
+              ws = [r.randint(-128, 127) for _ in range(n)]
+              resultado += [x | (w & 0xFF) << 8 | (b & ((1 << WA) - 1)) << 16 for x, w in zip(xs, ws)]
+              pri += [int(k == 0) for k in range(n)]
+              ult += [int(k == n - 1) for k in range(n)]
+              ref.append(modelo.neurona(xs, ws, b, 45000, 22)[0])
+        par.usuario: pri
+        par.ultimo: ult
+      salidas: {y: ref}
+  interrupcion:
+    - nombre: irq
+      provoca: {flujo: {par: "[(1 | 1 << 8, 1, 1)]"}}
+      ciclos: 200

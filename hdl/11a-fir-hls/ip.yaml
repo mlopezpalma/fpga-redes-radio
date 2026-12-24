@@ -1,0 +1,26 @@
+# 11a-fir-hls como IP de Vitis HLS (extensión «hls»): ip.py --hls sintetiza fir() con una función top que le
+# pone s_axi_control (ap_ctrl_hs: ap_start, ap_done, auto_restart, interrupción) y la exporta con
+# export_design -format ip_catalog. El mapa de registros sale de la cabecera que escribe Vitis HLS.
+nombre: fir_hls
+titulo: FIR de 16 tomas (Vitis HLS)
+descripcion: FIR de 16 tomas en C++ con Vitis HLS 2024.2, con s_axi_control y AXI4-Stream
+version: "1.0"
+hls:
+  fuentes: [hls/fir.cpp]
+  incluye: [hls/fir.h, hls/fir_coef.h]
+  funcion: fir
+  mhz: 300
+  argumentos:
+    - {nombre: x, tipo: "hls::stream<dato_t> &", interfaz: axis, sentido: entrada, signo: true}
+    - {nombre: y, tipo: "hls::stream<dato_t> &", interfaz: axis, sentido: salida, signo: true}
+prueba:
+  flujo:
+    - nombre: aleatoria
+      programa: {CTRL.AUTO_RESTART: 1, CTRL.AP_START: 1}
+      entradas: {x: "azar(500, -32768, 32767, 11) + [32767] * 32 + [-32768] * 32"}
+      salidas: {y: "modelo.fir(x)"}
+  interrupcion:
+    - nombre: irq
+      provoca: {registros: {GIE.GIE: 1, IER.AP_DONE: 1, CTRL.AP_START: 1}, flujo: {x: [1000]}}
+      ciclos: 400
+      borra: {ISR.AP_DONE: 1}

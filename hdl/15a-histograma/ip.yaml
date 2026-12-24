@@ -1,0 +1,44 @@
+# 15a-histograma como IP: las muestras entran por AXI4-Stream (el núcleo frena con «listo» mientras borra) y las
+# cuentas se leen por registro: con el flujo parado, la BRAM lee sin parar la casilla de DIR y CUENTA la da dos
+# ciclos después. Poner EN a 0 y a 1 borra el histograma.
+nombre: histograma
+titulo: Histograma de 1024 casillas
+descripcion: Histograma de muestras de 10 bits en BRAM, una muestra por ciclo, cuentas de 18 bits con saturación
+version: "1.0"
+nucleo:
+  modulo: histograma
+  ficheros: [rtl/histograma.v]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {lee: 0}
+parametros:
+  B: {valor: 10, descripcion: "bits de la muestra: 2^B casillas"}
+  W: {valor: 18, descripcion: bits de cada cuenta}
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: EN, acceso: rw, reset: 1, descripcion: "0 tiene el núcleo en reset; al volver a 1 borra las casillas"}
+  - nombre: ESTADO
+    descripcion: Estado
+    campos:
+      - {nombre: LISTO, acceso: ro, puerto: listo, descripcion: "0 mientras borra las casillas"}
+  - {nombre: CASILLAS, acceso: const, valor: "1 << B", ancho: 16, descripcion: "Casillas del histograma (2^B)"}
+  - {nombre: DIR, acceso: rw, reset: 0, puerto: dir, descripcion: "Casilla que se lee en CUENTA (con el flujo parado)"}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: "Cuenta de la casilla DIR, dos ciclos después"}
+flujos:
+  entrada:
+    - {nombre: x, datos: dato, valido: val, listo: listo}
+prueba:
+  flujo:
+    - nombre: muestras
+      entradas: {x: "azar(3000, 0, 1023, 15)"}
+  secuencia:
+    - nombre: borrado
+      pasos:
+        - espera: 1100
+        - escribe: {DIR: 37}
+        - lee: {ESTADO.LISTO: "1", CUENTA: "0"}
+        - escribe: {DIR: 1023}
+        - lee: {CUENTA: "0"}

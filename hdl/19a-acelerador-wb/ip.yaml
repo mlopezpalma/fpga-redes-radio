@@ -1,0 +1,39 @@
+# 19a-acelerador-wb como IP de paso directo (extensión «nativo»): el acelerador ya es un esclavo Wishbone B4
+# clásico. La variante Wishbone es el núcleo tal cual; la AXI4-Lite y la Avalon llevan el puente generado.
+nombre: punto
+titulo: Producto escalar int8 por Wishbone
+descripcion: Acelerador de producto escalar de cuatro int8 por escritura, con acumulador de 32 bits y salida ReLU int8
+version: "1.0"
+nucleo:
+  modulo: acelerador_wb
+  ficheros: [rtl/acelerador_wb.v]
+  reloj: clk
+  reset: rst
+nativo:
+  bus: wishbone
+  prefijo: wb_
+registros:                   # el mapa del núcleo (direcciones de palabra × 4)
+  - {nombre: ID, desp: 0x00, acceso: const, valor: 0x19A00100, descripcion: "Identificador: 19A, versión 1.0"}
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: "Órdenes; se lee 0"
+    campos:
+      - {nombre: BORRA, acceso: pulso, descripcion: "1 borra ACC y N"}
+  - {nombre: A, desp: 0x08, acceso: rw, ancho: 32, descripcion: "Cuatro int8 (byte 0 en 7:0)"}
+  - {nombre: B, desp: 0x0C, acceso: rw, ancho: 32, descripcion: "Cuatro int8; escribirlo suma A0·B0+…+A3·B3 a ACC"}
+  - {nombre: ACC, desp: 0x10, acceso: ro, ancho: 32, descripcion: "Acumulador con signo (da la vuelta)"}
+  - {nombre: N, desp: 0x14, acceso: ro, ancho: 32, descripcion: "Escrituras de B desde el último borrado"}
+  - {nombre: DESPL, desp: 0x18, acceso: rw, ancho: 5, descripcion: "Desplazamiento de RES"}
+  - {nombre: RES, desp: 0x1C, acceso: ro, ancho: 8, descripcion: "min(max(ACC >>> DESPL, 0), 127)"}
+prueba:
+  secuencia:
+    - nombre: producto
+      pasos:
+        - escribe: {CTRL: 1, DESPL: 4}
+        - escribe: {A: "modelo.empaqueta([1, -2, 3, -128])[0]", B: "modelo.empaqueta([5, 6, -7, -128])[0]"}
+        - escribe: {A: "modelo.empaqueta([127, 127, -1, 0])[0]", B: "modelo.empaqueta([2, -3, 9, 100])[0]"}
+        - espera: 4
+        - lee:
+            ACC: "modelo.con_signo(modelo.producto_escalar([1, -2, 3, -128, 127, 127, -1, 0], [5, 6, -7, -128, 2, -3, 9, 100])) & 0xFFFFFFFF"
+            N: "2"
+            RES: "modelo.relu8(modelo.producto_escalar([1, -2, 3, -128, 127, 127, -1, 0], [5, 6, -7, -128, 2, -3, 9, 100]) & 0xFFFFFFFF, 4)"

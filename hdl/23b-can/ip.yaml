@@ -1,0 +1,50 @@
+# 23b-can como IP: un nodo CAN 2.0A con su trama de envío y la última recibida por registros (los 64 bits de datos
+# en dos registros de 32: trozos del puerto del núcleo), los sucesos en ESTADO con interrupción, y can_tx/can_rx como
+# conduits hacia el transceptor. En el banco, can_rx = can_tx: el nodo se oye a sí mismo y nadie da el ACK.
+nombre: can
+titulo: Nodo CAN 2.0A
+descripcion: Nodo CAN 2.0A con tramas de datos estándar, arbitraje, relleno, CRC-15 y ACK; sin contadores de error
+version: "1.0"
+nucleo:
+  modulo: can_nodo
+  ficheros: [rtl/can_nodo.v]
+  reloj: clk
+  reset: rst
+parametros:
+  BRP: {valor: 2, expone: true, descripcion: "ciclos de reloj por cuanto (tq)"}
+  TSEG1: {valor: 6, expone: true, descripcion: "PROP_SEG + PHASE_SEG1, en tq"}
+  TSEG2: {valor: 3, expone: true, descripcion: "PHASE_SEG2, en tq"}
+  SJW: {valor: 2, expone: true, descripcion: "salto máximo de resincronización, en tq"}
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: ENVIA, acceso: pulso, puerto: tx_pet, descripcion: "1 guarda la trama de TX_* y la envía"}
+      - {nombre: IRQ_EN, acceso: rw, reset: 0, descripcion: "1 deja salir HECHO, RX y ERR por irq"}
+  - nombre: ESTADO
+    descripcion: Estado; los w1c se borran escribiendo 1
+    campos:
+      - {nombre: PEND, acceso: ro, puerto: tx_pend, descripcion: "Hay una trama por enviar"}
+      - {nombre: HECHO, acceso: w1c, pone: tx_hecho, descripcion: "Trama enviada y reconocida"}
+      - {nombre: PERDIDO, acceso: w1c, pone: tx_perdido, descripcion: "Arbitraje perdido (se reintenta)"}
+      - {nombre: RX, acceso: w1c, pone: rx_val, descripcion: "Trama recibida sin error en RX_*"}
+      - {nombre: ERR, acceso: w1c, pone: rx_err, descripcion: "Error de relleno, forma, bit, CRC o sin ACK"}
+  - {nombre: TX_ID, acceso: rw, reset: 0, puerto: tx_id, descripcion: "Identificador de 11 bits"}
+  - {nombre: TX_DLC, acceso: rw, reset: 0, puerto: tx_dlc, descripcion: "Bytes de datos (0 a 8)"}
+  - {nombre: TX_DATOS_ALTO, acceso: rw, reset: 0, puerto: "tx_datos[63:32]", descripcion: "Bytes 0 a 3 (el 0 en 31:24)"}
+  - {nombre: TX_DATOS_BAJO, acceso: rw, reset: 0, puerto: "tx_datos[31:0]", descripcion: "Bytes 4 a 7"}
+  - {nombre: RX_ID, acceso: ro, puerto: rx_id, descripcion: "Identificador de la última trama recibida"}
+  - {nombre: RX_DLC, acceso: ro, puerto: rx_dlc, descripcion: "Bytes de la última trama recibida"}
+  - {nombre: RX_DATOS_ALTO, acceso: ro, puerto: "rx_datos[63:32]", descripcion: "Bytes 0 a 3 recibidos"}
+  - {nombre: RX_DATOS_BAJO, acceso: ro, puerto: "rx_datos[31:0]", descripcion: "Bytes 4 a 7 recibidos"}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.HECHO, ESTADO.RX, ESTADO.ERR], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: can_tx, puerto: can_tx, descripcion: "hacia el transceptor (1 recesivo)"}
+  - {nombre: can_rx, puerto: can_rx, descripcion: "desde el transceptor (reposo recesivo)", reposo: 1}
+prueba:
+  bucle: {can_rx: can_tx}
+  interrupcion:
+    - nombre: irq            # sin otro nodo nadie da el ACK: la trama acaba en ERR
+      provoca: {registros: {TX_ID: 0x123, TX_DLC: 2, TX_DATOS_ALTO: 0xA55A0000, CTRL.ENVIA: 1}}
+      ciclos: 6000

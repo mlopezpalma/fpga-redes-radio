@@ -1,0 +1,295 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "40a-complementario",
+ "nombre": "complementario",
+ "titulo": "Filtro complementario de inclinación",
+ "version": "1.0",
+ "id": "0x40A00100",
+ "vlnv": "libro-fpga:libro:complementario_axi:1.0",
+ "nucleo": "complementario",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {
+  "K": {
+   "valor": 8,
+   "expone": false,
+   "descripcion": "1 − α = 2^-K"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "complementario_axi",
+  "avalon": "complementario_avalon",
+  "wb": "complementario_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "s_axis_wz",
+    "tipo": "AXI4-Stream",
+    "modo": "esclavo",
+    "ancho": 48,
+    "descripcion": "datos que entran en complementario.w+z (48 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "m_axis_theta",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 32,
+    "descripcion": "datos de complementario.theta (32 bits, con signo); FIFO de 16 palabras y crédito sobre wz",
+    "tlast": false,
+    "reloj": null
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "asi_wz",
+    "tipo": "Avalon-ST",
+    "modo": "esclavo",
+    "ancho": 48,
+    "descripcion": "datos que entran en complementario.w+z (48 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "aso_theta",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 32,
+    "descripcion": "datos de complementario.theta (32 bits, con signo); FIFO de 16 palabras y crédito sobre wz",
+    "tlast": false,
+    "reloj": null
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "sink_wz",
+    "tipo": "flujo LiteX",
+    "modo": "esclavo",
+    "ancho": 48,
+    "descripcion": "datos que entran en complementario.w+z (48 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "source_theta",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 32,
+    "descripcion": "datos de complementario.theta (32 bits, con signo); FIFO de 16 palabras y crédito sobre wz",
+    "tlast": false,
+    "reloj": null
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 40A, versión 1.0",
+   "reset": 1084227840,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 1084227840,
+     "descripcion": "Identificador: 40A, versión 1.0",
+     "reloj": null,
+     "liga": "1084227840",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "B0",
+   "desp": 4,
+   "descripcion": "Sesgo calibrado del giróscopo (LSB, con signo)",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 15,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "Sesgo calibrado del giróscopo (LSB, con signo)",
+     "reloj": null,
+     "liga": "b0",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 8,
+   "descripcion": "Estado del flujo de salida",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "OCUPACION",
+     "lsb": 0,
+     "msb": 4,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Ángulos en el FIFO de salida",
+     "reloj": null,
+     "liga": "@theta.ocupacion",
+     "expr": null
+    },
+    {
+     "nombre": "DESB",
+     "lsb": 8,
+     "msb": 8,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Un ángulo no cabía en el FIFO; escribir 1 borra",
+     "reloj": null,
+     "liga": "@theta.desborde",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [],
+ "flujos": {
+  "entrada": [
+   {
+    "nombre": "wz",
+    "partes": [
+     "w",
+     "z"
+    ],
+    "valido": "val_ent",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 48,
+    "ancho_e": "48",
+    "dw": 48,
+    "dw_e": "48",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null
+   }
+  ],
+  "salida": [
+   {
+    "nombre": "theta",
+    "partes": [
+     "theta"
+    ],
+    "valido": "val_sal",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": true,
+    "ancho": 32,
+    "ancho_e": "32",
+    "dw": 32,
+    "dw_e": "32",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": 16,
+    "credito": "wz",
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   }
+  ]
+ },
+ "conduits": []
+}

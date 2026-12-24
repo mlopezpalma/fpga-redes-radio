@@ -1,0 +1,310 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "18a-integrador",
+ "nombre": "integrador",
+ "titulo": "Integrador con saturación simétrica",
+ "version": "1.0",
+ "id": "0x18A00100",
+ "vlnv": "libro-fpga:libro:integrador_axi:1.0",
+ "nucleo": "integrador",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {
+  "W": {
+   "valor": 16,
+   "expone": false,
+   "descripcion": "bits de x"
+  },
+  "A": {
+   "valor": 20,
+   "expone": false,
+   "descripcion": "bits del acumulador"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "integrador_axi",
+  "avalon": "integrador_avalon",
+  "wb": "integrador_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "s_axis_x",
+    "tipo": "AXI4-Stream",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en integrador.x (16 bits, con signo); el núcleo no frena: tready siempre a 1",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.SATURO = 1, si CTRL.IRQ_EN = 1"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "asi_x",
+    "tipo": "Avalon-ST",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en integrador.x (16 bits, con signo); el núcleo no frena: tready siempre a 1",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "ins_irq_irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.SATURO = 1, si CTRL.IRQ_EN = 1"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "sink_x",
+    "tipo": "flujo LiteX",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en integrador.x (16 bits, con signo); el núcleo no frena: tready siempre a 1",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.SATURO = 1, si CTRL.IRQ_EN = 1"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 18A, versión 1.0",
+   "reset": 413139200,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 413139200,
+     "descripcion": "Identificador: 18A, versión 1.0",
+     "reloj": null,
+     "liga": "413139200",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 4,
+   "descripcion": "Control",
+   "reset": 1,
+   "campos": [
+    {
+     "nombre": "EN",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "rw",
+     "reset": 1,
+     "descripcion": "0 pone el acumulador a 0 (el núcleo queda en reset)",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    },
+    {
+     "nombre": "RESTA",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 resta las muestras en vez de sumarlas",
+     "reloj": null,
+     "liga": "resta",
+     "expr": null
+    },
+    {
+     "nombre": "IRQ_EN",
+     "lsb": 2,
+     "msb": 2,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 deja salir SATURO por irq",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 8,
+   "descripcion": "Estado",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "SAT",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "1 si la última suma se recortó",
+     "reloj": null,
+     "liga": "sat",
+     "expr": null
+    },
+    {
+     "nombre": "SATURO",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Alguna suma se ha recortado; se borra escribiendo 1",
+     "reloj": null,
+     "liga": "sat",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ACUM",
+   "desp": 12,
+   "descripcion": "El acumulador, 20 bits con signo",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 19,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "El acumulador, 20 bits con signo",
+     "reloj": null,
+     "liga": "y",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": "CTRL.EN",
+ "interrupciones": [
+  {
+   "nombre": "irq",
+   "fuente": [
+    "ESTADO.SATURO"
+   ],
+   "habilita": "CTRL.IRQ_EN",
+   "puerto": null
+  }
+ ],
+ "flujos": {
+  "entrada": [
+   {
+    "nombre": "x",
+    "partes": [
+     "x"
+    ],
+    "valido": "x_val",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": true,
+    "ancho": 16,
+    "ancho_e": "16",
+    "dw": 16,
+    "dw_e": "16",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null
+   }
+  ],
+  "salida": []
+ },
+ "conduits": []
+}

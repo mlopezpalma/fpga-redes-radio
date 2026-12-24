@@ -1,0 +1,35 @@
+# 13b-axis como IP: flujo con contrapresión de punta a punta (el núcleo ya habla AXI4-Stream) y la ganancia por
+# registro. De aquí, herramientas/ip.py saca ip/ (no se edita a mano).
+nombre: ganancia
+titulo: Ganancia AXI4-Stream con saturación
+descripcion: Multiplica cada muestra de 16 bits por una ganancia Q7.8 con saturación; registro de reserva (skid)
+version: "1.0"
+nucleo:
+  modulo: axis_ganancia
+  ficheros: [rtl/axis_ganancia.v]
+  reloj: clk
+  reset: rst
+parametros:
+  W: {valor: 16, descripcion: bits de las muestras, con signo}
+  SH: {valor: 8, descripcion: "bits fraccionarios de la ganancia (Q7.8)"}
+  MODO: {valor: 2, expone: true, descripcion: "0 espera, 1 segmentado, 2 skid"}
+registros:
+  - {nombre: GANANCIA, acceso: rw, reset: 256, puerto: ganancia, descripcion: "Ganancia Q7.8 con signo (256 = 1,0)"}
+flujos:
+  entrada:
+    - {nombre: x, datos: s_axis_tdata, valido: s_axis_tvalid, listo: s_axis_tready, ultimo: s_axis_tlast, signo: true}
+  salida:
+    - {nombre: y, datos: m_axis_tdata, valido: m_axis_tvalid, listo: m_axis_tready, ultimo: m_axis_tlast, signo: true}
+prueba:
+  flujo:
+    - nombre: unidad
+      entradas: {x: "azar(200, -32768, 32767, 13)"}
+      salidas: {y: "[modelo.ganancia(v, 256) for v in x]"}
+    - nombre: satura
+      programa: {GANANCIA: 1000}
+      entradas: {x: "[32767, -32768, 0, 1, -1] + azar(400, -32768, 32767, 31)"}
+      salidas: {y: "[modelo.ganancia(v, 1000) for v in x]"}
+    - nombre: negativa
+      programa: {GANANCIA: 0xFF80}
+      entradas: {x: "azar(400, -32768, 32767, 7)"}
+      salidas: {y: "[modelo.ganancia(v, -128) for v in x]"}

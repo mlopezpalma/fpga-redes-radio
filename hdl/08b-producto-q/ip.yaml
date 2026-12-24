@@ -1,0 +1,52 @@
+# 08b-producto-q como IP: coprocesador por registros. El núcleo multiplica a·b en Q1.15 cada ciclo, sin «valido»;
+# A y B se escriben por el bus, Y se lee (la latencia de 2 ciclos es menor que la de una lectura del bus).
+nombre: producto_q
+titulo: Producto Q1.15 con redondeo a par y saturación
+descripcion: Producto de dos números Q1.15 con redondeo al par más cercano y saturación, latencia de 2 ciclos
+version: "1.0"
+nucleo:
+  modulo: producto_q
+  ficheros: [rtl/producto_q.v]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  W: {valor: 16, descripcion: bits de a, b e y}
+  F: {valor: 15, descripcion: bits fraccionarios}
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: EN, acceso: rw, reset: 0, descripcion: "1 multiplica; 0 tiene el núcleo en reset (Y = 0)"}
+  - nombre: FORMA
+    descripcion: Formato
+    campos:
+      - {nombre: W, acceso: const, valor: W, ancho: 8, descripcion: "Bits de a, b e y"}
+      - {nombre: F, acceso: const, valor: F, ancho: 8, descripcion: "Bits fraccionarios"}
+  - {nombre: A, acceso: rw, puerto: a, reset: 0, descripcion: "Factor a (Q1.15)"}
+  - {nombre: B, acceso: rw, puerto: b, reset: 0, descripcion: "Factor b (Q1.15)"}
+  - {nombre: Y, acceso: ro, puerto: y, descripcion: "Producto a·b redondeado y saturado (Q1.15)"}
+conduits:
+  - {nombre: y, puerto: y, descripcion: "producto, para la etapa siguiente"}
+prueba:
+  conduit:
+    - nombre: medio_por_medio
+      programa: {A.VALOR: 16384, B.VALOR: 16384}
+      arranque: CTRL.EN
+      ciclos: 6
+      salidas: "{'y': [0] + [modelo.producto(16384, 16384) & 0xFFFF] * (ciclos - 1)}"
+    - nombre: empate_a_par
+      programa: {A.VALOR: 3, B.VALOR: 16384}
+      arranque: CTRL.EN
+      ciclos: 6
+      salidas: "{'y': [0] + [modelo.producto(3, 16384) & 0xFFFF] * (ciclos - 1)}"
+    - nombre: satura
+      programa: {A.VALOR: -32768, B.VALOR: -32768}
+      arranque: CTRL.EN
+      ciclos: 6
+      salidas: "{'y': [0] + [modelo.producto(-32768, -32768) & 0xFFFF] * (ciclos - 1)}"
+    - nombre: negativo
+      programa: {A.VALOR: -12345, B.VALOR: 23456}
+      arranque: CTRL.EN
+      ciclos: 6
+      salidas: "{'y': [0] + [modelo.producto(-12345, 23456) & 0xFFFF] * (ciclos - 1)}"

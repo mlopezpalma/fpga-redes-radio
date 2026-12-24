@@ -1,0 +1,306 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "46a-mod-qpsk",
+ "nombre": "mod_qpsk",
+ "titulo": "Modulador QPSK con raíz de coseno alzado",
+ "version": "1.0",
+ "id": "0x46A00100",
+ "vlnv": "libro-fpga:libro:mod_qpsk_axi:1.0",
+ "nucleo": "mod_qpsk",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {
+  "L": {
+   "valor": 4,
+   "expone": false,
+   "descripcion": "muestras por símbolo"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "mod_qpsk_axi",
+  "avalon": "mod_qpsk_avalon",
+  "wb": "mod_qpsk_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "s_axis_d",
+    "tipo": "AXI4-Stream",
+    "modo": "esclavo",
+    "ancho": 8,
+    "descripcion": "datos que entran en mod_qpsk.d (2 bits); el núcleo no frena: tready siempre a 1",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "m_axis_iq",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 32,
+    "descripcion": "datos de mod_qpsk.i+q (32 bits); FIFO de 64 palabras",
+    "tlast": false,
+    "reloj": null
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "asi_d",
+    "tipo": "Avalon-ST",
+    "modo": "esclavo",
+    "ancho": 8,
+    "descripcion": "datos que entran en mod_qpsk.d (2 bits); el núcleo no frena: tready siempre a 1",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "aso_iq",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 32,
+    "descripcion": "datos de mod_qpsk.i+q (32 bits); FIFO de 64 palabras",
+    "tlast": false,
+    "reloj": null
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "sink_d",
+    "tipo": "flujo LiteX",
+    "modo": "esclavo",
+    "ancho": 8,
+    "descripcion": "datos que entran en mod_qpsk.d (2 bits); el núcleo no frena: tready siempre a 1",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "source_iq",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 32,
+    "descripcion": "datos de mod_qpsk.i+q (32 bits); FIFO de 64 palabras",
+    "tlast": false,
+    "reloj": null
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 46A, versión 1.0",
+   "reset": 1184891136,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 1184891136,
+     "descripcion": "Identificador: 46A, versión 1.0",
+     "reloj": null,
+     "liga": "1184891136",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 4,
+   "descripcion": "Control",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "EN",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 modula; 0 tiene el núcleo en reset",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 8,
+   "descripcion": "Estado de los flujos; los w1c se borran escribiendo 1",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "SUBD",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "El núcleo pidió un símbolo y no había",
+     "reloj": null,
+     "liga": "@d.subdesborde",
+     "expr": null
+    },
+    {
+     "nombre": "DESB",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Una muestra no cabía en el FIFO de salida",
+     "reloj": null,
+     "liga": "@iq.desborde",
+     "expr": null
+    },
+    {
+     "nombre": "OCUPACION",
+     "lsb": 8,
+     "msb": 14,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Muestras en el FIFO de salida",
+     "reloj": null,
+     "liga": "@iq.ocupacion",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": "CTRL.EN",
+ "interrupciones": [],
+ "flujos": {
+  "entrada": [
+   {
+    "nombre": "d",
+    "partes": [
+     "d"
+    ],
+    "valido": null,
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 2,
+    "ancho_e": "2",
+    "dw": 8,
+    "dw_e": "8",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": "pide",
+    "intervalo": null,
+    "valido_previo": null
+   }
+  ],
+  "salida": [
+   {
+    "nombre": "iq",
+    "partes": [
+     "i",
+     "q"
+    ],
+    "valido": "iq_val",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 32,
+    "ancho_e": "32",
+    "dw": 32,
+    "dw_e": "32",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": 64,
+    "credito": null,
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   }
+  ]
+ },
+ "conduits": []
+}

@@ -1,0 +1,39 @@
+# 19b-soc-picorv32 como IP: el SoC entero (PicoRV32, RAM con el programa y el acelerador 19a por Wishbone) dentro de
+# una IP. El PS lo arranca y lo para con CTRL.EN (el SoC está en reset con 0); lo que el programa escribe en su
+# registro SALIDA sale por AXI4-Stream, con FIFO; TRAP (la CPU se ha parado por un error) y cada dato nuevo van a la
+# interrupción. El programa es el de rtl/firmware.hex (sw/programa.c).
+nombre: soc
+titulo: SoC PicoRV32 con acelerador
+descripcion: PicoRV32 con 4 KiB de RAM y el acelerador de producto escalar 19a; sus resultados, por AXI4-Stream
+version: "1.0"
+nucleo:
+  modulo: soc
+  ficheros: [rtl/soc.v, ../19a-acelerador-wb/rtl/acelerador_wb.v, ../../terceros/picorv32/picorv32.v]
+  datos: [rtl/firmware.hex]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: EN, acceso: rw, reset: 0, descripcion: "1 suelta el reset del SoC; 0 lo para"}
+      - {nombre: IRQ_EN, acceso: rw, reset: 0, descripcion: "1 deja salir DATO, TRAP y DESB por irq"}
+  - nombre: ESTADO
+    descripcion: Estado; los w1c se borran escribiendo 1
+    campos:
+      - {nombre: DATO, acceso: w1c, pone: salida_val, descripcion: "El programa ha escrito un resultado"}
+      - {nombre: TRAP, acceso: ro, puerto: trap, descripcion: "La CPU se ha parado por un error"}
+      - {nombre: DESB, acceso: w1c, pone: "@salida.desborde", descripcion: "Un resultado no cabía en el FIFO"}
+      - {nombre: OCUPACION, acceso: ro, puerto: "@salida.ocupacion", bits: "12:8", descripcion: "Resultados en el FIFO"}
+flujos:
+  salida:
+    - {nombre: salida, datos: salida, valido: salida_val, fifo: 16}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.DATO, ESTADO.TRAP, ESTADO.DESB], habilita: CTRL.IRQ_EN}
+prueba:
+  interrupcion:
+    - nombre: irq            # el programa escribe su primer resultado: la CPU, la RAM y el bus funcionan
+      provoca: {registros: {CTRL.EN: 1}}
+      ciclos: 60000
+      para: {CTRL.EN: 0}      # parado el SoC, ya no escribe más resultados mientras se borra

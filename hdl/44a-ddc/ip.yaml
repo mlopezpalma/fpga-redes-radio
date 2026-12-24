@@ -1,0 +1,52 @@
+# 44a-ddc como IP: la muestra del ADC entra como conduit (una por ciclo, sin valid: el ADC no se para); I y Q salen
+# diezmados por un flujo; la sintonía, por registro (tras el reset, f_s/4, la frecuencia intermedia clásica).
+# El banco no escribe FCW: el NCO corre desde el reset y la lista del conduit empieza K ciclos después.
+nombre: ddc
+titulo: Receptor digital DDC
+descripcion: Conversor digital de bajada; NCO de 43a, CIC de 4 etapas diezmando por 16 y compensador FIR de 21 tomas diezmando por 2
+version: "1.0"
+nucleo:
+  modulo: ddc
+  ficheros: [rtl/ddc.v, ../43a-nco/rtl/nco.v, ../29a-cic/rtl/cic_dec.v, ../26a-fir/rtl/fir_ts.v]
+  datos: [rtl/ddc_comp.hex, rtl/tabla_cuarto.hex]
+  reloj: clk
+  reset: rst
+parametros:
+  WX: {valor: 12, descripcion: bits del ADC}
+  WM: {valor: 18, descripcion: bits de I y Q tras el mezclador}
+  R: {valor: 16, descripcion: diezmado del CIC}
+  NC: {valor: 4, descripcion: etapas del CIC}
+  NF: {valor: 21, descripcion: tomas del compensador}
+  WA: {valor: 36, descripcion: bits de las sumas del FIR}
+  COEF: {valor: ddc_comp.hex, descripcion: coeficientes del compensador}
+registros:
+  - {nombre: FCW, acceso: rw, puerto: fcw, reset: 0x40000000, descripcion: "Palabra de sintonía del NCO, con signo: f = FCW·f_s/2^32 (tras el reset, f_s/4)"}
+  - nombre: ESTADO
+    descripcion: Estado del flujo de salida
+    campos:
+      - {nombre: OCUPACION, acceso: ro, puerto: "@y.ocupacion", descripcion: "Muestras en el FIFO de salida"}
+      - {nombre: DESB, acceso: w1c, pone: "@y.desborde", bits: "8", descripcion: "Una muestra no cabía en el FIFO; escribir 1 borra"}
+flujos:
+  salida:
+    - {nombre: y, datos: [y_i, y_q], valido: y_val, fifo: 16}
+conduits:
+  - {nombre: x, puerto: x, descripcion: "muestra del ADC con signo, una por ciclo"}
+prueba:
+  flujo:
+    - nombre: sintonia_fs4
+      conduits: {x: "[max(-2048, min(2047, round(1800 * math.cos(2 * math.pi * 0.26 * k)))) & 0xFFF for k in range(4096)]"}
+      prefijo: true
+      salidas: &y
+        y: |
+          K = 3
+          xs = [0] * K + [v - 4096 if v >> 11 else v for v in x]
+          yi, yq = modelo.ddc(xs, 0x40000000)
+          resultado = [(int(a) & 0x3FFFF) | ((int(b) & 0x3FFFF) << 18) for a, b in zip(yi, yq)][:len(x) // 32 - 4]
+    - nombre: fondo_de_escala
+      conduits: {x: "[(2048 if k % 2 else 2047) for k in range(2048)]"}
+      prefijo: true
+      salidas: *y
+    - nombre: aleatoria
+      conduits: {x: "azar(3072, 0, 4095, 39)"}
+      prefijo: true
+      salidas: *y

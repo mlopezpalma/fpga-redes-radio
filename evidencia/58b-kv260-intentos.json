@@ -1,0 +1,276 @@
+{
+ "fecha": 1798103292.2567225,
+ "estado": "memoria",
+ "resultado": "memoria agotada al sintetizar (síntesis fuera de contexto de la DPU)",
+ "vivado": "2024.2",
+ "dpu": "Number of DPU Cores:1;Arch of DPU:B4096;RAM Usage:Low;Channel Augmentation:Enabled;DepthWiseConv:Enabled;AveragePool:Enabled;Conv ReLU Type:ReLU + LeakyReLU + ReLU6;Number of SFM cores:0;S-AXI Clock Mode:Independent;dpu_2x Clock Gating:Disabled;DSP48 Maximal Cascade Length:4;DSP48 Usage:High;Ultra-RAM Use per DPU:48;Enable timestamp auto-update:Enabled;Target Version:1.4.1;AXI Protocol:AXI4;S-AXI Data Width:32;M-AXI GP Data Width:32;M-AXI HP Data Width (DPU):128;M-AXI HP Data Width (SFM):128;M-AXI ID Width:2;DSP Slice Count:710;Ultra-RAM Count:48.0;Block-RAM Count:75.0",
+ "validado": true,
+ "intentos": {
+  "todo_14G": {
+   "tope_bytes": 15032385536,
+   "pico_bytes": 15032385536,
+   "oom_kill": 1
+  },
+  "todo_8G": {
+   "tope_bytes": 8589934592,
+   "pico_bytes": 8589934592,
+   "oom_kill": 6
+  }
+ },
+ "segundos": {
+  "todo": 692.2,
+  "bd": 26.3,
+  "todo_8G": 243.3
+ },
+ "sintesis_ooc": {
+  "kv260_dpu_dpu_0_synth_1": {
+   "estado": "memoria",
+   "ultima_fase": "Finished Timing Optimization",
+   "s": 124,
+   "pico_mb_vivado": 4648.336,
+   "procesos": "4"
+  },
+  "kv260_dpu_ps_0_synth_1": {
+   "estado": "ok",
+   "ultima_fase": "Finished Writing Synthesis Report",
+   "s": 23,
+   "pico_mb_vivado": 4566.453,
+   "procesos": "4"
+  },
+  "kv260_dpu_relojes_0_synth_1": {
+   "estado": "ok",
+   "ultima_fase": "Finished Writing Synthesis Report",
+   "s": 21,
+   "pico_mb_vivado": 3419.316,
+   "procesos": "4"
+  },
+  "kv260_dpu_rst_dpu_0_synth_1": {
+   "estado": "ok",
+   "ultima_fase": "Finished Writing Synthesis Report",
+   "s": 22,
+   "pico_mb_vivado": 3427.152,
+   "procesos": "4"
+  },
+  "kv260_dpu_rst_dsp_0_synth_1": {
+   "estado": "ok",
+   "ultima_fase": "Finished Writing Synthesis Report",
+   "s": 21,
+   "pico_mb_vivado": 3427.242,
+   "procesos": "4"
+  },
+  "kv260_dpu_rst_reg_0_synth_1": {
+   "estado": "ok",
+   "ultima_fase": "Finished Writing Synthesis Report",
+   "s": 21,
+   "pico_mb_vivado": 3427.531,
+   "procesos": "4"
+  },
+  "kv260_dpu_smc_hp0_0_synth_1": {
+   "estado": "ok",
+   "ultima_fase": "Finished Writing Synthesis Report",
+   "s": 55,
+   "pico_mb_vivado": 3566.586,
+   "procesos": "4"
+  },
+  "kv260_dpu_smc_hp1_0_synth_1": {
+   "estado": "ok",
+   "ultima_fase": "Finished Writing Synthesis Report",
+   "s": 56,
+   "pico_mb_vivado": 3570.539,
+   "procesos": "4"
+  },
+  "kv260_dpu_smc_hpc0_0_synth_1": {
+   "estado": "ok",
+   "ultima_fase": "Finished Writing Synthesis Report",
+   "s": 54,
+   "pico_mb_vivado": 3570.047,
+   "procesos": "4"
+  },
+  "kv260_dpu_smc_reg_0_synth_1": {
+   "estado": "ok",
+   "ultima_fase": "Finished Writing Synthesis Report",
+   "s": 41,
+   "pico_mb_vivado": 3566.418,
+   "procesos": "4"
+  }
+ },
+ "celdas": [
+  [
+   "dpu",
+   "xilinx.com:ip:dpuczdx8g:4.1"
+  ],
+  [
+   "ps",
+   "xilinx.com:ip:zynq_ultra_ps_e:3.5"
+  ],
+  [
+   "relojes",
+   "xilinx.com:ip:clk_wiz:6.0"
+  ],
+  [
+   "rst_dpu",
+   "xilinx.com:ip:proc_sys_reset:5.0"
+  ],
+  [
+   "rst_dsp",
+   "xilinx.com:ip:proc_sys_reset:5.0"
+  ],
+  [
+   "rst_reg",
+   "xilinx.com:ip:proc_sys_reset:5.0"
+  ],
+  [
+   "smc_hp0",
+   "xilinx.com:ip:smartconnect:1.0"
+  ],
+  [
+   "smc_hp1",
+   "xilinx.com:ip:smartconnect:1.0"
+  ],
+  [
+   "smc_hpc0",
+   "xilinx.com:ip:smartconnect:1.0"
+  ],
+  [
+   "smc_reg",
+   "xilinx.com:ip:smartconnect:1.0"
+  ]
+ ],
+ "direcciones": [
+  [
+   "/dpu/DPU0_M_AXI_DATA0",
+   "SEG_ps_HP0_DDR_HIGH",
+   "0x0800000000",
+   "0x0800000000"
+  ],
+  [
+   "/dpu/DPU0_M_AXI_DATA0",
+   "SEG_ps_HP0_DDR_LOW",
+   "0x0000000000",
+   "0x0080000000"
+  ],
+  [
+   "/dpu/DPU0_M_AXI_DATA0",
+   "SEG_ps_HP0_LPS_OCM",
+   "0x00FF000000",
+   "0x0001000000"
+  ],
+  [
+   "/dpu/DPU0_M_AXI_DATA0",
+   "SEG_ps_HP0_QSPI",
+   "0x00C0000000",
+   "0x0020000000"
+  ],
+  [
+   "/dpu/DPU0_M_AXI_DATA1",
+   "SEG_ps_HP1_DDR_HIGH",
+   "0x0800000000",
+   "0x0800000000"
+  ],
+  [
+   "/dpu/DPU0_M_AXI_DATA1",
+   "SEG_ps_HP1_DDR_LOW",
+   "0x0000000000",
+   "0x0080000000"
+  ],
+  [
+   "/dpu/DPU0_M_AXI_DATA1",
+   "SEG_ps_HP1_LPS_OCM",
+   "0x00FF000000",
+   "0x0001000000"
+  ],
+  [
+   "/dpu/DPU0_M_AXI_DATA1",
+   "SEG_ps_HP1_QSPI",
+   "0x00C0000000",
+   "0x0020000000"
+  ],
+  [
+   "/dpu/DPU0_M_AXI_INSTR",
+   "SEG_ps_HPC0_DDR_HIGH",
+   "0x0800000000",
+   "0x0800000000"
+  ],
+  [
+   "/dpu/DPU0_M_AXI_INSTR",
+   "SEG_ps_HPC0_DDR_LOW",
+   "0x0000000000",
+   "0x0080000000"
+  ],
+  [
+   "/dpu/DPU0_M_AXI_INSTR",
+   "SEG_ps_HPC0_LPS_OCM",
+   "0x00FF000000",
+   "0x0001000000"
+  ],
+  [
+   "/dpu/DPU0_M_AXI_INSTR",
+   "SEG_ps_HPC0_QSPI",
+   "0x00C0000000",
+   "0x0020000000"
+  ],
+  [
+   "/ps/Data",
+   "SEG_dpu_reg0",
+   "0x008F000000",
+   "0x0001000000"
+  ]
+ ],
+ "ip_estado": "c_node_v1_0_changelog.txt\n*(33) /tools/Xilinx2/Vivado/2024.2/data/ip/xilinx/sc_node_v1_0/doc/sc_node_v1_0_changelog.txt\n*(34) /tools/Xilinx2/Vivado/2024.2/data/ip/xilinx/sc_node_v1_0/doc/sc_node_v1_0_changelog.txt\n*(35) /tools/Xilinx2/Vivado/2024.2/data/ip/xilinx/sc_node_v1_0/doc/sc_node_v1_0_changelog.txt\n*(36) /tools/Xilinx2/Vivado/2024.2/data/ip/xilinx/sc_node_v1_0/doc/sc_node_v1_0_changelog.txt\n*(37) /tools/Xilinx2/Vivado/2024.2/data/ip/xilinx/sc_exit_v1_0/doc/sc_exit_v1_0_changelog.txt\n*(38) /tools/Xilinx2/Vivado/2024.2/data/ip/xilinx/sc_sc2axi_v1_0/doc/sc_sc2axi_v1_0_changelog.txt\n*(39) /tools/Xilinx2/Vivado/2024.2/data/ip/xilinx/xlconstant_v1_1/doc/xlconstant_v1_1_changelog.txt\n*(40) /tools/Xilinx2/Vivado/2024.2/data/ip/xilinx/proc_sys_reset_v5_0/doc/proc_sys_reset_v5_0_changelog.txt\n*(41) /tools/Xilinx2/Vivado/2024.2/data/ip/xilinx/sc_axi2sc_v1_0/doc/sc_axi2sc_v1_0_changelog.txt\n*(42) /tools/Xilinx2/Vivado/2024.2/data/ip/xilinx/sc_mmu_v1_0/doc/sc_mmu_v1_0_changelog.txt\n*(43) /tools/Xilinx2/Vivado/2024.2/data/ip/xilinx/sc_si_converter_v1_0/doc/sc_si_converter_v1_0_changelog.txt\n*(44) /tools/Xilinx2/Vivado/2024.2/data/ip/xilinx/sc_transaction_regulator_v1_0/doc/sc_transaction_regulator_v1_0_changelog.txt\n*(45) /tools/Xilinx2/Vivado/2024.2/data/ip/xilinx/sc_node_v1_0/doc/sc_node_v1_0_changelog.txt\n*(46) /tools/Xilinx2/Vivado/2024.2/data/ip/xilinx/sc_node_v1_0/doc/sc_node_v1_0_changelog.txt\n*(47) /tools/Xilinx2/Vivado/2024.2/data/ip/xilinx/sc_node_v1_0/doc/sc_node_v1_0_changelog.txt\n*(48) /tools/Xilinx2/Vivado/2024.2/data/ip/xilinx/sc_node_v1_0/doc/sc_node_v1_0_changelog.txt\n*(49) /tools/Xilinx2/Vivado/2024.2/data/ip/xilinx/sc_node_v1_0/doc/sc_node_v1_0_changelog.txt\n*(50) /tools/Xilinx2/Vivado/2024.2/data/ip/xilinx/sc_exit_v1_0/doc/sc_exit_v1_0_changelog.txt\n*(51) /tools/Xilinx2/Vivado/2024.2/data/ip/xilinx/sc_sc2axi_v1_0/doc/sc_sc2axi_v1_0_changelog.txt\n*(52) /tools/Xilinx2/Vivado/2024.2/data/ip/xilinx/xlconstant_v1_1/doc/xlconstant_v1_1_changelog.txt\n*(53) /tools/Xilinx2/Vivado/2024.2/data/ip/xilinx/proc_sys_reset_v5_0/doc/proc_sys_reset_v5_0_changelog.txt\n*(54) /tools/Xilinx2/Vivado/2024.2/data/ip/xilinx/sc_axi2sc_v1_0/doc/sc_axi2sc_v1_0_changelog.txt\n*(55) /tools/Xilinx2/Vivado/2024.2/data/ip/xilinx/sc_mmu_v1_0/doc/sc_mmu_v1_0_changelog.txt\n*(56) /tools/Xilinx2/Vivado/2024.2/data/ip/xilinx/sc_si_converter_v1_0/doc/sc_si_converter_v1_0_changelog.txt\n*(57) /tools/Xilinx2/Vivado/2024.2/data/ip/xilinx/sc_transaction_regulator_v1_0/doc/sc_transaction_regulator_v1_0_changelog.txt\n*(58) /tools/Xilinx2/Vivado/2024.2/data/ip/xilinx/sc_node_v1_0/doc/sc_node_v1_0_changelog.txt\n*(59) /tools/Xilinx2/Vivado/2024.2/data/ip/xilinx/sc_node_v1_0/doc/sc_node_v1_0_changelog.txt\n*(60) /tools/Xilinx2/Vivado/2024.2/data/ip/xilinx/sc_node_v1_0/doc/sc_node_v1_0_changelog.txt\n*(61) /tools/Xilinx2/Vivado/2024.2/data/ip/xilinx/sc_node_v1_0/doc/sc_node_v1_0_changelog.txt\n*(62) /tools/Xilinx2/Vivado/2024.2/data/ip/xilinx/sc_node_v1_0/doc/sc_node_v1_0_changelog.txt\n\n\n",
+ "referencia_vitis_2024": {
+  "fuente": "/media/manuel/MLP_Passport/DPUCZDX8G_3/DPUCZDX8G/prj/Vitis/binary_container_1/reports/link/imp",
+  "vivado": "2022.2",
+  "dpu": {
+   "lut": 50484,
+   "lut_mem": 6746,
+   "ff": 98928,
+   "bram36": 75,
+   "uram": 48,
+   "dsp": 710
+  },
+  "total": {
+   "lut": 51721.0,
+   "ff": 100982.0,
+   "bram36": 75.0,
+   "uram": 48.0,
+   "dsp": 710.0
+  },
+  "periodos_ns": {
+   "clk_pl_0": 10.0,
+   "clk_pl_1": 10.0,
+   "system_i/clk_wiz/inst/clk_in1": 2.5,
+   "clk_out1_system_clk_wiz_1_1": 3.333,
+   "clk_out2_system_clk_wiz_1_1": 1.667,
+   "system_i/clk_wiz_0/inst/clk_in1": 10.0,
+   "clk_out2_system_clk_wiz_0_0": 5.0,
+   "clk_out3_system_clk_wiz_0_0": 2.5
+  },
+  "relojes": {
+   "clk_out1_system_clk_wiz_1_1": {
+    "wns_ns": 0.045,
+    "whs_ns": 0.008
+   },
+   "clk_out2_system_clk_wiz_1_1": {
+    "wns_ns": 0.045,
+    "whs_ns": 0.01
+   },
+   "clk_out2_system_clk_wiz_0_0": {
+    "wns_ns": 1.905,
+    "whs_ns": 0.019
+   },
+   "clk_out3_system_clk_wiz_0_0": {
+    "wns_ns": 1.516,
+    "whs_ns": 0.021
+   }
+  },
+  "wns_ns": 0.045,
+  "whs_ns": 0.008
+ },
+ "arch_json_intentos": {
+  "fingerprint": "0x101000056010407"
+ },
+ "arch_json": {
+  "fingerprint": "0x101000016010407"
+ },
+ "nota": "Los intentos de síntesis (8 y 14 GB) se hicieron con SAVE_ARGMAX_ENA=1, el valor por defecto de la IP; su arch.json daba la huella de arch_json_intentos. Después se fijó SAVE_ARGMAX_ENA=0, como dpu_conf.vh de la TRD, y se regeneró la IP sin sintetizar (construir.py bd): huella de arch_json."
+}

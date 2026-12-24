@@ -1,0 +1,37 @@
+# 02b-ram como IP: el puerto de escritura es un flujo de palabras {waddr, wdata} (wdata en los bits bajos); el de lectura, un flujo de
+# direcciones que vuelve como flujo de datos, dos ciclos después. Un DMA puede llenar la RAM y leerla.
+nombre: ram_dp
+titulo: RAM de doble puerto de 1024 × 16 bits
+descripcion: RAM de doble puerto simple en BRAM, 2^AW palabras de W bits, con lectura registrada de latencia 2
+version: "1.0"
+nucleo:
+  modulo: ram
+  ficheros: [rtl/ram.v]
+  reloj: clk
+  reset: rst
+parametros:
+  AW: {valor: 10, descripcion: bits de dirección (2^AW palabras)}
+  W: {valor: 16, descripcion: bits por palabra}
+registros:
+  - {nombre: PALABRAS, acceso: const, valor: "1 << AW", ancho: 16, descripcion: "Palabras de la RAM (2^AW)"}
+  - nombre: ESTADO
+    descripcion: Estado del flujo de lectura
+    campos:
+      - {nombre: OCUPACION, acceso: ro, puerto: "@dato.ocupacion", descripcion: "Lecturas en el FIFO de salida"}
+flujos:
+  entrada:
+    - {nombre: esc, datos: [wdata, waddr], valido: we}
+    - {nombre: dir, datos: raddr, valido: re}
+  salida:
+    - {nombre: dato, datos: rdata, valido: rval, fifo: 16, credito: dir}
+prueba:
+  # la RAM no se borra con el reset: «escribe» la llena y los casos siguientes la leen
+  flujo:
+    - nombre: escribe
+      entradas: {esc: "[(k << 16) | v for k, v in enumerate(azar(1024, 0, 65535, 8))]"}
+    - nombre: lee_todo
+      entradas: {dir: "list(range(1024))"}
+      salidas: {dato: "azar(1024, 0, 65535, 8)"}
+    - nombre: lee_al_azar
+      entradas: {dir: "azar(2000, 0, 1023, 9)"}
+      salidas: {dato: "[azar(1024, 0, 65535, 8)[k] for k in dir]"}

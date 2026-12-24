@@ -1,0 +1,61 @@
+# 38b-pid como IP: la medida entra por un flujo (una muestra del lazo por palabra) y u sale por otro, con la
+# saturación en tuser; consigna, ganancias y antiwindup van por registros. El núcleo usa un solo multiplicador
+# en tres ciclos y no tiene listo: el flujo de entrada admite una palabra cada 7 ciclos como mucho (intervalo).
+nombre: pid
+titulo: PID en coma fija con antiwindup
+descripcion: PID de 16 bits con ganancias Q6.12, integrador de 48 bits, antiwindup y derivada filtrada; un multiplicador
+version: "1.0"
+nucleo:
+  modulo: pid
+  ficheros: [rtl/pid.v]
+  reloj: clk
+  reset: rst
+parametros:
+  W: {valor: 16, descripcion: bits de cons, med y u}
+  C: {valor: 18, descripcion: bits de las ganancias}
+  F: {valor: 12, descripcion: bits fraccionarios de las ganancias}
+  FD: {valor: 2, descripcion: "filtro de la derivada: α = 2^-FD"}
+  UMAX: {valor: 1000, descripcion: límite de la salida}
+  WA: {valor: 48, descripcion: bits del integrador}
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: AW, acceso: rw, puerto: aw, reset: 1, descripcion: "1 activa el antiwindup"}
+  - {nombre: CONS, acceso: rw, puerto: cons, reset: 0, descripcion: "Consigna, con signo (unidades de la medida)"}
+  - {nombre: KP, acceso: rw, puerto: kp, reset: 0, descripcion: "Ganancia proporcional, Q6.12 con signo"}
+  - {nombre: KI, acceso: rw, puerto: ki, reset: 0, descripcion: "Ganancia integral por muestra (Ki·T), Q6.12 con signo"}
+  - {nombre: KD, acceso: rw, puerto: kd, reset: 0, descripcion: "Ganancia derivativa por muestra (Kd/T), Q6.12 con signo"}
+  - nombre: ESTADO
+    descripcion: Estado del flujo de salida
+    campos:
+      - {nombre: OCUPACION, acceso: ro, puerto: "@u.ocupacion", descripcion: "Salidas en el FIFO"}
+      - {nombre: DESB, acceso: w1c, pone: "@u.desborde", bits: "8", descripcion: "Una salida no cabía en el FIFO; escribir 1 borra"}
+flujos:
+  entrada:
+    - {nombre: med, datos: med, valido: en, intervalo: 7, signo: true}
+  salida:
+    - {nombre: u, datos: u, usuario: sat, valido: val, fifo: 16, credito: med, signo: true}
+prueba:
+  flujo:
+    - nombre: proporcional
+      programa: {CONS: 100, KP: 6144}
+      entradas: {med: "[0, 40, 100, 120, 7, 300] * 5"}
+      salidas:
+        u: |
+          m = modelo.PID()
+          resultado = [m.paso(100, x, 6144, 0, 0, 1) for x in med]
+    - nombre: completo
+      programa: {CONS: 500, KP: 8192, KI: 1024, KD: 2048}
+      entradas: {med: "[v & 0xFFFF for v in azar(1500, -2048, 2047, 33)]"}
+      salidas:
+        u: |
+          m = modelo.PID()
+          resultado = [m.paso(500, x - 65536 if x >> 15 else x, 8192, 1024, 2048, 1) for x in med]
+    - nombre: satura_sin_antiwindup
+      programa: {CTRL.AW: 0, CONS: 30000, KP: 122880, KI: 122880}
+      entradas: {med: "[v & 0xFFFF for v in [-30000] * 20 + [30000] * 20 + azar(200, -32768, 32767, 34)]"}
+      salidas:
+        u: |
+          m = modelo.PID()
+          resultado = [m.paso(30000, x - 65536 if x >> 15 else x, 122880, 122880, 0, 0) for x in med]

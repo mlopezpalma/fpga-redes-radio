@@ -1,0 +1,59 @@
+# 04a-coma-fija como IP: ganancia programable en coma fija. Las muestras a llegan por el flujo; el factor b, el
+# modo de redondeo y la saturación son de configuración y van por registros; el desborde avisa por interrupción.
+nombre: ganancia_q
+titulo: Ganancia en coma fija Q1.15
+descripcion: Producto de cada muestra Q1.15 por un factor Q1.15 con cuatro modos de redondeo y saturación opcional
+version: "1.0"
+nucleo:
+  modulo: coma_fija
+  ficheros: [rtl/coma_fija.v]
+  reloj: clk
+  reset: rst
+parametros:
+  WA: {valor: 16, descripcion: bits de a}
+  FA: {valor: 15, descripcion: bits fraccionarios de a}
+  WB: {valor: 16, descripcion: bits de b}
+  FB: {valor: 15, descripcion: bits fraccionarios de b}
+  WO: {valor: 16, descripcion: bits de y}
+  FO: {valor: 15, descripcion: bits fraccionarios de y}
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: MODO, acceso: rw, puerto: modo, reset: 2, descripcion: "Redondeo: 0 truncar, 1 empate arriba, 2 al par, 3 lejos de cero"}
+      - {nombre: SAT, acceso: rw, puerto: sat, reset: 1, descripcion: "1 satura; 0 da la vuelta"}
+      - {nombre: IRQ_EN, acceso: rw, reset: 0, descripcion: "1 deja salir DESB por irq"}
+  - {nombre: B, acceso: rw, puerto: b, reset: 0x7FFF, descripcion: "Factor b (Q1.15)"}
+  - nombre: ESTADO
+    descripcion: Estado; DESB se borra escribiendo 1
+    campos:
+      - {nombre: DESB, acceso: w1c, pone: desb, descripcion: "Un resultado no cabía en WO bits"}
+      - {nombre: OCUPACION, acceso: ro, puerto: "@y.ocupacion", bits: "12:8", descripcion: "Muestras en el FIFO de salida"}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.DESB], habilita: CTRL.IRQ_EN}
+flujos:
+  entrada:
+    - {nombre: a, datos: a, valido: val_ent, signo: true}
+  salida:
+    - {nombre: y, datos: y, valido: val_sal, fifo: 16, credito: a, signo: true}
+prueba:
+  flujo:
+    - nombre: al_par_satura
+      programa: {B.VALOR: -20000, CTRL.MODO: 2, CTRL.SAT: 1}
+      entradas: {a: "[-32768, 32767, 0, 1, -1, 3, -3] + azar(1500, -32768, 32767, 4)"}
+      salidas: {y: "[modelo.multiplica(v, -20000, 2, 1)[0] for v in a]"}
+    - nombre: trunca
+      programa: {B.VALOR: 12345, CTRL.MODO: 0, CTRL.SAT: 1}
+      entradas: {a: "azar(800, -32768, 32767, 5)"}
+      salidas: {y: "[modelo.multiplica(v, 12345, 0, 1)[0] for v in a]"}
+    - nombre: lejos_vuelta
+      programa: {B.VALOR: -32768, CTRL.MODO: 3, CTRL.SAT: 0}
+      entradas: {a: "[-32768, 32767, -1, 1] + azar(800, -32768, 32767, 6)"}
+      salidas: {y: "[modelo.multiplica(v, -32768, 3, 0)[0] for v in a]"}
+  interrupcion:
+    - nombre: irq
+      provoca: {registros: {B.VALOR: -32768, CTRL.SAT: 1}, flujo: {a: [-32768]}}
+      ciclos: 100
+      # desb del núcleo sigue a la última muestra (no lo cualifica val_sal): con b = 0 deja de desbordar
+      para: {B.VALOR: 0}
+      espera: 6

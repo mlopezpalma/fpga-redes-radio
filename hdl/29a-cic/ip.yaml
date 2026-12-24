@@ -1,0 +1,43 @@
+# 29a-cic como IP: diezmador. Una muestra sale por cada R que entran: el crédito es de relación R:1.
+nombre: cic
+titulo: CIC diezmador por 16
+descripcion: Filtro CIC de 4 etapas que diezma por 16, con registros de Hogenauer y salida truncada a 16 bits
+version: "1.0"
+nucleo:
+  modulo: cic_dec
+  ficheros: [rtl/cic_dec.v]
+  reloj: clk
+  reset: rst
+parametros:
+  R: {valor: 16, descripcion: factor de diezmado}
+  N: {valor: 4, descripcion: etapas (integradores y peines)}
+  M: {valor: 1, descripcion: retardo diferencial de los peines}
+  WIN: {valor: 16, descripcion: bits de la entrada}
+  WOUT: {valor: 16, descripcion: bits de la salida}
+registros:
+  - nombre: FORMA
+    descripcion: Forma del filtro
+    campos:
+      - {nombre: R, acceso: const, valor: R, ancho: 8, descripcion: "Diezmado R"}
+      - {nombre: N, acceso: const, valor: N, ancho: 4, descripcion: "Etapas N"}
+      - {nombre: M, acceso: const, valor: M, ancho: 4, descripcion: "Retardo diferencial M"}
+  - nombre: ESTADO
+    descripcion: Estado del flujo de salida
+    campos:
+      - {nombre: OCUPACION, acceso: ro, puerto: "@y.ocupacion", descripcion: "Muestras en el FIFO de salida"}
+flujos:
+  entrada:
+    - {nombre: x, datos: x, valido: x_val, signo: true}
+  salida:
+    - {nombre: y, datos: y, valido: y_val, fifo: 16, credito: x, relacion: "16:1", signo: true}
+prueba:
+  flujo:
+    - nombre: escalon
+      entradas: {x: "[0] * 32 + [20000] * 256"}
+      salidas: {y: "modelo.cic(x)"}
+    - nombre: tono
+      entradas: {x: "[round(30000 * math.sin(2 * math.pi * 0.004 * n)) for n in range(1600)]"}
+      salidas: {y: "modelo.cic(x)"}
+    - nombre: aleatoria
+      entradas: {x: "azar(4000, -32768, 32767, 29)"}
+      salidas: {y: "modelo.cic(x)"}

@@ -1,0 +1,39 @@
+# 08a-suma-ventana-vhdl como IP: el núcleo es la entidad VHDL-2008; los envoltorios son Verilog-2005.
+# Vivado mezcla los dos lenguajes al empaquetar; Icarus no lee VHDL, y el banco simula el núcleo como lo
+# sintetiza Vivado (write_verilog -mode funcsim).
+nombre: suma_ventana
+titulo: Suma de ventana de 8 muestras (VHDL)
+descripcion: Suma de las 8 últimas muestras de 12 bits con un árbol segmentado, en VHDL-2008
+version: "1.0"
+nucleo:
+  modulo: suma_ventana
+  ficheros: [rtl/suma_ventana_pkg.vhd, rtl/suma_ventana.vhd]
+  reloj: clk
+  reset: rst
+parametros:
+  W: {valor: 12, descripcion: bits de cada muestra}
+  N: {valor: 8, descripcion: muestras de la ventana}
+  ARQ: {valor: 2, descripcion: "0 cadena, 1 árbol, 2 árbol segmentado"}
+registros:
+  - nombre: FORMA
+    descripcion: Parámetros del núcleo
+    campos:
+      - {nombre: W, acceso: const, valor: W, ancho: 8, descripcion: "Bits de cada muestra"}
+      - {nombre: N, acceso: const, valor: N, ancho: 8, descripcion: "Muestras de la ventana"}
+      - {nombre: ARQ, acceso: const, valor: ARQ, ancho: 2, descripcion: "Arquitectura"}
+flujos:
+  entrada:
+    - {nombre: x, datos: x, valido: ent_val, signo: true}
+  salida:
+    - {nombre: y, datos: y, valido: sal_val, fifo: 16, credito: x, signo: true}
+prueba:
+  flujo:
+    - nombre: escalon
+      entradas: {x: "[100] * 20"}
+      salidas: {y: "modelo.suma_ventana(x, N)"}
+    - nombre: extremos
+      entradas: {x: "[-(1 << (W - 1))] * (2 * N) + [(1 << (W - 1)) - 1] * (2 * N)"}
+      salidas: {y: "modelo.suma_ventana(x, N)"}
+    - nombre: aleatoria
+      entradas: {x: "azar(3000, -(1 << (W - 1)), (1 << (W - 1)) - 1, 7)"}
+      salidas: {y: "modelo.suma_ventana(x, N)"}

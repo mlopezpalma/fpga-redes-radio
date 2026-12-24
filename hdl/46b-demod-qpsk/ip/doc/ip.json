@@ -1,0 +1,303 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "46b-demod-qpsk",
+ "nombre": "demod_qpsk",
+ "titulo": "Demodulador QPSK con filtro adaptado",
+ "version": "1.0",
+ "id": "0x46B00100",
+ "vlnv": "libro-fpga:libro:demod_qpsk_axi:1.0",
+ "nucleo": "demod_qpsk",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {
+  "L": {
+   "valor": 4,
+   "expone": false,
+   "descripcion": "muestras por símbolo"
+  },
+  "FASE": {
+   "valor": 0,
+   "expone": false,
+   "descripcion": "instante de decisión, 0…L−1"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "demod_qpsk_axi",
+  "avalon": "demod_qpsk_avalon",
+  "wb": "demod_qpsk_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "s_axis_iq",
+    "tipo": "AXI4-Stream",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "datos que entran en demod_qpsk.i+q (32 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "m_axis_z",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 32,
+    "descripcion": "datos de demod_qpsk.zi+zq (32 bits); FIFO de 16 palabras y crédito sobre iq (4:1); tuser 2 bits (d)",
+    "tlast": false,
+    "reloj": null
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "asi_iq",
+    "tipo": "Avalon-ST",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "datos que entran en demod_qpsk.i+q (32 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "aso_z",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 32,
+    "descripcion": "datos de demod_qpsk.zi+zq (32 bits); FIFO de 16 palabras y crédito sobre iq (4:1); tuser 2 bits (d)",
+    "tlast": false,
+    "reloj": null
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "sink_iq",
+    "tipo": "flujo LiteX",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "datos que entran en demod_qpsk.i+q (32 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "source_z",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 32,
+    "descripcion": "datos de demod_qpsk.zi+zq (32 bits); FIFO de 16 palabras y crédito sobre iq (4:1); tuser 2 bits (d)",
+    "tlast": false,
+    "reloj": null
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 46B, versión 1.0",
+   "reset": 1185939712,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 1185939712,
+     "descripcion": "Identificador: 46B, versión 1.0",
+     "reloj": null,
+     "liga": "1185939712",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "MUESTRAS",
+   "desp": 4,
+   "descripcion": "Muestras por símbolo (L)",
+   "reset": 4,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 7,
+     "acceso": "const",
+     "reset": 4,
+     "descripcion": "Muestras por símbolo (L)",
+     "reloj": null,
+     "liga": "L",
+     "expr": "L"
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 8,
+   "descripcion": "Estado del flujo de salida",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "OCUPACION",
+     "lsb": 0,
+     "msb": 4,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Símbolos en el FIFO de salida",
+     "reloj": null,
+     "liga": "@z.ocupacion",
+     "expr": null
+    },
+    {
+     "nombre": "DESB",
+     "lsb": 8,
+     "msb": 8,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Un símbolo no cabía en el FIFO; escribir 1 borra",
+     "reloj": null,
+     "liga": "@z.desborde",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [],
+ "flujos": {
+  "entrada": [
+   {
+    "nombre": "iq",
+    "partes": [
+     "i",
+     "q"
+    ],
+    "valido": "iq_val",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 32,
+    "ancho_e": "32",
+    "dw": 32,
+    "dw_e": "32",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null
+   }
+  ],
+  "salida": [
+   {
+    "nombre": "z",
+    "partes": [
+     "zi",
+     "zq"
+    ],
+    "valido": "d_val",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [
+     "d"
+    ],
+    "signo": null,
+    "ancho": 32,
+    "ancho_e": "32",
+    "dw": 32,
+    "dw_e": "32",
+    "uw_e": "2",
+    "ancho_usuario": 2,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": 16,
+    "credito": "iq",
+    "rel": [
+     4,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   }
+  ]
+ },
+ "conduits": []
+}

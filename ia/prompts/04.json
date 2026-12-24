@@ -3,6 +3,37 @@
   "capitulo": 4,
   "id": "04a-coma-fija",
   "banco": "hdl/04a-coma-fija",
-  "prompt": "Escribe en Verilog-2005 sintetizable el módulo coma_fija #(WA=16, FA=15, WB=16, FB=15, WO=16, FO=15) con los puertos de hdl/04a-coma-fija/rtl/coma_fija.v: y = a·b con a, b e y con signo en coma fija (FA, FB y FO bits fraccionarios); producto completo de WA+WB bits en un registro; quitar K = FA+FB-FO bits sumando un desvío y desplazando, según la entrada modo (0 truncar, 1 al más cercano con empates hacia arriba, 2 convergente con empates al par, 3 empates lejos de cero); si el resultado no cabe en WO bits, desb = 1 y, si sat = 1, saturar al máximo o al mínimo, y si sat = 0, quedarse con los WO bits bajos; latencia 3 de val_ent a val_sal; reset síncrono rst que solo borra la validez. Debe pasar tb/test_coma_fija.py, que compara cada salida bit a bit con modelo.py (adjuntos)."
+  "prompt": "Escribe en Verilog-2005 sintetizable el módulo coma_fija #(WA=16, FA=15, WB=16, FB=15, WO=16, FO=15) con los puertos de hdl/04a-coma-fija/rtl/coma_fija.v: y = a·b con a, b e y con signo en coma fija (FA, FB y FO bits fraccionarios); producto completo de WA+WB bits en un registro; quitar K = FA+FB-FO bits sumando un desvío y desplazando, según la entrada modo (0 truncar, 1 al más cercano con empates hacia arriba, 2 convergente con empates al par, 3 empates lejos de cero); si el resultado no cabe en WO bits, desb = 1 y, si sat = 1, saturar al máximo o al mínimo, y si sat = 0, quedarse con los WO bits bajos; latencia 3 de val_ent a val_sal; reset síncrono rst que solo borra la validez. Debe pasar tb/test_coma_fija.py, que compara cada salida bit a bit con modelo.py (adjuntos).",
+  "tipo": "nucleo"
+ },
+ {
+  "capitulo": 4,
+  "id": "04a-ip",
+  "tipo": "ip",
+  "prompt": "Escribe hdl/04a-coma-fija/ip.yaml con el formato documentado en la cabecera de herramientas/ip.py (adjunta) y sin tocar el RTL del núcleo. Núcleo coma_fija (WA=WB=WO=16, FA=FB=FO=15) de rtl/coma_fija.v: clk, rst, val_ent, a, b (con signo), modo[1:0], sat, val_sal, y (con signo), desb; latencia 3 y sin contrapresión. IP ganancia_q 1.0: las muestras a llegan por un flujo y b es una ganancia de configuración. Registros: CTRL con MODO (rw, reset 2), SAT (rw, reset 1) e IRQ_EN (rw); B (rw, reset 0x7FFF); ESTADO con DESB (w1c, lo pone desb) y OCUPACION (ro, @y.ocupacion, bits 12:8). Flujo de entrada a (val_ent, con signo) y de salida y (val_sal, FIFO de 16, crédito sobre a). Interrupción irq de ESTADO.DESB habilitada por CTRL.IRQ_EN. Prueba: tres flujos con modos y ganancias distintos contra modelo.multiplica() y la interrupción con a = b = -32768. Juez: herramientas/ip.py hdl/04a-coma-fija --banco.",
+  "banco": "hdl/04a-coma-fija",
+  "juez": "ip"
+ },
+ {
+  "capitulo": 4,
+  "id": "04a-integracion",
+  "tipo": "integracion",
+  "prompt": "Escribe en C99 para Linux (con /dev/mem y mmap, o con UIO) ganancia.c, que maneja la IP ganancia_q de 04a desde la cabecera generada ganancia_q.h: comprueba el registro ID con ganancia_q_comprueba(); pone el modo de redondeo al par y la saturación en CTRL y la ganancia 0,5 en B (Q1.15); habilita la interrupción de desborde; y, tras una ráfaga de muestras enviada por el DMA (fuera de este programa), lee ESTADO, informa si DESB vale 1 y lo borra escribiendo 1 solo en ese bit. La base de la IP llega como argumento en hexadecimal. La cabecera generada (adjunta) define <N>_<REG>_OFS, <N>_<REG>_<CAMPO>_POS y _MSK y las funciones de acceso; no inventes nombres. Debe compilar sin avisos con gcc -std=c99 -Wall -Wextra -Werror -c junto a la cabecera.",
+  "banco": "hdl/04a-coma-fija",
+  "juez": "gcc"
+ },
+ {
+  "capitulo": 4,
+  "id": "04-e9-mac",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 sintetizable mac #(W=16, G=8, FO=15) con clk, rst (síncrono, activo alto), val, ult, a y b (con signo, Q1.15), y las salidas registradas val_sal, y (con signo, W bits) y desb. Acumula el producto completo de 2W bits con G bits de guarda (2W+G bits) para cada val; cuando llega el producto marcado con ult, redondea la suma al par quitando 2·(W-1)-FO bits, satura a W bits, da y con val_sal y desb = 1 si saturó, y el siguiente producto empieza una suma nueva. Debe pasar tb/test_mac.py, con 200 sumas de longitud al azar y una prueba de saturación, contra modelo.py (adjuntos).",
+  "banco": "soluciones/04-e9-mac"
+ },
+ {
+  "capitulo": 4,
+  "id": "04-e10-booth",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 sintetizable booth #(W=16), con W par, con clk, rst (síncrono, activo alto), inicio, a (multiplicando) y b (multiplicador) con signo, y las salidas registradas listo y p (2W bits con signo). Al ver inicio carga los operandos; luego procesa un dígito de Booth de base 4 por ciclo (tres bits del multiplicador con un 0 extra a la derecha: suma al acumulador 0, ±am o ±2am, donde am es el multiplicando, que se desplaza dos bits a la izquierda en cada paso, mientras el multiplicador se desplaza dos a la derecha); a los W/2 ciclos pone p y un ciclo de listo. Debe pasar tb/test_booth.py, que comprueba 500 productos al azar y la latencia de W/2 ciclos contra modelo.py (adjuntos).",
+  "banco": "soluciones/04-e10-booth"
  }
 ]

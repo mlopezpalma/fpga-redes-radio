@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- GENERADO por herramientas/ip.py desde ip.yaml: no editar a mano. -->
+<html lang="es"><head><meta charset="utf-8"><title>neurona: mapa de registros</title></head><body>
+<h1>neurona: mapa de registros</h1>
+<p>Neurona cuantizada de 8 bits</p>
+<table border="1"><tr><th>Desp.</th><th>Registro</th><th>Campo</th><th>Bits</th><th>Acceso</th><th>Reset</th><th>Qué hace</th></tr>
+<tr><td>0x00</td><td>ID</td><td>VALOR</td><td>31:0</td><td>constante</td><td>0x51A00100</td><td>Identificador: 51A, versión 1.0</td></tr>
+<tr><td>0x04</td><td>M0</td><td>VALOR</td><td>15:0</td><td>lectura y escritura</td><td>0x8000</td><td>Multiplicador de requantización: M = m0 · 2^-desp</td></tr>
+<tr><td>0x08</td><td>DESP</td><td>VALOR</td><td>5:0</td><td>lectura y escritura</td><td>0x10</td><td>Desplazamiento de requantización (1 a 63)</td></tr>
+<tr><td>0x0C</td><td>CTRL</td><td>IRQ_EN</td><td>0</td><td>lectura y escritura</td><td>0x0</td><td>1 deja salir Y y DESB por irq</td></tr>
+<tr><td>0x10</td><td>ESTADO</td><td>Y</td><td>0</td><td>escribir 1 borra</td><td>0x0</td><td>Ha salido la y de una neurona</td></tr>
+<tr><td></td><td></td><td>DESB</td><td>1</td><td>escribir 1 borra</td><td>0x0</td><td>Una y no cabía en el FIFO de salida</td></tr>
+<tr><td>0x14</td><td>OCUPACION</td><td>VALOR</td><td>4:0</td><td>solo lectura</td><td>0x0</td><td>Salidas en el FIFO</td></tr>
+</table></body></html>

@@ -1,0 +1,45 @@
+# 26a-fir como IP: flujo puro. De aquí, herramientas/ip.py saca ip/ (no se edita a mano).
+nombre: fir
+titulo: FIR transpuesto de 41 tomas
+descripcion: FIR simétrico de 41 tomas en forma transpuesta, Q1.17, entrada y salida de 16 bits
+version: "1.0"
+nucleo:
+  modulo: fir_ts
+  ficheros: [rtl/fir_ts.v]
+  datos: [rtl/fir_coef.hex]
+  reloj: clk
+  reset: rst
+parametros:
+  N: {valor: 41, descripcion: tomas}
+  WX: {valor: 16, descripcion: bits de la entrada}
+  WC: {valor: 18, descripcion: bits de los coeficientes}
+  FRAC: {valor: 17, descripcion: bits fraccionarios de los coeficientes}
+  WA: {valor: 34, descripcion: bits de las sumas}
+  WO: {valor: 16, descripcion: bits de la salida}
+  SIMETRICO: {valor: 1}
+  COEF: {valor: fir_coef.hex, descripcion: coeficientes en hexadecimal}
+registros:
+  - {nombre: TOMAS, acceso: const, valor: N, ancho: 8, descripcion: "Tomas del filtro (N)"}
+  - nombre: ESTADO
+    descripcion: Estado del flujo de salida
+    campos:
+      - {nombre: OCUPACION, acceso: ro, puerto: "@y.ocupacion", descripcion: "Muestras en el FIFO de salida"}
+flujos:
+  entrada:
+    - {nombre: x, datos: x, valido: x_val, signo: true}
+  salida:
+    - {nombre: y, datos: y, valido: y_val, fifo: 16, credito: x, signo: true}
+prueba:
+  flujo:
+    - nombre: impulso
+      entradas: {x: "[32767] + [0] * 45"}
+      salidas: {y: "modelo.fir(x)"}
+    - nombre: peor_caso
+      entradas: {x: "modelo.peor_caso() + [-v - 1 for v in modelo.peor_caso()] + modelo.peor_caso()"}
+      salidas: {y: "modelo.fir(x)"}
+    - nombre: tonos
+      entradas: {x: "[round(30000 * math.sin(2 * math.pi * f * n)) for f in (0.05, 0.3) for n in range(400)]"}
+      salidas: {y: "modelo.fir(x)"}
+    - nombre: aleatoria
+      entradas: {x: "azar(3000, -32768, 32767, 21)"}
+      salidas: {y: "modelo.fir(x)"}

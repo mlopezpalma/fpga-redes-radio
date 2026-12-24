@@ -1,0 +1,44 @@
+# 48a-ofdm como IP: los datos QPSK entran por un flujo que el núcleo pide (pide, sin valid: FIFO delante y aviso
+# de subdesborde); las muestras complejas salen por otro, 80 por cada 48 datos (crédito 48:80), con el comienzo
+# de símbolo en tuser. El núcleo no para: el banco ceba el FIFO con EN = 0, pone EN = 1 y compara las primeras.
+nombre: ofdm_tx
+titulo: Modulador OFDM de 64 subportadoras
+descripcion: Modulador OFDM con 48 datos QPSK, 4 pilotos y 12 nulas por símbolo, IFFT de 64 (la de 28a) y prefijo cíclico de 16
+version: "1.0"
+nucleo:
+  modulo: ofdm_tx
+  ficheros: [../28a-fft/rtl/fft.v, ../28a-fft/rtl/ifft64.v, rtl/ofdm_tx.v]
+  datos: [rtl/w8.hex, rtl/w16.hex, rtl/w32.hex, rtl/w64.hex]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  A: {valor: 16384, descripcion: "I y Q de un dato QPSK: ±A"}
+  AP: {valor: 23170, descripcion: "piloto real ±AP (A·√2)"}
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: EN, acceso: rw, reset: 0, descripcion: "1 transmite; 0 tiene el núcleo en reset"}
+  - nombre: ESTADO
+    descripcion: Estado de los flujos; los w1c se borran escribiendo 1
+    campos:
+      - {nombre: SUBD, acceso: w1c, pone: "@d.subdesborde", descripcion: "El núcleo pidió un dato y no había"}
+      - {nombre: DESB, acceso: w1c, pone: "@x.desborde", descripcion: "Una muestra no cabía en el FIFO de salida"}
+      - {nombre: OCUPACION, acceso: ro, puerto: "@x.ocupacion", bits: "14:8", descripcion: "Muestras en el FIFO de salida"}
+flujos:
+  entrada:
+    - {nombre: d, datos: d, pide: pide, fifo: 128}
+  salida:
+    - {nombre: x, datos: [sal_re, sal_im], usuario: sal_ini, valido: sal_val, fifo: 64, credito: d, relacion: "48:80"}
+prueba:
+  flujo:
+    - nombre: dos_simbolos
+      entradas: {d: "azar(96, 0, 3, 48)"}
+      despues: {CTRL.EN: 1}
+      prefijo: true
+      ciclos: 6000
+      salidas:
+        x: |
+          re, im = modelo.ofdm(d)
+          resultado = [((int(a) & 0xFFFF) | ((int(b) & 0xFFFF) << 16), int(k % 80 == 0)) for k, (a, b) in enumerate(zip(re, im))]

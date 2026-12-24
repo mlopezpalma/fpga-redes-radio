@@ -1,0 +1,34 @@
+# 10c-ordenacion-spinal como IP: el núcleo es el Verilog que escribe SpinalHDL (rtl/ordenacion.v, sin tocar).
+nombre: ordena_spinal
+titulo: Red de ordenación de 8 bytes (SpinalHDL)
+descripcion: Red par-impar de Batcher que ordena 8 números de 8 bits por ciclo, generada con SpinalHDL
+version: "1.0"
+modelo: ../10a-ordenacion/modelo.py
+nucleo:
+  modulo: ordenacion
+  ficheros: [rtl/ordenacion.v]
+  reloj: clk
+  reset: rst
+registros:
+  - nombre: FORMA
+    descripcion: Forma de la red
+    campos:
+      - {nombre: N, acceso: const, valor: 8, ancho: 8, descripcion: "Números por vector"}
+      - {nombre: W, acceso: const, valor: 8, ancho: 8, descripcion: "Bits de cada número"}
+flujos:
+  entrada:
+    - {nombre: x, datos: ent, valido: ent_val}
+  salida:
+    - {nombre: y, datos: sal, valido: sal_val, fifo: 16, credito: x}
+prueba:
+  flujo:
+    - nombre: dirigida
+      entradas:
+        x: "[modelo.empaqueta(v) for v in [list(range(8)), list(range(8))[::-1], [7] * 8, [255, 0] * 4, [0] * 7 + [255], [255] + [0] * 7, [3, 1, 4, 1, 5, 9, 2, 6]]]"
+      salidas: {y: "[modelo.empaqueta(modelo.ordena(modelo.desempaqueta(v))) for v in x]"}
+    - nombre: cero_uno
+      entradas: {x: "[modelo.empaqueta([255 if p >> i & 1 else 0 for i in range(8)]) for p in range(256)]"}
+      salidas: {y: "[modelo.empaqueta(modelo.ordena(modelo.desempaqueta(v))) for v in x]"}
+    - nombre: aleatoria
+      entradas: {x: "[modelo.empaqueta(v) for v in (lambda r: [[r.randint(0, 255) for _ in range(8)] for _ in range(3000)])(random.Random(10))]"}
+      salidas: {y: "[modelo.empaqueta(modelo.ordena(modelo.desempaqueta(v))) for v in x]"}

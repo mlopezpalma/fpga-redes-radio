@@ -1,0 +1,46 @@
+# 29b-polifasico como IP: FIR polifásico que diezma por 2. Una muestra sale por cada D = 2 que entran (crédito 2:1).
+nombre: poli_dec
+titulo: FIR polifásico diezmador por 2
+descripcion: Compensador del CIC de 40 tomas en forma polifásica, 20 multiplicadores, diezmado por 2, Q1.17
+version: "1.0"
+nucleo:
+  modulo: poli_dec
+  ficheros: [rtl/poli_dec.v]
+  datos: [rtl/poli_coef.hex]
+  reloj: clk
+  reset: rst
+parametros:
+  N: {valor: 40, descripcion: "tomas (múltiplo de D)"}
+  D: {valor: 2, descripcion: factor de diezmado}
+  WX: {valor: 16, descripcion: bits de la entrada}
+  WC: {valor: 18, descripcion: bits de los coeficientes}
+  FRAC: {valor: 17, descripcion: bits fraccionarios de los coeficientes}
+  WA: {valor: 35, descripcion: bits de las sumas}
+  WO: {valor: 16, descripcion: bits de la salida}
+  COEF: {valor: poli_coef.hex, descripcion: coeficientes en hexadecimal}
+registros:
+  - nombre: FORMA
+    descripcion: Forma del filtro
+    campos:
+      - {nombre: TOMAS, acceso: const, valor: N, ancho: 8, descripcion: "Tomas N"}
+      - {nombre: D, acceso: const, valor: D, ancho: 4, descripcion: "Diezmado D"}
+  - nombre: ESTADO
+    descripcion: Estado del flujo de salida
+    campos:
+      - {nombre: OCUPACION, acceso: ro, puerto: "@y.ocupacion", descripcion: "Muestras en el FIFO de salida"}
+flujos:
+  entrada:
+    - {nombre: x, datos: x, valido: x_val, signo: true}
+  salida:
+    - {nombre: y, datos: y, valido: y_val, fifo: 16, credito: x, relacion: "2:1", signo: true}
+prueba:
+  flujo:
+    - nombre: impulso
+      entradas: {x: "[0, 32767] + [0] * 60"}
+      salidas: {y: "modelo.poli(x)"}
+    - nombre: tonos
+      entradas: {x: "[round(15000 * math.sin(2 * math.pi * f * n)) for f in (0.05, 0.35) for n in range(400)]"}
+      salidas: {y: "modelo.poli(x)"}
+    - nombre: aleatoria
+      entradas: {x: "azar(3000, -32768, 32767, 30)"}
+      salidas: {y: "modelo.poli(x)"}

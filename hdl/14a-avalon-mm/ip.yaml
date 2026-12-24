@@ -1,0 +1,40 @@
+# 14a-avalon-mm como IP de paso directo (extensión «nativo»): el divisor ya es un agente Avalon-MM. La versión
+# Avalon es el núcleo tal cual; la AXI4-Lite y la Wishbone llevan un puente generado (ip/rtl/divisor_puente.v).
+nombre: div
+titulo: Divisor entero de 32 bits
+descripcion: Divisor sin signo con restauración, un bit por ciclo, como agente Avalon-MM con waitrequest
+version: "1.0"
+nucleo:
+  modulo: divisor_avalon
+  ficheros: [rtl/divisor_avalon.v]
+  reloj: clk
+  reset: rst
+parametros:
+  W: {valor: 32, descripcion: bits del dividendo y del divisor}
+nativo:
+  bus: avalon
+  prefijo: avs_
+  latencia_lectura: 1        # readLatency = 1 en Platform Designer
+  fuera_lee_cero: true       # las palabras 6 y 7 leen 0
+registros:                   # el mapa del núcleo (rtl/divisor_avalon.v), para la cabecera C y el libro
+  - {nombre: ID, desp: 0x00, acceso: const, valor: 0x14A00100, descripcion: "Identificador: 14A, versión 1.0"}
+  - nombre: ESTADO
+    desp: 0x04
+    descripcion: Estado
+    campos:
+      - {nombre: OCUPADO, acceso: ro, descripcion: "1 mientras divide"}
+      - {nombre: POR_CERO, acceso: ro, descripcion: "La última división fue entre 0"}
+  - {nombre: DIVIDENDO, desp: 0x08, acceso: rw, ancho: 32, descripcion: "Dividendo"}
+  - {nombre: DIVISOR, desp: 0x0C, acceso: rw, ancho: 32, descripcion: "Divisor; escribirlo lanza la división"}
+  - {nombre: COCIENTE, desp: 0x10, acceso: ro, ancho: 32, descripcion: "Cociente"}
+  - {nombre: RESTO, desp: 0x14, acceso: ro, ancho: 32, descripcion: "Resto"}
+prueba:
+  secuencia:
+    - nombre: divisiones
+      pasos:
+        - escribe: {DIVIDENDO: 1000, DIVISOR: 7}
+        - lee: {COCIENTE: "modelo.divide(1000, 7)[0]", RESTO: "modelo.divide(1000, 7)[1]", ESTADO.OCUPADO: 0}
+        - escribe: {DIVIDENDO: 0xFFFFFFFF, DIVISOR: 3}
+        - lee: {COCIENTE: "modelo.divide(0xFFFFFFFF, 3)[0]", RESTO: "modelo.divide(0xFFFFFFFF, 3)[1]"}
+        - escribe: {DIVIDENDO: 12345, DIVISOR: 0}
+        - lee: {COCIENTE: "modelo.divide(12345, 0)[0]", RESTO: "modelo.divide(12345, 0)[1]", ESTADO.POR_CERO: 1}

@@ -1,0 +1,39 @@
+# 05b-fifo-sincrona como IP: flujo con contrapresión. De aquí, herramientas/ip.py saca ip/.
+nombre: fifo_sinc
+titulo: FIFO síncrona de 512 palabras
+descripcion: FIFO síncrona de 512 palabras de 16 bits en BRAM, con ocupación y banderas por registros
+version: "1.0"
+nucleo:
+  modulo: fifo_sincrona
+  ficheros: [rtl/fifo_sincrona.v]
+  reloj: clk
+  reset: rst
+parametros:
+  W: {valor: 16, descripcion: bits por palabra}
+  AW: {valor: 9, descripcion: bits de dirección (2^AW palabras)}
+registros:
+  - {nombre: PROFUNDIDAD, acceso: const, valor: "1 << AW", ancho: 16, descripcion: "Palabras de la FIFO (2^AW)"}
+  - {nombre: OCUPACION, acceso: ro, puerto: ocupacion, descripcion: "Palabras en la FIFO del núcleo"}
+  - nombre: ESTADO
+    descripcion: Banderas
+    campos:
+      - {nombre: VACIA, acceso: ro, puerto: vacia, descripcion: "1 si no hay palabras"}
+      - {nombre: LLENA, acceso: ro, puerto: llena, descripcion: "1 si no cabe ninguna más"}
+      - {nombre: SALIDA, acceso: ro, puerto: "@y.ocupacion", bits: "10:8", descripcion: "Palabras en el FIFO de salida"}
+flujos:
+  entrada:
+    - {nombre: x, datos: din, valido: esc, listo: "~llena"}
+  salida:
+    - {nombre: y, datos: dout, valido: valido, pide: lee, latencia: 1, fifo: 4}
+prueba:
+  flujo:
+    # los mismos datos que el banco del núcleo; la referencia es modelo.simula() escribiendo y leyendo a la vez
+    - nombre: llenar_y_vaciar
+      entradas: {x: "[0xA0 + k for k in range(20)]"}
+      salidas: {y: "[s[0] for s in modelo.simula([(1, v, 1) for v in x] + [(0, 0, 1)] * 4, AW) if s[1]]"}
+    - nombre: a_la_vez
+      entradas: {x: "list(range(6)) + [0x40 + k for k in range(17)] + [0x80 + k for k in range(8)]"}
+      salidas: {y: "[s[0] for s in modelo.simula([(1, v, 1) for v in x] + [(0, 0, 1)] * 4, AW) if s[1]]"}
+    - nombre: aleatoria
+      entradas: {x: "azar(6000, 0, 65535, 5)"}
+      salidas: {y: "[s[0] for s in modelo.simula([(1, v, 1) for v in x] + [(0, 0, 1)] * 4, AW) if s[1]]"}

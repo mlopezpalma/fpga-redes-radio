@@ -1,0 +1,506 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "20b-conmutador-axis",
+ "nombre": "conmutador",
+ "titulo": "Conmutador AXI4-Stream de 4 a 2",
+ "version": "1.0",
+ "id": "0x20B00100",
+ "vlnv": "libro-fpga:libro:conmutador_axi:1.0",
+ "nucleo": "conmutador",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {
+  "M": {
+   "valor": 4,
+   "expone": false,
+   "descripcion": "entradas"
+  },
+  "S": {
+   "valor": 2,
+   "expone": false,
+   "descripcion": "salidas"
+  },
+  "DW": {
+   "valor": 16,
+   "expone": false,
+   "descripcion": "bits de TDATA"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "conmutador_axi",
+  "avalon": "conmutador_avalon",
+  "wb": "conmutador_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "s_axis_x0",
+    "tipo": "AXI4-Stream",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en conmutador.s_tdata[15:0] (16 bits); tuser 1 bits (s_tdest[0]); tlast = s_tlast[0]",
+    "tlast": true,
+    "reloj": null
+   },
+   {
+    "nombre": "s_axis_x1",
+    "tipo": "AXI4-Stream",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en conmutador.s_tdata[31:16] (16 bits); tuser 1 bits (s_tdest[1]); tlast = s_tlast[1]",
+    "tlast": true,
+    "reloj": null
+   },
+   {
+    "nombre": "s_axis_x2",
+    "tipo": "AXI4-Stream",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en conmutador.s_tdata[47:32] (16 bits); tuser 1 bits (s_tdest[2]); tlast = s_tlast[2]",
+    "tlast": true,
+    "reloj": null
+   },
+   {
+    "nombre": "s_axis_x3",
+    "tipo": "AXI4-Stream",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en conmutador.s_tdata[63:48] (16 bits); tuser 1 bits (s_tdest[3]); tlast = s_tlast[3]",
+    "tlast": true,
+    "reloj": null
+   },
+   {
+    "nombre": "m_axis_y0",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de conmutador.m_tdata[15:0] (16 bits); contrapresión del núcleo; tuser 2 bits (m_tid[1:0]); tlast = m_tlast[0]",
+    "tlast": true,
+    "reloj": null
+   },
+   {
+    "nombre": "m_axis_y1",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de conmutador.m_tdata[31:16] (16 bits); contrapresión del núcleo; tuser 2 bits (m_tid[3:2]); tlast = m_tlast[1]",
+    "tlast": true,
+    "reloj": null
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "asi_x0",
+    "tipo": "Avalon-ST",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en conmutador.s_tdata[15:0] (16 bits); tuser 1 bits (s_tdest[0]); tlast = s_tlast[0]",
+    "tlast": true,
+    "reloj": null
+   },
+   {
+    "nombre": "asi_x1",
+    "tipo": "Avalon-ST",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en conmutador.s_tdata[31:16] (16 bits); tuser 1 bits (s_tdest[1]); tlast = s_tlast[1]",
+    "tlast": true,
+    "reloj": null
+   },
+   {
+    "nombre": "asi_x2",
+    "tipo": "Avalon-ST",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en conmutador.s_tdata[47:32] (16 bits); tuser 1 bits (s_tdest[2]); tlast = s_tlast[2]",
+    "tlast": true,
+    "reloj": null
+   },
+   {
+    "nombre": "asi_x3",
+    "tipo": "Avalon-ST",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en conmutador.s_tdata[63:48] (16 bits); tuser 1 bits (s_tdest[3]); tlast = s_tlast[3]",
+    "tlast": true,
+    "reloj": null
+   },
+   {
+    "nombre": "aso_y0",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de conmutador.m_tdata[15:0] (16 bits); contrapresión del núcleo; tuser 2 bits (m_tid[1:0]); tlast = m_tlast[0]",
+    "tlast": true,
+    "reloj": null
+   },
+   {
+    "nombre": "aso_y1",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de conmutador.m_tdata[31:16] (16 bits); contrapresión del núcleo; tuser 2 bits (m_tid[3:2]); tlast = m_tlast[1]",
+    "tlast": true,
+    "reloj": null
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "sink_x0",
+    "tipo": "flujo LiteX",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en conmutador.s_tdata[15:0] (16 bits); tuser 1 bits (s_tdest[0]); tlast = s_tlast[0]",
+    "tlast": true,
+    "reloj": null
+   },
+   {
+    "nombre": "sink_x1",
+    "tipo": "flujo LiteX",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en conmutador.s_tdata[31:16] (16 bits); tuser 1 bits (s_tdest[1]); tlast = s_tlast[1]",
+    "tlast": true,
+    "reloj": null
+   },
+   {
+    "nombre": "sink_x2",
+    "tipo": "flujo LiteX",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en conmutador.s_tdata[47:32] (16 bits); tuser 1 bits (s_tdest[2]); tlast = s_tlast[2]",
+    "tlast": true,
+    "reloj": null
+   },
+   {
+    "nombre": "sink_x3",
+    "tipo": "flujo LiteX",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en conmutador.s_tdata[63:48] (16 bits); tuser 1 bits (s_tdest[3]); tlast = s_tlast[3]",
+    "tlast": true,
+    "reloj": null
+   },
+   {
+    "nombre": "source_y0",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de conmutador.m_tdata[15:0] (16 bits); contrapresión del núcleo; tuser 2 bits (m_tid[1:0]); tlast = m_tlast[0]",
+    "tlast": true,
+    "reloj": null
+   },
+   {
+    "nombre": "source_y1",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de conmutador.m_tdata[31:16] (16 bits); contrapresión del núcleo; tuser 2 bits (m_tid[3:2]); tlast = m_tlast[1]",
+    "tlast": true,
+    "reloj": null
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 20B, versión 1.0",
+   "reset": 548405504,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 548405504,
+     "descripcion": "Identificador: 20B, versión 1.0",
+     "reloj": null,
+     "liga": "548405504",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 4,
+   "descripcion": "Modo",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "COMPARTIDO",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 bus compartido (un paquete a la vez); 0 crossbar",
+     "reloj": null,
+     "liga": "compartido",
+     "expr": null
+    },
+    {
+     "nombre": "FIJA",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 prioridad fija (gana la entrada menor); 0 turno rotatorio",
+     "reloj": null,
+     "liga": "fija",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [],
+ "flujos": {
+  "entrada": [
+   {
+    "nombre": "x0",
+    "partes": [
+     "s_tdata[15:0]"
+    ],
+    "valido": "s_tvalid[0]",
+    "listo": "s_tready[0]",
+    "ultimo": "s_tlast[0]",
+    "upartes": [
+     "s_tdest[0]"
+    ],
+    "signo": null,
+    "ancho": 16,
+    "ancho_e": "16",
+    "dw": 16,
+    "dw_e": "16",
+    "uw_e": "1",
+    "ancho_usuario": 1,
+    "reloj": null,
+    "tiene_last": true,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": true
+   },
+   {
+    "nombre": "x1",
+    "partes": [
+     "s_tdata[31:16]"
+    ],
+    "valido": "s_tvalid[1]",
+    "listo": "s_tready[1]",
+    "ultimo": "s_tlast[1]",
+    "upartes": [
+     "s_tdest[1]"
+    ],
+    "signo": null,
+    "ancho": 16,
+    "ancho_e": "16",
+    "dw": 16,
+    "dw_e": "16",
+    "uw_e": "1",
+    "ancho_usuario": 1,
+    "reloj": null,
+    "tiene_last": true,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": true
+   },
+   {
+    "nombre": "x2",
+    "partes": [
+     "s_tdata[47:32]"
+    ],
+    "valido": "s_tvalid[2]",
+    "listo": "s_tready[2]",
+    "ultimo": "s_tlast[2]",
+    "upartes": [
+     "s_tdest[2]"
+    ],
+    "signo": null,
+    "ancho": 16,
+    "ancho_e": "16",
+    "dw": 16,
+    "dw_e": "16",
+    "uw_e": "1",
+    "ancho_usuario": 1,
+    "reloj": null,
+    "tiene_last": true,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": true
+   },
+   {
+    "nombre": "x3",
+    "partes": [
+     "s_tdata[63:48]"
+    ],
+    "valido": "s_tvalid[3]",
+    "listo": "s_tready[3]",
+    "ultimo": "s_tlast[3]",
+    "upartes": [
+     "s_tdest[3]"
+    ],
+    "signo": null,
+    "ancho": 16,
+    "ancho_e": "16",
+    "dw": 16,
+    "dw_e": "16",
+    "uw_e": "1",
+    "ancho_usuario": 1,
+    "reloj": null,
+    "tiene_last": true,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": true
+   }
+  ],
+  "salida": [
+   {
+    "nombre": "y0",
+    "partes": [
+     "m_tdata[15:0]"
+    ],
+    "valido": "m_tvalid[0]",
+    "listo": "m_tready[0]",
+    "ultimo": "m_tlast[0]",
+    "upartes": [
+     "m_tid[1:0]"
+    ],
+    "signo": null,
+    "ancho": 16,
+    "ancho_e": "16",
+    "dw": 16,
+    "dw_e": "16",
+    "uw_e": "2",
+    "ancho_usuario": 2,
+    "reloj": null,
+    "tiene_last": true,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": null,
+    "credito": null,
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   },
+   {
+    "nombre": "y1",
+    "partes": [
+     "m_tdata[31:16]"
+    ],
+    "valido": "m_tvalid[1]",
+    "listo": "m_tready[1]",
+    "ultimo": "m_tlast[1]",
+    "upartes": [
+     "m_tid[3:2]"
+    ],
+    "signo": null,
+    "ancho": 16,
+    "ancho_e": "16",
+    "dw": 16,
+    "dw_e": "16",
+    "uw_e": "2",
+    "ancho_usuario": 2,
+    "reloj": null,
+    "tiene_last": true,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": null,
+    "credito": null,
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   }
+  ]
+ },
+ "conduits": []
+}

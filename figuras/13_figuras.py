@@ -236,29 +236,11 @@ def caudal():
 
 @figura
 def bd():
+    """El diseño de bloques de kv260_bd.tcl, dibujado desde lo que exporta Vivado (herramientas/bd_exporta.tcl)."""
+    from herramientas import bd_dibujo
     ev = json.loads((C.EVID / "13a-kv260.json").read_text())
-    celdas = dict(ev["celdas"])
-    cf = C.cifras()
-    fig, a = lienzo(5.4, 2.6, 12, 5.2)
-
-    def nombre(n):
-        return f"{n}\n({celdas[n].split(':')[2]})" if n in celdas else n
-    sc = next((n for n in celdas if "smartconnect" in celdas[n]), "smartconnect")
-    rs = next((n for n in celdas if "proc_sys_reset" in celdas[n]), "rst")
-    caja(a, 0.1, 1.6, 2.4, 2.6, nombre("ps"), G2, fs=7)
-    caja(a, 5.0, 3.0, 2.4, 1.2, nombre(sc), "white", fs=7)
-    caja(a, 5.0, 0.3, 2.4, 1.2, nombre(rs), "white", fs=7)
-    caja(a, 9.0, 1.6, 2.9, 2.6, f"mac\n(axi_lite_mac.v,\nmodule reference)\n\n{cf['bd_dir']}\n{cf['bd_rango']}",
-         "0.85", fs=7)
-    flecha(a, 2.5, 3.6, 5.0, 3.6, "M_AXI_HPM0_FPD", fs=7)
-    flecha(a, 7.4, 3.6, 9.0, 3.6, "s_axi", fs=7)
-    flecha(a, 2.5, 1.2, 5.0, 1.2, "pl_resetn0", fs=7)
-    flecha(a, 2.5, 0.6, 5.0, 0.6, "pl_clk0", fs=7, lado="abajo")
-    a.plot([2.5, 2.5], [0.6, 1.6], color="k", lw=0.7)
-    a.plot([2.5, 2.5], [1.2, 1.6], color="k", lw=0.7)
-    flecha(a, 7.4, 0.9, 9.0, 2.0)
-    a.text(8.3, 0.75, "peripheral_reset", fontsize=7, ha="left", va="top")
-    guardar(fig, "bd")
+    bd_dibujo.dibujar(bd_dibujo.cargar(C.EVID / "bd" / "13a-kv260.json"), PNG / "13-bd.png",
+                      recursos=ev["bloques"], tabla=True)
 
 
 @figura

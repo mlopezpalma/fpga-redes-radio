@@ -1,0 +1,406 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "11a-fir-hls",
+ "nombre": "fir_hls",
+ "titulo": "FIR de 16 tomas (Vitis HLS)",
+ "version": "1.0",
+ "id": null,
+ "vlnv": "libro-fpga:libro:fir_hls_axi:1.0",
+ "nucleo": "fir_hls_hls",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {},
+ "anchos": {},
+ "relojes": [],
+ "nativo": {
+  "bus": "axi4lite",
+  "variante": "axi",
+  "error": false,
+  "fuera_lee_cero": false
+ },
+ "hls": true,
+ "avalon": {
+  "espera": true,
+  "latencia": 0,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "fir_hls_axi",
+  "avalon": "fir_hls_avalon",
+  "wb": "fir_hls_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección; el bus nativo del núcleo"
+   },
+   {
+    "nombre": "s_axis_x",
+    "tipo": "AXI4-Stream",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en fir_hls_hls.x_TDATA (16 bits, con signo)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "m_axis_y",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de fir_hls_hls.y_TDATA (16 bits, con signo); contrapresión del núcleo",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "la da el núcleo (fir_hls_hls.interrupt)"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, waitrequest; puente al bus axi4lite del núcleo"
+   },
+   {
+    "nombre": "asi_x",
+    "tipo": "Avalon-ST",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en fir_hls_hls.x_TDATA (16 bits, con signo)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "aso_y",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de fir_hls_hls.y_TDATA (16 bits, con signo); contrapresión del núcleo",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "ins_irq_irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "la da el núcleo (fir_hls_hls.interrupt)"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras; puente al bus axi4lite del núcleo"
+   },
+   {
+    "nombre": "sink_x",
+    "tipo": "flujo LiteX",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en fir_hls_hls.x_TDATA (16 bits, con signo)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "source_y",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de fir_hls_hls.y_TDATA (16 bits, con signo); contrapresión del núcleo",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "la da el núcleo (fir_hls_hls.interrupt)"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "CTRL",
+   "desp": 0,
+   "descripcion": "Control signals",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "AP_START",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "pulso",
+     "reset": 0,
+     "descripcion": "ap_start (Read/Write/COH)",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    },
+    {
+     "nombre": "AP_DONE",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "ap_done (Read/COR)",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    },
+    {
+     "nombre": "AP_IDLE",
+     "lsb": 2,
+     "msb": 2,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "ap_idle (Read)",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    },
+    {
+     "nombre": "AP_READY",
+     "lsb": 3,
+     "msb": 3,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "ap_ready (Read/COR)",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    },
+    {
+     "nombre": "AUTO_RESTART",
+     "lsb": 7,
+     "msb": 7,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "auto_restart (Read/Write)",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    },
+    {
+     "nombre": "INTERRUPT",
+     "lsb": 9,
+     "msb": 9,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "interrupt (Read)",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "GIE",
+   "desp": 4,
+   "descripcion": "Global Interrupt Enable Register",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "GIE",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "Global Interrupt Enable (Read/Write)",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "IER",
+   "desp": 8,
+   "descripcion": "IP Interrupt Enable Register",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "AP_DONE",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "enable ap_done interrupt (Read/Write)",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    },
+    {
+     "nombre": "AP_READY",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "enable ap_ready interrupt (Read/Write)",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ISR",
+   "desp": 12,
+   "descripcion": "IP Interrupt Status Register",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "AP_DONE",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "ap_done (Read/TOW)",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    },
+    {
+     "nombre": "AP_READY",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "ap_ready (Read/TOW)",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [
+  {
+   "nombre": "irq",
+   "fuente": [],
+   "habilita": null,
+   "puerto": "interrupt"
+  }
+ ],
+ "flujos": {
+  "entrada": [
+   {
+    "nombre": "x",
+    "partes": [
+     "x_TDATA"
+    ],
+    "valido": "x_TVALID",
+    "listo": "x_TREADY",
+    "ultimo": null,
+    "upartes": [],
+    "signo": true,
+    "ancho": 16,
+    "ancho_e": "16",
+    "dw": 16,
+    "dw_e": "16",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null
+   }
+  ],
+  "salida": [
+   {
+    "nombre": "y",
+    "partes": [
+     "y_TDATA"
+    ],
+    "valido": "y_TVALID",
+    "listo": "y_TREADY",
+    "ultimo": null,
+    "upartes": [],
+    "signo": true,
+    "ancho": 16,
+    "ancho_e": "16",
+    "dw": 16,
+    "dw_e": "16",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": null,
+    "credito": null,
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   }
+  ]
+ },
+ "conduits": []
+}

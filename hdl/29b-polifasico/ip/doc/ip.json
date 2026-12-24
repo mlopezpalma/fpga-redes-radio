@@ -1,0 +1,329 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "29b-polifasico",
+ "nombre": "poli_dec",
+ "titulo": "FIR polifásico diezmador por 2",
+ "version": "1.0",
+ "id": "0x29B00100",
+ "vlnv": "libro-fpga:libro:poli_dec_axi:1.0",
+ "nucleo": "poli_dec",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {
+  "N": {
+   "valor": 40,
+   "expone": false,
+   "descripcion": "tomas (múltiplo de D)"
+  },
+  "D": {
+   "valor": 2,
+   "expone": false,
+   "descripcion": "factor de diezmado"
+  },
+  "WX": {
+   "valor": 16,
+   "expone": false,
+   "descripcion": "bits de la entrada"
+  },
+  "WC": {
+   "valor": 18,
+   "expone": false,
+   "descripcion": "bits de los coeficientes"
+  },
+  "FRAC": {
+   "valor": 17,
+   "expone": false,
+   "descripcion": "bits fraccionarios de los coeficientes"
+  },
+  "WA": {
+   "valor": 35,
+   "expone": false,
+   "descripcion": "bits de las sumas"
+  },
+  "WO": {
+   "valor": 16,
+   "expone": false,
+   "descripcion": "bits de la salida"
+  },
+  "COEF": {
+   "valor": "poli_coef.hex",
+   "expone": false,
+   "descripcion": "coeficientes en hexadecimal"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "poli_dec_axi",
+  "avalon": "poli_dec_avalon",
+  "wb": "poli_dec_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "s_axis_x",
+    "tipo": "AXI4-Stream",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en poli_dec.x (16 bits, con signo)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "m_axis_y",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de poli_dec.y (16 bits, con signo); FIFO de 16 palabras y crédito sobre x (2:1)",
+    "tlast": false,
+    "reloj": null
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "asi_x",
+    "tipo": "Avalon-ST",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en poli_dec.x (16 bits, con signo)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "aso_y",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de poli_dec.y (16 bits, con signo); FIFO de 16 palabras y crédito sobre x (2:1)",
+    "tlast": false,
+    "reloj": null
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "sink_x",
+    "tipo": "flujo LiteX",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en poli_dec.x (16 bits, con signo)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "source_y",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de poli_dec.y (16 bits, con signo); FIFO de 16 palabras y crédito sobre x (2:1)",
+    "tlast": false,
+    "reloj": null
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 29B, versión 1.0",
+   "reset": 699400448,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 699400448,
+     "descripcion": "Identificador: 29B, versión 1.0",
+     "reloj": null,
+     "liga": "699400448",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "FORMA",
+   "desp": 4,
+   "descripcion": "Forma del filtro",
+   "reset": 552,
+   "campos": [
+    {
+     "nombre": "TOMAS",
+     "lsb": 0,
+     "msb": 7,
+     "acceso": "const",
+     "reset": 40,
+     "descripcion": "Tomas N",
+     "reloj": null,
+     "liga": "N",
+     "expr": "N"
+    },
+    {
+     "nombre": "D",
+     "lsb": 8,
+     "msb": 11,
+     "acceso": "const",
+     "reset": 2,
+     "descripcion": "Diezmado D",
+     "reloj": null,
+     "liga": "D",
+     "expr": "D"
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 8,
+   "descripcion": "Estado del flujo de salida",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "OCUPACION",
+     "lsb": 0,
+     "msb": 4,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Muestras en el FIFO de salida",
+     "reloj": null,
+     "liga": "@y.ocupacion",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [],
+ "flujos": {
+  "entrada": [
+   {
+    "nombre": "x",
+    "partes": [
+     "x"
+    ],
+    "valido": "x_val",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": true,
+    "ancho": 16,
+    "ancho_e": "16",
+    "dw": 16,
+    "dw_e": "16",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null
+   }
+  ],
+  "salida": [
+   {
+    "nombre": "y",
+    "partes": [
+     "y"
+    ],
+    "valido": "y_val",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": true,
+    "ancho": 16,
+    "ancho_e": "16",
+    "dw": 16,
+    "dw_e": "16",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": 16,
+    "credito": "x",
+    "rel": [
+     2,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   }
+  ]
+ },
+ "conduits": []
+}

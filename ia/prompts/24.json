@@ -2,7 +2,40 @@
  {
   "capitulo": 24,
   "id": "24a-sdram",
+  "tipo": "nucleo",
   "prompt": "Escribe en Verilog-2005 sintetizable el módulo sdram_ctrl con los parámetros y puertos de hdl/24a-sdram/rtl/sdram_ctrl.v: SDRAM SDR de 4 bancos, 2048 filas y 256 columnas de 32 bits, dirección {fila, banco, columna}. Inicialización: TINIT ciclos de NOP con DQM alto, PRE de todos, dos REF y MRS con CL y ráfaga de 1. Una orden por ciclo, peticiones en orden con pet_val/pet_listo, lecturas con lec_val CL+1 ciclos después del READ. Respeta TRCD, TRP, TRAS, TRC, TRRD, TWR, TRFC, TMRD y el giro READ→WRITE (CL+1). Refresco cada TREFI ciclos cerrando antes los bancos. ABIERTA=1 fila abierta, 0 autoprecarga. Debe pasar tb/test_sdram.py contra modelo.py.",
   "banco": "hdl/24a-sdram"
+ },
+ {
+  "capitulo": 24,
+  "id": "24-e9-dir-bancos",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 sintetizable sdram_bancos con los parámetros y puertos de sdram_ctrl de 24a (petición pet_val/pet_listo, pet_esc, pet_dir, pet_dato, pet_mas; lec_val y lec_dato CL+1 ciclos tras el READ; iniciada; patillas sd_* registradas): el mismo controlador de SDRAM SDR (inicialización, una orden por ciclo, todos los tiempos y el refresco cada TREFI), pero con la dirección {fila, columna, banco}: palabras consecutivas en bancos consecutivos. Debe pasar tb/test_e9.py (dirigida, secuencial y aleatoria) contra modelo.py (adjuntos).",
+  "banco": "soluciones/24-e9-dir-bancos",
+  "juez": "banco"
+ },
+ {
+  "capitulo": 24,
+  "id": "24-e10-contadores",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 sintetizable sdram_contadores: el controlador sdram_ctrl de 24a, con sus parámetros, puertos y tiempos sin cambiar, más cuatro salidas de 32 bits que cuentan desde el reset: n_acierto (petición servida sin ACT), n_cerrado (necesitó ACT), n_conflicto (necesitó PRE y ACT), cada una al darse su READ o WRITE, y n_ciclos, los ciclos en marcha. Debe pasar tb/test_e10.py, que compara los contadores con las órdenes que ve el modelo de la memoria tras la prueba aleatoria, con modelo.py (adjuntos).",
+  "banco": "soluciones/24-e10-contadores",
+  "juez": "banco"
+ },
+ {
+  "capitulo": 24,
+  "id": "24a-sdram-ip",
+  "tipo": "ip",
+  "prompt": "Escribe el ip.yaml de hdl/24a-sdram para herramientas/ip.py (el formato está en su cabecera, adjunta). Núcleo sdram_ctrl en rtl/sdram_ctrl.v (SDRAM SDR de 32 bits, 4 bancos, dirección de palabra de 21 bits): una petición por apretón pet_val/pet_listo con pet_dato[31:0], pet_dir[20:0], pet_mas[3:0] (1 = byte que no se escribe) y pet_esc; las lecturas salen en orden con lec_val y lec_dato, sin contrapresión; iniciada; las patillas sd_*. La IP: un flujo de entrada pet cuya TDATA junta pet_dato, pet_dir, pet_mas y pet_esc (en ese orden desde el bit 0); un flujo de salida lec con FIFO de 64 y DESB a la interrupción; ESTADO.INICIADA; los tiempos como parámetros expuestos; las patillas como conduits. Prueba con TINIT = 200: 120 peticiones al azar (60 % de escrituras); sin memoria al otro lado, cada lectura devuelve 0. Lo juzga herramientas/ip.py --banco sobre lo generado: registros, flujos contra modelo.py e interrupción por AXI, Avalon y Wishbone.",
+  "banco": "hdl/24a-sdram",
+  "juez": "ip"
+ },
+ {
+  "capitulo": 24,
+  "id": "24a-sdram-integracion",
+  "tipo": "integracion",
+  "prompt": "Escribe el diseño de bloques de la Kria KV260 en Tcl para Vivado 2024.2 (parte xck26-sfvc784-2LV-c, placa xilinx.com:kv260_som:part0:1.4, set_param general.maxThreads 4): zynq_ultra_ps_e con apply_board_preset, M_AXI_HPM0_FPD de 32 bits y pl_clk0 a 100 MHz; la IP libro-fpga:libro:sdram_axi:1.0 (repositorio en ip_dir) con s_axi al PS por un AXI SmartConnect, aclk de pl_clk0 y aresetn de un Processor System Reset; s_axis_pet (64 bits) y m_axis_lec (32 bits, sin TLAST) a puertos externos, hacia la lógica que usa la memoria, con el FREQ_HZ de pl_clk0; las patillas de la SDRAM como puertos externos (sd_dq_i, sd_dq_o y sd_dq_oe sin búfer triestado: va en el top); irq de la IP a pl_ps_irq0; assign_bd_address y validate_bd_design. Lo juzga Vivado 2024.2 como herramientas/ip_vivado.py: el diseño debe pasar validate_bd_design.",
+  "banco": "hdl/24a-sdram",
+  "juez": "vivado"
  }
 ]

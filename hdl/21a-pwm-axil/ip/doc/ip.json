@@ -1,0 +1,368 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "21a-pwm-axil",
+ "nombre": "pwm",
+ "titulo": "PWM de 4 canales",
+ "version": "1.0",
+ "id": "0x21A00100",
+ "vlnv": "libro-fpga:libro:pwm_axi:1.0",
+ "nucleo": "pwm_nucleo",
+ "lenguaje": "verilog",
+ "ancho_direccion": 6,
+ "tamano": 64,
+ "parametros": {
+  "W": {
+   "valor": 16,
+   "expone": false,
+   "descripcion": "bits de la cuenta"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "pwm_axi",
+  "avalon": "pwm_avalon",
+  "wb": "pwm_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 64 bytes, 6 bits de dirección"
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.FIN = 1, si CTRL.IRQ_EN = 1"
+   },
+   {
+    "nombre": "pwm_o",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 4,
+    "descripcion": "las cuatro salidas PWM"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 16 palabras, readLatency 1"
+   },
+   {
+    "nombre": "ins_irq_irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.FIN = 1, si CTRL.IRQ_EN = 1"
+   },
+   {
+    "nombre": "coe_pwm_o",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 4,
+    "descripcion": "las cuatro salidas PWM"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 16 palabras"
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.FIN = 1, si CTRL.IRQ_EN = 1"
+   },
+   {
+    "nombre": "pwm_o",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 4,
+    "descripcion": "las cuatro salidas PWM"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 21A, versión 1.0",
+   "reset": 564134144,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 564134144,
+     "descripcion": "Identificador: 21A, versión 1.0",
+     "reloj": null,
+     "liga": "564134144",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 4,
+   "descripcion": "Control",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "EN",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 cuenta; 0 para y pone la cuenta a 0",
+     "reloj": null,
+     "liga": "en",
+     "expr": null
+    },
+    {
+     "nombre": "IRQ_EN",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 deja salir FIN por irq",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    },
+    {
+     "nombre": "PRESC",
+     "lsb": 8,
+     "msb": 15,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "La cuenta avanza cada PRESC+1 ciclos",
+     "reloj": null,
+     "liga": "presc",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 8,
+   "descripcion": "Estado",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "FIN",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Fin de periodo; se borra escribiendo 1",
+     "reloj": null,
+     "liga": "fin_set",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "PERIODO",
+   "desp": 12,
+   "descripcion": "Periodo",
+   "reset": 65535,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 15,
+     "acceso": "rw",
+     "reset": 65535,
+     "descripcion": "La cuenta va de 0 a PERIODO",
+     "reloj": null,
+     "liga": "periodo",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CUENTA",
+   "desp": 16,
+   "descripcion": "Cuenta actual",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 15,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Valor del contador del núcleo",
+     "reloj": null,
+     "liga": "cuenta",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CMP0",
+   "desp": 20,
+   "descripcion": "Comparador del canal 0",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 15,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "pwm_o[0] = 1 mientras CUENTA < VALOR",
+     "reloj": null,
+     "liga": "cmp0",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CMP1",
+   "desp": 24,
+   "descripcion": "Comparador del canal 1",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 15,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "pwm_o[1] = 1 mientras CUENTA < VALOR",
+     "reloj": null,
+     "liga": "cmp1",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CMP2",
+   "desp": 28,
+   "descripcion": "Comparador del canal 2",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 15,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "pwm_o[2] = 1 mientras CUENTA < VALOR",
+     "reloj": null,
+     "liga": "cmp2",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CMP3",
+   "desp": 32,
+   "descripcion": "Comparador del canal 3",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 15,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "pwm_o[3] = 1 mientras CUENTA < VALOR",
+     "reloj": null,
+     "liga": "cmp3",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [
+  {
+   "nombre": "irq",
+   "fuente": [
+    "ESTADO.FIN"
+   ],
+   "habilita": "CTRL.IRQ_EN",
+   "puerto": null
+  }
+ ],
+ "flujos": {
+  "entrada": [],
+  "salida": []
+ },
+ "conduits": [
+  {
+   "nombre": "pwm_o",
+   "puerto": "pwm_o",
+   "dir": "output",
+   "ancho": 4,
+   "descripcion": "las cuatro salidas PWM",
+   "reposo": null
+  }
+ ]
+}

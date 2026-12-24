@@ -1,0 +1,45 @@
+# 45b-fm como IP: (I, Q) entran por un flujo; (audio, frecuencia) salen por otro, con |IQ| en tuser.
+# |IQ| no va a un registro: el núcleo no lo pone a cero en el reset y el banco leería X.
+nombre: fm_discriminador
+titulo: Discriminador de FM por arcotangente
+descripcion: Discriminador de FM con CORDIC en vectorización y deénfasis de 50 µs a 240 kS/s; audio de 16 bits
+version: "1.0"
+nucleo:
+  modulo: fm_discriminador
+  ficheros: [../../soluciones/43-e10-cordic-vector/rtl/cordic_vector.v, rtl/fm_discriminador.v]
+  datos: [rtl/cordic_atan.vh]
+  reloj: clk
+  reset: rst
+parametros:
+  W: {valor: 16, descripcion: bits de I, Q, fase y audio}
+  F: {valor: 8, descripcion: bits fraccionarios del deénfasis}
+  ALFA: {valor: 5240, descripcion: "1 − exp(−1/(fs·τ)) en Q0.16"}
+registros:
+  - nombre: ESTADO
+    descripcion: Estado del flujo de salida
+    campos:
+      - {nombre: OCUPACION, acceso: ro, puerto: "@a.ocupacion", descripcion: "Muestras en el FIFO de salida"}
+      - {nombre: DESB, acceso: w1c, pone: "@a.desborde", bits: "8", descripcion: "Una muestra no cabía en el FIFO; escribir 1 borra"}
+flujos:
+  entrada:
+    - {nombre: iq, datos: [i_ent, q_ent], valido: val_ent}
+  salida:
+    - {nombre: a, datos: [audio, frec], usuario: modulo, valido: val_sal, fifo: 16, credito: iq}
+prueba:
+  flujo:
+    - nombre: tono_fm
+      entradas:
+        iq: |
+          resultado, fase = [], 0.3
+          for n in range(2000):
+              fase += 2 * math.pi * 75000 * math.cos(2 * math.pi * 1000 * n / 240000) / 240000
+              resultado.append((round(20000 * math.cos(fase)) & 0xFFFF) | ((round(20000 * math.sin(fase)) & 0xFFFF) << 16))
+      salidas: &a
+        a: |
+          def s(v, b):
+              return v - (1 << b) if v >> (b - 1) else v
+          ref = modelo.fm([(s(p & 0xFFFF, 16), s(p >> 16, 16)) for p in iq])
+          resultado = [((au & 0xFFFF) | ((fr & 0xFFFF) << 16), m & 0x3FFFF) for fr, au, m in ref]
+    - nombre: aleatoria
+      entradas: {iq: "[a | (b << 16) for a, b in zip(azar(2000, 0, 65535, 47), azar(2000, 0, 65535, 48))]"}
+      salidas: *a

@@ -2,7 +2,40 @@
  {
   "capitulo": 14,
   "id": "14a-avalon-mm",
+  "tipo": "nucleo",
   "prompt": "Escribe en Verilog-2005 sintetizable el módulo divisor_avalon #(W=32) con los puertos de hdl/14a-avalon-mm/rtl/divisor_avalon.v: agente Avalon-MM de 32 bits con direcciones de palabra (3 bits); registros 0 ID=0x14A00100, 1 ESTADO (bit 0 ocupado, bit 1 división por cero), 2 DIVIDENDO y 3 DIVISOR de lectura y escritura con byteenable, 4 COCIENTE y 5 RESTO de solo lectura, 6 y 7 leen 0. Escribir DIVISOR lanza una división con restauración sin signo de un bit por ciclo (W ciclos); con divisor 0, cociente 2^W−1 y resto el dividendo. waitrequest combinacional: 1 si hay read o write a las direcciones 2 a 5 mientras divide. readdata registrado, latencia fija 1. rst síncrono activo a 1. Debe pasar tb/test_divisor.py, que compara waitrequest y readdata cada ciclo con modelo.py (adjuntos).",
   "banco": "hdl/14a-avalon-mm"
+ },
+ {
+  "capitulo": 14,
+  "id": "14-e9-contador-64",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 sintetizable contador64_avalon: agente Avalon-MM de 32 bits (avs_address[1:0] de palabra, avs_read, avs_write, avs_writedata, avs_waitrequest siempre 0, avs_readdata registrado con latencia 1) y reset síncrono rst alto, con un contador de 64 bits. Mapa de palabras: 0 ID = 0x14E90100; 1 CTRL (bit 0 cuenta; escribir el bit 1 a 1 borra el contador); 2 CONT_LO, que lee cont[31:0] y guarda cont[63:32] en una sombra (escribirlo carga la mitad baja); 3 CONT_HI, que lee la sombra (escribirlo carga la alta). Así las dos mitades son del mismo instante aunque la baja dé la vuelta. Debe pasar tb/test_contador64.py, que cruza el acarreo de la mitad baja, contra modelo.py (adjuntos).",
+  "banco": "soluciones/14-e9-contador-64",
+  "juez": "banco"
+ },
+ {
+  "capitulo": 14,
+  "id": "14-e10-divisor-dos-bits",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 sintetizable divisor_dos_bits #(W=32), W par: el agente Avalon-MM del divisor de 14a (avs_address[2:0] de palabra, avs_read, avs_write, avs_writedata, avs_byteenable, avs_waitrequest, avs_readdata; 0 ID = 0x14A00100, 1 ESTADO con ocupado y división por cero, 2 DIVIDENDO y 3 DIVISOR con byteenable, 4 COCIENTE, 5 RESTO, 6 y 7 leen 0), pero con dos bits de cociente por ciclo: W/2 ciclos por división. Escribir DIVISOR la lanza; divisor 0 da cociente 2^W−1 y resto el dividendo; waitrequest combinacional en 2..5 mientras divide; readdata registrado, latencia 1; rst síncrono. Debe pasar tb/test_divisor.py, que compara cada ciclo con modelo.py (adjuntos).",
+  "banco": "soluciones/14-e10-divisor-dos-bits",
+  "juez": "banco"
+ },
+ {
+  "capitulo": 14,
+  "id": "14a-avalon-mm-ip",
+  "tipo": "ip",
+  "prompt": "Escribe el ip.yaml de hdl/14a-avalon-mm para herramientas/ip.py (el formato está en su cabecera, adjunta). El núcleo divisor_avalon #(W=32) en rtl/divisor_avalon.v ya es un agente Avalon-MM (prefijo avs_, address de 3 bits de palabra, read, write, writedata, byteenable, waitrequest, readdata con latencia fija 1, sin readdatavalid): usa la extensión nativo (bus avalon, latencia_lectura 1, fuera_lee_cero) para que la variante Avalon sea el núcleo tal cual y la AXI4-Lite y la Wishbone lleven el puente. Documenta el mapa: 0x00 ID 0x14A00100, 0x04 ESTADO (OCUPADO bit 0, POR_CERO bit 1), 0x08 DIVIDENDO y 0x0C DIVISOR de 32 bits rw, 0x10 COCIENTE y 0x14 RESTO ro. Prueba de secuencia contra modelo.divide: 1000/7, 0xFFFFFFFF/3 y 12345/0. Lo juzga herramientas/ip.py --banco sobre lo generado: registros, flujos contra modelo.py e interrupción por AXI, Avalon y Wishbone.",
+  "banco": "hdl/14a-avalon-mm",
+  "juez": "ip"
+ },
+ {
+  "capitulo": 14,
+  "id": "14a-avalon-mm-integracion",
+  "tipo": "integracion",
+  "prompt": "Escribe en C99 un driver bare-metal para la IP del divisor usando solo la cabecera generada div.h (adjunta). int div_divide(uintptr_t base, uint32_t a, uint32_t b, uint32_t *q, uint32_t *r): comprueba el ID, escribe DIVIDENDO y luego DIVISOR (que lanza la división), espera a que OCUPADO baje con un límite de iteraciones (devuelve −1 si se agota), lee COCIENTE y RESTO y devuelve 1 si la división fue entre cero y 0 si no. En un Nios V o en el HPS la misma función vale: la base llega como argumento, sin direcciones a mano. Lo juzga gcc -std=c99 -Wall -Werror -c contra la cabecera generada (adjunta).",
+  "banco": "hdl/14a-avalon-mm",
+  "juez": "gcc"
  }
 ]

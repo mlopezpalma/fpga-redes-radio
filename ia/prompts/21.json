@@ -2,7 +2,40 @@
  {
   "capitulo": 21,
   "id": "21a-pwm-axil",
+  "tipo": "nucleo",
   "prompt": "Escribe en Verilog-2005 sintetizable los módulos pwm_regs, pwm_nucleo y pwm_axil con los puertos de hdl/21a-pwm-axil/rtl/*.v. pwm_regs es un esclavo AXI4-Lite de 32 bits y 6 bits de dirección: AW y W en cualquier orden, cada uno se guarda y la escritura se hace cuando están los dos y no hay B pendiente; WSTRB por byte; lectura registrada con ARREADY = ~RVALID; SLVERR fuera del mapa. Mapa de registros.yaml (adjunto): ID constante 0x21A00100, CTRL (EN bit 0, IRQ_EN bit 1, PRESC 15:8), ESTADO.FIN w1c (el núcleo lo pone a 1 y gana a un borrado en el mismo ciclo), PERIODO (reset 0xFFFF), CUENTA de solo lectura, CMP0 a CMP3. pwm_nucleo: con EN = 0 cuenta, preescalado y pwm_o a 0; la cuenta avanza cada PRESC+1 ciclos de 0 a PERIODO; fin_set = paso y cuenta == PERIODO; pwm_o[i] registrado = cuenta < CMPi. irq = IRQ_EN y FIN. Debe pasar tb/test_pwm.py contra modelo.py (adjuntos).",
   "banco": "hdl/21a-pwm-axil"
+ },
+ {
+  "capitulo": 21,
+  "id": "21a-pwm-axil-ip",
+  "tipo": "ip",
+  "prompt": "Escribe el ip.yaml de hdl/21a-pwm-axil para herramientas/ip.py (el formato está en su cabecera, adjunta). Núcleo pwm_nucleo #(W=16) en rtl/pwm_nucleo.v: clk, rst síncrono alto, en, presc[7:0], periodo, cmp0 a cmp3 (16 bits), cuenta, fin_set (un ciclo al final de cada periodo) y pwm_o[3:0]. El mapa debe ser el de registros.yaml (adjunto), con los mismos desplazamientos: 0x04 CTRL (EN bit 0, IRQ_EN bit 1, PRESC 15:8), 0x08 ESTADO.FIN w1c que pone fin_set, 0x0C PERIODO con reset 0xFFFF, 0x10 CUENTA de solo lectura, 0x14 a 0x20 CMP0 a CMP3. irq = IRQ_EN y FIN; pwm_o sale como conduit. Prueba de conduit ciclo a ciclo contra modelo.Periferico con PRESC = 2, PERIODO = 9 y CMP = 0, 3, 10, 12, y la de la interrupción. Lo juzga herramientas/ip.py --banco sobre lo generado: registros, flujos contra modelo.py e interrupción por AXI, Avalon y Wishbone.",
+  "banco": "hdl/21a-pwm-axil",
+  "juez": "ip"
+ },
+ {
+  "capitulo": 21,
+  "id": "21a-pwm-axil-integracion",
+  "tipo": "integracion",
+  "prompt": "Escribe en C99 un driver bare-metal para la IP pwm_axi usando solo la cabecera generada pwm.h (adjunta). Funciones: int pwm_arranca(uintptr_t base, uint32_t f_clk, uint32_t f_pwm), que comprueba el ID, para el PWM, elige el menor PRESC que deja PERIODO en 16 bits para esa frecuencia, pone los cuatro CMP a 0, borra FIN y arranca; void pwm_ciclo(uintptr_t base, int canal, uint32_t milesimas), que pone el ciclo de trabajo de un canal en milésimas (0 a 1000) con redondeo; e int pwm_fin(uintptr_t base), que devuelve FIN y lo borra. Sin direcciones a mano. Lo juzga gcc -std=c99 -Wall -Werror -c contra la cabecera generada (adjunta).",
+  "banco": "hdl/21a-pwm-axil",
+  "juez": "gcc"
+ },
+ {
+  "capitulo": 21,
+  "id": "21-e9-puente-wb",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 sintetizable puente_wb_axil: esclavo Wishbone B4 clásico (wb_cyc_i, wb_stb_i, wb_we_i, wb_adr_i[5:0] en bytes, wb_sel_i, wb_dat_i, wb_dat_o, wb_ack_o, wb_err_o) y maestro AXI4-Lite (m_aw*, m_w*, m_b*, m_ar*, m_r* con 6 bits de dirección), clk y rst síncrono alto. Con cada STB lanza AW y W a la vez (o AR), y devuelve ACK, o ERR si la respuesta es SLVERR; WSTRB = wb_sel_i. Y pwm_wb, que pone el periférico pwm_axil de 21a, sin tocarlo, detrás del puente. Debe pasar tb/test_puente.py (3000 accesos al azar contra el modelo de registros de 21a, adjunto).",
+  "banco": "soluciones/21-e9-puente-wb",
+  "juez": "banco"
+ },
+ {
+  "capitulo": 21,
+  "id": "21-e10-polaridad",
+  "tipo": "ejercicio",
+  "prompt": "Modifica el periférico PWM de 21a, que se genera de registros.yaml (adjunto): añade a CTRL un campo POL de 4 bits (19:16, lectura y escritura, reset 0) que invierte cada canal, pwm_o[i] = (cuenta < CMPi) xor POL[i], y que con EN = 0 deja la salida en reposo a POL. Cambia solo el YAML y el núcleo pwm_nucleo (nueva entrada pol[3:0]) y regenera pwm_regs con genera.py. Debe pasar tb/test_pwm.py de soluciones/21-e10-polaridad, con una prueba con POL = 1010, contra modelo.py (adjuntos).",
+  "banco": "soluciones/21-e10-polaridad",
+  "juez": "banco"
  }
 ]

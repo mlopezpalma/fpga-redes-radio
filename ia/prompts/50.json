@@ -3,6 +3,37 @@
   "capitulo": 50,
   "id": "50a-adsb",
   "prompt": "Escribe en Verilog-2005 sintetizable el módulo adsb_rx #(W=12, K=4) con los puertos de hdl/50a-adsb/rtl/adsb.v: magnitud max(|I|,|Q|) + min/2 registrada; ventana de 16 magnitudes que incluye la actual; preámbulo si p = e0+e2+e7+e9 > umbral, 3p > 2K·s con s = e4+e5+e11+e12+e13+e14, y e0>e1<e2>e3, e6<e7>e8<e9; un preámbulo reinicia siempre la recepción; bit PPM = primera mitad > segunda; 112 bits si el primero es 1, si no 56; paridad con crc_paralelo de hdl/34c-crc (W=24, D=1, POLY=FFF409, INIT=0, XOROUT=0, REFLEJADO=0) solo sobre los datos; síndrome = paridad XOR los 24 últimos bits; msg alineado a la izquierda; msg_val 2 ciclos tras la última muestra; reset síncrono rst. Debe pasar tb/test_adsb.py, que compara cada mensaje y su ciclo con modelo.py (adjuntos).",
-  "banco": "hdl/50a-adsb"
+  "banco": "hdl/50a-adsb",
+  "tipo": "nucleo"
+ },
+ {
+  "capitulo": 50,
+  "id": "50a-adsb-ip",
+  "tipo": "ip",
+  "juez": "ip",
+  "banco": "hdl/50a-adsb",
+  "prompt": "Escribe el ip.yaml del receptor adsb_rx #(W=12, K=4) (reloj clk, reset rst): entradas i_in y q_in (W bits con signo), val_in (una muestra de 2 MS/s, sin contrapresión), umbral[W+1:0]; salidas msg[111:0] (alineado a la izquierda), largo (1: 112 bits), sindrome[23:0] y msg_val (un ciclo). Flujo de entrada s_axis_iq con tdata = {q_in, i_in} (i_in en los bits bajos) y tvalid = val_in; flujo de salida m_axis_msg con tdata = {largo, sindrome, msg} (msg en los bits bajos) y un FIFO de 8 mensajes. UMBRAL rw ligado a umbral con reset 120. ESTADO: MSG (w1c, msg_val) y DESB (w1c, desborde del FIFO); OCUPACION ro del FIFO; irq = (MSG o DESB) y CTRL.IRQ_EN. Formato de ip.yaml (herramientas/ip.py): nombre, titulo, version, nucleo {modulo, ficheros, datos, reloj, reset}, parametros, registros (acceso rw, ro, w1c, const o pulso, cada campo ligado a un puerto del núcleo, a @<flujo>.ocupacion o a @<flujo>.desborde; los desplazamientos los pone el generador y el ID va en 0x00), flujos de entrada y salida (datos: un puerto o una lista de puertos, el primero en los bits bajos; valido; listo, o sin listo y con fifo; ultimo; usuario), interrupciones {fuente, habilita}, conduits y prueba (estímulos y referencia de modelo.py). Juez: herramientas/ip.py hdl/50a-adsb --banco (registros, flujos e interrupción por AXI4-Lite + AXI4-Stream, Avalon y Wishbone, contra modelo.py)."
+ },
+ {
+  "capitulo": 50,
+  "id": "50a-adsb-integracion",
+  "tipo": "integracion",
+  "juez": "gcc",
+  "banco": "hdl/50a-adsb",
+  "prompt": "Escribe en C99, para Linux en la KV260 con la IP mapeada por /dev/uio0 (mmap de su rango), un driver que use solo la cabecera generada ip/sw/adsb.h (funciones <n>_comprueba, <n>_<reg>_<campo>, <n>_pon_<reg>_<campo>, <n>_borra_<reg>_<campo>, y las macros de desplazamientos y máscaras). Funciones: int adsb_inicia(uintptr_t base, unsigned umbral) comprueba el ID, escribe UMBRAL, borra MSG y DESB y pone CTRL.IRQ_EN a 1; int adsb_atiende(uintptr_t base) se llama tras cada interrupción: si DESB está a 1 lo borra y devuelve -1; si MSG está a 1 lo borra y devuelve la OCUPACION del FIFO (los mensajes que quedan por leer por el flujo); si no, 0. Escribir 0 en un campo w1c no lo borra. Juez: gcc -std=c99 -Wall -Werror contra hdl/50a-adsb/ip/sw/adsb.h y adsb.c, y un main de prueba que simula el mapa con un vector."
+ },
+ {
+  "capitulo": 50,
+  "id": "50-e9-corrector",
+  "tipo": "ejercicio",
+  "banco": "soluciones/50-e9-corrector",
+  "prompt": "Escribe en Verilog-2005 el módulo corrector, detrás del receptor 50a: entradas clk, rst, msg[111:0] (alineado a la izquierda, como lo da adsb_rx), largo (1: 112 bits), sindrome[23:0] y val; salidas registradas msg_c[111:0], ok (síndrome cero o corregido), corregido y val_c, con latencia 2. Calcula los 112 síndromes de un error de un bit con una función constante de Verilog (CRC-24 de Mode S, polinomio G = 0x1FFF409, de 25 bits) y cambia el bit cuyo síndrome coincide con el recibido; en un mensaje corto (56 bits) solo valen las posiciones de los 56 bits. Con dos errores, ok = 0 salvo coincidencia. Reset síncrono rst activo a nivel alto. No uses SystemVerilog. Juez: el banco cocotb de soluciones/50-e9-corrector contra su modelo.py."
+ },
+ {
+  "capitulo": 50,
+  "id": "50-e10-avr",
+  "tipo": "ejercicio",
+  "banco": "soluciones/50-e10-avr",
+  "prompt": "Escribe en Verilog-2005 el módulo avr, que convierte cada mensaje de 50a en texto AVR: '*', las 28 (o 14 si largo = 0) cifras hexadecimales en mayúsculas del mensaje, ';' y '\\n'. Entradas clk, rst, msg[111:0] (alineado a la izquierda), largo y val; salidas listo (acepta un mensaje con val && listo), dato[7:0] y dato_val; entrada dato_listo (la UART de 34a acepta el byte con dato_val && dato_listo). Una máquina de estados; el banco pone dato_listo al azar. Reset síncrono rst activo a nivel alto. No uses SystemVerilog. Juez: el banco cocotb de soluciones/50-e10-avr contra su modelo.py."
  }
 ]

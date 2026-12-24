@@ -3,6 +3,37 @@
   "capitulo": 5,
   "id": "05c-fifo-asincrona",
   "prompt": "Escribe en Verilog-2005 sintetizable fifo_asincrona #(W=8, AW=4) con los puertos de hdl/05c-fifo-asincrona/rtl/fifo_asincrona.v: escritura con wclk, wrst, esc, din y llena; lectura con rclk, rrst, lee, dout, valido y vacia. Punteros de AW+1 bits en binario y en Gray, registrados; cada puntero Gray cruza al otro dominio por dos biestables con (* ASYNC_REG = \"TRUE\" *); llena y vacia registradas y calculadas con el puntero siguiente; llena compara con los dos bits altos invertidos; dout un ciclo después de lee, con valido. Debe pasar tb/test_fifo_asincrona.py, que compara cada flanco con modelo.py (adjuntos).",
-  "banco": "hdl/05c-fifo-asincrona"
+  "banco": "hdl/05c-fifo-asincrona",
+  "tipo": "nucleo"
+ },
+ {
+  "capitulo": 5,
+  "id": "05b-ip",
+  "tipo": "ip",
+  "prompt": "Escribe hdl/05b-fifo-sincrona/ip.yaml con el formato documentado en la cabecera de herramientas/ip.py (adjunta) y sin tocar el RTL del núcleo. Núcleo fifo_sincrona #(W=16, AW=9) de rtl/fifo_sincrona.v: clk, rst, esc, din, lee, dout (un ciclo después de lee, con valido), llena, vacia, ocupacion[AW:0]. IP fifo_sinc 1.0. Registros: PROFUNDIDAD (const 1 << AW, 16 bits); OCUPACION (ro); ESTADO con VACIA y LLENA (ro) y SALIDA (ro, @y.ocupacion, bits 10:8). Flujo de entrada x: tdata = din, tvalid a esc, tready = ~llena. Flujo de salida y: la FIFO entrega cuando se le pide (pide: lee, latencia 1) a un FIFO de salida de 4 palabras. Prueba: llenar y vaciar, escribir y leer a la vez y 6000 palabras al azar contra modelo.simula(). Juez: herramientas/ip.py hdl/05b-fifo-sincrona --banco.",
+  "banco": "hdl/05b-fifo-sincrona",
+  "juez": "ip"
+ },
+ {
+  "capitulo": 5,
+  "id": "05b-integracion",
+  "tipo": "integracion",
+  "prompt": "Escribe el Tcl de Vivado 2024.2 (empieza con set_param general.maxThreads 4) que recibe en argv la carpeta del repositorio de IP y la de salida, crea un proyecto para xck26-sfvc784-2LV-c con board_part xilinx.com:kv260_som:part0:1.4 y un diseño de bloques kv260 con zynq_ultra_ps_e (preset de la placa, M_AXI_HPM0_FPD de 32 bits, pl_clk0 a 100 MHz, pl_ps_irq0 habilitada), proc_sys_reset y SmartConnect. Coloca libro-fpga:libro:fifo_sinc_axi:1.0 como fifo_sinc_0, con su s_axi en M_AXI_HPM0_FPD por apply_bd_automation (SmartConnect nuevo) y aclk/aresetn de pl_clk0 y peripheral_aresetn. Su m_axis_y entra en un axis_data_fifo de 16 palabras cuyo M_AXIS vuelve a s_axis_x (un lazo para validar). assign_bd_address, validate_bd_design y guardar; sin bitstream. Juez: herramientas/ip_vivado.py, que exige que valide.",
+  "banco": "hdl/05b-fifo-sincrona",
+  "juez": "vivado"
+ },
+ {
+  "capitulo": 5,
+  "id": "05-e9-fifo-casi-llena",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 sintetizable fifo_casi_llena #(W=8, AW=4, UMBRAL=12) con clk, rst (síncrono, activo alto), esc, din (se ignora si llena), lee (se ignora si vacia), dout y valido (el dato leído, un ciclo después de lee), y las salidas combinacionales llena, casi_llena, vacia y ocupacion[AW:0]. Punteros de AW+1 bits; ocupación = diferencia de punteros; llena cuando el bit alto difiere y el resto coincide; casi_llena = (ocupacion >= UMBRAL), sin añadir latencia a llena; memoria inferida en BRAM sin reset. Debe pasar tb/test_fifo_casi_llena.py, que compara cada salida bit a bit con modelo.py (adjuntos).",
+  "banco": "soluciones/05-e9-fifo-casi-llena"
+ },
+ {
+  "capitulo": 5,
+  "id": "05-e10-fifo-ocupacion",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 sintetizable fifo_ocupacion #(W=8, AW=4): la FIFO asíncrona de 05c (escritura con wclk, wrst, esc, din, llena; lectura con rclk, rrst, lee, dout, valido, vacia; punteros binarios y Gray de AW+1 bits, dos biestables ASYNC_REG por sentido) más la salida registrada ocup_l[AW:0] en el dominio de lectura: el puntero de escritura sincronizado, pasado de Gray a binario con un bucle for, menos el puntero de lectura. ocup_l nunca supera la ocupación real. Debe pasar tb/test_fifo_ocupacion.py contra el modelo de dos relojes modelo.py (adjuntos).",
+  "banco": "soluciones/05-e10-fifo-ocupacion"
  }
 ]

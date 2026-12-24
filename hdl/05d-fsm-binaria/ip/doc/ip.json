@@ -1,0 +1,320 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "05d-fsm-binaria",
+ "nombre": "detector_bin",
+ "titulo": "Detector de la secuencia 1011 (binario)",
+ "version": "1.0",
+ "id": "0x05D00100",
+ "vlnv": "libro-fpga:libro:detector_bin_axi:1.0",
+ "nucleo": "detector",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {
+  "ONEHOT": {
+   "valor": 0,
+   "expone": false,
+   "descripcion": "1 un biestable por estado; 0 binario"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "detector_bin_axi",
+  "avalon": "detector_bin_avalon",
+  "wb": "detector_bin_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.VISTO = 1, si CTRL.IRQ_EN = 1"
+   },
+   {
+    "nombre": "x",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "línea serie, un bit por ciclo"
+   },
+   {
+    "nombre": "moore",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "1 el ciclo después del último bit de 1011"
+   },
+   {
+    "nombre": "mealy",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "1 en el ciclo del último bit"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "ins_irq_irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.VISTO = 1, si CTRL.IRQ_EN = 1"
+   },
+   {
+    "nombre": "coe_x",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "línea serie, un bit por ciclo"
+   },
+   {
+    "nombre": "coe_moore",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "1 el ciclo después del último bit de 1011"
+   },
+   {
+    "nombre": "coe_mealy",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "1 en el ciclo del último bit"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.VISTO = 1, si CTRL.IRQ_EN = 1"
+   },
+   {
+    "nombre": "x",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "línea serie, un bit por ciclo"
+   },
+   {
+    "nombre": "moore",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "1 el ciclo después del último bit de 1011"
+   },
+   {
+    "nombre": "mealy",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "1 en el ciclo del último bit"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 05D, versión 1.0",
+   "reset": 97517824,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 97517824,
+     "descripcion": "Identificador: 05D, versión 1.0",
+     "reloj": null,
+     "liga": "97517824",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 4,
+   "descripcion": "Control",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "EN",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 detecta; 0 tiene la máquina en reset",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    },
+    {
+     "nombre": "IRQ_EN",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 deja salir VISTO por irq",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "FORMA",
+   "desp": 8,
+   "descripcion": "Forma del núcleo",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "ONEHOT",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "const",
+     "reset": 0,
+     "descripcion": "1 one-hot; 0 binario",
+     "reloj": null,
+     "liga": "ONEHOT",
+     "expr": "ONEHOT"
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 12,
+   "descripcion": "Estado; VISTO se borra escribiendo 1",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VISTO",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Se ha reconocido 1011 al menos una vez",
+     "reloj": null,
+     "liga": "moore",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": "CTRL.EN",
+ "interrupciones": [
+  {
+   "nombre": "irq",
+   "fuente": [
+    "ESTADO.VISTO"
+   ],
+   "habilita": "CTRL.IRQ_EN",
+   "puerto": null
+  }
+ ],
+ "flujos": {
+  "entrada": [],
+  "salida": []
+ },
+ "conduits": [
+  {
+   "nombre": "x",
+   "puerto": "x",
+   "dir": "input",
+   "ancho": 1,
+   "descripcion": "línea serie, un bit por ciclo",
+   "reposo": 0
+  },
+  {
+   "nombre": "moore",
+   "puerto": "moore",
+   "dir": "output",
+   "ancho": 1,
+   "descripcion": "1 el ciclo después del último bit de 1011",
+   "reposo": null
+  },
+  {
+   "nombre": "mealy",
+   "puerto": "mealy",
+   "dir": "output",
+   "ancho": 1,
+   "descripcion": "1 en el ciclo del último bit",
+   "reposo": null
+  }
+ ]
+}

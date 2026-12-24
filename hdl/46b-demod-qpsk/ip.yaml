@@ -1,0 +1,51 @@
+# 46b-demod-qpsk como IP: (I, Q) entran por un flujo a L muestras por símbolo; las muestras de decisión
+# (zi, zq) salen por otro, una por símbolo (crédito 4:1), con el símbolo decidido en tuser.
+nombre: demod_qpsk
+titulo: Demodulador QPSK con filtro adaptado
+descripcion: Filtro adaptado de raíz de coseno alzado (25 tomas, el FIR de 26a), diezmado por 4 y decisión QPSK
+version: "1.0"
+nucleo:
+  modulo: demod_qpsk
+  ficheros: [../26a-fir/rtl/fir_ts.v, rtl/demod_qpsk.v]
+  datos: [rtl/rrc_rx.hex]
+  reloj: clk
+  reset: rst
+parametros:
+  L: {valor: 4, descripcion: muestras por símbolo}
+  FASE: {valor: 0, descripcion: "instante de decisión, 0…L−1"}
+registros:
+  - {nombre: MUESTRAS, acceso: const, valor: L, ancho: 8, descripcion: "Muestras por símbolo (L)"}
+  - nombre: ESTADO
+    descripcion: Estado del flujo de salida
+    campos:
+      - {nombre: OCUPACION, acceso: ro, puerto: "@z.ocupacion", descripcion: "Símbolos en el FIFO de salida"}
+      - {nombre: DESB, acceso: w1c, pone: "@z.desborde", bits: "8", descripcion: "Un símbolo no cabía en el FIFO; escribir 1 borra"}
+flujos:
+  entrada:
+    - {nombre: iq, datos: [i, q], valido: iq_val}
+  salida:
+    - {nombre: z, datos: [zi, zq], usuario: d, valido: d_val, fifo: 16, credito: iq, relacion: "4:1"}
+prueba:
+  flujo:
+    - nombre: sin_ruido
+      entradas:
+        iq: |
+          import numpy as np
+          s = np.random.default_rng(41).integers(0, 4, 600)
+          i, q = modelo.MOD.modula(s)
+          resultado = [(int(a) & 0xFFFF) | ((int(b) & 0xFFFF) << 16) for a, b in zip(i, q)]
+      salidas: &z
+        z: |
+          def s(v, b):
+              return v - (1 << b) if v >> (b - 1) else v
+          zi, zq, d = modelo.demod([s(p & 0xFFFF, 16) for p in iq], [s(p >> 16, 16) for p in iq])
+          resultado = [((int(a) & 0xFFFF) | ((int(b) & 0xFFFF) << 16), int(c)) for a, b, c in zip(zi, zq, d)]
+    - nombre: con_ruido
+      entradas:
+        iq: |
+          import numpy as np
+          s = np.random.default_rng(42).integers(0, 4, 1000)
+          i, q = modelo.MOD.modula(s)
+          i, q = modelo.canal(i, q, 4, np.random.default_rng(43))
+          resultado = [(int(a) & 0xFFFF) | ((int(b) & 0xFFFF) << 16) for a, b in zip(i, q)]
+      salidas: *z

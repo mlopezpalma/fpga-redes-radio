@@ -3,6 +3,37 @@
   "capitulo": 59,
   "id": "59a-espectrograma",
   "prompt": "Escribe en Verilog-2005 el módulo espectrograma con los puertos de hdl/59a-espectrograma/rtl/espectrograma.v. Trama de 256 muestras de 16 bits sin solape, índice n que avanza solo con ent_val; v = (x·hann[n] + 2^14) >>> 15 con hann.hex (17 bits); la FFT de 28a (fft #(256,16,-1,0)) con ent_im = 0; para k < 128: p = re² + im²; bandas.hex da {dentro, primero, último, banda}; E se vacía en el primer bin y sale en el último; L = min(8·k + 3 bits, 255), log2 de Mitchell, 0 si E = 0. Debe pasar tb/test_espectrograma.py contra modelo.py.",
-  "banco": "hdl/59a-espectrograma"
+  "banco": "hdl/59a-espectrograma",
+  "tipo": "nucleo"
+ },
+ {
+  "capitulo": 59,
+  "id": "59a-espectrograma-ip",
+  "tipo": "ip",
+  "juez": "ip",
+  "banco": "hdl/59a-espectrograma",
+  "prompt": "Escribe el ip.yaml del espectrograma (reloj clk, reset rst; fuentes ../28a-fft/rtl/fft.v y rtl/espectrograma.v; tablas hann.hex, bandas.hex y w8.hex a w256.hex): entradas ent_val y ent_x[15:0] con signo (una muestra, sin contrapresión); salidas sal_val (un ciclo por banda), sal_ini (primera banda de una trama), sal_b[3:0] y sal_l[7:0] (energía, 8·log2 de Mitchell). El núcleo está en reset mientras CTRL.EN = 0 (habilita): así la primera trama empieza al ponerlo a 1. s_axis_x: tdata = ent_x, tvalid = ent_val. m_axis_l: tdata = sal_l, tuser = sal_ini, FIFO de 32. ESTADO: TRAMA (w1c, sal_ini) y DESB (w1c); OCUPACION ro; irq = (TRAMA o DESB) y CTRL.IRQ_EN. Formato de ip.yaml (herramientas/ip.py): nombre, titulo, version, nucleo {modulo, ficheros, datos, reloj, reset}, parametros, registros (acceso rw, ro, w1c, const o pulso, cada campo ligado a un puerto del núcleo, a @<flujo>.ocupacion o a @<flujo>.desborde; los desplazamientos los pone el generador y el ID va en 0x00), flujos de entrada y salida (datos: un puerto o una lista de puertos, el primero en los bits bajos; valido; listo, o sin listo y con fifo; ultimo; usuario), interrupciones {fuente, habilita}, conduits y prueba (estímulos y referencia de modelo.py). Juez: herramientas/ip.py hdl/59a-espectrograma --banco (registros, flujos e interrupción por AXI4-Lite + AXI4-Stream, Avalon y Wishbone, contra modelo.py)."
+ },
+ {
+  "capitulo": 59,
+  "id": "59a-espectrograma-integracion",
+  "tipo": "integracion",
+  "juez": "vivado",
+  "banco": "hdl/59a-espectrograma",
+  "prompt": "Escribe el Tcl de Vivado 2024.2 que crea el diseño de bloques de la Kria KV260 (parte xck26-sfvc784-2LV-c, board_part xilinx.com:kv260_som:part0:1.4), empezando por set_param general.maxThreads 4: zynq_ultra_ps_e con el preset de la placa, M_AXI_HPM0_FPD de 32 bits, pl_clk0 a 100 MHz y pl_ps_irq0; proc_sys_reset; smartconnect entre el PS y los esclavos AXI4-Lite; la cadena de palabras clave: la IP libro-fpga:libro:espectrograma_axi:1.0 (s_axis_x de 16 bits; m_axis_l de 8 bits con tuser = primera banda) seguida de libro-fpga:libro:palabras_axi:1.0 (s_axis_esp de 64 bits; m_axis_c de 40 bits), unidas por un axis_dwidth_converter de 1 a 8 bytes; un axi_dma sin Scatter Gather con MM2S de 16 bits a s_axis_x y S2MM de 64 bits desde m_axis_c a través de un axis_subset_converter de 5 a 8 bytes con tlast en cada palabra; M_AXI_MM2S y M_AXI_S2MM al S_AXI_HP0_FPD; las irq de las dos IP y del DMA por un xlconcat a pl_ps_irq0. assign_bd_address y validate_bd_design sin errores ni avisos críticos. Juez: herramientas/ip_vivado.py (validate_bd_design) con la IP ya empaquetada en el repositorio de IP."
+ },
+ {
+  "capitulo": 59,
+  "id": "59-e9-vad",
+  "tipo": "ejercicio",
+  "banco": "soluciones/59-e9-vad",
+  "prompt": "Escribe en Verilog-2005 el módulo vad #(UMBRAL=550, H=4), detector de actividad de voz sobre las bandas de 59a: entradas clk, rst, val (una banda), b[3:0] (banda 0 a 15) y l[7:0] (energía); salidas registradas val_sal (un ciclo por trama, tras la banda 15), voz y s[11:0] (suma de las 16 energías de la trama). voz = 1 si s > UMBRAL, y sigue a 1 durante H tramas de colgado tras la última activa. Reset síncrono rst activo a nivel alto. No uses SystemVerilog. Juez: el banco cocotb de soluciones/59-e9-vad contra su modelo.py."
+ },
+ {
+  "capitulo": 59,
+  "id": "59-e10-persistencia",
+  "tipo": "ejercicio",
+  "banco": "soluciones/59-e10-persistencia",
+  "prompt": "Escribe en Verilog-2005 el módulo persistencia #(K=3) sobre la clase de 59d: entradas clk, rst, val (una trama clasificada) y clase[1:0] (0 normal, 1 golpes, 2 vibración, 3 atasco); salidas registradas val_sal, alarma y tipo[1:0]. La alarma sube cuando la misma anomalía (clase ≠ 0) se repite K tramas seguidas, con tipo = esa clase, y baja tras K tramas normales seguidas. Reset síncrono rst activo a nivel alto. No uses SystemVerilog. Juez: el banco cocotb de soluciones/59-e10-persistencia contra su modelo.py."
  }
 ]

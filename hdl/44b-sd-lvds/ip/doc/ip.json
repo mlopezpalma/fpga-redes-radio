@@ -1,0 +1,312 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "44b-sd-lvds",
+ "nombre": "sd_lvds",
+ "titulo": "ADC sigma-delta con un receptor LVDS",
+ "version": "1.0",
+ "id": "0x44B00100",
+ "vlnv": "libro-fpga:libro:sd_lvds_axi:1.0",
+ "nucleo": "sd_lvds",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {
+  "R": {
+   "valor": 256,
+   "expone": false,
+   "descripcion": "diezmado (sobremuestreo)"
+  },
+  "N": {
+   "valor": 3,
+   "expone": false,
+   "descripcion": "etapas del CIC"
+  },
+  "WOUT": {
+   "valor": 16,
+   "expone": false,
+   "descripcion": "bits de la salida"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "sd_lvds_axi",
+  "avalon": "sd_lvds_avalon",
+  "wb": "sd_lvds_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "m_axis_y",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de sd_lvds.y (16 bits, con signo); FIFO de 16 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "comp",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "salida del receptor LVDS: v_in > v_RC"
+   },
+   {
+    "nombre": "fb",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "a la patilla que carga el RC"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "aso_y",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de sd_lvds.y (16 bits, con signo); FIFO de 16 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "coe_comp",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "salida del receptor LVDS: v_in > v_RC"
+   },
+   {
+    "nombre": "coe_fb",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "a la patilla que carga el RC"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "source_y",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de sd_lvds.y (16 bits, con signo); FIFO de 16 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "comp",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "salida del receptor LVDS: v_in > v_RC"
+   },
+   {
+    "nombre": "fb",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "a la patilla que carga el RC"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 44B, versión 1.0",
+   "reset": 1152385280,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 1152385280,
+     "descripcion": "Identificador: 44B, versión 1.0",
+     "reloj": null,
+     "liga": "1152385280",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "DIEZMADO",
+   "desp": 4,
+   "descripcion": "Sobremuestreo R: una muestra cada R ciclos",
+   "reset": 256,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 15,
+     "acceso": "const",
+     "reset": 256,
+     "descripcion": "Sobremuestreo R: una muestra cada R ciclos",
+     "reloj": null,
+     "liga": "R",
+     "expr": "R"
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 8,
+   "descripcion": "Estado del flujo de salida",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "OCUPACION",
+     "lsb": 0,
+     "msb": 4,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Muestras en el FIFO de salida",
+     "reloj": null,
+     "liga": "@y.ocupacion",
+     "expr": null
+    },
+    {
+     "nombre": "DESB",
+     "lsb": 8,
+     "msb": 8,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Una muestra no cabía en el FIFO; escribir 1 borra",
+     "reloj": null,
+     "liga": "@y.desborde",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [],
+ "flujos": {
+  "entrada": [],
+  "salida": [
+   {
+    "nombre": "y",
+    "partes": [
+     "y"
+    ],
+    "valido": "y_val",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": true,
+    "ancho": 16,
+    "ancho_e": "16",
+    "dw": 16,
+    "dw_e": "16",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": 16,
+    "credito": null,
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   }
+  ]
+ },
+ "conduits": [
+  {
+   "nombre": "comp",
+   "puerto": "comp",
+   "dir": "input",
+   "ancho": 1,
+   "descripcion": "salida del receptor LVDS: v_in > v_RC",
+   "reposo": null
+  },
+  {
+   "nombre": "fb",
+   "puerto": "fb",
+   "dir": "output",
+   "ancho": 1,
+   "descripcion": "a la patilla que carga el RC",
+   "reposo": null
+  }
+ ]
+}

@@ -1,0 +1,342 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "55a-conv2d",
+ "nombre": "cnn",
+ "titulo": "Extractor convolucional de MNIST",
+ "version": "1.0",
+ "id": "0x55A00100",
+ "vlnv": "libro-fpga:libro:cnn_axi:1.0",
+ "nucleo": "cnn",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {},
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "cnn_axi",
+  "avalon": "cnn_avalon",
+  "wb": "cnn_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "s_axis_pix",
+    "tipo": "AXI4-Stream",
+    "modo": "esclavo",
+    "ancho": 8,
+    "descripcion": "datos que entran en cnn.pix_e (8 bits); el núcleo no frena: tready siempre a 1; tuser 1 bits (sof_e)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "m_axis_car",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 64,
+    "descripcion": "datos de cnn.pix_s (64 bits); FIFO de 32 palabras; tuser 1 bits (sof_s); tlast cada 25 palabras",
+    "tlast": true,
+    "reloj": null
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.CAR o ESTADO.DESB = 1, si CTRL.IRQ_EN = 1"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "asi_pix",
+    "tipo": "Avalon-ST",
+    "modo": "esclavo",
+    "ancho": 8,
+    "descripcion": "datos que entran en cnn.pix_e (8 bits); el núcleo no frena: tready siempre a 1; tuser 1 bits (sof_e)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "aso_car",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 64,
+    "descripcion": "datos de cnn.pix_s (64 bits); FIFO de 32 palabras; tuser 1 bits (sof_s); tlast cada 25 palabras",
+    "tlast": true,
+    "reloj": null
+   },
+   {
+    "nombre": "ins_irq_irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.CAR o ESTADO.DESB = 1, si CTRL.IRQ_EN = 1"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "sink_pix",
+    "tipo": "flujo LiteX",
+    "modo": "esclavo",
+    "ancho": 8,
+    "descripcion": "datos que entran en cnn.pix_e (8 bits); el núcleo no frena: tready siempre a 1; tuser 1 bits (sof_e)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "source_car",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 64,
+    "descripcion": "datos de cnn.pix_s (64 bits); FIFO de 32 palabras; tuser 1 bits (sof_s); tlast cada 25 palabras",
+    "tlast": true,
+    "reloj": null
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.CAR o ESTADO.DESB = 1, si CTRL.IRQ_EN = 1"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 55A, versión 1.0",
+   "reset": 1436549376,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 1436549376,
+     "descripcion": "Identificador: 55A, versión 1.0",
+     "reloj": null,
+     "liga": "1436549376",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 4,
+   "descripcion": "Control",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "IRQ_EN",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 deja salir CAR y DESB por irq",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 8,
+   "descripcion": "Estado; los w1c se borran escribiendo 1",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "CAR",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Ha salido una palabra de características",
+     "reloj": null,
+     "liga": "val_s",
+     "expr": null
+    },
+    {
+     "nombre": "DESB",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Una palabra no cabía en el FIFO de salida",
+     "reloj": null,
+     "liga": "@car.desborde",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "OCUPACION",
+   "desp": 12,
+   "descripcion": "Palabras en el FIFO de salida",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 5,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Palabras en el FIFO de salida",
+     "reloj": null,
+     "liga": "@car.ocupacion",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [
+  {
+   "nombre": "irq",
+   "fuente": [
+    "ESTADO.CAR",
+    "ESTADO.DESB"
+   ],
+   "habilita": "CTRL.IRQ_EN",
+   "puerto": null
+  }
+ ],
+ "flujos": {
+  "entrada": [
+   {
+    "nombre": "pix",
+    "partes": [
+     "pix_e"
+    ],
+    "valido": "val_e",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [
+     "sof_e"
+    ],
+    "signo": null,
+    "ancho": 8,
+    "ancho_e": "8",
+    "dw": 8,
+    "dw_e": "8",
+    "uw_e": "1",
+    "ancho_usuario": 1,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": 16,
+    "valido_previo": null
+   }
+  ],
+  "salida": [
+   {
+    "nombre": "car",
+    "partes": [
+     "pix_s"
+    ],
+    "valido": "val_s",
+    "listo": null,
+    "ultimo": "@cada 25",
+    "upartes": [
+     "sof_s"
+    ],
+    "signo": null,
+    "ancho": 64,
+    "ancho_e": "64",
+    "dw": 64,
+    "dw_e": "64",
+    "uw_e": "1",
+    "ancho_usuario": 1,
+    "reloj": null,
+    "tiene_last": true,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": 32,
+    "credito": null,
+    "rel": [
+     1,
+     1
+    ],
+    "cada": "25",
+    "cada_num": 25
+   }
+  ]
+ },
+ "conduits": []
+}

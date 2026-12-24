@@ -1,0 +1,311 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "41a-estereo-sad",
+ "nombre": "estereo_sad",
+ "titulo": "Estéreo por SAD de 3 × 3 y 16 disparidades",
+ "version": "1.0",
+ "id": "0x41A00100",
+ "vlnv": "libro-fpga:libro:estereo_sad_axi:1.0",
+ "nucleo": "estereo_sad",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {
+  "ANCHO": {
+   "valor": 160,
+   "expone": false,
+   "descripcion": "píxeles por línea"
+  },
+  "BPP": {
+   "valor": 8,
+   "expone": false,
+   "descripcion": "bits por píxel"
+  },
+  "D": {
+   "valor": 16,
+   "expone": false,
+   "descripcion": "disparidades"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "estereo_sad_axi",
+  "avalon": "estereo_sad_avalon",
+  "wb": "estereo_sad_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "s_axis_par",
+    "tipo": "AXI4-Stream",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en estereo_sad.izq_e+der_e (16 bits); tuser 1 bits (sof_e)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "m_axis_disp",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de estereo_sad.disp_s+sad_s (16 bits); FIFO de 32 palabras y crédito sobre par; tuser 2 bits (sof_s+dentro_s); tlast cada ANCHO = 160 palabras",
+    "tlast": true,
+    "reloj": null
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "asi_par",
+    "tipo": "Avalon-ST",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en estereo_sad.izq_e+der_e (16 bits); tuser 1 bits (sof_e)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "aso_disp",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de estereo_sad.disp_s+sad_s (16 bits); FIFO de 32 palabras y crédito sobre par; tuser 2 bits (sof_s+dentro_s); tlast cada ANCHO = 160 palabras",
+    "tlast": true,
+    "reloj": null
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "sink_par",
+    "tipo": "flujo LiteX",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en estereo_sad.izq_e+der_e (16 bits); tuser 1 bits (sof_e)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "source_disp",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de estereo_sad.disp_s+sad_s (16 bits); FIFO de 32 palabras y crédito sobre par; tuser 2 bits (sof_s+dentro_s); tlast cada ANCHO = 160 palabras",
+    "tlast": true,
+    "reloj": null
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 41A, versión 1.0",
+   "reset": 1101005056,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 1101005056,
+     "descripcion": "Identificador: 41A, versión 1.0",
+     "reloj": null,
+     "liga": "1101005056",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "GEOMETRIA",
+   "desp": 4,
+   "descripcion": "Píxeles por línea (15:0) y disparidades (31:16)",
+   "reset": 1048736,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 1048736,
+     "descripcion": "Píxeles por línea (15:0) y disparidades (31:16)",
+     "reloj": null,
+     "liga": "ANCHO + (D << 16)",
+     "expr": "ANCHO + (D << 16)"
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 8,
+   "descripcion": "Estado del flujo de salida",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "OCUPACION",
+     "lsb": 0,
+     "msb": 5,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Píxeles en el FIFO de salida",
+     "reloj": null,
+     "liga": "@disp.ocupacion",
+     "expr": null
+    },
+    {
+     "nombre": "DESB",
+     "lsb": 8,
+     "msb": 8,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Un píxel no cabía en el FIFO; escribir 1 borra",
+     "reloj": null,
+     "liga": "@disp.desborde",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [],
+ "flujos": {
+  "entrada": [
+   {
+    "nombre": "par",
+    "partes": [
+     "izq_e",
+     "der_e"
+    ],
+    "valido": "val_e",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [
+     "sof_e"
+    ],
+    "signo": null,
+    "ancho": 16,
+    "ancho_e": "16",
+    "dw": 16,
+    "dw_e": "16",
+    "uw_e": "1",
+    "ancho_usuario": 1,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null
+   }
+  ],
+  "salida": [
+   {
+    "nombre": "disp",
+    "partes": [
+     "disp_s",
+     "sad_s"
+    ],
+    "valido": "val_s",
+    "listo": null,
+    "ultimo": "@cada ANCHO",
+    "upartes": [
+     "sof_s",
+     "dentro_s"
+    ],
+    "signo": null,
+    "ancho": 16,
+    "ancho_e": "16",
+    "dw": 16,
+    "dw_e": "16",
+    "uw_e": "2",
+    "ancho_usuario": 2,
+    "reloj": null,
+    "tiene_last": true,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": 32,
+    "credito": "par",
+    "rel": [
+     1,
+     1
+    ],
+    "cada": "ANCHO",
+    "cada_num": 160
+   }
+  ]
+ },
+ "conduits": []
+}

@@ -3,6 +3,37 @@
   "capitulo": 10,
   "id": "10a-ordenacion",
   "prompt": "Escribe en Amaranth 0.5 un wiring.Component Ordenacion(n=8, w=8) con puertos ent_val (In 1), ent (In n·w), sal_val (Out 1) y sal (Out n·w); el número i ocupa los bits [i·w, (i+1)·w) y sal sale ordenado de menor a mayor. Usa la red par-impar de Batcher (función recursiva en Python), una capa de comparadores por ciclo con registro detrás, datos sin reset y la validez con reset del dominio sync. Latencia: número de capas (6 con n=8). Genera rtl/ordenacion.v con amaranth.back.verilog.convert(name=\"ordenacion\"). Debe pasar tb/test_ordenacion.py, que compara con sorted() (modelo.py adjunto).",
-  "banco": "hdl/10a-ordenacion"
+  "banco": "hdl/10a-ordenacion",
+  "tipo": "nucleo"
+ },
+ {
+  "capitulo": 10,
+  "id": "10a-ip",
+  "tipo": "ip",
+  "prompt": "Escribe hdl/10a-ordenacion/ip.yaml con el formato documentado en la cabecera de herramientas/ip.py (adjunta) y sin tocar el RTL del núcleo. Núcleo ordenacion de rtl/ordenacion.v (Verilog que escribe Amaranth): clk, rst, ent_val, ent[63:0] (8 números de 8 bits sin signo, el 0 en los bits bajos), sal_val, sal[63:0]; una ordenación por ciclo, latencia 6, sin contrapresión. IP ordena 1.0. Registro FORMA con N = 8 y W = 8 (const, 8 bits cada uno). Flujo de entrada x (tdata = ent, tvalid a ent_val) y de salida y (sal_val, FIFO de 16, crédito sobre x). Prueba: vectores dirigidos, los 256 de ceros y unos y 3000 al azar contra modelo.ordena(). Juez: herramientas/ip.py hdl/10a-ordenacion --banco.",
+  "banco": "hdl/10a-ordenacion",
+  "juez": "ip"
+ },
+ {
+  "capitulo": 10,
+  "id": "10a-integracion",
+  "tipo": "integracion",
+  "prompt": "Escribe en C99 para Linux ordena.c, que comprueba con ordena_comprueba() de la cabecera generada ordena.h que en la base dada (argumento en hexadecimal, /dev/mem y mmap) está la IP ordena de 10a, lee FORMA.N y FORMA.W, imprime cuántos bytes ocupa cada palabra del flujo (N·W/8) y prepara en un búfer de 64 palabras de 64 bits los vectores que mandará el DMA (empaquetados con el número 0 en los bits bajos), sin manejar el DMA. La cabecera generada (adjunta) define <N>_<REG>_OFS, <N>_<REG>_<CAMPO>_POS y _MSK y las funciones de acceso; no inventes nombres. Debe compilar sin avisos con gcc -std=c99 -Wall -Wextra -Werror -c junto a la cabecera.",
+  "banco": "hdl/10a-ordenacion",
+  "juez": "gcc"
+ },
+ {
+  "capitulo": 10,
+  "id": "10-e9-cada-dos-capas",
+  "tipo": "ejercicio",
+  "prompt": "Modifica el generador Amaranth de 10a (generador.py, red par-impar de Batcher de N=8 números de W=8 bits) con un parámetro cada = R que ponga el registro solo detrás de las capas múltiplo de R y detrás de la última; con R = 2 la latencia pasa a ser ceil(D/R) = 3 ciclos. Exporta a Verilog el módulo ordenacion con los puertos de 10a (clk, rst, ent_val, ent[63:0], sal_val, sal[63:0]). Debe pasar tb/test_ordenacion.py con LATENCIA = 3 contra modelo.py (adjuntos).",
+  "banco": "soluciones/10-e9-cada-dos-capas"
+ },
+ {
+  "capitulo": 10,
+  "id": "10-e10-con-signo",
+  "tipo": "ejercicio",
+  "prompt": "Convierte el generador Amaranth de 10a en una red bitónica de N=4 números de W=12 bits con signo: las señales son signed y cada comparador intercambia si a > b con signo. Exporta a Verilog el módulo ordenacion con clk, rst, ent_val, ent[47:0] (el número 0 en los bits bajos), sal_val y sal[47:0]; un registro por capa (latencia 3). Debe pasar tb/test_ordenacion.py, que incluye -2048 y 2047, contra modelo.py (adjuntos).",
+  "banco": "soluciones/10-e10-con-signo"
  }
 ]

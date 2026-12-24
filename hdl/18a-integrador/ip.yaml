@@ -1,0 +1,39 @@
+# 18a-integrador como IP: las muestras entran por AXI4-Stream; el acumulador no tiene «válido» (es el propio
+# registro, latencia 1), así que se lee por registro, y la saturación pide interrupción.
+nombre: integrador
+titulo: Integrador con saturación simétrica
+descripcion: Acumulador de 20 bits que suma o resta muestras de 16 bits con signo y satura en +-(2^19 - 1)
+version: "1.0"
+nucleo:
+  modulo: integrador
+  ficheros: [rtl/integrador.v]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  W: {valor: 16, descripcion: bits de x, con signo}
+  A: {valor: 20, descripcion: bits del acumulador}
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: EN, acceso: rw, reset: 1, descripcion: "0 pone el acumulador a 0 (el núcleo queda en reset)"}
+      - {nombre: RESTA, acceso: rw, reset: 0, puerto: resta, descripcion: "1 resta las muestras en vez de sumarlas"}
+      - {nombre: IRQ_EN, acceso: rw, reset: 0, descripcion: "1 deja salir SATURO por irq"}
+  - nombre: ESTADO
+    descripcion: Estado
+    campos:
+      - {nombre: SAT, acceso: ro, puerto: sat, descripcion: "1 si la última suma se recortó"}
+      - {nombre: SATURO, acceso: w1c, pone: sat, descripcion: "Alguna suma se ha recortado; se borra escribiendo 1"}
+  - {nombre: ACUM, acceso: ro, puerto: y, descripcion: "El acumulador, 20 bits con signo"}
+flujos:
+  entrada:
+    - {nombre: x, datos: x, valido: x_val, signo: true}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.SATURO], habilita: CTRL.IRQ_EN}
+prueba:
+  interrupcion:
+    - nombre: irq
+      provoca: {flujo: {x: "[30000] * 22"}}
+      ciclos: 400
+      para: {CTRL.EN: 0}

@@ -1,0 +1,351 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "33c-captura-dvp",
+ "nombre": "captura_dvp",
+ "titulo": "Captura del puerto DVP de una cámara",
+ "version": "1.0",
+ "id": "0x33C00100",
+ "vlnv": "libro-fpga:libro:captura_dvp_axi:1.0",
+ "nucleo": "captura",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {
+  "Y_IMPAR": {
+   "valor": 1,
+   "expone": true,
+   "descripcion": "1: Y va en el segundo byte de cada par (U Y V Y)"
+  }
+ },
+ "anchos": {},
+ "relojes": [
+  {
+   "nombre": "pclk",
+   "puerto": "clk",
+   "mhz": 24
+  }
+ ],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "captura_dvp_axi",
+  "avalon": "captura_dvp_avalon",
+  "wb": "captura_dvp_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "pclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del dominio pclk (captura.clk)"
+   },
+   {
+    "nombre": "pclk_aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset del dominio pclk, activo a nivel bajo"
+   },
+   {
+    "nombre": "m_axis_y",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 8,
+    "descripcion": "datos de captura.pix (8 bits); FIFO de 16 palabras; tuser 1 bits (sof); reloj pclk",
+    "tlast": false,
+    "reloj": "pclk"
+   },
+   {
+    "nombre": "vsync",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "VSYNC de la cámara"
+   },
+   {
+    "nombre": "href",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "HREF de la cámara"
+   },
+   {
+    "nombre": "d",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 8,
+    "descripcion": "D[7:0] de la cámara"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "pclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del dominio pclk (captura.clk)"
+   },
+   {
+    "nombre": "pclk_reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset del dominio pclk, activo a nivel alto"
+   },
+   {
+    "nombre": "aso_y",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 8,
+    "descripcion": "datos de captura.pix (8 bits); FIFO de 16 palabras; tuser 1 bits (sof); reloj pclk",
+    "tlast": false,
+    "reloj": "pclk"
+   },
+   {
+    "nombre": "coe_vsync",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "VSYNC de la cámara"
+   },
+   {
+    "nombre": "coe_href",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "HREF de la cámara"
+   },
+   {
+    "nombre": "coe_d",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 8,
+    "descripcion": "D[7:0] de la cámara"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "pclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del dominio pclk (captura.clk)"
+   },
+   {
+    "nombre": "pclk_rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset del dominio pclk, activo a nivel alto"
+   },
+   {
+    "nombre": "source_y",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 8,
+    "descripcion": "datos de captura.pix (8 bits); FIFO de 16 palabras; tuser 1 bits (sof); reloj pclk",
+    "tlast": false,
+    "reloj": "pclk"
+   },
+   {
+    "nombre": "vsync",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "VSYNC de la cámara"
+   },
+   {
+    "nombre": "href",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "HREF de la cámara"
+   },
+   {
+    "nombre": "d",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 8,
+    "descripcion": "D[7:0] de la cámara"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 33C, versión 1.0",
+   "reset": 868221184,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 868221184,
+     "descripcion": "Identificador: 33C, versión 1.0",
+     "reloj": null,
+     "liga": "868221184",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 4,
+   "descripcion": "Estado del flujo de salida",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "OCUPACION",
+     "lsb": 0,
+     "msb": 4,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Píxeles en el FIFO de salida",
+     "reloj": "pclk",
+     "liga": "@y.ocupacion",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [],
+ "flujos": {
+  "entrada": [],
+  "salida": [
+   {
+    "nombre": "y",
+    "partes": [
+     "pix"
+    ],
+    "valido": "val",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [
+     "sof"
+    ],
+    "signo": null,
+    "ancho": 8,
+    "ancho_e": "8",
+    "dw": 8,
+    "dw_e": "8",
+    "uw_e": "1",
+    "ancho_usuario": 1,
+    "reloj": "pclk",
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": 16,
+    "credito": null,
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   }
+  ]
+ },
+ "conduits": [
+  {
+   "nombre": "vsync",
+   "puerto": "vsync",
+   "dir": "input",
+   "ancho": 1,
+   "descripcion": "VSYNC de la cámara",
+   "reposo": null
+  },
+  {
+   "nombre": "href",
+   "puerto": "href",
+   "dir": "input",
+   "ancho": 1,
+   "descripcion": "HREF de la cámara",
+   "reposo": null
+  },
+  {
+   "nombre": "d",
+   "puerto": "d",
+   "dir": "input",
+   "ancho": 8,
+   "descripcion": "D[7:0] de la cámara",
+   "reposo": null
+  }
+ ]
+}

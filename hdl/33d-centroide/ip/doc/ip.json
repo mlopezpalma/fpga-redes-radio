@@ -1,0 +1,392 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "33d-centroide",
+ "nombre": "centroide",
+ "titulo": "Umbral, momentos y caja de un objeto",
+ "version": "1.0",
+ "id": "0x33D00100",
+ "vlnv": "libro-fpga:libro:centroide_axi:1.0",
+ "nucleo": "centroide",
+ "lenguaje": "verilog",
+ "ancho_direccion": 5,
+ "tamano": 32,
+ "parametros": {
+  "ANCHO": {
+   "valor": 640,
+   "expone": false,
+   "descripcion": "píxeles por línea"
+  },
+  "ALTO": {
+   "valor": 480,
+   "expone": false,
+   "descripcion": "líneas por imagen"
+  },
+  "BPP": {
+   "valor": 8,
+   "expone": false,
+   "descripcion": "bits por píxel"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "centroide_axi",
+  "avalon": "centroide_avalon",
+  "wb": "centroide_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 32 bytes, 5 bits de dirección"
+   },
+   {
+    "nombre": "s_axis_x",
+    "tipo": "AXI4-Stream",
+    "modo": "esclavo",
+    "ancho": 8,
+    "descripcion": "datos que entran en centroide.pix_e (8 bits); el núcleo no frena: tready siempre a 1; tuser 1 bits (sof_e)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "m_axis_res",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 120,
+    "descripcion": "datos de centroide.n+sx+sy+xmin+xmax+ymin+ymax (113 bits); FIFO de 4 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.IMAGEN o ESTADO.DESB = 1, si CTRL.IRQ_EN = 1"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 8 palabras, readLatency 1"
+   },
+   {
+    "nombre": "asi_x",
+    "tipo": "Avalon-ST",
+    "modo": "esclavo",
+    "ancho": 8,
+    "descripcion": "datos que entran en centroide.pix_e (8 bits); el núcleo no frena: tready siempre a 1; tuser 1 bits (sof_e)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "aso_res",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 120,
+    "descripcion": "datos de centroide.n+sx+sy+xmin+xmax+ymin+ymax (113 bits); FIFO de 4 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "ins_irq_irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.IMAGEN o ESTADO.DESB = 1, si CTRL.IRQ_EN = 1"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 8 palabras"
+   },
+   {
+    "nombre": "sink_x",
+    "tipo": "flujo LiteX",
+    "modo": "esclavo",
+    "ancho": 8,
+    "descripcion": "datos que entran en centroide.pix_e (8 bits); el núcleo no frena: tready siempre a 1; tuser 1 bits (sof_e)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "source_res",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 120,
+    "descripcion": "datos de centroide.n+sx+sy+xmin+xmax+ymin+ymax (113 bits); FIFO de 4 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.IMAGEN o ESTADO.DESB = 1, si CTRL.IRQ_EN = 1"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 33D, versión 1.0",
+   "reset": 869269760,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 869269760,
+     "descripcion": "Identificador: 33D, versión 1.0",
+     "reloj": null,
+     "liga": "869269760",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 4,
+   "descripcion": "Control",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "IRQ_EN",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 deja salir IMAGEN por irq",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 8,
+   "descripcion": "Estado; los w1c se borran escribiendo 1",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "IMAGEN",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Hay resultados de una imagen en el flujo",
+     "reloj": null,
+     "liga": "listo",
+     "expr": null
+    },
+    {
+     "nombre": "DESB",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Unos resultados no cabían en el FIFO",
+     "reloj": null,
+     "liga": "@res.desborde",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "UMBRAL",
+   "desp": 12,
+   "descripcion": "Un píxel cuenta si es mayor que UMBRAL",
+   "reset": 128,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 7,
+     "acceso": "rw",
+     "reset": 128,
+     "descripcion": "Un píxel cuenta si es mayor que UMBRAL",
+     "reloj": null,
+     "liga": "umbral",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "TAMANO",
+   "desp": 16,
+   "descripcion": "Tamaño de la imagen",
+   "reset": 31457920,
+   "campos": [
+    {
+     "nombre": "ANCHO",
+     "lsb": 0,
+     "msb": 11,
+     "acceso": "const",
+     "reset": 640,
+     "descripcion": "Píxeles por línea",
+     "reloj": null,
+     "liga": "ANCHO",
+     "expr": "ANCHO"
+    },
+    {
+     "nombre": "ALTO",
+     "lsb": 16,
+     "msb": 27,
+     "acceso": "const",
+     "reset": 480,
+     "descripcion": "Líneas por imagen",
+     "reloj": null,
+     "liga": "ALTO",
+     "expr": "ALTO"
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [
+  {
+   "nombre": "irq",
+   "fuente": [
+    "ESTADO.IMAGEN",
+    "ESTADO.DESB"
+   ],
+   "habilita": "CTRL.IRQ_EN",
+   "puerto": null
+  }
+ ],
+ "flujos": {
+  "entrada": [
+   {
+    "nombre": "x",
+    "partes": [
+     "pix_e"
+    ],
+    "valido": "val_e",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [
+     "sof_e"
+    ],
+    "signo": null,
+    "ancho": 8,
+    "ancho_e": "8",
+    "dw": 8,
+    "dw_e": "8",
+    "uw_e": "1",
+    "ancho_usuario": 1,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null
+   }
+  ],
+  "salida": [
+   {
+    "nombre": "res",
+    "partes": [
+     "n",
+     "sx",
+     "sy",
+     "xmin",
+     "xmax",
+     "ymin",
+     "ymax"
+    ],
+    "valido": "listo",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 113,
+    "ancho_e": "113",
+    "dw": 120,
+    "dw_e": "120",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": 4,
+    "credito": null,
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   }
+  ]
+ },
+ "conduits": []
+}

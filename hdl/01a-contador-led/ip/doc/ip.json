@@ -1,0 +1,247 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "01a-contador-led",
+ "nombre": "led_respira",
+ "titulo": "LED que parpadea y LED que respira",
+ "version": "1.0",
+ "id": "0x01A00100",
+ "vlnv": "libro-fpga:libro:led_respira_axi:1.0",
+ "nucleo": "led_respira",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {
+  "N": {
+   "valor": 25,
+   "expone": true,
+   "descripcion": "bits del contador (parpadeo a f_clk/2^N)"
+  },
+  "W": {
+   "valor": 8,
+   "expone": true,
+   "descripcion": "bits del PWM"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "led_respira_axi",
+  "avalon": "led_respira_avalon",
+  "wb": "led_respira_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "led_parpadeo",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "LED que parpadea (patilla)"
+   },
+   {
+    "nombre": "led_respira",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "LED que respira con PWM (patilla)"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "coe_led_parpadeo",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "LED que parpadea (patilla)"
+   },
+   {
+    "nombre": "coe_led_respira",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "LED que respira con PWM (patilla)"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "led_parpadeo",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "LED que parpadea (patilla)"
+   },
+   {
+    "nombre": "led_respira",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "LED que respira con PWM (patilla)"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 01A, versión 1.0",
+   "reset": 27263232,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 27263232,
+     "descripcion": "Identificador: 01A, versión 1.0",
+     "reloj": null,
+     "liga": "27263232",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 4,
+   "descripcion": "Control",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "EN",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 cuenta; 0 tiene el núcleo en reset (LED apagados)",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "LED",
+   "desp": 8,
+   "descripcion": "Estado de los LED",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "PARPADEO",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Valor actual del LED que parpadea",
+     "reloj": null,
+     "liga": "led_parpadeo",
+     "expr": null
+    },
+    {
+     "nombre": "RESPIRA",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Valor actual del LED que respira",
+     "reloj": null,
+     "liga": "led_respira",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": "CTRL.EN",
+ "interrupciones": [],
+ "flujos": {
+  "entrada": [],
+  "salida": []
+ },
+ "conduits": [
+  {
+   "nombre": "led_parpadeo",
+   "puerto": "led_parpadeo",
+   "dir": "output",
+   "ancho": 1,
+   "descripcion": "LED que parpadea (patilla)",
+   "reposo": null
+  },
+  {
+   "nombre": "led_respira",
+   "puerto": "led_respira",
+   "dir": "output",
+   "ancho": 1,
+   "descripcion": "LED que respira con PWM (patilla)",
+   "reposo": null
+  }
+ ]
+}

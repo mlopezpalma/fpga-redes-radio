@@ -1,0 +1,58 @@
+# 39a-clarke-park como IP: (ia, ib, θ) entran juntos por un flujo; (id, iq) salen por otro.
+nombre: clarke_park
+titulo: Transformadas de Clarke y Park con CORDIC
+descripcion: Clarke por K y Park con el CORDIC de 43b; corrientes de 16 bits y ángulo eléctrico binario; id e iq de 18 bits
+version: "1.0"
+nucleo:
+  modulo: clarke_park
+  ficheros: [../43b-cordic/rtl/cordic.v, rtl/clarke_park.v]
+  datos: [rtl/cordic_atan.vh]
+  reloj: clk
+  reset: rst
+parametros:
+  W: {valor: 16, descripcion: bits de ia, ib y theta}
+  ITER: {valor: 16, descripcion: etapas del CORDIC}
+  G: {valor: 4, descripcion: bits de guarda del CORDIC}
+  CK: {valor: 39797, descripcion: "K·2^16"}
+  CB: {valor: 22977, descripcion: "K/√3·2^16"}
+registros:
+  - nombre: ESTADO
+    descripcion: Estado del flujo de salida
+    campos:
+      - {nombre: OCUPACION, acceso: ro, puerto: "@idq.ocupacion", descripcion: "Resultados en el FIFO de salida"}
+      - {nombre: DESB, acceso: w1c, pone: "@idq.desborde", bits: "8", descripcion: "Un resultado no cabía en el FIFO; escribir 1 borra"}
+flujos:
+  entrada:
+    - {nombre: iab, datos: [ia, ib, theta], valido: val_ent}
+  salida:
+    - {nombre: idq, datos: [id, iq], valido: val_sal, fifo: 32, credito: iab}
+prueba:
+  flujo:
+    - nombre: equilibradas
+      entradas:
+        iab: |
+          resultado = []
+          for th in range(0, 65536, 97):
+              t = 2 * math.pi * th / 65536 + math.radians(60)
+              a, b = round(20000 * math.cos(t)), round(20000 * math.cos(t - 2 * math.pi / 3))
+              resultado.append((a & 0xFFFF) | ((b & 0xFFFF) << 16) | (th << 32))
+      salidas: &idq
+        idq: |
+          def s(v, b):
+              return v - (1 << b) if v >> (b - 1) else v
+          resultado = []
+          for p in iab:
+              d, q = modelo.clarke_park(s(p & 0xFFFF, 16), s((p >> 16) & 0xFFFF, 16), (p >> 32) & 0xFFFF)
+              resultado.append((d & 0x3FFFF) | ((q & 0x3FFFF) << 18))
+    - nombre: aleatoria
+      entradas:
+        iab: |
+          r = random.Random(34)
+          resultado = []
+          while len(resultado) < 2000:
+              a, b = r.randrange(-32768, 32768), r.randrange(-32768, 32768)
+              if -32768 <= a + b < 32768:
+                  resultado.append((a & 0xFFFF) | ((b & 0xFFFF) << 16) | (r.randrange(65536) << 32))
+          resultado += [0x7FFF | (0x7FFF << 16) | (r.randrange(65536) << 32) for _ in range(20)]
+          resultado += [0x8000 | (0x8000 << 16) | (r.randrange(65536) << 32) for _ in range(20)]
+      salidas: *idq

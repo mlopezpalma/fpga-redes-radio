@@ -1,0 +1,381 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "58a-mac-doble",
+ "nombre": "mac_doble",
+ "titulo": "Dos productos escalares INT8 con un multiplicador",
+ "version": "1.0",
+ "id": "0x58A00100",
+ "vlnv": "libro-fpga:libro:mac_doble_axi:1.0",
+ "nucleo": "mac_doble",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {
+  "NLOG": {
+   "valor": 10,
+   "expone": false,
+   "descripcion": "hasta 2^NLOG productos por salida"
+  },
+  "G": {
+   "valor": 7,
+   "expone": false,
+   "descripcion": "productos por grupo"
+  },
+  "WA": {
+   "valor": 26,
+   "expone": false,
+   "descripcion": "bits de los acumuladores (16 + NLOG)"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "mac_doble_axi",
+  "avalon": "mac_doble_avalon",
+  "wb": "mac_doble_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "s_axis_trio",
+    "tipo": "AXI4-Stream",
+    "modo": "esclavo",
+    "ancho": 24,
+    "descripcion": "datos que entran en mac_doble.a+w1+w2 (24 bits); el núcleo no frena: tready siempre a 1; tuser 1 bits (primero); tlast = ultimo",
+    "tlast": true,
+    "reloj": null
+   },
+   {
+    "nombre": "m_axis_y",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de mac_doble.y1+y2 (16 bits); FIFO de 16 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.Y o ESTADO.DESB = 1, si CTRL.IRQ_EN = 1"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "asi_trio",
+    "tipo": "Avalon-ST",
+    "modo": "esclavo",
+    "ancho": 24,
+    "descripcion": "datos que entran en mac_doble.a+w1+w2 (24 bits); el núcleo no frena: tready siempre a 1; tuser 1 bits (primero); tlast = ultimo",
+    "tlast": true,
+    "reloj": null
+   },
+   {
+    "nombre": "aso_y",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de mac_doble.y1+y2 (16 bits); FIFO de 16 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "ins_irq_irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.Y o ESTADO.DESB = 1, si CTRL.IRQ_EN = 1"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "sink_trio",
+    "tipo": "flujo LiteX",
+    "modo": "esclavo",
+    "ancho": 24,
+    "descripcion": "datos que entran en mac_doble.a+w1+w2 (24 bits); el núcleo no frena: tready siempre a 1; tuser 1 bits (primero); tlast = ultimo",
+    "tlast": true,
+    "reloj": null
+   },
+   {
+    "nombre": "source_y",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de mac_doble.y1+y2 (16 bits); FIFO de 16 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.Y o ESTADO.DESB = 1, si CTRL.IRQ_EN = 1"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 58A, versión 1.0",
+   "reset": 1486881024,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 1486881024,
+     "descripcion": "Identificador: 58A, versión 1.0",
+     "reloj": null,
+     "liga": "1486881024",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 4,
+   "descripcion": "Control",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "DESP",
+     "lsb": 0,
+     "msb": 4,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "Requantización: y = acc · 2^-DESP, redondeado",
+     "reloj": null,
+     "liga": "desp",
+     "expr": null
+    },
+    {
+     "nombre": "RELU",
+     "lsb": 5,
+     "msb": 5,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 aplica la ReLU a y1 e y2",
+     "reloj": null,
+     "liga": "relu",
+     "expr": null
+    },
+    {
+     "nombre": "IRQ_EN",
+     "lsb": 6,
+     "msb": 6,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 deja salir Y y DESB por irq",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 8,
+   "descripcion": "Estado; los w1c se borran escribiendo 1",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "Y",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Han salido y1 e y2 de un producto escalar",
+     "reloj": null,
+     "liga": "val_sal",
+     "expr": null
+    },
+    {
+     "nombre": "DESB",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Una salida no cabía en el FIFO",
+     "reloj": null,
+     "liga": "@y.desborde",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "OCUPACION",
+   "desp": 12,
+   "descripcion": "Salidas en el FIFO",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 4,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Salidas en el FIFO",
+     "reloj": null,
+     "liga": "@y.ocupacion",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [
+  {
+   "nombre": "irq",
+   "fuente": [
+    "ESTADO.Y",
+    "ESTADO.DESB"
+   ],
+   "habilita": "CTRL.IRQ_EN",
+   "puerto": null
+  }
+ ],
+ "flujos": {
+  "entrada": [
+   {
+    "nombre": "trio",
+    "partes": [
+     "a",
+     "w1",
+     "w2"
+    ],
+    "valido": "val",
+    "listo": null,
+    "ultimo": "ultimo",
+    "upartes": [
+     "primero"
+    ],
+    "signo": null,
+    "ancho": 24,
+    "ancho_e": "24",
+    "dw": 24,
+    "dw_e": "24",
+    "uw_e": "1",
+    "ancho_usuario": 1,
+    "reloj": null,
+    "tiene_last": true,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null
+   }
+  ],
+  "salida": [
+   {
+    "nombre": "y",
+    "partes": [
+     "y1",
+     "y2"
+    ],
+    "valido": "val_sal",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 16,
+    "ancho_e": "16",
+    "dw": 16,
+    "dw_e": "16",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": 16,
+    "credito": null,
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   }
+  ]
+ },
+ "conduits": []
+}

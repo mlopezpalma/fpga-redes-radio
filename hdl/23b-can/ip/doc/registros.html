@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- GENERADO por herramientas/ip.py desde ip.yaml: no editar a mano. -->
+<html lang="es"><head><meta charset="utf-8"><title>can: mapa de registros</title></head><body>
+<h1>can: mapa de registros</h1>
+<p>Nodo CAN 2.0A</p>
+<table border="1"><tr><th>Desp.</th><th>Registro</th><th>Campo</th><th>Bits</th><th>Acceso</th><th>Reset</th><th>Qué hace</th></tr>
+<tr><td>0x00</td><td>ID</td><td>VALOR</td><td>31:0</td><td>constante</td><td>0x23B00100</td><td>Identificador: 23B, versión 1.0</td></tr>
+<tr><td>0x04</td><td>CTRL</td><td>ENVIA</td><td>0</td><td>escribir 1 da un pulso</td><td>0x0</td><td>1 guarda la trama de TX_* y la envía</td></tr>
+<tr><td></td><td></td><td>IRQ_EN</td><td>1</td><td>lectura y escritura</td><td>0x0</td><td>1 deja salir HECHO, RX y ERR por irq</td></tr>
+<tr><td>0x08</td><td>ESTADO</td><td>PEND</td><td>0</td><td>solo lectura</td><td>0x0</td><td>Hay una trama por enviar</td></tr>
+<tr><td></td><td></td><td>HECHO</td><td>1</td><td>escribir 1 borra</td><td>0x0</td><td>Trama enviada y reconocida</td></tr>
+<tr><td></td><td></td><td>PERDIDO</td><td>2</td><td>escribir 1 borra</td><td>0x0</td><td>Arbitraje perdido (se reintenta)</td></tr>
+<tr><td></td><td></td><td>RX</td><td>3</td><td>escribir 1 borra</td><td>0x0</td><td>Trama recibida sin error en RX_*</td></tr>
+<tr><td></td><td></td><td>ERR</td><td>4</td><td>escribir 1 borra</td><td>0x0</td><td>Error de relleno, forma, bit, CRC o sin ACK</td></tr>
+<tr><td>0x0C</td><td>TX_ID</td><td>VALOR</td><td>10:0</td><td>lectura y escritura</td><td>0x0</td><td>Identificador de 11 bits</td></tr>
+<tr><td>0x10</td><td>TX_DLC</td><td>VALOR</td><td>3:0</td><td>lectura y escritura</td><td>0x0</td><td>Bytes de datos (0 a 8)</td></tr>
+<tr><td>0x14</td><td>TX_DATOS_ALTO</td><td>VALOR</td><td>31:0</td><td>lectura y escritura</td><td>0x0</td><td>Bytes 0 a 3 (el 0 en 31:24)</td></tr>
+<tr><td>0x18</td><td>TX_DATOS_BAJO</td><td>VALOR</td><td>31:0</td><td>lectura y escritura</td><td>0x0</td><td>Bytes 4 a 7</td></tr>
+<tr><td>0x1C</td><td>RX_ID</td><td>VALOR</td><td>10:0</td><td>solo lectura</td><td>0x0</td><td>Identificador de la última trama recibida</td></tr>
+<tr><td>0x20</td><td>RX_DLC</td><td>VALOR</td><td>3:0</td><td>solo lectura</td><td>0x0</td><td>Bytes de la última trama recibida</td></tr>
+<tr><td>0x24</td><td>RX_DATOS_ALTO</td><td>VALOR</td><td>31:0</td><td>solo lectura</td><td>0x0</td><td>Bytes 0 a 3 recibidos</td></tr>
+<tr><td>0x28</td><td>RX_DATOS_BAJO</td><td>VALOR</td><td>31:0</td><td>solo lectura</td><td>0x0</td><td>Bytes 4 a 7 recibidos</td></tr>
+</table></body></html>

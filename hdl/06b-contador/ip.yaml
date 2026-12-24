@@ -1,0 +1,31 @@
+# 06b-contador como IP: el contador libre de W bits, con su bit alto como conduit y por registro.
+nombre: contador
+titulo: Contador libre de W bits
+descripcion: Contador libre de W bits cuyo bit alto mide la cadena de acarreo; el bit alto sale a una patilla
+version: "1.0"
+nucleo:
+  modulo: contador
+  ficheros: [rtl/contador.v]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  W: {valor: 32, expone: true, descripcion: bits del contador}
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: EN, acceso: rw, reset: 0, descripcion: "1 cuenta; 0 tiene el contador en reset"}
+  - nombre: ESTADO
+    descripcion: Estado
+    campos:
+      - {nombre: ALTO, acceso: ro, puerto: alto, descripcion: "Bit alto del contador"}
+conduits:
+  - {nombre: alto, puerto: alto, descripcion: "bit alto del contador (patilla; f_clk/2^W)"}
+prueba:
+  parametros: {W: 6}     # el del banco del núcleo
+  conduit:
+    - nombre: tres_vueltas
+      arranque: CTRL.EN
+      ciclos: 192
+      salidas: "{'alto': [modelo.alto(n + 1, W) for n in range(ciclos)]}"

@@ -1,0 +1,339 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "02b-ram",
+ "nombre": "ram_dp",
+ "titulo": "RAM de doble puerto de 1024 × 16 bits",
+ "version": "1.0",
+ "id": "0x02B00100",
+ "vlnv": "libro-fpga:libro:ram_dp_axi:1.0",
+ "nucleo": "ram",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {
+  "AW": {
+   "valor": 10,
+   "expone": false,
+   "descripcion": "bits de dirección (2^AW palabras)"
+  },
+  "W": {
+   "valor": 16,
+   "expone": false,
+   "descripcion": "bits por palabra"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "ram_dp_axi",
+  "avalon": "ram_dp_avalon",
+  "wb": "ram_dp_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "s_axis_esc",
+    "tipo": "AXI4-Stream",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "datos que entran en ram.wdata+waddr (26 bits); el núcleo no frena: tready siempre a 1",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "s_axis_dir",
+    "tipo": "AXI4-Stream",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en ram.raddr (10 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "m_axis_dato",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de ram.rdata (16 bits); FIFO de 16 palabras y crédito sobre dir",
+    "tlast": false,
+    "reloj": null
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "asi_esc",
+    "tipo": "Avalon-ST",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "datos que entran en ram.wdata+waddr (26 bits); el núcleo no frena: tready siempre a 1",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "asi_dir",
+    "tipo": "Avalon-ST",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en ram.raddr (10 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "aso_dato",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de ram.rdata (16 bits); FIFO de 16 palabras y crédito sobre dir",
+    "tlast": false,
+    "reloj": null
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "sink_esc",
+    "tipo": "flujo LiteX",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "datos que entran en ram.wdata+waddr (26 bits); el núcleo no frena: tready siempre a 1",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "sink_dir",
+    "tipo": "flujo LiteX",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en ram.raddr (10 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "source_dato",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de ram.rdata (16 bits); FIFO de 16 palabras y crédito sobre dir",
+    "tlast": false,
+    "reloj": null
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 02B, versión 1.0",
+   "reset": 45089024,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 45089024,
+     "descripcion": "Identificador: 02B, versión 1.0",
+     "reloj": null,
+     "liga": "45089024",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "PALABRAS",
+   "desp": 4,
+   "descripcion": "Palabras de la RAM (2^AW)",
+   "reset": 1024,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 15,
+     "acceso": "const",
+     "reset": 1024,
+     "descripcion": "Palabras de la RAM (2^AW)",
+     "reloj": null,
+     "liga": "1 << AW",
+     "expr": "1 << AW"
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 8,
+   "descripcion": "Estado del flujo de lectura",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "OCUPACION",
+     "lsb": 0,
+     "msb": 4,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Lecturas en el FIFO de salida",
+     "reloj": null,
+     "liga": "@dato.ocupacion",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [],
+ "flujos": {
+  "entrada": [
+   {
+    "nombre": "esc",
+    "partes": [
+     "wdata",
+     "waddr"
+    ],
+    "valido": "we",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 26,
+    "ancho_e": "26",
+    "dw": 32,
+    "dw_e": "32",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null
+   },
+   {
+    "nombre": "dir",
+    "partes": [
+     "raddr"
+    ],
+    "valido": "re",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 10,
+    "ancho_e": "10",
+    "dw": 16,
+    "dw_e": "16",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null
+   }
+  ],
+  "salida": [
+   {
+    "nombre": "dato",
+    "partes": [
+     "rdata"
+    ],
+    "valido": "rval",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 16,
+    "ancho_e": "16",
+    "dw": 16,
+    "dw_e": "16",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": 16,
+    "credito": "dir",
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   }
+  ]
+ },
+ "conduits": []
+}

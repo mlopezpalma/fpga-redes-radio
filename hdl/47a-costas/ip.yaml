@@ -1,0 +1,53 @@
+# 47a-costas como IP: I y Q entran y salen como conduits (una muestra por ciclo, sin valid: el lazo va entre el
+# DDC y el decisor); la modulación y la frecuencia nominal del NCO, por registros; la frecuencia estimada se lee.
+nombre: costas
+titulo: Lazo de Costas BPSK y QPSK
+descripcion: Lazo de Costas de segundo orden con el NCO de 43a; detector BPSK o QPSK, entradas de 12 bits
+version: "1.0"
+nucleo:
+  modulo: costas
+  ficheros: [../43a-nco/rtl/nco.v, rtl/costas.v]
+  datos: [rtl/tabla_cuarto.hex]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  W: {valor: 12, descripcion: bits de la entrada I y Q}
+  GP: {valor: 14, descripcion: "ganancia proporcional: err·2^GP"}
+  GI: {valor: 8, descripcion: "ganancia integral: err·2^GI"}
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: EN, acceso: rw, reset: 0, descripcion: "1 sigue la portadora; 0 tiene el lazo en reset"}
+      - {nombre: QPSK, acceso: rw, puerto: qpsk, reset: 0, descripcion: "0: detector BPSK; 1: QPSK"}
+  - {nombre: FCW0, acceso: rw, puerto: fcw0, reset: 0, descripcion: "Frecuencia nominal del NCO (palabra de sintonía)"}
+  - {nombre: FREC, acceso: ro, puerto: frec, descripcion: "Integrador del lazo: corrección de frecuencia estimada, con signo"}
+conduits:
+  - {nombre: ent_i, puerto: ent_i, descripcion: "I de entrada con signo, una muestra por ciclo", reposo: 700}
+  - {nombre: ent_q, puerto: ent_q, descripcion: "Q de entrada con signo", reposo: 0}
+  - {nombre: sal_i, puerto: sal_i, descripcion: "I corregida en fase"}
+  - {nombre: sal_q, puerto: sal_q, descripcion: "Q corregida en fase"}
+  - {nombre: err, puerto: err, descripcion: "salida del detector de fase (para depurar)"}
+prueba:
+  # el banco solo da a los conduits de entrada su reposo: una portadora en continua (700, 0) con el NCO desplazado
+  # FCW0; el lazo tiene que llevar FREC a −FCW0, ciclo a ciclo como el modelo
+  conduit:
+    - nombre: bpsk_desplazado
+      programa: {FCW0: 0x00200000}
+      arranque: CTRL.EN
+      ciclos: 4000
+      salidas: |
+        K = 0
+        si, sq, e, f = modelo.ejecuta([700] * (ciclos + K), [0] * (ciclos + K), fcw0=0x00200000)
+        resultado = {'sal_i': [int(v) & 0x1FFF for v in si[K:]], 'sal_q': [int(v) & 0x1FFF for v in sq[K:]],
+                     'err': [int(v) & 0x3FFF for v in e[K:]]}
+    - nombre: qpsk_desplazado
+      programa: {FCW0: 0xFFF00000, CTRL.QPSK: 1}
+      arranque: CTRL.EN
+      ciclos: 4000
+      salidas: |
+        K = 0
+        si, sq, e, f = modelo.ejecuta([700] * (ciclos + K), [0] * (ciclos + K), fcw0=0xFFF00000, qpsk=1)
+        resultado = {'sal_i': [int(v) & 0x1FFF for v in si[K:]], 'sal_q': [int(v) & 0x1FFF for v in sq[K:]],
+                     'err': [int(v) & 0x3FFF for v in e[K:]]}

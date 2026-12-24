@@ -3,6 +3,37 @@
   "capitulo": 9,
   "id": "09a-arbitro",
   "prompt": "Escribe en Verilog-2005 sintetizable el módulo arbitro #(N=4) con puertos clk, rst (síncrono, activo alto), req[N-1:0] y gnt[N-1:0] registrado. Turno rotatorio: busca desde ptr en orden circular la primera petición activa; gnt tiene un solo bit a 1 (el ganador) y ptr pasa al ganador + 1 (módulo N). Sin peticiones, gnt = 0 y ptr no cambia; rst pone gnt y ptr a 0. Sin divisores. Debe pasar tb/test_arbitro.py, que compara bit a bit con modelo.py (adjuntos). Escribe además un módulo arbitro_formal para SymbiYosys con las propiedades P1–P4 (una concesión, solo a quien pidió, sin ciclos perdidos, espera < N).",
-  "banco": "hdl/09a-arbitro"
+  "banco": "hdl/09a-arbitro",
+  "tipo": "nucleo"
+ },
+ {
+  "capitulo": 9,
+  "id": "09a-ip",
+  "tipo": "ip",
+  "prompt": "Escribe hdl/09a-arbitro/ip.yaml con el formato documentado en la cabecera de herramientas/ip.py (adjunta) y sin tocar el RTL del núcleo. Núcleo arbitro #(N=4) de rtl/arbitro.v: clk, rst síncrono activo alto, req[N-1:0] (nivel) y gnt[N-1:0] (registrada, un solo bit). IP arbitro 1.0. Registros: CTRL.EN (rw, reset 0, habilita); FORMA.N (const, 8 bits); ESTADO.GNT (ro, de gnt). Conduits req (entrada, reposo 11, es decir 1011) y gnt. Prueba: un caso de conduits de 24 ciclos desde CTRL.EN con req = 1011 contra modelo.Arbitro(N).paso(). Juez: herramientas/ip.py hdl/09a-arbitro --banco.",
+  "banco": "hdl/09a-arbitro",
+  "juez": "ip"
+ },
+ {
+  "capitulo": 9,
+  "id": "09a-integracion",
+  "tipo": "integracion",
+  "prompt": "Escribe el Tcl de Vivado 2024.2 (empieza con set_param general.maxThreads 4) que recibe en argv la carpeta del repositorio de IP y la de salida, crea un proyecto para xck26-sfvc784-2LV-c con board_part xilinx.com:kv260_som:part0:1.4 y un diseño de bloques kv260 con zynq_ultra_ps_e (preset de la placa, M_AXI_HPM0_FPD de 32 bits, pl_clk0 a 100 MHz, pl_ps_irq0 habilitada), proc_sys_reset y SmartConnect. Coloca libro-fpga:libro:arbitro_axi:1.0 como arbitro_0, con s_axi en M_AXI_HPM0_FPD por apply_bd_automation (SmartConnect nuevo) y aclk/aresetn de pl_clk0 y peripheral_aresetn. Añade un axi_gpio de dos canales de 4 bits: el canal 1 (salida) da req al árbitro y el canal 2 (entrada) lee gnt, conectados con connect_bd_net a los conduits del árbitro; el S_AXI del GPIO en el mismo SmartConnect. assign_bd_address, validate_bd_design y guardar. Juez: herramientas/ip_vivado.py, que exige que valide.",
+  "banco": "hdl/09a-arbitro",
+  "juez": "vivado"
+ },
+ {
+  "capitulo": 9,
+  "id": "09-e9-prioridad-fija",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 sintetizable prioridad #(N=4) con clk, rst (síncrono, activo alto), req[N-1:0] y la salida registrada gnt[N-1:0]: en cada flanco concede al índice más bajo que pide (un solo bit) o a ninguno; el reset pone gnt a 0. Debe pasar tb/test_prioridad.py, que compara 3000 ciclos aleatorios bit a bit con modelo.py, comprueba las propiedades P1–P3 del capítulo (un solo bit, solo a quien pide, alguien si alguien pide) y demuestra con un contraejemplo que P4 (equidad) no se cumple (adjuntos).",
+  "banco": "soluciones/09-e9-prioridad-fija"
+ },
+ {
+  "capitulo": 9,
+  "id": "09-e10-arbitro-n5",
+  "tipo": "ejercicio",
+  "prompt": "Con el árbitro de turno rotatorio arbitro #(N) de 09a (clk, rst, req[N-1:0], gnt[N-1:0] registrada; puntero ptr que pasa al siguiente del servido), escribe un banco cocotb tb/test_arbitro_n5.py que lea N de la anchura del puerto req y compare 3000 ciclos aleatorios con el modelo para N = 5, y las propiedades de SymbiYosys con la aserción ptr < N para que la inducción cierre con k = 6. Juez: el banco de soluciones/09-e10-arbitro-n5.",
+  "banco": "soluciones/09-e10-arbitro-n5"
  }
 ]

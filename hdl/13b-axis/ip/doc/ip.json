@@ -1,0 +1,274 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "13b-axis",
+ "nombre": "ganancia",
+ "titulo": "Ganancia AXI4-Stream con saturación",
+ "version": "1.0",
+ "id": "0x13B00100",
+ "vlnv": "libro-fpga:libro:ganancia_axi:1.0",
+ "nucleo": "axis_ganancia",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {
+  "W": {
+   "valor": 16,
+   "expone": false,
+   "descripcion": "bits de las muestras"
+  },
+  "SH": {
+   "valor": 8,
+   "expone": false,
+   "descripcion": "bits fraccionarios de la ganancia (Q7.8)"
+  },
+  "MODO": {
+   "valor": 2,
+   "expone": true,
+   "descripcion": "0 espera, 1 segmentado, 2 skid"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "ganancia_axi",
+  "avalon": "ganancia_avalon",
+  "wb": "ganancia_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "s_axis_x",
+    "tipo": "AXI4-Stream",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en axis_ganancia.s_axis_tdata (16 bits, con signo); tlast = s_axis_tlast",
+    "tlast": true,
+    "reloj": null
+   },
+   {
+    "nombre": "m_axis_y",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de axis_ganancia.m_axis_tdata (16 bits, con signo); contrapresión del núcleo; tlast = m_axis_tlast",
+    "tlast": true,
+    "reloj": null
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "asi_x",
+    "tipo": "Avalon-ST",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en axis_ganancia.s_axis_tdata (16 bits, con signo); tlast = s_axis_tlast",
+    "tlast": true,
+    "reloj": null
+   },
+   {
+    "nombre": "aso_y",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de axis_ganancia.m_axis_tdata (16 bits, con signo); contrapresión del núcleo; tlast = m_axis_tlast",
+    "tlast": true,
+    "reloj": null
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "sink_x",
+    "tipo": "flujo LiteX",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en axis_ganancia.s_axis_tdata (16 bits, con signo); tlast = s_axis_tlast",
+    "tlast": true,
+    "reloj": null
+   },
+   {
+    "nombre": "source_y",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de axis_ganancia.m_axis_tdata (16 bits, con signo); contrapresión del núcleo; tlast = m_axis_tlast",
+    "tlast": true,
+    "reloj": null
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 13B, versión 1.0",
+   "reset": 330301696,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 330301696,
+     "descripcion": "Identificador: 13B, versión 1.0",
+     "reloj": null,
+     "liga": "330301696",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "GANANCIA",
+   "desp": 4,
+   "descripcion": "Ganancia Q7.8 con signo (256 = 1,0)",
+   "reset": 256,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 15,
+     "acceso": "rw",
+     "reset": 256,
+     "descripcion": "Ganancia Q7.8 con signo (256 = 1,0)",
+     "reloj": null,
+     "liga": "ganancia",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [],
+ "flujos": {
+  "entrada": [
+   {
+    "nombre": "x",
+    "partes": [
+     "s_axis_tdata"
+    ],
+    "valido": "s_axis_tvalid",
+    "listo": "s_axis_tready",
+    "ultimo": "s_axis_tlast",
+    "upartes": [],
+    "signo": true,
+    "ancho": 16,
+    "ancho_e": "16",
+    "dw": 16,
+    "dw_e": "16",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": true,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null
+   }
+  ],
+  "salida": [
+   {
+    "nombre": "y",
+    "partes": [
+     "m_axis_tdata"
+    ],
+    "valido": "m_axis_tvalid",
+    "listo": "m_axis_tready",
+    "ultimo": "m_axis_tlast",
+    "upartes": [],
+    "signo": true,
+    "ancho": 16,
+    "ancho_e": "16",
+    "dw": 16,
+    "dw_e": "16",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": true,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": null,
+    "credito": null,
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   }
+  ]
+ },
+ "conduits": []
+}

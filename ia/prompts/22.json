@@ -1,0 +1,41 @@
+[
+ {
+  "capitulo": 22,
+  "id": "22a-registrador-adc",
+  "tipo": "nucleo",
+  "prompt": "Escribe en Verilog-2005 sintetizable los módulos captura_regs, captura_spi y captura_adc con los puertos de hdl/22a-registrador-adc/rtl/*.v. captura_regs: esclavo AXI4-Lite de 32 bits con prefijo s_axi_lite_, ocho registros (ID = 0x22A0_0100, CTRL con EN, PATRON e IRQ_EN, DIVISOR de 8 bits, PERIODO de 24, LONGITUD de 16, ESTADO.PERDIDA w1c en el que gana el núcleo, MUESTRAS y PERDIDAS de solo lectura), AW y W en cualquier orden, WSTRB por byte, lectura registrada con ARREADY = ~RVALID. captura_spi: lee un AD7476A, CS_N baja, SCLK reposa en alto con semiperiodos de DIV ciclos, 16 bits leídos en cada bajada de SCLK, CS_N sube tras 33·DIV ciclos y da un pulso listo con los 12 bits bajos. captura_adc: un pulso de inicio cada PERIODO ciclos con EN; la muestra (o un contador de 12 bits con PATRON) sale por M_AXIS de 16 bits con un registro, TLAST cada LONGITUD muestras; si llega una muestra con TVALID y sin TREADY se pierde, PERDIDAS cuenta y ESTADO.PERDIDA sube; irq = IRQ_EN y PERDIDA; X_INTERFACE_INFO para M_AXIS, clk, rst (alto) e irq (nivel). Debe pasar tb/test_captura.py, que compara ciclo a ciclo con modelo.py (adjuntos, con tb/maestro.py).",
+  "banco": "hdl/22a-registrador-adc"
+ },
+ {
+  "capitulo": 22,
+  "id": "22-e9-fifo",
+  "tipo": "ejercicio",
+  "prompt": "Modifica captura_adc de 22a (el IP del registrador: esclavo AXI4-Lite s_axi_lite_* de 32 bits, M_AXIS de 16 bits con TLAST cada LONGITUD muestras, irq, adc_cs_n, adc_sclk, adc_sdo; una conversión cada PERIODO ciclos con EN): añade una FIFO de 8 muestras entre el lector del ADC y la salida AXI-Stream, y un campo OCUPACION de solo lectura en ESTADO[11:8]. Con TREADY a 0 durante 7 periodos de muestreo no debe perderse ninguna muestra, y con 9 sí (PERDIDAS cuenta y ESTADO.PERDIDA sube). Debe pasar tb/test_captura.py contra modelo.py (adjuntos).",
+  "banco": "soluciones/22-e9-fifo",
+  "juez": "banco"
+ },
+ {
+  "capitulo": 22,
+  "id": "22-e10-dos-canales",
+  "tipo": "ejercicio",
+  "prompt": "Modifica captura_adc de 22a (esclavo AXI4-Lite s_axi_lite_*, M_AXIS de 16 bits con TLAST, irq, adc_cs_n, adc_sclk, adc_sdo; captura_spi lee un AD7476A de 12 bits): con CTRL[3] = 1, el IP lee también Data2 de la Pmod AD1 por un segundo SDO, adc_sdo1, en los mismos flancos de SCLK, y saca las dos muestras alternadas por M_AXIS, con el bit 15 de TDATA a 1 en las del canal 1. Debe pasar tb/test_captura.py contra modelo.py (adjuntos).",
+  "banco": "soluciones/22-e10-dos-canales",
+  "juez": "banco"
+ },
+ {
+  "capitulo": 22,
+  "id": "22a-registrador-adc-ip",
+  "tipo": "ip",
+  "prompt": "Escribe el ip.yaml de hdl/22a-registrador-adc para herramientas/ip.py (el formato está en su cabecera, adjunta). El núcleo captura_adc (rtl/captura_regs.v, captura_spi.v y captura_adc.v) ya lleva su esclavo AXI4-Lite con prefijo s_axi_lite_ y SLVERR fuera del mapa, un M_AXIS de 16 bits con TLAST (m_axis_tdata, tvalid, tready, tlast), irq de nivel y las patillas adc_cs_n, adc_sclk y adc_sdo. Usa la extensión nativo (bus axi4lite, error true) y declara M_AXIS como flujo de salida con su listo y su ultimo, irq con puerto y las patillas como conduits. Documenta el mapa: 0x00 ID 0x22A00100, 0x04 CTRL (EN, PATRON, IRQ_EN), 0x08 DIVISOR (8 bits, reset 4), 0x0C PERIODO (24, reset 1000), 0x10 LONGITUD (16, reset 256), 0x14 ESTADO.PERDIDA w1c, 0x18 MUESTRAS y 0x1C PERDIDAS ro. Pruebas: con PATRON, DIVISOR 1, PERIODO 80 y LONGITUD 8, cuarenta muestras 0, 1, 2… con TLAST cada ocho; y una secuencia de lecturas y escrituras del mapa. Lo juzga herramientas/ip.py --banco sobre lo generado: registros, flujos contra modelo.py e interrupción por AXI, Avalon y Wishbone.",
+  "banco": "hdl/22a-registrador-adc",
+  "juez": "ip"
+ },
+ {
+  "capitulo": 22,
+  "id": "22a-registrador-adc-integracion",
+  "tipo": "integracion",
+  "prompt": "Escribe en C99 un driver bare-metal para la IP registrador_axi usando solo la cabecera generada registrador.h (adjunta). int reg_arranca(uintptr_t base, uint32_t f_clk, uint32_t f_muestreo, uint32_t longitud): comprueba el ID, para la captura, calcula PERIODO = f_clk / f_muestreo (devuelve −1 si no cabe en 24 bits o si es menor que 33·DIVISOR + 2, el tiempo de una conversión y un ciclo de reposo), fija LONGITUD, borra PERDIDA, habilita la interrupción y pone EN; void reg_para(uintptr_t base); uint32_t reg_perdidas(uintptr_t base), que lee PERDIDAS y borra PERDIDA. El AXI DMA que recoge las tramas no es parte del driver. Sin direcciones a mano. Lo juzga gcc -std=c99 -Wall -Werror -c contra la cabecera generada (adjunta).",
+  "banco": "hdl/22a-registrador-adc",
+  "juez": "gcc"
+ }
+]

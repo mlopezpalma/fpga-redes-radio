@@ -1,0 +1,52 @@
+# 45a-am como IP: (I, Q) entran por un flujo; (audio, envolvente) salen por otro.
+nombre: am_envolvente
+titulo: Detector de envolvente AM
+descripcion: Envolvente max + min/2 de I y Q de 16 bits y bloqueador de continua de polo 1 − 2^-10
+version: "1.0"
+nucleo:
+  modulo: am_envolvente
+  ficheros: [rtl/am_envolvente.v]
+  reloj: clk
+  reset: rst
+parametros:
+  W: {valor: 16, descripcion: bits de I y Q}
+  K: {valor: 10, descripcion: "polo del bloqueador: 1 − 2^-K"}
+  F: {valor: 8, descripcion: bits fraccionarios del bloqueador}
+  BS: {valor: 1, descripcion: "β = 2^-BS"}
+registros:
+  - nombre: ESTADO
+    descripcion: Estado del flujo de salida
+    campos:
+      - {nombre: OCUPACION, acceso: ro, puerto: "@a.ocupacion", descripcion: "Muestras en el FIFO de salida"}
+      - {nombre: DESB, acceso: w1c, pone: "@a.desborde", bits: "8", descripcion: "Una muestra no cabía en el FIFO; escribir 1 borra"}
+flujos:
+  entrada:
+    - {nombre: iq, datos: [i_ent, q_ent], valido: val_ent}
+  salida:
+    - {nombre: a, datos: [audio, env_sal], valido: val_sal, fifo: 16, credito: iq}
+prueba:
+  flujo:
+    - nombre: angulos
+      entradas:
+        iq: |
+          m = [(round(20000 * math.cos(2 * math.pi * k / 256)), round(20000 * math.sin(2 * math.pi * k / 256))) for k in range(256)]
+          m += [(-32768, -32768), (32767, 0)]
+          resultado = [(i & 0xFFFF) | ((q & 0xFFFF) << 16) for i, q in m]
+      salidas: &a
+        a: |
+          def s(v, b):
+              return v - (1 << b) if v >> (b - 1) else v
+          ref = modelo.am([(s(p & 0xFFFF, 16), s(p >> 16, 16)) for p in iq])
+          resultado = [(au & 0x7FFFF) | (e << 19) for e, au in ref]
+    - nombre: tono_am
+      entradas:
+        iq: |
+          resultado = []
+          for n in range(1500):
+              amp = 16000 * (1 + 0.5 * math.cos(2 * math.pi * 1000 * n / 48000))
+              th = 2 * math.pi * 300 * n / 48000 + 0.7
+              resultado.append((round(amp * math.cos(th)) & 0xFFFF) | ((round(amp * math.sin(th)) & 0xFFFF) << 16))
+      salidas: *a
+    - nombre: aleatoria
+      entradas: {iq: "[a | (b << 16) for a, b in zip(azar(2000, 0, 65535, 45), azar(2000, 0, 65535, 46))]"}
+      salidas: *a

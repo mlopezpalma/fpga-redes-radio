@@ -1,0 +1,84 @@
+# 21a-pwm-axil rehecho con herramientas/ip.py: el mismo mapa que registros.yaml (mismos desplazamientos, bits,
+# accesos y valores de reset; el ID 0x21A00100 lo pone el generador), alrededor de rtl/pwm_nucleo.v.
+# rtl/pwm_regs.v y rtl/pwm_axil.v siguen siendo los del capítulo 21; la IP generada va en ip/.
+nombre: pwm
+titulo: PWM de 4 canales
+descripcion: Cuatro salidas PWM con preescalado e interrupción de fin de periodo
+version: "1.0"
+nucleo:
+  modulo: pwm_nucleo
+  ficheros: [rtl/pwm_nucleo.v]
+  reloj: clk
+  reset: rst
+parametros:
+  W: {valor: 16, descripcion: bits de la cuenta}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: "1 cuenta; 0 para y pone la cuenta a 0"}
+      - {nombre: IRQ_EN, bits: "1", acceso: rw, reset: 0, descripcion: "1 deja salir FIN por irq"}
+      - {nombre: PRESC, bits: "15:8", acceso: rw, reset: 0, puerto: presc, descripcion: "La cuenta avanza cada PRESC+1 ciclos"}
+  - nombre: ESTADO
+    desp: 0x08
+    descripcion: Estado
+    campos:
+      - {nombre: FIN, bits: "0", acceso: w1c, reset: 0, pone: fin_set, descripcion: "Fin de periodo; se borra escribiendo 1"}
+  - nombre: PERIODO
+    desp: 0x0C
+    descripcion: Periodo
+    campos:
+      - {nombre: VALOR, bits: "15:0", acceso: rw, reset: 0xFFFF, puerto: periodo, descripcion: "La cuenta va de 0 a PERIODO"}
+  - nombre: CUENTA
+    desp: 0x10
+    descripcion: Cuenta actual
+    campos:
+      - {nombre: VALOR, bits: "15:0", acceso: ro, puerto: cuenta, descripcion: "Valor del contador del núcleo"}
+  - nombre: CMP0
+    desp: 0x14
+    descripcion: Comparador del canal 0
+    campos:
+      - {nombre: VALOR, bits: "15:0", acceso: rw, reset: 0, puerto: cmp0, descripcion: "pwm_o[0] = 1 mientras CUENTA < VALOR"}
+  - nombre: CMP1
+    desp: 0x18
+    descripcion: Comparador del canal 1
+    campos:
+      - {nombre: VALOR, bits: "15:0", acceso: rw, reset: 0, puerto: cmp1, descripcion: "pwm_o[1] = 1 mientras CUENTA < VALOR"}
+  - nombre: CMP2
+    desp: 0x1C
+    descripcion: Comparador del canal 2
+    campos:
+      - {nombre: VALOR, bits: "15:0", acceso: rw, reset: 0, puerto: cmp2, descripcion: "pwm_o[2] = 1 mientras CUENTA < VALOR"}
+  - nombre: CMP3
+    desp: 0x20
+    descripcion: Comparador del canal 3
+    campos:
+      - {nombre: VALOR, bits: "15:0", acceso: rw, reset: 0, puerto: cmp3, descripcion: "pwm_o[3] = 1 mientras CUENTA < VALOR"}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: "las cuatro salidas PWM"}
+prueba:
+  conduit:
+    # el caso pwm_ciclos de tb/test_pwm.py: PRESC = 2, PERIODO = 9, CMP = 0, 3, 10, 12
+    - nombre: pwm_ciclos
+      programa: {PERIODO: 9, CMP0: 0, CMP1: 3, CMP2: 10, CMP3: 12, CTRL.PRESC: 2}
+      arranque: CTRL.EN
+      ciclos: 200
+      salidas: |
+        m = modelo.Periferico()
+        for k, v in programa.items():
+            reg, _, cam = k.partition(".")
+            m.regs.v[(reg, cam or "VALOR")] = v
+        m.regs.v[("CTRL", "EN")] = 1
+        pwm = []
+        for _ in range(ciclos):
+            m.flanco()
+            pwm.append(m.pwm)
+        resultado = {"pwm_o": pwm}
+  interrupcion:
+    - nombre: irq
+      provoca: {registros: {PERIODO: 4, CTRL.EN: 1}}
+      ciclos: 50
+      para: {CTRL.EN: 0}

@@ -1,0 +1,344 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "32a-vga-timing",
+ "nombre": "vga_timing",
+ "titulo": "Temporización de vídeo VGA",
+ "version": "1.0",
+ "id": "0x32A00100",
+ "vlnv": "libro-fpga:libro:vga_timing_axi:1.0",
+ "nucleo": "vga_timing",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {
+  "H_ACT": {
+   "valor": 640,
+   "expone": true,
+   "descripcion": "píxeles visibles por línea"
+  },
+  "H_FP": {
+   "valor": 16,
+   "expone": true,
+   "descripcion": "pórtico delantero horizontal"
+  },
+  "H_SYNC": {
+   "valor": 96,
+   "expone": true,
+   "descripcion": "pulso de sincronismo horizontal"
+  },
+  "H_BP": {
+   "valor": 48,
+   "expone": true,
+   "descripcion": "pórtico trasero horizontal"
+  },
+  "V_ACT": {
+   "valor": 480,
+   "expone": true,
+   "descripcion": "líneas visibles"
+  },
+  "V_FP": {
+   "valor": 10,
+   "expone": true,
+   "descripcion": "pórtico delantero vertical"
+  },
+  "V_SYNC": {
+   "valor": 2,
+   "expone": true,
+   "descripcion": "pulso de sincronismo vertical"
+  },
+  "V_BP": {
+   "valor": 33,
+   "expone": true,
+   "descripcion": "pórtico trasero vertical"
+  },
+  "H_POL": {
+   "valor": 0,
+   "expone": true,
+   "descripcion": "1: pulso horizontal positivo"
+  },
+  "V_POL": {
+   "valor": 0,
+   "expone": true,
+   "descripcion": "1: pulso vertical positivo"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "vga_timing_axi",
+  "avalon": "vga_timing_avalon",
+  "wb": "vga_timing_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "hsync",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "sincronismo horizontal"
+   },
+   {
+    "nombre": "vsync",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "sincronismo vertical"
+   },
+   {
+    "nombre": "de",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "1 en el píxel visible"
+   },
+   {
+    "nombre": "x",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 12,
+    "descripcion": "columna del píxel"
+   },
+   {
+    "nombre": "y",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 12,
+    "descripcion": "línea del píxel"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "coe_hsync",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "sincronismo horizontal"
+   },
+   {
+    "nombre": "coe_vsync",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "sincronismo vertical"
+   },
+   {
+    "nombre": "coe_de",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "1 en el píxel visible"
+   },
+   {
+    "nombre": "coe_x",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 12,
+    "descripcion": "columna del píxel"
+   },
+   {
+    "nombre": "coe_y",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 12,
+    "descripcion": "línea del píxel"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "hsync",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "sincronismo horizontal"
+   },
+   {
+    "nombre": "vsync",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "sincronismo vertical"
+   },
+   {
+    "nombre": "de",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "1 en el píxel visible"
+   },
+   {
+    "nombre": "x",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 12,
+    "descripcion": "columna del píxel"
+   },
+   {
+    "nombre": "y",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 12,
+    "descripcion": "línea del píxel"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 32A, versión 1.0",
+   "reset": 849346816,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 849346816,
+     "descripcion": "Identificador: 32A, versión 1.0",
+     "reloj": null,
+     "liga": "849346816",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 4,
+   "descripcion": "Control",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "EN",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 barre la pantalla; 0 tiene los contadores en reset",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": "CTRL.EN",
+ "interrupciones": [],
+ "flujos": {
+  "entrada": [],
+  "salida": []
+ },
+ "conduits": [
+  {
+   "nombre": "hsync",
+   "puerto": "hsync",
+   "dir": "output",
+   "ancho": 1,
+   "descripcion": "sincronismo horizontal",
+   "reposo": null
+  },
+  {
+   "nombre": "vsync",
+   "puerto": "vsync",
+   "dir": "output",
+   "ancho": 1,
+   "descripcion": "sincronismo vertical",
+   "reposo": null
+  },
+  {
+   "nombre": "de",
+   "puerto": "de",
+   "dir": "output",
+   "ancho": 1,
+   "descripcion": "1 en el píxel visible",
+   "reposo": null
+  },
+  {
+   "nombre": "x",
+   "puerto": "x",
+   "dir": "output",
+   "ancho": 12,
+   "descripcion": "columna del píxel",
+   "reposo": null
+  },
+  {
+   "nombre": "y",
+   "puerto": "y",
+   "dir": "output",
+   "ancho": 12,
+   "descripcion": "línea del píxel",
+   "reposo": null
+  }
+ ]
+}

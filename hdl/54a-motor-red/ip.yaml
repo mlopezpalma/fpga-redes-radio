@@ -1,0 +1,76 @@
+# 54a-motor-red como IP: la tabla de descriptores y los sesgos se escriben por registros (CFG_DIR, CFG_DATO y el
+# pulso CFG.WE); la entrada y la clase van por AXI4-Stream; la memoria de pesos sale como conduits con el protocolo
+# de ráfagas del motor (petición válido/listo con dirección y longitud, y las palabras de vuelta sin contrapresión),
+# el de un AXI DataMover con un adaptador. herramientas/ip.py saca ip/.
+nombre: motor
+titulo: Motor de red densa programable
+descripcion: Motor de red densa con P = 8 MAC, descriptores por registros y pesos por ráfagas desde una memoria externa
+version: "1.0"
+nucleo:
+  modulo: motor
+  ficheros: [rtl/motor.v]
+  reloj: clk
+  reset: rst
+parametros:
+  P: {valor: 8, descripcion: MAC por ciclo}
+  LP: {valor: 3, descripcion: log2(P)}
+  WA: {valor: 32, descripcion: bits del acumulador y de los sesgos}
+  AA: {valor: 8, descripcion: dirección de activaciones}
+  AB: {valor: 6, descripcion: dirección de sesgos}
+  AD: {valor: 3, descripcion: log2 del número de descriptores}
+  AF: {valor: 6, descripcion: log2 de la profundidad de la FIFO de pesos}
+  T: {valor: 16, descripcion: longitud máxima de una ráfaga}
+  AM: {valor: 20, descripcion: dirección de la memoria de pesos}
+  NZ: {valor: 16, descripcion: logits como máximo}
+registros:
+  - {nombre: CFG_DIR, acceso: rw, puerto: cfg_dir, reset: 0, descripcion: "Dirección de configuración: bit 11 a 0, palabra de descriptor; a 1, sesgo"}
+  - {nombre: CFG_DATO, acceso: rw, puerto: cfg_dato, reset: 0, descripcion: "Dato de configuración"}
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: WE, acceso: pulso, puerto: cfg_we, descripcion: "Escribir 1 guarda CFG_DATO en CFG_DIR"}
+      - {nombre: IRQ_EN, acceso: rw, reset: 0, descripcion: "1 deja salir RES y DESB por irq"}
+  - nombre: ESTADO
+    descripcion: Estado; los w1c se borran escribiendo 1
+    campos:
+      - {nombre: RES, acceso: w1c, pone: val_sal, descripcion: "Ha salido la clase de una entrada"}
+      - {nombre: DESB, acceso: w1c, pone: "@c.desborde", descripcion: "Una clase no cabía en el FIFO de salida"}
+      - {nombre: LISTO, acceso: ro, puerto: listo, descripcion: "El motor espera una entrada"}
+flujos:
+  entrada:
+    # listo & ~cfg_we: en el ciclo de un CTRL.WE el núcleo vuelve a leer la red y no toma la palabra que entra
+    - {nombre: img, datos: ent_dato, valido: ent_val, listo: "listo & ~cfg_we"}
+  salida:
+    # tdata = {punt, clase}: la clase en los bits 3:0 y el logit con signo en los 35:4
+    - {nombre: c, datos: [clase, punt], valido: val_sal, fifo: 4}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.RES, ESTADO.DESB], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: mem_pide, puerto: mem_pide, descripcion: "petición de ráfaga (válido)"}
+  - {nombre: mem_dir, puerto: mem_dir, descripcion: "dirección de la ráfaga, en palabras de pesos"}
+  - {nombre: mem_lon, puerto: mem_lon, descripcion: "longitud de la ráfaga, en palabras"}
+  - {nombre: mem_acepta, puerto: mem_acepta, descripcion: "la memoria acepta la petición (listo)"}
+  - {nombre: mem_val, puerto: mem_val, descripcion: "llega una palabra de pesos, en orden y sin contrapresión"}
+  - {nombre: mem_dato, puerto: mem_dato, descripcion: "palabra de P pesos de 8 bits"}
+prueba:
+  # la memoria externa del banco contesta las ráfagas como la de tb/comun.py (latencia 5, acepta el 70 %)
+  memoria: {pide: mem_pide, dir: mem_dir, lon: mem_lon, acepta: mem_acepta, val: mem_val, dato: mem_dato,
+            contenido: "modelo.compila(__import__('redes').red_53a())['memoria']", latencia: 5, cada: 1, pacepta: 0.7}
+  flujo:
+    # la red de 53a: descriptores y sesgos por CFG_DIR, CFG_DATO y el pulso CTRL.WE; dos imágenes de MNIST.
+    # Un pulso por palabra: el que se perdía en Avalon era la primera palabra de la imagen, aceptada en el mismo
+    # ciclo que el último CTRL.WE (por eso el listo del flujo img lleva «& ~cfg_we»).
+    - nombre: red_53a
+      programa: |
+        import redes
+        resultado = [p for a, v in modelo.escrituras(modelo.compila(redes.red_53a())) for p in
+                     (["CFG_DIR", a], ["CFG_DATO", v], ["CTRL.WE", 1])]
+      entradas:
+        img: |
+          import redes
+          X, _ = redes.mnist("test")
+          clase, punt, _ = modelo.red(X[:2], redes.red_53a())
+          ref = [(int(p) & 0xFFFFFFFF) << 4 | int(k) for k, p in zip(clase, punt)]
+          resultado = [w for x in X[:2] for w in modelo.palabras_entrada(x)]
+      salidas: {c: ref}
+      ciclos: 30000

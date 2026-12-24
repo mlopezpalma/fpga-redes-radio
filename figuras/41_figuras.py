@@ -199,45 +199,12 @@ def ondas():
 
 @figura
 def bd():
+    """El diseño de bloques de kr260_bd.tcl desde lo que exporta Vivado: interfaces e interrupciones (los relojes y
+    resets, que van a todos los bloques, se omiten para que quepa), recursos tras el rutado y mapa de direcciones."""
+    from herramientas import bd_dibujo
     ev = json.loads((REPO / "evidencia" / "41b-kr260.json").read_text())
-    dirs = {n: (o, r) for n, o, r in ev["direcciones"]}
-
-    def dirs_de(clave):
-        return next((f"0x{int(o, 16):08X}, {int(r, 16) // 1024} KiB" for n, (o, r) in dirs.items()
-                     if clave in n), "")
-    bl = ev["bloques"]
-
-    def rec(nombre):
-        b = next((v for k, v in bl.items() if k == nombre), None)
-        return f"{b['lut']} LUT, {b['ff']} FF" if b else ""
-    fig, a = plt.subplots(figsize=(5.5, 2.9))
-    fs = 7
-    caja(a, 0.0, 0.4, 2.4, 2.9, "zynq_ultra_ps_e\n(ps)\n\n4 × Cortex-A53\n\nHPM0_FPD\n\n\n\nHP0_FPD",
-         gris="0.9", fs=fs)
-    caja(a, 2.85, 2.15, 2.25, 1.2, f"AXI\nInterconnect\n(ps_axi_periph)\n{rec('ps_axi_periph').replace(', ', ',' + chr(10))}", fs=fs)
-    caja(a, 2.85, 0.4, 2.25, 0.9, f"SmartConnect\n(axi_smc)\n{rec('axi_smc').replace(', ', ',' + chr(10))}", fs=fs)
-    caja(a, 5.6, 1.05, 2.4, 1.3, f"axi_dma (dma)\n{rec('dma').replace(', ', ',' + chr(10))}\n{dirs_de('dma').replace(', ', ',' + chr(10))}",
-         fs=fs)
-    caja(a, 9.0, 1.0, 2.5, 1.4,
-         f"estereo_axis\n(sad)\n{rec('sad').replace(', ', ',' + chr(10))}\n{dirs_de('sad').replace(', ', ',' + chr(10))}", gris="0.92", fs=fs)
-    flecha(a, 2.4, 2.85, 2.85, 2.85)
-    flecha(a, 5.1, 2.5, 6.5, 2.35)
-    a.text(5.4, 2.58, "S_AXI_LITE", fontsize=fs)
-    flecha(a, 5.1, 3.05, 9.85, 2.4)
-    a.text(8.2, 2.95, "s_axi", fontsize=fs)
-    flecha(a, 8.0, 1.95, 9.0, 1.95)
-    a.text(8.5, 2.0, "MM2S", ha="center", va="bottom", fontsize=fs)
-    flecha(a, 9.0, 1.5, 8.0, 1.5)
-    a.text(8.5, 1.45, "S2MM", ha="center", va="top", fontsize=fs)
-    flecha(a, 6.5, 1.05, 5.1, 0.85)
-    a.text(5.75, 0.8, "M_AXI_MM2S\ny M_AXI_S2MM", fontsize=fs, va="top")
-    flecha(a, 2.85, 0.85, 2.4, 0.85)
-    a.text(5.75, 0.15, "interrupciones mm2s y s2mm → xlconcat → pl_ps_irq0;\n"
-           "pl_clk0 y proc_sys_reset a todos los bloques", ha="center", va="top", fontsize=fs, color=G1)
-    a.set_xlim(-0.1, 11.6)
-    a.set_ylim(-0.45, 3.4)
-    a.axis("off")
-    guardar(fig, "bd", comas=False)
+    bd_dibujo.dibujar(bd_dibujo.cargar(REPO / "evidencia" / "bd" / "41b-kr260.json"), PNG / "41-bd.png",
+                      vista="datos", recursos=ev["bloques"], tabla=True)
 
 
 @figura

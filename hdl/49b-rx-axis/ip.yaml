@@ -1,0 +1,52 @@
+# 49b-rx-axis como IP: la ruta de recepción entre el bus LVDS del AD9361 (conduits) y el DMA. El núcleo ya da un
+# maestro AXI4-Stream ({Q, I} de 16 bits con tlast cada PAQ muestras); la IP le pone el esclavo AXI4-Lite y saca
+# el contador de desbordes. aclk es DATA_CLK, como en 49a. herramientas/ip.py saca ip/.
+nombre: rx_axis
+titulo: Ruta de recepción del AD9361 al DMA
+descripcion: Desentramado de 49a, dos CIC de 29a (R = 8, N = 4) y paquetes {Q, I} por AXI4-Stream hacia el DMA
+version: "1.0"
+nucleo:
+  modulo: rx_axis
+  ficheros: [rtl/rx_axis.v, ../49a-lvds-iq/rtl/lvds_iq.v, ../29a-cic/rtl/cic_dec.v]
+  reloj: clk
+  reset: rst
+parametros:
+  R: {valor: 8, descripcion: factor de diezmado del CIC}
+  N: {valor: 4, descripcion: etapas del CIC}
+  PAQ: {valor: 256, expone: true, descripcion: muestras por paquete (tlast)}
+registros:
+  - {nombre: FORMA, acceso: const, valor: PAQ, ancho: 16, descripcion: "Muestras por paquete (PAQ)"}
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: MODO2R, acceso: rw, puerto: modo2r, reset: 0, descripcion: "0: 1R1T; 1: 2R2T (se usa el canal 1)"}
+  - nombre: ESTADO
+    descripcion: Estado
+    campos:
+      - {nombre: ENG, acceso: ro, puerto: eng, descripcion: "Enganchado a la trama"}
+  - {nombre: DESBORDE, acceso: ro, puerto: desborde, descripcion: "Muestras perdidas porque el DMA no estaba listo"}
+flujos:
+  salida:
+    - {nombre: iq, datos: m_axis_tdata, valido: m_axis_tvalid, listo: m_axis_tready, ultimo: m_axis_tlast}
+conduits:
+  - {nombre: d_r, puerto: d_r, descripcion: "palabra de 6 bits del flanco de subida (IDDR)"}
+  - {nombre: d_f, puerto: d_f, descripcion: "palabra de 6 bits del flanco de bajada (IDDR)"}
+  - {nombre: fr_r, puerto: fr_r, descripcion: "RX_FRAME en el flanco de subida"}
+  - {nombre: fr_f, puerto: fr_f, descripcion: "RX_FRAME en el flanco de bajada"}
+prueba:
+  flujo:
+    # el bus ciclo a ciclo por los conduits; la referencia es modelo.palabras (49a + dos CIC de 29a). Una palabra
+    # sale cada 2R ciclos y espera a tready hasta la siguiente, así que la contrapresión al azar del banco no pierde ninguna
+    - nombre: tono
+      conduits:
+        d_r: |
+          import math
+          ms = [(round(1500 * math.cos(2 * math.pi * n / 64)), round(1500 * math.sin(2 * math.pi * n / 64)), 0, 0)
+                for n in range(8 * 40)]
+          e = modelo.LVDS.bus(ms, 0, desfase=1, relleno=4) + [(0, 0, 0, 0)] * 16
+          ref = modelo.palabras(e)
+          resultado = [x[0] for x in e]
+        d_f: "[x[1] for x in e]"
+        fr_r: "[x[2] for x in e]"
+        fr_f: "[x[3] for x in e]"
+      salidas: {iq: ref}

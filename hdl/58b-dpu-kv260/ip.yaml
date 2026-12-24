@@ -1,0 +1,27 @@
+# 58b-dpu-kv260 como IP compuesta: la DPUCZDX8G de AMD (B4096, la configuración de vivado/kv260_dpu_bd.tcl) como un
+# bloque con sus interfaces y sus tres relojes. La IP de la DPU tiene la licencia de AMD y no va al repositorio: su
+# ruta llega por la variable DPU_IP (como en vivado/construir.py), y lo que empaqueta herramientas/ip_vivado.py queda
+# en .construccion/. En el diseño de prueba de la KV260, los relojes de 300 y 600 MHz salen de un Clocking Wizard y
+# los tres maestros van a HP0, HP1 y HPC0 del PS, como en kv260_dpu_bd.tcl.
+nombre: dpu
+titulo: DPUCZDX8G B4096 como bloque
+descripcion: La DPU de AMD con sus registros, sus tres maestros AXI4 y sus tres relojes, empaquetada como un bloque
+version: "1.0"
+compuesta:
+  celdas:
+    - nombre: dpu
+      vlnv: "xilinx.com:ip:dpuczdx8g:4.1"
+      repositorio: "$DPU_IP"
+      config: {VER_DPU_NUM: 1, ARCH: 4096, ARCH_IMG_BKGRP: 2, LOAD_AUGM: 1, CONV_RELU_ADDON: 3, ALU_PARALLEL_USER: 4,
+               ALU_LEAKYRELU: 0, SFM_ENA: 0, S_AXI_CLK_INDEPENDENT: 1, CLK_GATING_ENA: 0, CONV_DSP_CASC_MAX: 4,
+               CONV_DSP_ACCU_ENA: 1, URAM_N_USER: 48, TIMESTAMP_ENA: 1, SAVE_ARGMAX_ENA: 0}
+      interrupciones: [dpu0_interrupt]
+  s_axi: dpu/S_AXI
+  aclk: dpu/s_axi_aclk
+  aresetn: dpu/s_axi_aresetn
+  relojes:
+    - {nombre: aclk_dpu, mhz: 300, hz: 299997000, fuente: mmcm, pines: [dpu/m_axi_dpu_aclk], reset: [dpu/m_axi_dpu_aresetn],
+       interfaces: [dpu_DPU0_M_AXI_DATA0, dpu_DPU0_M_AXI_DATA1, dpu_DPU0_M_AXI_INSTR]}
+    - {nombre: aclk_dsp, mhz: 600, hz: 599994000, fuente: mmcm, pines: [dpu/dpu_2x_clk], reset: [dpu/dpu_2x_resetn]}
+  maestros_ps: {dpu_DPU0_M_AXI_DATA0: S_AXI_HP0_FPD, dpu_DPU0_M_AXI_DATA1: S_AXI_HP1_FPD,
+                dpu_DPU0_M_AXI_INSTR: S_AXI_HPC0_FPD}

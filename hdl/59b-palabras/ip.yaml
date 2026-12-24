@@ -1,0 +1,62 @@
+# 59b-palabras como IP: la red densa de 53a (su rtl/mlp.v, sin copiarlo) con N0 = 384 y N2 = 6 y pesos propios.
+# El espectrograma de 59a (24 tramas × 16 bandas) entra en 48 palabras de 64 bits; sale la palabra clave.
+nombre: palabras
+titulo: Palabras clave con la red densa de 53a
+descripcion: Red densa 384-32-6 sobre el espectrograma mel de 59a; espectrograma y clase por AXI4-Stream
+version: "1.0"
+nucleo:
+  modulo: mlp
+  ficheros: [../53a-mlp-mnist/rtl/mlp.v]
+  datos: [rtl/w1.hex, rtl/w2.hex, rtl/b1.hex, rtl/b2.hex, rtl/red.vh]
+  reloj: clk
+  reset: rst
+parametros:
+  N0: {valor: 384, descripcion: entradas (24 tramas de 16 bandas)}
+  N1: {valor: 32, descripcion: neuronas ocultas}
+  N2: {valor: 6, descripcion: clases}
+  P: {valor: 8, descripcion: MAC por ciclo}
+  WA: {valor: 32, descripcion: bits del acumulador y de los sesgos}
+registros:
+  - nombre: FORMA
+    descripcion: Forma de la red
+    campos:
+      - {nombre: N0, acceso: const, valor: N0, ancho: 16, descripcion: "Entradas (N0)"}
+      - {nombre: N1, acceso: const, valor: N1, ancho: 8, descripcion: "Neuronas ocultas (N1)"}
+      - {nombre: N2, acceso: const, valor: N2, ancho: 8, descripcion: "Clases (N2)"}
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: IRQ_EN, acceso: rw, reset: 0, descripcion: "1 deja salir RES y DESB por irq"}
+  - nombre: ESTADO
+    descripcion: Estado; los w1c se borran escribiendo 1
+    campos:
+      - {nombre: RES, acceso: w1c, pone: val_sal, descripcion: "Ha salido la clase de un espectrograma"}
+      - {nombre: DESB, acceso: w1c, pone: "@c.desborde", descripcion: "Una clase no cabía en el FIFO de salida"}
+      - {nombre: LISTO, acceso: ro, puerto: listo, descripcion: "La red espera un espectrograma"}
+  - {nombre: OCUPACION, acceso: ro, puerto: "@c.ocupacion", descripcion: "Resultados en el FIFO de salida"}
+flujos:
+  entrada:
+    - {nombre: esp, datos: ent_dato, valido: ent_val, listo: listo}
+  salida:
+    # tdata = {punt, clase}: la clase en los bits 3:0 y el logit con signo en los 35:4
+    - {nombre: c, datos: [clase, punt], valido: val_sal, fifo: 4}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.RES, ESTADO.DESB], habilita: CTRL.IRQ_EN}
+prueba:
+  flujo:
+    - nombre: prueba
+      entradas:
+        esp: |
+          import numpy as np
+          X = np.load(str(__import__("pathlib").Path(modelo.__file__).parent / "tb" / "prueba.npz"))["X"][::30]
+          resultado = [p for x in X for p in modelo.palabras(x)]
+      salidas:
+        c: |
+          import numpy as np
+          X = np.load(str(__import__("pathlib").Path(modelo.__file__).parent / "tb" / "prueba.npz"))["X"][::30]
+          clase, punt, _, _ = modelo.inferencia(X)
+          resultado = [(int(p) & 0xFFFFFFFF) << 4 | int(k) for k, p in zip(clase, punt)]
+  interrupcion:
+    - nombre: irq
+      provoca: {flujo: {esp: "modelo.palabras([100] * 384)"}}
+      ciclos: 3000

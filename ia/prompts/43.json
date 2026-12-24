@@ -3,6 +3,37 @@
   "capitulo": 43,
   "id": "43b-cordic",
   "prompt": "Escribe en Verilog-2005 sintetizable el módulo cordic #(W=16, ITER=16, G=4) con los puertos de hdl/43b-cordic/rtl/cordic.v: CORDIC en modo rotación, segmentado, una etapa por iteración; x e y con signo de W bits, z ángulo binario de W bits (2^W = una vuelta); prerrotación de π si |z| ≥ π/2; por dentro, 2 bits de crecimiento y G de guarda, y redondeo al quitarlos; atan(2^-i) con la función atan32(i) de cordic_atan.vh; reset síncrono rst que solo borra la validez; latencia ITER+2 de val_ent a val_sal. Debe pasar tb/test_cordic.py, que compara cada salida bit a bit con modelo.py (adjuntos).",
-  "banco": "hdl/43b-cordic"
+  "banco": "hdl/43b-cordic",
+  "tipo": "nucleo"
+ },
+ {
+  "capitulo": 43,
+  "id": "43a-ip",
+  "tipo": "ip",
+  "prompt": "Escribe el ip.yaml (formato en la cabecera de herramientas/ip.py) que convierte en IP el núcleo nco de hdl/43a-nco sin tocar su RTL. Núcleo: clk; rst síncrono activo alto; parámetros N = 32, P = 12, A = 16; entrada fcw[31:0]; salidas seno[15:0] y coseno[15:0] con signo, una por ciclo, sin valid, 4 ciclos después de la fase; lee rtl/tabla_cuarto.hex con $readmemh. Pide: un registro CTRL con EN (rw) que tenga el núcleo en reset mientras valga 0 (habilita), un registro FCW (rw) ligado a fcw, y seno y coseno como conduits. En prueba, dos casos de conduit (FCW 0x01234567 y 0x3F000001, 600 ciclos desde que EN pasa a 1) contra modelo.nco, con las muestras de fase cero que salen mientras el núcleo está en reset al principio. Juez: herramientas/ip.py hdl/43a-nco --banco en AXI, Avalon y Wishbone.",
+  "banco": "hdl/43a-nco",
+  "juez": "ip"
+ },
+ {
+  "capitulo": 43,
+  "id": "43a-bd",
+  "tipo": "integracion",
+  "prompt": "Escribe el Tcl para Vivado 2024.2 que crea el diseño de bloques de la Kria KV260 (parte xck26-sfvc784-2LV-c, placa xilinx.com:kv260_som:part0:1.4) con la IP libro-fpga:libro:nco_axi:1.0, cuyo repositorio se pasa como primer argumento: el PS zynq_ultra_ps_e con el preset de la placa, M_AXI_HPM0_FPD de 32 bits y pl_clk0 a 100 MHz; un AXI SmartConnect y un Processor System Reset por apply_bd_automation; un xlslice que tome los bits 15:8 del conduit seno y los saque a un puerto externo dac[7:0]; coseno a un puerto externo de 16 bits; assign_bd_address y validate_bd_design sin errores. Empieza con set_param general.maxThreads 4. Juez: Vivado en modo batch (como herramientas/ip_vivado.py): el diseño debe validar y la IP debe quedar en el mapa de M_AXI_HPM0_FPD.",
+  "banco": "hdl/43a-nco",
+  "juez": "vivado"
+ },
+ {
+  "capitulo": 43,
+  "id": "43-e9-nco-fase",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 el módulo nco_fase #(N=32, P=12, A=16): el NCO de 43a (acumulador de fase, tabla de un cuarto de onda de rtl/tabla_cuarto.hex con muestra en medio, lectura síncrona y signo) con una entrada desfase[P-1:0] (2^P = una vuelta) que se suma a la fase truncada, sin cambiar la latencia de 4 ciclos. Puertos: clk, rst (síncrono, alto; fase a 0), fcw[N-1:0], desfase[P-1:0]; seno y coseno con signo de A bits. Juez: el banco de soluciones/43-e9-nco-fase, que compara bit a bit con su modelo varios desfases y FCW aleatorios, y que con desfase 2^(P-2) el seno es el coseno sin desfase.",
+  "banco": "soluciones/43-e9-nco-fase"
+ },
+ {
+  "capitulo": 43,
+  "id": "43-e10-cordic-vector",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 el módulo cordic_vector #(W=16, ITER=16, G=4): CORDIC segmentado en modo vectorización, una etapa por iteración, que lleva (x, y) al eje x y acumula el ángulo. Puertos: clk, rst (síncrono, solo borra la validez), val_ent, x_ent y y_ent con signo de W bits; val_sal, x_sal con signo de W+2 bits (el módulo por la ganancia K ≈ 1,6468) y z_sal de W bits (la fase como ángulo binario, 2^W = una vuelta). Prerrotación de π si x < 0; la decisión de cada etapa por el signo de y; 2 bits de crecimiento y G de guarda, con redondeo; atan(2^-i) con atan32(i) de cordic_atan.vh. Juez: el banco de soluciones/43-e10-cordic-vector, con 3000 vectores aleatorios contra el modelo bit a bit y contra atan2 a menos de 3 LSB.",
+  "banco": "soluciones/43-e10-cordic-vector"
  }
 ]

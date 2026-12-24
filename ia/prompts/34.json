@@ -3,6 +3,37 @@
   "capitulo": 34,
   "id": "34c-crc",
   "prompt": "Escribe en Verilog-2005 sintetizable el módulo crc_paralelo con los parámetros y puertos de hdl/34c-crc/rtl/crc.v: CRC de W bits con polinomio POLY, INIT, XOROUT, D bits de mensaje por ciclo y REFLEJADO (1: el bit 0 de cada palabra entra primero y el registro desplaza a la derecha con POLY reflejado). inicio carga INIT en el mismo ciclo que la primera palabra; crc = estado ^ XOROUT; residuo_ok = (estado == RESIDUO). Reset síncrono rst a INIT. Sin tablas: una función con D pasos del LFSR. Debe pasar tb/test_crc.py, que compara con modelo.py y con zlib.crc32.",
-  "banco": "hdl/34c-crc"
+  "banco": "hdl/34c-crc",
+  "tipo": "nucleo"
+ },
+ {
+  "capitulo": 34,
+  "id": "34b-ip",
+  "tipo": "ip",
+  "prompt": "Escribe el ip.yaml (formato en la cabecera de herramientas/ip.py) que convierte en IP el maestro spi de hdl/34b-spi sin tocar su RTL. Núcleo: clk; rst síncrono alto; inicio (con listo: empieza una palabra), tx_dato[7:0], ultimo (cs_n sube al acabar esa palabra), cpol, cpha, div[7:0] (medio periodo de SCK en ciclos, ≥ 1); salidas listo, rx_dato[7:0], rx_val (un ciclo por palabra recibida), sck, mosi, cs_n; entrada miso. Pide: MODO con CPHA y CPOL, DIV (reset 50), ESTADO con LISTO y la ocupación del FIFO de recepción; flujo de entrada tx (tvalid = inicio, tready = listo, tlast = ultimo); flujo de salida rx con FIFO de 16 y crédito sobre tx (un byte recibido por cada enviado); sck, mosi, miso y cs_n como conduits. En prueba, con miso unido a mosi, los modos 0 y 3: lo recibido es lo enviado. Juez: herramientas/ip.py hdl/34b-spi --banco, que prueba la IP por AXI4-Lite + AXI4-Stream, Avalon y Wishbone.",
+  "banco": "hdl/34b-spi",
+  "juez": "ip"
+ },
+ {
+  "capitulo": 34,
+  "id": "34a-driver",
+  "tipo": "integracion",
+  "prompt": "Escribe en C el manejo de la IP uart_axi de 34a desde el PS, sin DMA: la IP tiene un flujo de entrada tx y uno de salida rx por AXI4-Stream (los mueve un AXI4-Stream FIFO, axi_fifo_mm_s, cuya dirección se da aparte y que aquí no se programa) y registros CTRL.IRQ_EN, ESTADO (RX, ERR y DESB, w1c; TX_LISTO) y OCUP_RX. Escribe uart_inicia(base) (comprueba el ID, borra ESTADO y pone IRQ_EN a 1), uart_irq(base) que devuelve un código con lo que había en ESTADO (1 byte, 2 error de parada, 4 desborde) y lo borra, y uart_pendientes(base), que da OCUP_RX. Solo C99 y la cabecera generada (sw/uart.h, con sus desplazamientos, máscaras y funciones uart_pon_<reg>_<campo>(), uart_<reg>_<campo>() y uart_borra_<reg>_<campo>() sobre una base uintptr_t); la base llega como argumento. Juez: gcc -std=c99 -Wall -Werror -c contra hdl/34a-uart/ip/sw/uart.h, sin avisos.",
+  "banco": "hdl/34a-uart",
+  "juez": "gcc"
+ },
+ {
+  "capitulo": 34,
+  "id": "34-e9-crc-32bits",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 el módulo crc32_d32 que instancie crc_paralelo de 34c (W = 32, D = 32, POLY = 0x04C11DB7, INIT = XOROUT = 0xFFFFFFFF, REFLEJADO = 1, RESIDUO = 0xDEBB20E3) para el CRC-32 de Ethernet con 32 bits por ciclo, ordenando los bytes en dato para que el resultado coincida con zlib.crc32 (el primer byte del mensaje en los bits 7:0). Puertos: clk, rst, inicio, dato[31:0], dato_val, crc[31:0], residuo_ok. El banco prueba 50 mensajes al azar y su residuo. Juez: el banco de soluciones/34-e9-crc-32bits.",
+  "banco": "soluciones/34-e9-crc-32bits"
+ },
+ {
+  "capitulo": 34,
+  "id": "34-e10-uart-paridad",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 el módulo uart_par #(F_CLK=27_000_000, BAUD=115_200, OS=16, ACC=16): la UART de 34a en 8E1 (paridad par tras los 8 bits de datos), con el mismo tick fraccionario y sobremuestreo x16. Puertos: clk, rst, tx_dato[7:0], tx_val, tx_listo, txd (reposo a 1), rxd, rx_dato[7:0], rx_val (un ciclo, byte bueno), rx_err (un ciclo, parada a 0) y rx_err_par (un ciclo, paridad mal; el byte se descarta y no da rx_val). El banco envía bytes al azar, un tercio con la paridad invertida, y comprueba que el aviso llega en esos y solo en esos. Juez: el banco de soluciones/34-e10-uart-paridad.",
+  "banco": "soluciones/34-e10-uart-paridad"
  }
 ]

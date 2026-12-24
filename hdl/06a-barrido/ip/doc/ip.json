@@ -1,0 +1,252 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "06a-barrido",
+ "nombre": "barrido",
+ "titulo": "Barrido de LED con pausa",
+ "version": "1.0",
+ "id": "0x06A00100",
+ "vlnv": "libro-fpga:libro:barrido_axi:1.0",
+ "nucleo": "barrido",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {
+  "N_LED": {
+   "valor": 6,
+   "expone": false,
+   "descripcion": "LED de la placa"
+  },
+  "DIV": {
+   "valor": 2700000,
+   "expone": true,
+   "descripcion": "ciclos de reloj por paso del barrido"
+  },
+  "M": {
+   "valor": 20,
+   "expone": true,
+   "descripcion": "bits del antirrebote (2^M ciclos quieto)"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "barrido_axi",
+  "avalon": "barrido_avalon",
+  "wb": "barrido_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "boton",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "botón de pausa (1 = pulsado; asíncrono)"
+   },
+   {
+    "nombre": "led",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 6,
+    "descripcion": "los N_LED LED (1 = encendido)"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "coe_boton",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "botón de pausa (1 = pulsado; asíncrono)"
+   },
+   {
+    "nombre": "coe_led",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 6,
+    "descripcion": "los N_LED LED (1 = encendido)"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "boton",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "botón de pausa (1 = pulsado; asíncrono)"
+   },
+   {
+    "nombre": "led",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 6,
+    "descripcion": "los N_LED LED (1 = encendido)"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 06A, versión 1.0",
+   "reset": 111149312,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 111149312,
+     "descripcion": "Identificador: 06A, versión 1.0",
+     "reloj": null,
+     "liga": "111149312",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 4,
+   "descripcion": "Control",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "EN",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 barre; 0 tiene el núcleo en reset",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 8,
+   "descripcion": "Estado",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "LED",
+     "lsb": 0,
+     "msb": 5,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "LED encendidos ahora",
+     "reloj": null,
+     "liga": "led",
+     "expr": null
+    },
+    {
+     "nombre": "PAUSA",
+     "lsb": 8,
+     "msb": 8,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "1 si el barrido está en pausa",
+     "reloj": null,
+     "liga": "pausa",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": "CTRL.EN",
+ "interrupciones": [],
+ "flujos": {
+  "entrada": [],
+  "salida": []
+ },
+ "conduits": [
+  {
+   "nombre": "boton",
+   "puerto": "boton",
+   "dir": "input",
+   "ancho": 1,
+   "descripcion": "botón de pausa (1 = pulsado; asíncrono)",
+   "reposo": 0
+  },
+  {
+   "nombre": "led",
+   "puerto": "led",
+   "dir": "output",
+   "ancho": 6,
+   "descripcion": "los N_LED LED (1 = encendido)",
+   "reposo": null
+  }
+ ]
+}

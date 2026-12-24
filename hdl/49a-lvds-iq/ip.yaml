@@ -1,0 +1,62 @@
+# 49a-lvds-iq como IP: las palabras del bus LVDS del AD9361, ya pasadas por los IDDR, entran como conduits (son
+# patillas, no se pueden frenar) y cada muestra sale por AXI4-Stream con los cuatro canales. aclk es DATA_CLK:
+# el SmartConnect y un AXI4-Stream Clock Converter cruzan al reloj del PS. herramientas/ip.py saca ip/.
+nombre: lvds_iq
+titulo: Desentramado LVDS del AD9361
+descripcion: Desentramado del bus LVDS de recepción del AD9361 en 1R1T y 2R2T; muestras IQ por AXI4-Stream
+version: "1.0"
+nucleo:
+  modulo: lvds_iq
+  ficheros: [rtl/lvds_iq.v]
+  reloj: clk
+  reset: rst
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: MODO2R, acceso: rw, puerto: modo2r, reset: 0, descripcion: "0: 1R1T (un canal); 1: 2R2T (dos canales)"}
+      - {nombre: IRQ_EN, acceso: rw, reset: 0, descripcion: "1 deja salir ERR y DESB por irq"}
+  - nombre: ESTADO
+    descripcion: Estado; los w1c se borran escribiendo 1
+    campos:
+      - {nombre: ENG, acceso: ro, puerto: eng, descripcion: "Enganchado a la trama"}
+      - {nombre: ERR, acceso: w1c, pone: err, descripcion: "Una trama fuera de su sitio estando enganchado"}
+      - {nombre: DESB, acceso: w1c, pone: "@iq.desborde", descripcion: "Una muestra no cabía en el FIFO de salida"}
+  - {nombre: OCUPACION, acceso: ro, puerto: "@iq.ocupacion", descripcion: "Muestras en el FIFO de salida"}
+flujos:
+  salida:
+    # tdata = {q1, i1, q0, i0}: i0 en los bits 11:0, q0 en los 23:12, i1 en los 35:24 y q1 en los 47:36
+    - {nombre: iq, datos: [i0, q0, i1, q1], valido: val, fifo: 16}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.ERR, ESTADO.DESB], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: d_r, puerto: d_r, descripcion: "palabra de 6 bits del flanco de subida (IDDR)"}
+  - {nombre: d_f, puerto: d_f, descripcion: "palabra de 6 bits del flanco de bajada (IDDR)"}
+  - {nombre: fr_r, puerto: fr_r, descripcion: "RX_FRAME en el flanco de subida"}
+  - {nombre: fr_f, puerto: fr_f, descripcion: "RX_FRAME en el flanco de bajada"}
+prueba:
+  flujo:
+    # el bus ciclo a ciclo por los conduits (modelo.bus); la referencia es modelo.simula, muestra a muestra
+    - nombre: un_canal
+      conduits:
+        d_r: |
+          e = modelo.bus(modelo.muestras_al_azar(60, semilla=440), 0, desfase=1, relleno=4) + [(0, 0, 0, 0)] * 8
+          ref = [(s[0] & 0xFFF) | (s[1] & 0xFFF) << 12 | (s[2] & 0xFFF) << 24 | (s[3] & 0xFFF) << 36
+                 for s in modelo.simula(e, 0) if s[4]]
+          resultado = [x[0] for x in e]
+        d_f: "[x[1] for x in e]"
+        fr_r: "[x[2] for x in e]"
+        fr_f: "[x[3] for x in e]"
+      salidas: {iq: ref}
+    - nombre: dos_canales
+      programa: {CTRL.MODO2R: 1}
+      conduits:
+        d_r: |
+          e = modelo.bus(modelo.muestras_al_azar(60, semilla=443), 1, desfase=0, relleno=4) + [(0, 0, 0, 0)] * 8
+          ref = [(s[0] & 0xFFF) | (s[1] & 0xFFF) << 12 | (s[2] & 0xFFF) << 24 | (s[3] & 0xFFF) << 36
+                 for s in modelo.simula(e, 1) if s[4]]
+          resultado = [x[0] for x in e]
+        d_f: "[x[1] for x in e]"
+        fr_r: "[x[2] for x in e]"
+        fr_f: "[x[3] for x in e]"
+      salidas: {iq: ref}

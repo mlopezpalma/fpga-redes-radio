@@ -1,0 +1,339 @@
+{
+ "formato": "bd-libro-1",
+ "diseno": "21-sistemas",
+ "vivado": "",
+ "parte": "",
+ "paso": "",
+ "nota": "escrito a mano: los nombres de bloque son los de IP Integrator, Platform Designer y LiteX",
+ "validado": false,
+ "raices": [
+  "ps",
+  "hps_0",
+  "cpu"
+ ],
+ "celdas": [
+  {
+   "nombre": "ps",
+   "vlnv": "xilinx.com:ip:zynq_ultra_ps_e:3.5",
+   "tipo": "ip",
+   "parametros": {},
+   "pines": [
+    {
+     "nombre": "pl_ps_irq0",
+     "dir": "I",
+     "tipo": "intr",
+     "ancho": 1,
+     "freq_hz": "",
+     "polaridad": ""
+    }
+   ],
+   "interfaces": [
+    {
+     "nombre": "M_AXI_HPM0_FPD",
+     "modo": "Master",
+     "vlnv": "aximm",
+     "protocolo": "",
+     "ancho_datos": "",
+     "freq_hz": ""
+    }
+   ]
+  },
+  {
+   "nombre": "axi_smc",
+   "vlnv": "xilinx.com:ip:smartconnect:1.0",
+   "tipo": "ip",
+   "parametros": {},
+   "pines": [],
+   "interfaces": [
+    {
+     "nombre": "S00_AXI",
+     "modo": "Slave",
+     "vlnv": "aximm",
+     "protocolo": "",
+     "ancho_datos": "",
+     "freq_hz": ""
+    },
+    {
+     "nombre": "M00_AXI",
+     "modo": "Master",
+     "vlnv": "aximm",
+     "protocolo": "",
+     "ancho_datos": "",
+     "freq_hz": ""
+    }
+   ]
+  },
+  {
+   "nombre": "pwm",
+   "vlnv": "libro-fpga:libro:pwm_axil:1.0",
+   "tipo": "ip",
+   "parametros": {},
+   "pines": [
+    {
+     "nombre": "irq",
+     "dir": "O",
+     "tipo": "intr",
+     "ancho": 1,
+     "freq_hz": "",
+     "polaridad": ""
+    }
+   ],
+   "interfaces": [
+    {
+     "nombre": "s_axi",
+     "modo": "Slave",
+     "vlnv": "aximm",
+     "protocolo": "",
+     "ancho_datos": "",
+     "freq_hz": ""
+    }
+   ]
+  },
+  {
+   "nombre": "hps_0",
+   "vlnv": "altera_hps",
+   "tipo": "ip",
+   "parametros": {},
+   "pines": [
+    {
+     "nombre": "f2h_irq0",
+     "dir": "I",
+     "tipo": "intr",
+     "ancho": 1,
+     "freq_hz": "",
+     "polaridad": ""
+    }
+   ],
+   "interfaces": [
+    {
+     "nombre": "h2f_lw_axi_master",
+     "modo": "Master",
+     "vlnv": "aximm",
+     "protocolo": "",
+     "ancho_datos": "",
+     "freq_hz": ""
+    }
+   ],
+   "fabricante": true
+  },
+  {
+   "nombre": "mm_interconnect_0",
+   "vlnv": "Platform Designer",
+   "tipo": "ip",
+   "parametros": {},
+   "pines": [],
+   "interfaces": [
+    {
+     "nombre": "hps_0_h2f_lw",
+     "modo": "Slave",
+     "vlnv": "aximm",
+     "protocolo": "",
+     "ancho_datos": "",
+     "freq_hz": ""
+    },
+    {
+     "nombre": "pwm_0_s_axi",
+     "modo": "Master",
+     "vlnv": "aximm",
+     "protocolo": "",
+     "ancho_datos": "",
+     "freq_hz": ""
+    }
+   ],
+   "fabricante": true
+  },
+  {
+   "nombre": "pwm_0",
+   "vlnv": "pwm_axil_hw.tcl",
+   "tipo": "ip",
+   "parametros": {},
+   "pines": [
+    {
+     "nombre": "irq",
+     "dir": "O",
+     "tipo": "intr",
+     "ancho": 1,
+     "freq_hz": "",
+     "polaridad": ""
+    }
+   ],
+   "interfaces": [
+    {
+     "nombre": "s_axi",
+     "modo": "Slave",
+     "vlnv": "aximm",
+     "protocolo": "",
+     "ancho_datos": "",
+     "freq_hz": ""
+    }
+   ]
+  },
+  {
+   "nombre": "cpu",
+   "vlnv": "VexRiscv · LiteX",
+   "tipo": "ip",
+   "parametros": {},
+   "pines": [
+    {
+     "nombre": "interrupt",
+     "dir": "I",
+     "tipo": "intr",
+     "ancho": 1,
+     "freq_hz": "",
+     "polaridad": ""
+    }
+   ],
+   "interfaces": [
+    {
+     "nombre": "dbus",
+     "modo": "Master",
+     "vlnv": "wishbone",
+     "protocolo": "",
+     "ancho_datos": "",
+     "freq_hz": ""
+    }
+   ],
+   "fabricante": true
+  },
+  {
+   "nombre": "wb2axil",
+   "vlnv": "Wishbone2AXILite",
+   "tipo": "ip",
+   "parametros": {},
+   "pines": [],
+   "interfaces": [
+    {
+     "nombre": "wishbone",
+     "modo": "Slave",
+     "vlnv": "wishbone",
+     "protocolo": "",
+     "ancho_datos": "",
+     "freq_hz": ""
+    },
+    {
+     "nombre": "axi_lite",
+     "modo": "Master",
+     "vlnv": "aximm",
+     "protocolo": "",
+     "ancho_datos": "",
+     "freq_hz": ""
+    }
+   ],
+   "fabricante": true
+  },
+  {
+   "nombre": "pwm_axil",
+   "vlnv": "Instance de LiteX",
+   "tipo": "ip",
+   "parametros": {},
+   "pines": [
+    {
+     "nombre": "irq",
+     "dir": "O",
+     "tipo": "intr",
+     "ancho": 1,
+     "freq_hz": "",
+     "polaridad": ""
+    }
+   ],
+   "interfaces": [
+    {
+     "nombre": "s_axi",
+     "modo": "Slave",
+     "vlnv": "aximm",
+     "protocolo": "",
+     "ancho_datos": "",
+     "freq_hz": ""
+    }
+   ]
+  }
+ ],
+ "puertos": [],
+ "puertos_intf": [],
+ "redes_intf": [
+  {
+   "nombre": "a",
+   "extremos": [
+    "ps/M_AXI_HPM0_FPD",
+    "axi_smc/S00_AXI"
+   ]
+  },
+  {
+   "nombre": "b",
+   "extremos": [
+    "axi_smc/M00_AXI",
+    "pwm/s_axi"
+   ]
+  },
+  {
+   "nombre": "c",
+   "extremos": [
+    "hps_0/h2f_lw_axi_master",
+    "mm_interconnect_0/hps_0_h2f_lw"
+   ]
+  },
+  {
+   "nombre": "d",
+   "extremos": [
+    "mm_interconnect_0/pwm_0_s_axi",
+    "pwm_0/s_axi"
+   ]
+  },
+  {
+   "nombre": "e",
+   "extremos": [
+    "cpu/dbus",
+    "wb2axil/wishbone"
+   ]
+  },
+  {
+   "nombre": "f",
+   "extremos": [
+    "wb2axil/axi_lite",
+    "pwm_axil/s_axi"
+   ]
+  }
+ ],
+ "redes": [
+  {
+   "nombre": "g",
+   "extremos": [
+    "pwm/irq",
+    "ps/pl_ps_irq0"
+   ]
+  },
+  {
+   "nombre": "h",
+   "extremos": [
+    "pwm_0/irq",
+    "hps_0/f2h_irq0"
+   ]
+  },
+  {
+   "nombre": "i",
+   "extremos": [
+    "pwm_axil/irq",
+    "cpu/interrupt"
+   ]
+  }
+ ],
+ "direcciones": [
+  {
+   "maestro": "ps/Data",
+   "esclavo": "pwm/s_axi/reg0",
+   "segmento": "SEG_pwm_reg0",
+   "desplazamiento": "0xA0000000",
+   "rango": "0x1000",
+   "excluido": false
+  },
+  {
+   "maestro": "cpu (LiteX)",
+   "esclavo": "pwm (SoCRegion)",
+   "segmento": "pwm",
+   "desplazamiento": "0x90000000",
+   "rango": "0x1000",
+   "excluido": false
+  }
+ ],
+ "titulo_tabla": "Direcciones del IP en cada sistema"
+}

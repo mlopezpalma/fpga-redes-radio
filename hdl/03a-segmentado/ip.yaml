@@ -1,0 +1,48 @@
+# 03a-segmentado como IP: flujo de x a y, coeficientes por registros. herramientas/ip.py saca ip/.
+nombre: horner
+titulo: Polinomio de grado 4 por Horner (4 segmentos)
+descripcion: "y = (((c4·x + c3)·x + c2)·x + c1)·x + c0 en Q1.15 con 4 segmentos de lógica; latencia de 5 ciclos"
+version: "1.0"
+nucleo:
+  modulo: horner
+  ficheros: [rtl/horner.v]
+  reloj: clk
+  reset: rst
+parametros:
+  W: {valor: 16, descripcion: bits de x, de los coeficientes y de y}
+  F: {valor: 15, descripcion: bits fraccionarios}
+  ETAPAS: {valor: 4, descripcion: segmentos de lógica (1, 2 o 4)}
+registros:
+  - nombre: FORMA
+    descripcion: Forma del núcleo
+    campos:
+      - {nombre: ETAPAS, acceso: const, valor: ETAPAS, ancho: 4, descripcion: "Segmentos de lógica entre registros"}
+      - {nombre: F, acceso: const, valor: F, ancho: 5, descripcion: "Bits fraccionarios de x, c e y"}
+  - {nombre: C0, acceso: rw, puerto: c0, reset: 0, descripcion: "Coeficiente c0 (Q1.15)"}
+  - {nombre: C1, acceso: rw, puerto: c1, reset: 0, descripcion: "Coeficiente c1 (Q1.15)"}
+  - {nombre: C2, acceso: rw, puerto: c2, reset: 0, descripcion: "Coeficiente c2 (Q1.15)"}
+  - {nombre: C3, acceso: rw, puerto: c3, reset: 0, descripcion: "Coeficiente c3 (Q1.15)"}
+  - {nombre: C4, acceso: rw, puerto: c4, reset: 0, descripcion: "Coeficiente c4 (Q1.15)"}
+  - nombre: ESTADO
+    descripcion: Estado del flujo de salida
+    campos:
+      - {nombre: OCUPACION, acceso: ro, puerto: "@y.ocupacion", descripcion: "Muestras en el FIFO de salida"}
+flujos:
+  entrada:
+    - {nombre: x, datos: x, valido: val_ent, signo: true}
+  salida:
+    - {nombre: y, datos: y, valido: val_sal, fifo: 16, credito: x, signo: true}
+prueba:
+  flujo:
+    - nombre: coseno
+      programa: {C0.VALOR: 16384, C1.VALOR: 0, C2.VALOR: -20213, C3.VALOR: 0, C4.VALOR: 4156}
+      entradas: {x: "[modelo.a_q(-1 + 2 * k / 400) for k in range(400)]"}
+      salidas: {y: "[modelo.horner(v, (16384, 0, -20213, 0, 4156)) for v in x]"}
+    - nombre: extremos
+      programa: {C0.VALOR: 32767, C1.VALOR: -32768, C2.VALOR: 32767, C3.VALOR: -32768, C4.VALOR: 32767}
+      entradas: {x: "[-32768, 32767, 0, -1, 1, -32768, -32768, 32767, 32767] * 4"}
+      salidas: {y: "[modelo.horner(v, (32767, -32768, 32767, -32768, 32767)) for v in x]"}
+    - nombre: aleatoria
+      programa: {C0.VALOR: -12345, C1.VALOR: 23456, C2.VALOR: -31000, C3.VALOR: 7777, C4.VALOR: 30001}
+      entradas: {x: "azar(3000, -32768, 32767, 3)"}
+      salidas: {y: "[modelo.horner(v, (-12345, 23456, -31000, 7777, 30001)) for v in x]"}

@@ -1,0 +1,56 @@
+# 46a-mod-qpsk como IP: los símbolos entran por un flujo que el núcleo pide (pide, sin valid: FIFO delante y aviso
+# de subdesborde); I y Q salen por otro, L muestras por símbolo, sin contrapresión.
+nombre: mod_qpsk
+titulo: Modulador QPSK con raíz de coseno alzado
+descripcion: Modulador QPSK con Gray, 4 muestras por símbolo y filtro RRC de 25 tomas (el FIR de 26a); I y Q de 16 bits
+version: "1.0"
+nucleo:
+  modulo: mod_qpsk
+  ficheros: [../26a-fir/rtl/fir_ts.v, rtl/mod_qpsk.v]
+  datos: [rtl/rrc_tx.hex]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  L: {valor: 4, descripcion: muestras por símbolo}
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: EN, acceso: rw, reset: 0, descripcion: "1 modula; 0 tiene el núcleo en reset"}
+  - nombre: ESTADO
+    descripcion: Estado de los flujos; los w1c se borran escribiendo 1
+    campos:
+      - {nombre: SUBD, acceso: w1c, pone: "@d.subdesborde", descripcion: "El núcleo pidió un símbolo y no había"}
+      - {nombre: DESB, acceso: w1c, pone: "@iq.desborde", descripcion: "Una muestra no cabía en el FIFO de salida"}
+      - {nombre: OCUPACION, acceso: ro, puerto: "@iq.ocupacion", bits: "14:8", descripcion: "Muestras en el FIFO de salida"}
+flujos:
+  entrada:
+    - {nombre: d, datos: d, pide: pide, fifo: 64}
+  salida:
+    # el núcleo no se puede parar (una muestra por ciclo): sin crédito; un FIFO de salida y, si el consumidor no
+    # sigue el ritmo, ESTADO.DESB
+    - {nombre: iq, datos: [i, q], valido: iq_val, fifo: 64}
+prueba:
+  # el núcleo pide un símbolo cada L ciclos desde que sale del reset y no para: el banco llena primero el FIFO de
+  # entrada con EN = 0, pone EN = 1 (despues) y compara las primeras palabras (prefijo); lo que sale al vaciarse el
+  # FIFO es subdesborde, que en un transmisor real es un error del software (ESTADO.SUBD). El consumidor no frena
+  # (tready a 1): el núcleo da una muestra por ciclo y no se puede parar.
+  flujo:
+    - nombre: dirigida
+      entradas: {d: "[0, 1, 3, 2] * 12"}
+      despues: {CTRL.EN: 1}
+      tready: 1.0
+      prefijo: true
+      ciclos: 4000
+      salidas: &iq
+        iq: |
+          i, q = modelo.modula(d)
+          resultado = [(int(a) & 0xFFFF) | ((int(b) & 0xFFFF) << 16) for a, b in zip(i, q)]
+    - nombre: aleatoria
+      entradas: {d: "azar(64, 0, 3, 41)"}
+      despues: {CTRL.EN: 1}
+      tready: 1.0
+      prefijo: true
+      ciclos: 5000
+      salidas: *iq

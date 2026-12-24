@@ -1,0 +1,43 @@
+# 44b-sd-lvds como IP: el comparador LVDS entra y la realimentación al RC sale como conduits (patillas); las
+# muestras del CIC salen por un flujo.
+nombre: sd_lvds
+titulo: ADC sigma-delta con un receptor LVDS
+descripcion: Modulador sigma-delta de primer orden con el comparador LVDS y una red RC; CIC de 3 etapas diezmando por 256
+version: "1.0"
+nucleo:
+  modulo: sd_lvds
+  ficheros: [rtl/sd_lvds.v, ../29a-cic/rtl/cic_dec.v]
+  reloj: clk
+  reset: rst
+parametros:
+  R: {valor: 256, descripcion: "diezmado (sobremuestreo)"}
+  N: {valor: 3, descripcion: etapas del CIC}
+  WOUT: {valor: 16, descripcion: bits de la salida}
+registros:
+  - {nombre: DIEZMADO, acceso: const, valor: R, ancho: 16, descripcion: "Sobremuestreo R: una muestra cada R ciclos"}
+  - nombre: ESTADO
+    descripcion: Estado del flujo de salida
+    campos:
+      - {nombre: OCUPACION, acceso: ro, puerto: "@y.ocupacion", descripcion: "Muestras en el FIFO de salida"}
+      - {nombre: DESB, acceso: w1c, pone: "@y.desborde", bits: "8", descripcion: "Una muestra no cabía en el FIFO; escribir 1 borra"}
+flujos:
+  salida:
+    - {nombre: y, datos: y, valido: y_val, fifo: 16, signo: true}
+conduits:
+  - {nombre: comp, puerto: comp, descripcion: "salida del receptor LVDS: v_in > v_RC"}
+  - {nombre: fb, puerto: fb, descripcion: "a la patilla que carga el RC"}
+prueba:
+  # el bucle analógico se cierra en Python (modelo.modula): su secuencia de bits entra por comp, un bit por ciclo,
+  # desde K ciclos después del reset (antes, comp en reposo a 0); el modelo del CIC ve lo mismo.
+  flujo:
+    - nombre: continua
+      conduits: {comp: "modelo.modula(1.1, 12000)"}
+      prefijo: true
+      salidas: &y
+        y: |
+          K = 3
+          resultado = [int(v) for v in modelo.salida([0] * K + list(comp))][:len(comp) // 256 - 2]
+    - nombre: seno_lento
+      conduits: {comp: "modelo.modula(lambda n: 1.65 + 1.2 * math.sin(2 * math.pi * n / 6000), 15000)"}
+      prefijo: true
+      salidas: *y

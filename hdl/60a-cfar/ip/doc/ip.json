@@ -1,0 +1,500 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "60a-cfar",
+ "nombre": "cfar",
+ "titulo": "Detector de ocupación CA-CFAR",
+ "version": "1.0",
+ "id": "0x60A00100",
+ "vlnv": "libro-fpga:libro:cfar_axi:1.0",
+ "nucleo": "cfar",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {
+  "N": {
+   "valor": 128,
+   "expone": false,
+   "descripcion": "bins del espectro"
+  },
+  "WP": {
+   "valor": 35,
+   "expone": false,
+   "descripcion": "bits de la potencia"
+  },
+  "H": {
+   "valor": 4,
+   "expone": false,
+   "descripcion": "celdas de referencia a cada lado"
+  },
+  "G": {
+   "valor": 2,
+   "expone": false,
+   "descripcion": "celdas de guarda a cada lado"
+  },
+  "FT": {
+   "valor": 8,
+   "expone": false,
+   "descripcion": "bits fraccionarios del umbral"
+  },
+  "WT": {
+   "valor": 12,
+   "expone": false,
+   "descripcion": "bits del umbral"
+  },
+  "TQ": {
+   "valor": 87,
+   "expone": true,
+   "descripcion": "umbral t = TQ / 2^FT"
+  },
+  "KMIN": {
+   "valor": 1,
+   "expone": false,
+   "descripcion": "primer bin decidido"
+  },
+  "KMAX": {
+   "valor": 63,
+   "expone": false,
+   "descripcion": "último bin decidido"
+  },
+  "CB": {
+   "valor": 4,
+   "expone": false,
+   "descripcion": "bins por canal"
+  },
+  "C": {
+   "valor": 15,
+   "expone": false,
+   "descripcion": "canales"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "cfar_axi",
+  "avalon": "cfar_avalon",
+  "wb": "cfar_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "s_axis_esp",
+    "tipo": "AXI4-Stream",
+    "modo": "esclavo",
+    "ancho": 48,
+    "descripcion": "datos que entran en cfar.ent_pot+ent_k (42 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "m_axis_det",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 8,
+    "descripcion": "datos de cfar.det+det_k (8 bits); FIFO de 64 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "m_axis_ocu",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de cfar.ocu_mask (15 bits); FIFO de 4 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.MASCARA o ESTADO.DESB_DET o ESTADO.DESB_OCU = 1, si CTRL.IRQ_EN = 1"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "asi_esp",
+    "tipo": "Avalon-ST",
+    "modo": "esclavo",
+    "ancho": 48,
+    "descripcion": "datos que entran en cfar.ent_pot+ent_k (42 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "aso_det",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 8,
+    "descripcion": "datos de cfar.det+det_k (8 bits); FIFO de 64 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "aso_ocu",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de cfar.ocu_mask (15 bits); FIFO de 4 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "ins_irq_irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.MASCARA o ESTADO.DESB_DET o ESTADO.DESB_OCU = 1, si CTRL.IRQ_EN = 1"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "sink_esp",
+    "tipo": "flujo LiteX",
+    "modo": "esclavo",
+    "ancho": 48,
+    "descripcion": "datos que entran en cfar.ent_pot+ent_k (42 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "source_det",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 8,
+    "descripcion": "datos de cfar.det+det_k (8 bits); FIFO de 64 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "source_ocu",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de cfar.ocu_mask (15 bits); FIFO de 4 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.MASCARA o ESTADO.DESB_DET o ESTADO.DESB_OCU = 1, si CTRL.IRQ_EN = 1"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 60A, versión 1.0",
+   "reset": 1621098752,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 1621098752,
+     "descripcion": "Identificador: 60A, versión 1.0",
+     "reloj": null,
+     "liga": "1621098752",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "FORMA",
+   "desp": 4,
+   "descripcion": "Parámetros del detector",
+   "reset": 1015895,
+   "campos": [
+    {
+     "nombre": "TQ",
+     "lsb": 0,
+     "msb": 11,
+     "acceso": "const",
+     "reset": 87,
+     "descripcion": "Umbral TQ (t = TQ / 2^FT)",
+     "reloj": null,
+     "liga": "TQ",
+     "expr": "TQ"
+    },
+    {
+     "nombre": "FT",
+     "lsb": 12,
+     "msb": 15,
+     "acceso": "const",
+     "reset": 8,
+     "descripcion": "Bits fraccionarios del umbral (FT)",
+     "reloj": null,
+     "liga": "FT",
+     "expr": "FT"
+    },
+    {
+     "nombre": "C",
+     "lsb": 16,
+     "msb": 23,
+     "acceso": "const",
+     "reset": 15,
+     "descripcion": "Canales (C)",
+     "reloj": null,
+     "liga": "C",
+     "expr": "C"
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 8,
+   "descripcion": "Control",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "IRQ_EN",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 deja salir MASCARA y DESB por irq",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 12,
+   "descripcion": "Estado; los w1c se borran escribiendo 1",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "MASCARA",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Ha salido la máscara de un espectro",
+     "reloj": null,
+     "liga": "ocu_val",
+     "expr": null
+    },
+    {
+     "nombre": "DESB_DET",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Una decisión no cabía en su FIFO",
+     "reloj": null,
+     "liga": "@det.desborde",
+     "expr": null
+    },
+    {
+     "nombre": "DESB_OCU",
+     "lsb": 2,
+     "msb": 2,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Una máscara no cabía en su FIFO",
+     "reloj": null,
+     "liga": "@ocu.desborde",
+     "expr": null
+    },
+    {
+     "nombre": "OCUPADO",
+     "lsb": 3,
+     "msb": 3,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Barriendo un espectro: la entrada espera",
+     "reloj": null,
+     "liga": "ocupado",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [
+  {
+   "nombre": "irq",
+   "fuente": [
+    "ESTADO.MASCARA",
+    "ESTADO.DESB_DET",
+    "ESTADO.DESB_OCU"
+   ],
+   "habilita": "CTRL.IRQ_EN",
+   "puerto": null
+  }
+ ],
+ "flujos": {
+  "entrada": [
+   {
+    "nombre": "esp",
+    "partes": [
+     "ent_pot",
+     "ent_k"
+    ],
+    "valido": "ent_val",
+    "listo": "~ocupado",
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 42,
+    "ancho_e": "42",
+    "dw": 48,
+    "dw_e": "48",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null
+   }
+  ],
+  "salida": [
+   {
+    "nombre": "det",
+    "partes": [
+     "det",
+     "det_k"
+    ],
+    "valido": "det_val",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 8,
+    "ancho_e": "8",
+    "dw": 8,
+    "dw_e": "8",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": 64,
+    "credito": null,
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   },
+   {
+    "nombre": "ocu",
+    "partes": [
+     "ocu_mask"
+    ],
+    "valido": "ocu_val",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 15,
+    "ancho_e": "15",
+    "dw": 16,
+    "dw_e": "16",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": 4,
+    "credito": null,
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   }
+  ]
+ },
+ "conduits": []
+}

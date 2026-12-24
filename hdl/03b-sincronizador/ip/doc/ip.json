@@ -1,0 +1,436 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "03b-sincronizador",
+ "nombre": "sincronizador",
+ "titulo": "Puente de sincronización entre dos relojes",
+ "version": "1.0",
+ "id": "0x03B00100",
+ "vlnv": "libro-fpga:libro:sincronizador_axi:1.0",
+ "nucleo": "sincronizador",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {
+  "N": {
+   "valor": 2,
+   "expone": false,
+   "descripcion": "biestables de cada sincronizador"
+  },
+  "D": {
+   "valor": 8,
+   "expone": false,
+   "descripcion": "bits del dato"
+  }
+ },
+ "anchos": {},
+ "relojes": [
+  {
+   "nombre": "clk_b",
+   "puerto": "clk_b",
+   "mhz": 75
+  }
+ ],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "sincronizador_axi",
+  "avalon": "sincronizador_avalon",
+  "wb": "sincronizador_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "clk_b",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del dominio clk_b (sincronizador.clk_b)"
+   },
+   {
+    "nombre": "clk_b_aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset del dominio clk_b, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axis_x",
+    "tipo": "AXI4-Stream",
+    "modo": "esclavo",
+    "ancho": 8,
+    "descripcion": "datos que entran en sincronizador.dato_a (8 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "m_axis_y",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 8,
+    "descripcion": "datos de sincronizador.dato_b (8 bits); FIFO de 16 palabras; reloj clk_b",
+    "tlast": false,
+    "reloj": "clk_b"
+   },
+   {
+    "nombre": "nivel_b",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel en el dominio B"
+   },
+   {
+    "nombre": "pulso_b",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "un ciclo de clk_b por cada pulso de A"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "clk_b",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del dominio clk_b (sincronizador.clk_b)"
+   },
+   {
+    "nombre": "clk_b_reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset del dominio clk_b, activo a nivel alto"
+   },
+   {
+    "nombre": "asi_x",
+    "tipo": "Avalon-ST",
+    "modo": "esclavo",
+    "ancho": 8,
+    "descripcion": "datos que entran en sincronizador.dato_a (8 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "aso_y",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 8,
+    "descripcion": "datos de sincronizador.dato_b (8 bits); FIFO de 16 palabras; reloj clk_b",
+    "tlast": false,
+    "reloj": "clk_b"
+   },
+   {
+    "nombre": "coe_nivel_b",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel en el dominio B"
+   },
+   {
+    "nombre": "coe_pulso_b",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "un ciclo de clk_b por cada pulso de A"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "clk_b",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del dominio clk_b (sincronizador.clk_b)"
+   },
+   {
+    "nombre": "clk_b_rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset del dominio clk_b, activo a nivel alto"
+   },
+   {
+    "nombre": "sink_x",
+    "tipo": "flujo LiteX",
+    "modo": "esclavo",
+    "ancho": 8,
+    "descripcion": "datos que entran en sincronizador.dato_a (8 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "source_y",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 8,
+    "descripcion": "datos de sincronizador.dato_b (8 bits); FIFO de 16 palabras; reloj clk_b",
+    "tlast": false,
+    "reloj": "clk_b"
+   },
+   {
+    "nombre": "nivel_b",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel en el dominio B"
+   },
+   {
+    "nombre": "pulso_b",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "un ciclo de clk_b por cada pulso de A"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 03B, versión 1.0",
+   "reset": 61866240,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 61866240,
+     "descripcion": "Identificador: 03B, versión 1.0",
+     "reloj": null,
+     "liga": "61866240",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 4,
+   "descripcion": "Control (dominio A, el del bus)",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "NIVEL",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "Nivel que cruza a nivel_b",
+     "reloj": null,
+     "liga": "nivel_a",
+     "expr": null
+    },
+    {
+     "nombre": "PULSO",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "pulso",
+     "reset": 0,
+     "descripcion": "Escribir 1 da un pulso que sale por pulso_b",
+     "reloj": null,
+     "liga": "pulso_a",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 8,
+   "descripcion": "Estado",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "OCUPADO",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Un dato está cruzando (dominio A)",
+     "reloj": null,
+     "liga": "ocupado_a",
+     "expr": null
+    },
+    {
+     "nombre": "NIVEL_B",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "nivel_b, resincronizado al reloj del bus",
+     "reloj": "clk_b",
+     "liga": "nivel_b",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "FORMA",
+   "desp": 12,
+   "descripcion": "Forma del núcleo",
+   "reset": 2,
+   "campos": [
+    {
+     "nombre": "N",
+     "lsb": 0,
+     "msb": 3,
+     "acceso": "const",
+     "reset": 2,
+     "descripcion": "Biestables de cada sincronizador",
+     "reloj": null,
+     "liga": "N",
+     "expr": "N"
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [],
+ "flujos": {
+  "entrada": [
+   {
+    "nombre": "x",
+    "partes": [
+     "dato_a"
+    ],
+    "valido": "envia_a",
+    "listo": "~ocupado_a",
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 8,
+    "ancho_e": "8",
+    "dw": 8,
+    "dw_e": "8",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null
+   }
+  ],
+  "salida": [
+   {
+    "nombre": "y",
+    "partes": [
+     "dato_b"
+    ],
+    "valido": "valido_b",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 8,
+    "ancho_e": "8",
+    "dw": 8,
+    "dw_e": "8",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": "clk_b",
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": 16,
+    "credito": null,
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   }
+  ]
+ },
+ "conduits": [
+  {
+   "nombre": "nivel_b",
+   "puerto": "nivel_b",
+   "dir": "output",
+   "ancho": 1,
+   "descripcion": "nivel en el dominio B",
+   "reposo": null
+  },
+  {
+   "nombre": "pulso_b",
+   "puerto": "pulso_b",
+   "dir": "output",
+   "ancho": 1,
+   "descripcion": "un ciclo de clk_b por cada pulso de A",
+   "reposo": null
+  }
+ ]
+}

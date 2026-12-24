@@ -1,0 +1,42 @@
+# 13a-axi-lite como IP de paso directo (extensión «nativo»): el periférico ya es un esclavo AXI4-Lite. La variante
+# AXI es el núcleo tal cual; la Avalon y la Wishbone llevan el puente que genera herramientas/ip.py.
+nombre: mac
+titulo: Multiplicador-acumulador AXI4-Lite
+descripcion: Producto de dos enteros de 16 bits con signo y acumulador de 32 bits, por registros AXI4-Lite
+version: "1.0"
+nucleo:
+  modulo: axi_lite_mac
+  ficheros: [rtl/axi_lite_mac.v]
+  reloj: clk
+  reset: rst
+parametros:
+  AW: {valor: 5, descripcion: bits de dirección (8 registros)}
+nativo:
+  bus: axi4lite
+  prefijo: s_axi_
+  error: true                # 0x1C responde SLVERR
+registros:                   # el mapa del núcleo (rtl/axi_lite_mac.v), para la cabecera C y el libro
+  - {nombre: ID, desp: 0x00, acceso: const, valor: 0x13A00100, descripcion: "Identificador: 13A, versión 1.0"}
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: "Órdenes; se lee 0"
+    campos:
+      - {nombre: ACUMULA, acceso: pulso, descripcion: "1 suma A*B a ACC y cuenta en N"}
+      - {nombre: BORRA, acceso: pulso, descripcion: "1 borra ACC y N (gana a ACUMULA)"}
+  - {nombre: A, desp: 0x08, acceso: rw, ancho: 32, descripcion: "Operando A; el producto usa A[15:0] con signo"}
+  - {nombre: B, desp: 0x0C, acceso: rw, ancho: 32, descripcion: "Operando B; el producto usa B[15:0] con signo"}
+  - {nombre: PROD, desp: 0x10, acceso: ro, ancho: 32, descripcion: "A[15:0]·B[15:0] con signo"}
+  - {nombre: ACC, desp: 0x14, acceso: ro, ancho: 32, descripcion: "Acumulador (da la vuelta)"}
+  - {nombre: N, desp: 0x18, acceso: ro, ancho: 32, descripcion: "Productos acumulados desde el último borrado"}
+prueba:
+  secuencia:
+    - nombre: mac
+      pasos:
+        - escribe: {A: 0x00007FFF, B: 0x00008000}
+        - lee: {PROD: "(32767 * -32768) & 0xFFFFFFFF", ID: "0x13A00100"}
+        - escribe: {CTRL: 1}
+        - escribe: {A: 0xFFFF0003, B: 0x0000FFFE}
+        - escribe: {CTRL: 1}
+        - lee: {ACC: "(32767 * -32768 + 3 * -2) & 0xFFFFFFFF", N: "2", CTRL: "0"}
+        - escribe: {CTRL: 2}
+        - lee: {ACC: "0", N: "0"}

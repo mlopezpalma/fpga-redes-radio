@@ -1,0 +1,55 @@
+# 31c-clasificador como IP: las muestras entran por flujo; la clase de cada trama sale por flujo, y su logit y sus
+# rasgos por registros que la IP guarda con val_sal (captura), con interrupción de fin de trama. Una salida por
+# cada 2^LN entradas: sin crédito.
+nombre: clasificador
+titulo: Clasificador de sonidos
+descripcion: Cuatro rasgos por trama de 512 muestras y red densa 4-8-4 con pesos de 8 bits; silencio, tono, ruido o golpe
+version: "1.0"
+nucleo:
+  modulo: clasificador
+  ficheros: [rtl/clasificador.v]
+  datos: [rtl/pesos1.hex, rtl/pesos2.hex, rtl/sesgos1.hex, rtl/sesgos2.hex, rtl/red.vh]
+  reloj: clk
+  reset: rst
+parametros:
+  W: {valor: 16, descripcion: bits de x}
+  LN: {valor: 9, descripcion: "trama de 2^LN muestras"}
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: IRQ_EN, acceso: rw, reset: 0, descripcion: "1 deja salir TRAMA y DESB por irq"}
+  - nombre: ESTADO
+    descripcion: Estado; los w1c se borran escribiendo 1
+    campos:
+      - {nombre: TRAMA, acceso: w1c, pone: val_sal, descripcion: "Se ha clasificado una trama"}
+      - {nombre: DESB, acceso: w1c, pone: "@clase.desborde", descripcion: "Una clase no cabía en el FIFO de salida"}
+  - {nombre: CLASE, acceso: ro, puerto: clase, captura: val_sal, descripcion: "Última clase: 0 silencio, 1 tono, 2 ruido, 3 golpe"}
+  - {nombre: PUNT, acceso: ro, puerto: punt, captura: val_sal, descripcion: "Logit de la última clase (24 bits con signo)"}
+  - nombre: RASGOS
+    descripcion: Rasgos de la última trama
+    campos:
+      - {nombre: F0, acceso: ro, puerto: f0, captura: val_sal, descripcion: "L(A): log2 de la amplitud media"}
+      - {nombre: F1, acceso: ro, puerto: f1, captura: val_sal, descripcion: "L(D) − L(A): rugosidad"}
+      - {nombre: F2, acceso: ro, puerto: f2, captura: val_sal, descripcion: "Z/2: cambios de signo"}
+  - {nombre: RASGO3, acceso: ro, puerto: f3, captura: val_sal, descripcion: "L(M) + 8·LN − L(A): factor de cresta"}
+  - {nombre: MUESTRAS, acceso: const, valor: "1 << LN", ancho: 16, descripcion: "Muestras por trama (2^LN)"}
+flujos:
+  entrada:
+    - {nombre: x, datos: x, valido: val_ent, signo: true}
+  salida:
+    - {nombre: clase, datos: clase, valido: val_sal, fifo: 4}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.TRAMA, ESTADO.DESB], habilita: CTRL.IRQ_EN}
+prueba:
+  flujo:
+    - nombre: tramas
+      entradas: {x: "[0] * 512 + [round(20000 * math.sin(0.1 * n)) for n in range(512)] + azar(512, -20000, 20000, 37) + [30000 if n < 20 else 0 for n in range(512)] + [-32768, 32767] * 256"}
+      salidas:
+        clase: |
+          c = modelo.Clasificador()
+          resultado = [r[1] for r in (c.muestra(v) for v in x) if r]
+  interrupcion:
+    - nombre: irq
+      provoca: {flujo: {x: "azar(512, -3000, 3000, 38)"}}
+      ciclos: 3000

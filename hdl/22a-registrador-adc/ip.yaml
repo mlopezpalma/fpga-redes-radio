@@ -1,0 +1,55 @@
+# 22a-registrador-adc como IP de paso directo (extensión «nativo»): captura_adc ya lleva su esclavo AXI4-Lite
+# (s_axi_lite_*), su M_AXIS con TLAST para el AXI DMA y su interrupción. La variante AXI es el núcleo tal cual; la
+# Avalon y la Wishbone llevan el puente de registros generado y el mismo flujo. Las patillas del ADC, como conduits.
+nombre: registrador
+titulo: Registrador de un ADC SPI
+descripcion: Lee un AD7476A por SPI cada PERIODO ciclos y saca tramas de LONGITUD muestras por AXI4-Stream
+version: "1.0"
+nucleo:
+  modulo: captura_adc
+  ficheros: [rtl/captura_regs.v, rtl/captura_spi.v, rtl/captura_adc.v]
+  reloj: clk
+  reset: rst
+nativo:
+  bus: axi4lite
+  prefijo: s_axi_lite_
+  error: true                # SLVERR fuera del mapa
+registros:                   # el mapa de rtl/captura_regs.v
+  - {nombre: ID, desp: 0x00, acceso: const, valor: 0x22A00100, descripcion: "Identificador: 22A, versión 1.0"}
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, acceso: rw, reset: 0, descripcion: "1 muestrea cada PERIODO ciclos"}
+      - {nombre: PATRON, acceso: rw, reset: 0, descripcion: "1 saca un contador de 12 bits en vez del ADC"}
+      - {nombre: IRQ_EN, acceso: rw, reset: 0, descripcion: "1 deja salir PERDIDA por irq"}
+  - {nombre: DIVISOR, desp: 0x08, acceso: rw, ancho: 8, reset: 4, descripcion: "SCLK = f/(2·DIVISOR)"}
+  - {nombre: PERIODO, desp: 0x0C, acceso: rw, ancho: 24, reset: 1000, descripcion: "Ciclos entre conversiones"}
+  - {nombre: LONGITUD, desp: 0x10, acceso: rw, ancho: 16, reset: 256, descripcion: "Muestras por trama (TLAST)"}
+  - nombre: ESTADO
+    desp: 0x14
+    descripcion: Estado
+    campos:
+      - {nombre: PERDIDA, acceso: w1c, descripcion: "Se ha perdido una muestra (TREADY a 0); se borra escribiendo 1"}
+  - {nombre: MUESTRAS, desp: 0x18, acceso: ro, ancho: 32, descripcion: "Muestras enviadas"}
+  - {nombre: PERDIDAS, desp: 0x1C, acceso: ro, ancho: 32, descripcion: "Muestras perdidas"}
+interrupciones:
+  - {nombre: irq, puerto: irq}
+flujos:
+  salida:
+    - {nombre: m_axis, datos: m_axis_tdata, valido: m_axis_tvalid, listo: m_axis_tready, ultimo: m_axis_tlast}
+conduits:
+  - {nombre: adc_cs_n, puerto: adc_cs_n, descripcion: "CS# del AD7476A (Pmod AD1)"}
+  - {nombre: adc_sclk, puerto: adc_sclk, descripcion: "SCLK"}
+  - {nombre: adc_sdo, puerto: adc_sdo, descripcion: "SDO (Data1)", reposo: 0}
+prueba:
+  flujo:
+    - nombre: patron
+      programa: {DIVISOR: 1, PERIODO: 80, LONGITUD: 8, CTRL: 3}
+      salidas: {m_axis: "[(k, None, int(k % 8 == 7)) for k in range(40)]"}
+  secuencia:
+    - nombre: mapa
+      pasos:
+        - lee: {ID: "0x22A00100", DIVISOR: "4", PERIODO: "1000", LONGITUD: "256", MUESTRAS: "0"}
+        - escribe: {PERIODO: 0x123456, LONGITUD: 0x10}
+        - lee: {PERIODO: "0x123456", LONGITUD: "0x10"}

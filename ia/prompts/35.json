@@ -3,6 +3,37 @@
   "capitulo": 35,
   "id": "35a-udp",
   "prompt": "Escribe en Verilog-2005 el módulo udp_tx con los parámetros y puertos de hdl/35a-udp/rtl/udp_tx.v. Saca por GMII (txd, tx_en, un byte por ciclo) 7 × 0x55, 0xD5, Ethernet II (tipo 0x0800), IPv4 sin opciones (DF, TTL, protocolo 17, identificación que sube en cada trama, suma de RFC 1071), UDP con suma 0, LONG bytes de una RAM síncrona y el FCS (CRC-32 reflejado, inicio 0xFFFFFFFF, complementado, byte bajo primero) con crc_paralelo de hdl/34c-crc. Luego 12 ciclos de hueco con ocupado a 1; tx_en sube 3 ciclos después de envia. Debe pasar tb/test_udp.py (modelo.py adjunto).",
-  "banco": "hdl/35a-udp"
+  "banco": "hdl/35a-udp",
+  "tipo": "nucleo"
+ },
+ {
+  "capitulo": 35,
+  "id": "35a-ip",
+  "tipo": "ip",
+  "prompt": "Escribe el ip.yaml (formato en la cabecera de herramientas/ip.py) que convierte en IP el emisor udp_tx de hdl/35a-udp sin tocar su RTL (ficheros rtl/udp_tx.v y ../34c-crc/rtl/crc.v). Núcleo: LONG = 64, AW = 6, REG_RAM = 1; clk (125 MHz); rst síncrono alto; puerto de escritura de la carga escribe, dir[5:0], dato[7:0]; envia (pulso: empieza una trama); salidas ocupado, txd[7:0] y tx_en (GMII). Pide: CTRL.ENVIA (pulso); ESTADO.OCUPADO; un registro CARGA con DATO (7:0), DIR (13:8) y ESCRIBE (pulso, bit 16), para que una sola escritura guarde un byte; la constante LONGITUD; txd y tx_en como conduits. Juez: herramientas/ip.py hdl/35a-udp --banco, que prueba la IP por AXI4-Lite + AXI4-Stream, Avalon y Wishbone.",
+  "banco": "hdl/35a-udp",
+  "juez": "ip"
+ },
+ {
+  "capitulo": 35,
+  "id": "35a-driver",
+  "tipo": "integracion",
+  "prompt": "Escribe en C el driver de la IP udp_tx_axi de 35a: udp_envia(base, const uint8_t *carga, int n) espera a que ESTADO.OCUPADO sea 0, escribe los n bytes (n ≤ LONGITUD, que lee de su constante; el resto a cero) con una escritura por byte en CARGA (DATO, DIR y ESCRIBE a la vez) y pulsa CTRL.ENVIA; devuelve −1 si n pasa de LONGITUD. Comprueba antes el ID con udp_tx_comprueba(). Solo C99 y la cabecera generada (sw/udp_tx.h, con sus desplazamientos, máscaras y funciones udp_tx_pon_<reg>_<campo>(), udp_tx_<reg>_<campo>() y udp_tx_borra_<reg>_<campo>() sobre una base uintptr_t); la base llega como argumento. Juez: gcc -std=c99 -Wall -Werror -c contra hdl/35a-udp/ip/sw/udp_tx.h, sin avisos.",
+  "banco": "hdl/35a-udp",
+  "juez": "gcc"
+ },
+ {
+  "capitulo": 35,
+  "id": "35-e9-suma-udp",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 el módulo udp_tx_suma: el emisor de 35a (mismos parámetros LONG, AW, REG_RAM, MAC_DST, MAC_SRC, IP_SRC, IP_DST, PUERTO_SRC, PUERTO_DST, TTL y mismos puertos clk, rst, escribe, dir, dato, envia, ocupado, txd, tx_en) con la suma de UDP de la RFC 768: pseudocabecera, cabecera UDP y carga, en complemento a 1. Acumula la suma de la carga mientras se escribe la memoria (cada dirección una vez por trama), combínala con la parte constante al pedir la trama y transmite 0xFFFF si sale 0x0000. El banco compara con scapy, con cargas escritas en orden aleatorio. Juez: el banco de soluciones/35-e9-suma-udp.",
+  "banco": "soluciones/35-e9-suma-udp"
+ },
+ {
+  "capitulo": 35,
+  "id": "35-e10-comprobador",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 el módulo comprueba_fcs, que reciba GMII: clk, rst, rxd[7:0], rx_dv. Tras el preámbulo y el SFD (0xD5), pasa cada byte por un CRC-32 de Ethernet, FCS incluido; al bajar rx_dv da un pulso fin con bueno a 1 si el registro del CRC vale el residuo 0xDEBB20E3. El banco envía 200 tramas de 35a de longitud al azar, la mitad con una ráfaga de 1 a 8 bits cambiados. Juez: el banco de soluciones/35-e10-comprobador.",
+  "banco": "soluciones/35-e10-comprobador"
  }
 ]

@@ -3,6 +3,37 @@
   "capitulo": 6,
   "id": "06a-barrido",
   "prompt": "Escribe en Verilog-2005 el módulo barrido #(N_LED=6, DIV=4, M=3) con los puertos de hdl/06a-barrido/rtl/barrido.v: reset síncrono rst activo a 1; botón asíncrono con sincronizador de dos biestables (s1, s2); antirrebote que acepta el nuevo valor cuando s2 difiere de estable 2^M ciclos seguidos; flanco de subida de estable que invierte pausa; divisor que da paso cada DIV ciclos; un solo 1 en led que va y viene. Escribe además un envoltorio y un .cst para la Tang Nano 20K (reloj de 27 MHz en la patilla 4, LED 15 a 20 a nivel bajo). Debe pasar tb/test_barrido.py, que compara cada ciclo con modelo.py (adjuntos).",
-  "banco": "hdl/06a-barrido"
+  "banco": "hdl/06a-barrido",
+  "tipo": "nucleo"
+ },
+ {
+  "capitulo": 6,
+  "id": "06a-ip",
+  "tipo": "ip",
+  "prompt": "Escribe hdl/06a-barrido/ip.yaml con el formato documentado en la cabecera de herramientas/ip.py (adjunta) y sin tocar el RTL del núcleo. Núcleo barrido #(N_LED=6, DIV=2700000, M=20) de rtl/barrido.v: clk, rst síncrono activo alto, boton (asíncrono, 1 = pulsado), led[N_LED-1:0] y pausa. IP barrido 1.0; DIV y M se exponen como parámetros. Registros: CTRL.EN (rw, reset 0, habilita: el núcleo está en reset mientras vale 0); ESTADO con LED (ro, de led) y PAUSA (ro, bit 8). Conduits boton (entrada, reposo 0) y led. Prueba: DIV=4, M=3 y un caso de conduits de 120 ciclos contra modelo.Barrido. Juez: herramientas/ip.py hdl/06a-barrido --banco.",
+  "banco": "hdl/06a-barrido",
+  "juez": "ip"
+ },
+ {
+  "capitulo": 6,
+  "id": "06a-integracion",
+  "tipo": "integracion",
+  "prompt": "Escribe en C99 para Linux (con /dev/mem y mmap) barrido.c, que maneja la IP barrido de 06a desde la cabecera generada barrido.h: comprueba el ID con barrido_comprueba(), arranca el barrido poniendo CTRL.EN a 1 y, durante diez segundos, imprime cada 100 ms los LED encendidos (ESTADO.LED, en binario) y si está en pausa (ESTADO.PAUSA). Al terminar pone CTRL.EN a 0. La base de la IP llega como argumento en hexadecimal. La cabecera generada (adjunta) define <N>_<REG>_OFS, <N>_<REG>_<CAMPO>_POS y _MSK y las funciones de acceso; no inventes nombres. Debe compilar sin avisos con gcc -std=c99 -Wall -Wextra -Werror -c junto a la cabecera.",
+  "banco": "hdl/06a-barrido",
+  "juez": "gcc"
+ },
+ {
+  "capitulo": 6,
+  "id": "06-e8-sentido",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 sintetizable barrido_sentido #(N_LED=6, DIV=4, M=3) con clk, rst (síncrono, activo alto), boton (asíncrono, 1 = pulsado) y las salidas registradas led[N_LED-1:0] y dir (0 = hacia el bit alto). Es 06a-barrido, con su sincronizador de dos biestables, su antirrebote de 2^M ciclos quieto y su divisor de DIV ciclos, pero cada pulsación (flanco de subida del botón ya filtrado) invierte el sentido en lugar de pausar, y la pulsación tiene prioridad sobre el paso del barrido. Debe pasar tb/test_sentido.py, con rebotes cortos que no cuentan y una pulsación larga que sí, contra modelo.py (adjuntos).",
+  "banco": "soluciones/06-e8-sentido"
+ },
+ {
+  "capitulo": 6,
+  "id": "06-e9-contador-seg",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 sintetizable contador_seg #(W=32, L=16) con clk, rst (síncrono, activo alto) y la salida alto (bit W-1 del contador). Es la misma secuencia que un contador libre de W bits, partido en una mitad baja de L bits y una alta de W-L bits: la baja avisa un ciclo antes de desbordar (registro lleno, a 1 cuando vale 2^L - 2) y ese aviso registrado hace contar a la alta en el ciclo en que la baja vuelve a 0. Debe pasar tb/test_contador_seg.py con W=8, L=3, que compara alto ciclo a ciclo con modelo.py (adjuntos).",
+  "banco": "soluciones/06-e9-contador-seg"
  }
 ]

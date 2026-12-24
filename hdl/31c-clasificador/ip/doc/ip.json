@@ -1,0 +1,447 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "31c-clasificador",
+ "nombre": "clasificador",
+ "titulo": "Clasificador de sonidos",
+ "version": "1.0",
+ "id": "0x31C00100",
+ "vlnv": "libro-fpga:libro:clasificador_axi:1.0",
+ "nucleo": "clasificador",
+ "lenguaje": "verilog",
+ "ancho_direccion": 5,
+ "tamano": 32,
+ "parametros": {
+  "W": {
+   "valor": 16,
+   "expone": false,
+   "descripcion": "bits de x"
+  },
+  "LN": {
+   "valor": 9,
+   "expone": false,
+   "descripcion": "trama de 2^LN muestras"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "clasificador_axi",
+  "avalon": "clasificador_avalon",
+  "wb": "clasificador_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 32 bytes, 5 bits de dirección"
+   },
+   {
+    "nombre": "s_axis_x",
+    "tipo": "AXI4-Stream",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en clasificador.x (16 bits, con signo); el núcleo no frena: tready siempre a 1",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "m_axis_clase",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 8,
+    "descripcion": "datos de clasificador.clase (2 bits); FIFO de 4 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.TRAMA o ESTADO.DESB = 1, si CTRL.IRQ_EN = 1"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 8 palabras, readLatency 1"
+   },
+   {
+    "nombre": "asi_x",
+    "tipo": "Avalon-ST",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en clasificador.x (16 bits, con signo); el núcleo no frena: tready siempre a 1",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "aso_clase",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 8,
+    "descripcion": "datos de clasificador.clase (2 bits); FIFO de 4 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "ins_irq_irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.TRAMA o ESTADO.DESB = 1, si CTRL.IRQ_EN = 1"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 8 palabras"
+   },
+   {
+    "nombre": "sink_x",
+    "tipo": "flujo LiteX",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en clasificador.x (16 bits, con signo); el núcleo no frena: tready siempre a 1",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "source_clase",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 8,
+    "descripcion": "datos de clasificador.clase (2 bits); FIFO de 4 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.TRAMA o ESTADO.DESB = 1, si CTRL.IRQ_EN = 1"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 31C, versión 1.0",
+   "reset": 834666752,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 834666752,
+     "descripcion": "Identificador: 31C, versión 1.0",
+     "reloj": null,
+     "liga": "834666752",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 4,
+   "descripcion": "Control",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "IRQ_EN",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 deja salir TRAMA y DESB por irq",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 8,
+   "descripcion": "Estado; los w1c se borran escribiendo 1",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "TRAMA",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Se ha clasificado una trama",
+     "reloj": null,
+     "liga": "val_sal",
+     "expr": null
+    },
+    {
+     "nombre": "DESB",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Una clase no cabía en el FIFO de salida",
+     "reloj": null,
+     "liga": "@clase.desborde",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CLASE",
+   "desp": 12,
+   "descripcion": "Última clase: 0 silencio, 1 tono, 2 ruido, 3 golpe",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 1,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Última clase: 0 silencio, 1 tono, 2 ruido, 3 golpe",
+     "reloj": null,
+     "liga": "clase",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "PUNT",
+   "desp": 16,
+   "descripcion": "Logit de la última clase (24 bits con signo)",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 23,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Logit de la última clase (24 bits con signo)",
+     "reloj": null,
+     "liga": "punt",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "RASGOS",
+   "desp": 20,
+   "descripcion": "Rasgos de la última trama",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "F0",
+     "lsb": 0,
+     "msb": 9,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "L(A): log2 de la amplitud media",
+     "reloj": null,
+     "liga": "f0",
+     "expr": null
+    },
+    {
+     "nombre": "F1",
+     "lsb": 10,
+     "msb": 19,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "L(D) − L(A): rugosidad",
+     "reloj": null,
+     "liga": "f1",
+     "expr": null
+    },
+    {
+     "nombre": "F2",
+     "lsb": 20,
+     "msb": 29,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Z/2: cambios de signo",
+     "reloj": null,
+     "liga": "f2",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "RASGO3",
+   "desp": 24,
+   "descripcion": "L(M) + 8·LN − L(A): factor de cresta",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 9,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "L(M) + 8·LN − L(A): factor de cresta",
+     "reloj": null,
+     "liga": "f3",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "MUESTRAS",
+   "desp": 28,
+   "descripcion": "Muestras por trama (2^LN)",
+   "reset": 512,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 15,
+     "acceso": "const",
+     "reset": 512,
+     "descripcion": "Muestras por trama (2^LN)",
+     "reloj": null,
+     "liga": "1 << LN",
+     "expr": "1 << LN"
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [
+  {
+   "nombre": "irq",
+   "fuente": [
+    "ESTADO.TRAMA",
+    "ESTADO.DESB"
+   ],
+   "habilita": "CTRL.IRQ_EN",
+   "puerto": null
+  }
+ ],
+ "flujos": {
+  "entrada": [
+   {
+    "nombre": "x",
+    "partes": [
+     "x"
+    ],
+    "valido": "val_ent",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": true,
+    "ancho": 16,
+    "ancho_e": "16",
+    "dw": 16,
+    "dw_e": "16",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null
+   }
+  ],
+  "salida": [
+   {
+    "nombre": "clase",
+    "partes": [
+     "clase"
+    ],
+    "valido": "val_sal",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 2,
+    "ancho_e": "2",
+    "dw": 8,
+    "dw_e": "8",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": 4,
+    "credito": null,
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   }
+  ]
+ },
+ "conduits": []
+}

@@ -1,0 +1,305 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "32c-dvi-patron",
+ "nombre": "dvi_patron",
+ "titulo": "Generador de patrón DVI",
+ "version": "1.0",
+ "id": "0x32C00100",
+ "vlnv": "libro-fpga:libro:dvi_patron_axi:1.0",
+ "nucleo": "dvi_patron",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {
+  "H_ACT": {
+   "valor": 640,
+   "expone": true,
+   "descripcion": "píxeles visibles por línea"
+  },
+  "H_FP": {
+   "valor": 16,
+   "expone": true,
+   "descripcion": "pórtico delantero horizontal"
+  },
+  "H_SYNC": {
+   "valor": 96,
+   "expone": true,
+   "descripcion": "pulso de sincronismo horizontal"
+  },
+  "H_BP": {
+   "valor": 48,
+   "expone": true,
+   "descripcion": "pórtico trasero horizontal"
+  },
+  "V_ACT": {
+   "valor": 480,
+   "expone": true,
+   "descripcion": "líneas visibles"
+  },
+  "V_FP": {
+   "valor": 10,
+   "expone": true,
+   "descripcion": "pórtico delantero vertical"
+  },
+  "V_SYNC": {
+   "valor": 2,
+   "expone": true,
+   "descripcion": "pulso de sincronismo vertical"
+  },
+  "V_BP": {
+   "valor": 33,
+   "expone": true,
+   "descripcion": "pórtico trasero vertical"
+  },
+  "H_POL": {
+   "valor": 0,
+   "expone": true,
+   "descripcion": "1: pulso horizontal positivo"
+  },
+  "V_POL": {
+   "valor": 0,
+   "expone": true,
+   "descripcion": "1: pulso vertical positivo"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "dvi_patron_axi",
+  "avalon": "dvi_patron_avalon",
+  "wb": "dvi_patron_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "tmds0",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 10,
+    "descripcion": "carácter del canal 0 (azul, con hsync y vsync)"
+   },
+   {
+    "nombre": "tmds1",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 10,
+    "descripcion": "carácter del canal 1 (verde)"
+   },
+   {
+    "nombre": "tmds2",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 10,
+    "descripcion": "carácter del canal 2 (rojo)"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "coe_tmds0",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 10,
+    "descripcion": "carácter del canal 0 (azul, con hsync y vsync)"
+   },
+   {
+    "nombre": "coe_tmds1",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 10,
+    "descripcion": "carácter del canal 1 (verde)"
+   },
+   {
+    "nombre": "coe_tmds2",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 10,
+    "descripcion": "carácter del canal 2 (rojo)"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "tmds0",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 10,
+    "descripcion": "carácter del canal 0 (azul, con hsync y vsync)"
+   },
+   {
+    "nombre": "tmds1",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 10,
+    "descripcion": "carácter del canal 1 (verde)"
+   },
+   {
+    "nombre": "tmds2",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 10,
+    "descripcion": "carácter del canal 2 (rojo)"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 32C, versión 1.0",
+   "reset": 851443968,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 851443968,
+     "descripcion": "Identificador: 32C, versión 1.0",
+     "reloj": null,
+     "liga": "851443968",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 4,
+   "descripcion": "Control",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "EN",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 emite; 0 tiene el núcleo en reset",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "PATRON",
+   "desp": 8,
+   "descripcion": "Patrón de prueba (0 a 3)",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 1,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "Patrón de prueba (0 a 3)",
+     "reloj": null,
+     "liga": "sel",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": "CTRL.EN",
+ "interrupciones": [],
+ "flujos": {
+  "entrada": [],
+  "salida": []
+ },
+ "conduits": [
+  {
+   "nombre": "tmds0",
+   "puerto": "tmds0",
+   "dir": "output",
+   "ancho": 10,
+   "descripcion": "carácter del canal 0 (azul, con hsync y vsync)",
+   "reposo": null
+  },
+  {
+   "nombre": "tmds1",
+   "puerto": "tmds1",
+   "dir": "output",
+   "ancho": 10,
+   "descripcion": "carácter del canal 1 (verde)",
+   "reposo": null
+  },
+  {
+   "nombre": "tmds2",
+   "puerto": "tmds2",
+   "dir": "output",
+   "ancho": 10,
+   "descripcion": "carácter del canal 2 (rojo)",
+   "reposo": null
+  }
+ ]
+}

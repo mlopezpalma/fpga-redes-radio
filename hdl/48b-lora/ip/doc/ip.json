@@ -1,0 +1,301 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "48b-lora",
+ "nombre": "lora_rx",
+ "titulo": "Demodulador LoRa SF7",
+ "version": "1.0",
+ "id": "0x48B00100",
+ "vlnv": "libro-fpga:libro:lora_rx_axi:1.0",
+ "nucleo": "lora_rx",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {
+  "SF": {
+   "valor": 7,
+   "expone": false,
+   "descripcion": "factor de ensanchado"
+  },
+  "TABLA": {
+   "valor": "chirp_sf7.hex",
+   "expone": false,
+   "descripcion": "tabla del chirp base"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "lora_rx_axi",
+  "avalon": "lora_rx_avalon",
+  "wb": "lora_rx_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "s_axis_x",
+    "tipo": "AXI4-Stream",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "datos que entran en lora_rx.ent_re+ent_im (32 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "m_axis_sim",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 40,
+    "descripcion": "datos de lora_rx.sim+pico (40 bits); FIFO de 16 palabras y crédito sobre x (128:1)",
+    "tlast": false,
+    "reloj": null
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "asi_x",
+    "tipo": "Avalon-ST",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "datos que entran en lora_rx.ent_re+ent_im (32 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "aso_sim",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 40,
+    "descripcion": "datos de lora_rx.sim+pico (40 bits); FIFO de 16 palabras y crédito sobre x (128:1)",
+    "tlast": false,
+    "reloj": null
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "sink_x",
+    "tipo": "flujo LiteX",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "datos que entran en lora_rx.ent_re+ent_im (32 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "source_sim",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 40,
+    "descripcion": "datos de lora_rx.sim+pico (40 bits); FIFO de 16 palabras y crédito sobre x (128:1)",
+    "tlast": false,
+    "reloj": null
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 48B, versión 1.0",
+   "reset": 1219494144,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 1219494144,
+     "descripcion": "Identificador: 48B, versión 1.0",
+     "reloj": null,
+     "liga": "1219494144",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "SF",
+   "desp": 4,
+   "descripcion": "Factor de ensanchado: 2^SF muestras por símbolo",
+   "reset": 7,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 7,
+     "acceso": "const",
+     "reset": 7,
+     "descripcion": "Factor de ensanchado: 2^SF muestras por símbolo",
+     "reloj": null,
+     "liga": "SF",
+     "expr": "SF"
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 8,
+   "descripcion": "Estado del flujo de salida",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "OCUPACION",
+     "lsb": 0,
+     "msb": 4,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Símbolos en el FIFO de salida",
+     "reloj": null,
+     "liga": "@sim.ocupacion",
+     "expr": null
+    },
+    {
+     "nombre": "DESB",
+     "lsb": 8,
+     "msb": 8,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Un símbolo no cabía en el FIFO; escribir 1 borra",
+     "reloj": null,
+     "liga": "@sim.desborde",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [],
+ "flujos": {
+  "entrada": [
+   {
+    "nombre": "x",
+    "partes": [
+     "ent_re",
+     "ent_im"
+    ],
+    "valido": "ent_val",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 32,
+    "ancho_e": "32",
+    "dw": 32,
+    "dw_e": "32",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null
+   }
+  ],
+  "salida": [
+   {
+    "nombre": "sim",
+    "partes": [
+     "sim",
+     "pico"
+    ],
+    "valido": "sim_val",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 40,
+    "ancho_e": "40",
+    "dw": 40,
+    "dw_e": "40",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": 16,
+    "credito": "x",
+    "rel": [
+     128,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   }
+  ]
+ },
+ "conduits": []
+}

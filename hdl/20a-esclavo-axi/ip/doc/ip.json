@@ -1,0 +1,192 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "20a-esclavo-axi",
+ "nombre": "mem_axi4",
+ "titulo": "Memoria AXI4 de 256 palabras",
+ "version": "1.0",
+ "id": null,
+ "vlnv": "libro-fpga:libro:mem_axi4_axi:1.0",
+ "nucleo": "axi_mem",
+ "lenguaje": "verilog",
+ "ancho_direccion": 10,
+ "tamano": 1024,
+ "parametros": {
+  "DW": {
+   "valor": 32,
+   "expone": false,
+   "descripcion": "bits del dato"
+  },
+  "AW": {
+   "valor": 10,
+   "expone": false,
+   "descripcion": "bits de dirección (bytes)"
+  },
+  "IDW": {
+   "valor": 4,
+   "expone": false,
+   "descripcion": "bits del ID"
+  },
+  "PAL": {
+   "valor": 256,
+   "expone": false,
+   "descripcion": "palabras de memoria"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": {
+  "bus": "axi4",
+  "variante": "axi",
+  "error": false,
+  "fuera_lee_cero": false
+ },
+ "hls": false,
+ "avalon": {
+  "espera": true,
+  "latencia": 0,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "mem_axi4_axi",
+  "avalon": "mem_axi4_avalon",
+  "wb": "mem_axi4_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 1024 bytes, 10 bits de dirección; el bus nativo del núcleo"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 256 palabras, waitrequest; puente al bus axi4 del núcleo"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 256 palabras; puente al bus axi4 del núcleo"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "M0",
+   "desp": 0,
+   "descripcion": "Palabra 0 de la memoria",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "Palabra 0 de la memoria",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "M1",
+   "desp": 4,
+   "descripcion": "Palabra 1",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "Palabra 1",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "M255",
+   "desp": 1020,
+   "descripcion": "Palabra 255, la última",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "Palabra 255, la última",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [],
+ "flujos": {
+  "entrada": [],
+  "salida": []
+ },
+ "conduits": []
+}

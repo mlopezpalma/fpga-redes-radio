@@ -1,0 +1,353 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "35a-udp",
+ "nombre": "udp_tx",
+ "titulo": "Emisor UDP por GMII",
+ "version": "1.0",
+ "id": "0x35A00100",
+ "vlnv": "libro-fpga:libro:udp_tx_axi:1.0",
+ "nucleo": "udp_tx",
+ "lenguaje": "verilog",
+ "ancho_direccion": 5,
+ "tamano": 32,
+ "parametros": {
+  "LONG": {
+   "valor": 64,
+   "expone": false,
+   "descripcion": "bytes de carga (≥ 18)"
+  },
+  "AW": {
+   "valor": 6,
+   "expone": false,
+   "descripcion": "bits de dirección de la RAM de la carga"
+  },
+  "REG_RAM": {
+   "valor": 1,
+   "expone": false,
+   "descripcion": "registro tras la BRAM"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "udp_tx_axi",
+  "avalon": "udp_tx_avalon",
+  "wb": "udp_tx_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 32 bytes, 5 bits de dirección"
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.FIN = 1, si CTRL.IRQ_EN = 1"
+   },
+   {
+    "nombre": "txd",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 8,
+    "descripcion": "GMII TXD[7:0] hacia el PHY"
+   },
+   {
+    "nombre": "tx_en",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "GMII TX_EN"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 8 palabras, readLatency 1"
+   },
+   {
+    "nombre": "ins_irq_irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.FIN = 1, si CTRL.IRQ_EN = 1"
+   },
+   {
+    "nombre": "coe_txd",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 8,
+    "descripcion": "GMII TXD[7:0] hacia el PHY"
+   },
+   {
+    "nombre": "coe_tx_en",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "GMII TX_EN"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 8 palabras"
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.FIN = 1, si CTRL.IRQ_EN = 1"
+   },
+   {
+    "nombre": "txd",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 8,
+    "descripcion": "GMII TXD[7:0] hacia el PHY"
+   },
+   {
+    "nombre": "tx_en",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "GMII TX_EN"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 35A, versión 1.0",
+   "reset": 899678464,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 899678464,
+     "descripcion": "Identificador: 35A, versión 1.0",
+     "reloj": null,
+     "liga": "899678464",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 4,
+   "descripcion": "Control",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "ENVIA",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "pulso",
+     "reset": 0,
+     "descripcion": "Escribir 1 empieza una trama",
+     "reloj": null,
+     "liga": "envia",
+     "expr": null
+    },
+    {
+     "nombre": "IRQ_EN",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 deja salir FIN por irq",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 8,
+   "descripcion": "Estado",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "OCUPADO",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "1 mientras sale una trama o su hueco",
+     "reloj": null,
+     "liga": "ocupado",
+     "expr": null
+    },
+    {
+     "nombre": "FIN",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Ha acabado una trama (y su hueco); escribir 1 borra",
+     "reloj": null,
+     "liga": "ocupado",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CARGA",
+   "desp": 12,
+   "descripcion": "Un byte de la carga: dirección, dato y ESCRIBE en la misma escritura",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "DATO",
+     "lsb": 0,
+     "msb": 7,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "Byte de la carga",
+     "reloj": null,
+     "liga": "dato",
+     "expr": null
+    },
+    {
+     "nombre": "DIR",
+     "lsb": 8,
+     "msb": 13,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "Posición en la carga (0 a LONG − 1)",
+     "reloj": null,
+     "liga": "dir",
+     "expr": null
+    },
+    {
+     "nombre": "ESCRIBE",
+     "lsb": 16,
+     "msb": 16,
+     "acceso": "pulso",
+     "reset": 0,
+     "descripcion": "Con 1, guarda DATO en DIR",
+     "reloj": null,
+     "liga": "escribe",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "LONGITUD",
+   "desp": 16,
+   "descripcion": "Bytes de carga por trama",
+   "reset": 64,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 15,
+     "acceso": "const",
+     "reset": 64,
+     "descripcion": "Bytes de carga por trama",
+     "reloj": null,
+     "liga": "LONG",
+     "expr": "LONG"
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [
+  {
+   "nombre": "irq",
+   "fuente": [
+    "ESTADO.FIN"
+   ],
+   "habilita": "CTRL.IRQ_EN",
+   "puerto": null
+  }
+ ],
+ "flujos": {
+  "entrada": [],
+  "salida": []
+ },
+ "conduits": [
+  {
+   "nombre": "txd",
+   "puerto": "txd",
+   "dir": "output",
+   "ancho": 8,
+   "descripcion": "GMII TXD[7:0] hacia el PHY",
+   "reposo": null
+  },
+  {
+   "nombre": "tx_en",
+   "puerto": "tx_en",
+   "dir": "output",
+   "ancho": 1,
+   "descripcion": "GMII TX_EN",
+   "reposo": null
+  }
+ ]
+}

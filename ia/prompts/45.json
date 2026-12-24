@@ -3,6 +3,37 @@
   "capitulo": 45,
   "id": "45b-fm",
   "prompt": "Escribe en Verilog-2005 sintetizable fm_discriminador #(W=16, F=8, ALFA=5240) con los puertos de hdl/45b-fm/rtl/fm_discriminador.v. Instancia cordic_vector #(W, 16, 4) de soluciones/43-e10-cordic-vector (no lo reescribas). Con cada val_sal del CORDIC: d = z - z_anterior en W bits; luego acc += (((d<<F) - acc)*ALFA + 2^15) >>> 16, en un ciclo; audio = (acc + 2^(F-1)) >>> F; frec = d; modulo = x_sal. rst borra z_anterior, acc y la validez. Latencia 21. Debe pasar tb/test_fm.py contra modelo.py.",
-  "banco": "hdl/45b-fm"
+  "banco": "hdl/45b-fm",
+  "tipo": "nucleo"
+ },
+ {
+  "capitulo": 45,
+  "id": "45-e9-am-tres-octavos",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 el módulo am_tres_octavos #(W=16, K=10, F=8): el detector de envolvente de 45a con env = max(|I|, |Q|) + 3·min(|I|, |Q|)/8 sin multiplicador (desplazamientos y sumas), con el mismo bloqueador de continua (polo 1 − 2^-K, F bits fraccionarios) y la misma latencia que 45a. Puertos: clk, rst (síncrono, alto), val_ent, i_ent y q_ent con signo de W bits; val_sal, env_sal sin signo de W+1 bits y audio con signo de W+3 bits. Escribe también modelo.py bit a bit. Juez: el banco de soluciones/45-e9-am-tres-octavos, con 3000 muestras aleatorias y la cota de error del detector alfa-max beta-min.",
+  "banco": "soluciones/45-e9-am-tres-octavos"
+ },
+ {
+  "capitulo": 45,
+  "id": "45-e10-fm-producto",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 el módulo fm_producto #(W=16): discriminador de FM por producto cruzado, frec = (I[n−1]·Q[n] − Q[n−1]·I[n]) / 2^(W−1), en tres etapas y con dos multiplicadores. Puertos: clk, rst (síncrono, alto), val_ent, i_ent y q_ent con signo de W bits; val_sal y frec con signo de W+1 bits. Escribe también modelo.py bit a bit. Juez: el banco de soluciones/45-e10-fm-producto, aleatorio y con los extremos ±2^15, y una portadora de 10 kHz para la que la salida debe valer A²·sen Δφ/2^15.",
+  "banco": "soluciones/45-e10-fm-producto"
+ },
+ {
+  "capitulo": 45,
+  "id": "45b-ip",
+  "tipo": "ip",
+  "prompt": "Escribe el ip.yaml (formato en la cabecera de herramientas/ip.py) que convierte en IP el núcleo fm_discriminador de hdl/45b-fm sin tocar su RTL; se compila con soluciones/43-e10-cordic-vector/rtl/cordic_vector.v y necesita rtl/cordic_atan.vh. Núcleo: clk; rst síncrono activo alto; W = 16, F = 8, ALFA = 5240; val_ent con i_ent y q_ent con signo de 16 bits; val_sal con frec y audio con signo de 16 bits y modulo con signo de 18 bits, sin contrapresión. Pide: flujo de entrada iq con datos [i_ent, q_ent]; flujo de salida a con datos [audio, frec] y modulo en TUSER, FIFO de 16 y crédito de iq; un registro ESTADO con la ocupación y el desborde del FIFO; modulo no va a un registro porque el núcleo no lo pone a cero en el reset. Prueba: un tono de FM de 1 kHz con 75 kHz de desviación a 240 kS/s y 2000 muestras al azar contra modelo.fm, comparando también TUSER. Juez: herramientas/ip.py hdl/45b-fm --banco, en AXI, Avalon y Wishbone.",
+  "banco": "hdl/45b-fm",
+  "juez": "ip"
+ },
+ {
+  "capitulo": 45,
+  "id": "45b-driver",
+  "tipo": "integracion",
+  "prompt": "Escribe en C99, solo con las macros y funciones de hdl/45b-fm/ip/sw/fm_discriminador.h (adjunto), un fichero fm_vigila.c con: int fm_inicia(uintptr_t base), que devuelve -1 si fm_discriminador_comprueba falla y, si no, borra el aviso de desborde y devuelve 0; e int fm_perdidas(uintptr_t base), que devuelve 1 y borra el aviso si ESTADO.DESB está a 1 (el destino del audio no ha leído a tiempo), y 0 si no. Sin direcciones escritas a mano: la base llega como argumento. Juez: gcc -std=c99 -Wall -Wextra -Werror -c fm_vigila.c -I hdl/45b-fm/ip/sw.",
+  "banco": "hdl/45b-fm",
+  "juez": "gcc"
  }
 ]

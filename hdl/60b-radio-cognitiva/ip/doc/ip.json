@@ -1,0 +1,390 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "60b-radio-cognitiva",
+ "nombre": "radio_cognitiva",
+ "titulo": "Radio cognitiva",
+ "version": "1.0",
+ "id": "0x60B00100",
+ "vlnv": "libro-fpga:libro:radio_cognitiva_axi:1.0",
+ "nucleo": "radio_cognitiva",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {
+  "C": {
+   "valor": 15,
+   "expone": false,
+   "descripcion": "canales de fs/32"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "radio_cognitiva_axi",
+  "avalon": "radio_cognitiva_avalon",
+  "wb": "radio_cognitiva_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "m_axis_ocu",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de radio_cognitiva.ocu_mask (15 bits); FIFO de 4 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "m_axis_cls",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 128,
+    "descripcion": "datos de radio_cognitiva.cls_canal+cls_clase+cls_punt+cls_t+cls_rasgos (128 bits); FIFO de 16 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.FIN o ESTADO.DESB_OCU o ESTADO.DESB_CLS = 1, si CTRL.IRQ_EN = 1"
+   },
+   {
+    "nombre": "x",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 12,
+    "descripcion": "muestra del ADC de 12 bits con signo, una por ciclo"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "aso_ocu",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de radio_cognitiva.ocu_mask (15 bits); FIFO de 4 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "aso_cls",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 128,
+    "descripcion": "datos de radio_cognitiva.cls_canal+cls_clase+cls_punt+cls_t+cls_rasgos (128 bits); FIFO de 16 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "ins_irq_irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.FIN o ESTADO.DESB_OCU o ESTADO.DESB_CLS = 1, si CTRL.IRQ_EN = 1"
+   },
+   {
+    "nombre": "coe_x",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 12,
+    "descripcion": "muestra del ADC de 12 bits con signo, una por ciclo"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "source_ocu",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de radio_cognitiva.ocu_mask (15 bits); FIFO de 4 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "source_cls",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 128,
+    "descripcion": "datos de radio_cognitiva.cls_canal+cls_clase+cls_punt+cls_t+cls_rasgos (128 bits); FIFO de 16 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.FIN o ESTADO.DESB_OCU o ESTADO.DESB_CLS = 1, si CTRL.IRQ_EN = 1"
+   },
+   {
+    "nombre": "x",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 12,
+    "descripcion": "muestra del ADC de 12 bits con signo, una por ciclo"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 60B, versión 1.0",
+   "reset": 1622147328,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 1622147328,
+     "descripcion": "Identificador: 60B, versión 1.0",
+     "reloj": null,
+     "liga": "1622147328",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 4,
+   "descripcion": "Control",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "BARRE",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "pulso",
+     "reset": 0,
+     "descripcion": "Escribir 1 empieza un barrido de la banda",
+     "reloj": null,
+     "liga": "barre",
+     "expr": null
+    },
+    {
+     "nombre": "IRQ_EN",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 deja salir FIN y los desbordes por irq",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 8,
+   "descripcion": "Estado; los w1c se borran escribiendo 1",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "FIN",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Ha terminado un barrido",
+     "reloj": null,
+     "liga": "fin",
+     "expr": null
+    },
+    {
+     "nombre": "DESB_OCU",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Una máscara no cabía en su FIFO",
+     "reloj": null,
+     "liga": "@ocu.desborde",
+     "expr": null
+    },
+    {
+     "nombre": "DESB_CLS",
+     "lsb": 2,
+     "msb": 2,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Un canal clasificado no cabía en su FIFO",
+     "reloj": null,
+     "liga": "@cls.desborde",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [
+  {
+   "nombre": "irq",
+   "fuente": [
+    "ESTADO.FIN",
+    "ESTADO.DESB_OCU",
+    "ESTADO.DESB_CLS"
+   ],
+   "habilita": "CTRL.IRQ_EN",
+   "puerto": null
+  }
+ ],
+ "flujos": {
+  "entrada": [],
+  "salida": [
+   {
+    "nombre": "ocu",
+    "partes": [
+     "ocu_mask"
+    ],
+    "valido": "ocu_val",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 15,
+    "ancho_e": "15",
+    "dw": 16,
+    "dw_e": "16",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": 4,
+    "credito": null,
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   },
+   {
+    "nombre": "cls",
+    "partes": [
+     "cls_canal",
+     "cls_clase",
+     "cls_punt",
+     "cls_t",
+     "cls_rasgos"
+    ],
+    "valido": "cls_val",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 128,
+    "ancho_e": "128",
+    "dw": 128,
+    "dw_e": "128",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": 16,
+    "credito": null,
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   }
+  ]
+ },
+ "conduits": [
+  {
+   "nombre": "x",
+   "puerto": "x",
+   "dir": "input",
+   "ancho": 12,
+   "descripcion": "muestra del ADC de 12 bits con signo, una por ciclo",
+   "reposo": 0
+  }
+ ]
+}

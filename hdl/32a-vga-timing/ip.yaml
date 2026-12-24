@@ -1,0 +1,43 @@
+# 32a-vga-timing como IP: los sincronismos y las coordenadas salen como conduit hacia el generador de píxeles.
+nombre: vga_timing
+titulo: Temporización de vídeo VGA
+descripcion: Contadores de línea y de imagen con hsync, vsync, de y las coordenadas del píxel (640 × 480 a 60 Hz por defecto)
+version: "1.0"
+nucleo:
+  modulo: vga_timing
+  ficheros: [rtl/vga_timing.v]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  H_ACT: {valor: 640, expone: true, descripcion: píxeles visibles por línea}
+  H_FP: {valor: 16, expone: true, descripcion: pórtico delantero horizontal}
+  H_SYNC: {valor: 96, expone: true, descripcion: pulso de sincronismo horizontal}
+  H_BP: {valor: 48, expone: true, descripcion: pórtico trasero horizontal}
+  V_ACT: {valor: 480, expone: true, descripcion: líneas visibles}
+  V_FP: {valor: 10, expone: true, descripcion: pórtico delantero vertical}
+  V_SYNC: {valor: 2, expone: true, descripcion: pulso de sincronismo vertical}
+  V_BP: {valor: 33, expone: true, descripcion: pórtico trasero vertical}
+  H_POL: {valor: 0, expone: true, descripcion: "1: pulso horizontal positivo"}
+  V_POL: {valor: 0, expone: true, descripcion: "1: pulso vertical positivo"}
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: EN, acceso: rw, reset: 0, descripcion: "1 barre la pantalla; 0 tiene los contadores en reset"}
+conduits:
+  - {nombre: hsync, puerto: hsync, descripcion: "sincronismo horizontal"}
+  - {nombre: vsync, puerto: vsync, descripcion: "sincronismo vertical"}
+  - {nombre: de, puerto: de, descripcion: "1 en el píxel visible"}
+  - {nombre: x, puerto: x, descripcion: "columna del píxel"}
+  - {nombre: y, puerto: y, descripcion: "línea del píxel"}
+prueba:
+  parametros: {H_ACT: 20, H_FP: 3, H_SYNC: 4, H_BP: 5, V_ACT: 6, V_FP: 2, V_SYNC: 1, V_BP: 3, H_POL: 1, V_POL: 1}
+  conduit:
+    - nombre: dos_imagenes
+      arranque: CTRL.EN
+      ciclos: 800
+      salidas: |
+        p = dict(H_ACT=H_ACT, H_FP=H_FP, H_SYNC=H_SYNC, H_BP=H_BP, V_ACT=V_ACT, V_FP=V_FP, V_SYNC=V_SYNC, V_BP=V_BP, H_POL=H_POL, V_POL=V_POL)
+        s = modelo.salidas(ciclos + 1, **p)[1:]
+        resultado = dict(zip(['hsync', 'vsync', 'de', 'x', 'y'], [list(c) for c in zip(*s)]))

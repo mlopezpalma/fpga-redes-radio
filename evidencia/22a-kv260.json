@@ -1,0 +1,239 @@
+{
+ "fecha": 1798104493.3933253,
+ "vivado": "2024.2",
+ "pasos_validados": {
+  "1": true,
+  "2": true,
+  "3": true,
+  "4": true,
+  "5": true,
+  "6": true,
+  "7": true,
+  "8": true
+ },
+ "intentos_fallidos": [
+  {
+   "fecha": "2026-12-24 10:12",
+   "orden": "launch_runs impl_1 -jobs 4",
+   "resultado": "memoria agotada al sintetizar (tope de 8 GB; el núcleo mató una síntesis fuera de contexto)"
+  }
+ ],
+ "ip_interfaces": [
+  [
+   "clk",
+   "slave",
+   "xilinx.com:signal:clock_rtl:1.0"
+  ],
+  [
+   "rst",
+   "slave",
+   "xilinx.com:signal:reset_rtl:1.0"
+  ],
+  [
+   "M_AXIS",
+   "master",
+   "xilinx.com:interface:axis_rtl:1.0"
+  ],
+  [
+   "irq",
+   "master",
+   "xilinx.com:signal:interrupt_rtl:1.0"
+  ],
+  [
+   "S_AXI_LITE",
+   "slave",
+   "xilinx.com:interface:aximm_rtl:1.0"
+  ]
+ ],
+ "ip_vlnv": "libro-fpga:libro:captura_adc:1.0",
+ "clk_wiz": {
+  "PRIM_IN_FREQ": "99.999",
+  "CLKOUT1_REQUESTED_OUT_FREQ": "150.000",
+  "CLKOUT1_ACTUAL_FREQ": null,
+  "MMCM_CLKFBOUT_MULT_F": "116.500",
+  "MMCM_DIVCLK_DIVIDE": "9",
+  "MMCM_CLKOUT0_DIVIDE_F": "8.625",
+  "PRIMITIVE": "MMCM",
+  "CLKOUT1_JITTER": "178.617",
+  "CLKOUT1_PHASE_ERROR": "315.428"
+ },
+ "direcciones": [
+  {
+   "maestro": "dma/Data_S2MM",
+   "esclavo": "",
+   "segmento": "SEG_ps_HP0_DDR_LOW",
+   "desplazamiento": "0x00000000",
+   "rango": "0x80000000",
+   "excluido": false
+  },
+  {
+   "maestro": "dma/Data_S2MM",
+   "esclavo": "",
+   "segmento": "SEG_ps_HP0_QSPI",
+   "desplazamiento": "0xC0000000",
+   "rango": "0x20000000",
+   "excluido": false
+  },
+  {
+   "maestro": "ps/Data",
+   "esclavo": "",
+   "segmento": "SEG_adc_reg0",
+   "desplazamiento": "0x00A0040000",
+   "rango": "0x0000001000",
+   "excluido": false
+  },
+  {
+   "maestro": "ps/Data",
+   "esclavo": "",
+   "segmento": "SEG_bram_ctrl_Mem0",
+   "desplazamiento": "0x00A0020000",
+   "rango": "0x0000002000",
+   "excluido": false
+  },
+  {
+   "maestro": "ps/Data",
+   "esclavo": "",
+   "segmento": "SEG_dma_Reg",
+   "desplazamiento": "0x00A0030000",
+   "rango": "0x0000010000",
+   "excluido": false
+  },
+  {
+   "maestro": "ps/Data",
+   "esclavo": "",
+   "segmento": "SEG_led_Reg",
+   "desplazamiento": "0x00A0000000",
+   "rango": "0x0000010000",
+   "excluido": false
+  },
+  {
+   "maestro": "ps/Data",
+   "esclavo": "",
+   "segmento": "SEG_uart_Reg",
+   "desplazamiento": "0x00A0010000",
+   "rango": "0x0000010000",
+   "excluido": false
+  }
+ ],
+ "segundos_total": 843.8,
+ "segundos": {
+  "synth_design": 28,
+  "opt_design": 5,
+  "place_design": 28,
+  "route_design": 8,
+  "write_bitstream": 16
+ },
+ "lut": {
+  "usado": 2501.0,
+  "disponible": 117120.0
+ },
+ "ff": {
+  "usado": 3485.0,
+  "disponible": 234240.0
+ },
+ "bram": {
+  "usado": 3.5,
+  "disponible": 144.0
+ },
+ "dsp": {
+  "usado": 0.0,
+  "disponible": 1248.0
+ },
+ "bloques": {
+  "adc": {
+   "modulo": "registrador_adc_0",
+   "lut": 161,
+   "ff": 279,
+   "bram": 0.0,
+   "dsp": 0
+  },
+  "bram": {
+   "modulo": "registrador_bram_0",
+   "lut": 4,
+   "ff": 5,
+   "bram": 2.0,
+   "dsp": 0
+  },
+  "bram_ctrl": {
+   "modulo": "registrador_bram_ctrl_0",
+   "lut": 26,
+   "ff": 12,
+   "bram": 0.0,
+   "dsp": 0
+  },
+  "dma": {
+   "modulo": "registrador_dma_0",
+   "lut": 976,
+   "ff": 1462,
+   "bram": 1.5,
+   "dsp": 0
+  },
+  "irq": {
+   "modulo": "registrador_irq_0",
+   "lut": 0,
+   "ff": 0,
+   "bram": 0.0,
+   "dsp": 0
+  },
+  "led_RnM": {
+   "modulo": "registrador_led_0",
+   "lut": 31,
+   "ff": 36,
+   "bram": 0.0,
+   "dsp": 0
+  },
+  "ps": {
+   "modulo": "registrador_ps_0",
+   "lut": 0,
+   "ff": 0,
+   "bram": 0.0,
+   "dsp": 0
+  },
+  "reloj": {
+   "modulo": "registrador_reloj_0",
+   "lut": 0,
+   "ff": 0,
+   "bram": 0.0,
+   "dsp": 0
+  },
+  "rst_pl": {
+   "modulo": "registrador_rst_pl_0",
+   "lut": 17,
+   "ff": 38,
+   "bram": 0.0,
+   "dsp": 0
+  },
+  "smc": {
+   "modulo": "registrador_smc_0",
+   "lut": 767,
+   "ff": 914,
+   "bram": 0.0,
+   "dsp": 0
+  },
+  "smc_hp": {
+   "modulo": "registrador_smc_hp_0",
+   "lut": 425,
+   "ff": 631,
+   "bram": 0.0,
+   "dsp": 0
+  },
+  "uart": {
+   "modulo": "registrador_uart_0",
+   "lut": 97,
+   "ff": 108,
+   "bram": 0.0,
+   "dsp": 0
+  }
+ },
+ "wns_ns": 1.705,
+ "whs_ns": 0.011,
+ "por_reloj": {
+  "clk_out1_registrador_reloj_0": {
+   "wns_ns": 1.705,
+   "whs_ns": 0.011
+  }
+ },
+ "bitstream_bytes": 7797815,
+ "xsa_bytes": 1337080,
+ "hwh_bytes": 450545
+}

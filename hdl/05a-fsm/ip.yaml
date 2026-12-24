@@ -1,0 +1,61 @@
+# 05a-fsm como IP: el detector de 1011 sobre una línea serie (conduit x, un bit por ciclo). Las dos salidas salen
+# como conduits; la de Moore deja una marca w1c que puede pedir interrupción.
+nombre: detector
+titulo: Detector de la secuencia 1011 (one-hot)
+descripcion: Máquina de estados que reconoce 1011 con solape en una línea serie, con salidas de Moore y de Mealy
+version: "1.0"
+nucleo:
+  modulo: detector
+  ficheros: [rtl/detector.v]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  ONEHOT: {valor: 1, descripcion: "1 un biestable por estado; 0 binario"}
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: EN, acceso: rw, reset: 0, descripcion: "1 detecta; 0 tiene la máquina en reset"}
+      - {nombre: IRQ_EN, acceso: rw, reset: 0, descripcion: "1 deja salir VISTO por irq"}
+  - nombre: FORMA
+    descripcion: Forma del núcleo
+    campos:
+      - {nombre: ONEHOT, acceso: const, valor: ONEHOT, ancho: 1, descripcion: "1 one-hot; 0 binario"}
+  - nombre: ESTADO
+    descripcion: Estado; VISTO se borra escribiendo 1
+    campos:
+      - {nombre: VISTO, acceso: w1c, pone: moore, descripcion: "Se ha reconocido 1011 al menos una vez"}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.VISTO], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: x, puerto: x, descripcion: "línea serie, un bit por ciclo", reposo: 0}
+  - {nombre: moore, puerto: moore, descripcion: "1 el ciclo después del último bit de 1011"}
+  - {nombre: mealy, puerto: mealy, descripcion: "1 en el ciclo del último bit"}
+prueba:
+  conduit:
+    - nombre: reposo
+      arranque: CTRL.EN
+      ciclos: 40
+      salidas: |
+        _, mo, me = modelo.detector([0] * ciclos)
+        resultado = {"moore": mo, "mealy": me}
+  flujo:
+    # x recibe un bit por ciclo (conduit de entrada con lista); al acabar se lee la marca VISTO
+    - nombre: con_patron
+      programa: {CTRL.EN: 1}
+      conduits: {x: "[0, 1, 0, 1, 1, 0, 1, 1, 0, 0]"}
+      lee: {ESTADO.VISTO: 1}
+    - nombre: sin_patron
+      programa: {CTRL.EN: 1}
+      conduits: {x: "[1, 0, 0, 1, 1, 1, 0, 1, 0, 0] * 5"}
+      lee: {ESTADO.VISTO: "int(any(modelo.detector(x)[1]))"}
+    - nombre: aleatoria
+      programa: {CTRL.EN: 1}
+      conduits: {x: "azar(400, 0, 1, 5)"}
+      lee: {ESTADO.VISTO: "int(any(modelo.detector(x)[1]))"}
+  interrupcion:
+    # 1011 por x, un bit por ciclo: VISTO sube y, con IRQ_EN, la interrupción; escribir 1 en VISTO la baja
+    - nombre: irq
+      provoca: {registros: {CTRL.EN: 1}, conduits: {x: "[0, 1, 0, 1, 1, 0, 0, 0]"}}
+      ciclos: 60

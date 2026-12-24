@@ -1,0 +1,71 @@
+# 24a-sdram como IP: cada petición (dato, dirección de palabra, máscara de bytes y escritura) entra en una palabra
+# AXI4-Stream con la contrapresión del controlador; las lecturas salen por otro flujo con FIFO; las patillas de la
+# SDRAM, como conduits. El banco de la IP no tiene memoria al otro lado (sd_dq_i en reposo): comprueba el apretón,
+# el orden y cuántas lecturas salen; los datos y los tiempos los comprueba el banco del núcleo con modelo.Sdram.
+nombre: sdram
+titulo: Controlador de SDRAM SDR de 32 bits
+descripcion: Controlador de SDRAM SDR de 4 bancos, fila abierta o autoprecarga, peticiones en orden por AXI4-Stream
+version: "1.0"
+nucleo:
+  modulo: sdram_ctrl
+  ficheros: [rtl/sdram_ctrl.v]
+  reloj: clk
+  reset: rst
+parametros:
+  DW: {valor: 32, descripcion: bits del dato}
+  BW: {valor: 2, descripcion: bits de banco}
+  RW: {valor: 11, descripcion: bits de fila}
+  CW: {valor: 8, descripcion: bits de columna}
+  AW: {valor: 11, descripcion: bits de sd_a}
+  CL: {valor: 2, expone: true, descripcion: latencia de CAS en ciclos}
+  TRCD: {valor: 2, expone: true}
+  TRP: {valor: 2, expone: true}
+  TRAS: {valor: 5, expone: true}
+  TRC: {valor: 6, expone: true}
+  TRRD: {valor: 2, expone: true}
+  TWR: {valor: 2, expone: true}
+  TRFC: {valor: 6, expone: true}
+  TMRD: {valor: 2, expone: true}
+  TREFI: {valor: 1560, expone: true, descripcion: ciclos entre refrescos}
+  TINIT: {valor: 20000, expone: true, descripcion: ciclos de espera antes de inicializar}
+  ABIERTA: {valor: 1, expone: true, descripcion: "1 fila abierta, 0 autoprecarga"}
+registros:
+  - nombre: ESTADO
+    descripcion: Estado
+    campos:
+      - {nombre: INICIADA, acceso: ro, puerto: iniciada, descripcion: "La SDRAM está inicializada"}
+      - {nombre: DESB, acceso: w1c, pone: "@lec.desborde", descripcion: "Una lectura no cabía en el FIFO"}
+      - {nombre: OCUPACION, acceso: ro, puerto: "@lec.ocupacion", bits: "14:8", descripcion: "Lecturas en el FIFO"}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.DESB]}
+flujos:
+  entrada:
+    - {nombre: pet, datos: [pet_dato, pet_dir, pet_mas, pet_esc], valido: pet_val, listo: pet_listo}
+  salida:
+    - {nombre: lec, datos: lec_dato, valido: lec_val, fifo: 64}
+conduits:
+  - {nombre: sd_cs_n, puerto: sd_cs_n, descripcion: "CS#"}
+  - {nombre: sd_ras_n, puerto: sd_ras_n, descripcion: "RAS#"}
+  - {nombre: sd_cas_n, puerto: sd_cas_n, descripcion: "CAS#"}
+  - {nombre: sd_we_n, puerto: sd_we_n, descripcion: "WE#"}
+  - {nombre: sd_ba, puerto: sd_ba, descripcion: "banco"}
+  - {nombre: sd_a, puerto: sd_a, descripcion: "dirección (fila o columna)"}
+  - {nombre: sd_dqm, puerto: sd_dqm, descripcion: "máscara de bytes"}
+  - {nombre: sd_dq_o, puerto: sd_dq_o, descripcion: "dato hacia la SDRAM"}
+  - {nombre: sd_dq_oe, puerto: sd_dq_oe, descripcion: "1: la FPGA conduce DQ (búfer triestado fuera)"}
+  - {nombre: sd_dq_i, puerto: sd_dq_i, descripcion: "dato desde la SDRAM", reposo: 0}
+prueba:
+  parametros: {TINIT: 200}
+  flujo:
+    - nombre: peticiones
+      entradas:
+        pet: |
+          r = random.Random(24)
+          pal = []
+          for k in range(120):
+              esc = r.random() < 0.6
+              d = r.randrange(1 << 21)
+              pal.append(r.randrange(1 << 32) | d << 32 | (r.randrange(16) if esc else 0) << 53 | int(esc) << 57)
+          resultado = pal
+      salidas:
+        lec: "[0 for w in pet if not w >> 57 & 1]"

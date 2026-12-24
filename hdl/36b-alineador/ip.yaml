@@ -1,0 +1,27 @@
+# 36b-alineador como IP: las palabras del deserializador entran por flujo; el símbolo alineado sale como conduit
+# (el núcleo no tiene valid de salida: sal cambia el ciclo siguiente a cada ent_val).
+nombre: alineador
+titulo: Alineador de comas 8b/10b
+descripcion: Busca la coma de K.28.1, K.28.5 y K.28.7 en los diez desfases y entrega los símbolos alineados
+version: "1.0"
+nucleo:
+  modulo: alineador
+  ficheros: [rtl/alineador.v]
+  reloj: clk
+  reset: rst
+registros:
+  - nombre: ESTADO
+    descripcion: Estado del alineador
+    campos:
+      - {nombre: BLOQUEADO, acceso: ro, puerto: bloqueado, descripcion: "1 desde la primera coma"}
+      - {nombre: DESFASE, acceso: ro, puerto: desfase, bits: "7:4", descripcion: "Desfase fijado (0 a 9 bits)"}
+flujos:
+  entrada:
+    - {nombre: x, datos: ent, valido: ent_val, descripcion: "palabras de 10 bits del deserializador; bit 9 llegó primero"}
+conduits:
+  - {nombre: sal, puerto: sal, descripcion: "símbolo alineado, hacia el decodificador 8b/10b"}
+  - {nombre: coma, puerto: coma, descripcion: "1 si el símbolo es un carácter con coma"}
+prueba:
+  flujo:
+    - nombre: palabras
+      entradas: {x: "modelo.desserializa([0x17C, 0x283, 0x2AA, 0x155] * 20, 3)"}

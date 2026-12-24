@@ -6,7 +6,9 @@ píxeles la caja de cada texto visible (etiquetas, anotaciones, leyendas, marcas
   - texto-línea: una curva, una flecha o un borde que cruza la caja del texto (se muestrea el trazo);
   - texto-caja: un texto que se sale a medias de un rectángulo o una caja redondeada (dentro del todo está bien);
   - leyenda: la caja de la leyenda tapa datos de su panel;
-  - fuera: el texto se sale de la figura y quedaría cortado.
+  - fuera: el texto se sale de la figura y quedaría cortado;
+  - tramo: en los diseños de bloques de herramientas/bd_dibujo.py, dos redes distintas con un tramo de línea en
+    común (una montada sobre otra), que la figura calcula al trazar las conexiones.
 Escribe evidencia/solapes.json (una entrada por PNG) y un resumen en pantalla.
 
 Uso: python herramientas/solapes.py [NN ...]        (sin números: todos los capítulos)
@@ -123,7 +125,7 @@ def revisar(fig) -> list[dict]:
     r = fig.canvas.get_renderer()
     W, H = fig.bbox.width, fig.bbox.height
     textos = _cajas_texto(fig)
-    problemas = []
+    problemas = list(getattr(fig, "_bd_tramos", []))   # bd_dibujo.py: dos redes con un tramo en común
 
     def nota(tipo, t, detalle):
         problemas.append({"tipo": tipo, "texto": t.get_text().strip()[:60], "detalle": detalle})

@@ -1,0 +1,435 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "34b-spi",
+ "nombre": "spi",
+ "titulo": "Maestro SPI",
+ "version": "1.0",
+ "id": "0x34B00100",
+ "vlnv": "libro-fpga:libro:spi_axi:1.0",
+ "nucleo": "spi",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {},
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "spi_axi",
+  "avalon": "spi_avalon",
+  "wb": "spi_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "s_axis_tx",
+    "tipo": "AXI4-Stream",
+    "modo": "esclavo",
+    "ancho": 8,
+    "descripcion": "datos que entran en spi.tx_dato (8 bits); tlast = ultimo",
+    "tlast": true,
+    "reloj": null
+   },
+   {
+    "nombre": "m_axis_rx",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 8,
+    "descripcion": "datos de spi.rx_dato (8 bits); FIFO de 16 palabras y crédito sobre tx",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "sck",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "reloj SPI"
+   },
+   {
+    "nombre": "mosi",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "datos hacia el esclavo"
+   },
+   {
+    "nombre": "miso",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "datos del esclavo"
+   },
+   {
+    "nombre": "cs_n",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "selección del esclavo, activa a 0"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "asi_tx",
+    "tipo": "Avalon-ST",
+    "modo": "esclavo",
+    "ancho": 8,
+    "descripcion": "datos que entran en spi.tx_dato (8 bits); tlast = ultimo",
+    "tlast": true,
+    "reloj": null
+   },
+   {
+    "nombre": "aso_rx",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 8,
+    "descripcion": "datos de spi.rx_dato (8 bits); FIFO de 16 palabras y crédito sobre tx",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "coe_sck",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "reloj SPI"
+   },
+   {
+    "nombre": "coe_mosi",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "datos hacia el esclavo"
+   },
+   {
+    "nombre": "coe_miso",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "datos del esclavo"
+   },
+   {
+    "nombre": "coe_cs_n",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "selección del esclavo, activa a 0"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "sink_tx",
+    "tipo": "flujo LiteX",
+    "modo": "esclavo",
+    "ancho": 8,
+    "descripcion": "datos que entran en spi.tx_dato (8 bits); tlast = ultimo",
+    "tlast": true,
+    "reloj": null
+   },
+   {
+    "nombre": "source_rx",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 8,
+    "descripcion": "datos de spi.rx_dato (8 bits); FIFO de 16 palabras y crédito sobre tx",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "sck",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "reloj SPI"
+   },
+   {
+    "nombre": "mosi",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "datos hacia el esclavo"
+   },
+   {
+    "nombre": "miso",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "datos del esclavo"
+   },
+   {
+    "nombre": "cs_n",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "selección del esclavo, activa a 0"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 34B, versión 1.0",
+   "reset": 883949824,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 883949824,
+     "descripcion": "Identificador: 34B, versión 1.0",
+     "reloj": null,
+     "liga": "883949824",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "MODO",
+   "desp": 4,
+   "descripcion": "Modo SPI",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "CPHA",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "0 muestrea en el primer flanco de SCK",
+     "reloj": null,
+     "liga": "cpha",
+     "expr": null
+    },
+    {
+     "nombre": "CPOL",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "Nivel de SCK en reposo",
+     "reloj": null,
+     "liga": "cpol",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "DIV",
+   "desp": 8,
+   "descripcion": "Medio periodo de SCK en ciclos (≥ 1)",
+   "reset": 50,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 7,
+     "acceso": "rw",
+     "reset": 50,
+     "descripcion": "Medio periodo de SCK en ciclos (≥ 1)",
+     "reloj": null,
+     "liga": "div",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 12,
+   "descripcion": "Estado",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "LISTO",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "1 si no hay una palabra en curso",
+     "reloj": null,
+     "liga": "listo",
+     "expr": null
+    },
+    {
+     "nombre": "OCUP_RX",
+     "lsb": 8,
+     "msb": 12,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Bytes en el FIFO de recepción",
+     "reloj": null,
+     "liga": "@rx.ocupacion",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [],
+ "flujos": {
+  "entrada": [
+   {
+    "nombre": "tx",
+    "partes": [
+     "tx_dato"
+    ],
+    "valido": "inicio",
+    "listo": "listo",
+    "ultimo": "ultimo",
+    "upartes": [],
+    "signo": null,
+    "ancho": 8,
+    "ancho_e": "8",
+    "dw": 8,
+    "dw_e": "8",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": true,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null
+   }
+  ],
+  "salida": [
+   {
+    "nombre": "rx",
+    "partes": [
+     "rx_dato"
+    ],
+    "valido": "rx_val",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 8,
+    "ancho_e": "8",
+    "dw": 8,
+    "dw_e": "8",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": 16,
+    "credito": "tx",
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   }
+  ]
+ },
+ "conduits": [
+  {
+   "nombre": "sck",
+   "puerto": "sck",
+   "dir": "output",
+   "ancho": 1,
+   "descripcion": "reloj SPI",
+   "reposo": null
+  },
+  {
+   "nombre": "mosi",
+   "puerto": "mosi",
+   "dir": "output",
+   "ancho": 1,
+   "descripcion": "datos hacia el esclavo",
+   "reposo": null
+  },
+  {
+   "nombre": "miso",
+   "puerto": "miso",
+   "dir": "input",
+   "ancho": 1,
+   "descripcion": "datos del esclavo",
+   "reposo": null
+  },
+  {
+   "nombre": "cs_n",
+   "puerto": "cs_n",
+   "dir": "output",
+   "ancho": 1,
+   "descripcion": "selección del esclavo, activa a 0",
+   "reposo": null
+  }
+ ]
+}

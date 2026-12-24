@@ -1,0 +1,28 @@
+# 32b-tmds como IP: codificador TMDS de un canal; la entrada (de, c, d) y el carácter son el bus de vídeo (conduit).
+# El núcleo codifica en cada ciclo de píxel y no tiene valid: no hay flujo AXI4-Stream, hay bus de vídeo.
+nombre: tmds
+titulo: Codificador TMDS de un canal
+descripcion: Codificador TMDS 8b/10b de DVI y HDMI con equilibrio de continua; un carácter por ciclo de píxel
+version: "1.0"
+nucleo:
+  modulo: tmds
+  ficheros: [rtl/tmds.v]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: EN, acceso: rw, reset: 0, descripcion: "1 codifica; 0 tiene el núcleo en reset"}
+conduits:
+  - {nombre: de, puerto: de, descripcion: "1 en el píxel visible", reposo: 1}
+  - {nombre: c, puerto: c, descripcion: "control {C1, C0} durante el borrado"}
+  - {nombre: d, puerto: d, descripcion: "componente de color", reposo: 165}
+  - {nombre: q, puerto: q, descripcion: "carácter TMDS; q[0] sale primero hacia el serializador"}
+prueba:
+  conduit:
+    - nombre: color_fijo
+      arranque: CTRL.EN
+      ciclos: 64
+      salidas: "{'q': [modelo.control(0)] + modelo.secuencia([(1, 0, 165)] * ciclos)[0][1:]}"

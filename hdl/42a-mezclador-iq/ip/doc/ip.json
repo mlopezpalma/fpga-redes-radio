@@ -1,0 +1,260 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "42a-mezclador-iq",
+ "nombre": "mezclador_iq",
+ "titulo": "Mezclador IQ con oscilador local",
+ "version": "1.0",
+ "id": "0x42A00100",
+ "vlnv": "libro-fpga:libro:mezclador_iq_axi:1.0",
+ "nucleo": "mezclador_iq",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {
+  "W": {
+   "valor": 12,
+   "expone": false,
+   "descripcion": "bits de la muestra del ADC"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "mezclador_iq_axi",
+  "avalon": "mezclador_iq_avalon",
+  "wb": "mezclador_iq_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "x",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 12,
+    "descripcion": "muestra real del ADC con signo, una por ciclo"
+   },
+   {
+    "nombre": "i",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 13,
+    "descripcion": "fase, con signo"
+   },
+   {
+    "nombre": "q",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 13,
+    "descripcion": "cuadratura, con signo"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "coe_x",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 12,
+    "descripcion": "muestra real del ADC con signo, una por ciclo"
+   },
+   {
+    "nombre": "coe_i",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 13,
+    "descripcion": "fase, con signo"
+   },
+   {
+    "nombre": "coe_q",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 13,
+    "descripcion": "cuadratura, con signo"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "x",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 12,
+    "descripcion": "muestra real del ADC con signo, una por ciclo"
+   },
+   {
+    "nombre": "i",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 13,
+    "descripcion": "fase, con signo"
+   },
+   {
+    "nombre": "q",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 13,
+    "descripcion": "cuadratura, con signo"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 42A, versión 1.0",
+   "reset": 1117782272,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 1117782272,
+     "descripcion": "Identificador: 42A, versión 1.0",
+     "reloj": null,
+     "liga": "1117782272",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 4,
+   "descripcion": "Control",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "EN",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 mezcla; 0 tiene el núcleo en reset (oscilador en fase cero)",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "FCW",
+   "desp": 8,
+   "descripcion": "Palabra de sintonía del oscilador local: f = FCW·f_s/2^32",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "Palabra de sintonía del oscilador local: f = FCW·f_s/2^32",
+     "reloj": null,
+     "liga": "fcw",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": "CTRL.EN",
+ "interrupciones": [],
+ "flujos": {
+  "entrada": [],
+  "salida": []
+ },
+ "conduits": [
+  {
+   "nombre": "x",
+   "puerto": "x",
+   "dir": "input",
+   "ancho": 12,
+   "descripcion": "muestra real del ADC con signo, una por ciclo",
+   "reposo": 1500
+  },
+  {
+   "nombre": "i",
+   "puerto": "i",
+   "dir": "output",
+   "ancho": 13,
+   "descripcion": "fase, con signo",
+   "reposo": null
+  },
+  {
+   "nombre": "q",
+   "puerto": "q",
+   "dir": "output",
+   "ancho": 13,
+   "descripcion": "cuadratura, con signo",
+   "reposo": null
+  }
+ ]
+}

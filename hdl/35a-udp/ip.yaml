@@ -1,0 +1,43 @@
+# 35a-udp como IP: emisor UDP por GMII. La carga se escribe por registros en la RAM del núcleo (dirección, byte y
+# pulso de escritura en una sola palabra); ENVIA saca la trama por el GMII, que es un conduit hacia el PHY.
+nombre: udp_tx
+titulo: Emisor UDP por GMII
+descripcion: Tramas Ethernet II + IPv4 + UDP de 64 bytes de carga con FCS por GMII, un byte por ciclo a 125 MHz
+version: "1.0"
+nucleo:
+  modulo: udp_tx
+  ficheros: [rtl/udp_tx.v, ../34c-crc/rtl/crc.v]
+  reloj: clk
+  reset: rst
+parametros:
+  LONG: {valor: 64, descripcion: "bytes de carga (≥ 18)"}
+  AW: {valor: 6, descripcion: bits de dirección de la RAM de la carga}
+  REG_RAM: {valor: 1, descripcion: registro tras la BRAM}
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: ENVIA, acceso: pulso, puerto: envia, descripcion: "Escribir 1 empieza una trama"}
+      - {nombre: IRQ_EN, acceso: rw, reset: 0, descripcion: "1 deja salir FIN por irq"}
+  - nombre: ESTADO
+    descripcion: Estado
+    campos:
+      - {nombre: OCUPADO, acceso: ro, puerto: ocupado, descripcion: "1 mientras sale una trama o su hueco"}
+      - {nombre: FIN, acceso: w1c, baja: ocupado, descripcion: "Ha acabado una trama (y su hueco); escribir 1 borra"}
+  - nombre: CARGA
+    descripcion: "Un byte de la carga: dirección, dato y ESCRIBE en la misma escritura"
+    campos:
+      - {nombre: DATO, acceso: rw, puerto: dato, reset: 0, descripcion: "Byte de la carga"}
+      - {nombre: DIR, acceso: rw, puerto: dir, bits: "13:8", reset: 0, descripcion: "Posición en la carga (0 a LONG − 1)"}
+      - {nombre: ESCRIBE, acceso: pulso, puerto: escribe, bits: "16", descripcion: "Con 1, guarda DATO en DIR"}
+  - {nombre: LONGITUD, acceso: const, valor: LONG, ancho: 16, descripcion: "Bytes de carga por trama"}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: txd, puerto: txd, descripcion: "GMII TXD[7:0] hacia el PHY"}
+  - {nombre: tx_en, puerto: tx_en, descripcion: "GMII TX_EN"}
+prueba:
+  interrupcion:
+    - nombre: irq
+      provoca: {registros: {CTRL.ENVIA: 1}}
+      ciclos: 400

@@ -1,0 +1,393 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "59d-anomalias",
+ "nombre": "anomalias",
+ "titulo": "Detector de anomalías de un robot",
+ "version": "1.0",
+ "id": "0x59D00100",
+ "vlnv": "libro-fpga:libro:anomalias_axi:1.0",
+ "nucleo": "anomalias",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {},
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "anomalias_axi",
+  "avalon": "anomalias_avalon",
+  "wb": "anomalias_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "s_axis_imu",
+    "tipo": "AXI4-Stream",
+    "modo": "esclavo",
+    "ancho": 48,
+    "descripcion": "datos que entran en anomalias.w+z (48 bits); el núcleo no frena: tready siempre a 1",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "m_axis_res",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 48,
+    "descripcion": "datos de anomalias.r+theta (48 bits); FIFO de 16 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "m_axis_cls",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 32,
+    "descripcion": "datos de anomalias.clase+punt (26 bits); FIFO de 4 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.TRAMA o ESTADO.DESB_RES o ESTADO.DESB_CLS = 1, si CTRL.IRQ_EN = 1"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "asi_imu",
+    "tipo": "Avalon-ST",
+    "modo": "esclavo",
+    "ancho": 48,
+    "descripcion": "datos que entran en anomalias.w+z (48 bits); el núcleo no frena: tready siempre a 1",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "aso_res",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 48,
+    "descripcion": "datos de anomalias.r+theta (48 bits); FIFO de 16 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "aso_cls",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 32,
+    "descripcion": "datos de anomalias.clase+punt (26 bits); FIFO de 4 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "ins_irq_irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.TRAMA o ESTADO.DESB_RES o ESTADO.DESB_CLS = 1, si CTRL.IRQ_EN = 1"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "sink_imu",
+    "tipo": "flujo LiteX",
+    "modo": "esclavo",
+    "ancho": 48,
+    "descripcion": "datos que entran en anomalias.w+z (48 bits); el núcleo no frena: tready siempre a 1",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "source_res",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 48,
+    "descripcion": "datos de anomalias.r+theta (48 bits); FIFO de 16 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "source_cls",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 32,
+    "descripcion": "datos de anomalias.clase+punt (26 bits); FIFO de 4 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.TRAMA o ESTADO.DESB_RES o ESTADO.DESB_CLS = 1, si CTRL.IRQ_EN = 1"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 59D, versión 1.0",
+   "reset": 1506803968,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 1506803968,
+     "descripcion": "Identificador: 59D, versión 1.0",
+     "reloj": null,
+     "liga": "1506803968",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 4,
+   "descripcion": "Control",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "IRQ_EN",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 deja salir TRAMA y los desbordes por irq",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 8,
+   "descripcion": "Estado; los w1c se borran escribiendo 1",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "TRAMA",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Se ha clasificado una trama",
+     "reloj": null,
+     "liga": "val_sal",
+     "expr": null
+    },
+    {
+     "nombre": "DESB_RES",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Un residuo no cabía en su FIFO",
+     "reloj": null,
+     "liga": "@res.desborde",
+     "expr": null
+    },
+    {
+     "nombre": "DESB_CLS",
+     "lsb": 2,
+     "msb": 2,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Una clase no cabía en su FIFO",
+     "reloj": null,
+     "liga": "@cls.desborde",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [
+  {
+   "nombre": "irq",
+   "fuente": [
+    "ESTADO.TRAMA",
+    "ESTADO.DESB_RES",
+    "ESTADO.DESB_CLS"
+   ],
+   "habilita": "CTRL.IRQ_EN",
+   "puerto": null
+  }
+ ],
+ "flujos": {
+  "entrada": [
+   {
+    "nombre": "imu",
+    "partes": [
+     "w",
+     "z"
+    ],
+    "valido": "val_ent",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 48,
+    "ancho_e": "48",
+    "dw": 48,
+    "dw_e": "48",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": 100,
+    "valido_previo": null
+   }
+  ],
+  "salida": [
+   {
+    "nombre": "res",
+    "partes": [
+     "r",
+     "theta"
+    ],
+    "valido": "r_val",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 48,
+    "ancho_e": "48",
+    "dw": 48,
+    "dw_e": "48",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": 16,
+    "credito": null,
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   },
+   {
+    "nombre": "cls",
+    "partes": [
+     "clase",
+     "punt"
+    ],
+    "valido": "val_sal",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 26,
+    "ancho_e": "26",
+    "dw": 32,
+    "dw_e": "32",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": 4,
+    "credito": null,
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   }
+  ]
+ },
+ "conduits": []
+}

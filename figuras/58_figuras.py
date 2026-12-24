@@ -250,6 +250,16 @@ def ondas_mac():
                   desde=0, hasta=23, formato="d")
 
 
+@figura
+def bd():
+    """58b: el diseño de bloques de la DPU tal como lo exporta Vivado (evidencia/58b-bd.json), vista de datos e
+    interrupción con el mapa de direcciones debajo. El diseño entero mide más de 5,5 in: los relojes y los
+    resets van en el texto (tabla de puertos)."""
+    from herramientas import bd_dibujo
+    bd_dibujo.dibujar(bd_dibujo.cargar(Path(__file__).resolve().parents[1] / "evidencia" / "58b-bd.json"),
+                      PNG / "58-bd.png", vista="datos", tabla=True)
+
+
 if __name__ == "__main__":
     for nombre in (sys.argv[1:] or FIG):
         FIG[nombre]()

@@ -1,0 +1,59 @@
+# 37b-viterbi como IP: los símbolos blandos (r0, r1) entran por un flujo; los bits decididos salen por otro, con su
+# posición, de la última a la primera. El comienzo y el fin de la trama son pulsos por registro (el software los
+# escribe antes y después del DMA); OCUPADO dice si el rastreo sigue.
+nombre: viterbi
+titulo: Decodificador de Viterbi K = 7
+descripcion: Viterbi de decisión blanda (3 bits) para el código de tasa 1/2, K = 7, generadores 171 y 133; tramas de hasta 512 pasos
+version: "1.0"
+nucleo:
+  modulo: viterbi
+  ficheros: [rtl/viterbi.v]
+  reloj: clk
+  reset: rst
+parametros:
+  K: {valor: 7, descripcion: longitud de restricción}
+  Q: {valor: 3, descripcion: bits del símbolo blando}
+  W: {valor: 9, descripcion: bits de las métricas}
+  A: {valor: 9, descripcion: "la trama cabe en 2^A pasos"}
+registros:
+  - nombre: CTRL
+    descripcion: Comienzo y fin de trama
+    campos:
+      - {nombre: INICIO, acceso: pulso, puerto: inicio, descripcion: "Escribir 1 empieza una trama (con el flujo parado)"}
+      - {nombre: FIN, acceso: pulso, puerto: fin, descripcion: "Escribir 1 tras el último símbolo empieza el rastreo"}
+  - nombre: ESTADO
+    descripcion: Estado
+    campos:
+      - {nombre: OCUPADO, acceso: ro, puerto: ocupado, descripcion: "1 mientras rastrea"}
+      - {nombre: DESB, acceso: w1c, pone: "@bits.desborde", descripcion: "Un bit no cabía en el FIFO; escribir 1 borra"}
+      - {nombre: OCUPACION, acceso: ro, puerto: "@bits.ocupacion", bits: "17:8", descripcion: "Bits en el FIFO de salida"}
+flujos:
+  entrada:
+    - {nombre: sim, datos: [r0, r1], valido: val_ent, listo: "~inicio & ~fin"}   # inicio y fin van en ciclos sin símbolo
+  salida:
+    - {nombre: bits, datos: [bit_sal, pos_sal], valido: val_sal, fifo: 512}
+prueba:
+  flujo:
+    - nombre: sin_ruido
+      programa: {CTRL.INICIO: 1}
+      entradas:
+        sim: |
+          r = random.Random(5)
+          c = modelo.codifica([r.getrandbits(1) for _ in range(100)] + [0] * 6)
+          resultado = [7 * a | (7 * b) << 3 for a, b in c]
+      despues: {CTRL.FIN: 1}
+      salidas: &b
+        bits: |
+          sal = modelo.viterbi([p & 7 for p in sim], [p >> 3 for p in sim])
+          resultado = [b | (pos << 1) for pos, b in sal]
+    - nombre: con_ruido
+      programa: {CTRL.INICIO: 1}
+      entradas:
+        sim: |
+          r = random.Random(8)
+          info = [r.getrandbits(1) for _ in range(400)]
+          c = modelo.codifica(info + [0] * 6)
+          s = math.sqrt(1 / (2 * 0.5 * 10 ** (3.0 / 10)))
+          resultado = [modelo.cuantifica(1 - 2 * a + r.gauss(0, s)) | modelo.cuantifica(1 - 2 * b + r.gauss(0, s)) << 3 for a, b in c]
+      despues: {CTRL.FIN: 1}
+      salidas: *b

@@ -1,0 +1,398 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "52a-sistolico",
+ "nombre": "sistolico",
+ "titulo": "Array sistólico 4 × 4 de enteros de 8 bits",
+ "version": "1.0",
+ "id": "0x52A00100",
+ "vlnv": "libro-fpga:libro:sistolico_axi:1.0",
+ "nucleo": "sistolico",
+ "lenguaje": "verilog",
+ "ancho_direccion": 5,
+ "tamano": 32,
+ "parametros": {
+  "N": {
+   "valor": 4,
+   "expone": false,
+   "descripcion": "filas y columnas del array"
+  },
+  "W": {
+   "valor": 8,
+   "expone": false,
+   "descripcion": "bits con signo de A y B"
+  },
+  "ACC": {
+   "valor": 24,
+   "expone": false,
+   "descripcion": "bits con signo de cada elemento de C"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "sistolico_axi",
+  "avalon": "sistolico_avalon",
+  "wb": "sistolico_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 32 bytes, 5 bits de dirección"
+   },
+   {
+    "nombre": "s_axis_ab",
+    "tipo": "AXI4-Stream",
+    "modo": "esclavo",
+    "ancho": 64,
+    "descripcion": "datos que entran en sistolico.a_col+b_fila (64 bits); el núcleo no frena: tready siempre a 1; tuser 1 bits (ent_pri); tlast = ent_ult",
+    "tlast": true,
+    "reloj": null
+   },
+   {
+    "nombre": "m_axis_c",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 384,
+    "descripcion": "datos de sistolico.c (384 bits); FIFO de 4 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.C o ESTADO.DESB = 1, si CTRL.IRQ_EN = 1"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 8 palabras, readLatency 1"
+   },
+   {
+    "nombre": "asi_ab",
+    "tipo": "Avalon-ST",
+    "modo": "esclavo",
+    "ancho": 64,
+    "descripcion": "datos que entran en sistolico.a_col+b_fila (64 bits); el núcleo no frena: tready siempre a 1; tuser 1 bits (ent_pri); tlast = ent_ult",
+    "tlast": true,
+    "reloj": null
+   },
+   {
+    "nombre": "aso_c",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 384,
+    "descripcion": "datos de sistolico.c (384 bits); FIFO de 4 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "ins_irq_irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.C o ESTADO.DESB = 1, si CTRL.IRQ_EN = 1"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 8 palabras"
+   },
+   {
+    "nombre": "sink_ab",
+    "tipo": "flujo LiteX",
+    "modo": "esclavo",
+    "ancho": 64,
+    "descripcion": "datos que entran en sistolico.a_col+b_fila (64 bits); el núcleo no frena: tready siempre a 1; tuser 1 bits (ent_pri); tlast = ent_ult",
+    "tlast": true,
+    "reloj": null
+   },
+   {
+    "nombre": "source_c",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 384,
+    "descripcion": "datos de sistolico.c (384 bits); FIFO de 4 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.C o ESTADO.DESB = 1, si CTRL.IRQ_EN = 1"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 52A, versión 1.0",
+   "reset": 1386217728,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 1386217728,
+     "descripcion": "Identificador: 52A, versión 1.0",
+     "reloj": null,
+     "liga": "1386217728",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "FORMA",
+   "desp": 4,
+   "descripcion": "Forma del array",
+   "reset": 1574916,
+   "campos": [
+    {
+     "nombre": "N",
+     "lsb": 0,
+     "msb": 7,
+     "acceso": "const",
+     "reset": 4,
+     "descripcion": "Filas y columnas (N)",
+     "reloj": null,
+     "liga": "N",
+     "expr": "N"
+    },
+    {
+     "nombre": "W",
+     "lsb": 8,
+     "msb": 15,
+     "acceso": "const",
+     "reset": 8,
+     "descripcion": "Bits de A y B (W)",
+     "reloj": null,
+     "liga": "W",
+     "expr": "W"
+    },
+    {
+     "nombre": "ACC",
+     "lsb": 16,
+     "msb": 23,
+     "acceso": "const",
+     "reset": 24,
+     "descripcion": "Bits de cada elemento de C (ACC)",
+     "reloj": null,
+     "liga": "ACC",
+     "expr": "ACC"
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 8,
+   "descripcion": "Control",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "IRQ_EN",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 deja salir C y DESB por irq",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 12,
+   "descripcion": "Estado; los w1c se borran escribiendo 1",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "C",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Ha salido una matriz C",
+     "reloj": null,
+     "liga": "sal_val",
+     "expr": null
+    },
+    {
+     "nombre": "DESB",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Una C no cabía en el FIFO de salida",
+     "reloj": null,
+     "liga": "@c.desborde",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "OCUPACION",
+   "desp": 16,
+   "descripcion": "Matrices en el FIFO de salida",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 2,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Matrices en el FIFO de salida",
+     "reloj": null,
+     "liga": "@c.ocupacion",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [
+  {
+   "nombre": "irq",
+   "fuente": [
+    "ESTADO.C",
+    "ESTADO.DESB"
+   ],
+   "habilita": "CTRL.IRQ_EN",
+   "puerto": null
+  }
+ ],
+ "flujos": {
+  "entrada": [
+   {
+    "nombre": "ab",
+    "partes": [
+     "a_col",
+     "b_fila"
+    ],
+    "valido": "ent_val",
+    "listo": null,
+    "ultimo": "ent_ult",
+    "upartes": [
+     "ent_pri"
+    ],
+    "signo": null,
+    "ancho": 64,
+    "ancho_e": "64",
+    "dw": 64,
+    "dw_e": "64",
+    "uw_e": "1",
+    "ancho_usuario": 1,
+    "reloj": null,
+    "tiene_last": true,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null
+   }
+  ],
+  "salida": [
+   {
+    "nombre": "c",
+    "partes": [
+     "c"
+    ],
+    "valido": "sal_val",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 384,
+    "ancho_e": "384",
+    "dw": 384,
+    "dw_e": "384",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": 4,
+    "credito": null,
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   }
+  ]
+ },
+ "conduits": []
+}

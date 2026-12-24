@@ -3,6 +3,37 @@
   "capitulo": 36,
   "id": "36a-8b10b",
   "prompt": "Escribe en Verilog-2005 sintetizable el módulo c8b10b con los puertos de hdl/36a-8b10b/rtl/c8b10b.v. Codificador 8b/10b de Widmer y Franaszek en un ciclo: x = dato[4:0] al 5b/6b, y = dato[7:5] al 3b/4b; cod = {abcdei, fghj} con a en el bit 9; disparidad RD− tras el reset; complementa el sub-bloque desequilibrado con RD+, alterna D.07 y D.x.3; A7 con RD− para x = 17, 18, 20 y con RD+ para x = 11, 13, 14; K.28.y y K.23/27/29/30.7. Decodificador con una ROM de 1024 × 11 leída de dec_tabla.hex. Debe pasar tb/test_c8b10b.py, que compara bit a bit con modelo.py (adjuntos).",
-  "banco": "hdl/36a-8b10b"
+  "banco": "hdl/36a-8b10b",
+  "tipo": "nucleo"
+ },
+ {
+  "capitulo": 36,
+  "id": "36c-ip",
+  "tipo": "ip",
+  "prompt": "Escribe el ip.yaml (formato en la cabecera de herramientas/ip.py) que convierte en IP el núcleo prbs de hdl/36c-prbs sin tocar su RTL. Núcleo: N = 7, T = 6, W = 10 (PRBS7, x^7 + x^6 + 1, 10 bits por ciclo); clk; rst síncrono alto; gen_en, inyecta (invierte el primer bit de la palabra), gen[9:0] (una palabra por ciclo, sin valid); comprobador autosincronizado con chk_val, chk[9:0], err_pal[9:0] y errores[31:0]. Pide: CTRL.EN que tenga el núcleo en reset mientras valga 0, gen_en atado a 1, CTRL.INYECTA (pulso); ERRORES (ro); flujo de entrada chk; gen y err_pal como conduits. En prueba, un caso de conduit de 300 ciclos contra modelo.genera. Juez: herramientas/ip.py hdl/36c-prbs --banco, que prueba la IP por AXI4-Lite + AXI4-Stream, Avalon y Wishbone.",
+  "banco": "hdl/36c-prbs",
+  "juez": "ip"
+ },
+ {
+  "capitulo": 36,
+  "id": "36c-driver",
+  "tipo": "integracion",
+  "prompt": "Escribe en C una medida de tasa de error de bit con la IP prbs_axi de 36c: ber_mide(base, uint64_t bits, void (*espera)(uint64_t)) pone CTRL.EN a 0 y a 1 (borra la cuenta), espera el tiempo en que pasan esos bits (lo calcula el llamador), lee ERRORES y devuelve errores/bits como double; ber_prueba(base) pulsa CTRL.INYECTA cuatro veces y comprueba que ERRORES ha subido en 4. Solo C99 y la cabecera generada (sw/prbs.h, con sus desplazamientos, máscaras y funciones prbs_pon_<reg>_<campo>(), prbs_<reg>_<campo>() y prbs_borra_<reg>_<campo>() sobre una base uintptr_t); la base llega como argumento. Juez: gcc -std=c99 -Wall -Werror -c contra hdl/36c-prbs/ip/sw/prbs.h, sin avisos.",
+  "banco": "hdl/36c-prbs",
+  "juez": "gcc"
+ },
+ {
+  "capitulo": 36,
+  "id": "36-e9-alineador-confirma",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 el módulo alineador_confirma: el alineador de comas de 36b (busca 0011111 o 1100000 en los diez desfases de dos palabras seguidas {prev, ent}, el primer desfase con coma gana) que, una vez bloqueado, solo cambia de desfase cuando ve dos comas seguidas en el mismo desfase nuevo; una coma en el desfase actual borra la candidata. Puertos los de 36b: clk, rst, ent_val, ent[9:0] (ent[9] llegó primero), sal[9:0], coma, bloqueado, desfase[3:0]. El banco compara con el modelo un flujo con un deslizamiento de un bit y otro con una sola coma falsa que no debe mover el desfase. Juez: el banco de soluciones/36-e9-alineador-confirma.",
+  "banco": "soluciones/36-e9-alineador-confirma"
+ },
+ {
+  "capitulo": 36,
+  "id": "36-e10-prbs31",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 el envoltorio prbs31 que instancie prbs de 36c con N = 31, T = 28 y W = 16. Puertos: clk, rst, gen_en, inyecta, gen[15:0], chk_val, chk[15:0], err_pal[15:0], errores[31:0]. El banco compara 2000 palabras con el modelo, inyecta cuatro errores y comprueba que el contador da 12, y mide la proporción de unos. Juez: el banco de soluciones/36-e10-prbs31.",
+  "banco": "soluciones/36-e10-prbs31"
  }
 ]

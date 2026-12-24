@@ -1,0 +1,48 @@
+# 32c-dvi-patron como IP: patrón de prueba DVI; los tres caracteres TMDS salen como conduit hacia los serializadores.
+nombre: dvi_patron
+titulo: Generador de patrón DVI
+descripcion: Temporización VGA, patrón de prueba y tres codificadores TMDS; tres caracteres de 10 bits por ciclo de píxel
+version: "1.0"
+nucleo:
+  modulo: dvi_patron
+  ficheros: [../32a-vga-timing/rtl/vga_timing.v, ../32b-tmds/rtl/tmds.v, rtl/patron.v, rtl/dvi_patron.v]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  H_ACT: {valor: 640, expone: true, descripcion: píxeles visibles por línea}
+  H_FP: {valor: 16, expone: true, descripcion: pórtico delantero horizontal}
+  H_SYNC: {valor: 96, expone: true, descripcion: pulso de sincronismo horizontal}
+  H_BP: {valor: 48, expone: true, descripcion: pórtico trasero horizontal}
+  V_ACT: {valor: 480, expone: true, descripcion: líneas visibles}
+  V_FP: {valor: 10, expone: true, descripcion: pórtico delantero vertical}
+  V_SYNC: {valor: 2, expone: true, descripcion: pulso de sincronismo vertical}
+  V_BP: {valor: 33, expone: true, descripcion: pórtico trasero vertical}
+  H_POL: {valor: 0, expone: true, descripcion: "1: pulso horizontal positivo"}
+  V_POL: {valor: 0, expone: true, descripcion: "1: pulso vertical positivo"}
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: EN, acceso: rw, reset: 0, descripcion: "1 emite; 0 tiene el núcleo en reset"}
+  - {nombre: PATRON, acceso: rw, puerto: sel, reset: 0, descripcion: "Patrón de prueba (0 a 3)"}
+conduits:
+  - {nombre: tmds0, puerto: tmds0, descripcion: "carácter del canal 0 (azul, con hsync y vsync)"}
+  - {nombre: tmds1, puerto: tmds1, descripcion: "carácter del canal 1 (verde)"}
+  - {nombre: tmds2, puerto: tmds2, descripcion: "carácter del canal 2 (rojo)"}
+prueba:
+  parametros: {H_ACT: 16, H_FP: 2, H_SYNC: 3, H_BP: 3, V_ACT: 6, V_FP: 1, V_SYNC: 1, V_BP: 2}
+  conduit:
+    - nombre: barras
+      programa: {PATRON: 0}
+      arranque: CTRL.EN
+      ciclos: 600
+      salidas: &dvi |
+        p = dict(H_ACT=H_ACT, H_FP=H_FP, H_SYNC=H_SYNC, H_BP=H_BP, V_ACT=V_ACT, V_FP=V_FP, V_SYNC=V_SYNC, V_BP=V_BP, H_POL=H_POL, V_POL=V_POL)
+        s = modelo.salidas(ciclos + 1, programa['PATRON'], **p)[1:]
+        resultado = dict(zip(['tmds0', 'tmds1', 'tmds2'], [list(c) for c in zip(*s)]))
+    - nombre: rejilla
+      programa: {PATRON: 3}
+      arranque: CTRL.EN
+      ciclos: 600
+      salidas: *dvi

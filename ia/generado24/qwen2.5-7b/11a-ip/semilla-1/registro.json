@@ -1,0 +1,80 @@
+{
+ "id": "11a-ip",
+ "capitulo": 11,
+ "tipo": "ip",
+ "juez": "ip-hls",
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "hls_ip",
+ "adjuntos": [
+  "herramientas/ip.py (cabecera: el formato de ip.yaml)",
+  "hls/fir.cpp",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 83.8,
+   "tokens": 603,
+   "tokens_prompt": 4619,
+   "espera_cerrojo": 0.0,
+   "lineas": 46,
+   "ip_py_fecha": "2026-12-24 15:06",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "11a-fir-hls: ERROR nombre '11a-fir-hls': minúsculas, cifras y _",
+   "segundos_juez": 0.2
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 64.6,
+   "tokens": 507,
+   "tokens_prompt": 5288,
+   "espera_cerrojo": 0.0,
+   "lineas": 46,
+   "ip_py_fecha": "2026-12-24 15:06",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "  File \"shutil.py\", line 254, in copyfile\n    with open(src, 'rb') as fsrc:\nFileNotFoundError: [Errno 2] No such file or directory: 'fir_coef.hex'",
+   "segundos_juez": 0.2
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 74.2,
+   "tokens": 557,
+   "tokens_prompt": 5881,
+   "espera_cerrojo": 0.0,
+   "lineas": 49,
+   "ip_py_fecha": "2026-12-24 15:06",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "11a-fir-hls: ERROR Vitis HLS falla (1): roductos/Libro-024/repo/.construccion/ia24/ip/qwen2.5-7b/11a-ip/s1-k3/.construccion/ip/11a-fir-hls/hls/prj/sol'.\nERROR: [HLS 207-812] 'fir_coef.h' file not found (fir.cpp:3:10)\n11a-fir-hls: ERROR falta lo que da Vitis HLS: ejecuta herramientas/ip.py hdl/11a-fir-hls --hls",
+   "segundos_juez": 5.9
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 83.2,
+   "tokens": 567,
+   "tokens_prompt": 6621,
+   "espera_cerrojo": 0.0,
+   "lineas": 50,
+   "ip_py_fecha": "2026-12-24 15:06",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "11a-fir-hls: ERROR Vitis HLS falla (1): uctos/Libro-024/repo/.construccion/ia24/ip/qwen2.5-7b/11a-ip/s1-k4/.construccion/ip/11a-fir-hls/hls/prj/sol'.\nERROR: [HLS 207-812] 'fir_coef.h' file not found (fir.cpp:3:10)\n11a-fir-hls: ERROR falta lo que da Vitis HLS: ejecuta herramientas/ip.py hdl/11a-fir-hls --hls",
+   "segundos_juez": 25.5
+  }
+ ],
+ "fin": true
+}

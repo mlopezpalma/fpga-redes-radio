@@ -3,6 +3,37 @@
   "capitulo": 41,
   "id": "41a-estereo-sad",
   "prompt": "Escribe en Verilog-2005 el módulo estereo_sad #(ANCHO=160, BPP=8, D=16) con los puertos de hdl/41a-estereo-sad/rtl/estereo_sad.v. Entran a la vez izq_e y der_e de la misma posición con val_e y sof_e. Usa ventana3x3 de hdl/33a-sobel con BPP = 16 y el píxel {der_e, izq_e}. Para d = 0..D-1, SAD de la ventana 3x3 entre la izquierda en x y la derecha en x-d, sumando por columnas; disp_s = el d de menor SAD (el menor si empatan), sad_s = esa SAD. dentro_s = fila >= 2 y columna >= D+1; fuera, disp_s = sad_s = 0. Nada avanza sin val_e. Latencia 6 + log2(D). Debe pasar tb/test_estereo.py, que compara bit a bit con modelo.py (adjuntos).",
-  "banco": "hdl/41a-estereo-sad"
+  "banco": "hdl/41a-estereo-sad",
+  "tipo": "nucleo"
+ },
+ {
+  "capitulo": 41,
+  "id": "41-e9-umbral",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 el módulo estereo_umbral #(ANCHO=160, D=16, DW=$clog2(D), UMBRAL=300), un envoltorio de estereo_sad de 41a (que se compila con él y con la ventana 3×3 de 33a) con un registro más de latencia: añade fiable_s, que vale 0 si la SAD mínima pasa de UMBRAL, y en ese caso disp_s = 0. Puertos: clk, rst, val_e, sof_e, izq_e[7:0], der_e[7:0]; val_s, sof_s, fiable_s, disp_s[DW-1:0], sad_s[11:0]. Escribe también modelo.py con el de 41a. Juez: el banco de soluciones/41-e9-umbral, bit a bit con la escena de σ = 20 y con imágenes aleatorias.",
+  "banco": "soluciones/41-e9-umbral"
+ },
+ {
+  "capitulo": 41,
+  "id": "41-e10-census",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 el módulo estereo_census #(ANCHO=160, D=16, DW=$clog2(D)): estéreo por transformada census de 3×3 (cada píxel, 8 bits: vecino menor que el centro) y coste igual a la distancia de Hamming entre el código izquierdo en x y el derecho en x − d, con la ventana 3×3 de hdl/33a-sobel y el árbol de mínimos de 41a. Puertos: clk, rst, val_e, sof_e, izq_e[7:0], der_e[7:0]; val_s, sof_s, dentro_s, disp_s[DW-1:0], coste_s[3:0]. Escribe también modelo.py bit a bit. Juez: el banco de soluciones/41-e10-census, también con la cámara derecha un 30 % más oscura.",
+  "banco": "soluciones/41-e10-census"
+ },
+ {
+  "capitulo": 41,
+  "id": "41a-ip",
+  "tipo": "ip",
+  "prompt": "Escribe el ip.yaml (formato en la cabecera de herramientas/ip.py) que convierte en IP el núcleo estereo_sad de hdl/41a-estereo-sad sin tocar su RTL; se compila con hdl/33a-sobel/rtl/ventana3x3.v. Núcleo: clk; rst síncrono activo alto; ANCHO = 160, BPP = 8, D = 16; val_e, sof_e (primer píxel de la imagen), izq_e[7:0], der_e[7:0]; val_s, sof_s, dentro_s, disp_s[3:0] y sad_s[11:0] diez ciclos después, sin contrapresión. Pide: flujo de entrada par con datos [izq_e, der_e] y sof_e en TUSER; flujo de salida disp con datos [disp_s, sad_s], TUSER [sof_s, dentro_s], TLAST cada ANCHO palabras (fin de línea, como AXI4-Stream Video), FIFO de 32 y crédito de par; un registro constante GEOMETRIA con ANCHO en los bits 15:0 y D en los 31:16; ESTADO con la ocupación y el desborde. Prueba: la escena sintética de 24 líneas con σ = 4, tres pares aleatorios de 160 × 8 y dos imágenes extremas (plana y blanco contra negro), contra modelo.estereo. Juez: herramientas/ip.py hdl/41a-estereo-sad --banco, en AXI, Avalon y Wishbone.",
+  "banco": "hdl/41a-estereo-sad",
+  "juez": "ip"
+ },
+ {
+  "capitulo": 41,
+  "id": "41a-bd",
+  "tipo": "integracion",
+  "prompt": "Escribe el Tcl para Vivado 2024.2 que crea el diseño de bloques de la Kria KV260 (parte xck26-sfvc784-2LV-c, placa xilinx.com:kv260_som:part0:1.4) con la IP libro-fpga:libro:estereo_sad_axi:1.0, cuyo repositorio se pasa como primer argumento: el PS zynq_ultra_ps_e con el preset de la placa, M_AXI_HPM0_FPD de 32 bits y pl_clk0 a 100 MHz; SmartConnect y Processor System Reset por apply_bd_automation; un AXI4-Stream Data FIFO (axis_data_fifo) de 512 palabras delante de s_axis_par, con su entrada a un puerto externo; m_axis_disp a otro AXI4-Stream Data FIFO y su salida a un puerto externo; los dos FIFO en el reloj y el reset de la IP; los puertos externos de flujo con la FREQ_HZ de pl_clk0; assign_bd_address y validate_bd_design sin errores. Empieza con set_param general.maxThreads 4. Juez: Vivado en modo batch: el diseño debe validar.",
+  "banco": "hdl/41a-estereo-sad",
+  "juez": "vivado"
  }
 ]

@@ -1,0 +1,303 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "36c-prbs",
+ "nombre": "prbs",
+ "titulo": "Generador y comprobador PRBS7",
+ "version": "1.0",
+ "id": "0x36C00100",
+ "vlnv": "libro-fpga:libro:prbs_axi:1.0",
+ "nucleo": "prbs",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {
+  "N": {
+   "valor": 7,
+   "expone": false,
+   "descripcion": "grado del polinomio"
+  },
+  "T": {
+   "valor": 6,
+   "expone": false,
+   "descripcion": "segunda toma del polinomio"
+  },
+  "W": {
+   "valor": 10,
+   "expone": false,
+   "descripcion": "bits por palabra"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "prbs_axi",
+  "avalon": "prbs_avalon",
+  "wb": "prbs_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "s_axis_chk",
+    "tipo": "AXI4-Stream",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en prbs.chk (10 bits); el núcleo no frena: tready siempre a 1",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "gen",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 10,
+    "descripcion": "palabra PRBS hacia el serializador; el bit 9 sale primero"
+   },
+   {
+    "nombre": "err_pal",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 10,
+    "descripcion": "1 en cada bit erróneo de la última palabra comprobada"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "asi_chk",
+    "tipo": "Avalon-ST",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en prbs.chk (10 bits); el núcleo no frena: tready siempre a 1",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "coe_gen",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 10,
+    "descripcion": "palabra PRBS hacia el serializador; el bit 9 sale primero"
+   },
+   {
+    "nombre": "coe_err_pal",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 10,
+    "descripcion": "1 en cada bit erróneo de la última palabra comprobada"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "sink_chk",
+    "tipo": "flujo LiteX",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en prbs.chk (10 bits); el núcleo no frena: tready siempre a 1",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "gen",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 10,
+    "descripcion": "palabra PRBS hacia el serializador; el bit 9 sale primero"
+   },
+   {
+    "nombre": "err_pal",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 10,
+    "descripcion": "1 en cada bit erróneo de la última palabra comprobada"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 36C, versión 1.0",
+   "reset": 918552832,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 918552832,
+     "descripcion": "Identificador: 36C, versión 1.0",
+     "reloj": null,
+     "liga": "918552832",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 4,
+   "descripcion": "Control",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "EN",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 genera y comprueba; 0 tiene el núcleo en reset (borra la cuenta)",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    },
+    {
+     "nombre": "INYECTA",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "pulso",
+     "reset": 0,
+     "descripcion": "Escribir 1 invierte el primer bit de la palabra siguiente",
+     "reloj": null,
+     "liga": "inyecta",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ERRORES",
+   "desp": 8,
+   "descripcion": "Bits erróneos contados por el comprobador",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Bits erróneos contados por el comprobador",
+     "reloj": null,
+     "liga": "errores",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": "CTRL.EN",
+ "interrupciones": [],
+ "flujos": {
+  "entrada": [
+   {
+    "nombre": "chk",
+    "partes": [
+     "chk"
+    ],
+    "valido": "chk_val",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 10,
+    "ancho_e": "10",
+    "dw": 16,
+    "dw_e": "16",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null
+   }
+  ],
+  "salida": []
+ },
+ "conduits": [
+  {
+   "nombre": "gen",
+   "puerto": "gen",
+   "dir": "output",
+   "ancho": 10,
+   "descripcion": "palabra PRBS hacia el serializador; el bit 9 sale primero",
+   "reposo": null
+  },
+  {
+   "nombre": "err_pal",
+   "puerto": "err_pal",
+   "dir": "output",
+   "ancho": 10,
+   "descripcion": "1 en cada bit erróneo de la última palabra comprobada",
+   "reposo": null
+  }
+ ]
+}

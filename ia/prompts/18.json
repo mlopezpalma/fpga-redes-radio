@@ -2,7 +2,48 @@
  {
   "capitulo": 18,
   "id": "18a-integrador",
+  "tipo": "nucleo",
   "prompt": "Escribe en Verilog-2005 sintetizable el módulo integrador #(W=16, A=20) con los puertos de hdl/18a-integrador/rtl/integrador.v (clk, rst, x con signo de W bits, x_val, resta; salidas y con signo de A bits y sat): en cada flanco con x_val, s = y + x (resta = 0) o s = y - x (resta = 1), y <- s saturado a [-LIM, LIM] con LIM = 2^(A-1) - 1, y sat <- 1 si s estaba fuera de ese intervalo; sin x_val, y y sat no cambian; latencia 1; reset síncrono rst que pone y = 0 y sat = 0. Ojo: -x de x = -2^(W-1) no cabe en W bits. Debe pasar tb/test_integrador.py, que compara cada salida bit a bit con modelo.py (adjuntos).",
   "banco": "hdl/18a-integrador"
+ },
+ {
+  "capitulo": 18,
+  "id": "18a-integrador-ip",
+  "tipo": "ip",
+  "prompt": "Escribe el ip.yaml de hdl/18a-integrador para herramientas/ip.py (el formato está en su cabecera, adjunta). Núcleo integrador #(W=16, A=20) en rtl/integrador.v: clk, rst síncrono alto, x[15:0] con signo y x_val (sin contrapresión), resta, y[19:0] con signo (el acumulador, sin válido) y sat. La IP: flujo de entrada x; CTRL con EN (rw, reset 1, el núcleo en reset con 0), RESTA (al puerto resta) e IRQ_EN; ESTADO con SAT (ro) y SATURO (w1c, lo pone sat); ACUM, de solo lectura; irq = IRQ_EN y SATURO. Prueba de interrupción: 22 muestras de 30000 deben saturar. Lo juzga herramientas/ip.py --banco sobre lo generado: registros, flujos contra modelo.py e interrupción por AXI, Avalon y Wishbone.",
+  "banco": "hdl/18a-integrador",
+  "juez": "ip"
+ },
+ {
+  "capitulo": 18,
+  "id": "18a-integrador-integracion",
+  "tipo": "integracion",
+  "prompt": "Escribe en C99 un driver bare-metal para la IP integrador_axi usando solo la cabecera generada integrador.h (adjunta). Funciones: int integ_inicia(uintptr_t base, int restar), que comprueba el ID, borra el acumulador (EN a 0 y a 1), fija RESTA, borra SATURO y habilita la interrupción; int32_t integ_lee(uintptr_t base), que devuelve ACUM con el signo de sus 20 bits extendido a 32; int integ_saturo(uintptr_t base), que devuelve SATURO y lo borra. Sin direcciones a mano: la base llega como argumento. Lo juzga gcc -std=c99 -Wall -Werror -c contra la cabecera generada (adjunta).",
+  "banco": "hdl/18a-integrador",
+  "juez": "gcc"
+ },
+ {
+  "capitulo": 18,
+  "id": "18-e6-frontera",
+  "tipo": "ejercicio",
+  "prompt": "Añade a tb/test_integrador.py (cocotb) de 18a una prueba frontera para integrador #(W=16, A=20), cuyos puertos son clk, rst, x[15:0] con signo, x_val, resta, y[19:0] con signo y sat, con y saturado a ±LIM, LIM = 2^19 − 1, y latencia 1: lleva y a LIM − 1000 con sumas y suma 1000, de modo que s = LIM exactamente (sat debe quedar a 0), y lo mismo con −LIM restando. Compara cada ciclo con modelo.integrador. La prueba debe pasar con el diseño bueno y fallar con los mutantes s >= LIM y s <= −LIM.",
+  "banco": "soluciones/18-e6-frontera",
+  "juez": "banco"
+ },
+ {
+  "capitulo": 18,
+  "id": "18-e7-integrador-asim",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 sintetizable integrador_asim #(W=16, A=20) con los puertos de 18a (clk, rst síncrono, x[W-1:0] con signo, x_val, resta; y[A-1:0] con signo, sat): en cada flanco con x_val, s = y ± x y y <- s saturado a [−2^(A−1), 2^(A−1) − 1], todo el rango de A bits, con sat = 1 si se recortó; sin x_val no cambian; latencia 1. Debe pasar tb/test_integrador_asim.py contra modelo.py (adjuntos).",
+  "banco": "soluciones/18-e7-integrador-asim",
+  "juez": "banco"
+ },
+ {
+  "capitulo": 18,
+  "id": "18-e8-integrador-xs",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 sintetizable integrador_xs #(W=16, A=20) con los puertos de 18a (clk, rst síncrono, x[W-1:0] con signo, x_val, resta; y[A-1:0] con signo, sat), con ±x registrado en una señal xs de W+1 bits para sacar la negación del lazo del acumulador: latencia 2 entre x_val e y; saturación simétrica en ±(2^(A−1) − 1) y sat como en 18a. Debe pasar tb/test_integrador_xs.py contra modelo.py (adjuntos).",
+  "banco": "soluciones/18-e8-integrador-xs",
+  "juez": "banco"
  }
 ]

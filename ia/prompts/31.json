@@ -3,6 +3,37 @@
   "capitulo": 31,
   "id": "31a-eco",
   "prompt": "Escribe en Verilog-2005 sintetizable el módulo eco #(W=16, AW=12) con los puertos de hdl/31a-eco/rtl/eco.v: y[n] = sat(x[n] + round(g·y[n-d])), g en Q1.(W-1) con signo, redondeo al más cercano sumando 2^(W-2) y desplazando W-1 bits; línea de retardo circular de 2^AW palabras en BRAM (lectura síncrona en wp-d al llegar val_ent, escritura de y en wp dos ciclos después); memoria a cero al configurar; rst solo borra wp y la validez; val_sal tres ciclos después de val_ent. Debe pasar tb/test_eco.py, que compara bit a bit con modelo.py (adjuntos).",
-  "banco": "hdl/31a-eco"
+  "banco": "hdl/31a-eco",
+  "tipo": "nucleo"
+ },
+ {
+  "capitulo": 31,
+  "id": "31c-ip",
+  "tipo": "ip",
+  "prompt": "Escribe el ip.yaml (formato en la cabecera de herramientas/ip.py) que convierte en IP el núcleo clasificador de hdl/31c-clasificador sin tocar su RTL. Núcleo: W = 16, LN = 9; clk; rst síncrono alto; val_ent y x[15:0] con signo; al cerrar cada trama de 2^LN muestras, un ciclo de val_sal con clase[1:0] (0 silencio, 1 tono, 2 ruido, 3 golpe), punt[23:0] y los rasgos f0 a f3 de 10 bits; sin frenar; lee pesos1.hex, pesos2.hex, sesgos1.hex, sesgos2.hex y red.vh. Pide: flujo de entrada x con signo; flujo de salida clase con FIFO de 4 y sin crédito (una salida por trama); CTRL.IRQ_EN; ESTADO con TRAMA (w1c, lo pone val_sal) y DESB (w1c, desborde del FIFO); CLASE, PUNT y los rasgos en registros ro guardados con val_sal (captura: el núcleo no los pone a cero en el reset); la constante MUESTRAS = 2^LN; irq = TRAMA o DESB con IRQ_EN. En prueba, cinco tramas (silencio, tono, ruido, golpe y cuadrada) contra modelo.Clasificador, y la interrupción. Juez: herramientas/ip.py hdl/31c-clasificador --banco, que prueba la IP por AXI4-Lite + AXI4-Stream, Avalon y Wishbone.",
+  "banco": "hdl/31c-clasificador",
+  "juez": "ip"
+ },
+ {
+  "capitulo": 31,
+  "id": "31c-driver",
+  "tipo": "integracion",
+  "prompt": "Escribe en C la rutina de servicio de la interrupción de la IP clasificador_axi de 31c y su inicialización: cl_inicia(base) comprueba el ID, borra ESTADO y pone CTRL.IRQ_EN a 1; cl_irq(base, int *cuenta) lee ESTADO, suma 1 a cuenta[0..3] según la clase que lee el programa del flujo (se le pasa como argumento uint32_t clase), borra TRAMA escribiendo 1 y, si DESB estaba a 1, lo borra y devuelve −1. Solo C99 y la cabecera generada (sw/clasificador.h, con sus desplazamientos, máscaras y funciones clasificador_pon_<reg>_<campo>(), clasificador_<reg>_<campo>() y clasificador_borra_<reg>_<campo>() sobre una base uintptr_t); la base llega como argumento. Juez: gcc -std=c99 -Wall -Werror -c contra hdl/31c-clasificador/ip/sw/clasificador.h, sin avisos.",
+  "banco": "hdl/31c-clasificador",
+  "juez": "gcc"
+ },
+ {
+  "capitulo": 31,
+  "id": "31-e9-pasatodo",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 el módulo pasatodo #(W=16, AW=12): el pasa todo de Schroeder en la forma de un solo retardo: v[n] = sat(x[n] + g·v[n−d]), que se guarda en una línea circular en BRAM (como 31a, que no se borra con el reset), e y[n] = sat(v[n−d] − g·v[n]); un solo producto usado dos veces, redondeo al más cercano ((p + 2^(W−2)) >> (W−1)) y saturación a W bits. Puertos: clk, rst, val_ent, x[W-1:0] con signo, d[AW-1:0] (≥ 1), g[W-1:0] con signo (Q1.(W−1)), val_sal, y[W-1:0]. Una muestra cada 3 ciclos como mucho. El banco compara con el modelo y comprueba que la energía de la respuesta al impulso es 1 con un 1 % de margen. Juez: el banco de soluciones/31-e9-pasatodo.",
+  "banco": "soluciones/31-e9-pasatodo"
+ },
+ {
+  "capitulo": 31,
+  "id": "31-e10-tambor",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 el módulo tambor #(W=16, AW=10): la cuerda de Karplus-Strong de 31b en la que el LFSR de 16 bits avanza en cada muestra y su bit 0 decide el signo de la media (el tambor de Karplus y Strong). Puertos los de 31b: clk, rst, val_ent, pulsa, d[AW-1:0] (≥ 2), g[15:0] (Q0.16), val_sal, y[W-1:0] con signo; una muestra cada 3 ciclos como mucho; la memoria no se borra con el reset. El banco compara con el modelo cuatro golpes al azar. Juez: el banco de soluciones/31-e10-tambor.",
+  "banco": "soluciones/31-e10-tambor"
  }
 ]

@@ -1,0 +1,506 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "23a-usb-linea",
+ "nombre": "usb_linea",
+ "titulo": "Línea USB de velocidad completa",
+ "version": "1.0",
+ "id": "0x23A00100",
+ "vlnv": "libro-fpga:libro:usb_linea_axi:1.0",
+ "nucleo": "usb_linea",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {
+  "S": {
+   "valor": 2,
+   "expone": false,
+   "descripcion": "muestra del receptor: S ciclos tras un cambio"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "usb_linea_axi",
+  "avalon": "usb_linea_avalon",
+  "wb": "usb_linea_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "s_axis_tx",
+    "tipo": "AXI4-Stream",
+    "modo": "esclavo",
+    "ancho": 8,
+    "descripcion": "datos que entran en usb_linea.tx_dato (8 bits); tuser 1 bits (tx_crc16); tlast = tx_ultimo",
+    "tlast": true,
+    "reloj": null
+   },
+   {
+    "nombre": "m_axis_rx",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 8,
+    "descripcion": "datos de usb_linea.rx_dato (8 bits); FIFO de 64 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.FIN o ESTADO.DESB = 1, si CTRL.IRQ_EN = 1"
+   },
+   {
+    "nombre": "dp_o",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "D+ hacia la línea"
+   },
+   {
+    "nombre": "dn_o",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "D− hacia la línea"
+   },
+   {
+    "nombre": "oe",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "1: la FPGA conduce D+ y D−"
+   },
+   {
+    "nombre": "dp_i",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "D+ desde la línea (reposo J: 1)"
+   },
+   {
+    "nombre": "dn_i",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "D− desde la línea (reposo J: 0)"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "asi_tx",
+    "tipo": "Avalon-ST",
+    "modo": "esclavo",
+    "ancho": 8,
+    "descripcion": "datos que entran en usb_linea.tx_dato (8 bits); tuser 1 bits (tx_crc16); tlast = tx_ultimo",
+    "tlast": true,
+    "reloj": null
+   },
+   {
+    "nombre": "aso_rx",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 8,
+    "descripcion": "datos de usb_linea.rx_dato (8 bits); FIFO de 64 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "ins_irq_irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.FIN o ESTADO.DESB = 1, si CTRL.IRQ_EN = 1"
+   },
+   {
+    "nombre": "coe_dp_o",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "D+ hacia la línea"
+   },
+   {
+    "nombre": "coe_dn_o",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "D− hacia la línea"
+   },
+   {
+    "nombre": "coe_oe",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "1: la FPGA conduce D+ y D−"
+   },
+   {
+    "nombre": "coe_dp_i",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "D+ desde la línea (reposo J: 1)"
+   },
+   {
+    "nombre": "coe_dn_i",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "D− desde la línea (reposo J: 0)"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "sink_tx",
+    "tipo": "flujo LiteX",
+    "modo": "esclavo",
+    "ancho": 8,
+    "descripcion": "datos que entran en usb_linea.tx_dato (8 bits); tuser 1 bits (tx_crc16); tlast = tx_ultimo",
+    "tlast": true,
+    "reloj": null
+   },
+   {
+    "nombre": "source_rx",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 8,
+    "descripcion": "datos de usb_linea.rx_dato (8 bits); FIFO de 64 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.FIN o ESTADO.DESB = 1, si CTRL.IRQ_EN = 1"
+   },
+   {
+    "nombre": "dp_o",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "D+ hacia la línea"
+   },
+   {
+    "nombre": "dn_o",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "D− hacia la línea"
+   },
+   {
+    "nombre": "oe",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "1: la FPGA conduce D+ y D−"
+   },
+   {
+    "nombre": "dp_i",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "D+ desde la línea (reposo J: 1)"
+   },
+   {
+    "nombre": "dn_i",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "D− desde la línea (reposo J: 0)"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 23A, versión 1.0",
+   "reset": 597688576,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 597688576,
+     "descripcion": "Identificador: 23A, versión 1.0",
+     "reloj": null,
+     "liga": "597688576",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 4,
+   "descripcion": "Control",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "IRQ_EN",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 deja salir FIN y DESB por irq (ERR se mira con FIN)",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 8,
+   "descripcion": "Estado; los w1c se borran escribiendo 1",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "FIN",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Ha llegado un EOP: un paquete recibido",
+     "reloj": null,
+     "liga": "rx_fin",
+     "expr": null
+    },
+    {
+     "nombre": "ERR",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Relleno roto o EOP fuera de un byte",
+     "reloj": null,
+     "liga": "rx_err",
+     "expr": null
+    },
+    {
+     "nombre": "DESB",
+     "lsb": 2,
+     "msb": 2,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Un byte recibido no cabía en el FIFO",
+     "reloj": null,
+     "liga": "@rx.desborde",
+     "expr": null
+    },
+    {
+     "nombre": "ACTIVO",
+     "lsb": 3,
+     "msb": 3,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "El receptor está dentro de un paquete",
+     "reloj": null,
+     "liga": "rx_activo",
+     "expr": null
+    },
+    {
+     "nombre": "OCUPACION",
+     "lsb": 8,
+     "msb": 14,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Bytes en el FIFO de recepción",
+     "reloj": null,
+     "liga": "@rx.ocupacion",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [
+  {
+   "nombre": "irq",
+   "fuente": [
+    "ESTADO.FIN",
+    "ESTADO.DESB"
+   ],
+   "habilita": "CTRL.IRQ_EN",
+   "puerto": null
+  }
+ ],
+ "flujos": {
+  "entrada": [
+   {
+    "nombre": "tx",
+    "partes": [
+     "tx_dato"
+    ],
+    "valido": "tx_val",
+    "listo": "tx_listo",
+    "ultimo": "tx_ultimo",
+    "upartes": [
+     "tx_crc16"
+    ],
+    "signo": null,
+    "ancho": 8,
+    "ancho_e": "8",
+    "dw": 8,
+    "dw_e": "8",
+    "uw_e": "1",
+    "ancho_usuario": 1,
+    "reloj": null,
+    "tiene_last": true,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": true
+   }
+  ],
+  "salida": [
+   {
+    "nombre": "rx",
+    "partes": [
+     "rx_dato"
+    ],
+    "valido": "rx_val",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 8,
+    "ancho_e": "8",
+    "dw": 8,
+    "dw_e": "8",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": 64,
+    "credito": null,
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   }
+  ]
+ },
+ "conduits": [
+  {
+   "nombre": "dp_o",
+   "puerto": "dp_o",
+   "dir": "output",
+   "ancho": 1,
+   "descripcion": "D+ hacia la línea",
+   "reposo": null
+  },
+  {
+   "nombre": "dn_o",
+   "puerto": "dn_o",
+   "dir": "output",
+   "ancho": 1,
+   "descripcion": "D− hacia la línea",
+   "reposo": null
+  },
+  {
+   "nombre": "oe",
+   "puerto": "oe",
+   "dir": "output",
+   "ancho": 1,
+   "descripcion": "1: la FPGA conduce D+ y D−",
+   "reposo": null
+  },
+  {
+   "nombre": "dp_i",
+   "puerto": "dp_i",
+   "dir": "input",
+   "ancho": 1,
+   "descripcion": "D+ desde la línea (reposo J: 1)",
+   "reposo": 1
+  },
+  {
+   "nombre": "dn_i",
+   "puerto": "dn_i",
+   "dir": "input",
+   "ancho": 1,
+   "descripcion": "D− desde la línea (reposo J: 0)",
+   "reposo": 0
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+# 41b-estereo-axis como IP de paso directo (extensión «nativo»): el acelerador ya es un esclavo AXI4-Lite con
+# AXI4-Stream de entrada y de salida. La versión AXI es el núcleo tal cual; la Avalon y la Wishbone llevan un
+# puente generado. El ID del núcleo es el de antes de renumerar el libro (0x36B00100): no se toca el RTL.
+nombre: estereo_axis
+titulo: Acelerador estéreo con AXI
+descripcion: 41a con FIFO de salida por créditos, tlast al final de cada imagen y contadores, como esclavo AXI4-Lite
+version: "1.0"
+nucleo:
+  modulo: estereo_axis
+  ficheros: [../33a-sobel/rtl/ventana3x3.v, ../41a-estereo-sad/rtl/estereo_sad.v, rtl/estereo_axis.v]
+  reloj: clk
+  reset: rst
+parametros:
+  ANCHO: {valor: 160, descripcion: píxeles por línea}
+  ALTO: {valor: 120, descripcion: líneas por imagen}
+  D: {valor: 16, descripcion: disparidades}
+  FW: {valor: 5, descripcion: "FIFO de 2^FW palabras"}
+nativo:
+  bus: axi4lite
+  prefijo: s_axi_
+registros:                   # el mapa del núcleo (rtl/estereo_axis.v), para la cabecera C y el libro
+  - {nombre: ID, desp: 0x00, acceso: const, valor: 0x36B00100, descripcion: "Identificador del núcleo (36B, versión 1.0: número anterior a la renumeración)"}
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: REINICIO, acceso: pulso, descripcion: "Escribir 1 vuelve al primer píxel de la imagen"}
+  - {nombre: IMAGENES, desp: 0x08, acceso: ro, ancho: 32, descripcion: "Imágenes completas que han salido"}
+  - {nombre: PARADAS, desp: 0x0C, acceso: ro, ancho: 32, descripcion: "Ciclos con la salida válida y el destino parado"}
+  - {nombre: ESPERAS, desp: 0x10, acceso: ro, ancho: 32, descripcion: "Ciclos esperando a la fuente con la entrada lista"}
+  - {nombre: GEOMETRIA, desp: 0x14, acceso: const, valor: "ANCHO + (ALTO << 16)", descripcion: "ANCHO (15:0) y ALTO (31:16)"}
+  - {nombre: DISPARIDADES, desp: 0x18, acceso: const, valor: D, descripcion: "Disparidades (D)"}
+flujos:
+  entrada:
+    - {nombre: par, datos: s_axis_tdata, valido: s_axis_tvalid, listo: s_axis_tready, ultimo: s_axis_tlast}
+  salida:
+    - {nombre: disp, datos: m_axis_tdata, valido: m_axis_tvalid, listo: m_axis_tready, ultimo: m_axis_tlast}
+prueba:
+  flujo:
+    - nombre: dos_imagenes
+      entradas:
+        par: |
+          izq, der, _ = modelo.sad.escena(sigma=4)
+          resultado = modelo.entrada(izq, der) * 2
+      salidas:
+        disp: |
+          izq, der, _ = modelo.sad.escena(sigma=4)
+          resultado = [(d, None, u) for d, u in modelo.palabras(izq, der) * 2]
+  secuencia:
+    - nombre: contadores
+      pasos:
+        - lee: {IMAGENES: "0", GEOMETRIA: "160 + (120 << 16)", DISPARIDADES: "16"}

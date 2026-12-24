@@ -3,6 +3,37 @@
   "capitulo": 46,
   "id": "46a-mod-qpsk",
   "prompt": "Escribe en Verilog-2005 sintetizable el módulo mod_qpsk #(L=4) con los puertos de hdl/46a-mod-qpsk/rtl/mod_qpsk.v: modulador QPSK con filtro de raíz de coseno alzado. Tras el reset síncrono rst, pide = 1 un ciclo de cada L; en ese flanco lee d[1:0] y mapea con Gray: bit 1 → I, bit 0 → Q, 0 → +1 y 1 → −1; en los L−1 ciclos siguientes entra un cero (interpolación por relleno de ceros). Cada rama pasa por el módulo fir_ts de hdl/26a-fir/rtl/fir_ts.v con N=25, WX=2, WC=18, FRAC=4, WA=21, WO=16, SIMETRICO=1 y COEF=\"rrc_tx.hex\"; iq_val es la validez del FIR de I. Debe pasar tb/test_mod_qpsk.py, que compara bit a bit cada muestra con modelo.py (adjuntos).",
-  "banco": "hdl/46a-mod-qpsk"
+  "banco": "hdl/46a-mod-qpsk",
+  "tipo": "nucleo"
+ },
+ {
+  "capitulo": 46,
+  "id": "46-e9-mod-qam16",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 el módulo mod_qam16 #(L=4): el modulador de 46a para 16-QAM con d[3:0] (dos bits por eje) y el Gray por eje 00 → +3, 01 → +1, 11 → −1, 10 → −3, con el FIR de hdl/26a-fir como filtro de raíz de coseno alzado (cambia sus parámetros de anchos sin tocar 26a). Puertos: clk, rst (síncrono, alto), d[3:0] (se lee cuando pide = 1); pide, i y q con signo de 16 bits, iq_val; L muestras por símbolo. Escribe también modelo.py bit a bit. Juez: el banco de soluciones/46-e9-mod-qam16.",
+  "banco": "soluciones/46-e9-mod-qam16"
+ },
+ {
+  "capitulo": 46,
+  "id": "46-e10-decisor-qam16",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 el módulo decisor_qam16, detrás del filtro adaptado de 46b: con el Gray por eje del ejercicio 9 (00 → +3, 01 → +1, 11 → −1, 10 → −3), el bit alto de cada eje es el signo y el bajo una comparación de |z| con umbral, sin calcular |−32768| en 16 bits. Puertos: clk, rst (síncrono, alto), zi y zq con signo de 16 bits, z_val, umbral[15:0] sin signo; d[3:0] y d_val, dos ciclos después de z_val. Juez: el banco de soluciones/46-e10-decisor-qam16, que encadena los modelos del modulador, de 46b y el tuyo: sin ruido no hay errores y a 10 dB la BER se acerca a la teórica de 16-QAM.",
+  "banco": "soluciones/46-e10-decisor-qam16"
+ },
+ {
+  "capitulo": 46,
+  "id": "46b-ip",
+  "tipo": "ip",
+  "prompt": "Escribe el ip.yaml (formato en la cabecera de herramientas/ip.py) que convierte en IP el núcleo demod_qpsk de hdl/46b-demod-qpsk sin tocar su RTL; se compila con hdl/26a-fir/rtl/fir_ts.v y lee rtl/rrc_rx.hex. Núcleo: clk; rst síncrono activo alto; L = 4, FASE = 0; iq_val con i y q con signo de 16 bits; d_val con zi y zq (16 bits con signo, muestras de decisión) y d[1:0], una salida por cada L entradas, sin contrapresión. Pide: flujo de entrada iq con datos [i, q]; flujo de salida z con datos [zi, zq] y d en TUSER, FIFO de 16 y crédito de iq con relación 4:1; un registro constante MUESTRAS = L; ESTADO con la ocupación y el desborde. Prueba: 600 símbolos sin ruido y 1000 con Eb/N0 = 4 dB modulados con modelo.MOD.modula y modelo.canal, contra modelo.demod, comparando también TUSER. Juez: herramientas/ip.py hdl/46b-demod-qpsk --banco, en AXI, Avalon y Wishbone.",
+  "banco": "hdl/46b-demod-qpsk",
+  "juez": "ip"
+ },
+ {
+  "capitulo": 46,
+  "id": "46b-driver",
+  "tipo": "integracion",
+  "prompt": "Escribe en C99, solo con las macros y funciones de hdl/46b-demod-qpsk/ip/sw/demod_qpsk.h (adjunto), un fichero ber.c con: int demod_inicia(uintptr_t base, uint32_t l), que devuelve -1 si demod_qpsk_comprueba falla o si MUESTRAS no vale l, y 0 si no; y uint32_t demod_errores(const uint32_t *palabras, const uint8_t *tuser, const uint8_t *enviados, int n, int retardo), que cuenta los bits erróneos entre el símbolo decidido de cada palabra (tuser, 2 bits) y el enviado retardo símbolos antes, saltando los primeros retardo. La base llega como argumento: ninguna dirección a mano. Juez: gcc -std=c99 -Wall -Wextra -Werror -c ber.c -I hdl/46b-demod-qpsk/ip/sw.",
+  "banco": "hdl/46b-demod-qpsk",
+  "juez": "gcc"
  }
 ]

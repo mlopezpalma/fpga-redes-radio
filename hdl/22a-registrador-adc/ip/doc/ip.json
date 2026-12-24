@@ -1,0 +1,464 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "22a-registrador-adc",
+ "nombre": "registrador",
+ "titulo": "Registrador de un ADC SPI",
+ "version": "1.0",
+ "id": "0x22A00100",
+ "vlnv": "libro-fpga:libro:registrador_axi:1.0",
+ "nucleo": "captura_adc",
+ "lenguaje": "verilog",
+ "ancho_direccion": 5,
+ "tamano": 32,
+ "parametros": {},
+ "anchos": {},
+ "relojes": [],
+ "nativo": {
+  "bus": "axi4lite",
+  "variante": "axi",
+  "error": true,
+  "fuera_lee_cero": false
+ },
+ "hls": false,
+ "avalon": {
+  "espera": true,
+  "latencia": 0,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "registrador_axi",
+  "avalon": "registrador_avalon",
+  "wb": "registrador_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 32 bytes, 5 bits de dirección; el bus nativo del núcleo"
+   },
+   {
+    "nombre": "m_axis_m_axis",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de captura_adc.m_axis_tdata (16 bits); contrapresión del núcleo; tlast = m_axis_tlast",
+    "tlast": true,
+    "reloj": null
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "la da el núcleo (captura_adc.irq)"
+   },
+   {
+    "nombre": "adc_cs_n",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "CS# del AD7476A (Pmod AD1)"
+   },
+   {
+    "nombre": "adc_sclk",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "SCLK"
+   },
+   {
+    "nombre": "adc_sdo",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "SDO (Data1)"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 8 palabras, waitrequest; puente al bus axi4lite del núcleo"
+   },
+   {
+    "nombre": "aso_m_axis",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de captura_adc.m_axis_tdata (16 bits); contrapresión del núcleo; tlast = m_axis_tlast",
+    "tlast": true,
+    "reloj": null
+   },
+   {
+    "nombre": "ins_irq_irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "la da el núcleo (captura_adc.irq)"
+   },
+   {
+    "nombre": "coe_adc_cs_n",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "CS# del AD7476A (Pmod AD1)"
+   },
+   {
+    "nombre": "coe_adc_sclk",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "SCLK"
+   },
+   {
+    "nombre": "coe_adc_sdo",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "SDO (Data1)"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 8 palabras; puente al bus axi4lite del núcleo"
+   },
+   {
+    "nombre": "source_m_axis",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de captura_adc.m_axis_tdata (16 bits); contrapresión del núcleo; tlast = m_axis_tlast",
+    "tlast": true,
+    "reloj": null
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "la da el núcleo (captura_adc.irq)"
+   },
+   {
+    "nombre": "adc_cs_n",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "CS# del AD7476A (Pmod AD1)"
+   },
+   {
+    "nombre": "adc_sclk",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "SCLK"
+   },
+   {
+    "nombre": "adc_sdo",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "SDO (Data1)"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 22A, versión 1.0",
+   "reset": 580911360,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 580911360,
+     "descripcion": "Identificador: 22A, versión 1.0",
+     "reloj": null,
+     "liga": "580911360",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 4,
+   "descripcion": "Control",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "EN",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 muestrea cada PERIODO ciclos",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    },
+    {
+     "nombre": "PATRON",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 saca un contador de 12 bits en vez del ADC",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    },
+    {
+     "nombre": "IRQ_EN",
+     "lsb": 2,
+     "msb": 2,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 deja salir PERDIDA por irq",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "DIVISOR",
+   "desp": 8,
+   "descripcion": "SCLK = f/(2·DIVISOR)",
+   "reset": 4,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 7,
+     "acceso": "rw",
+     "reset": 4,
+     "descripcion": "SCLK = f/(2·DIVISOR)",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "PERIODO",
+   "desp": 12,
+   "descripcion": "Ciclos entre conversiones",
+   "reset": 1000,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 23,
+     "acceso": "rw",
+     "reset": 1000,
+     "descripcion": "Ciclos entre conversiones",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "LONGITUD",
+   "desp": 16,
+   "descripcion": "Muestras por trama (TLAST)",
+   "reset": 256,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 15,
+     "acceso": "rw",
+     "reset": 256,
+     "descripcion": "Muestras por trama (TLAST)",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 20,
+   "descripcion": "Estado",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "PERDIDA",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Se ha perdido una muestra (TREADY a 0); se borra escribiendo 1",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "MUESTRAS",
+   "desp": 24,
+   "descripcion": "Muestras enviadas",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Muestras enviadas",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "PERDIDAS",
+   "desp": 28,
+   "descripcion": "Muestras perdidas",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Muestras perdidas",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [
+  {
+   "nombre": "irq",
+   "fuente": [],
+   "habilita": null,
+   "puerto": "irq"
+  }
+ ],
+ "flujos": {
+  "entrada": [],
+  "salida": [
+   {
+    "nombre": "m_axis",
+    "partes": [
+     "m_axis_tdata"
+    ],
+    "valido": "m_axis_tvalid",
+    "listo": "m_axis_tready",
+    "ultimo": "m_axis_tlast",
+    "upartes": [],
+    "signo": null,
+    "ancho": 16,
+    "ancho_e": "16",
+    "dw": 16,
+    "dw_e": "16",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": true,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": null,
+    "credito": null,
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   }
+  ]
+ },
+ "conduits": [
+  {
+   "nombre": "adc_cs_n",
+   "puerto": "adc_cs_n",
+   "dir": "output",
+   "ancho": 1,
+   "descripcion": "CS# del AD7476A (Pmod AD1)",
+   "reposo": null
+  },
+  {
+   "nombre": "adc_sclk",
+   "puerto": "adc_sclk",
+   "dir": "output",
+   "ancho": 1,
+   "descripcion": "SCLK",
+   "reposo": null
+  },
+  {
+   "nombre": "adc_sdo",
+   "puerto": "adc_sdo",
+   "dir": "input",
+   "ancho": 1,
+   "descripcion": "SDO (Data1)",
+   "reposo": 0
+  }
+ ]
+}

@@ -3,6 +3,37 @@
   "capitulo": 42,
   "id": "42a-mezclador-iq",
   "prompt": "Escribe en Verilog-2005 sintetizable el módulo mezclador_iq #(W=12) con los puertos de hdl/42a-mezclador-iq/rtl/mezclador_iq.v: entrada real x con signo de W bits, una muestra por ciclo; oscilador local con el módulo nco de hdl/43a-nco (N=32, P=12, A=16, latencia 4, adjunto); x se retrasa 4 ciclos para multiplicarla por su muestra del oscilador; i = (x·coseno + 2^14) >>> 15 y q = (2^14 − x·seno) >>> 15, ambas de W+1 bits con signo; un registro tras los productos y otro tras el redondeo, latencia 6 de x a (i, q); reset síncrono rst que solo va al NCO. Debe pasar tb/test_mezclador_iq.py, que compara bit a bit con modelo.py (adjuntos).",
-  "banco": "hdl/42a-mezclador-iq"
+  "banco": "hdl/42a-mezclador-iq",
+  "tipo": "nucleo"
+ },
+ {
+  "capitulo": 42,
+  "id": "42-e10-mezclador-complejo",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 el módulo mezclador_complejo #(W=12): con el NCO de hdl/43a-nco (que se compila con él), calcula (xi + j·xq)·e^(−jθ): yi = xi·cos θ + xq·sen θ, yq = xq·cos θ − xi·sen θ, con el redondeo y la latencia de 42a. Puertos: clk, rst (síncrono, alto), fcw[31:0], xi y xq con signo de W bits (una muestra por ciclo, sin valid); yi y yq con signo de W+1 bits. Escribe también modelo.py bit a bit. Juez: el banco de soluciones/42-e10-mezclador-complejo, con un tono complejo en f0 + Δ (no debe salir nada en −Δ) y una prueba aleatoria.",
+  "banco": "soluciones/42-e10-mezclador-complejo"
+ },
+ {
+  "capitulo": 42,
+  "id": "42-e11-modulador-iq",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 el módulo modulador_iq #(W=12): con el NCO de hdl/43a-nco, y = i·cos θ − q·sen θ, con el redondeo y la latencia de 42a. Puertos: clk, rst (síncrono, alto), fcw[31:0], i y q con signo de W bits (una muestra por ciclo); y con signo de W+1 bits. Calcula sus bits y escribe modelo.py bit a bit. Juez: el banco de soluciones/42-e11-modulador-iq, que comprueba que con i = cos Δ y q = sen Δ sale una sola raya en f0 + Δ.",
+  "banco": "soluciones/42-e11-modulador-iq"
+ },
+ {
+  "capitulo": 42,
+  "id": "42a-ip",
+  "tipo": "ip",
+  "prompt": "Escribe el ip.yaml (formato en la cabecera de herramientas/ip.py) que convierte en IP el núcleo mezclador_iq de hdl/42a-mezclador-iq sin tocar su RTL; se compila con hdl/43a-nco/rtl/nco.v y lee rtl/tabla_cuarto.hex. Núcleo: clk; rst síncrono activo alto; W = 12; fcw[31:0]; x con signo de 12 bits, una muestra por ciclo y sin valid; i y q con signo de 13 bits, seis ciclos después. Como nada tiene valid, x, i y q son conduits. Pide: CTRL.EN (habilita: el núcleo en reset mientras valga 0), FCW (rw) ligado a fcw, y los tres conduits, con x en reposo a 1500. Prueba: un caso de conduit de 1000 ciclos desde que EN pasa a 1, con FCW = 0x01234567, contra modelo.mezcla de una continua de 1500, con las muestras de fase cero que salen de la cadena al principio. Juez: herramientas/ip.py hdl/42a-mezclador-iq --banco, en AXI, Avalon y Wishbone.",
+  "banco": "hdl/42a-mezclador-iq",
+  "juez": "ip"
+ },
+ {
+  "capitulo": 42,
+  "id": "42a-driver",
+  "tipo": "integracion",
+  "prompt": "Escribe en C99, solo con las macros y funciones de hdl/42a-mezclador-iq/ip/sw/mezclador_iq.h (adjunto), un fichero sintonia.c con int mezclador_sintoniza(uintptr_t base, double f_hz, double fs_hz): devuelve -1 si mezclador_iq_comprueba falla o si |f_hz| ≥ fs_hz/2; si no, calcula FCW = round(f_hz/fs_hz·2^32) en complemento a dos de 32 bits (f negativa da FCW ≥ 2^31), lo escribe con mezclador_iq_pon_fcw_valor, pone CTRL.EN a 1 y devuelve 0. Sin direcciones escritas a mano. Juez: gcc -std=c99 -Wall -Wextra -Werror -c sintonia.c -I hdl/42a-mezclador-iq/ip/sw (con -lm al enlazar).",
+  "banco": "hdl/42a-mezclador-iq",
+  "juez": "gcc"
  }
 ]

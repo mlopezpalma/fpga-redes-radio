@@ -3,6 +3,37 @@
   "capitulo": 25,
   "id": "25a-sigma-delta",
   "prompt": "Escribe en Verilog-2005 sintetizable el módulo sigma_delta #(W=16, ORDEN=2, G=5) con los puertos de hdl/25a-sigma-delta/rtl/sigma_delta.v. Integradores w1, w2 con signo de W+G bits, a cero con rst síncrono. s = bit de signo de w2 (o de w1 si ORDEN=1); y = ~s, combinacional. v = s ? -2^(W-1) : 2^(W-1). En cada flanco: w1 <= w1 + x - v; si ORDEN=2, w2 <= w2 + w1 - 2v (w1 viejo). Debe pasar tb/test_sigma_delta.py y test_sigma_delta_o1.py, que comparan bit a bit con modelo.py (adjuntos).",
-  "banco": "hdl/25a-sigma-delta"
+  "banco": "hdl/25a-sigma-delta",
+  "tipo": "nucleo"
+ },
+ {
+  "capitulo": 25,
+  "id": "25a-ip",
+  "tipo": "ip",
+  "prompt": "Escribe el ip.yaml (formato en la cabecera de herramientas/ip.py) que convierte en IP el núcleo sigma_delta de hdl/25a-sigma-delta sin tocar su RTL. Núcleo: clk; rst síncrono activo alto; parámetros W = 16, ORDEN = 2 (1 o 2, expuesto como parámetro de la IP) y G = 5; entrada x[15:0] con signo que se lee en cada ciclo, sin valid; salida y, un bit por ciclo hacia la patilla. Pide: CTRL.EN (rw) que tenga el núcleo en reset mientras valga 0 (habilita), un registro MUESTRA (rw, 16 bits) ligado a x, una constante ORDEN, e y como conduit. En prueba, tres casos de conduit (MUESTRA = 0, 12000 y −30000; 300 a 600 ciclos desde que EN pasa a 1) contra modelo.sigma_delta. Juez: herramientas/ip.py hdl/25a-sigma-delta --banco, que prueba la IP por AXI4-Lite + AXI4-Stream, Avalon y Wishbone.",
+  "banco": "hdl/25a-sigma-delta",
+  "juez": "ip"
+ },
+ {
+  "capitulo": 25,
+  "id": "25a-driver",
+  "tipo": "integracion",
+  "prompt": "Escribe en C el driver de la IP sigma_delta_axi de 25a para un programa del PS: sd_inicia(base) comprueba el ID con sigma_delta_comprueba() y pone CTRL.EN a 1; sd_pon(base, int16_t x) escribe la muestra en MUESTRA (complemento a 2 en los 16 bits bajos); y sd_tono(base, const int16_t *tabla, int n, void (*espera)(void)) recorre una tabla de un periodo llamando a espera() entre muestras (la da un temporizador). Solo C99 y la cabecera generada (sw/sigma_delta.h, con sus desplazamientos, máscaras y funciones sigma_delta_pon_<reg>_<campo>(), sigma_delta_<reg>_<campo>() y sigma_delta_borra_<reg>_<campo>() sobre una base uintptr_t); la base llega como argumento. Juez: gcc -std=c99 -Wall -Werror -c contra hdl/25a-sigma-delta/ip/sw/sigma_delta.h, sin avisos.",
+  "banco": "hdl/25a-sigma-delta",
+  "juez": "gcc"
+ },
+ {
+  "capitulo": 25,
+  "id": "25-e9-pwm",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 el módulo pwm #(W=8): un DAC por PWM. Puertos: clk, rst (síncrono, alto), x[W-1:0] con signo, y (un bit, registrado, 0 tras el reset). Un contador de W bits; cuando pasa por cero toma x + 2^(W-1) como ciclo de trabajo, y la salida vale 1 mientras la cuenta es menor que ese ciclo. El banco compara bit a bit con el modelo con niveles constantes y una prueba aleatoria de semilla fija, y comprueba que la densidad media de unos es la entrada. Juez: el banco de soluciones/25-e9-pwm.",
+  "banco": "soluciones/25-e9-pwm"
+ },
+ {
+  "capitulo": 25,
+  "id": "25-e10-sd-dither",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 el módulo sd_dither #(W=16, G=5, DB=17): el sigma-delta de primer orden de 25a (integrador de W+G bits que da la vuelta, y = 1 si es ≥ 0, realimentación ±2^(W-1)) con un número d uniforme de DB bits con signo, sacado de un LFSR de 32 bits, sumado solo a la entrada del cuantificador. Puertos: clk, rst (síncrono, alto), x[W-1:0] con signo leída en cada ciclo, y (un bit). El banco compara con el modelo y comprueba con x = FS/4 constante que ninguna raya del espectro de y pasa de −20 dB. Juez: el banco de soluciones/25-e10-sd-dither.",
+  "banco": "soluciones/25-e10-sd-dither"
  }
 ]

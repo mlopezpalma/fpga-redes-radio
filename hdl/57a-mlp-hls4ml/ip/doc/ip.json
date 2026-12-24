@@ -1,0 +1,363 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "57a-mlp-hls4ml",
+ "nombre": "mlp_hls4ml",
+ "titulo": "Red densa 64-16-10 de hls4ml",
+ "version": "1.0",
+ "id": "0x57A00100",
+ "vlnv": "libro-fpga:libro:mlp_hls4ml_axi:1.0",
+ "nucleo": "mlp_hls4ml",
+ "lenguaje": "verilog",
+ "ancho_direccion": 5,
+ "tamano": 32,
+ "parametros": {
+  "BZ": {
+   "valor": 21,
+   "expone": false,
+   "descripcion": "bits con signo de cada logit"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "mlp_hls4ml_axi",
+  "avalon": "mlp_hls4ml_avalon",
+  "wb": "mlp_hls4ml_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 32 bytes, 5 bits de dirección"
+   },
+   {
+    "nombre": "s_axis_x",
+    "tipo": "AXI4-Stream",
+    "modo": "esclavo",
+    "ancho": 320,
+    "descripcion": "datos que entran en mlp_hls4ml.x (320 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "m_axis_z",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 216,
+    "descripcion": "datos de mlp_hls4ml.z (210 bits); FIFO de 4 palabras y crédito sobre x",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.RES o ESTADO.DESB = 1, si CTRL.IRQ_EN = 1"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 8 palabras, readLatency 1"
+   },
+   {
+    "nombre": "asi_x",
+    "tipo": "Avalon-ST",
+    "modo": "esclavo",
+    "ancho": 320,
+    "descripcion": "datos que entran en mlp_hls4ml.x (320 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "aso_z",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 216,
+    "descripcion": "datos de mlp_hls4ml.z (210 bits); FIFO de 4 palabras y crédito sobre x",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "ins_irq_irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.RES o ESTADO.DESB = 1, si CTRL.IRQ_EN = 1"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 8 palabras"
+   },
+   {
+    "nombre": "sink_x",
+    "tipo": "flujo LiteX",
+    "modo": "esclavo",
+    "ancho": 320,
+    "descripcion": "datos que entran en mlp_hls4ml.x (320 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "source_z",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 216,
+    "descripcion": "datos de mlp_hls4ml.z (210 bits); FIFO de 4 palabras y crédito sobre x",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.RES o ESTADO.DESB = 1, si CTRL.IRQ_EN = 1"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 57A, versión 1.0",
+   "reset": 1470103808,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 1470103808,
+     "descripcion": "Identificador: 57A, versión 1.0",
+     "reloj": null,
+     "liga": "1470103808",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "FORMA",
+   "desp": 4,
+   "descripcion": "Forma de la red",
+   "reset": 21,
+   "campos": [
+    {
+     "nombre": "BZ",
+     "lsb": 0,
+     "msb": 7,
+     "acceso": "const",
+     "reset": 21,
+     "descripcion": "Bits de cada logit (BZ)",
+     "reloj": null,
+     "liga": "BZ",
+     "expr": "BZ"
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 8,
+   "descripcion": "Control",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "IRQ_EN",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 deja salir RES y DESB por irq",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 12,
+   "descripcion": "Estado; los w1c se borran escribiendo 1",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "RES",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Ha salido el resultado de una imagen",
+     "reloj": null,
+     "liga": "z_valido",
+     "expr": null
+    },
+    {
+     "nombre": "DESB",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Un resultado no cabía en el FIFO de salida",
+     "reloj": null,
+     "liga": "@z.desborde",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "OCUPACION",
+   "desp": 16,
+   "descripcion": "Resultados en el FIFO de salida",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 2,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Resultados en el FIFO de salida",
+     "reloj": null,
+     "liga": "@z.ocupacion",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [
+  {
+   "nombre": "irq",
+   "fuente": [
+    "ESTADO.RES",
+    "ESTADO.DESB"
+   ],
+   "habilita": "CTRL.IRQ_EN",
+   "puerto": null
+  }
+ ],
+ "flujos": {
+  "entrada": [
+   {
+    "nombre": "x",
+    "partes": [
+     "x"
+    ],
+    "valido": "x_valido",
+    "listo": "x_listo",
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 320,
+    "ancho_e": "320",
+    "dw": 320,
+    "dw_e": "320",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": true
+   }
+  ],
+  "salida": [
+   {
+    "nombre": "z",
+    "partes": [
+     "z"
+    ],
+    "valido": "z_valido",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 210,
+    "ancho_e": "210",
+    "dw": 216,
+    "dw_e": "216",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": 4,
+    "credito": "x",
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   }
+  ]
+ },
+ "conduits": []
+}

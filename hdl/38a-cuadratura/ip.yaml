@@ -1,0 +1,59 @@
+# 38a-cuadratura como IP: A y B del encoder y el pulso de muestreo entran como conduits (patillas y el divisor del
+# lazo); cada muestra da una palabra (velocidad, periodo) por el flujo; posición, sentido y error, por registros.
+nombre: cuadratura
+titulo: Decodificador de encoder en cuadratura
+descripcion: Decodificador x4 con sincronizador; posición de 32 bits, velocidad por cuenta y por periodo, y aviso de paso perdido
+version: "1.0"
+nucleo:
+  modulo: cuadratura
+  ficheros: [rtl/cuadratura.v]
+  reloj: clk
+  reset: rst
+parametros:
+  PW: {valor: 32, descripcion: bits de la posición}
+  VW: {valor: 16, descripcion: bits de la velocidad por cuenta}
+  TW: {valor: 24, descripcion: bits del periodo}
+registros:
+  - {nombre: POS, acceso: ro, puerto: pos, descripcion: "Posición: flancos contados con signo"}
+  - nombre: ESTADO
+    descripcion: Estado
+    campos:
+      - {nombre: SENTIDO, acceso: ro, puerto: sentido, descripcion: "1: B adelanta a A"}
+      - {nombre: ERR, acceso: ro, puerto: err, descripcion: "A y B cambiaron a la vez (se queda a 1 hasta el reset)"}
+      - {nombre: DESB, acceso: w1c, pone: "@v.desborde", descripcion: "Una medida no cabía en el FIFO; escribir 1 borra"}
+      - {nombre: OCUPACION, acceso: ro, puerto: "@v.ocupacion", bits: "12:8", descripcion: "Medidas en el FIFO"}
+flujos:
+  salida:
+    - {nombre: v, datos: [vel, per], valido: val, fifo: 16}
+conduits:
+  - {nombre: a, puerto: a, descripcion: "canal A del encoder (asíncrono)"}
+  - {nombre: b, puerto: b, descripcion: "canal B del encoder (asíncrono)"}
+  - {nombre: muestra, puerto: muestra, descripcion: "un ciclo cada periodo de muestreo del lazo"}
+prueba:
+  # a, b y muestra corren desde el reset en reposo (0) y el banco empieza sus listas K ciclos después; el modelo
+  # hace lo mismo. Cada pulso de muestra da una palabra (vel, per).
+  flujo:
+    - nombre: velocidad
+      conduits: &enc
+        a: |
+          r = random.Random(33)
+          th, resultado = 0.0, []
+          for k in range(12000):
+              th += [0.012, -0.007, 0.0, 0.02][k // 3000]
+              resultado.append(modelo.encoder(th, 64)[0])
+        b: |
+          th, resultado = 0.0, []
+          for k in range(12000):
+              th += [0.012, -0.007, 0.0, 0.02][k // 3000]
+              resultado.append(modelo.encoder(th, 64)[1])
+        muestra: "[int(k % 500 == 499) for k in range(12000)]"
+      salidas: &v
+        v: |
+          K = 3
+          m = modelo.Cuadratura()
+          m.paso(0, 0, 0, 1)
+          resultado = []
+          for x, y, mu in [(0, 0, 0)] * K + list(zip(a, b, muestra)):
+              s = m.paso(x, y, mu)
+              if s["val"]:
+                  resultado.append((s["vel"] & 0xFFFF) | (s["per"] << 16))

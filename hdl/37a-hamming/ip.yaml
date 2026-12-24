@@ -1,0 +1,68 @@
+# 37a-hamming como IP: dos flujos independientes (codificar y decodificar) y avisos de error por registros.
+nombre: secded
+titulo: Codificador y decodificador SECDED (72,64)
+descripcion: Hamming extendido de 64 bits de dato y 72 de palabra; corrige un error y detecta dos, con interrupción
+version: "1.0"
+nucleo:
+  modulo: secded
+  ficheros: [rtl/secded.v]
+  reloj: clk
+  reset: rst
+parametros:
+  K: {valor: 64, descripcion: bits de dato}
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: IRQ_EN, acceso: rw, reset: 0, descripcion: "1 deja salir DOBLE y DESB por irq"}
+  - nombre: ESTADO
+    descripcion: Avisos del decodificador; escribir 1 borra
+    campos:
+      - {nombre: SIMPLE, acceso: w1c, pone: err_simple, descripcion: "Se ha corregido un error simple"}
+      - {nombre: DOBLE, acceso: w1c, pone: err_doble, descripcion: "Dos errores o más: el dato no es fiable"}
+      - {nombre: DESB_PAL, acceso: w1c, pone: "@pal.desborde", descripcion: "Una palabra codificada no cabía en el FIFO"}
+      - {nombre: DESB_DEC, acceso: w1c, pone: "@dec.desborde", descripcion: "Un dato decodificado no cabía en el FIFO"}
+  - {nombre: SINDROME, acceso: ro, puerto: sindrome, descripcion: "Síndrome de la última palabra decodificada"}
+flujos:
+  entrada:
+    - {nombre: cod, datos: dato, valido: cod_val}
+    - {nombre: rec, datos: recibida, valido: dec_val}
+  salida:
+    - {nombre: pal, datos: pal, valido: pal_val, fifo: 16, credito: cod}
+    - {nombre: dec, datos: corregido, valido: dec_val_sal, fifo: 16, credito: rec}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.DOBLE, ESTADO.DESB_PAL, ESTADO.DESB_DEC], habilita: CTRL.IRQ_EN}
+prueba:
+  flujo:
+    - nombre: sin_errores
+      entradas:
+        cod: "[0, (1 << K) - 1, 0x0123456789ABCDEF] + azar(50, 0, (1 << K) - 1, 1)"
+        rec: "[modelo.codifica(v, K) for v in [0, (1 << K) - 1, 0x0123456789ABCDEF] + azar(50, 0, (1 << K) - 1, 1)]"
+      salidas:
+        pal: "[modelo.codifica(v, K) for v in cod]"
+        dec: "[modelo.decodifica(r, K)[0] for r in rec]"
+    - nombre: un_error
+      entradas:
+        cod: "[0xDEADBEEF01234567] * (K + 8)"
+        rec: "[modelo.codifica(0xDEADBEEF01234567, K) ^ (1 << p) for p in range(K + 8)]"
+      salidas:
+        pal: "[modelo.codifica(v, K) for v in cod]"
+        dec: "[modelo.decodifica(r, K)[0] for r in rec]"
+    - nombre: aleatoria
+      entradas:
+        cod: "azar(600, 0, (1 << K) - 1, 32)"
+        rec: |
+          r = random.Random(33)
+          resultado = []
+          for v in azar(600, 0, (1 << K) - 1, 34):
+              w = modelo.codifica(v, K)
+              for p in r.sample(range(K + 8), r.choice([0, 0, 1, 1, 2, 3])):
+                  w ^= 1 << p
+              resultado.append(w)
+      salidas:
+        pal: "[modelo.codifica(v, K) for v in cod]"
+        dec: "[modelo.decodifica(r, K)[0] for r in rec]"
+  interrupcion:
+    - nombre: irq
+      provoca: {flujo: {rec: "[modelo.codifica(5, K) ^ 3]"}}
+      ciclos: 100

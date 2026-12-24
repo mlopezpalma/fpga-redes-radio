@@ -1,0 +1,339 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "40b-kalman",
+ "nombre": "kalman",
+ "titulo": "Filtro de Kalman de inclinación con sesgo",
+ "version": "1.0",
+ "id": "0x40B00100",
+ "vlnv": "libro-fpga:libro:kalman_axi:1.0",
+ "nucleo": "kalman",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {
+  "Q00": {
+   "valor": 43,
+   "expone": false,
+   "descripcion": "ruido de proceso del ángulo (pasos² por muestra)"
+  },
+  "Q11": {
+   "valor": 1024,
+   "expone": false,
+   "descripcion": "ruido de proceso del sesgo"
+  },
+  "R": {
+   "valor": 9000000,
+   "expone": false,
+   "descripcion": "ruido del acelerómetro (pasos²)"
+  },
+  "P0": {
+   "valor": 268435456,
+   "expone": false,
+   "descripcion": "P00 inicial"
+  },
+  "PB0": {
+   "valor": 4194304,
+   "expone": false,
+   "descripcion": "P11 inicial"
+  },
+  "GAMMA": {
+   "valor": 16,
+   "expone": false,
+   "descripcion": "umbral de y²/S"
+  },
+  "NREJ": {
+   "valor": 10,
+   "expone": false,
+   "descripcion": "rechazos seguidos como mucho"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "kalman_axi",
+  "avalon": "kalman_avalon",
+  "wb": "kalman_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "s_axis_wz",
+    "tipo": "AXI4-Stream",
+    "modo": "esclavo",
+    "ancho": 48,
+    "descripcion": "datos que entran en kalman.w+z (48 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "m_axis_est",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 64,
+    "descripcion": "datos de kalman.theta+sesgo (64 bits); FIFO de 16 palabras y crédito sobre wz; tuser 1 bits (anom)",
+    "tlast": false,
+    "reloj": null
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "asi_wz",
+    "tipo": "Avalon-ST",
+    "modo": "esclavo",
+    "ancho": 48,
+    "descripcion": "datos que entran en kalman.w+z (48 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "aso_est",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 64,
+    "descripcion": "datos de kalman.theta+sesgo (64 bits); FIFO de 16 palabras y crédito sobre wz; tuser 1 bits (anom)",
+    "tlast": false,
+    "reloj": null
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "sink_wz",
+    "tipo": "flujo LiteX",
+    "modo": "esclavo",
+    "ancho": 48,
+    "descripcion": "datos que entran en kalman.w+z (48 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "source_est",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 64,
+    "descripcion": "datos de kalman.theta+sesgo (64 bits); FIFO de 16 palabras y crédito sobre wz; tuser 1 bits (anom)",
+    "tlast": false,
+    "reloj": null
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 40B, versión 1.0",
+   "reset": 1085276416,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 1085276416,
+     "descripcion": "Identificador: 40B, versión 1.0",
+     "reloj": null,
+     "liga": "1085276416",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "K0",
+   "desp": 4,
+   "descripcion": "Ganancia del ángulo de la última muestra aceptada, Q0.24",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 23,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Ganancia del ángulo de la última muestra aceptada, Q0.24",
+     "reloj": null,
+     "liga": "k0",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 8,
+   "descripcion": "Estado del flujo de salida",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "OCUPACION",
+     "lsb": 0,
+     "msb": 4,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Estimaciones en el FIFO",
+     "reloj": null,
+     "liga": "@est.ocupacion",
+     "expr": null
+    },
+    {
+     "nombre": "DESB",
+     "lsb": 8,
+     "msb": 8,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Una estimación no cabía en el FIFO; escribir 1 borra",
+     "reloj": null,
+     "liga": "@est.desborde",
+     "expr": null
+    },
+    {
+     "nombre": "ANOM",
+     "lsb": 9,
+     "msb": 9,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Se ha rechazado una medida del acelerómetro",
+     "reloj": null,
+     "liga": "anom",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [],
+ "flujos": {
+  "entrada": [
+   {
+    "nombre": "wz",
+    "partes": [
+     "w",
+     "z"
+    ],
+    "valido": "val_ent",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 48,
+    "ancho_e": "48",
+    "dw": 48,
+    "dw_e": "48",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": 92,
+    "valido_previo": null
+   }
+  ],
+  "salida": [
+   {
+    "nombre": "est",
+    "partes": [
+     "theta",
+     "sesgo"
+    ],
+    "valido": "val_sal",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [
+     "anom"
+    ],
+    "signo": null,
+    "ancho": 64,
+    "ancho_e": "64",
+    "dw": 64,
+    "dw_e": "64",
+    "uw_e": "1",
+    "ancho_usuario": 1,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": 16,
+    "credito": "wz",
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   }
+  ]
+ },
+ "conduits": []
+}

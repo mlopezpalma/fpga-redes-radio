@@ -1,0 +1,35 @@
+# 36c-prbs como IP: el generador sale como conduit hacia el serializador; el comprobador lee un flujo y cuenta errores.
+nombre: prbs
+titulo: Generador y comprobador PRBS7
+descripcion: PRBS7 (x^7 + x^6 + 1) de 10 bits por ciclo y comprobador autosincronizado con contador de bits erróneos
+version: "1.0"
+nucleo:
+  modulo: prbs
+  ficheros: [rtl/prbs.v]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {gen_en: 1}
+parametros:
+  N: {valor: 7, descripcion: grado del polinomio}
+  T: {valor: 6, descripcion: segunda toma del polinomio}
+  W: {valor: 10, descripcion: bits por palabra}
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: EN, acceso: rw, reset: 0, descripcion: "1 genera y comprueba; 0 tiene el núcleo en reset (borra la cuenta)"}
+      - {nombre: INYECTA, acceso: pulso, puerto: inyecta, descripcion: "Escribir 1 invierte el primer bit de la palabra siguiente"}
+  - {nombre: ERRORES, acceso: ro, puerto: errores, descripcion: "Bits erróneos contados por el comprobador"}
+flujos:
+  entrada:
+    - {nombre: chk, datos: chk, valido: chk_val, descripcion: "palabras recibidas que se comprueban"}
+conduits:
+  - {nombre: gen, puerto: gen, descripcion: "palabra PRBS hacia el serializador; el bit 9 sale primero"}
+  - {nombre: err_pal, puerto: err_pal, descripcion: "1 en cada bit erróneo de la última palabra comprobada"}
+prueba:
+  conduit:
+    - nombre: secuencia
+      arranque: CTRL.EN
+      ciclos: 300
+      salidas: "{'gen': modelo.genera(ciclos)}"

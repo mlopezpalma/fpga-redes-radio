@@ -1,0 +1,34 @@
+# 01a-contador-led como IP: registros y conduits (los dos LED). herramientas/ip.py saca ip/.
+nombre: led_respira
+titulo: LED que parpadea y LED que respira
+descripcion: Contador libre de N bits con un LED que parpadea a f_clk/2^N y otro que respira con un PWM de W bits
+version: "1.0"
+nucleo:
+  modulo: led_respira
+  ficheros: [rtl/led_respira.v]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  N: {valor: 25, expone: true, descripcion: bits del contador (parpadeo a f_clk/2^N)}
+  W: {valor: 8, expone: true, descripcion: bits del PWM}
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: EN, acceso: rw, reset: 0, descripcion: "1 cuenta; 0 tiene el núcleo en reset (LED apagados)"}
+  - nombre: LED
+    descripcion: Estado de los LED
+    campos:
+      - {nombre: PARPADEO, acceso: ro, puerto: led_parpadeo, descripcion: "Valor actual del LED que parpadea"}
+      - {nombre: RESPIRA, acceso: ro, puerto: led_respira, descripcion: "Valor actual del LED que respira"}
+conduits:
+  - {nombre: led_parpadeo, puerto: led_parpadeo, descripcion: "LED que parpadea (patilla)"}
+  - {nombre: led_respira, puerto: led_respira, descripcion: "LED que respira con PWM (patilla)"}
+prueba:
+  parametros: {N: 12, W: 4}    # los del envoltorio de prueba del banco del núcleo
+  conduit:
+    - nombre: dos_vueltas
+      arranque: CTRL.EN
+      ciclos: 8192
+      salidas: "dict(zip(['led_parpadeo', 'led_respira'], map(list, zip(*modelo.salidas(ciclos, N, W)))))"

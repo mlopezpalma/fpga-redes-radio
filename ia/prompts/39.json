@@ -3,6 +3,37 @@
   "capitulo": 39,
   "id": "39b-svpwm",
   "prompt": "Escribe en Verilog-2005 sintetizable el módulo svpwm #(W=16, B=11, C3=56756) con los puertos de hdl/39b-svpwm/rtl/svpwm.v: (valfa, vbeta) con signo de W bits, 2^15 = V_dc; Clarke inversa con √3/2 en Q0.16 (redondeo sumando 2^15 y desplazando 16) y −valfa/2 como desplazamiento aritmético; secuencia cero v0 = −(máx+mín)/2 con desplazamiento aritmético; c = 2^(B-1) + redondeo((v+v0)/2^(W-1-B)) saturado a [0, 2^B]; latencia 6 de val_ent a val_sal con ca, cb, cc; portadora triangular de B bits 0…2^B−1, 2^B−1…0 (periodo 2·2^B) y comparaciones cargadas al empezar el periodo; pwm = portadora < c, registrado; pico = 1 en el ciclo central; reset síncrono rst que pone las comparaciones al 50 %. Debe pasar tb/test_svpwm.py, que compara bit a bit con modelo.py (adjuntos).",
-  "banco": "hdl/39b-svpwm"
+  "banco": "hdl/39b-svpwm",
+  "tipo": "nucleo"
+ },
+ {
+  "capitulo": 39,
+  "id": "39-e9-tiempo-muerto",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 el módulo tiempo_muerto #(D=50, CW=6): de la salida pwm de una rama de 39b-svpwm saca las puertas alto y bajo con D ciclos sin conducir ninguna tras cada cambio de pwm (alto sigue a pwm = 1 y bajo a pwm = 0, cada una se enciende D ciclos después del cambio y se apaga en el acto); un contador de CW bits con 2^CW > D. Puertos: clk, rst (síncrono, alto; las dos puertas a 0), pwm; alto, bajo. Nunca pueden valer 1 a la vez. Escribe también modelo.py bit a bit. Juez: el banco de soluciones/39-e9-tiempo-muerto, con PWM centrado y pulsos al azar de semilla fija.",
+  "banco": "soluciones/39-e9-tiempo-muerto"
+ },
+ {
+  "capitulo": 39,
+  "id": "39-e10-seis-pasos",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 el módulo seis_pasos: conmutación trapezoidal de un BLDC con tres sensores Hall. Puertos: clk, rst (síncrono, alto), hall[2:0] = {Ha, Hb, Hc}, sentido (0: par positivo; 1: par negativo), pwm (trocea el transistor de arriba que conduce); puertas[5:0] = {ah, al, bh, bl, ch, cl} registradas y error. En cada sector conducen el de arriba de una fase (puerta = pwm) y el de abajo de otra (puerta = 1), según la fem trapezoidal; 000 y 111 son error: todo abierto y error = 1. Deduce la tabla en modelo.py a partir de las fem, sin teclearla. Nunca se cierran los dos transistores de una rama. Juez: el banco de soluciones/39-e10-seis-pasos, que gira el rotor dos vueltas en cada sentido y hace una prueba aleatoria, bit a bit contra modelo.py.",
+  "banco": "soluciones/39-e10-seis-pasos"
+ },
+ {
+  "capitulo": 39,
+  "id": "39b-ip",
+  "tipo": "ip",
+  "prompt": "Escribe el ip.yaml (formato en la cabecera de herramientas/ip.py) que convierte en IP el núcleo svpwm de hdl/39b-svpwm sin tocar su RTL. Núcleo: clk; rst síncrono activo alto; W = 16, B = 11, C3 = 56756; val_ent con valfa y vbeta con signo de 16 bits (2^15 = V_dc); val_sal con ca, cb y cc de B+1 bits seis ciclos después, sin contrapresión; pwm_a, pwm_b, pwm_c, portadora[B-1:0] y pico (un ciclo en el centro de cada periodo de 2·2^B ciclos). Pide: flujo de entrada v con datos [valfa, vbeta] (valfa en los bits bajos); flujo de salida c con datos [ca, cb, cc], FIFO de 16 y crédito de v; CTRL con EN (habilita: el núcleo en reset mientras valga 0) e IRQ_EN; ESTADO con PICO (w1c, lo pone pico), el desborde del FIFO y su ocupación; una interrupción irq con PICO habilitada por IRQ_EN; pwm_a, pwm_b, pwm_c y portadora como conduits; y una sección prueba con los seis sectores cada 5° a cuatro módulos hasta el límite lineal y 2000 vectores al azar contra modelo.comparaciones, y la prueba de la interrupción. Juez: herramientas/ip.py hdl/39b-svpwm --banco, en AXI, Avalon y Wishbone.",
+  "banco": "hdl/39b-svpwm",
+  "juez": "ip"
+ },
+ {
+  "capitulo": 39,
+  "id": "39b-bd",
+  "tipo": "integracion",
+  "prompt": "Escribe el Tcl para Vivado 2024.2 que crea el diseño de bloques de la Kria KV260 (parte xck26-sfvc784-2LV-c, placa xilinx.com:kv260_som:part0:1.4) con la IP libro-fpga:libro:svpwm_axi:1.0, cuyo repositorio se pasa como primer argumento: el PS zynq_ultra_ps_e con el preset de la placa, M_AXI_HPM0_FPD de 32 bits, pl_clk0 a 100 MHz y pl_ps_irq0; un AXI4-Stream FIFO (axi_fifo_mm_s) cuya salida de transmisión AXI_STR_TXD va a s_axis_v de la IP; m_axis_c a un puerto externo; los esclavos AXI4-Lite de las dos IP por una SmartConnect y el reset por un Processor System Reset (apply_bd_automation); pwm_a, pwm_b y pwm_c a puertos externos; la interrupción irq de la IP y la del FIFO a pl_ps_irq0 por un xlconcat; assign_bd_address y validate_bd_design sin errores. Empieza con set_param general.maxThreads 4. Juez: Vivado en modo batch (como herramientas/ip_vivado.py): el diseño debe validar.",
+  "banco": "hdl/39b-svpwm",
+  "juez": "vivado"
  }
 ]

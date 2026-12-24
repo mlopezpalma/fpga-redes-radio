@@ -1,0 +1,38 @@
+# 05c-fifo-asincrona como IP: dos dominios de reloj (extensión «relojes»). El flujo x entra con wclk y el y sale
+# con rclk; los registros van con el reloj del bus y LLENA y VACIA se sincronizan con dos biestables.
+nombre: fifo_asinc
+titulo: FIFO asíncrona de 32 palabras
+descripcion: FIFO de dos relojes con punteros Gray; escribe con wclk y lee con rclk
+version: "1.0"
+nucleo:
+  modulo: fifo_asincrona
+  ficheros: [rtl/fifo_asincrona.v]
+  reloj: null                 # el núcleo no tiene el reloj del bus
+relojes:
+  - {nombre: wclk, puerto: wclk, reset: wrst, mhz: 150}
+  - {nombre: rclk, puerto: rclk, reset: rrst, mhz: 75}
+parametros:
+  W: {valor: 16, descripcion: bits por palabra}
+  AW: {valor: 5, descripcion: bits de dirección (2^AW palabras)}
+registros:
+  - {nombre: PROFUNDIDAD, acceso: const, valor: "1 << AW", ancho: 16, descripcion: "Palabras de la FIFO (2^AW)"}
+  - nombre: ESTADO
+    descripcion: Banderas, sincronizadas al reloj del bus
+    campos:
+      - {nombre: LLENA, acceso: ro, puerto: llena, reloj: wclk, descripcion: "1 si no cabe ninguna más"}
+      - {nombre: VACIA, acceso: ro, puerto: vacia, reloj: rclk, descripcion: "1 si no hay palabras"}
+flujos:
+  entrada:
+    - {nombre: x, datos: din, valido: esc, listo: "~llena", reloj: wclk}
+  salida:
+    - {nombre: y, datos: dout, valido: valido, pide: lee, latencia: 1, fifo: 4, reloj: rclk}
+prueba:
+  flujo:
+    # una FIFO no cambia los datos ni su orden: la referencia es la entrada (el modelo ciclo a ciclo de
+    # modelo.FifoAsincrona necesita los dos relojes en el mismo programa, y aquí los pone el banco)
+    - nombre: rafaga
+      entradas: {x: "list(range(100))"}
+      salidas: {y: "x"}
+    - nombre: aleatoria
+      entradas: {x: "azar(3000, 0, 65535, 51)"}
+      salidas: {y: "x"}

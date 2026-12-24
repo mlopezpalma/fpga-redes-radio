@@ -1,0 +1,58 @@
+# 59c-modulaciones como IP: los 28 rasgos de un bloque entran por AXI4-Stream, un byte por palabra, y la
+# modulación reconocida sale con su logit. Núcleo: red_mod con ocho neuronas de 51a (rtl/neurona.v de 51a).
+nombre: red_mod
+titulo: Red de modulaciones 28-32-16-7
+descripcion: Red 28-32-16-7 en 8 bits con P = 8 neuronas de 51a; rasgos y clase por AXI4-Stream
+version: "1.0"
+nucleo:
+  modulo: red_mod
+  ficheros: [../51a-neurona/rtl/neurona.v, rtl/red_mod.v]
+  datos: [rtl/pesos.hex, rtl/sesgos.hex, rtl/requant.vh]
+  reloj: clk
+  reset: rst
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: IRQ_EN, acceso: rw, reset: 0, descripcion: "1 deja salir RES y DESB por irq"}
+  - nombre: ESTADO
+    descripcion: Estado; los w1c se borran escribiendo 1
+    campos:
+      - {nombre: RES, acceso: w1c, pone: val_sal, descripcion: "Ha salido la clase de un bloque"}
+      - {nombre: DESB, acceso: w1c, pone: "@c.desborde", descripcion: "Una clase no cabía en el FIFO de salida"}
+      - {nombre: LISTO, acceso: ro, puerto: listo, descripcion: "La red espera los rasgos de un bloque"}
+  - {nombre: OCUPACION, acceso: ro, puerto: "@c.ocupacion", descripcion: "Resultados en el FIFO de salida"}
+flujos:
+  entrada:
+    - {nombre: rasgos, datos: ent_x, valido: ent_val, listo: listo}
+  salida:
+    # tdata = {punt, clase}: la clase en los bits 2:0 y el logit (byte con su cero en 128) en los 10:3
+    - {nombre: c, datos: [clase, punt], valido: val_sal, fifo: 4}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.RES, ESTADO.DESB], habilita: CTRL.IRQ_EN}
+prueba:
+  flujo:
+    - nombre: prueba
+      entradas:
+        rasgos: |
+          import numpy as np
+          X = np.load(str(__import__("pathlib").Path(modelo.__file__).parent / "tb" / "prueba.npz"))["X"][::700]
+          resultado = [int(v) for x in X for v in x]
+      salidas:
+        c: |
+          import numpy as np
+          X = np.load(str(__import__("pathlib").Path(modelo.__file__).parent / "tb" / "prueba.npz"))["X"][::700]
+          clase, h, _ = modelo.inferencia(X)
+          resultado = [int(h[n, k]) << 3 | int(k) for n, k in enumerate(clase)]
+    - nombre: aleatoria
+      entradas: {rasgos: "azar(28 * 20, 0, 255, 59)"}
+      salidas:
+        c: |
+          import numpy as np
+          X = np.array(rasgos, np.int64).reshape(-1, 28)
+          clase, h, _ = modelo.inferencia(X)
+          resultado = [int(h[n, k]) << 3 | int(k) for n, k in enumerate(clase)]
+  interrupcion:
+    - nombre: irq
+      provoca: {flujo: {rasgos: "[128] * 28"}}
+      ciclos: 1500

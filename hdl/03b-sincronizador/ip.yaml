@@ -1,0 +1,49 @@
+# 03b-sincronizador como IP: un puente entre el dominio del bus (clk, el A del núcleo) y otro reloj (clk_b,
+# extensión «relojes»). Los datos cruzan por el flujo con la petición de dos fases del núcleo; el nivel y el pulso,
+# por registros del lado A y conduits del lado B.
+nombre: sincronizador
+titulo: Puente de sincronización entre dos relojes
+descripcion: Cruce de dominio de reloj con sincronizadores de N biestables para un nivel, un pulso y un dato con petición de dos fases
+version: "1.0"
+nucleo:
+  modulo: sincronizador
+  ficheros: [rtl/sincronizador.v]
+  reloj: clk
+  reset: rst
+relojes:
+  - {nombre: clk_b, puerto: clk_b, reset: rst_b, mhz: 75}
+parametros:
+  N: {valor: 2, descripcion: biestables de cada sincronizador}
+  D: {valor: 8, descripcion: bits del dato}
+registros:
+  - nombre: CTRL
+    descripcion: Control (dominio A, el del bus)
+    campos:
+      - {nombre: NIVEL, acceso: rw, puerto: nivel_a, reset: 0, descripcion: "Nivel que cruza a nivel_b"}
+      - {nombre: PULSO, acceso: pulso, puerto: pulso_a, descripcion: "Escribir 1 da un pulso que sale por pulso_b"}
+  - nombre: ESTADO
+    descripcion: Estado
+    campos:
+      - {nombre: OCUPADO, acceso: ro, puerto: ocupado_a, descripcion: "Un dato está cruzando (dominio A)"}
+      - {nombre: NIVEL_B, acceso: ro, puerto: nivel_b, reloj: clk_b, descripcion: "nivel_b, resincronizado al reloj del bus"}
+  - nombre: FORMA
+    descripcion: Forma del núcleo
+    campos:
+      - {nombre: N, acceso: const, valor: N, ancho: 4, descripcion: "Biestables de cada sincronizador"}
+flujos:
+  entrada:
+    - {nombre: x, datos: dato_a, valido: envia_a, listo: "~ocupado_a"}
+  salida:
+    - {nombre: y, datos: dato_b, valido: valido_b, fifo: 16, reloj: clk_b}
+conduits:
+  - {nombre: nivel_b, puerto: nivel_b, descripcion: "nivel en el dominio B"}
+  - {nombre: pulso_b, puerto: pulso_b, descripcion: "un ciclo de clk_b por cada pulso de A"}
+prueba:
+  flujo:
+    # el puente no cambia los datos ni su orden: la referencia es la entrada
+    - nombre: rafaga
+      entradas: {x: "list(range(64))"}
+      salidas: {y: "x"}
+    - nombre: aleatoria
+      entradas: {x: "azar(400, 0, 255, 33)"}
+      salidas: {y: "x"}

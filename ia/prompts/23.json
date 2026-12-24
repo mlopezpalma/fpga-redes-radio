@@ -2,13 +2,47 @@
  {
   "capitulo": 23,
   "id": "23a-usb-linea",
+  "tipo": "nucleo",
   "prompt": "Escribe en Verilog-2005 sintetizable el módulo usb_linea #(S=2) con los puertos de hdl/23a-usb-linea/rtl/usb_linea.v, reloj de 48 MHz. Emisor: un bit cada 4 ciclos; SYNC 0x80, bytes con el bit 0 primero, un 0 de relleno tras seis unos seguidos (también los del SYNC y antes del EOP), NRZI (un 0 cambia J/K), EOP = SE0, SE0, J y oe a 0. Toma un byte por pulso de tx_listo; con tx_crc16 en el primero añade el CRC16 de los bytes que siguen al PID (x^16+x^15+x^2+1, inicial 0xFFFF, invertido, bit 0 primero). Receptor: sincroniza D+ y D− con dos biestables, pone la fase a 1 en cada cambio y muestrea cuando fase = S, pero no en el ciclo del cambio; quita el relleno (siete unos = error), detecta SYNC y EOP, y da rx_fin con rx_crc16_ok y rx_crc5_ok por los residuos. Debe pasar tb/test_usb_linea.py contra modelo.py.",
   "banco": "hdl/23a-usb-linea"
  },
  {
   "capitulo": 23,
   "id": "23b-can",
+  "tipo": "nucleo",
   "prompt": "Escribe en Verilog-2005 sintetizable el módulo can_nodo #(BRP=2, TSEG1=6, TSEG2=3, SJW=2) con los puertos de hdl/23b-can/rtl/can_nodo.v. Temporización: tq de BRP ciclos, bit de 1+TSEG1+TSEG2 tq, muestra al final de TSEG1; sincronización dura con el flanco recesivo-dominante en reposo, resincronización con SJW (alarga PHASE_SEG1 si el flanco llega tarde, acorta PHASE_SEG2 si llega pronto, una vez por bit). Trama de datos estándar: SOF, 11 bits de identificador, RTR, IDE, r0, DLC, datos, CRC-15 (0x4599), relleno tras cinco bits iguales de SOF al CRC, delimitador, ACK, EOF de 7 y pausa de 3. Arbitraje: pierde quien envía 1 y lee 0 en el identificador o RTR, y reintenta. Tras un error espera 11 recesivos. Debe pasar tb/test_can.py (dos nodos con el bus como AND) contra modelo.py.",
   "banco": "hdl/23b-can"
+ },
+ {
+  "capitulo": 23,
+  "id": "23-e9-usb-pid",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 sintetizable usb_pid, un envoltorio de usb_linea (23a, sin tocarlo) con clk de 48 MHz, rst, dp_i y dn_i, y las salidas del receptor rx_val, rx_dato[7:0], rx_fin, rx_crc16_ok, rx_crc5_ok y rx_err, más rx_pid_ok: con rx_fin, 1 si los 4 bits altos del primer byte del paquete (el PID) son el complemento de los 4 bajos. Debe pasar tb/test_usb_pid.py (200 paquetes al azar, la mitad con un bit del PID cambiado y el CRC recalculado) contra modelo.py (adjuntos).",
+  "banco": "soluciones/23-e9-usb-pid",
+  "juez": "banco"
+ },
+ {
+  "capitulo": 23,
+  "id": "23-e10-can-sjw1",
+  "tipo": "ejercicio",
+  "prompt": "Escribe un banco cocotb para can_dos de 23b (dos nodos can_nodo #(BRP=2, TSEG1=6, TSEG2=3, SJW) con su propio reloj, clk_a y clk_b, y el bus como AND cableado) con el parámetro SJW = 1, sin copiar el RTL: barre la diferencia de frecuencia entre los dos relojes, manda tramas en los dos sentidos y halla la mayor diferencia con la que todas llegan sin error. Compárala con la tolerancia de modelo.tolerancia para SJW = 1. Debe pasar como tb/test_sjw1.py de soluciones/23-e10-can-sjw1.",
+  "banco": "soluciones/23-e10-can-sjw1",
+  "juez": "banco"
+ },
+ {
+  "capitulo": 23,
+  "id": "23a-usb-linea-ip",
+  "tipo": "ip",
+  "prompt": "Escribe el ip.yaml de hdl/23a-usb-linea para herramientas/ip.py (el formato está en su cabecera, adjunta). Núcleo usb_linea #(S=2) en rtl/usb_linea.v, reloj de 48 MHz: el emisor toma tx_dato[7:0] con tx_val y lo confirma con un pulso tx_listo un ciclo después (tx_listo depende de tx_val: valido_previo); tx_ultimo cierra el paquete y tx_crc16, con el primer byte, añade el CRC16; el receptor da rx_dato con rx_val (sin contrapresión), rx_fin en el EOP, rx_err, rx_activo y rx_crc16_ok/rx_crc5_ok; D+ y D− son dp_o, dn_o, oe, dp_i, dn_i. La IP: flujo de entrada tx con TLAST = tx_ultimo y TUSER = tx_crc16; flujo de salida rx con FIFO de 64; ESTADO con FIN y ERR (w1c), DESB, ACTIVO y la ocupación; irq = IRQ_EN y (FIN o DESB); D+ y D− como conduits, con dp_i en reposo 1. Prueba: el lazo dp_i = dp_o, dn_i = dn_o con cinco paquetes, con y sin CRC16, contra modelo.recibe(modelo.paquete(...)). Lo juzga herramientas/ip.py --banco sobre lo generado: registros, flujos contra modelo.py e interrupción por AXI, Avalon y Wishbone.",
+  "banco": "hdl/23a-usb-linea",
+  "juez": "ip"
+ },
+ {
+  "capitulo": 23,
+  "id": "23b-can-integracion",
+  "tipo": "integracion",
+  "prompt": "Escribe en C99 un driver bare-metal para la IP can_axi (un nodo CAN 2.0A) usando solo la cabecera generada can.h (adjunta). int can_envia(uintptr_t base, uint16_t id, const uint8_t *datos, int n): devuelve −1 si n > 8, id > 0x7FF o ya hay una trama pendiente (ESTADO.PEND); si no, escribe TX_ID, TX_DLC y TX_DATOS_ALTO y TX_DATOS_BAJO con el byte 0 en los bits 31:24 de ALTO, y dispara ENVIA. int can_recibe(uintptr_t base, uint16_t *id, uint8_t *datos): si ESTADO.RX vale 1, copia RX_ID, RX_DLC y los bytes con el mismo orden, borra RX y devuelve el número de bytes; si no, −1. Sin direcciones a mano. Lo juzga gcc -std=c99 -Wall -Werror -c contra la cabecera generada (adjunta).",
+  "banco": "hdl/23b-can",
+  "juez": "gcc"
  }
 ]

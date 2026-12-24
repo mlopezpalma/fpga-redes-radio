@@ -1,0 +1,30 @@
+# 33c-captura-dvp como IP: el puerto DVP de la cámara (vsync, href, d) es un conduit; la luminancia sale por
+# AXI4-Stream de vídeo (tuser = primer píxel). El núcleo funciona con PCLK, el reloj de la cámara: va como un
+# dominio aparte (extensión «relojes»), y el flujo de salida es de ese dominio; el bus, con aclk.
+# La cámara no se puede frenar: el destino debe vaciar el flujo a su ritmo (un w1c de desborde en el dominio de
+# PCLK no lo admite aún el generador).
+nombre: captura_dvp
+titulo: Captura del puerto DVP de una cámara
+descripcion: Captura DVP de una OV7670 en YUV 4:2:2 que separa la luminancia y la entrega como flujo de píxeles de 8 bits
+version: "1.0"
+nucleo:
+  modulo: captura
+  ficheros: [rtl/captura.v]
+  reloj: null
+  reset: null
+relojes:
+  - {nombre: pclk, puerto: clk, reset: rst, mhz: 24}
+parametros:
+  Y_IMPAR: {valor: 1, expone: true, descripcion: "1: Y va en el segundo byte de cada par (U Y V Y)"}
+registros:
+  - nombre: ESTADO
+    descripcion: Estado del flujo de salida
+    campos:
+      - {nombre: OCUPACION, acceso: ro, puerto: "@y.ocupacion", reloj: pclk, descripcion: "Píxeles en el FIFO de salida"}
+flujos:
+  salida:
+    - {nombre: y, datos: pix, valido: val, usuario: sof, fifo: 16, reloj: pclk, descripcion: "luminancia en orden de barrido; tuser = primer píxel"}
+conduits:
+  - {nombre: vsync, puerto: vsync, descripcion: "VSYNC de la cámara"}
+  - {nombre: href, puerto: href, descripcion: "HREF de la cámara"}
+  - {nombre: d, puerto: d, descripcion: "D[7:0] de la cámara"}

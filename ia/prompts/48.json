@@ -3,6 +3,37 @@
   "capitulo": 48,
   "id": "48a-ofdm",
   "prompt": "Escribe en Verilog-2005 el módulo ofdm_tx #(A=16384, AP=23170) con los puertos de hdl/48a-ofdm/rtl/ofdm_tx.v. Instancia ifft64 de hdl/28a-fft (no la reescribas). Trama de 80 ciclos: con t < 64 la subportadora k = t entra en la IFFT (nulas 0 y 27…37; pilotos reales +AP en 7, 43, 57 y −AP en 21; datos QPSK Gray ±A leídos de d cuando pide = 1); con t ≥ 64, ent_val = 0. Prefijo de 16 con una BRAM de 2 × 64 palabras: escribe por y_k, lee 48…63 y 0…63. Debe pasar tb/test_ofdm_tx.py, que compara bit a bit con modelo.py.",
-  "banco": "hdl/48a-ofdm"
+  "banco": "hdl/48a-ofdm",
+  "tipo": "nucleo"
+ },
+ {
+  "capitulo": 48,
+  "id": "48-e9-quita-cp",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 el módulo quita_cp: cuenta 80 muestras válidas por símbolo OFDM, descarta las 16 del prefijo cíclico y pasa las 64 restantes a fft64 de hdl/28a-fft (que se compila con él). Puertos: clk, rst (síncrono, alto), ent_val, ent_re y ent_im con signo de 16 bits (con huecos); sal_val, sal_k[5:0] (bin, orden natural), sal_re y sal_im con signo de 16 bits (Y_k/64). Escribe el modelo con el de 28a. Juez: el banco de soluciones/48-e9-quita-cp, que mete la salida del modelo de 48a con un 15 % de huecos, compara cada bin y recupera los datos.",
+  "banco": "soluciones/48-e9-quita-cp"
+ },
+ {
+  "capitulo": 48,
+  "id": "48-e10-lora-sf8",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 el módulo lora_rx_sf8, un envoltorio de lora_rx de hdl/48b-lora con SF = 8 y la FFT de 256 puntos de hdl/28a-fft: genera la tabla del chirp con M = 256 y los giros de la FFT de 256. Puertos: clk, rst (síncrono, alto), ent_val, ent_re y ent_im con signo de 16 bits; sim_val (un ciclo por símbolo), sim[7:0] y pico[32:0] (|X|² del bin ganador). Juez: el banco de soluciones/48-e10-lora-sf8, a −8 dB de SNR, sin ningún símbolo fallado.",
+  "banco": "soluciones/48-e10-lora-sf8"
+ },
+ {
+  "capitulo": 48,
+  "id": "48b-ip",
+  "tipo": "ip",
+  "prompt": "Escribe el ip.yaml (formato en la cabecera de herramientas/ip.py) que convierte en IP el núcleo lora_rx de hdl/48b-lora sin tocar su RTL; se compila con hdl/28a-fft/rtl/fft.v y rtl/chirp.v, y lee rtl/chirp_sf7.hex y las tablas de giros rtl/w8.hex … rtl/w128.hex. Núcleo: clk; rst síncrono activo alto; SF = 7; ent_val con ent_re y ent_im con signo de 16 bits; sim_val (un ciclo por símbolo), sim[6:0] y pico[32:0], sin contrapresión; la FFT solo avanza con muestras, así que los tres últimos símbolos salen cuando entran los siguientes. Pide: flujo de entrada x con datos [ent_re, ent_im]; flujo de salida sim con datos [sim, pico], FIFO de 16 y crédito de x con relación 128:1; un registro constante SF; ESTADO con la ocupación y el desborde. Prueba: seis chirps sin ruido (símbolos 0, 1, 64, 127, 5 y 99) y doce símbolos al azar a −5 dB con modelo.con_ruido, seguidos de tres símbolos de ceros, contra modelo.demodula. Juez: herramientas/ip.py hdl/48b-lora --banco, en AXI, Avalon y Wishbone.",
+  "banco": "hdl/48b-lora",
+  "juez": "ip"
+ },
+ {
+  "capitulo": 48,
+  "id": "48b-driver",
+  "tipo": "integracion",
+  "prompt": "Escribe en C99, solo con las macros y funciones de hdl/48b-lora/ip/sw/lora_rx.h (adjunto), un fichero lora_trama.c con: int lora_inicia(uintptr_t base, uint32_t sf), que devuelve -1 si lora_rx_comprueba falla o si el registro SF no vale sf; e int lora_desempaqueta(const uint64_t *palabras, int n, uint32_t sf, uint16_t *simbolos, uint64_t *picos, uint64_t umbral), que separa de cada palabra del flujo el símbolo (los sf bits bajos) y el |X|² del pico (los 33 bits siguientes) y devuelve cuántos símbolos tienen un pico por debajo de umbral. La base llega como argumento: ninguna dirección a mano. Juez: gcc -std=c99 -Wall -Wextra -Werror -c lora_trama.c -I hdl/48b-lora/ip/sw.",
+  "banco": "hdl/48b-lora",
+  "juez": "gcc"
  }
 ]

@@ -1,0 +1,476 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "37a-hamming",
+ "nombre": "secded",
+ "titulo": "Codificador y decodificador SECDED (72,64)",
+ "version": "1.0",
+ "id": "0x37A00100",
+ "vlnv": "libro-fpga:libro:secded_axi:1.0",
+ "nucleo": "secded",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {
+  "K": {
+   "valor": 64,
+   "expone": false,
+   "descripcion": "bits de dato"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "secded_axi",
+  "avalon": "secded_avalon",
+  "wb": "secded_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "s_axis_cod",
+    "tipo": "AXI4-Stream",
+    "modo": "esclavo",
+    "ancho": 64,
+    "descripcion": "datos que entran en secded.dato (64 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "s_axis_rec",
+    "tipo": "AXI4-Stream",
+    "modo": "esclavo",
+    "ancho": 72,
+    "descripcion": "datos que entran en secded.recibida (72 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "m_axis_pal",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 72,
+    "descripcion": "datos de secded.pal (72 bits); FIFO de 16 palabras y crédito sobre cod",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "m_axis_dec",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 64,
+    "descripcion": "datos de secded.corregido (64 bits); FIFO de 16 palabras y crédito sobre rec",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.DOBLE o ESTADO.DESB_PAL o ESTADO.DESB_DEC = 1, si CTRL.IRQ_EN = 1"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "asi_cod",
+    "tipo": "Avalon-ST",
+    "modo": "esclavo",
+    "ancho": 64,
+    "descripcion": "datos que entran en secded.dato (64 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "asi_rec",
+    "tipo": "Avalon-ST",
+    "modo": "esclavo",
+    "ancho": 72,
+    "descripcion": "datos que entran en secded.recibida (72 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "aso_pal",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 72,
+    "descripcion": "datos de secded.pal (72 bits); FIFO de 16 palabras y crédito sobre cod",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "aso_dec",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 64,
+    "descripcion": "datos de secded.corregido (64 bits); FIFO de 16 palabras y crédito sobre rec",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "ins_irq_irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.DOBLE o ESTADO.DESB_PAL o ESTADO.DESB_DEC = 1, si CTRL.IRQ_EN = 1"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "sink_cod",
+    "tipo": "flujo LiteX",
+    "modo": "esclavo",
+    "ancho": 64,
+    "descripcion": "datos que entran en secded.dato (64 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "sink_rec",
+    "tipo": "flujo LiteX",
+    "modo": "esclavo",
+    "ancho": 72,
+    "descripcion": "datos que entran en secded.recibida (72 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "source_pal",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 72,
+    "descripcion": "datos de secded.pal (72 bits); FIFO de 16 palabras y crédito sobre cod",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "source_dec",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 64,
+    "descripcion": "datos de secded.corregido (64 bits); FIFO de 16 palabras y crédito sobre rec",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.DOBLE o ESTADO.DESB_PAL o ESTADO.DESB_DEC = 1, si CTRL.IRQ_EN = 1"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 37A, versión 1.0",
+   "reset": 933232896,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 933232896,
+     "descripcion": "Identificador: 37A, versión 1.0",
+     "reloj": null,
+     "liga": "933232896",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 4,
+   "descripcion": "Control",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "IRQ_EN",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 deja salir DOBLE y DESB por irq",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 8,
+   "descripcion": "Avisos del decodificador; escribir 1 borra",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "SIMPLE",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Se ha corregido un error simple",
+     "reloj": null,
+     "liga": "err_simple",
+     "expr": null
+    },
+    {
+     "nombre": "DOBLE",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Dos errores o más: el dato no es fiable",
+     "reloj": null,
+     "liga": "err_doble",
+     "expr": null
+    },
+    {
+     "nombre": "DESB_PAL",
+     "lsb": 2,
+     "msb": 2,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Una palabra codificada no cabía en el FIFO",
+     "reloj": null,
+     "liga": "@pal.desborde",
+     "expr": null
+    },
+    {
+     "nombre": "DESB_DEC",
+     "lsb": 3,
+     "msb": 3,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Un dato decodificado no cabía en el FIFO",
+     "reloj": null,
+     "liga": "@dec.desborde",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "SINDROME",
+   "desp": 12,
+   "descripcion": "Síndrome de la última palabra decodificada",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 6,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Síndrome de la última palabra decodificada",
+     "reloj": null,
+     "liga": "sindrome",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [
+  {
+   "nombre": "irq",
+   "fuente": [
+    "ESTADO.DOBLE",
+    "ESTADO.DESB_PAL",
+    "ESTADO.DESB_DEC"
+   ],
+   "habilita": "CTRL.IRQ_EN",
+   "puerto": null
+  }
+ ],
+ "flujos": {
+  "entrada": [
+   {
+    "nombre": "cod",
+    "partes": [
+     "dato"
+    ],
+    "valido": "cod_val",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 64,
+    "ancho_e": "64",
+    "dw": 64,
+    "dw_e": "64",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null
+   },
+   {
+    "nombre": "rec",
+    "partes": [
+     "recibida"
+    ],
+    "valido": "dec_val",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 72,
+    "ancho_e": "72",
+    "dw": 72,
+    "dw_e": "72",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null
+   }
+  ],
+  "salida": [
+   {
+    "nombre": "pal",
+    "partes": [
+     "pal"
+    ],
+    "valido": "pal_val",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 72,
+    "ancho_e": "72",
+    "dw": 72,
+    "dw_e": "72",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": 16,
+    "credito": "cod",
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   },
+   {
+    "nombre": "dec",
+    "partes": [
+     "corregido"
+    ],
+    "valido": "dec_val_sal",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 64,
+    "ancho_e": "64",
+    "dw": 64,
+    "dw_e": "64",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": 16,
+    "credito": "rec",
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   }
+  ]
+ },
+ "conduits": []
+}

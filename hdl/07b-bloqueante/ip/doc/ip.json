@@ -1,0 +1,221 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "07b-bloqueante",
+ "nombre": "desplaza",
+ "titulo": "Retardo de tres ciclos",
+ "version": "1.0",
+ "id": "0x07B00100",
+ "vlnv": "libro-fpga:libro:desplaza_axi:1.0",
+ "nucleo": "desplaza",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {
+  "W": {
+   "valor": 8,
+   "expone": false,
+   "descripcion": "bits de x e y"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "desplaza_axi",
+  "avalon": "desplaza_avalon",
+  "wb": "desplaza_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "y",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 8,
+    "descripcion": "salida del retardo (patillas o la etapa siguiente)"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "coe_y",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 8,
+    "descripcion": "salida del retardo (patillas o la etapa siguiente)"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "y",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 8,
+    "descripcion": "salida del retardo (patillas o la etapa siguiente)"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 07B, versión 1.0",
+   "reset": 128975104,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 128975104,
+     "descripcion": "Identificador: 07B, versión 1.0",
+     "reloj": null,
+     "liga": "128975104",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 4,
+   "descripcion": "Control",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "EN",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 desplaza; 0 tiene el núcleo en reset (y = 0)",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "X",
+   "desp": 8,
+   "descripcion": "Entrada x del registro de desplazamiento",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 7,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "Entrada x del registro de desplazamiento",
+     "reloj": null,
+     "liga": "x",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "Y",
+   "desp": 12,
+   "descripcion": "Salida y = x de tres ciclos antes",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 7,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Salida y = x de tres ciclos antes",
+     "reloj": null,
+     "liga": "y",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": "CTRL.EN",
+ "interrupciones": [],
+ "flujos": {
+  "entrada": [],
+  "salida": []
+ },
+ "conduits": [
+  {
+   "nombre": "y",
+   "puerto": "y",
+   "dir": "output",
+   "ancho": 8,
+   "descripcion": "salida del retardo (patillas o la etapa siguiente)",
+   "reposo": null
+  }
+ ]
+}

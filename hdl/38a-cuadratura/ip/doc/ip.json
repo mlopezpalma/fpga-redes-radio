@@ -1,0 +1,364 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "38a-cuadratura",
+ "nombre": "cuadratura",
+ "titulo": "Decodificador de encoder en cuadratura",
+ "version": "1.0",
+ "id": "0x38A00100",
+ "vlnv": "libro-fpga:libro:cuadratura_axi:1.0",
+ "nucleo": "cuadratura",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {
+  "PW": {
+   "valor": 32,
+   "expone": false,
+   "descripcion": "bits de la posición"
+  },
+  "VW": {
+   "valor": 16,
+   "expone": false,
+   "descripcion": "bits de la velocidad por cuenta"
+  },
+  "TW": {
+   "valor": 24,
+   "expone": false,
+   "descripcion": "bits del periodo"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "cuadratura_axi",
+  "avalon": "cuadratura_avalon",
+  "wb": "cuadratura_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "m_axis_v",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 40,
+    "descripcion": "datos de cuadratura.vel+per (40 bits); FIFO de 16 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "a",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "canal A del encoder (asíncrono)"
+   },
+   {
+    "nombre": "b",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "canal B del encoder (asíncrono)"
+   },
+   {
+    "nombre": "muestra",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "un ciclo cada periodo de muestreo del lazo"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "aso_v",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 40,
+    "descripcion": "datos de cuadratura.vel+per (40 bits); FIFO de 16 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "coe_a",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "canal A del encoder (asíncrono)"
+   },
+   {
+    "nombre": "coe_b",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "canal B del encoder (asíncrono)"
+   },
+   {
+    "nombre": "coe_muestra",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "un ciclo cada periodo de muestreo del lazo"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "source_v",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 40,
+    "descripcion": "datos de cuadratura.vel+per (40 bits); FIFO de 16 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "a",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "canal A del encoder (asíncrono)"
+   },
+   {
+    "nombre": "b",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "canal B del encoder (asíncrono)"
+   },
+   {
+    "nombre": "muestra",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "un ciclo cada periodo de muestreo del lazo"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 38A, versión 1.0",
+   "reset": 950010112,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 950010112,
+     "descripcion": "Identificador: 38A, versión 1.0",
+     "reloj": null,
+     "liga": "950010112",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "POS",
+   "desp": 4,
+   "descripcion": "Posición: flancos contados con signo",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Posición: flancos contados con signo",
+     "reloj": null,
+     "liga": "pos",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 8,
+   "descripcion": "Estado",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "SENTIDO",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "1: B adelanta a A",
+     "reloj": null,
+     "liga": "sentido",
+     "expr": null
+    },
+    {
+     "nombre": "ERR",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "A y B cambiaron a la vez (se queda a 1 hasta el reset)",
+     "reloj": null,
+     "liga": "err",
+     "expr": null
+    },
+    {
+     "nombre": "DESB",
+     "lsb": 2,
+     "msb": 2,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Una medida no cabía en el FIFO; escribir 1 borra",
+     "reloj": null,
+     "liga": "@v.desborde",
+     "expr": null
+    },
+    {
+     "nombre": "OCUPACION",
+     "lsb": 8,
+     "msb": 12,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Medidas en el FIFO",
+     "reloj": null,
+     "liga": "@v.ocupacion",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [],
+ "flujos": {
+  "entrada": [],
+  "salida": [
+   {
+    "nombre": "v",
+    "partes": [
+     "vel",
+     "per"
+    ],
+    "valido": "val",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 40,
+    "ancho_e": "40",
+    "dw": 40,
+    "dw_e": "40",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": 16,
+    "credito": null,
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   }
+  ]
+ },
+ "conduits": [
+  {
+   "nombre": "a",
+   "puerto": "a",
+   "dir": "input",
+   "ancho": 1,
+   "descripcion": "canal A del encoder (asíncrono)",
+   "reposo": null
+  },
+  {
+   "nombre": "b",
+   "puerto": "b",
+   "dir": "input",
+   "ancho": 1,
+   "descripcion": "canal B del encoder (asíncrono)",
+   "reposo": null
+  },
+  {
+   "nombre": "muestra",
+   "puerto": "muestra",
+   "dir": "input",
+   "ancho": 1,
+   "descripcion": "un ciclo cada periodo de muestreo del lazo",
+   "reposo": null
+  }
+ ]
+}

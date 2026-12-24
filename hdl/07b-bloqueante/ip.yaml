@@ -1,0 +1,30 @@
+# 07b-bloqueante como IP: el registro de desplazamiento de tres etapas (desplaza.v, el bueno). x viene de un
+# registro y y sale por un registro y por un conduit; el núcleo no tiene «valido» y toma una palabra por ciclo.
+nombre: desplaza
+titulo: Retardo de tres ciclos
+descripcion: "Registro de desplazamiento de tres etapas con asignación no bloqueante: y(n) = x(n-3)"
+version: "1.0"
+nucleo:
+  modulo: desplaza
+  ficheros: [rtl/desplaza.v]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  W: {valor: 8, descripcion: bits de x e y}
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: EN, acceso: rw, reset: 0, descripcion: "1 desplaza; 0 tiene el núcleo en reset (y = 0)"}
+  - {nombre: X, acceso: rw, puerto: x, reset: 0, descripcion: "Entrada x del registro de desplazamiento"}
+  - {nombre: Y, acceso: ro, puerto: y, descripcion: "Salida y = x de tres ciclos antes"}
+conduits:
+  - {nombre: y, puerto: y, descripcion: "salida del retardo (patillas o la etapa siguiente)"}
+prueba:
+  conduit:
+    - nombre: escalon
+      programa: {X: 0xA5}
+      arranque: CTRL.EN
+      ciclos: 12
+      salidas: "{'y': modelo.retarda([0xA5] * (ciclos + 1), 3)[1:]}"

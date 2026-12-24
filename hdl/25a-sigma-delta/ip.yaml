@@ -1,0 +1,42 @@
+# 25a-sigma-delta como IP: la muestra por registro y el tren de bits como conduit. herramientas/ip.py saca ip/.
+# El núcleo lee x en cada ciclo y no tiene valid: la muestra se mantiene en el registro MUESTRA hasta la siguiente.
+nombre: sigma_delta
+titulo: DAC sigma-delta de 1 bit
+descripcion: Modulador sigma-delta de segundo orden de 16 bits a 1 bit para un DAC de una patilla y un filtro RC
+version: "1.0"
+nucleo:
+  modulo: sigma_delta
+  ficheros: [rtl/sigma_delta.v]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  W: {valor: 16, descripcion: bits de la entrada con signo}
+  ORDEN: {valor: 2, expone: true, descripcion: "orden del modulador (1 o 2)"}
+  G: {valor: 5, descripcion: bits de guarda de los integradores}
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: EN, acceso: rw, reset: 0, descripcion: "1 modula; 0 tiene el núcleo en reset"}
+  - {nombre: MUESTRA, acceso: rw, puerto: x, reset: 0, descripcion: "Muestra con signo que se convierte (complemento a 2)"}
+  - {nombre: ORDEN, acceso: const, valor: ORDEN, ancho: 2, descripcion: "Orden del modulador"}
+conduits:
+  - {nombre: y, puerto: y, descripcion: "tren de bits hacia la patilla del filtro RC"}
+prueba:
+  conduit:
+    - nombre: cero
+      programa: {MUESTRA: 0}
+      arranque: CTRL.EN
+      ciclos: 300
+      salidas: "{'y': modelo.sigma_delta([0] * (ciclos + 1))[1:]}"
+    - nombre: positiva
+      programa: {MUESTRA: 12000}
+      arranque: CTRL.EN
+      ciclos: 600
+      salidas: "{'y': modelo.sigma_delta([12000] * (ciclos + 1))[1:]}"
+    - nombre: negativa
+      programa: {MUESTRA: -30000}
+      arranque: CTRL.EN
+      ciclos: 600
+      salidas: "{'y': modelo.sigma_delta([-30000] * (ciclos + 1))[1:]}"

@@ -3,6 +3,37 @@
   "capitulo": 11,
   "id": "11a-fir-hls",
   "prompt": "Escribe en C++ para Vitis HLS 2024.2 la función void fir(hls::stream<ap_int<16>> &x, hls::stream<ap_int<16>> &y): FIR de 16 tomas con los coeficientes Q1.15 de fir_coef.h; acumulador de 36 bits, redondeo al más cercano (+2^14, >>15) y saturación a 16 bits; interfaces axis y ap_ctrl_none; PIPELINE II=1 con style=flp; línea de retardo static partida en registros. Debe pasar csim con fir_tb.cpp y el banco cocotb tb/test_fir.py sobre el RTL generado (adjuntos, con modelo.py).",
-  "banco": "hdl/11a-fir-hls"
+  "banco": "hdl/11a-fir-hls",
+  "tipo": "nucleo"
+ },
+ {
+  "capitulo": 11,
+  "id": "11a-ip",
+  "tipo": "ip",
+  "prompt": "Escribe en C++ para Vitis HLS 2024.2 la función top void fir_hls_hls(hls::stream<dato_t> &x, hls::stream<dato_t> &y) que llama a fir(x, y) de hls/fir.cpp (adjunto, no lo cambies) y la convierte en una IP con buses: x e y como AXI4-Stream (INTERFACE mode=axis) y el control de bloque ap_ctrl_hs en un esclavo AXI4-Lite (INTERFACE mode=s_axilite port=return bundle=control), con ap_start, ap_done, ap_idle, ap_ready, auto_restart, GIE, IER e ISR, y la interrupción. Escribe además el ip.yaml de hdl/11a-fir-hls con la sección hls del formato documentado en la cabecera de herramientas/ip.py (adjunta). Juez: herramientas/ip.py hdl/11a-fir-hls --banco, que pasa 564 muestras con AUTO_RESTART y AP_START a 1 contra modelo.fir() y prueba la interrupción de AP_DONE.",
+  "banco": "hdl/11a-fir-hls",
+  "juez": "ip"
+ },
+ {
+  "capitulo": 11,
+  "id": "11a-integracion",
+  "tipo": "integracion",
+  "prompt": "Escribe en C99 para Linux fir.c, que maneja el FIR de Vitis HLS de 11a desde la cabecera generada fir_hls.h: con la base en hexadecimal como argumento (/dev/mem y mmap), pone CTRL.AUTO_RESTART a 1 y dispara AP_START con fir_hls_dispara_ctrl_ap_start(); habilita la interrupción de fin (GIE y IER.AP_DONE); espera AP_DONE sondeando ISR.AP_DONE o con UIO, y la borra con fir_hls_borra_isr_ap_done(). Las muestras las mueve un AXI DMA que este programa no maneja. La cabecera generada (adjunta) define <N>_<REG>_OFS, <N>_<REG>_<CAMPO>_POS y _MSK y las funciones de acceso; no inventes nombres. Debe compilar sin avisos con gcc -std=c99 -Wall -Wextra -Werror -c junto a la cabecera.",
+  "banco": "hdl/11a-fir-hls",
+  "juez": "gcc"
+ },
+ {
+  "capitulo": 11,
+  "id": "11-e9-fir-ii2",
+  "tipo": "ejercicio",
+  "prompt": "Cambia el fir de 11a en C++ para Vitis HLS 2024.2 (void fir(hls::stream<dato_t> &x, hls::stream<dato_t> &y), FIR de 16 tomas Q1.15 de fir_coef.h, acumulador de 36 bits, redondeo +2^14 y >>15, saturación a 16 bits, interfaces axis y ap_ctrl_none, línea de retardo static partida en registros) para II = 2: PIPELINE II=2 style=flp y ALLOCATION operation instances=mul limit=8. Debe pasar csim con fir_tb.cpp y el banco cocotb tb/test_fir.py sobre el RTL generado, con II = 2 en modelo.py (adjuntos).",
+  "banco": "soluciones/11-e9-fir-ii2"
+ },
+ {
+  "capitulo": 11,
+  "id": "11-e10-fir-mano",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 sintetizable el módulo fir_hls con los puertos del RTL de Vitis HLS de 11a: clk, rst (síncrono, activo alto), x_dato[15:0], x_valido, x_listo, y_dato[15:0] (registrada), y_valido (registrada), y_listo. FIR de 16 tomas con los coeficientes Q1.15 de fir_coef.vh, h[k] = h[15-k]: 8 presumas, 8 productos y un árbol de sumas segmentado; redondeo +2^14 y >>15 y saturación a 16 bits; II = 1. Una sola señal avanza = ~y_valido | y_listo congela toda la cadena, y x_listo = avanza. Debe pasar sin cambios tb/test_fir.py de 11a contra modelo.py (adjuntos).",
+  "banco": "soluciones/11-e10-fir-mano"
  }
 ]

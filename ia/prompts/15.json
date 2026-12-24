@@ -2,7 +2,40 @@
  {
   "capitulo": 15,
   "id": "15a-histograma",
+  "tipo": "nucleo",
   "prompt": "Escribe en Verilog-2005 sintetizable el módulo histograma #(B=10, W=18) con los puertos de hdl/15a-histograma/rtl/histograma.v: clk, rst (síncrono, activo alto), val, dato[B-1:0], lee, dir[B-1:0], cuenta[W-1:0], val_cuenta y listo. Tras rst, borra las 2^B casillas de una RAM de 2^B x W, una por ciclo, y luego sube listo. Con listo y val, suma 1 a la casilla dato con saturación en 2^W-1, una muestra por ciclo: lectura síncrona, suma y escritura en el ciclo siguiente, con un registro de anticipación para cuando la muestra siguiente cae en la casilla que se está escribiendo. Con lee y sin val, da la cuenta de dir dos ciclos después con val_cuenta. La RAM debe inferirse como BRAM (lectura síncrona, un puerto de lectura y otro de escritura). Debe pasar tb/test_histograma.py, que compara bit a bit con modelo.py (adjuntos).",
   "banco": "hdl/15a-histograma"
+ },
+ {
+  "capitulo": 15,
+  "id": "15-e9-histograma-segmentado",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 sintetizable histograma #(B=10, W=18) con los puertos clk, rst, val, dato[B-1:0], lee, dir[B-1:0], cuenta[W-1:0], val_cuenta y listo: el histograma de 15a (borrado de las 2^B casillas tras rst, una por ciclo, con listo a 0; con listo y val suma 1 a la casilla dato con saturación en 2^W−1, una muestra por ciclo; con lee y sin val da la cuenta de dir), pero con un registro entre la BRAM y el sumador: la escritura llega dos ciclos después de la lectura, hay que anticipar desde la suma en curso y desde la última escritura, y la cuenta sale tres ciclos después de lee. Debe pasar tb/test_histograma.py contra modelo.py (adjuntos).",
+  "banco": "soluciones/15-e9-histograma-segmentado",
+  "juez": "banco"
+ },
+ {
+  "capitulo": 15,
+  "id": "15-e10-borrar-al-leer",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 sintetizable histograma #(B=10, W=18) con los puertos clk, rst, val, dato[B-1:0], lee, dir[B-1:0], cuenta[W-1:0], val_cuenta y listo: el histograma de 15a (borrado tras rst, una casilla por ciclo; con listo y val suma 1 con saturación; con lee y sin val, la cuenta de dir dos ciclos después con val_cuenta), pero la consulta deja la casilla a cero (lectura destructiva). La anticipación debe seguir valiendo si una muestra cae en la casilla que se acaba de leer. Debe pasar tb/test_histograma.py, con dos ráfagas y dos lecturas, contra modelo.py (adjuntos).",
+  "banco": "soluciones/15-e10-borrar-al-leer",
+  "juez": "banco"
+ },
+ {
+  "capitulo": 15,
+  "id": "15a-histograma-ip",
+  "tipo": "ip",
+  "prompt": "Escribe el ip.yaml de hdl/15a-histograma para herramientas/ip.py (el formato está en su cabecera, adjunta). Núcleo histograma #(B=10, W=18) en rtl/histograma.v: clk, rst síncrono alto (tras él borra las 2^B casillas, una por ciclo, con listo a 0), val y dato[9:0] (una muestra por ciclo; listo hace de tready), lee y dir[9:0], cuenta[17:0] de la casilla que lee la BRAM dos ciclos antes. La IP: flujo de entrada x (datos dato, valido val, listo listo); lee atado a 0; CTRL.EN (rw, reset 1, el núcleo en reset con 0); ESTADO.LISTO ro; CASILLAS constante 2^B; DIR rw al puerto dir y CUENTA ro del puerto cuenta, que se leen con el flujo parado. Pruebas: 3000 muestras al azar por el flujo y una secuencia que, tras el borrado, lee la cuenta 0 de dos casillas. Lo juzga herramientas/ip.py --banco sobre lo generado: registros, flujos contra modelo.py e interrupción por AXI, Avalon y Wishbone.",
+  "banco": "hdl/15a-histograma",
+  "juez": "ip"
+ },
+ {
+  "capitulo": 15,
+  "id": "15a-histograma-integracion",
+  "tipo": "integracion",
+  "prompt": "Escribe en C99 un driver bare-metal para la IP histograma_axi usando solo la cabecera generada histograma.h (adjunta). void hist_borra(uintptr_t base): pone EN a 0 y a 1 y espera a que ESTADO.LISTO valga 1, con un límite de iteraciones. int hist_lee(uintptr_t base, uint32_t *cuentas, int n): comprueba el ID y que n no pase de CASILLAS, y para cada casilla escribe DIR y lee CUENTA (la lectura del bus ya tarda más de los dos ciclos que necesita la BRAM); devuelve las casillas leídas. Sin direcciones a mano. Lo juzga gcc -std=c99 -Wall -Werror -c contra la cabecera generada (adjunta).",
+  "banco": "hdl/15a-histograma",
+  "juez": "gcc"
  }
 ]

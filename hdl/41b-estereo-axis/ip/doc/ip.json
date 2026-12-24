@@ -1,0 +1,379 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "41b-estereo-axis",
+ "nombre": "estereo_axis",
+ "titulo": "Acelerador estéreo con AXI",
+ "version": "1.0",
+ "id": "0x36B00100",
+ "vlnv": "libro-fpga:libro:estereo_axis_axi:1.0",
+ "nucleo": "estereo_axis",
+ "lenguaje": "verilog",
+ "ancho_direccion": 5,
+ "tamano": 32,
+ "parametros": {
+  "ANCHO": {
+   "valor": 160,
+   "expone": false,
+   "descripcion": "píxeles por línea"
+  },
+  "ALTO": {
+   "valor": 120,
+   "expone": false,
+   "descripcion": "líneas por imagen"
+  },
+  "D": {
+   "valor": 16,
+   "expone": false,
+   "descripcion": "disparidades"
+  },
+  "FW": {
+   "valor": 5,
+   "expone": false,
+   "descripcion": "FIFO de 2^FW palabras"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": {
+  "bus": "axi4lite",
+  "variante": "axi",
+  "error": false,
+  "fuera_lee_cero": false
+ },
+ "hls": false,
+ "avalon": {
+  "espera": true,
+  "latencia": 0,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "estereo_axis_axi",
+  "avalon": "estereo_axis_avalon",
+  "wb": "estereo_axis_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 32 bytes, 5 bits de dirección; el bus nativo del núcleo"
+   },
+   {
+    "nombre": "s_axis_par",
+    "tipo": "AXI4-Stream",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en estereo_axis.s_axis_tdata (16 bits); tlast = s_axis_tlast",
+    "tlast": true,
+    "reloj": null
+   },
+   {
+    "nombre": "m_axis_disp",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de estereo_axis.m_axis_tdata (16 bits); contrapresión del núcleo; tlast = m_axis_tlast",
+    "tlast": true,
+    "reloj": null
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 8 palabras, waitrequest; puente al bus axi4lite del núcleo"
+   },
+   {
+    "nombre": "asi_par",
+    "tipo": "Avalon-ST",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en estereo_axis.s_axis_tdata (16 bits); tlast = s_axis_tlast",
+    "tlast": true,
+    "reloj": null
+   },
+   {
+    "nombre": "aso_disp",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de estereo_axis.m_axis_tdata (16 bits); contrapresión del núcleo; tlast = m_axis_tlast",
+    "tlast": true,
+    "reloj": null
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 8 palabras; puente al bus axi4lite del núcleo"
+   },
+   {
+    "nombre": "sink_par",
+    "tipo": "flujo LiteX",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en estereo_axis.s_axis_tdata (16 bits); tlast = s_axis_tlast",
+    "tlast": true,
+    "reloj": null
+   },
+   {
+    "nombre": "source_disp",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de estereo_axis.m_axis_tdata (16 bits); contrapresión del núcleo; tlast = m_axis_tlast",
+    "tlast": true,
+    "reloj": null
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador del núcleo (36B, versión 1.0: número anterior a la renumeración)",
+   "reset": 917504256,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 917504256,
+     "descripcion": "Identificador del núcleo (36B, versión 1.0: número anterior a la renumeración)",
+     "reloj": null,
+     "liga": "917504256",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 4,
+   "descripcion": "Control",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "REINICIO",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "pulso",
+     "reset": 0,
+     "descripcion": "Escribir 1 vuelve al primer píxel de la imagen",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "IMAGENES",
+   "desp": 8,
+   "descripcion": "Imágenes completas que han salido",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Imágenes completas que han salido",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "PARADAS",
+   "desp": 12,
+   "descripcion": "Ciclos con la salida válida y el destino parado",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Ciclos con la salida válida y el destino parado",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ESPERAS",
+   "desp": 16,
+   "descripcion": "Ciclos esperando a la fuente con la entrada lista",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Ciclos esperando a la fuente con la entrada lista",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "GEOMETRIA",
+   "desp": 20,
+   "descripcion": "ANCHO (15:0) y ALTO (31:16)",
+   "reset": 7864480,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 7864480,
+     "descripcion": "ANCHO (15:0) y ALTO (31:16)",
+     "reloj": null,
+     "liga": "ANCHO + (ALTO << 16)",
+     "expr": "ANCHO + (ALTO << 16)"
+    }
+   ]
+  },
+  {
+   "nombre": "DISPARIDADES",
+   "desp": 24,
+   "descripcion": "Disparidades (D)",
+   "reset": 16,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 16,
+     "descripcion": "Disparidades (D)",
+     "reloj": null,
+     "liga": "D",
+     "expr": "D"
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [],
+ "flujos": {
+  "entrada": [
+   {
+    "nombre": "par",
+    "partes": [
+     "s_axis_tdata"
+    ],
+    "valido": "s_axis_tvalid",
+    "listo": "s_axis_tready",
+    "ultimo": "s_axis_tlast",
+    "upartes": [],
+    "signo": null,
+    "ancho": 16,
+    "ancho_e": "16",
+    "dw": 16,
+    "dw_e": "16",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": true,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null
+   }
+  ],
+  "salida": [
+   {
+    "nombre": "disp",
+    "partes": [
+     "m_axis_tdata"
+    ],
+    "valido": "m_axis_tvalid",
+    "listo": "m_axis_tready",
+    "ultimo": "m_axis_tlast",
+    "upartes": [],
+    "signo": null,
+    "ancho": 16,
+    "ancho_e": "16",
+    "dw": 16,
+    "dw_e": "16",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": true,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": null,
+    "credito": null,
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   }
+  ]
+ },
+ "conduits": []
+}

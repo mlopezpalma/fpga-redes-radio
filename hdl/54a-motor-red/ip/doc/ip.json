@@ -1,0 +1,606 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "54a-motor-red",
+ "nombre": "motor",
+ "titulo": "Motor de red densa programable",
+ "version": "1.0",
+ "id": "0x54A00100",
+ "vlnv": "libro-fpga:libro:motor_axi:1.0",
+ "nucleo": "motor",
+ "lenguaje": "verilog",
+ "ancho_direccion": 5,
+ "tamano": 32,
+ "parametros": {
+  "P": {
+   "valor": 8,
+   "expone": false,
+   "descripcion": "MAC por ciclo"
+  },
+  "LP": {
+   "valor": 3,
+   "expone": false,
+   "descripcion": "log2(P)"
+  },
+  "WA": {
+   "valor": 32,
+   "expone": false,
+   "descripcion": "bits del acumulador y de los sesgos"
+  },
+  "AA": {
+   "valor": 8,
+   "expone": false,
+   "descripcion": "dirección de activaciones"
+  },
+  "AB": {
+   "valor": 6,
+   "expone": false,
+   "descripcion": "dirección de sesgos"
+  },
+  "AD": {
+   "valor": 3,
+   "expone": false,
+   "descripcion": "log2 del número de descriptores"
+  },
+  "AF": {
+   "valor": 6,
+   "expone": false,
+   "descripcion": "log2 de la profundidad de la FIFO de pesos"
+  },
+  "T": {
+   "valor": 16,
+   "expone": false,
+   "descripcion": "longitud máxima de una ráfaga"
+  },
+  "AM": {
+   "valor": 20,
+   "expone": false,
+   "descripcion": "dirección de la memoria de pesos"
+  },
+  "NZ": {
+   "valor": 16,
+   "expone": false,
+   "descripcion": "logits como máximo"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "motor_axi",
+  "avalon": "motor_avalon",
+  "wb": "motor_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 32 bytes, 5 bits de dirección"
+   },
+   {
+    "nombre": "s_axis_img",
+    "tipo": "AXI4-Stream",
+    "modo": "esclavo",
+    "ancho": 64,
+    "descripcion": "datos que entran en motor.ent_dato (64 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "m_axis_c",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 40,
+    "descripcion": "datos de motor.clase+punt (36 bits); FIFO de 4 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.RES o ESTADO.DESB = 1, si CTRL.IRQ_EN = 1"
+   },
+   {
+    "nombre": "mem_pide",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "petición de ráfaga (válido)"
+   },
+   {
+    "nombre": "mem_dir",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 20,
+    "descripcion": "dirección de la ráfaga, en palabras de pesos"
+   },
+   {
+    "nombre": "mem_lon",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 8,
+    "descripcion": "longitud de la ráfaga, en palabras"
+   },
+   {
+    "nombre": "mem_acepta",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "la memoria acepta la petición (listo)"
+   },
+   {
+    "nombre": "mem_val",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "llega una palabra de pesos, en orden y sin contrapresión"
+   },
+   {
+    "nombre": "mem_dato",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 64,
+    "descripcion": "palabra de P pesos de 8 bits"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 8 palabras, readLatency 1"
+   },
+   {
+    "nombre": "asi_img",
+    "tipo": "Avalon-ST",
+    "modo": "esclavo",
+    "ancho": 64,
+    "descripcion": "datos que entran en motor.ent_dato (64 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "aso_c",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 40,
+    "descripcion": "datos de motor.clase+punt (36 bits); FIFO de 4 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "ins_irq_irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.RES o ESTADO.DESB = 1, si CTRL.IRQ_EN = 1"
+   },
+   {
+    "nombre": "coe_mem_pide",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "petición de ráfaga (válido)"
+   },
+   {
+    "nombre": "coe_mem_dir",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 20,
+    "descripcion": "dirección de la ráfaga, en palabras de pesos"
+   },
+   {
+    "nombre": "coe_mem_lon",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 8,
+    "descripcion": "longitud de la ráfaga, en palabras"
+   },
+   {
+    "nombre": "coe_mem_acepta",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "la memoria acepta la petición (listo)"
+   },
+   {
+    "nombre": "coe_mem_val",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "llega una palabra de pesos, en orden y sin contrapresión"
+   },
+   {
+    "nombre": "coe_mem_dato",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 64,
+    "descripcion": "palabra de P pesos de 8 bits"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 8 palabras"
+   },
+   {
+    "nombre": "sink_img",
+    "tipo": "flujo LiteX",
+    "modo": "esclavo",
+    "ancho": 64,
+    "descripcion": "datos que entran en motor.ent_dato (64 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "source_c",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 40,
+    "descripcion": "datos de motor.clase+punt (36 bits); FIFO de 4 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.RES o ESTADO.DESB = 1, si CTRL.IRQ_EN = 1"
+   },
+   {
+    "nombre": "mem_pide",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "petición de ráfaga (válido)"
+   },
+   {
+    "nombre": "mem_dir",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 20,
+    "descripcion": "dirección de la ráfaga, en palabras de pesos"
+   },
+   {
+    "nombre": "mem_lon",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 8,
+    "descripcion": "longitud de la ráfaga, en palabras"
+   },
+   {
+    "nombre": "mem_acepta",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "la memoria acepta la petición (listo)"
+   },
+   {
+    "nombre": "mem_val",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "llega una palabra de pesos, en orden y sin contrapresión"
+   },
+   {
+    "nombre": "mem_dato",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 64,
+    "descripcion": "palabra de P pesos de 8 bits"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 54A, versión 1.0",
+   "reset": 1419772160,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 1419772160,
+     "descripcion": "Identificador: 54A, versión 1.0",
+     "reloj": null,
+     "liga": "1419772160",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CFG_DIR",
+   "desp": 4,
+   "descripcion": "Dirección de configuración: bit 11 a 0, palabra de descriptor; a 1, sesgo",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 11,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "Dirección de configuración: bit 11 a 0, palabra de descriptor; a 1, sesgo",
+     "reloj": null,
+     "liga": "cfg_dir",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CFG_DATO",
+   "desp": 8,
+   "descripcion": "Dato de configuración",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "Dato de configuración",
+     "reloj": null,
+     "liga": "cfg_dato",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 12,
+   "descripcion": "Control",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "WE",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "pulso",
+     "reset": 0,
+     "descripcion": "Escribir 1 guarda CFG_DATO en CFG_DIR",
+     "reloj": null,
+     "liga": "cfg_we",
+     "expr": null
+    },
+    {
+     "nombre": "IRQ_EN",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 deja salir RES y DESB por irq",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 16,
+   "descripcion": "Estado; los w1c se borran escribiendo 1",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "RES",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Ha salido la clase de una entrada",
+     "reloj": null,
+     "liga": "val_sal",
+     "expr": null
+    },
+    {
+     "nombre": "DESB",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Una clase no cabía en el FIFO de salida",
+     "reloj": null,
+     "liga": "@c.desborde",
+     "expr": null
+    },
+    {
+     "nombre": "LISTO",
+     "lsb": 2,
+     "msb": 2,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "El motor espera una entrada",
+     "reloj": null,
+     "liga": "listo",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [
+  {
+   "nombre": "irq",
+   "fuente": [
+    "ESTADO.RES",
+    "ESTADO.DESB"
+   ],
+   "habilita": "CTRL.IRQ_EN",
+   "puerto": null
+  }
+ ],
+ "flujos": {
+  "entrada": [
+   {
+    "nombre": "img",
+    "partes": [
+     "ent_dato"
+    ],
+    "valido": "ent_val",
+    "listo": "listo & ~cfg_we",
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 64,
+    "ancho_e": "64",
+    "dw": 64,
+    "dw_e": "64",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null
+   }
+  ],
+  "salida": [
+   {
+    "nombre": "c",
+    "partes": [
+     "clase",
+     "punt"
+    ],
+    "valido": "val_sal",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 36,
+    "ancho_e": "36",
+    "dw": 40,
+    "dw_e": "40",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": 4,
+    "credito": null,
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   }
+  ]
+ },
+ "conduits": [
+  {
+   "nombre": "mem_pide",
+   "puerto": "mem_pide",
+   "dir": "output",
+   "ancho": 1,
+   "descripcion": "petición de ráfaga (válido)",
+   "reposo": null
+  },
+  {
+   "nombre": "mem_dir",
+   "puerto": "mem_dir",
+   "dir": "output",
+   "ancho": 20,
+   "descripcion": "dirección de la ráfaga, en palabras de pesos",
+   "reposo": null
+  },
+  {
+   "nombre": "mem_lon",
+   "puerto": "mem_lon",
+   "dir": "output",
+   "ancho": 8,
+   "descripcion": "longitud de la ráfaga, en palabras",
+   "reposo": null
+  },
+  {
+   "nombre": "mem_acepta",
+   "puerto": "mem_acepta",
+   "dir": "input",
+   "ancho": 1,
+   "descripcion": "la memoria acepta la petición (listo)",
+   "reposo": null
+  },
+  {
+   "nombre": "mem_val",
+   "puerto": "mem_val",
+   "dir": "input",
+   "ancho": 1,
+   "descripcion": "llega una palabra de pesos, en orden y sin contrapresión",
+   "reposo": null
+  },
+  {
+   "nombre": "mem_dato",
+   "puerto": "mem_dato",
+   "dir": "input",
+   "ancho": 64,
+   "descripcion": "palabra de P pesos de 8 bits",
+   "reposo": null
+  }
+ ]
+}

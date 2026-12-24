@@ -3,6 +3,37 @@
   "capitulo": 38,
   "id": "38b-pid",
   "prompt": "Escribe en Verilog-2005 el módulo pid #(W=16, C=18, F=12, FD=2, UMAX=1000, WA=48) con los puertos de hdl/38b-pid/rtl/pid.v: e = cons − med y de = med_ant − med en el ciclo de en; un solo multiplicador para kp·e, ki·e y kd·de en tres ciclos; acumulador de WA bits con el producto completo; antiwindup (aw = 1): no integra si la salida anterior saturó y e empuja al mismo lado, y limita el integrador a ±UMAX·2^F; derivada filtrada dfil += (kd·de − dfil) >>> FD; u = (pt + acc + dfil + 2^(F−1)) >>> F saturada a ±UMAX; val cinco ciclos después de en. Debe pasar tb/test_pid.py contra modelo.py (adjuntos).",
-  "banco": "hdl/38b-pid"
+  "banco": "hdl/38b-pid",
+  "tipo": "nucleo"
+ },
+ {
+  "capitulo": 38,
+  "id": "38-e9-filtro-cuadratura",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 el módulo cuadratura_filtro #(PW=32, K=4): decodificador de encoder en cuadratura x4 con sincronizador de dos biestables por entrada y un filtro que solo acepta un cambio de A o de B cuando la entrada sincronizada lleva K ciclos seguidos (1 ≤ K < 16) con el valor nuevo. Puertos: clk, rst (síncrono, alto; los filtros se cargan con la entrada para no inventar un cambio al soltarlo), a, b (asíncronas); pos con signo de PW bits (+1 por flanco si A adelanta a B, −1 si no) y err, que sube y se queda a 1 si A y B filtradas cambian a la vez. Escribe también modelo.py bit a bit. Juez: el banco de soluciones/38-e9-filtro-cuadratura, con pulsos de ruido de 1 a 3 ciclos (la posición final debe ser la del encoder sin ruido) y una prueba aleatoria de semilla fija.",
+  "banco": "soluciones/38-e9-filtro-cuadratura"
+ },
+ {
+  "capitulo": 38,
+  "id": "38-e10-pid-tustin",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 el módulo pid_tustin #(W=16, C=18, F=12, FD=2, UMAX=1000, WA=48), igual que el pid de 38b (mismos puertos: clk, rst, en, aw, cons, med, kp, ki, kd con signo; u con signo de W bits, sat, val) salvo el integrador, que usa la regla de Tustin: acc += ki·(e[n] + e[n−1]) con ki = KiT/2·2^F. Un solo multiplicador para kp·e, ki·(e + e_ant) y kd·de en tres ciclos; antiwindup con aw = 1 y límite ±UMAX·2^F; derivada filtrada dfil += (kd·de − dfil) >>> FD; u = (pt + acc + dfil + 2^(F−1)) >>> F saturada a ±UMAX; val cinco ciclos después de en, como en 38b. Juez: el banco de soluciones/38-e10-pid-tustin, bit a bit contra su modelo en lazo abierto y en lazo cerrado con el motor de planta.py.",
+  "banco": "soluciones/38-e10-pid-tustin"
+ },
+ {
+  "capitulo": 38,
+  "id": "38c-ip",
+  "tipo": "ip",
+  "prompt": "Escribe el ip.yaml (formato en la cabecera de herramientas/ip.py) que convierte en IP el núcleo pwm_centrado de hdl/38c-pwm sin tocar su RTL. Núcleo: clk; rst síncrono activo alto; W = 12; entradas per[11:0] (medio periodo en ciclos, ≥ 2), ciclo[11:0] (ciclos altos a cada lado del valle) y tm[7:0] (tiempo muerto); salidas alto y bajo (medio puente, nunca a 1 a la vez) e inicio (un ciclo en el valle). Pide: CTRL con EN (habilita: el núcleo en reset mientras valga 0) e IRQ_EN; ESTADO con VALLE (w1c, lo pone inicio); PER (reset 10), CICLO (reset 0) y TM (reset 1) como rw ligados a sus puertos; una interrupción irq con VALLE habilitada por IRQ_EN; alto, bajo e inicio como conduits; y una sección prueba con tres casos de conduit (PER 10, CICLO 3, TM 2 durante 200 ciclos; PER 50, CICLO 25, TM 3 durante 500; PER 50, CICLO 50, TM 3 durante 300) contra modelo.onda, y la prueba de la interrupción. Juez: herramientas/ip.py hdl/38c-pwm --banco, en AXI, Avalon y Wishbone.",
+  "banco": "hdl/38c-pwm",
+  "juez": "ip"
+ },
+ {
+  "capitulo": 38,
+  "id": "38c-driver",
+  "tipo": "integracion",
+  "prompt": "Escribe en C99, solo con las macros y funciones de hdl/38c-pwm/ip/sw/pwm_centrado.h (adjunto), un fichero pwm_lazo.c con: int pwm_inicia(uintptr_t base, uint32_t per, uint32_t tm), que devuelve -1 si pwm_centrado_comprueba falla o si per < 2, y si no escribe PER y TM, pone CICLO a 0, borra VALLE y pone IRQ_EN y EN a 1; y void pwm_valle(uintptr_t base, int32_t u, int32_t umax), para la interrupción del valle, que convierte la salida del PID u ∈ [−umax, umax] en un ciclo de trabajo CICLO = (u + umax)·PER/(2·umax) redondeado y saturado a [0, PER], lo escribe y borra VALLE. La base llega como argumento: ninguna dirección a mano. Juez: gcc -std=c99 -Wall -Wextra -Werror -c pwm_lazo.c -I hdl/38c-pwm/ip/sw.",
+  "banco": "hdl/38c-pwm",
+  "juez": "gcc"
  }
 ]

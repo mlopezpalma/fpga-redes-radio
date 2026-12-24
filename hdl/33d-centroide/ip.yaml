@@ -1,0 +1,62 @@
+# 33d-centroide como IP: los píxeles entran por AXI4-Stream de vídeo (tuser = primer píxel) y los momentos de cada
+# imagen salen en una sola palabra por un flujo, con interrupción. El núcleo no pone a cero sus salidas en el reset
+# (valen X hasta la primera imagen): por eso los resultados van por el flujo y no por registros (ip-peticiones, 10).
+nombre: centroide
+titulo: Umbral, momentos y caja de un objeto
+descripcion: Umbral y momentos N, Σx, Σy y caja envolvente de cada imagen de 640 × 480 para seguir un objeto
+version: "1.0"
+nucleo:
+  modulo: centroide
+  ficheros: [rtl/centroide.v]
+  reloj: clk
+  reset: rst
+parametros:
+  ANCHO: {valor: 640, descripcion: píxeles por línea}
+  ALTO: {valor: 480, descripcion: líneas por imagen}
+  BPP: {valor: 8, descripcion: bits por píxel}
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: IRQ_EN, acceso: rw, reset: 0, descripcion: "1 deja salir IMAGEN por irq"}
+  - nombre: ESTADO
+    descripcion: Estado; los w1c se borran escribiendo 1
+    campos:
+      - {nombre: IMAGEN, acceso: w1c, pone: listo, descripcion: "Hay resultados de una imagen en el flujo"}
+      - {nombre: DESB, acceso: w1c, pone: "@res.desborde", descripcion: "Unos resultados no cabían en el FIFO"}
+  - {nombre: UMBRAL, acceso: rw, puerto: umbral, reset: 128, descripcion: "Un píxel cuenta si es mayor que UMBRAL"}
+  - nombre: TAMANO
+    descripcion: Tamaño de la imagen
+    campos:
+      - {nombre: ANCHO, acceso: const, valor: ANCHO, ancho: 12, descripcion: "Píxeles por línea"}
+      - {nombre: ALTO, acceso: const, valor: ALTO, bits: "27:16", descripcion: "Líneas por imagen"}
+flujos:
+  entrada:
+    - {nombre: x, datos: pix_e, valido: val_e, usuario: sof_e, descripcion: "píxeles en orden de barrido; tuser = primer píxel"}
+  salida:
+    - {nombre: res, datos: [n, sx, sy, xmin, xmax, ymin, ymax], valido: listo, fifo: 4, descripcion: "N, Σx, Σy y la caja de la imagen anterior, al llegar el primer píxel de la siguiente (la primera, vacía)"}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.IMAGEN, ESTADO.DESB], habilita: CTRL.IRQ_EN}
+prueba:
+  flujo:
+    - nombre: dos_imagenes
+      programa: {UMBRAL: 150}
+      entradas:
+        x: |
+          imgs = [modelo.escena(200, 300, ancho=ANCHO, alto=ALTO, semilla=1), modelo.escena(500, 100, radio=20, ancho=ANCHO, alto=ALTO, semilla=2)]
+          resultado = [(p, int(i == 0), 0) for img in imgs for i, p in enumerate(v for fila in img for v in fila)] + [(0, 1, 0)]
+      salidas:
+        res: |
+          imgs = [modelo.escena(200, 300, ancho=ANCHO, alto=ALTO, semilla=1), modelo.escena(500, 100, radio=20, ancho=ANCHO, alto=ALTO, semilla=2)]
+          c = lambda v: (v - 1).bit_length()
+          an = [c(ANCHO * ALTO + 1), c(ANCHO * ALTO * (ANCHO - 1) + 1), c(ANCHO * ALTO * (ALTO - 1) + 1), c(ANCHO), c(ANCHO), c(ALTO), c(ALTO)]
+          pos = [sum(an[:k]) for k in range(7)]
+          def pal(m):
+              return sum(v << pos[k] for k, v in enumerate(m))
+          inicial = (0, 0, 0, (1 << c(ANCHO)) - 1, 0, (1 << c(ALTO)) - 1, 0)
+          resultado = [pal(inicial)] + [pal(modelo.momentos(img, 150)) for img in imgs]
+  interrupcion:
+    # el primer píxel de una imagen entrega los resultados de la anterior (tras el reset, los de una imagen vacía)
+    - nombre: irq
+      provoca: {flujo: {x: "[(0, 1, 0), (0, 0, 0)]"}}
+      ciclos: 100

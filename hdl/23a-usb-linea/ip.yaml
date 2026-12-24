@@ -1,0 +1,59 @@
+# 23a-usb-linea como IP: los bytes que se envían entran por AXI4-Stream (TLAST cierra el paquete y TUSER pide el
+# CRC16), los recibidos salen por otro con FIFO, el fin de paquete y los errores van a la interrupción, y D+ y D−
+# salen como conduits hacia el transceptor (o las patillas con sus resistencias).
+nombre: usb_linea
+titulo: Línea USB de velocidad completa
+descripcion: Capa de línea USB 1.1 a 12 Mb/s sin PHY externo, reloj de 48 MHz; SYNC, relleno, NRZI, EOP y CRC
+version: "1.0"
+nucleo:
+  modulo: usb_linea
+  ficheros: [rtl/usb_linea.v]
+  reloj: clk
+  reset: rst
+parametros:
+  S: {valor: 2, descripcion: "muestra del receptor: S ciclos tras un cambio"}
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: IRQ_EN, acceso: rw, reset: 0, descripcion: "1 deja salir FIN y DESB por irq (ERR se mira con FIN)"}
+  - nombre: ESTADO
+    descripcion: Estado; los w1c se borran escribiendo 1
+    campos:
+      - {nombre: FIN, acceso: w1c, pone: rx_fin, descripcion: "Ha llegado un EOP: un paquete recibido"}
+      - {nombre: ERR, acceso: w1c, pone: rx_err, descripcion: "Relleno roto o EOP fuera de un byte"}
+      - {nombre: DESB, acceso: w1c, pone: "@rx.desborde", descripcion: "Un byte recibido no cabía en el FIFO"}
+      - {nombre: ACTIVO, acceso: ro, puerto: rx_activo, descripcion: "El receptor está dentro de un paquete"}
+      - {nombre: OCUPACION, acceso: ro, puerto: "@rx.ocupacion", bits: "14:8", descripcion: "Bytes en el FIFO de recepción"}
+flujos:
+  entrada:
+    - {nombre: tx, datos: tx_dato, valido: tx_val, listo: tx_listo, valido_previo: true, ultimo: tx_ultimo,
+       usuario: tx_crc16}
+  salida:
+    - {nombre: rx, datos: rx_dato, valido: rx_val, fifo: 64}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN, ESTADO.DESB], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: dp_o, puerto: dp_o, descripcion: "D+ hacia la línea"}
+  - {nombre: dn_o, puerto: dn_o, descripcion: "D− hacia la línea"}
+  - {nombre: oe, puerto: oe, descripcion: "1: la FPGA conduce D+ y D−"}
+  - {nombre: dp_i, puerto: dp_i, descripcion: "D+ desde la línea (reposo J: 1)", reposo: 1}
+  - {nombre: dn_i, puerto: dn_i, descripcion: "D− desde la línea (reposo J: 0)", reposo: 0}
+prueba:
+  bucle: {dp_i: dp_o, dn_i: dn_o}       # el emisor reposa en J con oe a 0: el lazo del banco del núcleo
+  flujo:
+    - nombre: lazo
+      entradas:
+        tx: |
+          paquetes = [([0xC3] + azar(8, 0, 255, 3), 0), ([0x4B] + azar(5, 0, 255, 4), 1), ([0x69, 0x81, 0x50], 0),
+                      ([0xC3] + [0xFF] * 12, 1), ([0x4B] + azar(20, 0, 255, 5), 1)]
+          resultado = [(b, c, int(k == len(p) - 1)) for p, c in paquetes for k, b in enumerate(p)]
+      salidas:
+        rx: |
+          paquetes = [([0xC3] + azar(8, 0, 255, 3), 0), ([0x4B] + azar(5, 0, 255, 4), 1), ([0x69, 0x81, 0x50], 0),
+                      ([0xC3] + [0xFF] * 12, 1), ([0x4B] + azar(20, 0, 255, 5), 1)]
+          resultado = [b for p, c in paquetes for b in modelo.recibe(modelo.paquete(p, bool(c)))[0]["bytes"]]
+  interrupcion:
+    - nombre: irq
+      provoca: {flujo: {tx: "[(0x69, 0, 0), (0x81, 0, 0), (0x50, 0, 1)]"}}
+      ciclos: 2000

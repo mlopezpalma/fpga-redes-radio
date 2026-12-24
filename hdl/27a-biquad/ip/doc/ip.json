@@ -1,0 +1,446 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "27a-biquad",
+ "nombre": "biquad",
+ "titulo": "Biquad de segundo orden",
+ "version": "1.0",
+ "id": "0x27A00100",
+ "vlnv": "libro-fpga:libro:biquad_axi:1.0",
+ "nucleo": "biquad",
+ "lenguaje": "verilog",
+ "ancho_direccion": 5,
+ "tamano": 32,
+ "parametros": {
+  "W": {
+   "valor": 16,
+   "expone": false,
+   "descripcion": "bits de x e y"
+  },
+  "C": {
+   "valor": 18,
+   "expone": false,
+   "descripcion": "bits de los coeficientes (C − 2 fraccionarios)"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "biquad_axi",
+  "avalon": "biquad_avalon",
+  "wb": "biquad_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 32 bytes, 5 bits de dirección"
+   },
+   {
+    "nombre": "s_axis_x",
+    "tipo": "AXI4-Stream",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en biquad.x (16 bits, con signo)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "m_axis_y",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de biquad.y (16 bits, con signo); FIFO de 16 palabras y crédito sobre x",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.DESB = 1, si CTRL.IRQ_EN = 1"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 8 palabras, readLatency 1"
+   },
+   {
+    "nombre": "asi_x",
+    "tipo": "Avalon-ST",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en biquad.x (16 bits, con signo)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "aso_y",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de biquad.y (16 bits, con signo); FIFO de 16 palabras y crédito sobre x",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "ins_irq_irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.DESB = 1, si CTRL.IRQ_EN = 1"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 8 palabras"
+   },
+   {
+    "nombre": "sink_x",
+    "tipo": "flujo LiteX",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en biquad.x (16 bits, con signo)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "source_y",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de biquad.y (16 bits, con signo); FIFO de 16 palabras y crédito sobre x",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.DESB = 1, si CTRL.IRQ_EN = 1"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 27A, versión 1.0",
+   "reset": 664797440,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 664797440,
+     "descripcion": "Identificador: 27A, versión 1.0",
+     "reloj": null,
+     "liga": "664797440",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 4,
+   "descripcion": "Control",
+   "reset": 4,
+   "campos": [
+    {
+     "nombre": "MODO",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "0 redondea al más cercano, 1 trunca hacia 0",
+     "reloj": null,
+     "liga": "modo",
+     "expr": null
+    },
+    {
+     "nombre": "RE",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 realimenta el error de redondeo",
+     "reloj": null,
+     "liga": "re",
+     "expr": null
+    },
+    {
+     "nombre": "SAT",
+     "lsb": 2,
+     "msb": 2,
+     "acceso": "rw",
+     "reset": 1,
+     "descripcion": "1 satura, 0 da la vuelta",
+     "reloj": null,
+     "liga": "sat",
+     "expr": null
+    },
+    {
+     "nombre": "IRQ_EN",
+     "lsb": 3,
+     "msb": 3,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 deja salir DESB por irq",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 8,
+   "descripcion": "Estado; escribir 1 borra",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "DESB",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Una salida no cabía en W bits",
+     "reloj": null,
+     "liga": "desb",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "B0",
+   "desp": 12,
+   "descripcion": "b0, Q2.16 (reset: 1,0, el filtro deja pasar)",
+   "reset": 65536,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 17,
+     "acceso": "rw",
+     "reset": 65536,
+     "descripcion": "b0, Q2.16 (reset: 1,0, el filtro deja pasar)",
+     "reloj": null,
+     "liga": "b0",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "B1",
+   "desp": 16,
+   "descripcion": "b1, Q2.16",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 17,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "b1, Q2.16",
+     "reloj": null,
+     "liga": "b1",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "B2",
+   "desp": 20,
+   "descripcion": "b2, Q2.16",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 17,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "b2, Q2.16",
+     "reloj": null,
+     "liga": "b2",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "A1",
+   "desp": 24,
+   "descripcion": "a1, Q2.16 (se resta)",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 17,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "a1, Q2.16 (se resta)",
+     "reloj": null,
+     "liga": "a1",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "A2",
+   "desp": 28,
+   "descripcion": "a2, Q2.16 (se resta)",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 17,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "a2, Q2.16 (se resta)",
+     "reloj": null,
+     "liga": "a2",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [
+  {
+   "nombre": "irq",
+   "fuente": [
+    "ESTADO.DESB"
+   ],
+   "habilita": "CTRL.IRQ_EN",
+   "puerto": null
+  }
+ ],
+ "flujos": {
+  "entrada": [
+   {
+    "nombre": "x",
+    "partes": [
+     "x"
+    ],
+    "valido": "val_ent",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": true,
+    "ancho": 16,
+    "ancho_e": "16",
+    "dw": 16,
+    "dw_e": "16",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null
+   }
+  ],
+  "salida": [
+   {
+    "nombre": "y",
+    "partes": [
+     "y"
+    ],
+    "valido": "val_sal",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": true,
+    "ancho": 16,
+    "ancho_e": "16",
+    "dw": 16,
+    "dw_e": "16",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": 16,
+    "credito": "x",
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   }
+  ]
+ },
+ "conduits": []
+}

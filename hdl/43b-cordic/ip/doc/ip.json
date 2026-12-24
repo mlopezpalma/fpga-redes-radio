@@ -1,0 +1,308 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "43b-cordic",
+ "nombre": "cordic",
+ "titulo": "CORDIC segmentado en modo rotación",
+ "version": "1.0",
+ "id": "0x43B00100",
+ "vlnv": "libro-fpga:libro:cordic_axi:1.0",
+ "nucleo": "cordic",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {
+  "W": {
+   "valor": 16,
+   "expone": false,
+   "descripcion": "bits de x"
+  },
+  "ITER": {
+   "valor": 16,
+   "expone": false,
+   "descripcion": "microrrotaciones"
+  },
+  "G": {
+   "valor": 4,
+   "expone": false,
+   "descripcion": "bits de guarda"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "cordic_axi",
+  "avalon": "cordic_avalon",
+  "wb": "cordic_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "s_axis_v",
+    "tipo": "AXI4-Stream",
+    "modo": "esclavo",
+    "ancho": 48,
+    "descripcion": "datos que entran en cordic.x_ent+y_ent+z_ent (48 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "m_axis_r",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 56,
+    "descripcion": "datos de cordic.x_sal+y_sal+z_sal (52 bits); FIFO de 32 palabras y crédito sobre v",
+    "tlast": false,
+    "reloj": null
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "asi_v",
+    "tipo": "Avalon-ST",
+    "modo": "esclavo",
+    "ancho": 48,
+    "descripcion": "datos que entran en cordic.x_ent+y_ent+z_ent (48 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "aso_r",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 56,
+    "descripcion": "datos de cordic.x_sal+y_sal+z_sal (52 bits); FIFO de 32 palabras y crédito sobre v",
+    "tlast": false,
+    "reloj": null
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "sink_v",
+    "tipo": "flujo LiteX",
+    "modo": "esclavo",
+    "ancho": 48,
+    "descripcion": "datos que entran en cordic.x_ent+y_ent+z_ent (48 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "source_r",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 56,
+    "descripcion": "datos de cordic.x_sal+y_sal+z_sal (52 bits); FIFO de 32 palabras y crédito sobre v",
+    "tlast": false,
+    "reloj": null
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 43B, versión 1.0",
+   "reset": 1135608064,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 1135608064,
+     "descripcion": "Identificador: 43B, versión 1.0",
+     "reloj": null,
+     "liga": "1135608064",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ETAPAS",
+   "desp": 4,
+   "descripcion": "Microrrotaciones (ITER); la latencia es ITER + 2",
+   "reset": 16,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 7,
+     "acceso": "const",
+     "reset": 16,
+     "descripcion": "Microrrotaciones (ITER); la latencia es ITER + 2",
+     "reloj": null,
+     "liga": "ITER",
+     "expr": "ITER"
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 8,
+   "descripcion": "Estado del flujo de salida",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "OCUPACION",
+     "lsb": 0,
+     "msb": 5,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Resultados en el FIFO de salida",
+     "reloj": null,
+     "liga": "@r.ocupacion",
+     "expr": null
+    },
+    {
+     "nombre": "DESB",
+     "lsb": 8,
+     "msb": 8,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Un resultado no cabía en el FIFO; escribir 1 borra",
+     "reloj": null,
+     "liga": "@r.desborde",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [],
+ "flujos": {
+  "entrada": [
+   {
+    "nombre": "v",
+    "partes": [
+     "x_ent",
+     "y_ent",
+     "z_ent"
+    ],
+    "valido": "val_ent",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 48,
+    "ancho_e": "48",
+    "dw": 48,
+    "dw_e": "48",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null
+   }
+  ],
+  "salida": [
+   {
+    "nombre": "r",
+    "partes": [
+     "x_sal",
+     "y_sal",
+     "z_sal"
+    ],
+    "valido": "val_sal",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 52,
+    "ancho_e": "52",
+    "dw": 56,
+    "dw_e": "56",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": 32,
+    "credito": "v",
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   }
+  ]
+ },
+ "conduits": []
+}

@@ -303,18 +303,68 @@ def _mhz(periodo_ns):
     return coma(1e3 / periodo_ns, 0) + " MHz"
 
 
+def _hex(v):
+    h = f"{int(v, 16):08X}"
+    return "0x" + h[:-4] + "_" + h[-4:]
+
+
 def cifras_58b():
-    """58b: la DPU en un diseño de bloques de la KV260, medido por Vivado (evidencia/58b-kv260.json)."""
+    """58b: la DPU en un diseño de bloques de la KV260 (evidencia/58b-kv260.json, de construir.py).
+
+    Vivado 2024.2 valida el diseño y genera la IP, pero la síntesis de la DPU se queda sin memoria con los topes
+    de 8 y 14 GB: las cifras de recursos y de temporización salen de la estimación de la propia IP y de la
+    construcción por el camino de Vitis que Manuel hizo en abril de 2024 (Vivado 2022.2), cuyos informes lee
+    construir.py sin tocarlos («referencia_vitis_2024»)."""
     r = {}
     try:
         ev = json.loads((EVID / "58b-kv260.json").read_text(encoding="utf-8"))
     except FileNotFoundError:
         return r
+    if ev.get("estado") != "memoria":
+        return _58b_ok(ev)
     r["b_vivado"] = ev["vivado"]
+    ip = dict(c.split(":", 1) for c in ev["dpu"].split(";") if ":" in c)
+    r["b_ip_dsp"] = coma(int(ip["DSP Slice Count"]))
+    r["b_ip_uram"] = coma(int(float(ip["Ultra-RAM Count"])))
+    r["b_ip_bram"] = coma(float(ip["Block-RAM Count"]), 0)
+    r["b_dsp_pg338"] = coma(ARQ["B4096"][3])
+    # los dos intentos de síntesis
+    for k, v in ev["intentos"].items():
+        n = k.split("_")[-1]                                      # 8G, 14G
+        r[f"b_tope_{n}"] = coma(v["tope_bytes"] / 2**30, 0) + " GiB"
+        r[f"b_oom_{n}"] = coma(v["oom_kill"])
+    d = ev["sintesis_ooc"]["kv260_dpu_dpu_0_synth_1"]
+    r["b_ooc_fase"] = d["ultima_fase"].replace("Finished ", "")
+    r["b_ooc_s"] = coma(d["s"]) + " s"
+    r["b_ooc_pico"] = coma(d["pico_mb_vivado"] / 1024, 1) + " GB"
+    r["b_ooc_proc"] = coma(int(d["procesos"]))
+    r["b_ooc_ok"] = coma(sum(v["estado"] == "ok" for v in ev["sintesis_ooc"].values()))
+    r["b_n_celdas"] = coma(len(ev["celdas"]))
+    # direcciones
+    for e, nom, off, rng in ev["direcciones"]:
+        if nom == "SEG_dpu_reg0":
+            r["b_dir_reg"] = _hex(off)
+            r["b_rango_reg"] = coma(int(rng, 16) // 2**20) + " MiB"
+    r["b_n_segs_dpu"] = coma(sum(1 for e, *_ in ev["direcciones"] if e.startswith("/dpu/DPU0_M_AXI")
+                                 and _ and _[0].startswith("SEG_")))
+    r["b_huella"] = ev["arch_json"]["fingerprint"]
+    r["b_huella_argmax"] = ev["arch_json_intentos"]["fingerprint"]
+    r.update(_vitis_2024(ev["referencia_vitis_2024"]))
+    return r
+
+
+def _58b_ok(ev):
+    """58b llegó al bitstream: recursos, temporización, tiempos y memoria medidos aquí."""
+    r = {"b_vivado": ev["vivado"]}
+    ip = dict(c.split(":", 1) for c in ev["dpu"].split(";") if ":" in c)
+    r["b_ip_dsp"] = coma(int(ip["DSP Slice Count"]))
+    r["b_ip_uram"] = coma(int(float(ip["Ultra-RAM Count"])))
+    r["b_ip_bram"] = coma(float(ip["Block-RAM Count"]), 0)
+    r["b_dsp_pg338"] = coma(ARQ["B4096"][3])
+    r["b_n_celdas"] = coma(len(ev["celdas"]))
     for rec in ("lut", "ff", "bram36", "uram", "dsp"):
         u = ev[rec]
         r[f"b_{rec}"] = coma(int(u["usado"])) if u["usado"] == int(u["usado"]) else coma(u["usado"], 1)
-        r[f"b_{rec}_disp"] = coma(int(u["disponible"]))
         r[f"b_{rec}_pct"] = pct(u["usado"] / u["disponible"], 0)
     bl = ev["bloques"]
     d = bl["dpu"]
@@ -325,52 +375,82 @@ def cifras_58b():
     smc = [v for k, v in bl.items() if k.startswith("smc_")]
     r["b_smc_n"] = coma(len(smc))
     r["b_smc_lut"] = coma(sum(v["lut"] for v in smc))
-    r["b_smc_ff"] = coma(sum(v["ff"] for v in smc))
-    r["b_rst_lut"] = coma(sum(v["lut"] for k, v in bl.items() if k.startswith("rst_")))
-    r["b_clk_lut"] = coma(bl.get("relojes", {}).get("lut", 0))
-    # PG338 (tabla del capítulo) frente a lo medido
-    r["b_dsp_pg338"] = coma(ARQ["B4096"][3])
-    # relojes: el nombre de Vivado lleva clk_dpu, clk_dsp y clk_pl_0
     per, rel = ev["relojes_periodo_ns"], ev["relojes"]
     for corto, patron in (("dpu", "clk_dpu"), ("dsp", "clk_dsp"), ("reg", "clk_pl_0")):
         nombre = next(k for k in rel if patron in k)
         r[f"b_f_{corto}"] = _mhz(per[nombre])
         r[f"b_wns_{corto}"] = coma(rel[nombre]["wns_ns"], 3) + " ns"
         r[f"b_whs_{corto}"] = coma(rel[nombre]["whs_ns"], 3) + " ns"
-    r["b_wns"] = coma(ev["wns_ns"], 3) + " ns"
-    r["b_whs"] = coma(ev["whs_ns"], 3) + " ns"
-    # tiempos de cada fase
     f = ev["fases"]
     r["b_t_total"] = coma(ev["segundos_total"] / 60, 0) + " min"
-    ooc = {k: v for k, v in f.items() if k.startswith("synth_design:") and "dpu_0" in k}
-    if ooc:
-        v = next(iter(ooc.values()))
-        r["b_t_synth_dpu"] = coma(v["s"] / 60, 0) + " min"
-        r["b_mb_synth_dpu"] = coma(v["pico_mb"] / 1024, 1) + " GB"
+    for k, v in f.items():
+        if k.startswith("synth_design:") and "_dpu_dpu_0_" in k:
+            r["b_t_synth_dpu"] = coma(v["s"] / 60, 1) + " min"
+    r["b_t_ooc"] = coma(sum(v["s"] for k, v in f.items() if k.startswith("synth_design:")) / 60, 0) + " min"
+    r["b_n_fallan"] = coma(sum(1 for v in rel.values() if v["wns_ns"] < 0))
     for paso in ("synth_design", "opt_design", "place_design", "route_design", "write_bitstream"):
         if paso in f:
             r[f"b_t_{paso.split('_')[0]}"] = coma(f[paso]["s"] / 60, 1) + " min"
-    picos = [v["pico_mb"] for v in f.values()]
-    r["b_mb_vivado_max"] = coma(max(picos) / 1024, 1) + " GB"
     m = ev["memoria"].get("todo", {})
-    if m.get("pico_bytes"):
-        r["b_mem_pico"] = coma(int(m["pico_bytes"]) / 2**30, 1) + " GiB"
-        r["b_mem_tope"] = coma(int(m["tope"]) / 2**30, 0) + " GiB"
-    # direcciones: registros y la ventana de la DDR baja que ve cada maestro
+    r["b_mem_pico"] = coma(int(m["pico_bytes"]) / 2**30, 1) + " GiB"
+    r["b_mem_tope"] = coma(int(m["tope"]) / 2**30, 0) + " GiB"
     for e, nom, off, rng in ev["direcciones"]:
         if nom == "SEG_dpu_reg0":
-            r["b_dir_reg"] = "0x" + f"{int(off, 16):08X}"[:4] + "_" + f"{int(off, 16):08X}"[4:]
+            r["b_dir_reg"] = _hex(off)
             r["b_rango_reg"] = coma(int(rng, 16) // 2**20) + " MiB"
-    r["b_n_segs_dpu"] = coma(sum(1 for e, *_ in ev["direcciones"] if e.startswith("/dpu/DPU0_M_AXI")))
-    if ev.get("arch_json"):
-        r["b_huella"] = ev["arch_json"]["fingerprint"]
-    r["b_bit_mb"] = coma(ev["bitstream_bytes"] / 2**20, 1) + " MiB"
-    # ejercicio 13: dos núcleos B4096 en el K26 (cada núcleo repite la DPU entera)
+    r["b_n_segs_dpu"] = coma(sum(1 for e, n, *_ in ev["direcciones"] if e.startswith("/dpu/DPU0_M_AXI")
+                                 and n.startswith("SEG_")))
+    r["b_huella"] = ev["arch_json"]["fingerprint"]
+    # los intentos que murieron por memoria (8 y 14 GB, cuatro procesos de síntesis) y la huella con SAVE_ARGMAX
+    try:
+        it = json.loads((EVID / "58b-kv260-intentos.json").read_text(encoding="utf-8"))
+        r["b_huella_argmax"] = it["arch_json_intentos"]["fingerprint"]
+    except FileNotFoundError:
+        pass
+    # la misma construcción con la estrategia de implementación por defecto (comparación y ejercicio 15)
+    try:
+        df = json.loads((EVID / "58b-kv260-defecto.json").read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        df = ev
+    dper, drel = df["relojes_periodo_ns"], df["relojes"]
+    for corto, patron in (("dpu", "clk_dpu"), ("dsp", "clk_dsp")):
+        k = next(c for c in drel if patron in c)
+        r[f"d_wns_{corto}"] = coma(drel[k]["wns_ns"], 3) + " ns"
+    r["d_t_total"] = coma(df["segundos_total"] / 60, 0) + " min"
+    r["d_t_route"] = coma(df["fases"]["route_design"]["s"] / 60, 1) + " min"
+    # ejercicio 15: la frecuencia que permite la holgura de la construcción por defecto
+    nombre = next(k for k in drel if "clk_dpu" in k)
+    fmax = 1e3 / (dper[nombre] - drel[nombre]["wns_ns"])
+    r["ej15_fmax"] = coma(fmax, 1) + " MHz"
+    r["ej15_perdida"] = pct(1 - fmax * 1e6 / F_DPU, 1)
+    r["ej15_pico"] = coma(pico("B4096", fmax * 1e6) / 1e9, 0) + "·10⁹ op/s"
+    r.update(_vitis_2024(ev["referencia_vitis_2024"]))
+    return r
+
+
+def _vitis_2024(v):
+    """La misma DPU por el camino de Vitis (Manuel, abril de 2024, Vivado 2022.2), implementada y rutada."""
+    r = {}
+    r["v_vivado"] = v["vivado"]
+    for rec in ("lut", "ff", "bram36", "uram", "dsp"):
+        r[f"v_dpu_{rec}"] = coma(v["dpu"][rec])
+        r[f"v_{rec}"] = coma(int(v["total"][rec]))
+    disp = {"lut": 117120, "ff": 234240, "bram36": K26_BRAM36, "uram": K26_URAM, "dsp": K26_DSP}   # «Available» del informe
+    for rec, n in disp.items():
+        r[f"k26_{rec}"] = coma(n)
+        r[f"v_{rec}_pct"] = pct(v["total"][rec] / n, 0)
+    r["v_dpu_frac_lut"] = pct(v["dpu"]["lut"] / v["total"]["lut"], 0)
+    for corto, nombre in (("dpu", "clk_out1"), ("dsp", "clk_out2")):
+        k = next(c for c in v["relojes"] if c.startswith(nombre))
+        r[f"v_f_{corto}"] = _mhz(v["periodos_ns"][k])
+        r[f"v_wns_{corto}"] = coma(v["relojes"][k]["wns_ns"], 3) + " ns"
+        r[f"v_whs_{corto}"] = coma(v["relojes"][k]["whs_ns"], 3) + " ns"
+    # ejercicio 13: dos núcleos B4096 (cada núcleo repite la DPU entera)
     for rec in ("dsp", "uram"):
-        r[f"ej13_{rec}2"] = coma(2 * d[rec])
-        r[f"ej13_{rec}2_pct"] = pct(2 * d[rec] / ev[rec]["disponible"], 0)
-    r["ej13_lut2"] = coma(ev["lut"]["usado"] + d["lut"])
-    r["ej13_lut2_pct"] = pct((ev["lut"]["usado"] + d["lut"]) / ev["lut"]["disponible"], 0)
+        r[f"ej13_{rec}2"] = coma(2 * v["dpu"][rec])
+        r[f"ej13_{rec}2_pct"] = pct(2 * v["dpu"][rec] / disp[rec], 0)
+    r["ej13_lut2"] = coma(int(v["total"]["lut"]) + v["dpu"]["lut"])
+    r["ej13_lut2_pct"] = pct((v["total"]["lut"] + v["dpu"]["lut"]) / disp["lut"], 0)
     # ejercicio 14: B1152 frente a B4096 (PG338)
     r["ej14_pico_ratio"] = coma(pico("B1152") / pico("B4096"), 3)
     r["ej14_dsp_ahorro"] = coma(ARQ["B4096"][3] - ARQ["B1152"][3])

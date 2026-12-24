@@ -1,0 +1,54 @@
+# 38c-pwm como IP: registros y conduits (las dos salidas del medio puente). herramientas/ip.py saca ip/.
+nombre: pwm_centrado
+titulo: PWM centrado con tiempo muerto
+descripcion: PWM centrado de 12 bits con tiempo muerto para un medio puente e interrupción en el valle
+version: "1.0"
+nucleo:
+  modulo: pwm_centrado
+  ficheros: [rtl/pwm_centrado.v]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  W: {valor: 12, descripcion: bits del contador}
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: EN, acceso: rw, reset: 0, descripcion: "1 cuenta; 0 tiene el núcleo en reset (salidas a 0)"}
+      - {nombre: IRQ_EN, acceso: rw, reset: 0, descripcion: "1 deja salir VALLE por irq"}
+  - nombre: ESTADO
+    descripcion: Estado
+    campos:
+      - {nombre: VALLE, acceso: w1c, pone: inicio, descripcion: "El contador ha pasado por el valle; escribir 1 borra"}
+  - {nombre: PER, acceso: rw, puerto: per, reset: 10, descripcion: "Medio periodo en ciclos (≥ 2)"}
+  - {nombre: CICLO, acceso: rw, puerto: ciclo, reset: 0, descripcion: "Ciclos altos a cada lado del valle"}
+  - {nombre: TM, acceso: rw, puerto: tm, reset: 1, descripcion: "Tiempo muerto en ciclos"}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.VALLE], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: alto, puerto: alto, descripcion: "interruptor de arriba del medio puente"}
+  - {nombre: bajo, puerto: bajo, descripcion: "interruptor de abajo"}
+  - {nombre: inicio, puerto: inicio, descripcion: "un ciclo en el valle (disparo del ADC)"}
+prueba:
+  conduit:
+    - nombre: ciclo_fijo
+      programa: {PER: 10, CICLO: 3, TM: 2}
+      arranque: CTRL.EN
+      ciclos: 200
+      salidas: "dict(zip(['alto', 'bajo', 'inicio'], modelo.onda(programa['PER'], programa['CICLO'], programa['TM'], ciclos)))"
+    - nombre: medio
+      programa: {PER: 50, CICLO: 25, TM: 3}
+      arranque: CTRL.EN
+      ciclos: 500
+      salidas: "dict(zip(['alto', 'bajo', 'inicio'], modelo.onda(programa['PER'], programa['CICLO'], programa['TM'], ciclos)))"
+    - nombre: lleno
+      programa: {PER: 50, CICLO: 50, TM: 3}
+      arranque: CTRL.EN
+      ciclos: 300
+      salidas: "dict(zip(['alto', 'bajo', 'inicio'], modelo.onda(programa['PER'], programa['CICLO'], programa['TM'], ciclos)))"
+  interrupcion:
+    - nombre: irq
+      provoca: {registros: {CTRL.EN: 1}}
+      ciclos: 100
+      para: {CTRL.EN: 0}

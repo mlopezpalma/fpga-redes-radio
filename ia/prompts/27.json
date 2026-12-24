@@ -3,6 +3,37 @@
   "capitulo": 27,
   "id": "27a-biquad",
   "banco": "hdl/27a-biquad",
-  "prompt": "Escribe en Verilog-2005 sintetizable el módulo biquad #(W=16, C=18) con los puertos de hdl/27a-biquad/rtl/biquad.v: forma directa I, y = b0x + b1x1 + b2x2 - a1y1 - a2y2, x e y Q1.(W-1), coeficientes Q2.(C-2); suma exacta en W+C+3 bits y un solo redondeo de C-2 bits: modo 0 al más cercano (empates arriba), 1 truncando hacia cero; re 1 suma 2e[n-1]-e[n-2] con e = acc - s·2^(C-2) antes de saturar; sat 1 satura y 0 da la vuelta; desb si no cabe; parte no recursiva registrada fuera del lazo; latencia 3; rst borra estados y validez. Debe pasar tb/test_biquad.py (adjunto)."
+  "prompt": "Escribe en Verilog-2005 sintetizable el módulo biquad #(W=16, C=18) con los puertos de hdl/27a-biquad/rtl/biquad.v: forma directa I, y = b0x + b1x1 + b2x2 - a1y1 - a2y2, x e y Q1.(W-1), coeficientes Q2.(C-2); suma exacta en W+C+3 bits y un solo redondeo de C-2 bits: modo 0 al más cercano (empates arriba), 1 truncando hacia cero; re 1 suma 2e[n-1]-e[n-2] con e = acc - s·2^(C-2) antes de saturar; sat 1 satura y 0 da la vuelta; desb si no cabe; parte no recursiva registrada fuera del lazo; latencia 3; rst borra estados y validez. Debe pasar tb/test_biquad.py (adjunto).",
+  "tipo": "nucleo"
+ },
+ {
+  "capitulo": 27,
+  "id": "27a-ip",
+  "tipo": "ip",
+  "prompt": "Escribe el ip.yaml (formato en la cabecera de herramientas/ip.py) que convierte en IP el núcleo biquad de hdl/27a-biquad sin tocar su RTL. Núcleo: clk; rst síncrono alto; W = 16, C = 18; val_ent y x[15:0] con signo de entrada; coeficientes b0, b1, b2, a1, a2 de 18 bits con signo (Q2.16); modo (0 redondea, 1 trunca), re (realimentación del error), sat (1 satura); salidas val_sal, y[15:0] con signo y desb, 3 ciclos después, una por entrada, sin frenar. Pide: CTRL con MODO, RE, SAT (reset 1) e IRQ_EN; ESTADO.DESB (w1c, lo pone desb); B0 a A2 (rw; B0 con reset 65536, el filtro deja pasar); flujos x e y con signo, FIFO de 16 y crédito; irq = DESB y IRQ_EN. En prueba, un caso de paso, un resonador, uno truncando con realimentación del error y uno que da la vuelta, contra modelo.biquad; y la interrupción. Juez: herramientas/ip.py hdl/27a-biquad --banco, que prueba la IP por AXI4-Lite + AXI4-Stream, Avalon y Wishbone.",
+  "banco": "hdl/27a-biquad",
+  "juez": "ip"
+ },
+ {
+  "capitulo": 27,
+  "id": "27a-driver",
+  "tipo": "integracion",
+  "prompt": "Escribe en C el driver de la IP biquad_axi de 27a: bq_coef(double c) cuantifica un coeficiente real a 18 bits con 16 fraccionarios (redondeo y saturación a [−2, 2)) y lo devuelve en complemento a 2 en los 18 bits bajos; bq_pon(base, const double b[3], const double a[3]) escribe B0, B1, B2, A1 y A2 (a[0] es 1 y no se escribe); bq_desbordado(base) lee y borra ESTADO.DESB y devuelve si estaba a 1. Comprueba antes el ID con biquad_comprueba(). Solo C99 y la cabecera generada (sw/biquad.h, con sus desplazamientos, máscaras y funciones biquad_pon_<reg>_<campo>(), biquad_<reg>_<campo>() y biquad_borra_<reg>_<campo>() sobre una base uintptr_t); la base llega como argumento. Juez: gcc -std=c99 -Wall -Werror -c contra hdl/27a-biquad/ip/sw/biquad.h, sin avisos.",
+  "banco": "hdl/27a-biquad",
+  "juez": "gcc"
+ },
+ {
+  "capitulo": 27,
+  "id": "27-e9-biquad-df2t",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 el módulo biquad_df2t #(W=16, C=18): el biquad de 27a en forma directa II transpuesta, con los estados s1 = b1·x − a1·y + s2 y s2 = b2·x − a2·y guardados con todos sus bits, de modo que b0·x + s1 sea exactamente el acumulador de la forma directa I. Puertos los de 27a salvo re: clk, rst, val_ent, x[W-1:0], b0, b1, b2, a1, a2 de C bits con signo (C − 2 fraccionarios), modo (0 redondea al más cercano, 1 trunca hacia 0), sat (1 satura, 0 da la vuelta), val_sal, y[W-1:0], desb; la misma latencia de 3 ciclos. Debe pasar el banco de 27a con el mismo modelo. Juez: el banco de soluciones/27-e9-biquad-df2t.",
+  "banco": "soluciones/27-e9-biquad-df2t"
+ },
+ {
+  "capitulo": 27,
+  "id": "27-e10-suavizado",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 el módulo suavizado #(W=16, K=4): el filtro de un polo y[n] = y[n−1] + (x[n] − y[n−1])·2^−K (a = 1 − 2^−K) sin multiplicadores, con un estado de W + K bits y la salida redondeada al más cercano. Puertos: clk, rst (síncrono, alto; estado a 0), val_ent, x[W-1:0] con signo, val_sal, y[W-1:0] con signo. El banco compara bit a bit con el modelo un escalón y 3000 muestras al azar con huecos, y comprueba que el escalón llega exactamente a la entrada y que el mínimo negativo no desborda. Juez: el banco de soluciones/27-e10-suavizado.",
+  "banco": "soluciones/27-e10-suavizado"
  }
 ]

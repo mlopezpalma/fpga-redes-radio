@@ -1,0 +1,46 @@
+# 20b-conmutador-axis como IP: cuatro AXI4-Stream de entrada (TDEST en TUSER: a qué salida va el paquete) y dos de
+# salida (TUSER: de qué entrada viene); el modo, por registro. Cada flujo es un trozo de los vectores del núcleo.
+nombre: conmutador
+titulo: Conmutador AXI4-Stream de 4 a 2
+descripcion: Interconexión AXI4-Stream de 4 maestros a 2 esclavos por paquetes, crossbar o bus compartido
+version: "1.0"
+nucleo:
+  modulo: conmutador
+  ficheros: [rtl/conmutador.v]
+  reloj: clk
+  reset: rst
+parametros:
+  M: {valor: 4, descripcion: entradas}
+  S: {valor: 2, descripcion: salidas}
+  DW: {valor: 16, descripcion: bits de TDATA}
+registros:
+  - nombre: CTRL
+    descripcion: Modo
+    campos:
+      - {nombre: COMPARTIDO, acceso: rw, reset: 0, puerto: compartido, descripcion: "1 bus compartido (un paquete a la vez); 0 crossbar"}
+      - {nombre: FIJA, acceso: rw, reset: 0, puerto: fija, descripcion: "1 prioridad fija (gana la entrada menor); 0 turno rotatorio"}
+flujos:
+  entrada:
+    - {nombre: x0, datos: "s_tdata[15:0]", valido: "s_tvalid[0]", listo: "s_tready[0]", ultimo: "s_tlast[0]", usuario: "s_tdest[0]", valido_previo: true}
+    - {nombre: x1, datos: "s_tdata[31:16]", valido: "s_tvalid[1]", listo: "s_tready[1]", ultimo: "s_tlast[1]", usuario: "s_tdest[1]", valido_previo: true}
+    - {nombre: x2, datos: "s_tdata[47:32]", valido: "s_tvalid[2]", listo: "s_tready[2]", ultimo: "s_tlast[2]", usuario: "s_tdest[2]", valido_previo: true}
+    - {nombre: x3, datos: "s_tdata[63:48]", valido: "s_tvalid[3]", listo: "s_tready[3]", ultimo: "s_tlast[3]", usuario: "s_tdest[3]", valido_previo: true}
+  salida:
+    - {nombre: y0, datos: "m_tdata[15:0]", valido: "m_tvalid[0]", listo: "m_tready[0]", ultimo: "m_tlast[0]", usuario: "m_tid[1:0]"}
+    - {nombre: y1, datos: "m_tdata[31:16]", valido: "m_tvalid[1]", listo: "m_tready[1]", ultimo: "m_tlast[1]", usuario: "m_tid[3:2]"}
+prueba:
+  flujo:
+    - nombre: separados          # x0 solo a la salida 0 y x1 solo a la 1: paquetes de 4, TLAST en el último
+      entradas:
+        x0: "[(v, 0, int(k % 4 == 3)) for k, v in enumerate(azar(40, 0, 65535, 1))]"
+        x1: "[(v, 1, int(k % 4 == 3)) for k, v in enumerate(azar(40, 0, 65535, 2))]"
+      salidas:
+        y0: "[(v, 0, int(k % 4 == 3)) for k, v in enumerate(azar(40, 0, 65535, 1))]"
+        y1: "[(v, 1, int(k % 4 == 3)) for k, v in enumerate(azar(40, 0, 65535, 2))]"
+    - nombre: reparto            # x2 alterna de destino por paquete; x3 manda todo a la 1, en bus compartido
+      programa: {CTRL.COMPARTIDO: 1}
+      entradas:
+        x2: "[(v, (k // 3) % 2, int(k % 3 == 2)) for k, v in enumerate(azar(36, 0, 65535, 3))]"
+      salidas:
+        y0: "[(v, 2, int(k % 3 == 2)) for k, v in enumerate(azar(36, 0, 65535, 3)) if (k // 3) % 2 == 0]"
+        y1: "[(v, 2, int(k % 3 == 2)) for k, v in enumerate(azar(36, 0, 65535, 3)) if (k // 3) % 2 == 1]"

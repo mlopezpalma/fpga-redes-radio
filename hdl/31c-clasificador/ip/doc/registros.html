@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- GENERADO por herramientas/ip.py desde ip.yaml: no editar a mano. -->
+<html lang="es"><head><meta charset="utf-8"><title>clasificador: mapa de registros</title></head><body>
+<h1>clasificador: mapa de registros</h1>
+<p>Clasificador de sonidos</p>
+<table border="1"><tr><th>Desp.</th><th>Registro</th><th>Campo</th><th>Bits</th><th>Acceso</th><th>Reset</th><th>Qué hace</th></tr>
+<tr><td>0x00</td><td>ID</td><td>VALOR</td><td>31:0</td><td>constante</td><td>0x31C00100</td><td>Identificador: 31C, versión 1.0</td></tr>
+<tr><td>0x04</td><td>CTRL</td><td>IRQ_EN</td><td>0</td><td>lectura y escritura</td><td>0x0</td><td>1 deja salir TRAMA y DESB por irq</td></tr>
+<tr><td>0x08</td><td>ESTADO</td><td>TRAMA</td><td>0</td><td>escribir 1 borra</td><td>0x0</td><td>Se ha clasificado una trama</td></tr>
+<tr><td></td><td></td><td>DESB</td><td>1</td><td>escribir 1 borra</td><td>0x0</td><td>Una clase no cabía en el FIFO de salida</td></tr>
+<tr><td>0x0C</td><td>CLASE</td><td>VALOR</td><td>1:0</td><td>solo lectura</td><td>0x0</td><td>Última clase: 0 silencio, 1 tono, 2 ruido, 3 golpe</td></tr>
+<tr><td>0x10</td><td>PUNT</td><td>VALOR</td><td>23:0</td><td>solo lectura</td><td>0x0</td><td>Logit de la última clase (24 bits con signo)</td></tr>
+<tr><td>0x14</td><td>RASGOS</td><td>F0</td><td>9:0</td><td>solo lectura</td><td>0x0</td><td>L(A): log2 de la amplitud media</td></tr>
+<tr><td></td><td></td><td>F1</td><td>19:10</td><td>solo lectura</td><td>0x0</td><td>L(D) − L(A): rugosidad</td></tr>
+<tr><td></td><td></td><td>F2</td><td>29:20</td><td>solo lectura</td><td>0x0</td><td>Z/2: cambios de signo</td></tr>
+<tr><td>0x18</td><td>RASGO3</td><td>VALOR</td><td>9:0</td><td>solo lectura</td><td>0x0</td><td>L(M) + 8·LN − L(A): factor de cresta</td></tr>
+<tr><td>0x1C</td><td>MUESTRAS</td><td>VALOR</td><td>15:0</td><td>constante</td><td>0x200</td><td>Muestras por trama (2^LN)</td></tr>
+</table></body></html>

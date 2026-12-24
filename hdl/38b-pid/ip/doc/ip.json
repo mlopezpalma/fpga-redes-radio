@@ -1,0 +1,397 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "38b-pid",
+ "nombre": "pid",
+ "titulo": "PID en coma fija con antiwindup",
+ "version": "1.0",
+ "id": "0x38B00100",
+ "vlnv": "libro-fpga:libro:pid_axi:1.0",
+ "nucleo": "pid",
+ "lenguaje": "verilog",
+ "ancho_direccion": 5,
+ "tamano": 32,
+ "parametros": {
+  "W": {
+   "valor": 16,
+   "expone": false,
+   "descripcion": "bits de cons"
+  },
+  "C": {
+   "valor": 18,
+   "expone": false,
+   "descripcion": "bits de las ganancias"
+  },
+  "F": {
+   "valor": 12,
+   "expone": false,
+   "descripcion": "bits fraccionarios de las ganancias"
+  },
+  "FD": {
+   "valor": 2,
+   "expone": false,
+   "descripcion": "filtro de la derivada: α = 2^-FD"
+  },
+  "UMAX": {
+   "valor": 1000,
+   "expone": false,
+   "descripcion": "límite de la salida"
+  },
+  "WA": {
+   "valor": 48,
+   "expone": false,
+   "descripcion": "bits del integrador"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "pid_axi",
+  "avalon": "pid_avalon",
+  "wb": "pid_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 32 bytes, 5 bits de dirección"
+   },
+   {
+    "nombre": "s_axis_med",
+    "tipo": "AXI4-Stream",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en pid.med (16 bits, con signo)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "m_axis_u",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de pid.u (16 bits, con signo); FIFO de 16 palabras y crédito sobre med; tuser 1 bits (sat)",
+    "tlast": false,
+    "reloj": null
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 8 palabras, readLatency 1"
+   },
+   {
+    "nombre": "asi_med",
+    "tipo": "Avalon-ST",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en pid.med (16 bits, con signo)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "aso_u",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de pid.u (16 bits, con signo); FIFO de 16 palabras y crédito sobre med; tuser 1 bits (sat)",
+    "tlast": false,
+    "reloj": null
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 8 palabras"
+   },
+   {
+    "nombre": "sink_med",
+    "tipo": "flujo LiteX",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en pid.med (16 bits, con signo)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "source_u",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de pid.u (16 bits, con signo); FIFO de 16 palabras y crédito sobre med; tuser 1 bits (sat)",
+    "tlast": false,
+    "reloj": null
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 38B, versión 1.0",
+   "reset": 951058688,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 951058688,
+     "descripcion": "Identificador: 38B, versión 1.0",
+     "reloj": null,
+     "liga": "951058688",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 4,
+   "descripcion": "Control",
+   "reset": 1,
+   "campos": [
+    {
+     "nombre": "AW",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "rw",
+     "reset": 1,
+     "descripcion": "1 activa el antiwindup",
+     "reloj": null,
+     "liga": "aw",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CONS",
+   "desp": 8,
+   "descripcion": "Consigna, con signo (unidades de la medida)",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 15,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "Consigna, con signo (unidades de la medida)",
+     "reloj": null,
+     "liga": "cons",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "KP",
+   "desp": 12,
+   "descripcion": "Ganancia proporcional, Q6.12 con signo",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 17,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "Ganancia proporcional, Q6.12 con signo",
+     "reloj": null,
+     "liga": "kp",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "KI",
+   "desp": 16,
+   "descripcion": "Ganancia integral por muestra (Ki·T), Q6.12 con signo",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 17,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "Ganancia integral por muestra (Ki·T), Q6.12 con signo",
+     "reloj": null,
+     "liga": "ki",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "KD",
+   "desp": 20,
+   "descripcion": "Ganancia derivativa por muestra (Kd/T), Q6.12 con signo",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 17,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "Ganancia derivativa por muestra (Kd/T), Q6.12 con signo",
+     "reloj": null,
+     "liga": "kd",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 24,
+   "descripcion": "Estado del flujo de salida",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "OCUPACION",
+     "lsb": 0,
+     "msb": 4,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Salidas en el FIFO",
+     "reloj": null,
+     "liga": "@u.ocupacion",
+     "expr": null
+    },
+    {
+     "nombre": "DESB",
+     "lsb": 8,
+     "msb": 8,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Una salida no cabía en el FIFO; escribir 1 borra",
+     "reloj": null,
+     "liga": "@u.desborde",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [],
+ "flujos": {
+  "entrada": [
+   {
+    "nombre": "med",
+    "partes": [
+     "med"
+    ],
+    "valido": "en",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": true,
+    "ancho": 16,
+    "ancho_e": "16",
+    "dw": 16,
+    "dw_e": "16",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": 7,
+    "valido_previo": null
+   }
+  ],
+  "salida": [
+   {
+    "nombre": "u",
+    "partes": [
+     "u"
+    ],
+    "valido": "val",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [
+     "sat"
+    ],
+    "signo": true,
+    "ancho": 16,
+    "ancho_e": "16",
+    "dw": 16,
+    "dw_e": "16",
+    "uw_e": "1",
+    "ancho_usuario": 1,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": 16,
+    "credito": "med",
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   }
+  ]
+ },
+ "conduits": []
+}

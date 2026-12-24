@@ -121,25 +121,11 @@ def arquitectura():
 
 @figura
 def sistemas():
-    """El mismo IP con un procesador duro (Kria, DE10-Nano) y con uno blando (LiteX)."""
-    fig, a = lienzo(5.4, 3.0, 12, 6.6)
-    filas = [("Zynq UltraScale+ PS\n(Cortex-A53, Kria)", "M_AXI_HPM0_FPD", "SmartConnect",
-              "AXI4-Lite", "0xA000_0000"),
-             ("HPS de la Cyclone V\n(Cortex-A9) o Nios V", "puente ligero", "interconexión\n"
-              "de Platform\nDesigner", "AXI4-Lite", "ventana del\npuente ligero"),
-             ("VexRiscv en LiteX\n(Colorlight i5)", "Wishbone", "puente\nWishbone→AXI-Lite",
-              "AXI4-Lite", "0x9000_0000")]
-    for k, (cpu, puerto, ic, bus, base) in enumerate(filas):
-        y = 4.9 - 2.1 * k
-        caja(a, 0.2, y, 2.8, 1.3, cpu, G2, fs=7)
-        caja(a, 5.1, y, 2.3, 1.3, ic, "white", fs=7)
-        caja(a, 8.6, y, 1.7, 1.3, "pwm_axil\n(21a)", "white", fs=7)
-        flecha(a, 3.0, y + 0.65, 5.1, y + 0.65)
-        flecha(a, 7.4, y + 0.65, 8.6, y + 0.65)
-        a.text(4.05, y + 0.8, puerto, ha="center", va="bottom", fontsize=7)
-        a.text(8.0, y + 0.8, bus, ha="center", va="bottom", fontsize=7)
-        a.text(10.45, y + 0.65, base, ha="left", va="center", fontsize=7)
-    guardar(fig, "sistemas")
+    """El mismo IP en tres sistemas, con herramientas/bd_dibujo.py desde un JSON escrito a mano en el formato de
+    bd_exporta.tcl (figuras/bd/21-sistemas.json): nombres de IP Integrator, Platform Designer y LiteX."""
+    from herramientas import bd_dibujo
+    bd_dibujo.dibujar(bd_dibujo.cargar(Path(__file__).resolve().parent / "bd" / "21-sistemas.json"),
+                      PNG / "21-sistemas.png", tabla=True)
 
 
 @figura

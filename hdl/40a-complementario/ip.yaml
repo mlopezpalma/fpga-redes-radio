@@ -1,0 +1,45 @@
+# 40a-complementario como IP: (ω, z) entran juntos por un flujo, θ sale por otro; el sesgo calibrado, por registro.
+nombre: complementario
+titulo: Filtro complementario de inclinación
+descripcion: Filtro complementario giróscopo más acelerómetro con 1 − α = 2^-8; ángulo de 32 bits en pasos
+version: "1.0"
+nucleo:
+  modulo: complementario
+  ficheros: [rtl/complementario.v]
+  reloj: clk
+  reset: rst
+parametros:
+  K: {valor: 8, descripcion: "1 − α = 2^-K"}
+registros:
+  - {nombre: B0, acceso: rw, puerto: b0, reset: 0, descripcion: "Sesgo calibrado del giróscopo (LSB, con signo)"}
+  - nombre: ESTADO
+    descripcion: Estado del flujo de salida
+    campos:
+      - {nombre: OCUPACION, acceso: ro, puerto: "@theta.ocupacion", descripcion: "Ángulos en el FIFO de salida"}
+      - {nombre: DESB, acceso: w1c, pone: "@theta.desborde", bits: "8", descripcion: "Un ángulo no cabía en el FIFO; escribir 1 borra"}
+flujos:
+  entrada:
+    - {nombre: wz, datos: [w, z], valido: val_ent}
+  salida:
+    - {nombre: theta, datos: theta, valido: val_sal, fifo: 16, credito: wz, signo: true}
+prueba:
+  flujo:
+    - nombre: sin_sesgo
+      entradas:
+        wz: "[(a & 0xFFFF) | (b << 16) for a, b in zip([v & 0xFFFF for v in azar(1500, -500, 499, 35)], azar(1500, 0, (1 << 21) - 1, 36))]"
+      salidas:
+        theta: |
+          def s(v, b):
+              return v - (1 << b) if v >> (b - 1) else v
+          m = modelo.Complementario()
+          resultado = [m.paso(s(p & 0xFFFF, 16), s(p >> 16, 32), 0) for p in wz]
+    - nombre: calibrado
+      programa: {B0: 300}
+      entradas:
+        wz: "[(a & 0xFFFF) | (b << 16) for a, b in zip(azar(1500, 0, 65535, 37), azar(1500, 0, (1 << 32) - 1, 38))]"
+      salidas:
+        theta: |
+          def s(v, b):
+              return v - (1 << b) if v >> (b - 1) else v
+          m = modelo.Complementario()
+          resultado = [m.paso(s(p & 0xFFFF, 16), s(p >> 16, 32), 300) for p in wz]

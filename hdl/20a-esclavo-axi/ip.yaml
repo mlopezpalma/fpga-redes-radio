@@ -1,0 +1,31 @@
+# 20a-esclavo-axi como IP de paso directo (nativo axi4): la memoria ya es un esclavo AXI4 completo, con ráfagas e
+# ID. La versión AXI es el núcleo tal cual; la Avalon y la Wishbone llevan un puente de un dato
+# (ip/rtl/mem_axi4_puente.v). El banco de la IP prueba transacciones de un dato por los tres buses; las ráfagas
+# INCR, WRAP y FIXED las prueba el banco del núcleo (tb/test_axi_mem.py).
+nombre: mem_axi4
+titulo: Memoria AXI4 de 256 palabras
+descripcion: Memoria de 256 palabras de 32 bits con un esclavo AXI4 completo (ráfagas, ID y SLVERR)
+version: "1.0"
+nucleo:
+  modulo: axi_mem
+  ficheros: [rtl/axi_mem.v]
+  reloj: clk
+  reset: rst
+parametros:
+  DW: {valor: 32, descripcion: bits del dato}
+  AW: {valor: 10, descripcion: bits de dirección (bytes)}
+  IDW: {valor: 4, descripcion: bits del ID}
+  PAL: {valor: 256, descripcion: palabras de memoria}
+nativo: {bus: axi4, prefijo: "", error: false}
+registros:                   # tres palabras de la memoria, para el banco y la cabecera C (el resto, igual)
+  - {nombre: M0, desp: 0x000, acceso: rw, ancho: 32, descripcion: "Palabra 0 de la memoria"}
+  - {nombre: M1, desp: 0x004, acceso: rw, ancho: 32, descripcion: "Palabra 1"}
+  - {nombre: M255, desp: 0x3FC, acceso: rw, ancho: 32, descripcion: "Palabra 255, la última"}
+prueba:
+  secuencia:
+    - nombre: palabras
+      pasos:
+        - escribe: {M0: 0x12345678, M1: 0xCAFEBABE, M255: 7}
+        - lee: {M0: 0x12345678, M1: 0xCAFEBABE, M255: 7}
+        - escribe: {M1: 0x0}
+        - lee: {M0: 0x12345678, M1: 0, M255: 7}

@@ -3,6 +3,37 @@
   "capitulo": 37,
   "id": "37b-viterbi",
   "prompt": "Escribe en Verilog-2005 sintetizable el módulo viterbi con los parámetros y puertos de hdl/37b-viterbi/rtl/viterbi.v: tasa 1/2, K = 7, generadores 171 y 133 octal; estado = K−1 últimos bits con el más reciente arriba; símbolos blandos de Q bits (0 = seguro 0); métrica λ = Σ|r − (2^Q−1)c|; 64 ACS en paralelo con métricas de W bits y comparación módulo 2^W (gana p0 si empatan); inicio pone 0 en el estado 0 y PEN en los demás; decisiones en una BRAM de 2^A × 64 con lectura síncrona; tras fin, rastreo desde el estado 0 con un bit por ciclo, de la última posición a la 0, sin las K−1 colas. Debe pasar tb/test_viterbi.py, que compara con modelo.py bit a bit.",
-  "banco": "hdl/37b-viterbi"
+  "banco": "hdl/37b-viterbi",
+  "tipo": "nucleo"
+ },
+ {
+  "capitulo": 37,
+  "id": "37a-ip",
+  "tipo": "ip",
+  "prompt": "Escribe el ip.yaml (el formato está en la cabecera de herramientas/ip.py) que convierte en IP el núcleo secded de hdl/37a-hamming sin tocar su RTL. Núcleo: clk; rst síncrono activo alto; parámetro K = 64 (R = 7, N = 72). Codificador: cod_val y dato[63:0] dan pal[71:0] con pal_val dos ciclos después. Decodificador: dec_val y recibida[71:0] dan corregido[63:0], sindrome[6:0], err_simple y err_doble (pulsos de un ciclo) y dec_val_sal dos ciclos después. Ninguna salida admite contrapresión. Pide: flujos de entrada cod (dato) y rec (recibida); flujos de salida pal y dec (corregido) con FIFO de 16 palabras y crédito de su entrada; registros CTRL.IRQ_EN (rw), ESTADO con SIMPLE, DOBLE y los dos desbordes (w1c) y SINDROME (ro); una interrupción irq con DOBLE y los desbordes, habilitada por CTRL.IRQ_EN; y una sección prueba con tres flujos (sin errores, un error en cada posición y 600 palabras con 0 a 3 errores) contra modelo.codifica y modelo.decodifica, y la prueba de la interrupción. Juez: herramientas/ip.py hdl/37a-hamming --banco, que debe pasar en AXI, Avalon y Wishbone.",
+  "banco": "hdl/37a-hamming",
+  "juez": "ip"
+ },
+ {
+  "capitulo": 37,
+  "id": "37a-driver",
+  "tipo": "integracion",
+  "prompt": "Escribe en C99, solo con las macros y funciones de hdl/37a-hamming/ip/sw/secded.h (adjunto), un fichero secded_irq.c con: int secded_inicia(uintptr_t base), que devuelve -1 si secded_comprueba falla y, si no, borra ESTADO escribiendo 1 en sus cuatro campos y pone CTRL.IRQ_EN a 1; y void secded_atiende(uintptr_t base), para el manejador de pl_ps_irq0, que lee ESTADO una sola vez, suma 1 a los contadores globales volatile uint32_t secded_simples, secded_dobles y secded_desbordes según los bits que estén a 1, guarda SINDROME en secded_ultimo_sindrome si DOBLE está a 1 y borra exactamente los bits que ha leído a 1 (w1c). Sin direcciones escritas a mano: la base llega como argumento. Juez: gcc -std=c99 -Wall -Wextra -Werror -c secded_irq.c -I hdl/37a-hamming/ip/sw.",
+  "banco": "hdl/37a-hamming",
+  "juez": "gcc"
+ },
+ {
+  "capitulo": 37,
+  "id": "37-e9-viterbi-k5",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 el módulo viterbi_k5, un envoltorio de hdl/37b-viterbi/rtl/viterbi.v (que se compila con él) para K = 5 y generadores 23 y 35 octal, con Q = 3 y la trama de 2^8 pasos: calcula PEN = (K−1)·2·(2^Q−1)+1 y el menor W que cumple la cota de las métricas módulo 2^W y fija los parámetros. Puertos: clk, rst (síncrono, alto), inicio, val_ent, r0[2:0], r1[2:0], fin; val_sal, bit_sal, pos_sal[7:0], ocupado; el mismo protocolo que 37b (inicio en un ciclo sin símbolo, fin tras el último, rastreo de la última posición a la 0 sin las K−1 colas). Escribe también modelo.py con viterbi(r0s, r1s) para esos valores. Juez: el banco de soluciones/37-e9-viterbi-k5, que compara bit a bit una trama limpia y diez con ruido de 0 a 6 dB (semilla 32).",
+  "banco": "soluciones/37-e9-viterbi-k5"
+ },
+ {
+  "capitulo": 37,
+  "id": "37-e10-aleatorizador-8",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 el módulo aleatorizador8: el aleatorizador x^7 + x^4 + 1 de 37c que procesa un byte por ciclo, con el bit 0 primero. Puertos: clk, rst (síncrono, alto; registro a 7'h7F), carga, semilla[6:0], autosinc, deshacer, x_val, x[7:0]; y[7:0] (registrada) e y_val = x_val && !carga del ciclo anterior. Modos: aditivo (entra la toma r[3] xor r[6]), autosincronizado (entra la salida) y deshacer (entra la entrada). Hazlo con una función que repita ocho veces el paso de un bit y deja que la síntesis la reduzca. Juez: el banco de soluciones/37-e10-aleatorizador-8, que compara con el modelo de un bit de hdl/37c-aleatorizador/modelo.py la secuencia de la norma 802.11 y veinte tramas al azar en los tres modos (semilla 32).",
+  "banco": "soluciones/37-e10-aleatorizador-8"
  }
 ]

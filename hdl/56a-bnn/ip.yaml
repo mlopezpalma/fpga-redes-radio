@@ -1,0 +1,77 @@
+# 56a-bnn como IP: la red binaria recibe la imagen por AXI4-Stream (98 palabras de 64 bits, como 53a) y da la
+# clase con su cuenta de coincidencias por otro flujo. De aquí, herramientas/ip.py saca ip/ (no se edita a mano).
+nombre: bnn
+titulo: Red binaria 784-128-10 para MNIST
+descripcion: Red binaria 784-128-10 con XNOR, popcount y umbral; imagen y clase por AXI4-Stream
+version: "1.0"
+nucleo:
+  modulo: bnn
+  ficheros: [rtl/bnn.v, rtl/popcount.v]
+  datos: [rtl/w.hex, rtl/t.hex]
+  reloj: clk
+  reset: rst
+parametros:
+  N0: {valor: 784, descripcion: entradas}
+  N1: {valor: 128, descripcion: neuronas ocultas}
+  N2: {valor: 10, descripcion: clases}
+  S: {valor: 16, descripcion: bits por neurona y ciclo}
+  P: {valor: 8, descripcion: neuronas en paralelo}
+  BT: {valor: 10, descripcion: bits de contadores y umbrales}
+registros:
+  - nombre: FORMA
+    descripcion: Forma de la red
+    campos:
+      - {nombre: N0, acceso: const, valor: N0, ancho: 16, descripcion: "Entradas (N0)"}
+      - {nombre: N1, acceso: const, valor: N1, ancho: 8, descripcion: "Neuronas ocultas (N1)"}
+      - {nombre: N2, acceso: const, valor: N2, ancho: 8, descripcion: "Clases (N2)"}
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: IRQ_EN, acceso: rw, reset: 0, descripcion: "1 deja salir RES y DESB por irq"}
+  - nombre: ESTADO
+    descripcion: Estado; los w1c se borran escribiendo 1
+    campos:
+      - {nombre: RES, acceso: w1c, pone: val_sal, descripcion: "Ha salido la clase de una imagen"}
+      - {nombre: DESB, acceso: w1c, pone: "@c.desborde", descripcion: "Una clase no cabía en el FIFO de salida"}
+      - {nombre: LISTO, acceso: ro, puerto: listo, descripcion: "La red espera una imagen"}
+  - {nombre: OCUPACION, acceso: ro, puerto: "@c.ocupacion", descripcion: "Resultados en el FIFO de salida"}
+flujos:
+  entrada:
+    - {nombre: img, datos: ent_dato, valido: ent_val, listo: listo}
+  salida:
+    # tdata = {punt, clase}: la clase en los bits 3:0 y las coincidencias (BT bits) en los 13:4
+    - {nombre: c, datos: [clase, punt], valido: val_sal, fifo: 4}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.RES, ESTADO.DESB], habilita: CTRL.IRQ_EN}
+prueba:
+  flujo:
+    - nombre: extremos
+      entradas:
+        img: |
+          import numpy as np
+          t = (np.indices((28, 28)).sum(0) % 2 * 255).reshape(-1)
+          resultado = [p for x in [np.zeros(784, np.int64), np.full(784, 255), t, 255 - t] for p in modelo.palabras_imagen(x)]
+      salidas:
+        c: |
+          import numpy as np
+          t = (np.indices((28, 28)).sum(0) % 2 * 255).reshape(-1)
+          clase, punt, _, _ = modelo.inferencia(np.array([np.zeros(784), np.full(784, 255), t, 255 - t], np.int64))
+          resultado = [int(p) << 4 | int(k) for k, p in zip(clase, punt)]
+    - nombre: digitos
+      entradas:
+        img: |
+          import sys; sys.path.insert(0, str(__import__("pathlib").Path(modelo.__file__).parents[1] / "53a-mlp-mnist"))
+          import mnist
+          X, _ = mnist.cargar("test")
+          resultado = [p for x in X[:8] for p in modelo.palabras_imagen(x)]
+      salidas:
+        c: |
+          import sys; sys.path.insert(0, str(__import__("pathlib").Path(modelo.__file__).parents[1] / "53a-mlp-mnist"))
+          import mnist
+          X, _ = mnist.cargar("test")
+          clase, punt, _, _ = modelo.inferencia(X[:8])
+          resultado = [int(p) << 4 | int(k) for k, p in zip(clase, punt)]
+  interrupcion:
+    - nombre: irq
+      provoca: {flujo: {img: "modelo.palabras_imagen([200] * 784)"}}
+      ciclos: 3000

@@ -1,0 +1,76 @@
+# 57a-mlp-hls4ml como IP: la red 64-16-10 que generan hls4ml y Vitis HLS (rtl/hls/), con su envoltorio
+# rtl/mlp_hls4ml.v. Una imagen de 64 píxeles de 5 bits entra en una palabra AXI4-Stream de 320 bits y sus
+# 10 logits salen en otra. De aquí, herramientas/ip.py saca ip/ (no se edita a mano).
+nombre: mlp_hls4ml
+titulo: Red densa 64-16-10 de hls4ml
+descripcion: Red densa 64-16-10 generada por hls4ml y Vitis HLS; imagen y logits por AXI4-Stream
+version: "1.0"
+nucleo:
+  modulo: mlp_hls4ml
+  ficheros:
+    - rtl/hls/myproject_dense_resource_rf_leq_nin_ap_ufixed_ap_fixed_20_11_5_3_0_config2_s.v
+    - rtl/hls/myproject_dense_resource_rf_leq_nin_ap_ufixed_ap_fixed_20_11_5_3_0_config2_s_w2_72_ROM_bkb.v
+    - rtl/hls/myproject_dense_resource_rf_leq_nin_ap_ufixed_ap_fixed_21_12_5_3_0_config4_s.v
+    - rtl/hls/myproject_dense_resource_rf_leq_nin_ap_ufixed_ap_fixed_21_12_5_3_0_config4_s_w4_71_ROM_cud.v
+    - rtl/hls/myproject_fifo_w20_d2_S.v
+    - rtl/hls/myproject_fifo_w8_d2_S.v
+    - rtl/hls/myproject_mac_muladd_6ns_5ns_13s_14_1_1.v
+    - rtl/hls/myproject_mac_muladd_8ns_6s_16s_17_1_1.v
+    - rtl/hls/myproject_mac_muladd_8s_5ns_13s_14_1_1.v
+    - rtl/hls/myproject_mac_muladd_8s_8ns_16s_17_1_1.v
+    - rtl/hls/myproject_mul_8s_5ns_13_1_1.v
+    - rtl/hls/myproject_mul_8s_8ns_16_1_1.v
+    - rtl/hls/myproject_partselect_5ns_320ns_64ns_5_1_1.v
+    - rtl/hls/myproject_relu_ap_fixed_20_11_5_3_0_ap_ufixed_8_4_5_0_0_relu_config3_s.v
+    - rtl/hls/myproject_sparsemux_17_3_8_1_1.v
+    - rtl/hls/myproject.v
+    - rtl/mlp_hls4ml.v
+  datos: [rtl/rom0.hex, rtl/rom1.hex]
+  reloj: clk
+  reset: rst
+parametros:
+  BZ: {valor: 21, descripcion: bits con signo de cada logit}
+registros:
+  - nombre: FORMA
+    descripcion: Forma de la red
+    campos:
+      - {nombre: BZ, acceso: const, valor: BZ, ancho: 8, descripcion: "Bits de cada logit (BZ)"}
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: IRQ_EN, acceso: rw, reset: 0, descripcion: "1 deja salir RES y DESB por irq"}
+  - nombre: ESTADO
+    descripcion: Estado; los w1c se borran escribiendo 1
+    campos:
+      - {nombre: RES, acceso: w1c, pone: z_valido, descripcion: "Ha salido el resultado de una imagen"}
+      - {nombre: DESB, acceso: w1c, pone: "@z.desborde", descripcion: "Un resultado no cabía en el FIFO de salida"}
+  - {nombre: OCUPACION, acceso: ro, puerto: "@z.ocupacion", descripcion: "Resultados en el FIFO de salida"}
+flujos:
+  entrada:
+    - {nombre: x, datos: x, valido: x_valido, listo: x_listo, valido_previo: true}   # ap_ctrl_hs: x_listo depende de x_valido
+  salida:
+    - {nombre: z, datos: z, valido: z_valido, fifo: 4, credito: x}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.RES, ESTADO.DESB], habilita: CTRL.IRQ_EN}
+prueba:
+  flujo:
+    # los logits salen empaquetados como en el banco del núcleo: el k en los bits BZ·k
+    - nombre: digitos
+      entradas: {x: "[modelo.empaqueta(p) for p in modelo.digitos()[0][:60]]"}
+      salidas:
+        z: |
+          import numpy as np
+          pix = modelo.digitos()[0][:60]
+          _, zz, _ = modelo.red(pix, modelo.carga())
+          resultado = [sum((int(v) & ((1 << BZ) - 1)) << (BZ * k) for k, v in enumerate(fila)) for fila in zz]
+    - nombre: aleatoria
+      entradas: {x: "[modelo.empaqueta(azar(64, 0, 16, 51 + i)) for i in range(40)]"}
+      salidas:
+        z: |
+          pix = [azar(64, 0, 16, 51 + i) for i in range(40)]
+          _, zz, _ = modelo.red(pix, modelo.carga())
+          resultado = [sum((int(v) & ((1 << BZ) - 1)) << (BZ * k) for k, v in enumerate(fila)) for fila in zz]
+  interrupcion:
+    - nombre: irq
+      provoca: {flujo: {x: "[modelo.empaqueta([8] * 64)]"}}
+      ciclos: 400

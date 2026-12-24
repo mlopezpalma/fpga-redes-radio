@@ -1,0 +1,71 @@
+# 39b-svpwm como IP: el vector (vα, vβ) entra por un flujo; las tres ramas salen por conduits al puente;
+# las comparaciones aplicadas salen por otro flujo (para registrarlas) y el pico del triángulo interrumpe.
+nombre: svpwm
+titulo: Modulación vectorial SVPWM trifásica
+descripcion: SVPWM por secuencia cero con portadora triangular de 2·2^11 ciclos; tres salidas PWM centradas
+version: "1.0"
+nucleo:
+  modulo: svpwm
+  ficheros: [rtl/svpwm.v]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  W: {valor: 16, descripcion: bits de valfa y vbeta}
+  B: {valor: 11, descripcion: "bits de la portadora (periodo de 2·2^B ciclos)"}
+  C3: {valor: 56756, descripcion: "√3/2·2^16"}
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: EN, acceso: rw, reset: 0, descripcion: "1 modula; 0 tiene el núcleo en reset (las tres salidas a 0)"}
+      - {nombre: IRQ_EN, acceso: rw, reset: 0, descripcion: "1 deja salir PICO por irq"}
+  - nombre: ESTADO
+    descripcion: Estado; los w1c se borran escribiendo 1
+    campos:
+      - {nombre: PICO, acceso: w1c, pone: pico, descripcion: "La portadora ha pasado por el centro del periodo"}
+      - {nombre: DESB, acceso: w1c, pone: "@c.desborde", descripcion: "Unas comparaciones no cabían en el FIFO"}
+      - {nombre: OCUPACION, acceso: ro, puerto: "@c.ocupacion", bits: "12:8", descripcion: "Palabras en el FIFO de salida"}
+flujos:
+  entrada:
+    - {nombre: v, datos: [valfa, vbeta], valido: val_ent}
+  salida:
+    - {nombre: c, datos: [ca, cb, cc], valido: val_sal, fifo: 16, credito: v}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.PICO], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_a, puerto: pwm_a, descripcion: "rama a del puente"}
+  - {nombre: pwm_b, puerto: pwm_b, descripcion: "rama b del puente"}
+  - {nombre: pwm_c, puerto: pwm_c, descripcion: "rama c del puente"}
+  - {nombre: portadora, puerto: portadora, descripcion: "contador triangular (para disparar el ADC o depurar)"}
+prueba:
+  flujo:
+    - nombre: sectores
+      programa: {CTRL.EN: 1}
+      entradas:
+        v: |
+          vdc = 1 << 15
+          resultado = []
+          for m in (0, 0.3, 0.7, 0.999):
+              for g in range(0, 360, 5):
+                  r = m * vdc / math.sqrt(3)
+                  a, b = round(r * math.cos(math.radians(g))), round(r * math.sin(math.radians(g)))
+                  resultado.append((a & 0xFFFF) | ((b & 0xFFFF) << 16))
+      salidas: &c
+        c: |
+          def s(v, b):
+              return v - (1 << b) if v >> (b - 1) else v
+          resultado = []
+          for p in v:
+              a, b, c = modelo.comparaciones(s(p & 0xFFFF, 16), s(p >> 16, 16))
+              resultado.append(a | (b << 12) | (c << 24))
+    - nombre: aleatoria
+      programa: {CTRL.EN: 1}
+      entradas:
+        v: "[a | (b << 16) for a, b in zip(azar(2000, 0, 65535, 34), azar(2000, 0, 65535, 35))]"
+      salidas: *c
+  interrupcion:
+    - nombre: irq
+      provoca: {registros: {CTRL.EN: 1}}
+      ciclos: 5000
+      para: {CTRL.EN: 0}

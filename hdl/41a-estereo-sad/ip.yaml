@@ -1,0 +1,67 @@
+# 41a-estereo-sad como IP: el par de píxeles entra por un flujo con tuser = comienzo de imagen (convención de
+# AXI4-Stream Video); la disparidad y su SAD salen por otro, con tuser = {dentro, comienzo} y tlast al final de cada línea.
+nombre: estereo_sad
+titulo: Estéreo por SAD de 3 × 3 y 16 disparidades
+descripcion: Mapa de disparidad por suma de diferencias absolutas en ventana 3 × 3, 16 disparidades, líneas de 160 píxeles
+version: "1.0"
+nucleo:
+  modulo: estereo_sad
+  ficheros: [../33a-sobel/rtl/ventana3x3.v, rtl/estereo_sad.v]
+  reloj: clk
+  reset: rst
+parametros:
+  ANCHO: {valor: 160, descripcion: píxeles por línea}
+  BPP: {valor: 8, descripcion: bits por píxel}
+  D: {valor: 16, descripcion: disparidades}
+registros:
+  - {nombre: GEOMETRIA, acceso: const, valor: "ANCHO + (D << 16)", descripcion: "Píxeles por línea (15:0) y disparidades (31:16)"}
+  - nombre: ESTADO
+    descripcion: Estado del flujo de salida
+    campos:
+      - {nombre: OCUPACION, acceso: ro, puerto: "@disp.ocupacion", descripcion: "Píxeles en el FIFO de salida"}
+      - {nombre: DESB, acceso: w1c, pone: "@disp.desborde", bits: "8", descripcion: "Un píxel no cabía en el FIFO; escribir 1 borra"}
+flujos:
+  entrada:
+    - {nombre: par, datos: [izq_e, der_e], valido: val_e, usuario: sof_e}
+  salida:
+    - {nombre: disp, datos: [disp_s, sad_s], valido: val_s, usuario: [sof_s, dentro_s], ultimo: "@cada ANCHO", fifo: 32, credito: par}
+prueba:
+  # el banco da a las salidas las entradas sin tuser: cada caso rehace sus imágenes con la misma semilla
+  flujo:
+    - nombre: escena
+      entradas:
+        par: |
+          izq, der, _ = modelo.escena(alto=24, sigma=4)
+          resultado = [(int(izq[y][x]) | (int(der[y][x]) << 8), int(y == 0 and x == 0), 0) for y in range(24) for x in range(160)]
+      salidas:
+        disp: |
+          izq, der, _ = modelo.escena(alto=24, sigma=4)
+          resultado = [(d | (s << 4), int(k == 0) | (e << 1)) for k, (e, d, s) in enumerate(modelo.estereo(izq, der, 16))]
+    - nombre: aleatoria
+      entradas:
+        par: |
+          import numpy as np
+          g = np.random.default_rng(36)
+          resultado = []
+          for _ in range(3):
+              a, b = g.integers(0, 256, (8, 160)), g.integers(0, 256, (8, 160))
+              resultado += [(int(a[y][x]) | (int(b[y][x]) << 8), int(y == 0 and x == 0), 0) for y in range(8) for x in range(160)]
+      salidas:
+        disp: |
+          import numpy as np
+          g = np.random.default_rng(36)
+          resultado = []
+          for _ in range(3):
+              a, b = g.integers(0, 256, (8, 160)), g.integers(0, 256, (8, 160))
+              resultado += [(d | (s << 4), int(k == 0) | (e << 1)) for k, (e, d, s) in enumerate(modelo.estereo(a, b, 16))]
+    - nombre: extremos
+      entradas:
+        par: |
+          resultado = [(77 | (77 << 8), int(k == 0), 0) for k in range(5 * 160)]
+          resultado += [(255, int(k == 0), 0) for k in range(5 * 160)]
+      salidas:
+        disp: |
+          import numpy as np
+          resultado = []
+          for a, b in ((np.full((5, 160), 77), np.full((5, 160), 77)), (np.full((5, 160), 255), np.zeros((5, 160), int))):
+              resultado += [(d | (s << 4), int(k == 0) | (e << 1)) for k, (e, d, s) in enumerate(modelo.estereo(a, b, 16))]

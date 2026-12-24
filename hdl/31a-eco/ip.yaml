@@ -1,0 +1,42 @@
+# 31a-eco como IP: flujo de audio, retardo y realimentación por registros. El núcleo admite una muestra cada 3
+# ciclos como mucho (lee de la BRAM lo que acaba de escribir) y no tiene salida de ocupado: el flujo de entrada lleva
+# «intervalo: 3» (tready baja 2 ciclos tras cada muestra) y el de salida, FIFO y crédito.
+nombre: eco
+titulo: Eco con realimentación
+descripcion: Eco realimentado y[n] = x[n] + g·y[n−d] con línea de retardo de 4095 muestras en BRAM
+version: "1.0"
+nucleo:
+  modulo: eco
+  ficheros: [rtl/eco.v]
+  reloj: clk
+  reset: rst
+parametros:
+  W: {valor: 16, descripcion: bits de x, y y g}
+  AW: {valor: 12, descripcion: "bits de dirección de la línea (2^AW − 1 muestras de retardo)"}
+registros:
+  - {nombre: RETARDO, acceso: rw, puerto: d, reset: 2400, descripcion: "Retardo d en muestras (≥ 1)"}
+  - {nombre: GANANCIA, acceso: rw, puerto: g, reset: 16384, descripcion: "Realimentación g, Q1.15 con signo (reset: 0,5)"}
+  - nombre: ESTADO
+    descripcion: Estado del flujo de salida
+    campos:
+      - {nombre: OCUPACION, acceso: ro, puerto: "@y.ocupacion", descripcion: "Muestras en el FIFO de salida"}
+flujos:
+  entrada:
+    - {nombre: x, datos: x, valido: val_ent, intervalo: 3, signo: true}
+  salida:
+    - {nombre: y, datos: y, valido: val_sal, fifo: 16, credito: x, signo: true}
+prueba:
+  # la BRAM no se borra con el reset: cada caso escribe menos de 2^AW − d muestras
+  flujo:
+    - nombre: impulso
+      programa: {RETARDO: 50, GANANCIA: 16384}
+      entradas: {x: "[20000] + [0] * 400"}
+      salidas: {y: "modelo.eco(x, 50, 16384)"}
+    - nombre: negativa
+      programa: {RETARDO: 7, GANANCIA: -26000}
+      entradas: {x: "azar(600, -20000, 20000, 31)"}
+      salidas: {y: "modelo.eco(x, 7, -26000)"}
+    - nombre: satura
+      programa: {RETARDO: 3, GANANCIA: 32767}
+      entradas: {x: "[30000] * 40 + azar(300, -32768, 32767, 32)"}
+      salidas: {y: "modelo.eco(x, 3, 32767)"}

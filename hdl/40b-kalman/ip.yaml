@@ -1,0 +1,51 @@
+# 40b-kalman como IP: (ω, z) entran por un flujo y (θ, sesgo) salen por otro, con la anomalía en tuser; la ganancia
+# K0 de la última muestra, por registro. El núcleo comparte un multiplicador y no tiene listo: el flujo de entrada
+# admite una palabra cada 92 ciclos como mucho (intervalo), más que su latencia máxima de 90.
+nombre: kalman
+titulo: Filtro de Kalman de inclinación con sesgo
+descripcion: Kalman de dos estados (ángulo y sesgo del giróscopo) con rechazo de medidas anómalas; un multiplicador
+version: "1.0"
+nucleo:
+  modulo: kalman
+  ficheros: [rtl/kalman.v]
+  reloj: clk
+  reset: rst
+parametros:
+  Q00: {valor: 43, descripcion: "ruido de proceso del ángulo (pasos² por muestra)"}
+  Q11: {valor: 1024, descripcion: ruido de proceso del sesgo}
+  R: {valor: 9000000, descripcion: "ruido del acelerómetro (pasos²)"}
+  P0: {valor: 268435456, descripcion: P00 inicial}
+  PB0: {valor: 4194304, descripcion: P11 inicial}
+  GAMMA: {valor: 16, descripcion: "umbral de y²/S"}
+  NREJ: {valor: 10, descripcion: rechazos seguidos como mucho}
+registros:
+  - {nombre: K0, acceso: ro, puerto: k0, descripcion: "Ganancia del ángulo de la última muestra aceptada, Q0.24"}
+  - nombre: ESTADO
+    descripcion: Estado del flujo de salida
+    campos:
+      - {nombre: OCUPACION, acceso: ro, puerto: "@est.ocupacion", descripcion: "Estimaciones en el FIFO"}
+      - {nombre: DESB, acceso: w1c, pone: "@est.desborde", bits: "8", descripcion: "Una estimación no cabía en el FIFO; escribir 1 borra"}
+      - {nombre: ANOM, acceso: w1c, pone: anom, bits: "9", descripcion: "Se ha rechazado una medida del acelerómetro"}
+flujos:
+  entrada:
+    - {nombre: wz, datos: [w, z], valido: val_ent, intervalo: 92}
+  salida:
+    - {nombre: est, datos: [theta, sesgo], usuario: anom, valido: val_sal, fifo: 16, credito: wz}
+prueba:
+  flujo:
+    - nombre: balanceo_con_golpes
+      entradas:
+        wz: "[(w & 0xFFFF) | ((z & 0xFFFFFFFF) << 16) for w, z in modelo.estimulo(800, golpes=(300, 301, 302, 600))]"
+      salidas: &est
+        est: |
+          def s(v, b):
+              return v - (1 << b) if v >> (b - 1) else v
+          k = modelo.Kalman()
+          resultado = []
+          for p in wz:
+              th, b, an, _ = k.paso(s(p & 0xFFFF, 16), s(p >> 16, 32))
+              resultado.append(((th & 0xFFFFFFFF) | ((b & 0xFFFFFFFF) << 32), an))
+    - nombre: aleatoria
+      entradas:
+        wz: "[a | (b << 16) for a, b in zip(azar(400, 0, 65535, 36), azar(400, 0, (1 << 32) - 1, 37))]"
+      salidas: *est

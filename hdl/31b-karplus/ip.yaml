@@ -1,0 +1,37 @@
+# 31b-karplus como IP: cada palabra del flujo de entrada pide una muestra (bit 0: pulsa la cuerda). El núcleo admite
+# una muestra cada 3 ciclos como mucho y no tiene ocupado: el flujo de entrada lleva «intervalo: 3».
+nombre: karplus
+titulo: Cuerda de Karplus-Strong
+descripcion: Síntesis de cuerda pulsada de Karplus-Strong; una muestra por petición, periodo y amortiguamiento por registros
+version: "1.0"
+nucleo:
+  modulo: karplus
+  ficheros: [rtl/karplus.v]
+  reloj: clk
+  reset: rst
+parametros:
+  W: {valor: 16, descripcion: bits de y}
+  AW: {valor: 10, descripcion: "bits de dirección de la cuerda (periodo hasta 2^AW − 1)"}
+registros:
+  - {nombre: PERIODO, acceso: rw, puerto: d, reset: 100, descripcion: "Periodo d en muestras (≥ 2): fija la nota"}
+  - {nombre: AMORT, acceso: rw, puerto: g, reset: 65000, descripcion: "Amortiguamiento g, Q0.16"}
+  - nombre: ESTADO
+    descripcion: Estado del flujo de salida
+    campos:
+      - {nombre: OCUPACION, acceso: ro, puerto: "@y.ocupacion", descripcion: "Muestras en el FIFO de salida"}
+flujos:
+  entrada:
+    - {nombre: tic, datos: pulsa, valido: val_ent, intervalo: 3, descripcion: "una palabra por muestra; bit 0 a 1 pulsa la cuerda"}
+  salida:
+    - {nombre: y, datos: y, valido: val_sal, fifo: 16, credito: tic, signo: true}
+prueba:
+  # la BRAM no se borra con el reset: cada nota llena la cuerda (d muestras de ruido) antes de leerla
+  flujo:
+    - nombre: nota
+      programa: {PERIODO: 100, AMORT: 65000}
+      entradas: {tic: "[1] + [0] * 799"}
+      salidas: {y: "modelo.nota(100, 65000, 800)"}
+    - nombre: aguda
+      programa: {PERIODO: 23, AMORT: 60000}
+      entradas: {tic: "[1] + [0] * 599"}
+      salidas: {y: "modelo.nota(23, 60000, 600)"}

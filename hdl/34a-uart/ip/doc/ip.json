@@ -1,0 +1,441 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "34a-uart",
+ "nombre": "uart",
+ "titulo": "UART 8N1 con sobremuestreo",
+ "version": "1.0",
+ "id": "0x34A00100",
+ "vlnv": "libro-fpga:libro:uart_axi:1.0",
+ "nucleo": "uart",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {
+  "F_CLK": {
+   "valor": 100000000,
+   "expone": true,
+   "descripcion": "frecuencia del reloj en Hz"
+  },
+  "BAUD": {
+   "valor": 115200,
+   "expone": true,
+   "descripcion": "baudios"
+  },
+  "OS": {
+   "valor": 16,
+   "expone": false,
+   "descripcion": "ticks por bit"
+  },
+  "ACC": {
+   "valor": 16,
+   "expone": false,
+   "descripcion": "bits del acumulador de ticks"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "uart_axi",
+  "avalon": "uart_avalon",
+  "wb": "uart_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "s_axis_tx",
+    "tipo": "AXI4-Stream",
+    "modo": "esclavo",
+    "ancho": 8,
+    "descripcion": "datos que entran en uart.tx_dato (8 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "m_axis_rx",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 8,
+    "descripcion": "datos de uart.rx_dato (8 bits); FIFO de 16 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.RX o ESTADO.ERR o ESTADO.DESB = 1, si CTRL.IRQ_EN = 1"
+   },
+   {
+    "nombre": "txd",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "línea de transmisión (reposo a 1)"
+   },
+   {
+    "nombre": "rxd",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "línea de recepción (reposo a 1)"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "asi_tx",
+    "tipo": "Avalon-ST",
+    "modo": "esclavo",
+    "ancho": 8,
+    "descripcion": "datos que entran en uart.tx_dato (8 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "aso_rx",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 8,
+    "descripcion": "datos de uart.rx_dato (8 bits); FIFO de 16 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "ins_irq_irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.RX o ESTADO.ERR o ESTADO.DESB = 1, si CTRL.IRQ_EN = 1"
+   },
+   {
+    "nombre": "coe_txd",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "línea de transmisión (reposo a 1)"
+   },
+   {
+    "nombre": "coe_rxd",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "línea de recepción (reposo a 1)"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "sink_tx",
+    "tipo": "flujo LiteX",
+    "modo": "esclavo",
+    "ancho": 8,
+    "descripcion": "datos que entran en uart.tx_dato (8 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "source_rx",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 8,
+    "descripcion": "datos de uart.rx_dato (8 bits); FIFO de 16 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.RX o ESTADO.ERR o ESTADO.DESB = 1, si CTRL.IRQ_EN = 1"
+   },
+   {
+    "nombre": "txd",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "línea de transmisión (reposo a 1)"
+   },
+   {
+    "nombre": "rxd",
+    "tipo": "conduit",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "línea de recepción (reposo a 1)"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 34A, versión 1.0",
+   "reset": 882901248,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 882901248,
+     "descripcion": "Identificador: 34A, versión 1.0",
+     "reloj": null,
+     "liga": "882901248",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 4,
+   "descripcion": "Control",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "IRQ_EN",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 deja salir RX, ERR y DESB por irq",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 8,
+   "descripcion": "Estado; los w1c se borran escribiendo 1",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "RX",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Ha llegado un byte bueno",
+     "reloj": null,
+     "liga": "rx_val",
+     "expr": null
+    },
+    {
+     "nombre": "ERR",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Bit de parada a 0",
+     "reloj": null,
+     "liga": "rx_err",
+     "expr": null
+    },
+    {
+     "nombre": "DESB",
+     "lsb": 2,
+     "msb": 2,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Un byte recibido no cabía en el FIFO",
+     "reloj": null,
+     "liga": "@rx.desborde",
+     "expr": null
+    },
+    {
+     "nombre": "TX_LISTO",
+     "lsb": 3,
+     "msb": 3,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "El emisor acepta un byte",
+     "reloj": null,
+     "liga": "tx_listo",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "OCUP_RX",
+   "desp": 12,
+   "descripcion": "Bytes en el FIFO de recepción",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 4,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Bytes en el FIFO de recepción",
+     "reloj": null,
+     "liga": "@rx.ocupacion",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [
+  {
+   "nombre": "irq",
+   "fuente": [
+    "ESTADO.RX",
+    "ESTADO.ERR",
+    "ESTADO.DESB"
+   ],
+   "habilita": "CTRL.IRQ_EN",
+   "puerto": null
+  }
+ ],
+ "flujos": {
+  "entrada": [
+   {
+    "nombre": "tx",
+    "partes": [
+     "tx_dato"
+    ],
+    "valido": "tx_val",
+    "listo": "tx_listo",
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 8,
+    "ancho_e": "8",
+    "dw": 8,
+    "dw_e": "8",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null
+   }
+  ],
+  "salida": [
+   {
+    "nombre": "rx",
+    "partes": [
+     "rx_dato"
+    ],
+    "valido": "rx_val",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 8,
+    "ancho_e": "8",
+    "dw": 8,
+    "dw_e": "8",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": 16,
+    "credito": null,
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   }
+  ]
+ },
+ "conduits": [
+  {
+   "nombre": "txd",
+   "puerto": "txd",
+   "dir": "output",
+   "ancho": 1,
+   "descripcion": "línea de transmisión (reposo a 1)",
+   "reposo": null
+  },
+  {
+   "nombre": "rxd",
+   "puerto": "rxd",
+   "dir": "input",
+   "ancho": 1,
+   "descripcion": "línea de recepción (reposo a 1)",
+   "reposo": 1
+  }
+ ]
+}

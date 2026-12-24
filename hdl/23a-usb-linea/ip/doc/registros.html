@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- GENERADO por herramientas/ip.py desde ip.yaml: no editar a mano. -->
+<html lang="es"><head><meta charset="utf-8"><title>usb_linea: mapa de registros</title></head><body>
+<h1>usb_linea: mapa de registros</h1>
+<p>Línea USB de velocidad completa</p>
+<table border="1"><tr><th>Desp.</th><th>Registro</th><th>Campo</th><th>Bits</th><th>Acceso</th><th>Reset</th><th>Qué hace</th></tr>
+<tr><td>0x00</td><td>ID</td><td>VALOR</td><td>31:0</td><td>constante</td><td>0x23A00100</td><td>Identificador: 23A, versión 1.0</td></tr>
+<tr><td>0x04</td><td>CTRL</td><td>IRQ_EN</td><td>0</td><td>lectura y escritura</td><td>0x0</td><td>1 deja salir FIN y DESB por irq (ERR se mira con FIN)</td></tr>
+<tr><td>0x08</td><td>ESTADO</td><td>FIN</td><td>0</td><td>escribir 1 borra</td><td>0x0</td><td>Ha llegado un EOP: un paquete recibido</td></tr>
+<tr><td></td><td></td><td>ERR</td><td>1</td><td>escribir 1 borra</td><td>0x0</td><td>Relleno roto o EOP fuera de un byte</td></tr>
+<tr><td></td><td></td><td>DESB</td><td>2</td><td>escribir 1 borra</td><td>0x0</td><td>Un byte recibido no cabía en el FIFO</td></tr>
+<tr><td></td><td></td><td>ACTIVO</td><td>3</td><td>solo lectura</td><td>0x0</td><td>El receptor está dentro de un paquete</td></tr>
+<tr><td></td><td></td><td>OCUPACION</td><td>14:8</td><td>solo lectura</td><td>0x0</td><td>Bytes en el FIFO de recepción</td></tr>
+</table></body></html>

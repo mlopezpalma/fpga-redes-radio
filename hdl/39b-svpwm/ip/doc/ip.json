@@ -1,0 +1,476 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "39b-svpwm",
+ "nombre": "svpwm",
+ "titulo": "Modulación vectorial SVPWM trifásica",
+ "version": "1.0",
+ "id": "0x39B00100",
+ "vlnv": "libro-fpga:libro:svpwm_axi:1.0",
+ "nucleo": "svpwm",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {
+  "W": {
+   "valor": 16,
+   "expone": false,
+   "descripcion": "bits de valfa y vbeta"
+  },
+  "B": {
+   "valor": 11,
+   "expone": false,
+   "descripcion": "bits de la portadora (periodo de 2·2^B ciclos)"
+  },
+  "C3": {
+   "valor": 56756,
+   "expone": false,
+   "descripcion": "√3/2·2^16"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "svpwm_axi",
+  "avalon": "svpwm_avalon",
+  "wb": "svpwm_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "s_axis_v",
+    "tipo": "AXI4-Stream",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "datos que entran en svpwm.valfa+vbeta (32 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "m_axis_c",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 40,
+    "descripcion": "datos de svpwm.ca+cb+cc (36 bits); FIFO de 16 palabras y crédito sobre v",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.PICO = 1, si CTRL.IRQ_EN = 1"
+   },
+   {
+    "nombre": "pwm_a",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "rama a del puente"
+   },
+   {
+    "nombre": "pwm_b",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "rama b del puente"
+   },
+   {
+    "nombre": "pwm_c",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "rama c del puente"
+   },
+   {
+    "nombre": "portadora",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 11,
+    "descripcion": "contador triangular (para disparar el ADC o depurar)"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "asi_v",
+    "tipo": "Avalon-ST",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "datos que entran en svpwm.valfa+vbeta (32 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "aso_c",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 40,
+    "descripcion": "datos de svpwm.ca+cb+cc (36 bits); FIFO de 16 palabras y crédito sobre v",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "ins_irq_irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.PICO = 1, si CTRL.IRQ_EN = 1"
+   },
+   {
+    "nombre": "coe_pwm_a",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "rama a del puente"
+   },
+   {
+    "nombre": "coe_pwm_b",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "rama b del puente"
+   },
+   {
+    "nombre": "coe_pwm_c",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "rama c del puente"
+   },
+   {
+    "nombre": "coe_portadora",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 11,
+    "descripcion": "contador triangular (para disparar el ADC o depurar)"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "sink_v",
+    "tipo": "flujo LiteX",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "datos que entran en svpwm.valfa+vbeta (32 bits)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "source_c",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 40,
+    "descripcion": "datos de svpwm.ca+cb+cc (36 bits); FIFO de 16 palabras y crédito sobre v",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.PICO = 1, si CTRL.IRQ_EN = 1"
+   },
+   {
+    "nombre": "pwm_a",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "rama a del puente"
+   },
+   {
+    "nombre": "pwm_b",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "rama b del puente"
+   },
+   {
+    "nombre": "pwm_c",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "rama c del puente"
+   },
+   {
+    "nombre": "portadora",
+    "tipo": "conduit",
+    "modo": "salida",
+    "ancho": 11,
+    "descripcion": "contador triangular (para disparar el ADC o depurar)"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 39B, versión 1.0",
+   "reset": 967835904,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 967835904,
+     "descripcion": "Identificador: 39B, versión 1.0",
+     "reloj": null,
+     "liga": "967835904",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 4,
+   "descripcion": "Control",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "EN",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 modula; 0 tiene el núcleo en reset (las tres salidas a 0)",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    },
+    {
+     "nombre": "IRQ_EN",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 deja salir PICO por irq",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 8,
+   "descripcion": "Estado; los w1c se borran escribiendo 1",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "PICO",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "La portadora ha pasado por el centro del periodo",
+     "reloj": null,
+     "liga": "pico",
+     "expr": null
+    },
+    {
+     "nombre": "DESB",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Unas comparaciones no cabían en el FIFO",
+     "reloj": null,
+     "liga": "@c.desborde",
+     "expr": null
+    },
+    {
+     "nombre": "OCUPACION",
+     "lsb": 8,
+     "msb": 12,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Palabras en el FIFO de salida",
+     "reloj": null,
+     "liga": "@c.ocupacion",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": "CTRL.EN",
+ "interrupciones": [
+  {
+   "nombre": "irq",
+   "fuente": [
+    "ESTADO.PICO"
+   ],
+   "habilita": "CTRL.IRQ_EN",
+   "puerto": null
+  }
+ ],
+ "flujos": {
+  "entrada": [
+   {
+    "nombre": "v",
+    "partes": [
+     "valfa",
+     "vbeta"
+    ],
+    "valido": "val_ent",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 32,
+    "ancho_e": "32",
+    "dw": 32,
+    "dw_e": "32",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null
+   }
+  ],
+  "salida": [
+   {
+    "nombre": "c",
+    "partes": [
+     "ca",
+     "cb",
+     "cc"
+    ],
+    "valido": "val_sal",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 36,
+    "ancho_e": "36",
+    "dw": 40,
+    "dw_e": "40",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": 16,
+    "credito": "v",
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   }
+  ]
+ },
+ "conduits": [
+  {
+   "nombre": "pwm_a",
+   "puerto": "pwm_a",
+   "dir": "output",
+   "ancho": 1,
+   "descripcion": "rama a del puente",
+   "reposo": null
+  },
+  {
+   "nombre": "pwm_b",
+   "puerto": "pwm_b",
+   "dir": "output",
+   "ancho": 1,
+   "descripcion": "rama b del puente",
+   "reposo": null
+  },
+  {
+   "nombre": "pwm_c",
+   "puerto": "pwm_c",
+   "dir": "output",
+   "ancho": 1,
+   "descripcion": "rama c del puente",
+   "reposo": null
+  },
+  {
+   "nombre": "portadora",
+   "puerto": "portadora",
+   "dir": "output",
+   "ancho": 11,
+   "descripcion": "contador triangular (para disparar el ADC o depurar)",
+   "reposo": null
+  }
+ ]
+}

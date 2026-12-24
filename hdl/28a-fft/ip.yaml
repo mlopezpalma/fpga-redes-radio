@@ -1,0 +1,59 @@
+# 28a-fft como IP: FFT en flujo. Cada palabra de AXI4-Stream lleva una muestra compleja (re en los 16 bits bajos,
+# im en los altos); la salida lleva además el índice del bin en tuser y tlast en el último bin de cada trama.
+# El núcleo solo avanza con ent_val: el FIFO de salida es mayor que la latencia para que el crédito no lo bloquee.
+nombre: fft
+titulo: FFT radix-2 en flujo de 256 puntos
+descripcion: FFT radix-2 SDF de 256 puntos complejos de 16 bits, una muestra por ciclo, salida en orden natural
+version: "1.0"
+nucleo:
+  modulo: fft
+  ficheros: [rtl/fft.v]
+  datos: [rtl/w8.hex, rtl/w16.hex, rtl/w32.hex, rtl/w64.hex, rtl/w128.hex, rtl/w256.hex]
+  reloj: clk
+  reset: rst
+parametros:
+  N: {valor: 256, descripcion: "puntos (potencia de 2)"}
+  W: {valor: 16, descripcion: bits de cada componente con signo}
+  ESCALA: {valor: -1, descripcion: "bit s = 1: la etapa s divide entre 2 (−1: todas)"}
+  INVERSA: {valor: 0, expone: true, descripcion: "1: transformada inversa"}
+registros:
+  - {nombre: PUNTOS, acceso: const, valor: N, ancho: 16, descripcion: "Puntos de la transformada (N)"}
+  - nombre: ESTADO
+    descripcion: Estado del flujo de salida
+    campos:
+      - {nombre: OCUPACION, acceso: ro, puerto: "@y.ocupacion", descripcion: "Bins en el FIFO de salida"}
+flujos:
+  entrada:
+    - {nombre: x, datos: [ent_re, ent_im], valido: ent_val, descripcion: "muestras complejas; re en los bits bajos"}
+  salida:
+    - {nombre: y, datos: [sal_re, sal_im], valido: sal_val, usuario: sal_k, ultimo: "@cada N", fifo: 1024, credito: x, descripcion: "bins en orden natural; tuser = índice del bin, tlast en el último"}
+prueba:
+  flujo:
+    - nombre: tonos
+      entradas:
+        x: |
+          import math as m
+          v = -(-modelo.latencia(N) // N) + 1
+          tr = [[(round(9000 * m.cos(2 * m.pi * 5 * n / N)), round(9000 * m.sin(2 * m.pi * 5 * n / N))) for n in range(N)],
+                [(round(12000 * m.cos(2 * m.pi * 17.3 * n / N)), 0) for n in range(N)]] + [[(0, 0)] * N] * v
+          resultado = [(a & 0xFFFF) | (b & 0xFFFF) << 16 for t in tr for a, b in t]
+      salidas:
+        y: &fft |
+          import numpy as np
+          def c(w):
+              a, b = w & 0xFFFF, w >> 16
+              return a - (a >> 15 << 16), b - (b >> 15 << 16)
+          xs = [c(w) for w in x]
+          tr = [xs[i:i + N] for i in range(0, len(xs), N)]
+          sal = []
+          for X in modelo.flujo([([a for a, _ in t], [b for _, b in t]) for t in tr], N=N):
+              sal += [((int(a) & 0xFFFF) | (int(b) & 0xFFFF) << 16, k) for k, (a, b) in enumerate(zip(*X))]
+          resultado = sal[:len(x) - modelo.latencia(N)]
+    - nombre: ruido
+      entradas:
+        x: |
+          v = -(-modelo.latencia(N) // N) + 1
+          r = azar(4 * N, -16000, 16000, 28)
+          resultado = [(a & 0xFFFF) | (b & 0xFFFF) << 16 for a, b in zip(r[0::2], r[1::2])] + [0] * (v * N)
+      salidas:
+        y: *fft

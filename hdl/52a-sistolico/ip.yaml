@@ -1,0 +1,78 @@
+# 52a-sistolico como IP: en cada palabra AXI4-Stream entran una columna de A y una fila de B, con tuser = k = 0 y
+# tlast = k = K − 1; la matriz C de N × N sale entera en una palabra. herramientas/ip.py saca ip/.
+nombre: sistolico
+titulo: Array sistólico 4 × 4 de enteros de 8 bits
+descripcion: Array sistólico N × N estacionario en salidas para C = A·B; columnas, filas y C por AXI4-Stream
+version: "1.0"
+nucleo:
+  modulo: sistolico
+  ficheros: [rtl/sistolico.v]
+  reloj: clk
+  reset: rst
+parametros:
+  N: {valor: 4, descripcion: filas y columnas del array}
+  W: {valor: 8, descripcion: bits con signo de A y B}
+  ACC: {valor: 24, descripcion: bits con signo de cada elemento de C}
+registros:
+  - nombre: FORMA
+    descripcion: Forma del array
+    campos:
+      - {nombre: N, acceso: const, valor: N, ancho: 8, descripcion: "Filas y columnas (N)"}
+      - {nombre: W, acceso: const, valor: W, ancho: 8, descripcion: "Bits de A y B (W)"}
+      - {nombre: ACC, acceso: const, valor: ACC, ancho: 8, descripcion: "Bits de cada elemento de C (ACC)"}
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: IRQ_EN, acceso: rw, reset: 0, descripcion: "1 deja salir C y DESB por irq"}
+  - nombre: ESTADO
+    descripcion: Estado; los w1c se borran escribiendo 1
+    campos:
+      - {nombre: C, acceso: w1c, pone: sal_val, descripcion: "Ha salido una matriz C"}
+      - {nombre: DESB, acceso: w1c, pone: "@c.desborde", descripcion: "Una C no cabía en el FIFO de salida"}
+  - {nombre: OCUPACION, acceso: ro, puerto: "@c.ocupacion", descripcion: "Matrices en el FIFO de salida"}
+flujos:
+  entrada:
+    # tdata = {b_fila, a_col}: A[i][k] en los bits W·i y B[k][j] en los W·(N + j)
+    - {nombre: ab, datos: [a_col, b_fila], valido: ent_val, usuario: ent_pri, ultimo: ent_ult}
+  salida:
+    # tdata = c: C[i][j] en los bits ACC·(N·i + j)
+    - {nombre: c, datos: c, valido: sal_val, fifo: 4}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.C, ESTADO.DESB], habilita: CTRL.IRQ_EN}
+prueba:
+  flujo:
+    # productos seguidos con K de 8 a 16 (≥ 2N − 1: no hace falta hueco entre ellos); referencia modelo.producto()
+    - nombre: productos
+      entradas:
+        ab: |
+          r = random.Random(52)
+          resultado, pri, ult, ref = [], [], [], []
+          for _ in range(16):
+              K = r.randint(8, 16)
+              A = [[r.randint(-128, 127) for _ in range(K)] for _ in range(N)]
+              B = [[r.randint(-128, 127) for _ in range(N)] for _ in range(K)]
+              for k in range(K):
+                  resultado.append(modelo.empaqueta([A[i][k] for i in range(N)], W) | modelo.empaqueta(B[k], W) << (N * W))
+                  pri.append(int(k == 0))
+                  ult.append(int(k == K - 1))
+              ref.append(modelo.empaqueta([int(v) for v in modelo.producto(A, B).flatten()], ACC))
+        ab.usuario: pri
+        ab.ultimo: ult
+      salidas: {c: ref}
+    - nombre: extremos
+      entradas:
+        ab: |
+          resultado, pri, ult = [], [], []
+          for va, vb in ((-128, -128), (127, -128), (127, 127)):
+              for k in range(64):
+                  resultado.append(modelo.empaqueta([va] * N, W) | modelo.empaqueta([vb] * N, W) << (N * W))
+                  pri.append(int(k == 0))
+                  ult.append(int(k == 63))
+        ab.usuario: pri
+        ab.ultimo: ult
+      salidas:
+        c: "[modelo.empaqueta([va * vb * 64] * (N * N), ACC) for va, vb in ((-128, -128), (127, -128), (127, 127))]"
+  interrupcion:
+    - nombre: irq
+      provoca: {flujo: {ab: "[(0x0101010101010101, 1, 1)]"}}
+      ciclos: 200

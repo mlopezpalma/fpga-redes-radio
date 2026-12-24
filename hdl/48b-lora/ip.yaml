@@ -1,0 +1,47 @@
+# 48b-lora como IP: las muestras complejas entran por un flujo; cada 2^SF muestras sale un símbolo con el |X|²
+# de su pico (crédito 128:1). Los últimos símbolos salen cuando entran las muestras siguientes (la FFT no se vacía sola).
+nombre: lora_rx
+titulo: Demodulador LoRa SF7
+descripcion: "Demodulador LoRa con SF = 7: dechirp, FFT de 128 puntos (la de 28a) y máximo; un símbolo de 7 bits por bloque"
+version: "1.0"
+nucleo:
+  modulo: lora_rx
+  ficheros: [../28a-fft/rtl/fft.v, rtl/chirp.v, rtl/lora_rx.v]
+  datos: [rtl/chirp_sf7.hex, rtl/w8.hex, rtl/w16.hex, rtl/w32.hex, rtl/w64.hex, rtl/w128.hex]
+  reloj: clk
+  reset: rst
+parametros:
+  SF: {valor: 7, descripcion: factor de ensanchado}
+  TABLA: {valor: chirp_sf7.hex, descripcion: tabla del chirp base}
+registros:
+  - {nombre: SF, acceso: const, valor: SF, ancho: 8, descripcion: "Factor de ensanchado: 2^SF muestras por símbolo"}
+  - nombre: ESTADO
+    descripcion: Estado del flujo de salida
+    campos:
+      - {nombre: OCUPACION, acceso: ro, puerto: "@sim.ocupacion", descripcion: "Símbolos en el FIFO de salida"}
+      - {nombre: DESB, acceso: w1c, pone: "@sim.desborde", bits: "8", descripcion: "Un símbolo no cabía en el FIFO; escribir 1 borra"}
+flujos:
+  entrada:
+    - {nombre: x, datos: [ent_re, ent_im], valido: ent_val}
+  salida:
+    - {nombre: sim, datos: [sim, pico], valido: sim_val, fifo: 16, credito: x, relacion: "128:1"}
+prueba:
+  flujo:
+    - nombre: bordes
+      entradas:
+        x: |
+          c, q = modelo.chirp([0, 1, 64, 127, 5, 99])
+          resultado = [(int(a * 12000 // 32767) & 0xFFFF) | ((int(b * 12000 // 32767) & 0xFFFF) << 16) for a, b in zip(c, q)]
+          resultado += [0] * (3 * 128)
+      salidas: &s
+        sim: |
+          def s(v, b):
+              return v - (1 << b) if v >> (b - 1) else v
+          sims, picos = modelo.demodula([s(p & 0xFFFF, 16) for p in x], [s(p >> 16, 16) for p in x])
+          resultado = [a | (b << 7) for a, b in zip(sims, picos)][:len(x) // 128 - 3]
+    - nombre: ruido_menos_5_db
+      entradas:
+        x: |
+          xr, xi = modelo.con_ruido(azar(12, 0, 127, 48), -5, 48)
+          resultado = [(int(a) & 0xFFFF) | ((int(b) & 0xFFFF) << 16) for a, b in zip(xr, xi)] + [0] * (3 * 128)
+      salidas: *s

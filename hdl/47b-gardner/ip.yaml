@@ -1,0 +1,47 @@
+# 47b-gardner como IP: la entrada es un conduit (una muestra por ciclo, del ADC o del DDC a dos muestras por
+# símbolo, sin valid); los símbolos interpolados salen por un flujo; el error y el paso del lazo, por registros.
+nombre: gardner
+titulo: Recuperación de reloj de Gardner
+descripcion: Sincronización de símbolo con interpolador de Farrow parabólico, detector de Gardner y lazo PI; 2 muestras por símbolo
+version: "1.0"
+nucleo:
+  modulo: gardner
+  ficheros: [rtl/gardner.v]
+  reloj: clk
+  reset: rst
+parametros:
+  W: {valor: 12, descripcion: bits de la entrada}
+  F: {valor: 16, descripcion: bits de fracción del contador y del paso}
+  MU: {valor: 12, descripcion: "bits de μ"}
+  GP: {valor: 11, descripcion: "proporcional: e >>> GP"}
+  GI: {valor: 18, descripcion: "integral: (Σe) >>> GI"}
+registros:
+  - {nombre: ERR, acceso: ro, puerto: err, descripcion: "Salida del detector de Gardner del último símbolo, con signo"}
+  - {nombre: PASO, acceso: ro, puerto: paso, descripcion: "Fracción de símbolo por muestra (2^F = 1 símbolo)"}
+  - nombre: ESTADO
+    descripcion: Estado del flujo de salida
+    campos:
+      - {nombre: OCUPACION, acceso: ro, puerto: "@s.ocupacion", descripcion: "Símbolos en el FIFO de salida"}
+      - {nombre: DESB, acceso: w1c, pone: "@s.desborde", bits: "8", descripcion: "Un símbolo no cabía en el FIFO; escribir 1 borra"}
+flujos:
+  salida:
+    - {nombre: s, datos: sal, valido: sal_val, fifo: 64, signo: true}
+conduits:
+  - {nombre: ent, puerto: ent, descripcion: "muestra de entrada con signo, una por ciclo (dos por símbolo)"}
+prueba:
+  # la entrada no tiene valid: el núcleo corre desde el reset con ent en reposo (0) hasta que el banco empieza la
+  # lista, K ciclos después; el modelo empieza igual. Al acabar la lista vuelve el reposo: se comparan las primeras.
+  flujo:
+    - nombre: enganche_300ppm
+      conduits: {ent: "[v & 0xFFF for v in modelo.senal(4000, ppm=300, tau=0.3)[0]]"}
+      prefijo: true
+      salidas: &s
+        s: |
+          K = 3
+          x = [v - 4096 if v >> 11 else v for v in ent]
+          sal, val, _, _ = modelo.ejecuta([0] * K + x)
+          resultado = [int(a) for a, b in zip(sal, val) if b][:len(x) // 2 - 4]
+    - nombre: lento_con_ruido
+      conduits: {ent: "[v & 0xFFF for v in modelo.senal(4000, ppm=-800, tau=0.8, ruido=40, semilla=2)[0]]"}
+      prefijo: true
+      salidas: *s

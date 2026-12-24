@@ -1,0 +1,264 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "13a-axi-lite",
+ "nombre": "mac",
+ "titulo": "Multiplicador-acumulador AXI4-Lite",
+ "version": "1.0",
+ "id": "0x13A00100",
+ "vlnv": "libro-fpga:libro:mac_axi:1.0",
+ "nucleo": "axi_lite_mac",
+ "lenguaje": "verilog",
+ "ancho_direccion": 5,
+ "tamano": 32,
+ "parametros": {
+  "AW": {
+   "valor": 5,
+   "expone": false,
+   "descripcion": "bits de dirección (8 registros)"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": {
+  "bus": "axi4lite",
+  "variante": "axi",
+  "error": true,
+  "fuera_lee_cero": false
+ },
+ "hls": false,
+ "avalon": {
+  "espera": true,
+  "latencia": 0,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "mac_axi",
+  "avalon": "mac_avalon",
+  "wb": "mac_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 32 bytes, 5 bits de dirección; el bus nativo del núcleo"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 8 palabras, waitrequest; puente al bus axi4lite del núcleo"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 8 palabras; puente al bus axi4lite del núcleo"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 13A, versión 1.0",
+   "reset": 329253120,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 329253120,
+     "descripcion": "Identificador: 13A, versión 1.0",
+     "reloj": null,
+     "liga": "329253120",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 4,
+   "descripcion": "Órdenes; se lee 0",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "ACUMULA",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "pulso",
+     "reset": 0,
+     "descripcion": "1 suma A*B a ACC y cuenta en N",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    },
+    {
+     "nombre": "BORRA",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "pulso",
+     "reset": 0,
+     "descripcion": "1 borra ACC y N (gana a ACUMULA)",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "A",
+   "desp": 8,
+   "descripcion": "Operando A; el producto usa A[15:0] con signo",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "Operando A; el producto usa A[15:0] con signo",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "B",
+   "desp": 12,
+   "descripcion": "Operando B; el producto usa B[15:0] con signo",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "Operando B; el producto usa B[15:0] con signo",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "PROD",
+   "desp": 16,
+   "descripcion": "A[15:0]·B[15:0] con signo",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "A[15:0]·B[15:0] con signo",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ACC",
+   "desp": 20,
+   "descripcion": "Acumulador (da la vuelta)",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Acumulador (da la vuelta)",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "N",
+   "desp": 24,
+   "descripcion": "Productos acumulados desde el último borrado",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Productos acumulados desde el último borrado",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [],
+ "flujos": {
+  "entrada": [],
+  "salida": []
+ },
+ "conduits": []
+}

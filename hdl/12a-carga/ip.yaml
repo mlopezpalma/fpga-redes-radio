@@ -1,0 +1,48 @@
+# 12a-carga como IP: la carga de prueba que mide el consumo de una placa. Arranca por registro, avisa del fin por
+# interrupción y deja la firma en un registro; fin y firma salen también como conduits (LED y patillas de prueba).
+nombre: carga
+titulo: Carga de prueba con firma
+descripcion: K unidades con LFSR, sumador y cadena XOR que se paran tras CICLOS ciclos con una firma comprobable
+version: "1.0"
+nucleo:
+  modulo: carga
+  ficheros: [rtl/carga.v]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  K: {valor: 16, expone: true, descripcion: unidades}
+  W: {valor: 16, descripcion: bits de cada registro}
+  CICLOS: {valor: 65536, expone: true, descripcion: "ciclos hasta parar (0 = nunca)"}
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: EN, acceso: rw, reset: 0, descripcion: "1 arranca la carga; 0 la tiene en reset"}
+      - {nombre: IRQ_EN, acceso: rw, reset: 0, descripcion: "1 deja salir FIN por irq"}
+  - nombre: ESTADO
+    descripcion: Estado
+    campos:
+      - {nombre: FIN, acceso: w1c, pone: fin, descripcion: "La carga se ha parado con la firma final; escribir 1 borra"}
+      - {nombre: PARADA, acceso: ro, puerto: fin, descripcion: "1 mientras la carga está parada"}
+  - {nombre: FIRMA, acceso: ro, puerto: firma, descripcion: "Salida de la cadena XOR (la firma final al parar)"}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: fin, puerto: fin, descripcion: "1 = parada (un LED)"}
+  - {nombre: firma, puerto: firma, descripcion: "firma, a patillas de prueba"}
+prueba:
+  parametros: {K: 4, CICLOS: 300}    # los del banco del núcleo
+  conduit:
+    - nombre: hasta_parar
+      arranque: CTRL.EN
+      ciclos: 320
+      salidas: |
+        m = modelo.Carga(K, W, 0xB400, CICLOS)
+        s = [m.paso() for _ in range(ciclos)]
+        resultado = {"firma": [v[0] for v in s], "fin": [v[1] for v in s]}
+  interrupcion:
+    - nombre: irq
+      provoca: {registros: {CTRL.EN: 1}}
+      ciclos: 400
+      para: {CTRL.EN: 0}

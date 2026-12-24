@@ -1,0 +1,371 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "50a-adsb",
+ "nombre": "adsb",
+ "titulo": "Receptor Mode S / ADS-B",
+ "version": "1.0",
+ "id": "0x50A00100",
+ "vlnv": "libro-fpga:libro:adsb_axi:1.0",
+ "nucleo": "adsb_rx",
+ "lenguaje": "verilog",
+ "ancho_direccion": 5,
+ "tamano": 32,
+ "parametros": {
+  "W": {
+   "valor": 12,
+   "expone": false,
+   "descripcion": "bits con signo de I y Q"
+  },
+  "K": {
+   "valor": 4,
+   "expone": false,
+   "descripcion": "razón pulsos/silencio del preámbulo (potencia de 2)"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "adsb_axi",
+  "avalon": "adsb_avalon",
+  "wb": "adsb_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 32 bytes, 5 bits de dirección"
+   },
+   {
+    "nombre": "s_axis_iq",
+    "tipo": "AXI4-Stream",
+    "modo": "esclavo",
+    "ancho": 24,
+    "descripcion": "datos que entran en adsb_rx.i_in+q_in (24 bits); el núcleo no frena: tready siempre a 1",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "m_axis_msg",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 144,
+    "descripcion": "datos de adsb_rx.msg+sindrome+largo (137 bits); FIFO de 8 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.MSG o ESTADO.DESB = 1, si CTRL.IRQ_EN = 1"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 8 palabras, readLatency 1"
+   },
+   {
+    "nombre": "asi_iq",
+    "tipo": "Avalon-ST",
+    "modo": "esclavo",
+    "ancho": 24,
+    "descripcion": "datos que entran en adsb_rx.i_in+q_in (24 bits); el núcleo no frena: tready siempre a 1",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "aso_msg",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 144,
+    "descripcion": "datos de adsb_rx.msg+sindrome+largo (137 bits); FIFO de 8 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "ins_irq_irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.MSG o ESTADO.DESB = 1, si CTRL.IRQ_EN = 1"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 8 palabras"
+   },
+   {
+    "nombre": "sink_iq",
+    "tipo": "flujo LiteX",
+    "modo": "esclavo",
+    "ancho": 24,
+    "descripcion": "datos que entran en adsb_rx.i_in+q_in (24 bits); el núcleo no frena: tready siempre a 1",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "source_msg",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 144,
+    "descripcion": "datos de adsb_rx.msg+sindrome+largo (137 bits); FIFO de 8 palabras",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "irq",
+    "tipo": "interrupción",
+    "modo": "salida",
+    "ancho": 1,
+    "descripcion": "nivel alto mientras ESTADO.MSG o ESTADO.DESB = 1, si CTRL.IRQ_EN = 1"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 50A, versión 1.0",
+   "reset": 1352663296,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 1352663296,
+     "descripcion": "Identificador: 50A, versión 1.0",
+     "reloj": null,
+     "liga": "1352663296",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "UMBRAL",
+   "desp": 4,
+   "descripcion": "Suma mínima de los cuatro pulsos del preámbulo",
+   "reset": 120,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 13,
+     "acceso": "rw",
+     "reset": 120,
+     "descripcion": "Suma mínima de los cuatro pulsos del preámbulo",
+     "reloj": null,
+     "liga": "umbral",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 8,
+   "descripcion": "Control",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "IRQ_EN",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "1 deja salir MSG y DESB por irq",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 12,
+   "descripcion": "Estado; los w1c se borran escribiendo 1",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "MSG",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Ha llegado un mensaje",
+     "reloj": null,
+     "liga": "msg_val",
+     "expr": null
+    },
+    {
+     "nombre": "DESB",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "w1c",
+     "reset": 0,
+     "descripcion": "Un mensaje no cabía en el FIFO de salida",
+     "reloj": null,
+     "liga": "@msg.desborde",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "OCUPACION",
+   "desp": 16,
+   "descripcion": "Mensajes en el FIFO de salida",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 3,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Mensajes en el FIFO de salida",
+     "reloj": null,
+     "liga": "@msg.ocupacion",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [
+  {
+   "nombre": "irq",
+   "fuente": [
+    "ESTADO.MSG",
+    "ESTADO.DESB"
+   ],
+   "habilita": "CTRL.IRQ_EN",
+   "puerto": null
+  }
+ ],
+ "flujos": {
+  "entrada": [
+   {
+    "nombre": "iq",
+    "partes": [
+     "i_in",
+     "q_in"
+    ],
+    "valido": "val_in",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 24,
+    "ancho_e": "24",
+    "dw": 24,
+    "dw_e": "24",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null
+   }
+  ],
+  "salida": [
+   {
+    "nombre": "msg",
+    "partes": [
+     "msg",
+     "sindrome",
+     "largo"
+    ],
+    "valido": "msg_val",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 137,
+    "ancho_e": "137",
+    "dw": 144,
+    "dw_e": "144",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": 8,
+    "credito": null,
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   }
+  ]
+ },
+ "conduits": []
+}

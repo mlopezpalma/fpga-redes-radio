@@ -2,7 +2,40 @@
  {
   "capitulo": 16,
   "id": "16a-correlador",
+  "tipo": "nucleo",
   "prompt": "Escribe en Verilog-2005 sintetizable el módulo correlador #(LN=6, B=8, W=2*B+LN) con los puertos de hdl/16a-correlador/rtl/correlador.v: clk, rst (síncrono, activo a 1), val, x con signo de B bits, y con signo de W bits y listo. Calcula por bloques de N=2^LN muestras válidas y = Σ c[k]·x[k], con c[k] en una ROM de N palabras de B bits con signo cargada con $readmemh(\"coef.hex\") y leída de forma síncrona. Tres etapas registradas: (1) índice k, lectura de c[k] y registro de x; (2) producto registrado; (3) acumulador que reinicia con el primer producto de cada bloque. Los ciclos sin val no cuentan. listo vale 1 un ciclo, con la suma completa en y, en el tercer flanco tras la última muestra del bloque. Debe pasar tb/test_correlador.py, que compara cada suma y el ciclo de listo con modelo.py (adjuntos).",
   "banco": "hdl/16a-correlador"
+ },
+ {
+  "capitulo": 16,
+  "id": "16a-correlador-ip",
+  "tipo": "ip",
+  "prompt": "Escribe el ip.yaml de hdl/16a-correlador para herramientas/ip.py (el formato está en su cabecera, adjunta). Núcleo correlador #(LN=6, B=8, W=22) en rtl/correlador.v, que lee rtl/coef.hex: clk, rst síncrono alto, val y x[7:0] con signo (una muestra por ciclo, sin contrapresión) y, por cada bloque de 64 muestras, y[21:0] con signo y un pulso listo tres ciclos después de la última. La IP: flujo de entrada x; flujo de salida y con FIFO (el núcleo no frena); CTRL.EN (rw, reset 1, el núcleo en reset con 0) y CTRL.IRQ_EN; MUESTRAS constante 2^LN; ESTADO con BLOQUE (w1c, lo pone listo), DESB (w1c, desborde del FIFO) y la ocupación del FIFO; irq = IRQ_EN y (BLOQUE o DESB). Pruebas contra modelo.bloques(x): el patrón tres veces, los extremos, el ruido modelo.lfsr8 y 40 bloques al azar; y la interrupción. Lo juzga herramientas/ip.py --banco sobre lo generado: registros, flujos contra modelo.py e interrupción por AXI, Avalon y Wishbone.",
+  "banco": "hdl/16a-correlador",
+  "juez": "ip"
+ },
+ {
+  "capitulo": 16,
+  "id": "16a-correlador-integracion",
+  "tipo": "integracion",
+  "prompt": "Escribe en C99 un driver bare-metal para la IP correlador_axi usando solo la cabecera generada correlador.h (adjunta: CORRELADOR_*_OFS, _MSK, _POS y las funciones de acceso). Funciones: int corr_inicia(uintptr_t base), que comprueba el ID, pone EN a 0 y a 1 para empezar un bloque de cero, borra BLOQUE y DESB y habilita la interrupción; int corr_atiende(uintptr_t base), para la rutina de pl_ps_irq0, que devuelve 1 si ha terminado un bloque, −1 si hubo desborde y 0 si no era suya, y borra solo lo que ha visto. Sin direcciones escritas a mano: la base llega como argumento. Lo juzga gcc -std=c99 -Wall -Werror -c contra la cabecera generada (adjunta).",
+  "banco": "hdl/16a-correlador",
+  "juez": "gcc"
+ },
+ {
+  "capitulo": 16,
+  "id": "16-e8-correlador-umbral",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 sintetizable correlador_umbral #(LN=6, B=8, W=2*B+LN, UMBRAL=259416): el correlador de 16a (clk, rst síncrono, val, x[B-1:0] con signo; por bloques de 2^LN muestras válidas, y = Σ c[k]·x[k] con c en una ROM síncrona leída de coef.hex; listo un ciclo en el tercer flanco tras la última muestra) con una salida det = 1 si la suma del bloque supera UMBRAL, registrada en el mismo flanco que listo y mantenida hasta el bloque siguiente. Debe pasar tb/test_umbral.py (patrón, ruido del LFSR y bloques al azar con huecos) contra modelo.py (adjuntos).",
+  "banco": "soluciones/16-e8-correlador-umbral",
+  "juez": "banco"
+ },
+ {
+  "capitulo": 16,
+  "id": "16-e9-correlador-binario",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 sintetizable correlador_binario #(LN=6, B=8, W=B+LN+1): el correlador de 16a (clk, rst síncrono, val, x[B-1:0] con signo; listo un ciclo en el tercer flanco tras la última muestra del bloque de 2^LN) sin multiplicador: cada coeficiente es el signo del chirp de modelo.py, así que cada producto es x o −x. y de W bits con signo. Debe pasar tb/test_binario.py (los extremos, con −128 y todos los signos, y bloques al azar) contra modelo.py (adjuntos).",
+  "banco": "soluciones/16-e9-correlador-binario",
+  "juez": "banco"
  }
 ]

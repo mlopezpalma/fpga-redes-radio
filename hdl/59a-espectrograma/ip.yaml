@@ -1,0 +1,47 @@
+# 59a-espectrograma como IP: muestras de audio por AXI4-Stream, 16 bandas mel por trama al otro lado,
+# con tuser en la primera banda. De aquí, herramientas/ip.py saca ip/ (no se edita a mano).
+nombre: espectrograma
+titulo: Espectrograma mel logarítmico
+descripcion: Ventana de Hann, FFT de 256 puntos, potencia, 16 bandas mel y log2 de Mitchell, en flujo
+version: "1.0"
+nucleo:
+  modulo: espectrograma
+  ficheros: [../28a-fft/rtl/fft.v, rtl/espectrograma.v]
+  datos: [rtl/hann.hex, rtl/bandas.hex, rtl/w8.hex, rtl/w16.hex, rtl/w32.hex, rtl/w64.hex, rtl/w128.hex, rtl/w256.hex]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: EN, acceso: rw, reset: 0, descripcion: "1 procesa; 0 tiene el núcleo en reset (la trama empieza al ponerlo a 1)"}
+      - {nombre: IRQ_EN, acceso: rw, reset: 0, descripcion: "1 deja salir TRAMA y DESB por irq"}
+  - nombre: ESTADO
+    descripcion: Estado; los w1c se borran escribiendo 1
+    campos:
+      - {nombre: TRAMA, acceso: w1c, pone: sal_ini, descripcion: "Ha salido la primera banda de una trama"}
+      - {nombre: DESB, acceso: w1c, pone: "@l.desborde", descripcion: "Una banda no cabía en el FIFO de salida"}
+  - {nombre: OCUPACION, acceso: ro, puerto: "@l.ocupacion", descripcion: "Bandas en el FIFO de salida"}
+flujos:
+  entrada:
+    - {nombre: x, datos: ent_x, valido: ent_val, signo: true}
+  salida:
+    - {nombre: l, datos: sal_l, valido: sal_val, usuario: sal_ini, fifo: 32}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.TRAMA, ESTADO.DESB], habilita: CTRL.IRQ_EN}
+prueba:
+  flujo:
+    # como el banco del núcleo: tras las muestras, tres tramas de ceros vacían la FFT; salen todas menos las dos últimas
+    - nombre: tonos
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[round(12000 * math.sin(2 * math.pi * f * n / modelo.FS)) for f in (300, 1500, 5000) for n in range(2 * modelo.N)] + [0] * (3 * modelo.N)"}
+      salidas: {l: "[int(v) for v in modelo.espectrograma(x)[:len(x) // modelo.N - 2].flatten()]"}
+    - nombre: extremos
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[0] * modelo.N + [32767 if k % 2 else -32768 for k in range(modelo.N)] + [32767] * modelo.N + [0] * (3 * modelo.N)"}
+      salidas: {l: "[int(v) for v in modelo.espectrograma(x)[:len(x) // modelo.N - 2].flatten()]"}
+  interrupcion:
+    - nombre: irq
+      provoca: {registros: {CTRL.EN: 1}, flujo: {x: "azar(3 * 256, -3000, 3000, 59)"}}
+      ciclos: 4000

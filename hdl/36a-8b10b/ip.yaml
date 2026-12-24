@@ -1,0 +1,47 @@
+# 36a-8b10b como IP: codificador y decodificador 8b/10b, cada uno con su flujo de entrada y de salida.
+# tuser lleva la marca K (entrada del codificador), la disparidad (salida) y los errores (salida del decodificador).
+# Los errores también se acumulan en ESTADO, con interrupción.
+nombre: c8b10b
+titulo: Codificador y decodificador 8b/10b
+descripcion: Codificador 8b/10b con disparidad corriente y decodificador por tabla con errores de código y de disparidad
+version: "1.0"
+nucleo:
+  modulo: c8b10b
+  ficheros: [rtl/c8b10b.v]
+  datos: [rtl/dec_tabla.hex]
+  reloj: clk
+  reset: rst
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: IRQ_EN, acceso: rw, reset: 0, descripcion: "1 deja salir ERR_COD y ERR_DISP por irq"}
+  - nombre: ESTADO
+    descripcion: Errores del decodificador (escribir 1 borra) y ocupación de los FIFO
+    campos:
+      - {nombre: ERR_COD, acceso: w1c, pone: err_cod, bits: "16", descripcion: "Ha llegado un símbolo que no es de la norma"}
+      - {nombre: ERR_DISP, acceso: w1c, pone: err_disp, bits: "17", descripcion: "Ha llegado un símbolo válido en la disparidad equivocada"}
+      - {nombre: OCUP_COD, acceso: ro, puerto: "@cod.ocupacion", descripcion: "Símbolos en el FIFO del codificador"}
+      - {nombre: OCUP_DEC, acceso: ro, puerto: "@dec.ocupacion", bits: "12:8", descripcion: "Bytes en el FIFO del decodificador"}
+flujos:
+  entrada:
+    - {nombre: cod_ent, datos: ent_dato, valido: ent_val, usuario: ent_k, descripcion: "bytes que se codifican; tuser = 1 en un carácter K"}
+    - {nombre: dec_ent, datos: dec_ent, valido: dec_ent_val, descripcion: "símbolos de 10 bits alineados que se decodifican"}
+  salida:
+    - {nombre: cod, datos: cod, valido: cod_val, usuario: cod_rd, fifo: 16, credito: cod_ent, descripcion: "símbolos de 10 bits; tuser = disparidad tras el símbolo"}
+    - {nombre: dec, datos: [dec_dato, dec_k], valido: dec_val, usuario: [err_cod, err_disp], fifo: 16, credito: dec_ent, descripcion: "byte y marca K (bit 8); tuser = errores de código y de disparidad"}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.ERR_COD, ESTADO.ERR_DISP], habilita: CTRL.IRQ_EN}
+prueba:
+  flujo:
+    - nombre: codifica
+      entradas: {cod_ent: "[(b, 0) for b in azar(600, 0, 255, 36)] + [(0xBC, 1), (0x3C, 1), (0xFC, 1), (0xF7, 1)] * 5"}
+      salidas: {cod: "[(s, rd) for s, rd in modelo.codifica_flujo([(b, 0) for b in azar(600, 0, 255, 36)] + [(0xBC, 1), (0x3C, 1), (0xFC, 1), (0xF7, 1)] * 5)]"}
+    - nombre: decodifica
+      entradas: {dec_ent: "[s for s, _ in modelo.codifica_flujo([(b, 0) for b in azar(600, 0, 255, 37)] + [(0xBC, 1)] * 4)] + [0x000, 0x3FF] + azar(200, 0, 1023, 38)"}
+      salidas: {dec: "[(b | k << 8, ec | ed << 1) for b, k, ec, ed in modelo.decodifica_flujo(dec_ent)]"}
+  interrupcion:
+    - nombre: irq
+      provoca: {flujo: {dec_ent: "[0x000] + [s for s, _ in modelo.codifica_flujo([(0x55, 0)] * 8)]"}}
+      ciclos: 300
+      espera: 100

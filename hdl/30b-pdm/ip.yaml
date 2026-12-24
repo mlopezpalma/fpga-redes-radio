@@ -1,0 +1,43 @@
+# 30b-pdm como IP: micrófono PDM. pdm_clk y pdm_dat son conduits; las muestras PCM salen por AXI4-Stream con su FIFO.
+# El micrófono no se puede frenar: si nadie lee el flujo, el FIFO se llena y DESB lo dice.
+nombre: pdm_pcm
+titulo: Micrófono PDM a PCM
+descripcion: Reloj del micrófono PDM y CIC de 4 etapas con diezmado por 64 hasta muestras PCM de 16 bits
+version: "1.0"
+nucleo:
+  modulo: pdm_pcm
+  ficheros: [rtl/pdm_pcm.v, ../29a-cic/rtl/cic_dec.v]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  DIVP: {valor: 4, expone: true, descripcion: "ciclos de clk por medio pdm_clk"}
+  R: {valor: 64, descripcion: "diezmado: f_pcm = f_pdm / R"}
+  N: {valor: 4, descripcion: etapas del CIC}
+  WOUT: {valor: 16, descripcion: bits de la salida PCM}
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: EN, acceso: rw, reset: 0, descripcion: "1 da reloj al micrófono y convierte"}
+      - {nombre: IRQ_EN, acceso: rw, reset: 0, descripcion: "1 deja salir DESB por irq"}
+  - nombre: ESTADO
+    descripcion: Estado; escribir 1 borra
+    campos:
+      - {nombre: DESB, acceso: w1c, pone: "@y.desborde", descripcion: "Una muestra no cabía en el FIFO"}
+      - {nombre: OCUPACION, acceso: ro, puerto: "@y.ocupacion", bits: "12:8", descripcion: "Muestras en el FIFO"}
+  - {nombre: DIEZMADO, acceso: const, valor: R, ancho: 8, descripcion: "Diezmado R del CIC"}
+flujos:
+  salida:
+    - {nombre: y, datos: y, valido: y_val, fifo: 16, signo: true}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.DESB], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pdm_clk, puerto: pdm_clk, descripcion: "reloj del micrófono"}
+  - {nombre: pdm_dat, puerto: pdm_dat, descripcion: "bits del micrófono", reposo: 1}
+prueba:
+  conduit:
+    - nombre: reloj_pdm
+      arranque: CTRL.EN
+      ciclos: 64
+      salidas: "{'pdm_clk': [((k + 1) // DIVP) % 2 for k in range(ciclos)]}"

@@ -1,0 +1,38 @@
+# 42a-mezclador-iq como IP: la muestra real del ADC entra como conduit y la pareja (I, Q) sale como conduits, una
+# por ciclo (sin valid: va entre el ADC y los filtros de diezmado); la sintonía del oscilador local, por registro.
+nombre: mezclador_iq
+titulo: Mezclador IQ con oscilador local
+descripcion: Mezclador de cuadratura con el NCO de 43a; entrada real de 12 bits, I y Q de 13 bits
+version: "1.0"
+nucleo:
+  modulo: mezclador_iq
+  ficheros: [../43a-nco/rtl/nco.v, rtl/mezclador_iq.v]
+  datos: [rtl/tabla_cuarto.hex]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  W: {valor: 12, descripcion: bits de la muestra del ADC}
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: EN, acceso: rw, reset: 0, descripcion: "1 mezcla; 0 tiene el núcleo en reset (oscilador en fase cero)"}
+  - {nombre: FCW, acceso: rw, puerto: fcw, reset: 0, descripcion: "Palabra de sintonía del oscilador local: f = FCW·f_s/2^32"}
+conduits:
+  - {nombre: x, puerto: x, descripcion: "muestra real del ADC con signo, una por ciclo", reposo: 1500}
+  - {nombre: i, puerto: i, descripcion: "fase, con signo"}
+  - {nombre: q, puerto: q, descripcion: "cuadratura, con signo"}
+prueba:
+  # el banco solo da a x su reposo: una continua de 1500 LSB, que el mezclador convierte en un fasor que gira a
+  # −FCW; ciclo a ciclo contra modelo.mezcla, con las muestras de fase cero de la cadena al principio
+  conduit:
+    - nombre: continua
+      programa: {FCW: 0x01234567}
+      arranque: CTRL.EN
+      ciclos: 1000
+      salidas: |
+        K = 5
+        i0, q0 = modelo.mezcla([1500], 0)
+        i, q = modelo.mezcla([1500] * ciclos, 0x01234567)
+        resultado = {'i': [v & 0x1FFF for v in (i0 * K + i)[:ciclos]], 'q': [v & 0x1FFF for v in (q0 * K + q)[:ciclos]]}

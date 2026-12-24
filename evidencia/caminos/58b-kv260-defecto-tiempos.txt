@@ -1,0 +1,1052 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2024.2 (lin64) Build 5239630 Fri Nov 08 22:34:34 MST 2024
+| Date              : Thu Dec 24 11:21:43 2026
+| Host              : manuel-All-Series running 64-bit Ubuntu 22.04.5 LTS
+| Command           : report_timing_summary -file /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/58b-kv260/tiempos.txt
+| Design            : kv260_dpu_wrapper
+| Device            : xck26-sfvc784
+| Speed File        : -2LV  PRODUCTION 1.30 05-15-2022
+| Design State      : Routed
+| Temperature Grade : C
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+  Inter-SLR Compensation                     :  Conservative
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+Rule       Severity          Description                                                                                            Violations  
+---------  ----------------  -----------------------------------------------------------------------------------------------------  ----------  
+TIMING-54  Critical Warning  Scoped false path, clock group or max delay datapath only constraint between clocks                    2           
+TIMING-9   Warning           Unknown CDC Logic                                                                                      1           
+TIMING-46  Warning           Multicycle path with tied CE pins                                                                      1           
+TIMING-47  Warning           False path, asynchronous clock group or max delay datapath only constraint between synchronous clocks  2           
+ULMTCS-1   Warning           Control Sets use limits recommend reduction                                                            1           
+CLKC-40    Advisory          Substitute PLLE4 for MMCME4 check                                                                      1           
+CLKC-56    Advisory          MMCME4 with global clock driver has no LOC                                                             1           
+
+Note: This report is based on the most recent report_methodology run and may not be up-to-date. Run report_methodology on the current design for the latest report.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (0)
+6. checking no_output_delay (0)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (0)
+------------------------------
+ There are 0 input ports with no input delay specified.
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (0)
+-------------------------------
+ There are 0 ports with no output delay specified.
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+     -0.094      -35.005                   1004               359818        0.010        0.000                      0               359818        0.071        0.000                       0                121416  
+
+
+Timing constraints are not met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock                          Waveform(ns)         Period(ns)      Frequency(MHz)
+-----                          ------------         ----------      --------------
+clk_pl_0                       {0.000 5.000}        10.000          100.000         
+  clk_dpu_kv260_dpu_relojes_0  {0.000 1.667}        3.333           300.000         
+  clk_dsp_kv260_dpu_relojes_0  {0.000 0.833}        1.667           600.000         
+clk_pl_1                       {0.000 5.000}        10.000          100.000         
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock                              WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----                              -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+clk_pl_0                             5.386        0.000                      0                 7463        0.012        0.000                      0                 7463        2.000        0.000                       0                  2865  
+  clk_dpu_kv260_dpu_relojes_0       -0.094      -30.147                    667               196294        0.010        0.000                      0               196294        0.167        0.000                       0                 79212  
+  clk_dsp_kv260_dpu_relojes_0       -0.038       -4.858                    337               150684        0.010        0.000                      0               150684        0.071        0.000                       0                 39339  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock                   To Clock                         WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------                   --------                         -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+clk_dsp_kv260_dpu_relojes_0  clk_dpu_kv260_dpu_relojes_0        0.019        0.000                      0                 4992        0.068        0.000                      0                 4992  
+clk_dpu_kv260_dpu_relojes_0  clk_dsp_kv260_dpu_relojes_0        0.164        0.000                      0                 3074        0.067        0.000                      0                 3074  
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    ----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clk_pl_0
+  To Clock:  clk_pl_0
+
+Setup :            0  Failing Endpoints,  Worst Slack        5.386ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.012ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack        2.000ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             5.386ns  (required time - arrival time)
+  Source:                 <hidden>
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            <hidden>
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (clk_pl_0 rise@10.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        4.196ns  (logic 0.544ns (12.964%)  route 3.652ns (87.036%))
+  Logic Levels:           3  (LUT2=1 LUT6=2)
+  Clock Path Skew:        -0.178ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    2.099ns = ( 12.099 - 10.000 ) 
+    Source Clock Delay      (SCD):    2.394ns
+    Clock Pessimism Removal (CPR):    0.117ns
+  Clock Uncertainty:      0.160ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.312ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      2.127ns (routing 0.768ns, distribution 1.359ns)
+  Clock Net Delay (Destination): 1.883ns (routing 0.702ns, distribution 1.181ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  kv260_dpu_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    kv260_dpu_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  kv260_dpu_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y2 (CLOCK_ROOT)    net (fo=2865, routed)        2.127     2.394    <hidden>
+    SLICE_X2Y213         FDRE                                         r  <hidden>
+  -------------------------------------------------------------------    -------------------
+    SLICE_X2Y213         FDRE (Prop_CFF_SLICEM_C_Q)
+                                                      0.116     2.510 f  <hidden>
+                         net (fo=37, routed)          1.516     4.026    <hidden>
+    SLICE_X4Y138         LUT2 (Prop_A5LUT_SLICEM_I0_O)
+                                                      0.194     4.220 f  <hidden>
+                         net (fo=24, routed)          0.216     4.436    <hidden>
+    SLICE_X3Y137         LUT6 (Prop_H6LUT_SLICEL_I3_O)
+                                                      0.153     4.589 f  <hidden>
+                         net (fo=8, routed)           0.269     4.858    <hidden>
+    SLICE_X3Y138         LUT6 (Prop_F6LUT_SLICEL_I5_O)
+                                                      0.081     4.939 r  <hidden>
+                         net (fo=28, routed)          1.651     6.590    <hidden>
+    SLICE_X2Y110         FDRE                                         r  <hidden>
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                     10.000    10.000 r  
+    PS8_X0Y0             PS8                          0.000    10.000 r  kv260_dpu_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181    10.181    kv260_dpu_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035    10.216 r  kv260_dpu_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y2 (CLOCK_ROOT)    net (fo=2865, routed)        1.883    12.099    <hidden>
+    SLICE_X2Y110         FDRE                                         r  <hidden>
+                         clock pessimism              0.117    12.216    
+                         clock uncertainty           -0.160    12.056    
+    SLICE_X2Y110         FDRE (Setup_DFF_SLICEM_C_CE)
+                                                     -0.080    11.976    <hidden>
+  -------------------------------------------------------------------
+                         required time                         11.976    
+                         arrival time                          -6.590    
+  -------------------------------------------------------------------
+                         slack                                  5.386    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.012ns  (arrival time - required time)
+  Source:                 <hidden>
+                            (rising edge-triggered cell FDRE clocked by clk_pl_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            <hidden>
+                            (rising edge-triggered cell SRLC32E clocked by clk_pl_0  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             clk_pl_0
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (clk_pl_0 rise@0.000ns - clk_pl_0 rise@0.000ns)
+  Data Path Delay:        0.231ns  (logic 0.111ns (48.052%)  route 0.120ns (51.948%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.115ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.429ns
+    Source Clock Delay      (SCD):    2.143ns
+    Clock Pessimism Removal (CPR):    0.171ns
+  Clock Net Delay (Source):      1.927ns (routing 0.702ns, distribution 1.225ns)
+  Clock Net Delay (Destination): 2.162ns (routing 0.768ns, distribution 1.394ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  kv260_dpu_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     0.181    kv260_dpu_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     0.216 r  kv260_dpu_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y2 (CLOCK_ROOT)    net (fo=2865, routed)        1.927     2.143    <hidden>
+    SLICE_X2Y194         FDRE                                         r  <hidden>
+  -------------------------------------------------------------------    -------------------
+    SLICE_X2Y194         FDRE (Prop_FFF_SLICEM_C_Q)
+                                                      0.111     2.254 r  <hidden>
+                         net (fo=1, routed)           0.120     2.374    <hidden>
+    SLICE_X1Y195         SRLC32E                                      r  <hidden>
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_pl_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  kv260_dpu_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    kv260_dpu_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  kv260_dpu_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+    X0Y2 (CLOCK_ROOT)    net (fo=2865, routed)        2.162     2.429    <hidden>
+    SLICE_X1Y195         SRLC32E                                      r  <hidden>
+                         clock pessimism             -0.171     2.258    
+    SLICE_X1Y195         SRLC32E (Hold_H6LUT_SLICEM_CLK_D)
+                                                      0.104     2.362    <hidden>
+  -------------------------------------------------------------------
+                         required time                         -2.362    
+                         arrival time                           2.374    
+  -------------------------------------------------------------------
+                         slack                                  0.012    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         clk_pl_0
+Waveform(ns):       { 0.000 5.000 }
+Period(ns):         10.000
+Sources:            { kv260_dpu_i/ps/inst/PS8_i/PLCLK[0] }
+
+Check Type        Corner  Lib Pin            Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location   Pin
+Min Period        n/a     PS8/MAXIGP2ACLK    n/a            3.000         10.000      7.000      PS8_X0Y0   kv260_dpu_i/ps/inst/PS8_i/MAXIGP2ACLK
+Max Period        n/a     MMCME4_ADV/CLKIN1  n/a            100.000       10.000      90.000     MMCM_X0Y1  kv260_dpu_i/relojes/inst/mmcme4_adv_inst/CLKIN1
+Low Pulse Width   Slow    MMCME4_ADV/CLKIN1  n/a            3.000         5.000       2.000      MMCM_X0Y1  kv260_dpu_i/relojes/inst/mmcme4_adv_inst/CLKIN1
+High Pulse Width  Slow    MMCME4_ADV/CLKIN1  n/a            3.000         5.000       2.000      MMCM_X0Y1  kv260_dpu_i/relojes/inst/mmcme4_adv_inst/CLKIN1
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clk_dpu_kv260_dpu_relojes_0
+  To Clock:  clk_dpu_kv260_dpu_relojes_0
+
+Setup :          667  Failing Endpoints,  Worst Slack       -0.094ns,  Total Violation      -30.147ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.010ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack        0.167ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (VIOLATED) :        -0.094ns  (required time - arrival time)
+  Source:                 <hidden>
+                            (rising edge-triggered cell FDRE clocked by clk_dpu_kv260_dpu_relojes_0  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Destination:            <hidden>
+                            (rising edge-triggered cell FDRE clocked by clk_dpu_kv260_dpu_relojes_0  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Path Group:             clk_dpu_kv260_dpu_relojes_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (clk_dpu_kv260_dpu_relojes_0 rise@3.333ns - clk_dpu_kv260_dpu_relojes_0 rise@0.000ns)
+  Data Path Delay:        3.416ns  (logic 1.250ns (36.593%)  route 2.166ns (63.407%))
+  Logic Levels:           8  (CARRY8=1 LUT3=1 LUT4=1 LUT5=1 LUT6=4)
+  Clock Path Skew:        0.004ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    5.005ns = ( 8.338 - 3.333 ) 
+    Source Clock Delay      (SCD):    4.541ns
+    Clock Pessimism Removal (CPR):    -0.460ns
+  Clock Uncertainty:      0.059ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.095ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      1.789ns (routing 0.277ns, distribution 1.512ns)
+  Clock Net Delay (Destination): 1.708ns (routing 0.260ns, distribution 1.448ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_dpu_kv260_dpu_relojes_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  kv260_dpu_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    kv260_dpu_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  kv260_dpu_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=2865, routed)        1.997     2.264    kv260_dpu_i/relojes/inst/clk_in1
+    MMCM_X0Y1            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.103     2.161 r  kv260_dpu_i/relojes/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.349     2.510    kv260_dpu_i/relojes/inst/clk_dpu_kv260_dpu_relojes_0
+    BUFGCE_DIV_X0Y5      BUFGCE_DIV (Prop_BUFGCE_DIV_I_O)
+                                                      0.242     2.752 r  kv260_dpu_i/relojes/inst/clkout1_buf/O
+    X1Y1 (CLOCK_ROOT)    net (fo=80132, routed)       1.789     4.541    <hidden>
+    SLICE_X14Y163        FDRE                                         r  <hidden>
+  -------------------------------------------------------------------    -------------------
+    SLICE_X14Y163        FDRE (Prop_DFF_SLICEL_C_Q)
+                                                      0.114     4.655 r  <hidden>
+                         net (fo=17, routed)          0.537     5.192    <hidden>
+    SLICE_X13Y159        LUT6 (Prop_G6LUT_SLICEM_I1_O)
+                                                      0.186     5.378 r  <hidden>
+                         net (fo=8, routed)           0.267     5.646    <hidden>
+    SLICE_X15Y165        LUT3 (Prop_D6LUT_SLICEL_I2_O)
+                                                      0.081     5.727 r  <hidden>
+                         net (fo=5, routed)           0.265     5.992    <hidden>
+    SLICE_X17Y157        LUT4 (Prop_B6LUT_SLICEM_I0_O)
+                                                      0.082     6.074 r  <hidden>
+                         net (fo=1, routed)           0.022     6.096    <hidden>
+    SLICE_X17Y157        CARRY8 (Prop_CARRY8_SLICEM_S[1]_CO[7])
+                                                      0.275     6.371 r  <hidden>
+                         net (fo=1, routed)           0.433     6.804    <hidden>
+    SLICE_X14Y162        LUT6 (Prop_G6LUT_SLICEL_I4_O)
+                                                      0.151     6.955 r  <hidden>
+                         net (fo=1, routed)           0.151     7.106    <hidden>
+    SLICE_X14Y161        LUT5 (Prop_F6LUT_SLICEL_I3_O)
+                                                      0.056     7.162 f  <hidden>
+                         net (fo=1, routed)           0.211     7.373    <hidden>
+    SLICE_X15Y164        LUT6 (Prop_B6LUT_SLICEL_I0_O)
+                                                      0.152     7.525 f  <hidden>
+                         net (fo=1, routed)           0.209     7.734    <hidden>
+    SLICE_X14Y167        LUT6 (Prop_H6LUT_SLICEL_I2_O)
+                                                      0.153     7.887 r  <hidden>
+                         net (fo=1, routed)           0.070     7.957    <hidden>
+    SLICE_X14Y167        FDRE                                         r  <hidden>
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_dpu_kv260_dpu_relojes_0 rise edge)
+                                                      3.333     3.333 r  
+    PS8_X0Y0             PS8                          0.000     3.333 r  kv260_dpu_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     3.514    kv260_dpu_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     3.549 r  kv260_dpu_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=2865, routed)        1.825     5.374    kv260_dpu_i/relojes/inst/clk_in1
+    MMCM_X0Y1            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.739     6.113 r  kv260_dpu_i/relojes/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.308     6.421    kv260_dpu_i/relojes/inst/clk_dpu_kv260_dpu_relojes_0
+    BUFGCE_DIV_X0Y5      BUFGCE_DIV (Prop_BUFGCE_DIV_I_O)
+                                                      0.209     6.630 r  kv260_dpu_i/relojes/inst/clkout1_buf/O
+    X1Y1 (CLOCK_ROOT)    net (fo=80132, routed)       1.708     8.338    <hidden>
+    SLICE_X14Y167        FDRE                                         r  <hidden>
+                         clock pessimism             -0.460     7.878    
+                         clock uncertainty           -0.059     7.819    
+    SLICE_X14Y167        FDRE (Setup_HFF_SLICEL_C_D)
+                                                      0.044     7.863    <hidden>
+  -------------------------------------------------------------------
+                         required time                          7.863    
+                         arrival time                          -7.957    
+  -------------------------------------------------------------------
+                         slack                                 -0.094    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.010ns  (arrival time - required time)
+  Source:                 <hidden>
+                            (rising edge-triggered cell FDRE clocked by clk_dpu_kv260_dpu_relojes_0  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Destination:            kv260_dpu_i/dpu/inst/GenDpu0.u_dpu0/m_dpu_top/m_scheduler_top/m_scheduler_thdl/m_lctrl/instr_fifo/m_ram/gen_bram_dram.ram_reg_0_63_7_13/RAME/I
+                            (rising edge-triggered cell RAMD64E clocked by clk_dpu_kv260_dpu_relojes_0  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Path Group:             clk_dpu_kv260_dpu_relojes_0
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (clk_dpu_kv260_dpu_relojes_0 rise@0.000ns - clk_dpu_kv260_dpu_relojes_0 rise@0.000ns)
+  Data Path Delay:        0.239ns  (logic 0.112ns (46.862%)  route 0.127ns (53.138%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.126ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    4.556ns
+    Source Clock Delay      (SCD):    4.892ns
+    Clock Pessimism Removal (CPR):    -0.463ns
+  Clock Net Delay (Source):      1.595ns (routing 0.260ns, distribution 1.335ns)
+  Clock Net Delay (Destination): 1.804ns (routing 0.277ns, distribution 1.527ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_dpu_kv260_dpu_relojes_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  kv260_dpu_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     0.181    kv260_dpu_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     0.216 r  kv260_dpu_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=2865, routed)        1.825     2.041    kv260_dpu_i/relojes/inst/clk_in1
+    MMCM_X0Y1            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.739     2.780 r  kv260_dpu_i/relojes/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.308     3.088    kv260_dpu_i/relojes/inst/clk_dpu_kv260_dpu_relojes_0
+    BUFGCE_DIV_X0Y5      BUFGCE_DIV (Prop_BUFGCE_DIV_I_O)
+                                                      0.209     3.297 r  kv260_dpu_i/relojes/inst/clkout1_buf/O
+    X1Y1 (CLOCK_ROOT)    net (fo=80132, routed)       1.595     4.892    <hidden>
+    SLICE_X16Y115        FDRE                                         r  <hidden>
+  -------------------------------------------------------------------    -------------------
+    SLICE_X16Y115        FDRE (Prop_DFF_SLICEL_C_Q)
+                                                      0.112     5.004 r  <hidden>
+                         net (fo=1, routed)           0.127     5.131    kv260_dpu_i/dpu/inst/GenDpu0.u_dpu0/m_dpu_top/m_scheduler_top/m_scheduler_thdl/m_lctrl/instr_fifo/m_ram/gen_bram_dram.ram_reg_0_63_7_13/DIE
+    SLICE_X17Y115        RAMD64E                                      r  kv260_dpu_i/dpu/inst/GenDpu0.u_dpu0/m_dpu_top/m_scheduler_top/m_scheduler_thdl/m_lctrl/instr_fifo/m_ram/gen_bram_dram.ram_reg_0_63_7_13/RAME/I
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_dpu_kv260_dpu_relojes_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  kv260_dpu_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    kv260_dpu_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  kv260_dpu_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=2865, routed)        1.997     2.264    kv260_dpu_i/relojes/inst/clk_in1
+    MMCM_X0Y1            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.103     2.161 r  kv260_dpu_i/relojes/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.349     2.510    kv260_dpu_i/relojes/inst/clk_dpu_kv260_dpu_relojes_0
+    BUFGCE_DIV_X0Y5      BUFGCE_DIV (Prop_BUFGCE_DIV_I_O)
+                                                      0.242     2.752 r  kv260_dpu_i/relojes/inst/clkout1_buf/O
+    X1Y1 (CLOCK_ROOT)    net (fo=80132, routed)       1.804     4.556    kv260_dpu_i/dpu/inst/GenDpu0.u_dpu0/m_dpu_top/m_scheduler_top/m_scheduler_thdl/m_lctrl/instr_fifo/m_ram/gen_bram_dram.ram_reg_0_63_7_13/WCLK
+    SLICE_X17Y115        RAMD64E                                      r  kv260_dpu_i/dpu/inst/GenDpu0.u_dpu0/m_dpu_top/m_scheduler_top/m_scheduler_thdl/m_lctrl/instr_fifo/m_ram/gen_bram_dram.ram_reg_0_63_7_13/RAME/CLK
+                         clock pessimism              0.463     5.019    
+    SLICE_X17Y115        RAMD64E (Hold_E6LUT_SLICEM_CLK_I)
+                                                      0.103     5.122    kv260_dpu_i/dpu/inst/GenDpu0.u_dpu0/m_dpu_top/m_scheduler_top/m_scheduler_thdl/m_lctrl/instr_fifo/m_ram/gen_bram_dram.ram_reg_0_63_7_13/RAME
+  -------------------------------------------------------------------
+                         required time                         -5.122    
+                         arrival time                           5.131    
+  -------------------------------------------------------------------
+                         slack                                  0.010    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         clk_dpu_kv260_dpu_relojes_0
+Waveform(ns):       { 0.000 1.667 }
+Period(ns):         3.333
+Sources:            { kv260_dpu_i/relojes/inst/mmcme4_adv_inst/CLKOUT0 }
+
+Check Type        Corner  Lib Pin          Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location  Pin
+Min Period        n/a     PS8/SAXIGP0RCLK  n/a            3.000         3.333       0.333      PS8_X0Y0  kv260_dpu_i/ps/inst/PS8_i/SAXIGP0RCLK
+Low Pulse Width   Slow    PS8/SAXIGP0RCLK  n/a            1.500         1.667       0.167      PS8_X0Y0  kv260_dpu_i/ps/inst/PS8_i/SAXIGP0RCLK
+High Pulse Width  Slow    PS8/SAXIGP0RCLK  n/a            1.500         1.667       0.167      PS8_X0Y0  kv260_dpu_i/ps/inst/PS8_i/SAXIGP0RCLK
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clk_dsp_kv260_dpu_relojes_0
+  To Clock:  clk_dsp_kv260_dpu_relojes_0
+
+Setup :          337  Failing Endpoints,  Worst Slack       -0.038ns,  Total Violation       -4.858ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.010ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack        0.071ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (VIOLATED) :        -0.038ns  (required time - arrival time)
+  Source:                 <hidden>
+                            (rising edge-triggered cell FDRE clocked by clk_dsp_kv260_dpu_relojes_0  {rise@0.000ns fall@0.833ns period=1.667ns})
+  Destination:            kv260_dpu_i/dpu/inst/GenDpu0.u_dpu0/m_dpu_top/m_conv_top/inst_pea/u_mults/GenAddGrp[1].GenAddCh[5].GenMultOcp[4].u_mult_dsp_tree/GenMultPair[0].Gen8x8.u_mult_dsp/u_dsp/GenDsp48E2.u_dsp48e2/DSP_OUTPUT_INST/CEP
+                            (rising edge-triggered cell DSP_OUTPUT clocked by clk_dsp_kv260_dpu_relojes_0  {rise@0.000ns fall@0.833ns period=1.667ns})
+  Path Group:             clk_dsp_kv260_dpu_relojes_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            1.667ns  (clk_dsp_kv260_dpu_relojes_0 rise@1.667ns - clk_dsp_kv260_dpu_relojes_0 rise@0.000ns)
+  Data Path Delay:        1.029ns  (logic 0.115ns (11.177%)  route 0.914ns (88.823%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.226ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.790ns = ( 6.457 - 1.667 ) 
+    Source Clock Delay      (SCD):    4.558ns
+    Clock Pessimism Removal (CPR):    -0.458ns
+  Clock Uncertainty:      0.055ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.083ns
+    Phase Error              (PE):    0.000ns
+  Clock Net Delay (Source):      1.799ns (routing 0.277ns, distribution 1.522ns)
+  Clock Net Delay (Destination): 1.488ns (routing 0.260ns, distribution 1.228ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_dsp_kv260_dpu_relojes_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  kv260_dpu_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    kv260_dpu_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  kv260_dpu_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=2865, routed)        1.997     2.264    kv260_dpu_i/relojes/inst/clk_in1
+    MMCM_X0Y1            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT1)
+                                                     -0.103     2.161 r  kv260_dpu_i/relojes/inst/mmcme4_adv_inst/CLKOUT1
+                         net (fo=1, routed)           0.356     2.517    kv260_dpu_i/relojes/inst/clk_dsp_kv260_dpu_relojes_0
+    BUFGCE_DIV_X0Y4      BUFGCE_DIV (Prop_BUFGCE_DIV_I_O)
+                                                      0.242     2.759 r  kv260_dpu_i/relojes/inst/clkout2_buf/O
+    X1Y1 (CLOCK_ROOT)    net (fo=41393, routed)       1.799     4.558    <hidden>
+    SLICE_X22Y134        FDRE                                         r  <hidden>
+  -------------------------------------------------------------------    -------------------
+    SLICE_X22Y134        FDRE (Prop_CFF2_SLICEL_C_Q)
+                                                      0.115     4.673 r  <hidden>
+                         net (fo=2, routed)           0.914     5.587    kv260_dpu_i/dpu/inst/GenDpu0.u_dpu0/m_dpu_top/m_conv_top/inst_pea/u_mults/GenAddGrp[1].GenAddCh[5].GenMultOcp[4].u_mult_dsp_tree/GenMultPair[0].Gen8x8.u_mult_dsp/u_dsp/GenDsp48E2.u_dsp48e2/CEP
+    DSP48E2_X6Y53        DSP_OUTPUT                                   r  kv260_dpu_i/dpu/inst/GenDpu0.u_dpu0/m_dpu_top/m_conv_top/inst_pea/u_mults/GenAddGrp[1].GenAddCh[5].GenMultOcp[4].u_mult_dsp_tree/GenMultPair[0].Gen8x8.u_mult_dsp/u_dsp/GenDsp48E2.u_dsp48e2/DSP_OUTPUT_INST/CEP
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_dsp_kv260_dpu_relojes_0 rise edge)
+                                                      1.667     1.667 r  
+    PS8_X0Y0             PS8                          0.000     1.667 r  kv260_dpu_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     1.848    kv260_dpu_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     1.883 r  kv260_dpu_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=2865, routed)        1.825     3.708    kv260_dpu_i/relojes/inst/clk_in1
+    MMCM_X0Y1            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT1)
+                                                      0.739     4.447 r  kv260_dpu_i/relojes/inst/mmcme4_adv_inst/CLKOUT1
+                         net (fo=1, routed)           0.313     4.760    kv260_dpu_i/relojes/inst/clk_dsp_kv260_dpu_relojes_0
+    BUFGCE_DIV_X0Y4      BUFGCE_DIV (Prop_BUFGCE_DIV_I_O)
+                                                      0.209     4.969 r  kv260_dpu_i/relojes/inst/clkout2_buf/O
+    X1Y1 (CLOCK_ROOT)    net (fo=41393, routed)       1.488     6.457    kv260_dpu_i/dpu/inst/GenDpu0.u_dpu0/m_dpu_top/m_conv_top/inst_pea/u_mults/GenAddGrp[1].GenAddCh[5].GenMultOcp[4].u_mult_dsp_tree/GenMultPair[0].Gen8x8.u_mult_dsp/u_dsp/GenDsp48E2.u_dsp48e2/CLK
+    DSP48E2_X6Y53        DSP_OUTPUT                                   r  kv260_dpu_i/dpu/inst/GenDpu0.u_dpu0/m_dpu_top/m_conv_top/inst_pea/u_mults/GenAddGrp[1].GenAddCh[5].GenMultOcp[4].u_mult_dsp_tree/GenMultPair[0].Gen8x8.u_mult_dsp/u_dsp/GenDsp48E2.u_dsp48e2/DSP_OUTPUT_INST/CLK
+                         clock pessimism             -0.458     5.999    
+                         clock uncertainty           -0.055     5.945    
+    DSP48E2_X6Y53        DSP_OUTPUT (Setup_DSP_OUTPUT_DSP48E2_CLK_CEP)
+                                                     -0.395     5.550    kv260_dpu_i/dpu/inst/GenDpu0.u_dpu0/m_dpu_top/m_conv_top/inst_pea/u_mults/GenAddGrp[1].GenAddCh[5].GenMultOcp[4].u_mult_dsp_tree/GenMultPair[0].Gen8x8.u_mult_dsp/u_dsp/GenDsp48E2.u_dsp48e2/DSP_OUTPUT_INST
+  -------------------------------------------------------------------
+                         required time                          5.550    
+                         arrival time                          -5.587    
+  -------------------------------------------------------------------
+                         slack                                 -0.038    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.010ns  (arrival time - required time)
+  Source:                 <hidden>
+                            (rising edge-triggered cell FDRE clocked by clk_dsp_kv260_dpu_relojes_0  {rise@0.000ns fall@0.833ns period=1.667ns})
+  Destination:            <hidden>
+                            (rising edge-triggered cell FDRE clocked by clk_dsp_kv260_dpu_relojes_0  {rise@0.000ns fall@0.833ns period=1.667ns})
+  Path Group:             clk_dsp_kv260_dpu_relojes_0
+  Path Type:              Hold (Min at Slow Process Corner)
+  Requirement:            0.000ns  (clk_dsp_kv260_dpu_relojes_0 rise@0.000ns - clk_dsp_kv260_dpu_relojes_0 rise@0.000ns)
+  Data Path Delay:        0.302ns  (logic 0.112ns (37.138%)  route 0.190ns (62.861%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.189ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    4.533ns
+    Source Clock Delay      (SCD):    4.870ns
+    Clock Pessimism Removal (CPR):    -0.526ns
+  Clock Net Delay (Source):      1.568ns (routing 0.260ns, distribution 1.308ns)
+  Clock Net Delay (Destination): 1.774ns (routing 0.277ns, distribution 1.497ns)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_dsp_kv260_dpu_relojes_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  kv260_dpu_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     0.181    kv260_dpu_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     0.216 r  kv260_dpu_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=2865, routed)        1.825     2.041    kv260_dpu_i/relojes/inst/clk_in1
+    MMCM_X0Y1            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT1)
+                                                      0.739     2.780 r  kv260_dpu_i/relojes/inst/mmcme4_adv_inst/CLKOUT1
+                         net (fo=1, routed)           0.313     3.093    kv260_dpu_i/relojes/inst/clk_dsp_kv260_dpu_relojes_0
+    BUFGCE_DIV_X0Y4      BUFGCE_DIV (Prop_BUFGCE_DIV_I_O)
+                                                      0.209     3.302 r  kv260_dpu_i/relojes/inst/clkout2_buf/O
+    X1Y1 (CLOCK_ROOT)    net (fo=41393, routed)       1.568     4.870    <hidden>
+    SLICE_X43Y179        FDRE                                         r  <hidden>
+  -------------------------------------------------------------------    -------------------
+    SLICE_X43Y179        FDRE (Prop_EFF_SLICEM_C_Q)
+                                                      0.112     4.982 r  <hidden>
+                         net (fo=2, routed)           0.190     5.172    <hidden>
+    SLICE_X42Y181        FDRE                                         r  <hidden>
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_dsp_kv260_dpu_relojes_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  kv260_dpu_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    kv260_dpu_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  kv260_dpu_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=2865, routed)        1.997     2.264    kv260_dpu_i/relojes/inst/clk_in1
+    MMCM_X0Y1            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT1)
+                                                     -0.103     2.161 r  kv260_dpu_i/relojes/inst/mmcme4_adv_inst/CLKOUT1
+                         net (fo=1, routed)           0.356     2.517    kv260_dpu_i/relojes/inst/clk_dsp_kv260_dpu_relojes_0
+    BUFGCE_DIV_X0Y4      BUFGCE_DIV (Prop_BUFGCE_DIV_I_O)
+                                                      0.242     2.759 r  kv260_dpu_i/relojes/inst/clkout2_buf/O
+    X1Y1 (CLOCK_ROOT)    net (fo=41393, routed)       1.774     4.533    <hidden>
+    SLICE_X42Y181        FDRE                                         r  <hidden>
+                         clock pessimism              0.526     5.059    
+    SLICE_X42Y181        FDRE (Hold_EFF2_SLICEL_C_D)
+                                                      0.102     5.161    <hidden>
+  -------------------------------------------------------------------
+                         required time                         -5.161    
+                         arrival time                           5.172    
+  -------------------------------------------------------------------
+                         slack                                  0.010    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         clk_dsp_kv260_dpu_relojes_0
+Waveform(ns):       { 0.000 0.833 }
+Period(ns):         1.667
+Sources:            { kv260_dpu_i/relojes/inst/mmcme4_adv_inst/CLKOUT1 }
+
+Check Type        Corner  Lib Pin     Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location       Pin
+Min Period        n/a     SRL16E/CLK  n/a            1.524         1.667       0.143      SLICE_X21Y125  <hidden>
+Low Pulse Width   Slow    SRL16E/CLK  n/a            0.762         0.833       0.071      SLICE_X21Y125  <hidden>
+High Pulse Width  Slow    SRL16E/CLK  n/a            0.762         0.833       0.071      SLICE_X21Y125  <hidden>
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clk_dsp_kv260_dpu_relojes_0
+  To Clock:  clk_dpu_kv260_dpu_relojes_0
+
+Setup :            0  Failing Endpoints,  Worst Slack        0.019ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.068ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.019ns  (required time - arrival time)
+  Source:                 <hidden>
+                            (rising edge-triggered cell FDRE clocked by clk_dsp_kv260_dpu_relojes_0  {rise@0.000ns fall@0.833ns period=1.667ns})
+  Destination:            <hidden>
+                            (rising edge-triggered cell FDRE clocked by clk_dpu_kv260_dpu_relojes_0  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Path Group:             clk_dpu_kv260_dpu_relojes_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (clk_dpu_kv260_dpu_relojes_0 rise@3.333ns - clk_dsp_kv260_dpu_relojes_0 rise@0.000ns)
+  Data Path Delay:        3.014ns  (logic 0.801ns (26.574%)  route 2.213ns (73.426%))
+  Logic Levels:           5  (CARRY8=3 LUT3=1 LUT4=1)
+  Clock Path Skew:        -0.166ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.783ns = ( 8.116 - 3.333 ) 
+    Source Clock Delay      (SCD):    4.330ns = ( 5.997 - 1.667 ) 
+    Clock Pessimism Removal (CPR):    -0.619ns
+  Clock Uncertainty:      0.178ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.093ns
+    Phase Error              (PE):    0.120ns
+  Clock Net Delay (Source):      1.571ns (routing 0.277ns, distribution 1.294ns)
+  Clock Net Delay (Destination): 1.486ns (routing 0.260ns, distribution 1.226ns)
+  Timing Exception:       MultiCycle Path   Setup -start 2
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_dsp_kv260_dpu_relojes_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  kv260_dpu_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    kv260_dpu_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  kv260_dpu_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=2865, routed)        1.997     2.264    kv260_dpu_i/relojes/inst/clk_in1
+    MMCM_X0Y1            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT1)
+                                                     -0.103     2.161 r  kv260_dpu_i/relojes/inst/mmcme4_adv_inst/CLKOUT1
+                         net (fo=1, routed)           0.356     2.517    kv260_dpu_i/relojes/inst/clk_dsp_kv260_dpu_relojes_0
+    BUFGCE_DIV_X0Y4      BUFGCE_DIV (Prop_BUFGCE_DIV_I_O)
+                                                      0.242     2.759 r  kv260_dpu_i/relojes/inst/clkout2_buf/O
+    X1Y1 (CLOCK_ROOT)    net (fo=41393, routed)       1.571     4.330    <hidden>
+    SLICE_X26Y90         FDRE                                         r  <hidden>
+  -------------------------------------------------------------------    -------------------
+    SLICE_X26Y90         FDRE (Prop_CFF2_SLICEL_C_Q)
+                                                      0.115     4.445 r  <hidden>
+                         net (fo=2, routed)           1.818     6.263    <hidden>
+    SLICE_X26Y182        LUT3 (Prop_D5LUT_SLICEL_I0_O)
+                                                      0.088     6.351 r  <hidden>
+                         net (fo=2, routed)           0.290     6.641    <hidden>
+    SLICE_X26Y182        LUT4 (Prop_E6LUT_SLICEL_I3_O)
+                                                      0.187     6.828 r  <hidden>
+                         net (fo=1, routed)           0.011     6.839    <hidden>
+    SLICE_X26Y182        CARRY8 (Prop_CARRY8_SLICEL_S[4]_CO[7])
+                                                      0.232     7.071 r  <hidden>
+                         net (fo=1, routed)           0.030     7.101    <hidden>
+    SLICE_X26Y183        CARRY8 (Prop_CARRY8_SLICEL_CI_CO[7])
+                                                      0.065     7.166 r  <hidden>
+                         net (fo=1, routed)           0.030     7.196    <hidden>
+    SLICE_X26Y184        CARRY8 (Prop_CARRY8_SLICEL_CI_O[3])
+                                                      0.114     7.310 r  <hidden>
+                         net (fo=1, routed)           0.034     7.344    <hidden>
+    SLICE_X26Y184        FDRE                                         r  <hidden>
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_dpu_kv260_dpu_relojes_0 rise edge)
+                                                      3.333     3.333 r  
+    PS8_X0Y0             PS8                          0.000     3.333 r  kv260_dpu_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     3.514    kv260_dpu_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     3.549 r  kv260_dpu_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=2865, routed)        1.825     5.374    kv260_dpu_i/relojes/inst/clk_in1
+    MMCM_X0Y1            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.739     6.113 r  kv260_dpu_i/relojes/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.308     6.421    kv260_dpu_i/relojes/inst/clk_dpu_kv260_dpu_relojes_0
+    BUFGCE_DIV_X0Y5      BUFGCE_DIV (Prop_BUFGCE_DIV_I_O)
+                                                      0.209     6.630 r  kv260_dpu_i/relojes/inst/clkout1_buf/O
+    X1Y1 (CLOCK_ROOT)    net (fo=80132, routed)       1.486     8.116    <hidden>
+    SLICE_X26Y184        FDRE                                         r  <hidden>
+                         clock pessimism             -0.619     7.497    
+                         clock uncertainty           -0.178     7.319    
+    SLICE_X26Y184        FDRE (Setup_DFF_SLICEL_C_D)
+                                                      0.044     7.363    <hidden>
+  -------------------------------------------------------------------
+                         required time                          7.363    
+                         arrival time                          -7.344    
+  -------------------------------------------------------------------
+                         slack                                  0.019    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.068ns  (arrival time - required time)
+  Source:                 <hidden>
+                            (rising edge-triggered cell FDRE clocked by clk_dsp_kv260_dpu_relojes_0  {rise@0.000ns fall@0.833ns period=1.667ns})
+  Destination:            <hidden>
+                            (rising edge-triggered cell SRL16E clocked by clk_dpu_kv260_dpu_relojes_0  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Path Group:             clk_dpu_kv260_dpu_relojes_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_dpu_kv260_dpu_relojes_0 rise@0.000ns - clk_dsp_kv260_dpu_relojes_0 rise@0.000ns)
+  Data Path Delay:        0.440ns  (logic 0.084ns (19.091%)  route 0.356ns (80.909%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.155ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.620ns
+    Source Clock Delay      (SCD):    2.987ns
+    Clock Pessimism Removal (CPR):    -0.522ns
+  Clock Uncertainty:      0.178ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.093ns
+    Phase Error              (PE):    0.120ns
+  Clock Net Delay (Source):      0.884ns (routing 0.142ns, distribution 0.742ns)
+  Clock Net Delay (Destination): 1.002ns (routing 0.150ns, distribution 0.852ns)
+  Timing Exception:       MultiCycle Path   Setup -start 2    Hold  -start 1
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_dsp_kv260_dpu_relojes_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  kv260_dpu_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.129     0.129    kv260_dpu_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.022     0.151 r  kv260_dpu_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=2865, routed)        1.083     1.234    kv260_dpu_i/relojes/inst/clk_in1
+    MMCM_X0Y1            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT1)
+                                                      0.566     1.800 r  kv260_dpu_i/relojes/inst/mmcme4_adv_inst/CLKOUT1
+                         net (fo=1, routed)           0.183     1.983    kv260_dpu_i/relojes/inst/clk_dsp_kv260_dpu_relojes_0
+    BUFGCE_DIV_X0Y4      BUFGCE_DIV (Prop_BUFGCE_DIV_I_O)
+                                                      0.120     2.103 r  kv260_dpu_i/relojes/inst/clkout2_buf/O
+    X1Y1 (CLOCK_ROOT)    net (fo=41393, routed)       0.884     2.987    <hidden>
+    SLICE_X37Y202        FDRE                                         r  <hidden>
+  -------------------------------------------------------------------    -------------------
+    SLICE_X37Y202        FDRE (Prop_AFF2_SLICEM_C_Q)
+                                                      0.084     3.071 r  <hidden>
+                         net (fo=1, routed)           0.356     3.427    <hidden>
+    SLICE_X37Y195        SRL16E                                       r  <hidden>
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_dpu_kv260_dpu_relojes_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  kv260_dpu_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.164     0.164    kv260_dpu_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.023     0.187 r  kv260_dpu_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=2865, routed)        1.170     1.357    kv260_dpu_i/relojes/inst/clk_in1
+    MMCM_X0Y1            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.079     1.278 r  kv260_dpu_i/relojes/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.204     1.482    kv260_dpu_i/relojes/inst/clk_dpu_kv260_dpu_relojes_0
+    BUFGCE_DIV_X0Y5      BUFGCE_DIV (Prop_BUFGCE_DIV_I_O)
+                                                      0.136     1.618 r  kv260_dpu_i/relojes/inst/clkout1_buf/O
+    X1Y1 (CLOCK_ROOT)    net (fo=80132, routed)       1.002     2.620    <hidden>
+    SLICE_X37Y195        SRL16E                                       r  <hidden>
+                         clock pessimism              0.522     3.142    
+                         clock uncertainty            0.178     3.320    
+    SLICE_X37Y195        SRL16E (Hold_D5LUT_SLICEM_CLK_D)
+                                                      0.038     3.358    <hidden>
+  -------------------------------------------------------------------
+                         required time                         -3.358    
+                         arrival time                           3.427    
+  -------------------------------------------------------------------
+                         slack                                  0.068    
+
+
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clk_dpu_kv260_dpu_relojes_0
+  To Clock:  clk_dsp_kv260_dpu_relojes_0
+
+Setup :            0  Failing Endpoints,  Worst Slack        0.164ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.067ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.164ns  (required time - arrival time)
+  Source:                 <hidden>
+                            (rising edge-triggered cell URAM288 clocked by clk_dpu_kv260_dpu_relojes_0  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Destination:            <hidden>
+                            (rising edge-triggered cell FDRE clocked by clk_dsp_kv260_dpu_relojes_0  {rise@0.000ns fall@0.833ns period=1.667ns})
+  Path Group:             clk_dsp_kv260_dpu_relojes_0
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.333ns  (clk_dsp_kv260_dpu_relojes_0 rise@3.333ns - clk_dpu_kv260_dpu_relojes_0 rise@0.000ns)
+  Data Path Delay:        2.613ns  (logic 0.899ns (34.405%)  route 1.714ns (65.595%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.422ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    4.749ns = ( 6.416 - 1.667 ) 
+    Source Clock Delay      (SCD):    4.552ns
+    Clock Pessimism Removal (CPR):    -0.619ns
+  Clock Uncertainty:      0.178ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.093ns
+    Phase Error              (PE):    0.120ns
+  Clock Net Delay (Source):      1.800ns (routing 0.277ns, distribution 1.523ns)
+  Clock Net Delay (Destination): 1.447ns (routing 0.260ns, distribution 1.187ns)
+  Timing Exception:       MultiCycle Path   Setup -end   2
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_dpu_kv260_dpu_relojes_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  kv260_dpu_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.229     0.229    kv260_dpu_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.038     0.267 r  kv260_dpu_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=2865, routed)        1.997     2.264    kv260_dpu_i/relojes/inst/clk_in1
+    MMCM_X0Y1            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                     -0.103     2.161 r  kv260_dpu_i/relojes/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.349     2.510    kv260_dpu_i/relojes/inst/clk_dpu_kv260_dpu_relojes_0
+    BUFGCE_DIV_X0Y5      BUFGCE_DIV (Prop_BUFGCE_DIV_I_O)
+                                                      0.242     2.752 r  kv260_dpu_i/relojes/inst/clkout1_buf/O
+    X1Y1 (CLOCK_ROOT)    net (fo=80132, routed)       1.800     4.552    <hidden>
+    URAM288_X0Y19        URAM288                                      r  <hidden>
+  -------------------------------------------------------------------    -------------------
+    URAM288_X0Y19        URAM288 (Prop_URAM_288K_INST_URAM288_CLK_DOUT_A[36])
+                                                      0.899     5.451 r  <hidden>
+                         net (fo=1, routed)           1.714     7.165    <hidden>
+    SLICE_X26Y150        FDRE                                         r  <hidden>
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_dsp_kv260_dpu_relojes_0 rise edge)
+                                                      3.333     3.333 r  
+    PS8_X0Y0             PS8                          0.000     3.333 r  kv260_dpu_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.181     3.514    kv260_dpu_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.035     3.549 r  kv260_dpu_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=2865, routed)        1.825     5.374    kv260_dpu_i/relojes/inst/clk_in1
+    MMCM_X0Y1            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT1)
+                                                      0.739     6.113 r  kv260_dpu_i/relojes/inst/mmcme4_adv_inst/CLKOUT1
+                         net (fo=1, routed)           0.313     6.426    kv260_dpu_i/relojes/inst/clk_dsp_kv260_dpu_relojes_0
+    BUFGCE_DIV_X0Y4      BUFGCE_DIV (Prop_BUFGCE_DIV_I_O)
+                                                      0.209     6.635 r  kv260_dpu_i/relojes/inst/clkout2_buf/O
+    X1Y1 (CLOCK_ROOT)    net (fo=41393, routed)       1.447     8.082    <hidden>
+    SLICE_X26Y150        FDRE                                         r  <hidden>
+                         clock pessimism             -0.619     7.463    
+                         clock uncertainty           -0.178     7.285    
+    SLICE_X26Y150        FDRE (Setup_GFF_SLICEL_C_D)
+                                                      0.044     7.329    <hidden>
+  -------------------------------------------------------------------
+                         required time                          7.329    
+                         arrival time                          -7.165    
+  -------------------------------------------------------------------
+                         slack                                  0.164    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.067ns  (arrival time - required time)
+  Source:                 <hidden>
+                            (rising edge-triggered cell URAM288 clocked by clk_dpu_kv260_dpu_relojes_0  {rise@0.000ns fall@1.667ns period=3.333ns})
+  Destination:            <hidden>
+                            (rising edge-triggered cell FDRE clocked by clk_dsp_kv260_dpu_relojes_0  {rise@0.000ns fall@0.833ns period=1.667ns})
+  Path Group:             clk_dsp_kv260_dpu_relojes_0
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk_dsp_kv260_dpu_relojes_0 rise@0.000ns - clk_dpu_kv260_dpu_relojes_0 rise@0.000ns)
+  Data Path Delay:        0.318ns  (logic 0.178ns (55.975%)  route 0.140ns (44.025%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.027ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    2.568ns
+    Source Clock Delay      (SCD):    3.063ns
+    Clock Pessimism Removal (CPR):    -0.522ns
+  Clock Uncertainty:      0.178ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.093ns
+    Phase Error              (PE):    0.120ns
+  Clock Net Delay (Source):      0.963ns (routing 0.142ns, distribution 0.821ns)
+  Clock Net Delay (Destination): 0.946ns (routing 0.150ns, distribution 0.796ns)
+  Timing Exception:       MultiCycle Path   Setup -end   2    Hold  -end   1
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk_dpu_kv260_dpu_relojes_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  kv260_dpu_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.129     0.129    kv260_dpu_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.022     0.151 r  kv260_dpu_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=2865, routed)        1.083     1.234    kv260_dpu_i/relojes/inst/clk_in1
+    MMCM_X0Y1            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT0)
+                                                      0.566     1.800 r  kv260_dpu_i/relojes/inst/mmcme4_adv_inst/CLKOUT0
+                         net (fo=1, routed)           0.180     1.980    kv260_dpu_i/relojes/inst/clk_dpu_kv260_dpu_relojes_0
+    BUFGCE_DIV_X0Y5      BUFGCE_DIV (Prop_BUFGCE_DIV_I_O)
+                                                      0.120     2.100 r  kv260_dpu_i/relojes/inst/clkout1_buf/O
+    X1Y1 (CLOCK_ROOT)    net (fo=80132, routed)       0.963     3.063    <hidden>
+    URAM288_X0Y1         URAM288                                      r  <hidden>
+  -------------------------------------------------------------------    -------------------
+    URAM288_X0Y1         URAM288 (Prop_URAM_288K_INST_URAM288_CLK_DOUT_A[52])
+                                                      0.178     3.241 r  <hidden>
+                         net (fo=1, routed)           0.140     3.381    <hidden>
+    SLICE_X36Y6          FDRE                                         r  <hidden>
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk_dsp_kv260_dpu_relojes_0 rise edge)
+                                                      0.000     0.000 r  
+    PS8_X0Y0             PS8                          0.000     0.000 r  kv260_dpu_i/ps/inst/PS8_i/PLCLK[0]
+                         net (fo=1, routed)           0.164     0.164    kv260_dpu_i/ps/inst/pl_clk_unbuffered[0]
+    BUFG_PS_X0Y80        BUFG_PS (Prop_BUFG_PS_I_O)
+                                                      0.023     0.187 r  kv260_dpu_i/ps/inst/buffer_pl_clk_0.PL_CLK_0_BUFG/O
+                         net (fo=2865, routed)        1.170     1.357    kv260_dpu_i/relojes/inst/clk_in1
+    MMCM_X0Y1            MMCME4_ADV (Prop_MMCM_CLKIN1_CLKOUT1)
+                                                     -0.079     1.278 r  kv260_dpu_i/relojes/inst/mmcme4_adv_inst/CLKOUT1
+                         net (fo=1, routed)           0.208     1.486    kv260_dpu_i/relojes/inst/clk_dsp_kv260_dpu_relojes_0
+    BUFGCE_DIV_X0Y4      BUFGCE_DIV (Prop_BUFGCE_DIV_I_O)
+                                                      0.136     1.622 r  kv260_dpu_i/relojes/inst/clkout2_buf/O
+    X1Y1 (CLOCK_ROOT)    net (fo=41393, routed)       0.946     2.568    <hidden>
+    SLICE_X36Y6          FDRE                                         r  <hidden>
+                         clock pessimism              0.522     3.090    
+                         clock uncertainty            0.178     3.268    
+    SLICE_X36Y6          FDRE (Hold_BFF2_SLICEL_C_D)
+                                                      0.045     3.313    <hidden>
+  -------------------------------------------------------------------
+                         required time                         -3.313    
+                         arrival time                           3.381    
+  -------------------------------------------------------------------
+                         slack                                  0.067    
+
+
+
+
+

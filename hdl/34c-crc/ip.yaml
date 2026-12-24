@@ -1,0 +1,31 @@
+# 34c-crc como IP: los bytes entran por AXI4-Stream y el CRC se lee por registros.
+nombre: crc
+titulo: CRC-32 paralelo
+descripcion: CRC-32 de Ethernet y zlib, un byte por ciclo con la matriz de XOR; CRC y comprobación del residuo por registros
+version: "1.0"
+nucleo:
+  modulo: crc_paralelo
+  ficheros: [rtl/crc.v]
+  reloj: clk
+  reset: rst
+parametros:
+  W: {valor: 32, descripcion: grado del polinomio}
+  D: {valor: 8, descripcion: bits de mensaje por ciclo}
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: INICIO, acceso: pulso, puerto: inicio, descripcion: "Escribir 1 vuelve al valor inicial: empieza un mensaje"}
+  - {nombre: CRC, acceso: ro, puerto: crc, descripcion: "CRC de lo recibido desde INICIO (con XOROUT)"}
+  - nombre: ESTADO
+    descripcion: Estado
+    campos:
+      - {nombre: RESIDUO_OK, acceso: ro, puerto: residuo_ok, descripcion: "1 si el mensaje llegó con su CRC y sin errores"}
+flujos:
+  entrada:
+    - {nombre: x, datos: dato, valido: dato_val, descripcion: "bytes del mensaje"}
+prueba:
+  flujo:
+    - nombre: mensaje
+      programa: {CTRL.INICIO: 1}
+      entradas: {x: "list(b'123456789') + azar(500, 0, 255, 34)"}

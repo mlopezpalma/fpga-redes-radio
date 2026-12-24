@@ -1,0 +1,266 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "19a-acelerador-wb",
+ "nombre": "punto",
+ "titulo": "Producto escalar int8 por Wishbone",
+ "version": "1.0",
+ "id": "0x19A00100",
+ "vlnv": "libro-fpga:libro:punto_axi:1.0",
+ "nucleo": "acelerador_wb",
+ "lenguaje": "verilog",
+ "ancho_direccion": 5,
+ "tamano": 32,
+ "parametros": {},
+ "anchos": {},
+ "relojes": [],
+ "nativo": {
+  "bus": "wishbone",
+  "variante": "wb",
+  "error": false,
+  "fuera_lee_cero": false
+ },
+ "hls": false,
+ "avalon": {
+  "espera": true,
+  "latencia": 0,
+  "datovalido": false
+ },
+ "wb_err": false,
+ "modulos": {
+  "axi": "punto_axi",
+  "avalon": "punto_avalon",
+  "wb": "punto_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 32 bytes, 5 bits de dirección; puente al bus wishbone del núcleo"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 8 palabras, waitrequest; puente al bus wishbone del núcleo"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 8 palabras; el bus nativo del núcleo"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 19A, versión 1.0",
+   "reset": 429916416,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 429916416,
+     "descripcion": "Identificador: 19A, versión 1.0",
+     "reloj": null,
+     "liga": "429916416",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 4,
+   "descripcion": "Órdenes; se lee 0",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "BORRA",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "pulso",
+     "reset": 0,
+     "descripcion": "1 borra ACC y N",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "A",
+   "desp": 8,
+   "descripcion": "Cuatro int8 (byte 0 en 7:0)",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "Cuatro int8 (byte 0 en 7:0)",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "B",
+   "desp": 12,
+   "descripcion": "Cuatro int8; escribirlo suma A0·B0+…+A3·B3 a ACC",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "Cuatro int8; escribirlo suma A0·B0+…+A3·B3 a ACC",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ACC",
+   "desp": 16,
+   "descripcion": "Acumulador con signo (da la vuelta)",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Acumulador con signo (da la vuelta)",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "N",
+   "desp": 20,
+   "descripcion": "Escrituras de B desde el último borrado",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Escrituras de B desde el último borrado",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "DESPL",
+   "desp": 24,
+   "descripcion": "Desplazamiento de RES",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 4,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "Desplazamiento de RES",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "RES",
+   "desp": 28,
+   "descripcion": "min(max(ACC >>> DESPL, 0), 127)",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 7,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "min(max(ACC >>> DESPL, 0), 127)",
+     "reloj": null,
+     "liga": null,
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [],
+ "flujos": {
+  "entrada": [],
+  "salida": []
+ },
+ "conduits": []
+}

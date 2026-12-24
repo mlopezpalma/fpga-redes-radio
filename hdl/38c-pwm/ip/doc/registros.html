@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- GENERADO por herramientas/ip.py desde ip.yaml: no editar a mano. -->
+<html lang="es"><head><meta charset="utf-8"><title>pwm_centrado: mapa de registros</title></head><body>
+<h1>pwm_centrado: mapa de registros</h1>
+<p>PWM centrado con tiempo muerto</p>
+<table border="1"><tr><th>Desp.</th><th>Registro</th><th>Campo</th><th>Bits</th><th>Acceso</th><th>Reset</th><th>Qué hace</th></tr>
+<tr><td>0x00</td><td>ID</td><td>VALOR</td><td>31:0</td><td>constante</td><td>0x38C00100</td><td>Identificador: 38C, versión 1.0</td></tr>
+<tr><td>0x04</td><td>CTRL</td><td>EN</td><td>0</td><td>lectura y escritura</td><td>0x0</td><td>1 cuenta; 0 tiene el núcleo en reset (salidas a 0)</td></tr>
+<tr><td></td><td></td><td>IRQ_EN</td><td>1</td><td>lectura y escritura</td><td>0x0</td><td>1 deja salir VALLE por irq</td></tr>
+<tr><td>0x08</td><td>ESTADO</td><td>VALLE</td><td>0</td><td>escribir 1 borra</td><td>0x0</td><td>El contador ha pasado por el valle; escribir 1 borra</td></tr>
+<tr><td>0x0C</td><td>PER</td><td>VALOR</td><td>11:0</td><td>lectura y escritura</td><td>0xA</td><td>Medio periodo en ciclos (≥ 2)</td></tr>
+<tr><td>0x10</td><td>CICLO</td><td>VALOR</td><td>11:0</td><td>lectura y escritura</td><td>0x0</td><td>Ciclos altos a cada lado del valle</td></tr>
+<tr><td>0x14</td><td>TM</td><td>VALOR</td><td>7:0</td><td>lectura y escritura</td><td>0x1</td><td>Tiempo muerto en ciclos</td></tr>
+</table></body></html>

@@ -3,6 +3,37 @@
   "capitulo": 29,
   "id": "29a-cic",
   "prompt": "Escribe en Verilog-2005 sintetizable el módulo cic_dec #(R=16, N=4, M=1, WIN=16, WOUT=16) con los puertos de hdl/29a-cic/rtl/cic_dec.v (clk, rst, x con signo de WIN bits, x_val, y con signo de WOUT bits, y_val): CIC diezmador de Hogenauer, N integradores segmentados (ig_j suma el valor anterior de ig_j-1) habilitados por x_val, diezmado por R con un contador de muestras válidas, N peines de retardo M a la tasa baja con un registro por peine; todos los registros de B = WIN + N*$clog2(R*M) bits, que dan la vuelta; y = los WOUT bits altos del último peine; rst síncrono que borra el estado; latencia N+2. Debe pasar tb/test_cic.py, que compara bit a bit con modelo.py (adjuntos).",
-  "banco": "hdl/29a-cic"
+  "banco": "hdl/29a-cic",
+  "tipo": "nucleo"
+ },
+ {
+  "capitulo": 29,
+  "id": "29a-ip",
+  "tipo": "ip",
+  "prompt": "Escribe el ip.yaml (formato en la cabecera de herramientas/ip.py) que convierte en IP el diezmador cic_dec de hdl/29a-cic sin tocar su RTL. Núcleo: R = 16, N = 4, M = 1, WIN = 16, WOUT = 16; clk; rst síncrono alto; x[15:0] con signo y x_val; y[15:0] con signo e y_val, una salida por cada R entradas válidas, sin frenar. Pide: flujos x e y con signo; como sale una muestra por cada R, el crédito de una salida por entrada no sirve: usa el de relación R:1 (relacion: \"16:1\"); constantes R, N y M en un registro FORMA; ESTADO con la ocupación del FIFO. En prueba, un escalón, un tono y 4000 muestras al azar contra modelo.cic. Juez: herramientas/ip.py hdl/29a-cic --banco, que prueba la IP por AXI4-Lite + AXI4-Stream, Avalon y Wishbone.",
+  "banco": "hdl/29a-cic",
+  "juez": "ip"
+ },
+ {
+  "capitulo": 29,
+  "id": "29a-driver",
+  "tipo": "integracion",
+  "prompt": "Escribe en C el driver de la IP cic_axi de 29a: cic_inicia(base) comprueba el ID con cic_comprueba() y lee R, N y M del registro FORMA; cic_ganancia(base) devuelve (R·M)^N como double con esos valores; y cic_pendientes(base) da la ocupación del FIFO de salida. Solo C99 y la cabecera generada (sw/cic.h, con sus desplazamientos, máscaras y funciones cic_pon_<reg>_<campo>(), cic_<reg>_<campo>() y cic_borra_<reg>_<campo>() sobre una base uintptr_t); la base llega como argumento. Juez: gcc -std=c99 -Wall -Werror -c contra hdl/29a-cic/ip/sw/cic.h, sin avisos.",
+  "banco": "hdl/29a-cic",
+  "juez": "gcc"
+ },
+ {
+  "capitulo": 29,
+  "id": "29-e9-cic-poda",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 el módulo cic_poda #(R=16, N=4, M=1, WIN=16, WOUT=16, PODA=…): el CIC de 29a en el que cada etapa descarta sus B_j bits bajos (poda de Hogenauer, modelo.poda_hogenauer(): integradores 1 a 4, peines 1 a 4 y salida, 8 bits cada uno en PODA) con una máscara, sin cambiar la latencia. Puertos los de 29a: clk, rst, x[WIN-1:0] con signo, x_val, y[WOUT-1:0] con signo, y_val. El banco compara bit a bit con el modelo podado y comprueba que la varianza del error frente a la salida exacta no pasa de 1,5 veces la de la teoría. Juez: el banco de soluciones/29-e9-cic-poda.",
+  "banco": "soluciones/29-e9-cic-poda"
+ },
+ {
+  "capitulo": 29,
+  "id": "29-e10-cic-interp",
+  "tipo": "ejercicio",
+  "prompt": "Escribe en Verilog-2005 el módulo cic_int #(R=8, N=3, M=1, WIN=16, WOUT=16): CIC interpolador con N peines a la tasa baja, relleno con R − 1 ceros y N integradores a la tasa alta. Puertos: clk, rst (síncrono, alto), x[WIN-1:0] con signo, x_val; y[WOUT-1:0] con signo e y_val: cada x_val da R salidas seguidas con y_val, escaladas por la ganancia R^(N−1)·M^N. El banco compara bit a bit con el modelo entradas seguidas y con huecos, y una continua. Juez: el banco de soluciones/29-e10-cic-interp.",
+  "banco": "soluciones/29-e10-cic-interp"
  }
 ]

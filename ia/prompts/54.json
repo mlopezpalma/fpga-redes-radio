@@ -3,6 +3,37 @@
   "capitulo": 54,
   "id": "54a-motor-red",
   "prompt": "Escribe en Verilog-2005 sintetizable el módulo motor #(P=8, LP=3, WA=32, AA=8, AB=6, AD=3, AF=6, T=16, AM=20, NZ=16) con los puertos de hdl/54a-motor-red/rtl/motor.v. Una tabla de descriptores (4 palabras de 32 bits por capa, escrita por cfg) dice para cada capa la dirección de los pesos, N, M, las palabras de entrada y salida, los sesgos, S, si es la última y, en la palabra 3, cuántas palabras de pesos tiene, ceil(M/P)·N. Cada capa: ceil(M/P) pasadas de N ciclos; cada ciclo un byte de entrada sin signo por P pesos con signo de una FIFO de 2^AF palabras. Un buscador recorre la tabla y pide ráfagas de hasta T palabras (mem_pide/mem_acepta) solo si caben en la FIFO contando las pedidas. Sin peso, el ciclo es una burbuja. h = sat(a >>> S); la última capa da los logits y el argmax con > estricto. Debe pasar tb/test_motor.py contra modelo.py.",
-  "banco": "hdl/54a-motor-red"
+  "banco": "hdl/54a-motor-red",
+  "tipo": "nucleo"
+ },
+ {
+  "capitulo": 54,
+  "id": "54a-motor-red-ip",
+  "tipo": "ip",
+  "juez": "ip",
+  "banco": "hdl/54a-motor-red",
+  "prompt": "Escribe el ip.yaml del motor #(P=8, LP=3, WA=32, AA=8, AB=6, AD=3, AF=6, T=16, AM=20, NZ=16) (reloj clk, reset rst): configuración cfg_we, cfg_dir[11:0] (bit 11: 0 descriptor, 1 sesgo) y cfg_dato[31:0]; entrada ent_val, ent_dato[8P-1:0], listo; salida val_sal, clase[3:0], punt[WA-1:0]; memoria de pesos mem_pide, mem_dir[AM-1:0], mem_lon[7:0], mem_acepta (petición de ráfaga válido/listo) y mem_val, mem_dato[8P-1:0] (las palabras pedidas, en orden, sin contrapresión: el motor ya reservó sitio). La configuración va por registros: CFG_DIR y CFG_DATO (rw) y CTRL.WE (pulso a cfg_we). Flujos: s_axis_img (ent_dato, listo) y m_axis_c ({punt, clase}, FIFO de 4). Los seis puertos mem_* salen como conduits (la memoria de ráfagas de prueba.memoria los contesta en el banco). ESTADO: RES (w1c, val_sal), DESB y LISTO; irq = (RES o DESB) y CTRL.IRQ_EN. Formato de ip.yaml (herramientas/ip.py): nombre, titulo, version, nucleo {modulo, ficheros, datos, reloj, reset}, parametros, registros (acceso rw, ro, w1c, const o pulso, cada campo ligado a un puerto del núcleo, a @<flujo>.ocupacion o a @<flujo>.desborde; los desplazamientos los pone el generador y el ID va en 0x00), flujos de entrada y salida (datos: un puerto o una lista de puertos, el primero en los bits bajos; valido; listo, o sin listo y con fifo; ultimo; usuario), interrupciones {fuente, habilita}, conduits y prueba (estímulos y referencia de modelo.py). Juez: herramientas/ip.py hdl/54a-motor-red --banco (registros, flujos e interrupción por AXI4-Lite + AXI4-Stream, Avalon y Wishbone, contra modelo.py)."
+ },
+ {
+  "capitulo": 54,
+  "id": "54a-motor-red-integracion",
+  "tipo": "integracion",
+  "juez": "gcc",
+  "banco": "hdl/54a-motor-red",
+  "prompt": "Escribe en C99, para Linux en la KV260 con la IP mapeada por /dev/uio0 (mmap de su rango), un driver que use solo la cabecera generada ip/sw/motor.h (funciones <n>_comprueba, <n>_<reg>_<campo>, <n>_pon_<reg>_<campo>, <n>_borra_<reg>_<campo>, y las macros de desplazamientos y máscaras). Función int motor_carga(uintptr_t base, const uint16_t *dir, const uint32_t *dato, int n) que comprueba el ID y escribe las n palabras de configuración (descriptores y sesgos, como las da modelo.escrituras()): para cada una, CFG_DIR, luego CFG_DATO y luego un 1 en CTRL.WE, que da un pulso de un ciclo. Devuelve n, o -1 si el ID no es el de 54a. Añade int motor_espera(uintptr_t base) que espera RES por sondeo, lo borra y devuelve 0, o -1 si DESB está a 1. Juez: gcc -std=c99 -Wall -Werror contra hdl/54a-motor-red/ip/sw/motor.h y motor.c, y un main de prueba que simula el mapa con un vector."
+ },
+ {
+  "capitulo": 54,
+  "id": "54-e9-relu-techo",
+  "tipo": "ejercicio",
+  "banco": "soluciones/54-e9-relu-techo",
+  "prompt": "Escribe en Verilog-2005 el módulo motor_techo: el motor de 54a (mismos parámetros y puertos: cfg_we, cfg_dir[11:0], cfg_dato[31:0], ent_val, ent_dato[8P-1:0], listo, val_sal, clase[3:0], punt[WA-1:0], mem_pide, mem_dir[AM-1:0], mem_lon[7:0], mem_acepta, mem_val, mem_dato[8P-1:0]) con una ReLU recortada: el techo está en los bits 31:24 de la palabra 3 del descriptor de cada capa (libres en 54a) y la salida de la capa es min(max(a >>> S, 0), techo). Con techo 255 debe dar lo mismo que 54a. Reset síncrono rst activo a nivel alto. No uses SystemVerilog. Juez: el banco cocotb de soluciones/54-e9-relu-techo contra su modelo.py."
+ },
+ {
+  "capitulo": 54,
+  "id": "54-e10-burbujas",
+  "tipo": "ejercicio",
+  "banco": "soluciones/54-e10-burbujas",
+  "prompt": "Escribe en Verilog-2005 el módulo motor_burbujas: el motor de 54a (mismos parámetros y puertos) con una salida más, burbujas[15:0]: los ciclos de cálculo sin peso disponible de la última inferencia, válida con val_sal, sin añadir ciclos. Se pone a cero al empezar cada inferencia. El banco la compara con el modelo de tiempos de 54a para varias latencias de la memoria de pesos. Reset síncrono rst activo a nivel alto. No uses SystemVerilog. Juez: el banco cocotb de soluciones/54-e10-burbujas contra su modelo.py."
  }
 ]

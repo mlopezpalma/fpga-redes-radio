@@ -1,0 +1,394 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "05c-fifo-asincrona",
+ "nombre": "fifo_asinc",
+ "titulo": "FIFO asíncrona de 32 palabras",
+ "version": "1.0",
+ "id": "0x05C00100",
+ "vlnv": "libro-fpga:libro:fifo_asinc_axi:1.0",
+ "nucleo": "fifo_asincrona",
+ "lenguaje": "verilog",
+ "ancho_direccion": 4,
+ "tamano": 16,
+ "parametros": {
+  "W": {
+   "valor": 16,
+   "expone": false,
+   "descripcion": "bits por palabra"
+  },
+  "AW": {
+   "valor": 5,
+   "expone": false,
+   "descripcion": "bits de dirección (2^AW palabras)"
+  }
+ },
+ "anchos": {},
+ "relojes": [
+  {
+   "nombre": "wclk",
+   "puerto": "wclk",
+   "mhz": 150
+  },
+  {
+   "nombre": "rclk",
+   "puerto": "rclk",
+   "mhz": 75
+  }
+ ],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "fifo_asinc_axi",
+  "avalon": "fifo_asinc_avalon",
+  "wb": "fifo_asinc_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 16 bytes, 4 bits de dirección"
+   },
+   {
+    "nombre": "wclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del dominio wclk (fifo_asincrona.wclk)"
+   },
+   {
+    "nombre": "wclk_aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset del dominio wclk, activo a nivel bajo"
+   },
+   {
+    "nombre": "rclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del dominio rclk (fifo_asincrona.rclk)"
+   },
+   {
+    "nombre": "rclk_aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset del dominio rclk, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axis_x",
+    "tipo": "AXI4-Stream",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en fifo_asincrona.din (16 bits); reloj wclk",
+    "tlast": false,
+    "reloj": "wclk"
+   },
+   {
+    "nombre": "m_axis_y",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de fifo_asincrona.dout (16 bits); FIFO de 4 palabras; reloj rclk",
+    "tlast": false,
+    "reloj": "rclk"
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras, readLatency 1"
+   },
+   {
+    "nombre": "wclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del dominio wclk (fifo_asincrona.wclk)"
+   },
+   {
+    "nombre": "wclk_reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset del dominio wclk, activo a nivel alto"
+   },
+   {
+    "nombre": "rclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del dominio rclk (fifo_asincrona.rclk)"
+   },
+   {
+    "nombre": "rclk_reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset del dominio rclk, activo a nivel alto"
+   },
+   {
+    "nombre": "asi_x",
+    "tipo": "Avalon-ST",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en fifo_asincrona.din (16 bits); reloj wclk",
+    "tlast": false,
+    "reloj": "wclk"
+   },
+   {
+    "nombre": "aso_y",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de fifo_asincrona.dout (16 bits); FIFO de 4 palabras; reloj rclk",
+    "tlast": false,
+    "reloj": "rclk"
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 4 palabras"
+   },
+   {
+    "nombre": "wclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del dominio wclk (fifo_asincrona.wclk)"
+   },
+   {
+    "nombre": "wclk_rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset del dominio wclk, activo a nivel alto"
+   },
+   {
+    "nombre": "rclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del dominio rclk (fifo_asincrona.rclk)"
+   },
+   {
+    "nombre": "rclk_rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset del dominio rclk, activo a nivel alto"
+   },
+   {
+    "nombre": "sink_x",
+    "tipo": "flujo LiteX",
+    "modo": "esclavo",
+    "ancho": 16,
+    "descripcion": "datos que entran en fifo_asincrona.din (16 bits); reloj wclk",
+    "tlast": false,
+    "reloj": "wclk"
+   },
+   {
+    "nombre": "source_y",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 16,
+    "descripcion": "datos de fifo_asincrona.dout (16 bits); FIFO de 4 palabras; reloj rclk",
+    "tlast": false,
+    "reloj": "rclk"
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 05C, versión 1.0",
+   "reset": 96469248,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 96469248,
+     "descripcion": "Identificador: 05C, versión 1.0",
+     "reloj": null,
+     "liga": "96469248",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "PROFUNDIDAD",
+   "desp": 4,
+   "descripcion": "Palabras de la FIFO (2^AW)",
+   "reset": 32,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 15,
+     "acceso": "const",
+     "reset": 32,
+     "descripcion": "Palabras de la FIFO (2^AW)",
+     "reloj": null,
+     "liga": "1 << AW",
+     "expr": "1 << AW"
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 8,
+   "descripcion": "Banderas, sincronizadas al reloj del bus",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "LLENA",
+     "lsb": 0,
+     "msb": 0,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "1 si no cabe ninguna más",
+     "reloj": "wclk",
+     "liga": "llena",
+     "expr": null
+    },
+    {
+     "nombre": "VACIA",
+     "lsb": 1,
+     "msb": 1,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "1 si no hay palabras",
+     "reloj": "rclk",
+     "liga": "vacia",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [],
+ "flujos": {
+  "entrada": [
+   {
+    "nombre": "x",
+    "partes": [
+     "din"
+    ],
+    "valido": "esc",
+    "listo": "~llena",
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 16,
+    "ancho_e": "16",
+    "dw": 16,
+    "dw_e": "16",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": "wclk",
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null
+   }
+  ],
+  "salida": [
+   {
+    "nombre": "y",
+    "partes": [
+     "dout"
+    ],
+    "valido": "valido",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [],
+    "signo": null,
+    "ancho": 16,
+    "ancho_e": "16",
+    "dw": 16,
+    "dw_e": "16",
+    "uw_e": null,
+    "ancho_usuario": null,
+    "reloj": "rclk",
+    "tiene_last": false,
+    "carril": null,
+    "pide": "lee",
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": 1,
+    "fifo": 4,
+    "credito": null,
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   }
+  ]
+ },
+ "conduits": []
+}
