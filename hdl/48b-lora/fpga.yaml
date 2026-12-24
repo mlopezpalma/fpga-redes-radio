@@ -1,0 +1,10 @@
+# LoRa: generador de chirps y demodulador (dechirp, FFT de 128 puntos de 28a por su ruta, máximo).
+# Las tablas de giros rtl/w*.hex son enlaces a las de 28a; rtl/chirp_sf7.hex la escribe modelo.py.
+top: lora_rx
+reloj: clk
+verilog: [../28a-fft/rtl/fft.v, rtl/chirp.v, rtl/lora_rx.v]
+pruebas: [tb/test_chirp.py, tb/test_lora_rx.py]
+top_prueba: {test_chirp: chirp}
+frecuencia_mhz: 100
+vivado_mhz: 250
+familias: [ecp5, gowin, xilinx, intel, efinix, gatemate, nexus]   # la FFT de 128 no cabe en la iCE40 UP5K

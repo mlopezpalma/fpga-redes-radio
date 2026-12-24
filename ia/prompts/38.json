@@ -1,0 +1,8 @@
+[
+ {
+  "capitulo": 38,
+  "id": "38b-pid",
+  "prompt": "Escribe en Verilog-2005 el módulo pid #(W=16, C=18, F=12, FD=2, UMAX=1000, WA=48) con los puertos de hdl/38b-pid/rtl/pid.v: e = cons − med y de = med_ant − med en el ciclo de en; un solo multiplicador para kp·e, ki·e y kd·de en tres ciclos; acumulador de WA bits con el producto completo; antiwindup (aw = 1): no integra si la salida anterior saturó y e empuja al mismo lado, y limita el integrador a ±UMAX·2^F; derivada filtrada dfil += (kd·de − dfil) >>> FD; u = (pt + acc + dfil + 2^(F−1)) >>> F saturada a ±UMAX; val cinco ciclos después de en. Debe pasar tb/test_pid.py contra modelo.py (adjuntos).",
+  "banco": "hdl/38b-pid"
+ }
+]

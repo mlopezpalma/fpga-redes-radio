@@ -1,0 +1,131 @@
+{
+ "id": "33b-pid>verilog",
+ "capitulo": 18,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 17.2,
+   "tokens": 969,
+   "tokens_prompt": 1421,
+   "lineas": 76,
+   "objetivo": "pid",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:37: warning: extra digits given for sized hex constant.\ngenerado.v:58: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:59: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:48: warning: Constant bit select [31] is after vector de[17:0].\ngenerado.v:48:        : Replacing select with a constant 1'bx.\ngenerado.v:49: error: No function named `resize' found in this context (pid).\ngenerado.v:56: error: No function named `resize' found in this context (pid).\ngenerado.v:56: error: Concatenation/replication may not have zero width in this context.\ngenerado.v:58: warning: Part select [48:32] is selecting after the vector pt[34:0].\ngenerado.v:58:        : Replacing the out of bound bits with 'bx.\n3 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 15.5,
+   "tokens": 868,
+   "tokens_prompt": 2663,
+   "lineas": 74,
+   "objetivo": "pid",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_pid/icarus": {
+     "pasan": 0,
+     "fallan": 5,
+     "segundos": 0.8
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 8,
+    "senales": [
+     "u",
+     "val"
+    ],
+    "lsb1": 0.179,
+    "prueba": "test_pid"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_pid.escalones failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_pid.py\", line 87, in escalones\n                                                            assert int(dut.val.value) == 1, \"val no sube a la latencia esperada\"\n                                                        AssertionError: val no sube a la latencia esperada\n                                                        assert 0 == 1\n                                                         +  where 0 = int(Logic('0'))\nWARNING  cocotb.regression                  test_pid.aleatoria failed\n                                                          File \"test_pid.py\", line 102, in aleatoria\nWARNING  cocotb.regression                  test_pid.lazo_cerrado failed\n                                                          File \"test_pid.py\", line 113, in lazo_cerrado\nWARNING  cocotb.regression                  test_pid.antiwindup failed\n                                                          File \"test_pid.py\", line 127, in antiwindup\nWARNING  cocotb.regression                  test_pid.ondas failed\n                                                          File \"test_pid.py\", line 141, in ondas\n                                                        ** test_pid.escalones             FAIL          80.00           0.00      92870.56  **\n                                                        ** test_pid.aleatoria             FAIL          80.00           0.00     166017.82  **\n                                                        ** test_pid.lazo_cerrado          FAIL         110.00           0.00      26254.47  **\n                                                        ** test_pid.antiwindup            FAIL         110.00           0.00     106386.78  **\n                                                        ** test_pid.ondas                 FAIL          80.00           0.00      69629.40  **\n                                                        **************************************************************************************",
+   "segundos_banco": 2.7,
+   "tipo_fallo": "no sintetizable"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 18.5,
+   "tokens": 991,
+   "tokens_prompt": 3992,
+   "lineas": 74,
+   "objetivo": "pid",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_pid/icarus": {
+     "pasan": 0,
+     "fallan": 5,
+     "segundos": 0.5
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 8,
+    "senales": [
+     "u",
+     "val"
+    ],
+    "lsb1": 0.179,
+    "prueba": "test_pid"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_pid.escalones failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_pid.py\", line 87, in escalones\n                                                            assert int(dut.val.value) == 1, \"val no sube a la latencia esperada\"\n                                                        AssertionError: val no sube a la latencia esperada\n                                                        assert 0 == 1\n                                                         +  where 0 = int(Logic('0'))\nWARNING  cocotb.regression                  test_pid.aleatoria failed\n                                                          File \"test_pid.py\", line 102, in aleatoria\nWARNING  cocotb.regression                  test_pid.lazo_cerrado failed\n                                                          File \"test_pid.py\", line 113, in lazo_cerrado\nWARNING  cocotb.regression                  test_pid.antiwindup failed\n                                                          File \"test_pid.py\", line 127, in antiwindup\nWARNING  cocotb.regression                  test_pid.ondas failed\n                                                          File \"test_pid.py\", line 141, in ondas\n                                                        ** test_pid.escalones             FAIL          80.00           0.00      93077.48  **\n                                                        ** test_pid.aleatoria             FAIL          80.00           0.00     167334.96  **\n                                                        ** test_pid.lazo_cerrado          FAIL         110.00           0.00     130762.46  **\n                                                        ** test_pid.antiwindup            FAIL         110.00           0.00     164651.43  **\n                                                        ** test_pid.ondas                 FAIL          80.00           0.00      95364.45  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.9,
+   "tipo_fallo": "no sintetizable"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 19.4,
+   "tokens": 998,
+   "tokens_prompt": 5445,
+   "lineas": 74,
+   "objetivo": "pid",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_pid/icarus": {
+     "pasan": 0,
+     "fallan": 5,
+     "segundos": 0.5
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 8,
+    "senales": [
+     "u",
+     "val"
+    ],
+    "lsb1": 0.179,
+    "prueba": "test_pid"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_pid.escalones failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_pid.py\", line 87, in escalones\n                                                            assert int(dut.val.value) == 1, \"val no sube a la latencia esperada\"\n                                                        AssertionError: val no sube a la latencia esperada\n                                                        assert 0 == 1\n                                                         +  where 0 = int(Logic('0'))\nWARNING  cocotb.regression                  test_pid.aleatoria failed\n                                                          File \"test_pid.py\", line 102, in aleatoria\nWARNING  cocotb.regression                  test_pid.lazo_cerrado failed\n                                                          File \"test_pid.py\", line 113, in lazo_cerrado\nWARNING  cocotb.regression                  test_pid.antiwindup failed\n                                                          File \"test_pid.py\", line 127, in antiwindup\nWARNING  cocotb.regression                  test_pid.ondas failed\n                                                          File \"test_pid.py\", line 141, in ondas\n                                                        ** test_pid.escalones             FAIL          80.00           0.00      92737.28  **\n                                                        ** test_pid.aleatoria             FAIL          80.00           0.00     167184.59  **\n                                                        ** test_pid.lazo_cerrado          FAIL         110.00           0.00     132405.05  **\n                                                        ** test_pid.antiwindup            FAIL         110.00           0.00     151958.26  **\n                                                        ** test_pid.ondas                 FAIL          80.00           0.00     104934.82  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.9,
+   "tipo_fallo": "no sintetizable"
+  }
+ ],
+ "fin": true
+}

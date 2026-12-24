@@ -1,0 +1,41 @@
+El problema radica en la lógica de las salidas `y` y `y_val`. La salida `y_val` debe estar retrasada en dos flancos con respecto a `x_val`, pero actualmente se está asignando `y_val` al mismo ciclo que `x_val`. Corrigiendo esto, podemos asegurar el correcto retraso de la señal `y_val`.
+
+Aquí tienes el código corregido:
+
+```verilog
+module media_exp #(parameter W=16, parameter K=4, parameter G=4) (
+    input wire clk,
+    input wire rst,
+    input wire x_val,
+    input wire signed [W-1:0] x,
+    output reg signed [W-1:0] y,
+    output reg y_val
+);
+    reg signed [W+G-1:0] acc;
+    
+    always @(posedge clk) begin
+        if (rst) begin
+            acc <= 0;
+            y_val <= 0;
+        end else if (x_val) begin
+            acc <= acc + ((x << G) - acc) >> K;
+        end
+    end
+    
+    always @(posedge clk) begin
+        if (!rst && !y_val) begin
+            y <= 0;
+        end else if (x_val) begin
+            y <= (acc + (1 << (G-1))) >> G;
+        end
+    end
+    
+    always @(posedge clk) begin
+        if (x_val) begin
+            y_val <= x_val;
+        end
+    end
+endmodule
+```
+
+En este código, la asignación de `y_val` se realiza en el mismo ciclo que la actualización del registro `acc`, lo cual garantiza un retraso de dos flancos con respecto a `x_val`.

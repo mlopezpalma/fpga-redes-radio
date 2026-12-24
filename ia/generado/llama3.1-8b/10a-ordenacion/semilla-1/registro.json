@@ -1,0 +1,77 @@
+{
+ "id": "10a-ordenacion",
+ "capitulo": 10,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "amaranth",
+ "adjuntos": [
+  "tb/test_ordenacion.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 27.5,
+   "tokens": 1503,
+   "tokens_prompt": 1789,
+   "lineas": 157,
+   "objetivo": "ordenacion",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "Traceback (most recent call last):\n  File \"generado_amaranth.py\", line 4, in <module>\n    from amaranth.synthesis import infer_clock_domain\nModuleNotFoundError: No module named 'amaranth.synthesis'\n",
+   "segundos_banco": 0.1,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 27.7,
+   "tokens": 1508,
+   "tokens_prompt": 3388,
+   "lineas": 157,
+   "objetivo": "ordenacion",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "Traceback (most recent call last):\n  File \"generado_amaranth.py\", line 4, in <module>\n    from amaranth import synthesis\nImportError: cannot import name 'synthesis' from 'amaranth' (__init__.py)\n",
+   "segundos_banco": 0.1,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 21.4,
+   "tokens": 1128,
+   "tokens_prompt": 4996,
+   "lineas": 125,
+   "objetivo": "ordenacion",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "Traceback (most recent call last):\n  File \"generado_amaranth.py\", line 6, in <module>\n    class Ordenacion(Module):\n  File \"_dsl.py\", line 268, in __init_subclass__\n    raise SyntaxError(\"Instead of inheriting from `Module`, inherit from `Elaboratable` \"\namaranth.hdl._ast.SyntaxError: Instead of inheriting from `Module`, inherit from `Elaboratable` and return a `Module` from the `elaborate(self, platform)` method\n",
+   "segundos_banco": 0.1,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 21.3,
+   "tokens": 1090,
+   "tokens_prompt": 6281,
+   "lineas": 125,
+   "objetivo": "ordenacion",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "Traceback (most recent call last):\n  File \"generado_amaranth.py\", line 6, in <module>\n    class Ordenacion(Module):\n  File \"_dsl.py\", line 268, in __init_subclass__\n    raise SyntaxError(\"Instead of inheriting from `Module`, inherit from `Elaboratable` \"\namaranth.hdl._ast.SyntaxError: Instead of inheriting from `Module`, inherit from `Elaboratable` and return a `Module` from the `elaborate(self, platform)` method\n",
+   "segundos_banco": 0.1,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

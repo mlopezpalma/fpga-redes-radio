@@ -1,0 +1,71 @@
+module svpwm(
+    input  [W-1:0] valfa, vbeta,
+    output [B-1:0] ca, cb, cc,
+    output         pwm, pico,
+    input  clk, rst
+);
+
+parameter W = 16;
+parameter B = 11;
+parameter C3 = 'h56756;
+
+reg signed [W-1:0] val_ent, val_sal;
+reg signed [B-1:0] portadora, c, pwm_a, pwm_b, pwm_c;
+
+wire pico_signal;
+
+always @(posedge clk) begin
+    if (rst) begin
+        val_ent <= 0;
+        portadora <= 'h8000;
+    end else begin
+        val_ent <= ~val_ent;
+        if (val_ent == 1'b1) begin
+            ca <= vbeta >> 1;
+            cb <= -vbeta >> 1;
+            cc <= -(valfa + (-vbeta)) >> 1;
+        end
+    end
+end
+
+always @(posedge clk) begin
+    if (val_ent == 1'b1 && val_sal != 1'b1) begin
+        portadora <= portadora + 1;
+    end else if (val_ent != 1'b1 && val_sal == 1'b1) begin
+        portadora <= portadora - 1;
+    end
+end
+
+always @(posedge clk) begin
+    c <= portadora < ca;
+end
+
+always @(posedge clk) begin
+    pwm_a <= portadora < ca;
+    pwm_b <= portadora < cb;
+    pwm_c <= portadora < cc;
+end
+
+always @(posedge clk) begin
+    pico_signal <= (portadora == ca);
+end
+
+always @(posedge clk) begin
+    if (val_ent == 1'b1 && val_sal != 1'b1) begin
+        // portadora triangular de B bits 0…2^B−1, 2^B−1…0 (periodo 2·2^B)
+        pwm <= c;
+    end else if (val_ent != 1'b1 && val_sal == 1'b1) begin
+        // registrada: la muestra k es la comparación de la portadora en k − 1
+        pwm <= c;
+    end
+end
+
+always @(posedge clk) begin
+    pico <= pico_signal & ~pwm_a & ~pwm_b & ~pwm_c;
+end
+
+assign ca = vbeta >> 1;
+assign cb = -vbeta >> 1;
+assign cc = -(valfa + (-vbeta)) >> 1;
+
+endmodule

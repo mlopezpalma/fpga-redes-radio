@@ -1,0 +1,8 @@
+[
+ {
+  "capitulo": 51,
+  "id": "51a-neurona",
+  "prompt": "Escribe en Verilog-2005 sintetizable el módulo neurona #(BX=8, BW=8, NLOG=8, BM=16, WA=BX+BW+NLOG+1) con los puertos de hdl/51a-neurona/rtl/neurona.v. Un par (x sin signo, w con signo) por ciclo con val; primero carga sesgo + x*w; ultimo cierra la neurona. Requantiza: y = sat(floor(acc*m0/2^desp + 1/2), 0, 2^BX - 1), con m0 sin signo y 1 ≤ desp ≤ 63. Cinco etapas: x*w, acumulador, acc*m0, desplazamiento de desp-1 bits, redondeo y recorte; latencia 5 desde ultimo; neuronas seguidas sin huecos; rst solo borra la validez. Debe pasar tb/test_neurona.py, que compara con modelo.py (adjuntos).",
+  "banco": "hdl/51a-neurona"
+ }
+]

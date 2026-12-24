@@ -1,0 +1,77 @@
+{
+ "id": "28a-sobel",
+ "capitulo": 28,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_ventana.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 10.3,
+   "tokens": 524,
+   "tokens_prompt": 2183,
+   "lineas": 62,
+   "objetivo": "ventana3x3",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:38: error: Could not find variable ``within_window'' in ``sobel.u_ventana''\ngenerado.v:44: error: Could not find variable ``within_window'' in ``sobel.u_ventana''\ngenerado.v:46: warning: ventana[72+:8] is selecting after vector.\ngenerado.v:51: error: Could not find variable ``within_window'' in ``sobel.u_ventana''\n3 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 9.5,
+   "tokens": 524,
+   "tokens_prompt": 2860,
+   "lineas": 62,
+   "objetivo": "ventana3x3",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:38: error: Could not find variable ``within_window'' in ``sobel.u_ventana''\ngenerado.v:44: error: Could not find variable ``within_window'' in ``sobel.u_ventana''\ngenerado.v:46: warning: ventana[72+:8] is selecting after vector.\ngenerado.v:51: error: Could not find variable ``within_window'' in ``sobel.u_ventana''\n3 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 11.2,
+   "tokens": 606,
+   "tokens_prompt": 3537,
+   "lineas": 62,
+   "objetivo": "ventana3x3",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:38: error: Could not find variable ``within_window'' in ``sobel.u_ventana''\ngenerado.v:44: error: Could not find variable ``within_window'' in ``sobel.u_ventana''\ngenerado.v:46: warning: ventana[72+:8] is selecting after vector.\ngenerado.v:51: error: Could not find variable ``within_window'' in ``sobel.u_ventana''\n3 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 12.5,
+   "tokens": 660,
+   "tokens_prompt": 4296,
+   "lineas": 58,
+   "objetivo": "ventana3x3",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:43: warning: ventana[72+:8] is selecting after vector.\ngenerado.v:44: error: Unable to bind wire/reg/memory `r' in `sobel.u_ventana'\ngenerado.v:44: error: Unable to bind wire/reg/memory `c' in `sobel.u_ventana'\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

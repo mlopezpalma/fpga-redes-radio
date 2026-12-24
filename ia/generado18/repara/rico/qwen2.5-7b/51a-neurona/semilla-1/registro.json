@@ -1,0 +1,98 @@
+{
+ "id": "46a-neurona",
+ "modelo": "qwen2.5-7b",
+ "semilla": 1,
+ "condicion": "rico",
+ "parte_de": 1,
+ "intentos": [
+  {
+   "intento": 0,
+   "compila": true,
+   "segundos_generacion": 0,
+   "sintetizable": true,
+   "pasa": false,
+   "pruebas": [
+    0,
+    4
+   ],
+   "vcd": {
+    "diverge": true,
+    "ciclo": 8,
+    "senales": [
+     "val_sal"
+    ],
+    "tipo": "latencia",
+    "desfase": -4,
+    "prueba": "test_neurona"
+   },
+   "mensaje_extra": "Primera discrepancia con el modelo de referencia: prueba `test_neurona`, flanco 8 desde el arranque.\n  salida val_sal: esperado 0, obtenido 1\nFlancos 4 a 8:\n  entrada rst: [0, 0, 0, 0, 0]\n  entrada val: [1, 1, 1, 1, 1]\n  entrada primero: [1, 0, 0, 0, 1]\n  entrada ultimo: [0, 0, 0, 1, 0]\n  entrada x: [10, 20, 30, 40, -56]\n  entrada w: [1, -2, 3, 4, -5]\n  entrada sesgo: [6, 6, 6, 6, 100]\n  entrada m0: [-32768, -32768, -32768, -32768, -32768]\n  entrada desp: [18, 18, 18, 18, 18]\n  salida y: esperada ['X', 'X', 'X', 'X', 'X'], obtenida [0, 0, 1, 0, 1]\n  salida val_sal: esperada [0, 0, 0, 0, 0], obtenida [0, 0, 0, 0, 1]\nLo que parece: la salida obtenida es la esperada desplazada -4 ciclo(s): sobra o falta un registro."
+  },
+  {
+   "intento": 1,
+   "compila": true,
+   "segundos_generacion": 11.9,
+   "sintetizable": true,
+   "pasa": false,
+   "pruebas": [
+    0,
+    4
+   ],
+   "vcd": {
+    "diverge": true,
+    "ciclo": 8,
+    "senales": [
+     "val_sal"
+    ],
+    "tipo": "latencia",
+    "desfase": -4,
+    "prueba": "test_neurona"
+   },
+   "mensaje_extra": "Primera discrepancia con el modelo de referencia: prueba `test_neurona`, flanco 8 desde el arranque.\n  salida val_sal: esperado 0, obtenido 1\nFlancos 4 a 8:\n  entrada rst: [0, 0, 0, 0, 0]\n  entrada val: [1, 1, 1, 1, 1]\n  entrada primero: [1, 0, 0, 0, 1]\n  entrada ultimo: [0, 0, 0, 1, 0]\n  entrada x: [10, 20, 30, 40, -56]\n  entrada w: [1, -2, 3, 4, -5]\n  entrada sesgo: [6, 6, 6, 6, 100]\n  entrada m0: [-32768, -32768, -32768, -32768, -32768]\n  entrada desp: [18, 18, 18, 18, 18]\n  salida y: esperada ['X', 'X', 'X', 'X', 'X'], obtenida [0, 0, 1, 0, 1]\n  salida val_sal: esperada [0, 0, 0, 0, 0], obtenida [0, 0, 0, 0, 1]\nLo que parece: la salida obtenida es la esperada desplazada -4 ciclo(s): sobra o falta un registro."
+  },
+  {
+   "intento": 2,
+   "compila": true,
+   "segundos_generacion": 13.6,
+   "sintetizable": true,
+   "pasa": false,
+   "pruebas": [
+    0,
+    4
+   ],
+   "vcd": {
+    "diverge": true,
+    "ciclo": 8,
+    "senales": [
+     "val_sal"
+    ],
+    "tipo": "latencia",
+    "desfase": -4,
+    "prueba": "test_neurona"
+   },
+   "mensaje_extra": "Primera discrepancia con el modelo de referencia: prueba `test_neurona`, flanco 8 desde el arranque.\n  salida val_sal: esperado 0, obtenido 1\nFlancos 4 a 8:\n  entrada rst: [0, 0, 0, 0, 0]\n  entrada val: [1, 1, 1, 1, 1]\n  entrada primero: [1, 0, 0, 0, 1]\n  entrada ultimo: [0, 0, 0, 1, 0]\n  entrada x: [10, 20, 30, 40, -56]\n  entrada w: [1, -2, 3, 4, -5]\n  entrada sesgo: [6, 6, 6, 6, 100]\n  entrada m0: [-32768, -32768, -32768, -32768, -32768]\n  entrada desp: [18, 18, 18, 18, 18]\n  salida y: esperada ['X', 'X', 'X', 'X', 'X'], obtenida [0, 0, 1, 0, 1]\n  salida val_sal: esperada [0, 0, 0, 0, 0], obtenida [0, 0, 0, 0, 1]\nLo que parece: la salida obtenida es la esperada desplazada -4 ciclo(s): sobra o falta un registro."
+  },
+  {
+   "intento": 3,
+   "compila": true,
+   "segundos_generacion": 13.8,
+   "sintetizable": true,
+   "pasa": false,
+   "pruebas": [
+    0,
+    4
+   ],
+   "vcd": {
+    "diverge": true,
+    "ciclo": 12,
+    "senales": [
+     "val_sal"
+    ],
+    "tipo": "latencia",
+    "desfase": -1,
+    "prueba": "test_neurona"
+   },
+   "mensaje_extra": "Primera discrepancia con el modelo de referencia: prueba `test_neurona`, flanco 12 desde el arranque.\n  salida val_sal: esperado 1, obtenido 0\nFlancos 8 a 12:\n  entrada rst: [0, 0, 0, 0, 0]\n  entrada val: [1, 1, 1, 1, 1]\n  entrada primero: [1, 0, 0, 0, 1]\n  entrada ultimo: [0, 0, 0, 1, 0]\n  entrada x: [-56, 0, -1, 7, -1]\n  entrada w: [-5, 9, -1, 2, 127]\n  entrada sesgo: [100, 100, 100, 100, 0]\n  entrada m0: [-32768, -32768, -32768, -32768, -32768]\n  entrada desp: [18, 18, 18, 18, 18]\n  salida y: esperada ['X', 'X', 'X', 'X', 28], obtenida [0, 0, 0, 0, 0]\n  salida val_sal: esperada [0, 0, 0, 0, 1], obtenida [0, 0, 0, 0, 0]\nLo que parece: la salida obtenida es la esperada desplazada -1 ciclo(s): sobra o falta un registro."
+  }
+ ],
+ "fin": true
+}

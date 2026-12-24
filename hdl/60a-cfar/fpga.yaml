@@ -1,0 +1,10 @@
+# 60a-cfar: detector de ocupación del capítulo 60 (CA-CFAR por bin y máscara de canales).
+# Entrada: el flujo de un espectro de potencia (p. ej. soluciones/28-e10-espectrometro con N = 128 y L = 3);
+# salida: una decisión por bin (KMIN…KMAX) y la máscara de los C canales. Especificación: modelo.py.
+top: cfar
+reloj: clk
+verilog: [rtl/cfar.v]
+vhdl: [rtl/cfar.vhd]
+pruebas: [tb/test_cfar.py]
+frecuencia_mhz: 100
+vivado_mhz: 300

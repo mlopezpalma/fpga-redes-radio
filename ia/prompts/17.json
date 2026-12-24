@@ -1,0 +1,8 @@
+[
+ {
+  "capitulo": 17,
+  "id": "17a-media-exp",
+  "prompt": "Escribe en Verilog-2005 sintetizable el módulo media_exp #(W=16, K=4, G=4) con entradas clk, rst, x (W bits con signo) y x_val, y salidas registradas y (W bits con signo) e y_val. Media exponencial con G bits de guarda: acc, de W+G bits con signo, vale y·2^G; en cada flanco con x_val = 1, acc <= acc + ((x·2^G − acc) >>> K), con la diferencia en W+G+1 bits. En cada flanco, y <= (acc + 2^(G−1)) >>> G con el acc de antes del flanco (redondeo al más cercano). y_val es x_val retrasada dos flancos (latencia 2). rst síncrono y activo alto borra acc y las validez; y no tiene reset. Debe pasar tb/test_media_exp.py, que compara cada ciclo bit a bit con modelo.py (adjuntos).",
+  "banco": "hdl/17a-media-exp"
+ }
+]

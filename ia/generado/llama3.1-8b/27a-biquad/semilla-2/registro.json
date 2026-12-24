@@ -1,0 +1,88 @@
+{
+ "id": "22a-biquad",
+ "capitulo": 22,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_biquad.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 10.1,
+   "tokens": 504,
+   "tokens_prompt": 2181,
+   "lineas": 52,
+   "objetivo": "biquad",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:20: error: desb is not a valid l-value in biquad.\ngenerado.v:7:      : desb is declared here as wire.\ngenerado.v:28: error: desb is not a valid l-value in biquad.\ngenerado.v:7:      : desb is declared here as wire.\ngenerado.v:32: warning: Constant bit select [17] is after vector x[15:0].\ngenerado.v:32:        : Replacing select with a constant 1'bx.\ngenerado.v:32: warning: Constant bit select [34] is after vector x[15:0].\ngenerado.v:32:        : Replacing select with a constant 1'bx.\ngenerado.v:32: error: can not select part of scalar: y\ngenerado.v:32: error: can not select part of scalar: y\ngenerado.v:39: error: desb is not a valid l-value in biquad.\ngenerado.v:7:      : desb is declared here as wire.\ngenerado.v:48: error: modo is not a valid l-value in biquad.\ngenerado.v:10:      : modo is declared here as wire.\n6 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 11.7,
+   "tokens": 629,
+   "tokens_prompt": 3003,
+   "lineas": 53,
+   "objetivo": "biquad",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:33: warning: Part select [34:0] is selecting after the vector x[15:0].\ngenerado.v:33:        : Replacing the out of bound bits with 'bx.\ngenerado.v:33: error: can not select part of scalar: y\ngenerado.v:33: error: can not select part of scalar: y\ngenerado.v:49: error: modo is not a valid l-value in biquad.\ngenerado.v:10:      : modo is declared here as wire.\n3 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 11.6,
+   "tokens": 617,
+   "tokens_prompt": 3800,
+   "lineas": 53,
+   "objetivo": "biquad",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:33: error: can not select part of scalar: y\ngenerado.v:33: error: can not select part of scalar: y\ngenerado.v:49: error: modo is not a valid l-value in biquad.\ngenerado.v:10:      : modo is declared here as wire.\n3 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 12.0,
+   "tokens": 631,
+   "tokens_prompt": 4540,
+   "lineas": 56,
+   "objetivo": "biquad",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_biquad/icarus": {
+     "pasan": 0,
+     "fallan": 6,
+     "segundos": 0.3
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "           test_biquad.ciclo_limite failed\n                                                          File \"test_biquad.py\", line 111, in ciclo_limite\n                                                        ValueError: Int value (-124592) out of range for assignment of 17-bit signal ('a1')\nINFO     cocotb.regression                  running test_biquad.aleatoria (5/6)\nWARNING  cocotb.regression                  test_biquad.aleatoria failed\n                                                          File \"test_biquad.py\", line 59, in recoge\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: biquad contains no child object named val_sal\nINFO     cocotb.regression                  running test_biquad.arranque (6/6)\n                                                            Traza para el diagrama de tiempos: reset, latencia de 3 ciclos y respuesta al impulso.\nWARNING  cocotb.regression                  test_biquad.arranque failed\n                                                          File \"test_biquad.py\", line 139, in arranque\n                                                        ValueError: Int value (-97361) out of range for assignment of 17-bit signal ('a1')\nINFO     cocotb.regression                  ******************************************************************************************\n                                                        ** test_biquad.impulso_ecualizador    FAIL           0.00           0.00          0.00  **\n                                                        ** test_biquad.realimentacion_error   FAIL           0.00           0.00          0.00  **\n                                                        ** test_biquad.saturacion             FAIL           0.00           0.00          0.00  **\n                                                        ** test_biquad.ciclo_limite           FAIL           0.00           0.00          0.00  **\n                                                        ** test_biquad.aleatoria              FAIL          30.00           0.00      15804.05  **\n                                                        ** test_biquad.arranque               FAIL           0.00           0.00          0.00  **\n                                                        ******************************************************************************************",
+   "segundos_banco": 1.0,
+   "tipo_fallo": "latencia"
+  }
+ ],
+ "fin": true
+}

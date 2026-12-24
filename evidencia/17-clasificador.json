@@ -1,0 +1,205 @@
+{
+ "reset_acc": {
+  "diseno": "17a-media-exp",
+  "imita": "olvida borrar el acumulador con rst",
+  "esperado": "reset",
+  "obtenido": "reset",
+  "acierta": true,
+  "pruebas_que_fallan": 5,
+  "vcd": {
+   "diverge": true,
+   "ciclo": 1,
+   "senales": [
+    "y"
+   ],
+   "tipo": "reset",
+   "prueba": "test_media_exp"
+  }
+ },
+ "latencia_val": {
+  "diseno": "17a-media-exp",
+  "imita": "y_val con un registro de menos",
+  "esperado": "latencia",
+  "obtenido": "latencia",
+  "acierta": true,
+  "pruebas_que_fallan": 5,
+  "vcd": {
+   "diverge": true,
+   "ciclo": 5,
+   "senales": [
+    "y_val"
+   ],
+   "tipo": "latencia",
+   "desfase": -1,
+   "prueba": "test_media_exp"
+  }
+ },
+ "latencia_y": {
+  "diseno": "17a-media-exp",
+  "imita": "y con el acumulador nuevo, un ciclo antes",
+  "esperado": "latencia",
+  "obtenido": "latencia",
+  "acierta": true,
+  "pruebas_que_fallan": 5,
+  "vcd": {
+   "diverge": true,
+   "ciclo": 5,
+   "senales": [
+    "y"
+   ],
+   "tipo": "latencia",
+   "desfase": -1,
+   "prueba": "test_media_exp"
+  }
+ },
+ "desplaza_logico": {
+  "diseno": "17a-media-exp",
+  "imita": ">> lógico en vez de >>> aritmético",
+  "esperado": "signo",
+  "obtenido": "signo",
+  "acierta": true,
+  "pruebas_que_fallan": 5,
+  "vcd": {
+   "diverge": true,
+   "ciclo": 46,
+   "senales": [
+    "y"
+   ],
+   "tipo": "signo",
+   "evento": 44,
+   "prueba": "test_media_exp"
+  }
+ },
+ "sin_signed": {
+  "diseno": "17a-media-exp",
+  "imita": "la diferencia sin signed",
+  "esperado": "signo",
+  "obtenido": "signo",
+  "acierta": true,
+  "pruebas_que_fallan": 5,
+  "vcd": {
+   "diverge": true,
+   "ciclo": 46,
+   "senales": [
+    "y"
+   ],
+   "tipo": "signo",
+   "evento": 44,
+   "prueba": "test_media_exp"
+  }
+ },
+ "anchura_dif": {
+  "diseno": "17a-media-exp",
+  "imita": "la diferencia sin el bit de más",
+  "esperado": "anchura",
+  "obtenido": "anchura",
+  "acierta": true,
+  "pruebas_que_fallan": 3,
+  "vcd": {
+   "diverge": true,
+   "ciclo": 319,
+   "senales": [
+    "y"
+   ],
+   "tipo": "anchura",
+   "evento": 317,
+   "prueba": "test_media_exp"
+  }
+ },
+ "redondeo": {
+  "diseno": "17a-media-exp",
+  "imita": "trunca en vez de redondear (±1 LSB)",
+  "esperado": "otro",
+  "obtenido": "otro",
+  "acierta": true,
+  "pruebas_que_fallan": 5,
+  "vcd": {
+   "diverge": true,
+   "ciclo": 6,
+   "senales": [
+    "y"
+   ],
+   "lsb1": 1.0,
+   "prueba": "test_media_exp"
+  }
+ },
+ "reset_y": {
+  "diseno": "17a-media-exp",
+  "imita": "pone reset a y: inocuo, debe pasar",
+  "esperado": null,
+  "obtenido": null,
+  "acierta": true,
+  "pruebas_que_fallan": 0,
+  "vcd": null
+ },
+ "mac_sin_signed": {
+  "diseno": "02a-mac",
+  "imita": "a sin signed: producto sin signo",
+  "esperado": "signo",
+  "obtenido": "otro",
+  "acierta": false,
+  "pruebas_que_fallan": 4,
+  "vcd": {
+   "diverge": true,
+   "ciclo": 5,
+   "senales": [
+    "acc"
+   ],
+   "lsb1": 0.0,
+   "prueba": "test_mac"
+  }
+ },
+ "mac_latencia": {
+  "diseno": "02a-mac",
+  "imita": "val un ciclo antes",
+  "esperado": "latencia",
+  "obtenido": "latencia",
+  "acierta": true,
+  "pruebas_que_fallan": 6,
+  "vcd": {
+   "diverge": true,
+   "ciclo": 4,
+   "senales": [
+    "val"
+   ],
+   "tipo": "latencia",
+   "desfase": -1,
+   "prueba": "test_mac"
+  }
+ },
+ "mac_anchura": {
+  "diseno": "02a-mac",
+  "imita": "producto con un bit menos",
+  "esperado": "anchura",
+  "obtenido": "anchura",
+  "acierta": true,
+  "pruebas_que_fallan": 3,
+  "vcd": {
+   "diverge": true,
+   "ciclo": 8,
+   "senales": [
+    "acc"
+   ],
+   "lsb1": 0.0,
+   "tipo": "anchura",
+   "prueba": "test_mac"
+  }
+ },
+ "mac_reset": {
+  "diseno": "02a-mac",
+  "imita": "acc sin reset",
+  "esperado": "reset",
+  "obtenido": "reset",
+  "acierta": true,
+  "pruebas_que_fallan": 2,
+  "vcd": {
+   "diverge": true,
+   "ciclo": 0,
+   "senales": [
+    "acc"
+   ],
+   "tipo": "reset",
+   "prueba": "test_mac"
+  }
+ }
+}

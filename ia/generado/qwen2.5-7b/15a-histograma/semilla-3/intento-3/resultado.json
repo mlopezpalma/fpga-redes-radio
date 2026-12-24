@@ -1,0 +1,32 @@
+{
+ "intento": 3,
+ "segundos_generacion": 8.0,
+ "tokens": 403,
+ "tokens_prompt": 4841,
+ "lineas": 32,
+ "objetivo": "histograma",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": false,
+ "simulacion": {
+  "test_histograma/icarus": {
+   "pasan": 0,
+   "fallan": 6,
+   "segundos": 1.3
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 3,
+  "senales": [
+   "cuenta"
+  ],
+  "tipo": "reset",
+  "prueba": "test_histograma"
+ },
+ "errores_sim": "b.regression                  test_histograma.satura failed\n                                                          File \"test_histograma.py\", line 82, in satura\n                                                            assert errores == 0, f\"{errores} ciclos distintos del modelo\"\n                                                        AssertionError: 1 ciclos distintos del modelo\n                                                        assert 1 == 0\nINFO     cocotb.regression                  running test_histograma.aleatoria (5/6)\nWARNING  cocotb.regression                  test_histograma.aleatoria failed\n                                                          File \"test_histograma.py\", line 105, in aleatoria\n                                                        ValueError: 500 is not convertible to Logic\nINFO     cocotb.regression                  running test_histograma.traza_choque (6/6)\n                                                            Traza del diagrama de tiempos: tres muestras iguales seguidas, otra distinta y la consulta.\nWARNING  cocotb.regression                  test_histograma.traza_choque failed\n                                                          File \"test_histograma.py\", line 115, in traza_choque\nINFO     cocotb.regression                  ****************************************************************************************************\n                                                        ** test_histograma.borra_al_arrancar            FAIL       10295.00           0.16      62455.73  **\n                                                        ** test_histograma.muestra_constante            FAIL       10276.00           0.16      62597.29  **\n                                                        ** test_histograma.lectura_y_muestra_a_la_vez   FAIL       10276.00           0.16      64264.58  **\n                                                        ** test_histograma.satura                       FAIL       10276.00           0.16      64198.14  **\n                                                        ** test_histograma.aleatoria                    FAIL       10276.00           0.22      46379.30  **\n                                                        ** test_histograma.traza_choque                 FAIL       10276.00           0.16      64557.44  **\n                                                        ****************************************************************************************************",
+ "segundos_banco": 4.7,
+ "tipo_fallo": "no sintetizable"
+}

@@ -1,0 +1,48 @@
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.10.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/simulator.cpython-310-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.10.19 interpreter at /home/manuel/.venvs/fpga/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797697035
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_led.dos_vueltas (1/4)
+                                                            Dos vueltas completas del contador, 2·2^N ciclos, bit a bit.
+ 81950.00ns WARNING  cocotb.regression                  test_led.dos_vueltas failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/01a-contador-led/semilla-2/intento-1/hdl/01a-contador-led/tb/test_led.py", line 43, in dos_vueltas
+                                                            assert errores == 0, f"{errores} ciclos distintos del modelo"
+                                                        AssertionError: 2720 ciclos distintos del modelo
+                                                        assert 2720 == 0
+ 81950.00ns INFO     cocotb.regression                  running test_led.ciclo_de_trabajo (2/4)
+                                                            Física: en cada periodo de PWM el LED está encendido brillo/2^W del tiempo.
+122940.00ns WARNING  cocotb.regression                  test_led.ciclo_de_trabajo failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/01a-contador-led/semilla-2/intento-1/hdl/01a-contador-led/tb/test_led.py", line 60, in ciclo_de_trabajo
+                                                            assert malos == 0, f"{malos} periodos de PWM con un ciclo de trabajo distinto de brillo/2^W"
+                                                        AssertionError: 240 periodos de PWM con un ciclo de trabajo distinto de brillo/2^W
+                                                        assert 240 == 0
+122940.00ns INFO     cocotb.regression                  running test_led.aleatoria (3/4)
+                                                            Resets en instantes al azar (semilla 1): tras cada uno la secuencia vuelve a empezar igual.
+216230.00ns WARNING  cocotb.regression                  test_led.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/01a-contador-led/semilla-2/intento-1/hdl/01a-contador-led/tb/test_led.py", line 71, in aleatoria
+                                                            assert errores == 0, f"{errores} ciclos distintos del modelo"
+                                                        AssertionError: 2876 ciclos distintos del modelo
+                                                        assert 2876 == 0
+216230.00ns INFO     cocotb.regression                  running test_led.arranque (4/4)
+                                                            Traza para el diagrama de tiempos: reset y primeros periodos de PWM.
+260270.00ns INFO     cocotb.regression                  test_led.arranque passed
+260270.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_led.dos_vueltas           FAIL       81950.00           0.76     107277.66  **
+                                                        ** test_led.ciclo_de_trabajo      FAIL       40990.00           0.35     115668.10  **
+                                                        ** test_led.aleatoria             FAIL       93290.00           0.86     108047.35  **
+                                                        ** test_led.arranque              PASS       44040.00           0.64      68406.00  **
+                                                        **************************************************************************************
+                                                        ** TESTS=4 PASS=1 FAIL=3 SKIP=0             260270.00           2.63      99042.12  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia/llama3.1-8b/01a-contador-led/s2-k1/01a-contador-led/icarus-test_led/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_led/icarus": {"pasan": 1, "fallan": 3, "segundos": 2.9}}}

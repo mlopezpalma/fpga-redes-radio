@@ -1,0 +1,32 @@
+{
+ "intento": 4,
+ "segundos_generacion": 17.2,
+ "tokens": 941,
+ "tokens_prompt": 3696,
+ "lineas": 59,
+ "objetivo": "eco",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": false,
+ "simulacion": {
+  "test_eco/icarus": {
+   "pasan": 0,
+   "fallan": 4,
+   "segundos": 0.4
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 5,
+  "senales": [
+   "val_sal"
+  ],
+  "lsb1": 1.0,
+  "prueba": "test_eco"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_eco.impulso failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_eco.py\", line 59, in impulso\n                                                        AttributeError: 'Logic' object has no attribute 'to_signed'\nINFO     cocotb.regression                  running test_eco.satura (2/4)\nWARNING  cocotb.regression                  test_eco.satura failed\n                                                          File \"test_eco.py\", line 73, in satura\nINFO     cocotb.regression                  running test_eco.aleatoria (3/4)\nWARNING  cocotb.regression                  test_eco.aleatoria failed\n                                                          File \"test_eco.py\", line 88, in aleatoria\nINFO     cocotb.regression                  running test_eco.arranque (4/4)\nWARNING  cocotb.regression                  test_eco.arranque failed\n                                                          File \"traza.py\", line 39, in captura\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: eco contains no child object named q\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_eco.impulso               FAIL         110.00           0.01       7682.01  **\n                                                        ** test_eco.satura                FAIL         120.00           0.01       9101.29  **\n                                                        ** test_eco.aleatoria             FAIL         120.00           0.01       9178.60  **\n                                                        ** test_eco.arranque              FAIL          40.00           0.01       2874.69  **\n                                                        **************************************************************************************",
+ "segundos_banco": 9.5,
+ "tipo_fallo": "no sintetizable"
+}

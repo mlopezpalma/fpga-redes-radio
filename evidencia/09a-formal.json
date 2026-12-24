@@ -1,0 +1,334 @@
+{
+ "fecha": 1797672338.203705,
+ "t_prueba": 16,
+ "max_pruebas": 100000,
+ "original": {
+  "prove_k3": {
+   "estado": "UNKNOWN",
+   "segundos": 2.37,
+   "aserciones_falladas": [
+    "always @(*) assert (espera[i] <= N - 1);"
+   ],
+   "paso_fallo": null,
+   "pasos_cubiertos": [],
+   "vcd": [
+    "arbitro_prove/engine_0/trace_induct.vcd"
+   ]
+  },
+  "prove_k4": {
+   "estado": "UNKNOWN",
+   "segundos": 2.31,
+   "aserciones_falladas": [
+    "always @(*) assert (espera[i] <= N - 1);"
+   ],
+   "paso_fallo": null,
+   "pasos_cubiertos": [],
+   "vcd": [
+    "arbitro_prove/engine_0/trace_induct.vcd"
+   ]
+  },
+  "prove_k5": {
+   "estado": "PASS",
+   "segundos": 2.0,
+   "aserciones_falladas": [],
+   "paso_fallo": null,
+   "pasos_cubiertos": [],
+   "vcd": []
+  },
+  "prove_k6": {
+   "estado": "PASS",
+   "segundos": 1.88,
+   "aserciones_falladas": [],
+   "paso_fallo": null,
+   "pasos_cubiertos": [],
+   "vcd": []
+  },
+  "bmc": {
+   "estado": "PASS",
+   "segundos": 3.24,
+   "aserciones_falladas": [],
+   "paso_fallo": null,
+   "pasos_cubiertos": [],
+   "vcd": []
+  },
+  "cover": {
+   "estado": "PASS",
+   "segundos": 1.41,
+   "aserciones_falladas": [],
+   "paso_fallo": null,
+   "pasos_cubiertos": [
+    5,
+    6,
+    6,
+    6
+   ],
+   "vcd": [
+    "arbitro_cover/engine_0/trace0.vcd",
+    "arbitro_cover/engine_0/trace1.vcd",
+    "arbitro_cover/engine_0/trace2.vcd",
+    "arbitro_cover/engine_0/trace3.vcd"
+   ]
+  }
+ },
+ "mutantes": {
+  "m1": {
+   "bmc": {
+    "estado": "FAIL",
+    "segundos": 1.46,
+    "aserciones_falladas": [
+     "always @(*) assert (espera[i] <= N - 1);"
+    ],
+    "paso_fallo": 6,
+    "pasos_cubiertos": [],
+    "vcd": [
+     "arbitro_bmc/engine_0/trace.vcd"
+    ]
+   },
+   "caza": [
+    {
+     "pruebas": 1,
+     "ciclos": 4,
+     "motivo": "ciclo 4, req=1101: gnt=1000, modelo 0001\nassert 8 == 1",
+     "segundos": 0.5
+    },
+    {
+     "pruebas": 1,
+     "ciclos": 3,
+     "motivo": "ciclo 3, req=1101: gnt=0001, modelo 0100\nassert 1 == 4",
+     "segundos": 0.7
+    },
+    {
+     "pruebas": 1,
+     "ciclos": 3,
+     "motivo": "ciclo 3, req=1001: gnt=0001, modelo 1000\nassert 1 == 8",
+     "segundos": 0.6
+    },
+    {
+     "pruebas": 1,
+     "ciclos": 5,
+     "motivo": "ciclo 5, req=1011: gnt=0001, modelo 0010\nassert 1 == 2",
+     "segundos": 0.6
+    },
+    {
+     "pruebas": 1,
+     "ciclos": 8,
+     "motivo": "ciclo 8, req=1111: gnt=1000, modelo 0001\nassert 8 == 1",
+     "segundos": 0.4
+    }
+   ]
+  },
+  "m2": {
+   "bmc": {
+    "estado": "FAIL",
+    "segundos": 1.37,
+    "aserciones_falladas": [
+     "if (vale) assert ((gnt & ~req_ant) == 0);",
+     "if (vale) assert ((gnt != 0) == (req_ant != 0));"
+    ],
+    "paso_fallo": 3,
+    "pasos_cubiertos": [],
+    "vcd": [
+     "arbitro_bmc/engine_0/trace.vcd"
+    ]
+   },
+   "caza": [
+    {
+     "pruebas": 2,
+     "ciclos": 21,
+     "motivo": "ciclo 21, req=0000: gnt=0010, modelo 0000\nassert 2 == 0",
+     "segundos": 0.5
+    },
+    {
+     "pruebas": 1,
+     "ciclos": 6,
+     "motivo": "ciclo 6, req=0000: gnt=0001, modelo 0000\nassert 1 == 0",
+     "segundos": 0.6
+    },
+    {
+     "pruebas": 1,
+     "ciclos": 14,
+     "motivo": "ciclo 14, req=0000: gnt=1000, modelo 0000\nassert 8 == 0",
+     "segundos": 0.5
+    },
+    {
+     "pruebas": 1,
+     "ciclos": 11,
+     "motivo": "ciclo 11, req=0000: gnt=0001, modelo 0000\nassert 1 == 0",
+     "segundos": 0.4
+    },
+    {
+     "pruebas": 1,
+     "ciclos": 14,
+     "motivo": "ciclo 14, req=0000: gnt=1000, modelo 0000\nassert 8 == 0",
+     "segundos": 0.4
+    }
+   ]
+  },
+  "m3": {
+   "bmc": {
+    "estado": "FAIL",
+    "segundos": 1.2,
+    "aserciones_falladas": [
+     "always @(*) assert (espera[i] <= N - 1);"
+    ],
+    "paso_fallo": 6,
+    "pasos_cubiertos": [],
+    "vcd": [
+     "arbitro_bmc/engine_0/trace.vcd"
+    ]
+   },
+   "caza": [
+    {
+     "pruebas": 12,
+     "ciclos": 202,
+     "motivo": "ciclo 202, req=1111: gnt=0001, modelo 1000\nassert 1 == 8",
+     "segundos": 0.5
+    },
+    {
+     "pruebas": 1,
+     "ciclos": 4,
+     "motivo": "ciclo 4, req=1111: gnt=0001, modelo 1000\nassert 1 == 8",
+     "segundos": 0.4
+    },
+    {
+     "pruebas": 3,
+     "ciclos": 49,
+     "motivo": "ciclo 49, req=1111: gnt=0001, modelo 1000\nassert 1 == 8",
+     "segundos": 0.5
+    },
+    {
+     "pruebas": 10,
+     "ciclos": 165,
+     "motivo": "ciclo 165, req=1111: gnt=0001, modelo 1000\nassert 1 == 8",
+     "segundos": 0.5
+    },
+    {
+     "pruebas": 5,
+     "ciclos": 81,
+     "motivo": "ciclo 81, req=1111: gnt=0001, modelo 1000\nassert 1 == 8",
+     "segundos": 0.5
+    }
+   ]
+  },
+  "m4": {
+   "bmc": {
+    "estado": "FAIL",
+    "segundos": 1.78,
+    "aserciones_falladas": [
+     "always @(*) assert (espera[i] <= N - 1);"
+    ],
+    "paso_fallo": 7,
+    "pasos_cubiertos": [],
+    "vcd": [
+     "arbitro_bmc/engine_0/trace.vcd"
+    ]
+   },
+   "caza": [
+    {
+     "pruebas": 2974,
+     "ciclos": 50554,
+     "motivo": "ciclo 50554, req=0110: gnt=0010, modelo 0100\nassert 2 == 4",
+     "segundos": 9.1
+    },
+    {
+     "pruebas": 13997,
+     "ciclos": 237949,
+     "motivo": "ciclo 237949, req=1101: gnt=0001, modelo 0100\nassert 1 == 4",
+     "segundos": 42.5
+    },
+    {
+     "pruebas": 783,
+     "ciclos": 13300,
+     "motivo": "ciclo 13300, req=1001: gnt=1000, modelo 0001\nassert 8 == 1",
+     "segundos": 2.9
+    },
+    {
+     "pruebas": 13240,
+     "ciclos": 225075,
+     "motivo": "ciclo 225075, req=1011: gnt=1000, modelo 0001\nassert 8 == 1",
+     "segundos": 52.2
+    },
+    {
+     "pruebas": 15673,
+     "ciclos": 266439,
+     "motivo": "ciclo 266439, req=1101: gnt=0001, modelo 0100\nassert 1 == 4",
+     "segundos": 49.7
+    }
+   ]
+  }
+ },
+ "induccion": {
+  "2,2": "UNKNOWN",
+  "2,3": "PASS",
+  "2,4": "PASS",
+  "2,5": "PASS",
+  "2,6": "PASS",
+  "2,7": "PASS",
+  "2,8": "PASS",
+  "3,2": "UNKNOWN",
+  "3,3": "UNKNOWN",
+  "3,4": "PASS",
+  "3,5": "PASS",
+  "3,6": "PASS",
+  "3,7": "PASS",
+  "3,8": "PASS",
+  "4,2": "UNKNOWN",
+  "4,3": "UNKNOWN",
+  "4,4": "UNKNOWN",
+  "4,5": "PASS",
+  "4,6": "PASS",
+  "4,7": "PASS",
+  "4,8": "PASS",
+  "5,2": "UNKNOWN",
+  "5,3": "UNKNOWN",
+  "5,4": "UNKNOWN",
+  "5,5": "UNKNOWN",
+  "5,6": "PASS",
+  "5,7": "PASS",
+  "5,8": "PASS",
+  "6,2": "UNKNOWN",
+  "6,3": "UNKNOWN",
+  "6,4": "UNKNOWN",
+  "6,5": "UNKNOWN",
+  "6,6": "UNKNOWN",
+  "6,7": "PASS",
+  "6,8": "PASS"
+ },
+ "induccion_sin_invariante": {
+  "2,2": "UNKNOWN",
+  "2,3": "PASS",
+  "2,4": "PASS",
+  "2,5": "PASS",
+  "2,6": "PASS",
+  "2,7": "PASS",
+  "2,8": "PASS",
+  "3,2": "UNKNOWN",
+  "3,3": "UNKNOWN",
+  "3,4": "PASS",
+  "3,5": "PASS",
+  "3,6": "PASS",
+  "3,7": "PASS",
+  "3,8": "PASS",
+  "4,2": "UNKNOWN",
+  "4,3": "UNKNOWN",
+  "4,4": "UNKNOWN",
+  "4,5": "PASS",
+  "4,6": "PASS",
+  "4,7": "PASS",
+  "4,8": "PASS",
+  "5,2": "UNKNOWN",
+  "5,3": "UNKNOWN",
+  "5,4": "UNKNOWN",
+  "5,5": "UNKNOWN",
+  "5,6": "UNKNOWN",
+  "5,7": "UNKNOWN",
+  "5,8": "UNKNOWN",
+  "6,2": "UNKNOWN",
+  "6,3": "UNKNOWN",
+  "6,4": "UNKNOWN",
+  "6,5": "UNKNOWN",
+  "6,6": "UNKNOWN",
+  "6,7": "UNKNOWN",
+  "6,8": "UNKNOWN"
+ }
+}

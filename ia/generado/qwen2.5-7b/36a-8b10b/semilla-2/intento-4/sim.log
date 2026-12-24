@@ -1,0 +1,73 @@
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.10.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/simulator.cpython-310-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.10.19 interpreter at /home/manuel/.venvs/fpga/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797695695
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_c8b10b.todos_los_caracteres (1/5)
+                                                            Los 256 datos y los 12 K, cada uno desde RD− y desde RD+ (se repite cada uno dos veces).
+    30.00ns WARNING  cocotb.regression                  test_c8b10b.todos_los_caracteres failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/31a-8b10b/semilla-2/intento-4/hdl/31a-8b10b/tb/test_c8b10b.py", line 40, in recoge
+                                                            sal.append((dut.cod.value.to_unsigned(), int(dut.cod_rd.value)))
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 792, in to_unsigned
+                                                            return self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+    30.00ns INFO     cocotb.regression                  running test_c8b10b.decodifica_los_1024 (2/5)
+                                                            Los 1024 símbolos posibles, dos veces: la tabla entera y el error de disparidad.
+ 20570.00ns WARNING  cocotb.regression                  test_c8b10b.decodifica_los_1024 failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/31a-8b10b/semilla-2/intento-4/hdl/31a-8b10b/tb/test_c8b10b.py", line 107, in decodifica_los_1024
+                                                            compara_dec(sal, modelo.decodifica_flujo(simbolos))
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/31a-8b10b/semilla-2/intento-4/hdl/31a-8b10b/tb/test_c8b10b.py", line 80, in compara_dec
+                                                            assert len(sal) == len(ref), f"{len(sal)} salidas, {len(ref)} esperadas"
+                                                        AssertionError: 0 salidas, 2048 esperadas
+                                                        assert 0 == 2048
+                                                         +  where 0 = len([])
+                                                         +  and   2048 = len([(0, 0, 1, 0), (0, 0, 1, 0), (0, 0, 1, 0), (0, 0, 1, 0), (0, 0, 1, 0), (0, 0, 1, 0), ...])
+ 20570.00ns INFO     cocotb.regression                  running test_c8b10b.ida_y_vuelta (3/5)
+                                                            Flujo aleatorio (semilla 31) con un 5 % de K y huecos: lo codificado se decodifica sin error.
+ 20620.00ns WARNING  cocotb.regression                  test_c8b10b.ida_y_vuelta failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/31a-8b10b/semilla-2/intento-4/hdl/31a-8b10b/tb/test_c8b10b.py", line 40, in recoge
+                                                            sal.append((dut.cod.value.to_unsigned(), int(dut.cod_rd.value)))
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 792, in to_unsigned
+                                                            return self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+ 20620.00ns INFO     cocotb.regression                  running test_c8b10b.errores_de_canal (4/5)
+                                                            Se invierte un bit al azar en un 2 % de los símbolos: el decodificador marca lo que dice el modelo.
+ 60680.00ns WARNING  cocotb.regression                  test_c8b10b.errores_de_canal failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/31a-8b10b/semilla-2/intento-4/hdl/31a-8b10b/tb/test_c8b10b.py", line 134, in errores_de_canal
+                                                            compara_dec(sal, ref)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/31a-8b10b/semilla-2/intento-4/hdl/31a-8b10b/tb/test_c8b10b.py", line 80, in compara_dec
+                                                            assert len(sal) == len(ref), f"{len(sal)} salidas, {len(ref)} esperadas"
+                                                        AssertionError: 0 salidas, 4000 esperadas
+                                                        assert 0 == 4000
+                                                         +  where 0 = len([])
+                                                         +  and   4000 = len([(34, 0, 0, 0), (96, 0, 0, 0), (37, 0, 0, 0), (83, 0, 0, 0), (146, 0, 0, 1), (182, 0, 0, 0), ...])
+ 60680.00ns INFO     cocotb.regression                  running test_c8b10b.traza (5/5)
+                                                            Traza para el diagrama de tiempos: K.28.5 y unos datos, un carácter cada dos ciclos; el decodificador
+ 60860.00ns INFO     cocotb.regression                  test_c8b10b.traza passed
+ 60860.00ns INFO     cocotb.regression                  ******************************************************************************************
+                                                        ** TEST                              STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ******************************************************************************************
+                                                        ** test_c8b10b.todos_los_caracteres   FAIL          30.00           0.00      15771.88  **
+                                                        ** test_c8b10b.decodifica_los_1024    FAIL       20540.00           0.26      80440.36  **
+                                                        ** test_c8b10b.ida_y_vuelta           FAIL          50.00           0.00      12311.84  **
+                                                        ** test_c8b10b.errores_de_canal       FAIL       40060.00           0.52      77316.31  **
+                                                        ** test_c8b10b.traza                  PASS         180.00           0.00      40692.52  **
+                                                        ******************************************************************************************
+                                                        ** TESTS=5 PASS=1 FAIL=4 SKIP=0                  60860.00           0.79      77367.07  **
+                                                        ******************************************************************************************
+WARNING: /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/31a-8b10b/semilla-2/intento-4/hdl/31a-8b10b/rtl/generado.v:29: $readmemh: Standard inconsistency, following 1364-2005.
+ERROR: /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/31a-8b10b/semilla-2/intento-4/hdl/31a-8b10b/rtl/generado.v:29: $readmemh: Unable to open rtl/dec_tabla.hex for reading.
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia/qwen2.5-7b/31a-8b10b/s2-k4/31a-8b10b/icarus-test_c8b10b/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_c8b10b/icarus": {"pasan": 1, "fallan": 4, "segundos": 1.1}}}

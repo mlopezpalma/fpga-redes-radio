@@ -1,0 +1,68 @@
+Aquí está el módulo `tmds` en Verilog-2005 sintetizable:
+```verilog
+module tmds (
+  input clk,
+  input rst,
+  input de,
+  input [1:0] c, // C1 y C0
+  input [7:0] d, // Dato de 8 bits
+  output reg [9:0] q   // Carácter de salida de 10 bits con q[0] en el bit menos significativo
+);
+  reg [9:0] q_m;     // Etapa 1: mínimo número de transiciones para q_m
+  wire [8:0] q_m_x;  // Etapa 1: XOR o XNOR encadenadas según la norma
+  reg [7:0] cnt;    // Cnt con signo, de -8 a 8
+
+  assign q_m_x = (cnt == 4 && d[0]) ? ~(q_m[0]) : ~|q_m;
+  always @(posedge clk)
+    if (rst) begin
+      q <= 'b0;
+      cnt <= 'b0;
+    end else begin
+      // Etapa 1: mínimo número de transiciones para q_m
+      q_m[8] <= d[7];
+      for (int i = 7; i >= 0; i--) begin
+        q_m[i] <= (q_m_x[i+1]) ^ d[i];
+      end
+
+      // Etapa 2: inversión de q_m según la disparidad acumulada cnt y la de q_m
+      if ((cnt == 8 || cnt == -8) && q_m[7]) begin
+        for (int i = 0; i < 8; i++) begin
+          q[i] <= ~q_m[i];
+        end
+      end else if (cnt != 0 && q_m[7]) begin
+        for (int i = 0; i < 8; i++) begin
+          q[i] <= q_m[i];
+        end
+      end
+
+      // Actualizar cnt según la disparidad de q_m y el valor actual de cnt
+      if (q_m[7]) begin
+        cnt <= cnt + (q_m[8] ? -1 : 1);
+      end else begin
+        cnt <= cnt - (q_m[8] ? 1 : -1);
+      end
+
+      // Actualizar q cuando se transmite un carácter de control
+      if (!de) begin
+        case ({c, d[7]})
+          2'b00: q <= 'b1101010100;
+          2'b01: q <= 'b0010101011;
+          2'b10: q <= 'b0101010100;
+          2'b11: q <= 'b1010101011;
+        endcase
+      end
+    end
+endmodule
+```
+Este módulo `tmds` implementa el codificador TMDS según la norma DVI 1.0, figura 3-5. El módulo tiene los siguientes puertos:
+
+* `clk`: Reloj del sistema.
+* `rst`: Reset síncrono activo alto.
+* `de`: Entrada de control (0 para carácter de control, 1 para dato).
+* `c`: Entrada de control (C1 y C0).
+* `d`: Dato de entrada de 8 bits.
+* `q`: Salida del codificador de 10 bits con q[0] en el bit menos significativo.
+
+El módulo está dividido en dos etapas: la primera etapa calcula el carácter de salida mínimo número de transiciones (`q_m`) y la segunda etapa invierte los bits de `q_m` según la disparidad acumulada (`cnt`) y la disparidad del carácter de salida.
+
+El módulo también actualiza el valor de `cnt` según la disparidad de `q_m` y el valor actual de `cnt`. Cuando se transmite un carácter de control, el módulo actualiza la salida `q` con el carácter correspondiente.

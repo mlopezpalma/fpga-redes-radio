@@ -1,0 +1,96 @@
+{
+ "id": "05c-fifo-asincrona",
+ "capitulo": 5,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_fifo_asincrona.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 12.9,
+   "tokens": 625,
+   "tokens_prompt": 3400,
+   "lineas": 86,
+   "objetivo": "fifo_asincrona",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:70: error: Unable to bind parameter `D' in `fifo_asincrona'\ngenerado.v:70: error: Dimensions must be constant.\ngenerado.v:70       : This LSB expression violates the rule: (D)-('sd1)\ngenerado.v:75: error: Unable to bind wire/reg/memory `D' in `fifo_asincrona'\ngenerado.v:82: error: Unable to bind wire/reg/memory `D' in `fifo_asincrona'\n4 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 11.7,
+   "tokens": 629,
+   "tokens_prompt": 4191,
+   "lineas": 86,
+   "objetivo": "fifo_asincrona",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "error: Unable to find the root module \"fifo_asincrona\" in the Verilog source.\n     : Perhaps ``-s fifo_asincrona'' is incorrect?\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 14.7,
+   "tokens": 757,
+   "tokens_prompt": 4909,
+   "lineas": 86,
+   "objetivo": "fifo_asincrona",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:75: syntax error\ngenerado.v:75: error: Incomprehensible for loop.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 14.3,
+   "tokens": 741,
+   "tokens_prompt": 5738,
+   "lineas": 85,
+   "objetivo": "fifo_asincrona",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_fifo_asincrona/icarus": {
+     "pasan": 1,
+     "fallan": 3,
+     "segundos": 1.1
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "vacia",
+     "valido"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_fifo_asincrona"
+   },
+   "errores_sim": "ert not [((55333.0, 'r', None, 0, 0), (55333.0, 'r', None, 0, 1)), ((68333.0, 'r', None, 0, 0), (68333.0, 'r', None, 0, 1)), (...133333.0, 'r', None, 0, 0), (133333.0, 'r', 188, 1, 0)), ((146333.0, 'r', None, 0, 0), (146333.0, 'r', 98, 1, 0)), ...]\nINFO     cocotb.regression                  running test_fifo_asincrona.lector_rapido (2/4)\nWARNING  cocotb.regression                  test_fifo_asincrona.lector_rapido failed\n                                                          File \"test_fifo_asincrona.py\", line 87, in lector_rapido\n                                                        AssertionError: 2239 flancos distintos del modelo, el primero ((30088334.0, 'r', None, 0, 0), (30088334.0, 'r', None, 0, 1))\n                                                        assert not [((30088334.0, 'r', None, 0, 0), (30088334.0, 'r', None, 0, 1)), ((30098334.0, 'r', None, 0, 0), (30098334.0, 'r', Non....0, 'r', None, 0, 0), (30128334.0, 'r', None, 0, 1)), ((30158334.0, 'r', None, 0, 0), (30158334.0, 'r', 5, 1, 0)), ...]\nINFO     cocotb.regression                  running test_fifo_asincrona.relojes_lejanos (3/4)\nWARNING  cocotb.regression                  test_fifo_asincrona.relojes_lejanos failed\n                                                          File \"test_fifo_asincrona.py\", line 94, in relojes_lejanos\n                                                        AssertionError: 3165 flancos distintos del modelo, el primero ((60206668.0, 'r', None, 0, 0), (60206668.0, 'r', None, 0, 1))\n                                                        assert not [((60206668.0, 'r', None, 0, 0), (60206668.0, 'r', None, 0, 1)), ((60236668.0, 'r', None, 0, 0), (60236668.0, 'r', Non...8.0, 'r', 225, 1, 0)), ((60321335.0, 'w', 0), (60321335.0, 'w', 1)), ((60328335.0, 'w', 0), (60328335.0, 'w', 1)), ...]\nINFO     cocotb.regression                  running test_fifo_asincrona.traza (4/4)\n                                                        ** test_fifo_asincrona.escritor_rapido   FAIL       30045.00           0.31      97075.71  **\n                                                        ** test_fifo_asincrona.lector_rapido     FAIL       30038.33           0.31      98146.44  **\n                                                        ** test_fifo_asincrona.relojes_lejanos   FAIL       28031.50           0.29      96035.04  **\n                                                        ** test_fifo_asincrona.traza             PASS         203.33           0.01      15936.50  **",
+   "segundos_banco": 1.5,
+   "tipo_fallo": "no sintetizable"
+  }
+ ],
+ "fin": true
+}

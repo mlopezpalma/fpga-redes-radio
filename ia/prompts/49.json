@@ -1,0 +1,8 @@
+[
+ {
+  "capitulo": 49,
+  "id": "49a-lvds-iq",
+  "prompt": "Escribe en Verilog-2005 sintetizable el módulo lvds_iq con los puertos de hdl/49a-lvds-iq/rtl/lvds_iq.v: desentramado del bus LVDS de recepción del AD9361 después de los IDDR (d_r y d_f de 6 bits, las palabras de los flancos de subida y de bajada; fr_r y fr_f, Rx_FRAME en cada flanco). Orden IMSB, QMSB, ILSB, QLSB en 1R1T, o el canal 1 seguido del canal 2 en 2R2T (modo2r = 1); Rx_FRAME en modo de pulsos al 50 %. Tres etapas: entradas registradas; par alineado {d_r, d_f} o {d_f anterior, d_r}, cambiando de fase si la trama sube dentro del par; posición en la trama, ensamblado {MSB, LSB} con signo y comprobación de la trama. val solo si toda la trama es correcta; err un ciclo si la trama falla estando enganchado; eng enganchado. Reset síncrono rst. Debe pasar tb/test_lvds_iq.py, que compara cada ciclo con modelo.py (adjuntos).",
+  "banco": "hdl/49a-lvds-iq"
+ }
+]

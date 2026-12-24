@@ -1,0 +1,74 @@
+{
+ "id": "48a-mlp-mnist",
+ "capitulo": 48,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 8.1,
+   "tokens": 475,
+   "tokens_prompt": 301,
+   "lineas": 41,
+   "objetivo": "mlp",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:17: error: A reference to a wire or reg (`j') is not allowed in a constant expression.\ngenerado.v:17: error: Part select expressions must be constant.\ngenerado.v:17:      : This lsb expression violates the rule: (j)*('sd8)\ngenerado.v:17: error: A reference to a wire or reg (`j') is not allowed in a constant expression.\ngenerado.v:17: error: Part select expressions must be constant.\ngenerado.v:17:      : This msb expression violates the rule: ((j)*('sd8))+('sd7)\ngenerado.v:17: error: A reference to a wire or reg (`j') is not allowed in a constant expression.\ngenerado.v:17: error: Part select expressions must be constant.\ngenerado.v:17:      : This lsb expression violates the rule: (j)*('sd8)\ngenerado.v:17: error: A reference to a wire or reg (`j') is not allowed in a constant expression.\ngenerado.v:17: error: Part select expressions must be constant.\ngenerado.v:17:      : This msb expression violates the rule: ((j)*('sd8))+('sd7)\ngenerado.v:24: warning: Part select [30:8] is selecting after the array word acc[][7:0].\ngenerado.v:24:        : Replacing the out of bound bits with 'bx.\ngenerado.v:29: register ``i'' unknown in mlp.$unm_blk_3.$unm_blk_8.\ngenerado.v:30: register ``i'' unknown in mlp.$unm_blk_3.$unm_blk_8.\n10 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 9.4,
+   "tokens": 532,
+   "tokens_prompt": 1212,
+   "lineas": 45,
+   "objetivo": "mlp",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:19: error: A reference to a wire or reg (`j') is not allowed in a constant expression.\ngenerado.v:19: error: Part select expressions must be constant.\ngenerado.v:19:      : This lsb expression violates the rule: (j)*('sd8)\ngenerado.v:19: error: A reference to a wire or reg (`j') is not allowed in a constant expression.\ngenerado.v:19: error: Part select expressions must be constant.\ngenerado.v:19:      : This msb expression violates the rule: ((j)*('sd8))+('sd7)\ngenerado.v:19: error: A reference to a wire or reg (`j') is not allowed in a constant expression.\ngenerado.v:19: error: Part select expressions must be constant.\ngenerado.v:19:      : This lsb expression violates the rule: (j)*('sd8)\ngenerado.v:19: error: A reference to a wire or reg (`j') is not allowed in a constant expression.\ngenerado.v:19: error: Part select expressions must be constant.\ngenerado.v:19:      : This msb expression violates the rule: ((j)*('sd8))+('sd7)\ngenerado.v:27: warning: Part select [30:8] is selecting after the array word acc[][7:0].\ngenerado.v:27:        : Replacing the out of bound bits with 'bx.\ngenerado.v:33: register ``i'' unknown in mlp.$unm_blk_8.\ngenerado.v:34: register ``i'' unknown in mlp.$unm_blk_8.\n10 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 11.0,
+   "tokens": 611,
+   "tokens_prompt": 2168,
+   "lineas": 51,
+   "objetivo": "mlp",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:30: syntax error\ngenerado.v:30: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 11.1,
+   "tokens": 609,
+   "tokens_prompt": 2847,
+   "lineas": 52,
+   "objetivo": "mlp",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:31: syntax error\ngenerado.v:31: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

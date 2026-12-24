@@ -1,0 +1,113 @@
+{
+ "id": "06a-barrido",
+ "capitulo": 6,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_barrido.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 16.3,
+   "tokens": 864,
+   "tokens_prompt": 2111,
+   "lineas": 93,
+   "objetivo": "barrido",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:64: warning: Port declaration of led inherits dimensions from var/net.\ngenerado.v:64: error: Unable to bind parameter `N_LED' in `barrido'\ngenerado.v:64: error: Dimensions must be constant.\ngenerado.v:64       : This MSB expression violates the rule: (N_LED)-('sd1)\ngenerado.v:64: error: Scalar port ``led'' has a vectored net declaration [0:0].\ngenerado.v:5: error: no wire/reg led in module barrido.\ngenerado.v:89: error: Net led is not defined in this context.\ngenerado.v:33: error: Unable to bind wire/reg/memory `M' in `barrido'\ngenerado.v:33: error: Unable to elaborate condition expression.\ngenerado.v:53: error: Unable to bind wire/reg/memory `DIV' in `barrido'\ngenerado.v:53: error: Unable to elaborate condition expression.\ngenerado.v:68: error: Could not find variable ``led'' in ``barrido''\ngenerado.v:72: error: Could not find variable ``alto'' in ``barrido''\ngenerado.v:73: error: Unable to bind wire/reg/memory `alto' in `barrido'\ngenerado.v:73: error: Unable to elaborate condition expression.\n13 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 14.6,
+   "tokens": 789,
+   "tokens_prompt": 3316,
+   "lineas": 96,
+   "objetivo": "barrido",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:39: error: pausa Unable to assign to unresolved wires.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 16.0,
+   "tokens": 862,
+   "tokens_prompt": 4176,
+   "lineas": 101,
+   "objetivo": "barrido",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_barrido/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.5
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "led"
+    ],
+    "lsb1": 0.188,
+    "prueba": "test_barrido"
+   },
+   "errores_sim": "on el modelo\"\n                                                        AssertionError: 106 discrepancias con el modelo\n                                                        assert 106 == 0\nINFO     cocotb.regression                  running test_barrido.rebote_corto_no_cuenta (2/4)\nWARNING  cocotb.regression                  test_barrido.rebote_corto_no_cuenta failed\n                                                          File \"test_barrido.py\", line 69, in rebote_corto_no_cuenta\n                                                        AssertionError: 157 discrepancias con el modelo\n                                                        assert 157 == 0\nINFO     cocotb.regression                  running test_barrido.aleatoria (3/4)\nWARNING  cocotb.regression                  test_barrido.aleatoria failed\n                                                          File \"test_barrido.py\", line 83, in aleatoria\n                                                        AssertionError: 7506 discrepancias con el modelo\n                                                        assert 7506 == 0\nINFO     cocotb.regression                  running test_barrido.traza_pulsacion (4/4)\nWARNING  cocotb.regression                  test_barrido.traza_pulsacion failed\n                                                          File \"traza.py\", line 39, in captura\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: barrido contains no child object named s2\nINFO     cocotb.regression                  *********************************************************************************************\n                                                        ** test_barrido.barrido_libre            FAIL        1060.00           0.01     131968.48  **\n                                                        ** test_barrido.rebote_corto_no_cuenta   FAIL        1220.00           0.01     140303.23  **\n                                                        ** test_barrido.aleatoria                FAIL       50040.00           0.34     149199.08  **\n                                                        ** test_barrido.traza_pulsacion          FAIL          10.00           0.00      42993.36  **\n                                                        *********************************************************************************************",
+   "segundos_banco": 0.8,
+   "tipo_fallo": "otro"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 17.5,
+   "tokens": 902,
+   "tokens_prompt": 5506,
+   "lineas": 102,
+   "objetivo": "barrido",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_barrido/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.5
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "led"
+    ],
+    "lsb1": 0.188,
+    "prueba": "test_barrido"
+   },
+   "errores_sim": "on el modelo\"\n                                                        AssertionError: 106 discrepancias con el modelo\n                                                        assert 106 == 0\nINFO     cocotb.regression                  running test_barrido.rebote_corto_no_cuenta (2/4)\nWARNING  cocotb.regression                  test_barrido.rebote_corto_no_cuenta failed\n                                                          File \"test_barrido.py\", line 69, in rebote_corto_no_cuenta\n                                                        AssertionError: 157 discrepancias con el modelo\n                                                        assert 157 == 0\nINFO     cocotb.regression                  running test_barrido.aleatoria (3/4)\nWARNING  cocotb.regression                  test_barrido.aleatoria failed\n                                                          File \"test_barrido.py\", line 83, in aleatoria\n                                                        AssertionError: 7506 discrepancias con el modelo\n                                                        assert 7506 == 0\nINFO     cocotb.regression                  running test_barrido.traza_pulsacion (4/4)\nWARNING  cocotb.regression                  test_barrido.traza_pulsacion failed\n                                                          File \"traza.py\", line 39, in captura\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: barrido contains no child object named s2\nINFO     cocotb.regression                  *********************************************************************************************\n                                                        ** test_barrido.barrido_libre            FAIL        1060.00           0.01     134906.07  **\n                                                        ** test_barrido.rebote_corto_no_cuenta   FAIL        1220.00           0.01     146372.11  **\n                                                        ** test_barrido.aleatoria                FAIL       50040.00           0.33     150536.77  **\n                                                        ** test_barrido.traza_pulsacion          FAIL          10.00           0.00      44778.59  **\n                                                        *********************************************************************************************",
+   "segundos_banco": 0.8,
+   "tipo_fallo": "otro"
+  }
+ ],
+ "fin": true
+}

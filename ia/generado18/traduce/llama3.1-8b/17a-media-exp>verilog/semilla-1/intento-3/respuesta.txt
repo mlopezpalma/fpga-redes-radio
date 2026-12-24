@@ -1,0 +1,45 @@
+A continuación, te presento la versión corregida del módulo `media_exp`:
+
+```verilog
+module media_exp (
+    input clk,
+    input rst,
+    input signed [W - 1:0] x,
+    input x_val,
+    output signed [W - 1:0] y,
+    output y_val
+);
+    parameter W = 16;
+    parameter K = 4;
+    parameter G = 4;
+
+    reg signed [W + G - 1:0] acc;   // y·2^G
+    reg v1;
+
+    always @(posedge clk)
+        if (rst) begin
+            acc <= '0;
+            v1 <= '0;
+            y_val <= '0;
+        end else begin
+            signed [W + G + 1:0] dif;
+            signed [W + G - 1:0] red;
+
+            dif = {{W + G + 1{1'b0}}, x} << (G - 1);
+            red = acc + {{W + G - 1, {G{1'b0}}}, 2 ** (G - 1)};
+            if (x_val) begin
+                acc <= acc + resize(shift_right(dif, K), W + G);
+            end
+            v1 <= x_val;
+            y_val <= v1;
+            y <= {{W - 1{1'b0}}, red >> G};
+        end
+endmodule
+```
+
+En la versión corregida:
+
+*   Se ha agregado `{W + G + 1{1'b0}}` a la declaración de `dif`. Esto se debe a que el operador de desplazamiento a la izquierda (`<<`) espera un valor con una anchura igual o mayor a la anchura del valor al que se va a desplazar.
+*   Se ha reemplazado `{x, {{G{1'b0}}}}` por `{{W + G + 1{1'b0}}, x}` en la línea donde se calcula `dif`. Esto es porque el operador de desplazamiento a la izquierda (`<<`) espera un valor con una anchura igual o mayor a la anchura del valor al que se va a desplazar. En este caso, se puede calcular directamente el valor `{W + G + 1{1'b0}}` y utilizarlo para desplazar a la izquierda.
+
+Con estos cambios, el módulo debería compilar correctamente y funcionar según lo esperado.

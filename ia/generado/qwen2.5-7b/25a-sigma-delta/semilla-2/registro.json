@@ -1,0 +1,78 @@
+{
+ "id": "20a-sigma-delta",
+ "capitulo": 20,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_sigma_delta.py",
+  "test_sigma_delta_o1.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 4.6,
+   "tokens": 220,
+   "tokens_prompt": 1678,
+   "lineas": 29,
+   "objetivo": "sigma_delta",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:15: error: Could not find variable ``s'' in ``sigma_delta''\ngenerado.v:16: error: Unable to bind wire/reg/memory `s' in `sigma_delta'\ngenerado.v:17: error: Could not find variable ``v'' in ``sigma_delta''\ngenerado.v:20: error: Unable to bind wire/reg/memory `v' in `sigma_delta'\ngenerado.v:21: error: Unable to bind wire/reg/memory `v' in `sigma_delta'\n5 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 4.6,
+   "tokens": 258,
+   "tokens_prompt": 2063,
+   "lineas": 29,
+   "objetivo": "sigma_delta",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:15: error: Could not find variable ``s'' in ``sigma_delta''\ngenerado.v:16: error: Unable to bind wire/reg/memory `s' in `sigma_delta'\ngenerado.v:17: error: Could not find variable ``v'' in ``sigma_delta''\ngenerado.v:20: error: Unable to bind wire/reg/memory `v' in `sigma_delta'\ngenerado.v:21: error: Unable to bind wire/reg/memory `v' in `sigma_delta'\n5 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 6.0,
+   "tokens": 332,
+   "tokens_prompt": 2486,
+   "lineas": 31,
+   "objetivo": "sigma_delta",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:19: error: Could not find variable ``v'' in ``sigma_delta''\ngenerado.v:22: error: Unable to bind wire/reg/memory `v' in `sigma_delta'\ngenerado.v:23: error: Unable to bind wire/reg/memory `v' in `sigma_delta'\n3 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 6.2,
+   "tokens": 342,
+   "tokens_prompt": 2939,
+   "lineas": 31,
+   "objetivo": "sigma_delta",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:19: error: Could not find variable ``v'' in ``sigma_delta''\ngenerado.v:22: error: Unable to bind wire/reg/memory `v' in `sigma_delta'\ngenerado.v:23: error: Unable to bind wire/reg/memory `v' in `sigma_delta'\n3 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

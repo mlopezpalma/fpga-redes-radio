@@ -1,0 +1,153 @@
+{
+ "id": "17a-media-exp",
+ "capitulo": 17,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_media_exp.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 4.6,
+   "tokens": 216,
+   "tokens_prompt": 1887,
+   "lineas": 29,
+   "objetivo": "media_exp",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_media_exp/icarus": {
+     "pasan": 0,
+     "fallan": 5,
+     "segundos": 0.6
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 5,
+    "senales": [
+     "y_val"
+    ],
+    "tipo": "latencia",
+    "desfase": -1,
+    "prueba": "test_media_exp"
+   },
+   "errores_sim": "                     File \"test_media_exp.py\", line 65, in extremos\n                                                        AssertionError: 549 ciclos distintos; el primero, el 0\n                                                        assert not [0, 2, 3, 4, 5, 6, ...]\nINFO     cocotb.regression                  running test_media_exp.huecos (3/5)\nWARNING  cocotb.regression                  test_media_exp.huecos failed\n                                                          File \"test_media_exp.py\", line 74, in huecos\n                                                        AssertionError: 297 ciclos distintos; el primero, el 2\nINFO     cocotb.regression                  running test_media_exp.reset_en_marcha (4/5)\nWARNING  cocotb.regression                  test_media_exp.reset_en_marcha failed\n                                                          File \"test_media_exp.py\", line 81, in reset_en_marcha\n                                                        AssertionError: 29 ciclos distintos; el primero, el 0\nINFO     cocotb.regression                  running test_media_exp.aleatoria (5/5)\nWARNING  cocotb.regression                  test_media_exp.aleatoria failed\n                                                          File \"test_media_exp.py\", line 97, in aleatoria\n                                                        AssertionError: 4815 ciclos distintos; el primero, el 0\n                                                        assert not [0, 2, 3, 4, 6, 7, ...]\nINFO     cocotb.regression                  ****************************************************************************************\n                                                        ** test_media_exp.escalones         FAIL        1141.00           0.01     112278.54  **\n                                                        ** test_media_exp.extremos          FAIL        5531.00           0.04     150118.06  **\n                                                        ** test_media_exp.huecos            FAIL        4031.00           0.03     152682.35  **\n                                                        ** test_media_exp.reset_en_marcha   FAIL         331.00           0.00     147606.35  **\n                                                        ** test_media_exp.aleatoria         FAIL       50031.00           0.33     151595.96  **\n                                                        ****************************************************************************************",
+   "segundos_banco": 0.9,
+   "tipo_fallo": "latencia"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 5.4,
+   "tokens": 289,
+   "tokens_prompt": 2660,
+   "lineas": 29,
+   "objetivo": "media_exp",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_media_exp/icarus": {
+     "pasan": 0,
+     "fallan": 5,
+     "segundos": 0.6
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 5,
+    "senales": [
+     "y_val"
+    ],
+    "tipo": "latencia",
+    "desfase": -1,
+    "prueba": "test_media_exp"
+   },
+   "errores_sim": "                     File \"test_media_exp.py\", line 65, in extremos\n                                                        AssertionError: 549 ciclos distintos; el primero, el 0\n                                                        assert not [0, 2, 3, 4, 5, 6, ...]\nINFO     cocotb.regression                  running test_media_exp.huecos (3/5)\nWARNING  cocotb.regression                  test_media_exp.huecos failed\n                                                          File \"test_media_exp.py\", line 74, in huecos\n                                                        AssertionError: 297 ciclos distintos; el primero, el 2\nINFO     cocotb.regression                  running test_media_exp.reset_en_marcha (4/5)\nWARNING  cocotb.regression                  test_media_exp.reset_en_marcha failed\n                                                          File \"test_media_exp.py\", line 81, in reset_en_marcha\n                                                        AssertionError: 29 ciclos distintos; el primero, el 0\nINFO     cocotb.regression                  running test_media_exp.aleatoria (5/5)\nWARNING  cocotb.regression                  test_media_exp.aleatoria failed\n                                                          File \"test_media_exp.py\", line 97, in aleatoria\n                                                        AssertionError: 4815 ciclos distintos; el primero, el 0\n                                                        assert not [0, 2, 3, 4, 6, 7, ...]\nINFO     cocotb.regression                  ****************************************************************************************\n                                                        ** test_media_exp.escalones         FAIL        1141.00           0.01     111120.72  **\n                                                        ** test_media_exp.extremos          FAIL        5531.00           0.04     148697.96  **\n                                                        ** test_media_exp.huecos            FAIL        4031.00           0.03     151668.41  **\n                                                        ** test_media_exp.reset_en_marcha   FAIL         331.00           0.00     149147.54  **\n                                                        ** test_media_exp.aleatoria         FAIL       50031.00           0.34     145156.05  **\n                                                        ****************************************************************************************",
+   "segundos_banco": 0.9,
+   "tipo_fallo": "latencia"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 28.0,
+   "tokens": 1519,
+   "tokens_prompt": 3506,
+   "lineas": 30,
+   "objetivo": "media_exp",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_media_exp/icarus": {
+     "pasan": 0,
+     "fallan": 5,
+     "segundos": 0.6
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 5,
+    "senales": [
+     "y_val"
+    ],
+    "tipo": "latencia",
+    "desfase": -1,
+    "prueba": "test_media_exp"
+   },
+   "errores_sim": "                     File \"test_media_exp.py\", line 65, in extremos\n                                                        AssertionError: 549 ciclos distintos; el primero, el 0\n                                                        assert not [0, 2, 3, 4, 5, 6, ...]\nINFO     cocotb.regression                  running test_media_exp.huecos (3/5)\nWARNING  cocotb.regression                  test_media_exp.huecos failed\n                                                          File \"test_media_exp.py\", line 74, in huecos\n                                                        AssertionError: 297 ciclos distintos; el primero, el 2\nINFO     cocotb.regression                  running test_media_exp.reset_en_marcha (4/5)\nWARNING  cocotb.regression                  test_media_exp.reset_en_marcha failed\n                                                          File \"test_media_exp.py\", line 81, in reset_en_marcha\n                                                        AssertionError: 29 ciclos distintos; el primero, el 0\nINFO     cocotb.regression                  running test_media_exp.aleatoria (5/5)\nWARNING  cocotb.regression                  test_media_exp.aleatoria failed\n                                                          File \"test_media_exp.py\", line 97, in aleatoria\n                                                        AssertionError: 4815 ciclos distintos; el primero, el 0\n                                                        assert not [0, 2, 3, 4, 6, 7, ...]\nINFO     cocotb.regression                  ****************************************************************************************\n                                                        ** test_media_exp.escalones         FAIL        1141.00           0.01     104189.67  **\n                                                        ** test_media_exp.extremos          FAIL        5531.00           0.04     142387.87  **\n                                                        ** test_media_exp.huecos            FAIL        4031.00           0.03     151555.18  **\n                                                        ** test_media_exp.reset_en_marcha   FAIL         331.00           0.00     139746.00  **\n                                                        ** test_media_exp.aleatoria         FAIL       50031.00           0.36     138291.39  **\n                                                        ****************************************************************************************",
+   "segundos_banco": 1.0,
+   "tipo_fallo": "latencia"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 29.8,
+   "tokens": 1529,
+   "tokens_prompt": 5582,
+   "lineas": 30,
+   "objetivo": "media_exp",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_media_exp/icarus": {
+     "pasan": 0,
+     "fallan": 5,
+     "segundos": 0.6
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 5,
+    "senales": [
+     "y_val"
+    ],
+    "tipo": "latencia",
+    "desfase": -1,
+    "prueba": "test_media_exp"
+   },
+   "errores_sim": "                     File \"test_media_exp.py\", line 65, in extremos\n                                                        AssertionError: 549 ciclos distintos; el primero, el 0\n                                                        assert not [0, 2, 3, 4, 5, 6, ...]\nINFO     cocotb.regression                  running test_media_exp.huecos (3/5)\nWARNING  cocotb.regression                  test_media_exp.huecos failed\n                                                          File \"test_media_exp.py\", line 74, in huecos\n                                                        AssertionError: 297 ciclos distintos; el primero, el 2\nINFO     cocotb.regression                  running test_media_exp.reset_en_marcha (4/5)\nWARNING  cocotb.regression                  test_media_exp.reset_en_marcha failed\n                                                          File \"test_media_exp.py\", line 81, in reset_en_marcha\n                                                        AssertionError: 29 ciclos distintos; el primero, el 0\nINFO     cocotb.regression                  running test_media_exp.aleatoria (5/5)\nWARNING  cocotb.regression                  test_media_exp.aleatoria failed\n                                                          File \"test_media_exp.py\", line 97, in aleatoria\n                                                        AssertionError: 4815 ciclos distintos; el primero, el 0\n                                                        assert not [0, 2, 3, 4, 6, 7, ...]\nINFO     cocotb.regression                  ****************************************************************************************\n                                                        ** test_media_exp.escalones         FAIL        1141.00           0.01     111148.05  **\n                                                        ** test_media_exp.extremos          FAIL        5531.00           0.04     150547.54  **\n                                                        ** test_media_exp.huecos            FAIL        4031.00           0.02     162254.62  **\n                                                        ** test_media_exp.reset_en_marcha   FAIL         331.00           0.00     147743.12  **\n                                                        ** test_media_exp.aleatoria         FAIL       50031.00           0.33     152516.04  **\n                                                        ****************************************************************************************",
+   "segundos_banco": 0.9,
+   "tipo_fallo": "latencia"
+  }
+ ],
+ "fin": true
+}

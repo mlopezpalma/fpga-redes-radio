@@ -1,0 +1,69 @@
+Entiendo que aún hay problemas con la lógica de sincronización y la generación del `listo`. Vamos a asegurarnos de que todas las etapas estén correctamente registradas y sincronizadas con el reloj.
+
+Aquí tienes el código corregido, asegurándonos de que todos los estados sean manejados correctamente:
+
+```verilog
+module correlador #(parameter LN=6, parameter B=8, parameter W=2*B+LN) (
+    input wire clk,
+    input wire rst,
+    input wire val,
+    input wire [B-1:0] x,
+    output reg [W-1:0] y,
+    output reg listo
+);
+    localparam N = 2**LN;
+    reg [LN-1:0] k;
+    reg [B-1:0] c[N-1:0];
+    reg [B-1:0] p2;
+    reg [W-1:0] accu;
+
+    // Leer los coeficientes desde el archivo hex
+    initial begin
+        $readmemh("coef.hex", c);
+    end
+
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
+            k <= 0;
+            accu <= 0;
+            listo <= 0;
+            p2 <= 0;
+        end else if (val) begin
+            if (k < N-1) begin
+                // Leer el coeficiente y calcular el producto
+                p2 <= c[k] * x;
+                k <= k + 1;
+            end else begin
+                // Acumular el producto y reiniciar k
+                accu <= accu + p2;
+                k <= 0;
+                listo <= 3; // Esperar hasta el tercer flanco para que listo valga 1
+            end
+        end else if (k == N-1 && val) begin
+            // Calcular la suma y esperar hasta el segundo flanco para que listo valga 1
+            y <= accu;
+            listo <= 2;
+        end else begin
+            listo <= listo;
+        end
+    end
+
+endmodule
+```
+
+Este código asegura:
+1. Que los coeficientes se leen correctamente desde el archivo `coef.hex`.
+2. Que la lógica de sincronización y registro sea correcta.
+3. Que `listo` se active en el tercer flanco después del último valor válido dentro de un bloque.
+
+Asegúrate de que el archivo `coef.hex` esté en el directorio correcto y tenga los valores correctos para los coeficientes, como por ejemplo:
+
+```
+00
+80
+01
+C0
+...
+```
+
+Estos valores son representaciones hexadecimales de números enteros.

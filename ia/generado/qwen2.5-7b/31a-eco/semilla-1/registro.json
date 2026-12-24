@@ -1,0 +1,77 @@
+{
+ "id": "26a-eco",
+ "capitulo": 26,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_eco.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 7.8,
+   "tokens": 392,
+   "tokens_prompt": 1986,
+   "lineas": 45,
+   "objetivo": "eco",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:15: error: Unable to bind parameter `g[W1]' in `eco'\ngenerado.v:15: error: Concatenation/replication may not have zero width in this context.\ngenerado.v:15: error: Unable to bind parameter `g[(W1)-('sd1)]' in `eco'\ngenerado.v:15: error: Concatenation/replication may not have zero width in this context.\n4 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 8.3,
+   "tokens": 465,
+   "tokens_prompt": 2530,
+   "lineas": 46,
+   "objetivo": "eco",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:19: error: can not select part of scalar: g\ngenerado.v:19: error: Concatenation/replication may not have zero width in this context.\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 8.9,
+   "tokens": 487,
+   "tokens_prompt": 3091,
+   "lineas": 46,
+   "objetivo": "eco",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:17: sorry: Subroutine ports with unpacked dimensions are not yet supported.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 9.1,
+   "tokens": 493,
+   "tokens_prompt": 3653,
+   "lineas": 48,
+   "objetivo": "eco",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:17: sorry: Subroutine ports with unpacked dimensions are not yet supported.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

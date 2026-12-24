@@ -1,0 +1,77 @@
+{
+ "id": "45a-adsb",
+ "capitulo": 45,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_adsb.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 27.2,
+   "tokens": 1296,
+   "tokens_prompt": 5037,
+   "lineas": 125,
+   "objetivo": "adsb_rx",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:25: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:25: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:31: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:32: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:34: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:50: syntax error\ngenerado.v:50: error: malformed statement\ngenerado.v:57: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:79: syntax error\ngenerado.v:79: error: malformed statement\ngenerado.v:84: syntax error\ngenerado.v:84: error: malformed statement\ngenerado.v:87: syntax error\ngenerado.v:87: error: Syntax error in task arguments.\ngenerado.v:101: syntax error\ngenerado.v:102: Syntax in assignment statement l-value.\ngenerado.v:116: syntax error\ngenerado.v:121: error: invalid module item.\ngenerado.v:122: syntax error\ncrc.v:20: error: invalid module item.\ncrc.v:59: warning: implicit definition of wire 'crc'.\ncrc.v:60: warning: implicit definition of wire 'residuo_ok'.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 25.6,
+   "tokens": 1298,
+   "tokens_prompt": 6664,
+   "lineas": 124,
+   "objetivo": "adsb_rx",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:25: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:25: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:31: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:32: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:34: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:50: syntax error\ngenerado.v:50: error: malformed statement\ngenerado.v:57: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:79: syntax error\ngenerado.v:79: error: malformed statement\ngenerado.v:83: syntax error\ngenerado.v:83: error: malformed statement\ngenerado.v:87: syntax error\ngenerado.v:87: error: Incomprehensible case expression.\ngenerado.v:91: syntax error\ngenerado.v:96: error: Incomprehensible case expression.\ngenerado.v:102: syntax error\ngenerado.v:107: error: malformed statement\ngenerado.v:106: error: Incomprehensible case expression.\ngenerado.v:110: syntax error\ncrc.v:7: syntax error\ncrc.v:8: syntax error\ncrc.v:9: syntax error\ncrc.v:12: syntax error\ncrc.v:20: error: malformed statement\ncrc.v:7: error: Incomprehensible case expression.\ncrc.v:21: syntax error\ncrc.v:21: error: malformed statement\ncrc.v:21: error: Incomprehensible case expression.\ncrc.v:22: syntax error\ncrc.v:29: Syntax in assignment statement l-value.\ncrc.v:29: error: Incomprehensible case expression.\ncrc.v:32: syntax error\ncrc.v:32: error: malformed statement\ncrc.v:32: error: Incomprehensible case expression.\ncrc.v:33: syntax error\ncrc.v:40: syntax error\ncrc.v:40: error: malformed statement\ncrc.v:40: error: Incomprehensible case expression.\ncrc.v:41: syntax error\ncrc.v:43: syntax error\ncrc.v:43: error: malformed statement\ncrc.v:43: error: Incomprehensible case expression.\ncrc.v:44: syntax error\ncrc.v:48: error: malformed statement\ncrc.v:48: error: Incomprehensible case expression.\ncrc.v:49: syntax error\ncrc.v:49: Syntax in assignment statement l-value.\ncrc.v:49: error: Incomprehensible case expression.\ncrc.v:51: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 29.5,
+   "tokens": 1429,
+   "tokens_prompt": 8580,
+   "lineas": 124,
+   "objetivo": "adsb_rx",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:25: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:25: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:31: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:32: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:34: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:50: syntax error\ngenerado.v:50: error: malformed statement\ngenerado.v:57: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:79: syntax error\ngenerado.v:79: error: malformed statement\ngenerado.v:83: syntax error\ngenerado.v:83: error: malformed statement\ngenerado.v:87: syntax error\ngenerado.v:87: error: Incomprehensible case expression.\ngenerado.v:91: syntax error\ngenerado.v:96: error: Incomprehensible case expression.\ngenerado.v:102: syntax error\ngenerado.v:107: error: malformed statement\ngenerado.v:106: error: Incomprehensible case expression.\ngenerado.v:110: syntax error\ncrc.v:7: syntax error\ncrc.v:8: syntax error\ncrc.v:9: syntax error\ncrc.v:12: syntax error\ncrc.v:20: error: malformed statement\ncrc.v:7: error: Incomprehensible case expression.\ncrc.v:21: syntax error\ncrc.v:21: error: malformed statement\ncrc.v:21: error: Incomprehensible case expression.\ncrc.v:22: syntax error\ncrc.v:29: Syntax in assignment statement l-value.\ncrc.v:29: error: Incomprehensible case expression.\ncrc.v:32: syntax error\ncrc.v:32: error: malformed statement\ncrc.v:32: error: Incomprehensible case expression.\ncrc.v:33: syntax error\ncrc.v:40: syntax error\ncrc.v:40: error: malformed statement\ncrc.v:40: error: Incomprehensible case expression.\ncrc.v:41: syntax error\ncrc.v:43: syntax error\ncrc.v:43: error: malformed statement\ncrc.v:43: error: Incomprehensible case expression.\ncrc.v:44: syntax error\ncrc.v:48: error: malformed statement\ncrc.v:48: error: Incomprehensible case expression.\ncrc.v:49: syntax error\ncrc.v:49: Syntax in assignment statement l-value.\ncrc.v:49: error: Incomprehensible case expression.\ncrc.v:51: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 29.2,
+   "tokens": 1360,
+   "tokens_prompt": 10627,
+   "lineas": 122,
+   "objetivo": "adsb_rx",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "time in this context.\ngenerado.v:25: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:31: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:32: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:34: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:50: syntax error\ngenerado.v:50: error: malformed statement\ngenerado.v:57: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:67: error: 'msg' has already been declared in this scope.\ngenerado.v:13:      : It was declared here as a variable.\ngenerado.v:68: error: 'largo' has already been declared in this scope.\ngenerado.v:14:      : It was declared here as a variable.\ngenerado.v:69: error: 'sindrome' has already been declared in this scope.\ngenerado.v:15:      : It was declared here as a variable.\ngenerado.v:77: syntax error\ngenerado.v:77: error: malformed statement\ngenerado.v:81: syntax error\ngenerado.v:81: error: malformed statement\ngenerado.v:85: syntax error\ngenerado.v:85: error: Incomprehensible case expression.\ngenerado.v:89: syntax error\ngenerado.v:94: error: Incomprehensible case expression.\ngenerado.v:100: syntax error\ngenerado.v:105: error: malformed statement\ngenerado.v:104: error: Incomprehensible case expression.\ngenerado.v:108: syntax error\ncrc.v:7: syntax error\ncrc.v:8: syntax error\ncrc.v:9: syntax error\ncrc.v:12: syntax error\ncrc.v:20: error: malformed statement\ncrc.v:7: error: Incomprehensible case expression.\ncrc.v:21: syntax error\ncrc.v:21: error: malformed statement\ncrc.v:21: error: Incomprehensible case expression.\ncrc.v:22: syntax error\ncrc.v:29: Syntax in assignment statement l-value.\ncrc.v:29: error: Incomprehensible case expression.\ncrc.v:32: syntax error\ncrc.v:32: error: malformed statement\ncrc.v:32: error: Incomprehensible case expression.\ncrc.v:33: syntax error\ncrc.v:40: syntax error\ncrc.v:40: error: malformed statement\ncrc.v:40: error: Incomprehensible case expression.\ncrc.v:41: syntax error\ncrc.v:43: syntax error\ncrc.v:43: error: malformed statement\ncrc.v:43: error: Incomprehensible case expression.\ncrc.v:44: syntax error\ncrc.v:48: error: malformed statement\ncrc.v:48: error: Incomprehensible case expression.\ncrc.v:49: syntax error\ncrc.v:49: Syntax in assignment statement l-value.\ncrc.v:49: error: Incomprehensible case expression.\ncrc.v:51: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

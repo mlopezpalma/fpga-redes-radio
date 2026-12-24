@@ -1,0 +1,106 @@
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.10.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/simulator.cpython-310-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.10.19 interpreter at /home/manuel/.venvs/fpga/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797685037
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_biquad.impulso_ecualizador (1/6)
+                                                            Respuesta al impulso de un pico de +6 dB en 1 kHz (fs = 48 kHz) y de uno de -12 dB en 100 Hz.
+     0.00ns WARNING  cocotb.regression                  test_biquad.impulso_ecualizador failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/22a-biquad/semilla-1/intento-3/hdl/22a-biquad/tb/test_biquad.py", line 82, in impulso_ecualizador
+                                                            await flujo(dut, imp, pico(1000, 6, 1.0))
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/22a-biquad/semilla-1/intento-3/hdl/22a-biquad/tb/test_biquad.py", line 51, in flujo
+                                                            await arranca(dut, coef, modo, sat, reloj, re)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/22a-biquad/semilla-1/intento-3/hdl/22a-biquad/tb/test_biquad.py", line 42, in arranca
+                                                            dut.b0.value, dut.b1.value, dut.b2.value, dut.a1.value, dut.a2.value = coef
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: biquad contains no child object named b0
+     0.00ns INFO     cocotb.regression                  running test_biquad.realimentacion_error (2/6)
+                                                            Ruido a la entrada del pico de 100 Hz, con y sin realimentación del error (semilla 22).
+     0.00ns WARNING  cocotb.regression                  test_biquad.realimentacion_error failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/22a-biquad/semilla-1/intento-3/hdl/22a-biquad/tb/test_biquad.py", line 92, in realimentacion_error
+                                                            await flujo(dut, xs, pico(100, -12, 2.0), re=0)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/22a-biquad/semilla-1/intento-3/hdl/22a-biquad/tb/test_biquad.py", line 51, in flujo
+                                                            await arranca(dut, coef, modo, sat, reloj, re)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/22a-biquad/semilla-1/intento-3/hdl/22a-biquad/tb/test_biquad.py", line 42, in arranca
+                                                            dut.b0.value, dut.b1.value, dut.b2.value, dut.a1.value, dut.a2.value = coef
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: biquad contains no child object named b0
+     0.00ns INFO     cocotb.regression                  running test_biquad.saturacion (3/6)
+                                                            Un escalón grande en un resonador: con sat = 1 se recorta; con sat = 0 da la vuelta.
+     0.00ns WARNING  cocotb.regression                  test_biquad.saturacion failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/22a-biquad/semilla-1/intento-3/hdl/22a-biquad/tb/test_biquad.py", line 101, in saturacion
+                                                            r = await flujo(dut, esc, coef, sat=1)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/22a-biquad/semilla-1/intento-3/hdl/22a-biquad/tb/test_biquad.py", line 51, in flujo
+                                                            await arranca(dut, coef, modo, sat, reloj, re)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/22a-biquad/semilla-1/intento-3/hdl/22a-biquad/tb/test_biquad.py", line 42, in arranca
+                                                            dut.b0.value, dut.b1.value, dut.b2.value, dut.a1.value, dut.a2.value = coef
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: biquad contains no child object named b0
+     0.00ns INFO     cocotb.regression                  running test_biquad.ciclo_limite (4/6)
+                                                            Un impulso y ceros: redondeando queda un ciclo límite; truncando hacia cero se apaga.
+     0.00ns WARNING  cocotb.regression                  test_biquad.ciclo_limite failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/22a-biquad/semilla-1/intento-3/hdl/22a-biquad/tb/test_biquad.py", line 111, in ciclo_limite
+                                                            r0 = await flujo(dut, xs, coef, modo=0)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/22a-biquad/semilla-1/intento-3/hdl/22a-biquad/tb/test_biquad.py", line 51, in flujo
+                                                            await arranca(dut, coef, modo, sat, reloj, re)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/22a-biquad/semilla-1/intento-3/hdl/22a-biquad/tb/test_biquad.py", line 42, in arranca
+                                                            dut.b0.value, dut.b1.value, dut.b2.value, dut.a1.value, dut.a2.value = coef
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: biquad contains no child object named b0
+     0.00ns INFO     cocotb.regression                  running test_biquad.aleatoria (5/6)
+                                                            Diez filtros estables al azar (semilla 22), entrada aleatoria, huecos; modo, sat y re al azar.
+     0.00ns WARNING  cocotb.regression                  test_biquad.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/22a-biquad/semilla-1/intento-3/hdl/22a-biquad/tb/test_biquad.py", line 129, in aleatoria
+                                                            await flujo(dut, xs, bs + (a1, a2), rng.randrange(2), rng.randrange(2), rng, 0.2, reloj=(k == 0),
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/22a-biquad/semilla-1/intento-3/hdl/22a-biquad/tb/test_biquad.py", line 51, in flujo
+                                                            await arranca(dut, coef, modo, sat, reloj, re)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/22a-biquad/semilla-1/intento-3/hdl/22a-biquad/tb/test_biquad.py", line 42, in arranca
+                                                            dut.b0.value, dut.b1.value, dut.b2.value, dut.a1.value, dut.a2.value = coef
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: biquad contains no child object named b0
+     0.00ns INFO     cocotb.regression                  running test_biquad.arranque (6/6)
+                                                            Traza para el diagrama de tiempos: reset, latencia de 3 ciclos y respuesta al impulso.
+     0.01ns WARNING  cocotb.regression                  test_biquad.arranque failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/22a-biquad/semilla-1/intento-3/hdl/22a-biquad/tb/test_biquad.py", line 139, in arranque
+                                                            await flujo(dut, [12000] + [0] * 30, resonador(0.9, 0.6), reloj=False)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/22a-biquad/semilla-1/intento-3/hdl/22a-biquad/tb/test_biquad.py", line 51, in flujo
+                                                            await arranca(dut, coef, modo, sat, reloj, re)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/22a-biquad/semilla-1/intento-3/hdl/22a-biquad/tb/test_biquad.py", line 42, in arranca
+                                                            dut.b0.value, dut.b1.value, dut.b2.value, dut.a1.value, dut.a2.value = coef
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: biquad contains no child object named b0
+     0.01ns INFO     cocotb.regression                  ******************************************************************************************
+                                                        ** TEST                              STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ******************************************************************************************
+                                                        ** test_biquad.impulso_ecualizador    FAIL           0.00           0.00          0.00  **
+                                                        ** test_biquad.realimentacion_error   FAIL           0.00           0.00          0.00  **
+                                                        ** test_biquad.saturacion             FAIL           0.00           0.00          0.00  **
+                                                        ** test_biquad.ciclo_limite           FAIL           0.00           0.00          0.00  **
+                                                        ** test_biquad.aleatoria              FAIL           0.00           0.00          0.00  **
+                                                        ** test_biquad.arranque               FAIL           0.00           0.00          0.00  **
+                                                        ******************************************************************************************
+                                                        ** TESTS=6 PASS=0 FAIL=6 SKIP=0                      0.01           0.01          0.92  **
+                                                        ******************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia/qwen2.5-7b/22a-biquad/s1-k3/22a-biquad/icarus-test_biquad/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_biquad/icarus": {"pasan": 0, "fallan": 6, "segundos": 0.2}}}
+/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/22a-biquad/semilla-1/intento-3/hdl/22a-biquad/rtl/generado.v:35: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/22a-biquad/semilla-1/intento-3/hdl/22a-biquad/rtl/generado.v:35: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/22a-biquad/semilla-1/intento-3/hdl/22a-biquad/rtl/generado.v:35: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/22a-biquad/semilla-1/intento-3/hdl/22a-biquad/rtl/generado.v:38: warning: A non-blocking assignment should not be used in an always_comb process.
+/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/22a-biquad/semilla-1/intento-3/hdl/22a-biquad/rtl/generado.v:48: warning: A non-blocking assignment should not be used in an always_comb process.

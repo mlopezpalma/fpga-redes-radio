@@ -1,0 +1,44 @@
+A continuación te proporciono la implementación del módulo sigma_delta en Verilog-2005 sintetizable:
+```verilog
+module sigma_delta #(parameter W = 16, parameter ORDEN = 2, parameter G = 5) (
+    input rst,
+    input signed [W+G-1:0] w1_i,
+    input signed [W+G-1:0] w2_i,
+    input signed [W-1:0] x,
+    output reg signed [W-1:0] y
+);
+
+reg signed [W+G-1:0] w1, w2;
+
+always @(posedge rst or posedge clk) begin
+    if (rst) begin
+        w1 <= 0;
+        w2 <= 0;
+    end else begin
+        w1 <= w1 + x - v;
+        if (ORDEN == 2) begin
+            w2 <= w2 + w1 - 2 * v;
+        end
+    end
+end
+
+reg signed [W-1:0] s, v;
+
+always_comb begin
+    s = (ORDEN == 2) ? w2 : w1;
+    y = (~s) ? 1'b1 : 1'b0;
+    v = (s >= 0) ? (1 << (W - 1)) : -(1 << (W - 1));
+end
+
+endmodule
+```
+Este módulo tiene los siguientes puertos:
+
+* `rst`: señal de reset síncrono.
+* `w1_i` y `w2_i`: entradas de los integradores w1 y w2, respectivamente.
+* `x`: entrada del señal de audio.
+* `y`: salida del módulo.
+
+El módulo tiene un bloque combinacional que calcula el valor de la salida `y` y otro bloque siempre que se ejecuta en cada flanco de reloj. El primero calcula el valor de la salida `y` basándose en el signo de los integradores w1 y w2, mientras que el segundo actualiza los valores de los integradores.
+
+Espero que esto te ayude a implementar el módulo sigma_delta en Verilog-2005. Recuerda que debes ajustar las dimensiones de los registros y señales según sea necesario para adaptarse a tus necesidades específicas.

@@ -1,0 +1,77 @@
+{
+ "id": "46a-neurona",
+ "capitulo": 46,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_neurona.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 14.9,
+   "tokens": 727,
+   "tokens_prompt": 3330,
+   "lineas": 62,
+   "objetivo": "neurona",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:18: error: Unable to bind parameter `WA' in `neurona'\ngenerado.v:18: error: Dimensions must be constant.\ngenerado.v:18       : This MSB expression violates the rule: (WA)-('sd1)\ngenerado.v:12: error: Unable to bind parameter `BM' in `neurona'\ngenerado.v:12: error: Dimensions must be constant.\ngenerado.v:12       : This MSB expression violates the rule: (BM)-('sd1)\ngenerado.v:19: error: Unable to bind parameter `WA' in `neurona'\ngenerado.v:19: error: Dimensions must be constant.\ngenerado.v:19       : This MSB expression violates the rule: (WA)-('sd1)\ngenerado.v:21: error: Unable to bind parameter `BX' in `neurona'\ngenerado.v:21: error: Dimensions must be constant.\ngenerado.v:21       : This MSB expression violates the rule: (BX)-('sd1)\ngenerado.v:20: error: Unable to bind parameter `BM' in `neurona'\ngenerado.v:20: error: Dimensions must be constant.\ngenerado.v:20       : This MSB expression violates the rule: (BM)-('sd1)\ngenerado.v:8: error: Unable to bind parameter `BW' in `neurona'\ngenerado.v:8: error: Dimensions must be constant.\ngenerado.v:8       : This MSB expression violates the rule: (BW)-('sd1)\ngenerado.v:7: error: Unable to bind parameter `BX' in `neurona'\ngenerado.v:7: error: Dimensions must be constant.\ngenerado.v:7       : This MSB expression violates the rule: (BX)-('sd1)\ngenerado.v:59: error: Unable to bind wire/reg/memory `val' in `neurona'\ngenerado.v:59: error: Unable to bind wire/reg/memory `primero' in `neurona'\ngenerado.v:59: error: Unable to elaborate r-value: ((val)&&(primero))?('sd1):('sd0)\ngenerado.v:26: error: val_sal is not a valid l-value in neurona.\ngenerado.v:4:      : val_sal is declared here as wire.\ngenerado.v:33: error: Unable to bind wire/reg/memory `val' in `neurona'\ngenerado.v:33: error: Unable to elaborate condition expression.\ngenerado.v:38: error: Unable to bind wire/reg/memory `ultimo' in `neurona'\ngenerado.v:38: error: Unable to elaborate condition expression.\ngenerado.v:43: error: Unable to bind wire/reg/memory `fin2' in `neurona'\ngenerado.v:43: error: Unable to elaborate condition expression.\ngenerado.v:52: error: val_sal is not a valid l-value in neurona.\ngenerado.v:4:      : val_sal is declared here as wire.\ngenerado.v:53: error: Could not find variable ``y'' in ``neurona''\n26 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 12.8,
+   "tokens": 662,
+   "tokens_prompt": 4783,
+   "lineas": 64,
+   "objetivo": "neurona",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:15: syntax error\ngenerado.v:1: Errors in port declarations.\ngenerado.v:61: warning: implicit definition of wire 'val'.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 13.5,
+   "tokens": 705,
+   "tokens_prompt": 5526,
+   "lineas": 78,
+   "objetivo": "neurona",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:16: syntax error\ngenerado.v:1: Errors in port declarations.\ngenerado.v:75: warning: implicit definition of wire 'y'.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 13.8,
+   "tokens": 707,
+   "tokens_prompt": 6312,
+   "lineas": 78,
+   "objetivo": "neurona",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:17: syntax error\ngenerado.v:1: Errors in port declarations.\ngenerado.v:75: warning: implicit definition of wire 'val_sal'.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

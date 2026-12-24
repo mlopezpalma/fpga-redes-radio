@@ -1,0 +1,9 @@
+# Ejercicio 43.10: demodulador LoRa con SF = 8 (48b y 28a por su ruta).
+top: lora_rx_sf8
+reloj: clk
+verilog: [../../hdl/28a-fft/rtl/fft.v, ../../hdl/48b-lora/rtl/chirp.v, ../../hdl/48b-lora/rtl/lora_rx.v, rtl/lora_rx_sf8.v]
+pruebas: [tb/test_lora_rx_sf8.py]
+frecuencia_mhz: 100
+vivado_mhz: 250
+sin_vivado: true
+familias: [gowin]   # 30 DSP: nextpnr no lo ruta en la ECP5 25K del banco

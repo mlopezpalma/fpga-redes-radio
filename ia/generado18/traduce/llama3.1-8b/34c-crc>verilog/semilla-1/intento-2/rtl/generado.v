@@ -1,0 +1,56 @@
+// CRC paralelo en VHDL-2008: la misma entidad y el mismo ciclo a ciclo que crc.v.
+module crc_paralelo (
+    clk,
+    rst,
+    inicio,
+    dato,
+    dato_val,
+    crc,
+    residuo_ok
+);
+
+parameter W = 32;
+parameter D = 8;
+parameter POLY = 32'h04C11DB7;
+parameter INIT = 32'hFFFFFFFF;
+parameter XOROUT = 32'hFFFFFFFF;
+parameter REFLEJADO = 1;
+parameter RESIDUO = 32'hDEBB20E3;
+
+input clk;
+input rst;
+input inicio;
+input [D-1:0] dato;
+input dato_val;
+output reg [W-1:0] crc;
+output reg residuo_ok;
+
+reg [W-1:0] estado;
+
+initial begin
+    $readmemh("crc_paralelo.hex", crc_paralelo__mem);
+end
+
+always @(posedge clk) begin
+    if (rst == 1'b1) begin
+        estado <= INIT;
+    end else if (dato_val == 1'b1) begin
+        stato <= dato;
+        for (int i = D-1; i >= 0; i--) begin
+            if (REFLEJADO == 1) begin
+                stato <= {stato[W-2:1], 1'b0} ^ (dato[0] ^ stato[i]);
+                stato <= stato ^ POLY when stato[0] ^ dato[i] else stato;
+            end else begin
+                stato <= {1'b0, stato[D-2:0]} ^ (dato[D-1-i] ^ stato[D-1]);
+                stato <= stato ^ POLY when dato[D-1-i] ^ stato[D-1] else stato;
+            end
+        end
+    end else if (inicio == 1'b1) begin
+        estado <= INIT;
+    end
+end
+
+assign crc = estado ^ XOROUT;
+assign residuo_ok = (estado == RESIDUO);
+
+endmodule

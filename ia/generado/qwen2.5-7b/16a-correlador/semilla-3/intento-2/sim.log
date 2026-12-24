@@ -1,0 +1,88 @@
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.10.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/simulator.cpython-310-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.10.19 interpreter at /home/manuel/.venvs/fpga/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797701666
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_correlador.patron (1/5)
+                                                            Entrada igual al patrón: cada bloque da la energía Σ c², el máximo.
+   660.00ns WARNING  cocotb.regression                  test_correlador.patron failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/16a-correlador/semilla-3/intento-2/hdl/16a-correlador/tb/test_correlador.py", line 56, in patron
+                                                            v = await ejecuta(dut, c * 3)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/16a-correlador/semilla-3/intento-2/hdl/16a-correlador/tb/test_correlador.py", line 43, in ejecuta
+                                                            vistas.append((ciclo, dut.y.value.to_signed()))
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 806, in to_signed
+                                                            value = self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+   660.00ns INFO     cocotb.regression                  running test_correlador.extremos (2/5)
+                                                            −128 y 127 en todos los ciclos: los productos extremos y el crecimiento de bits.
+  1330.00ns WARNING  cocotb.regression                  test_correlador.extremos failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/16a-correlador/semilla-3/intento-2/hdl/16a-correlador/tb/test_correlador.py", line 63, in extremos
+                                                            await ejecuta(dut, [-128] * modelo.N + [127] * modelo.N + [-128, 127] * (modelo.N // 2))
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/16a-correlador/semilla-3/intento-2/hdl/16a-correlador/tb/test_correlador.py", line 43, in ejecuta
+                                                            vistas.append((ciclo, dut.y.value.to_signed()))
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 806, in to_signed
+                                                            value = self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+  1330.00ns INFO     cocotb.regression                  running test_correlador.ruido (3/5)
+                                                            El ruido del LFSR de la placa: sumas pequeñas frente a la energía del patrón.
+  2000.00ns WARNING  cocotb.regression                  test_correlador.ruido failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/16a-correlador/semilla-3/intento-2/hdl/16a-correlador/tb/test_correlador.py", line 69, in ruido
+                                                            await ejecuta(dut, modelo.lfsr8(8 * modelo.N))
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/16a-correlador/semilla-3/intento-2/hdl/16a-correlador/tb/test_correlador.py", line 43, in ejecuta
+                                                            vistas.append((ciclo, dut.y.value.to_signed()))
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 806, in to_signed
+                                                            value = self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+  2000.00ns INFO     cocotb.regression                  running test_correlador.aleatoria (4/5)
+                                                            40 bloques de muestras al azar con semilla 16 y un 30 % de ciclos sin muestra.
+  2860.00ns WARNING  cocotb.regression                  test_correlador.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/16a-correlador/semilla-3/intento-2/hdl/16a-correlador/tb/test_correlador.py", line 77, in aleatoria
+                                                            await ejecuta(dut, xs, huecos=0.3, rng=rng)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/16a-correlador/semilla-3/intento-2/hdl/16a-correlador/tb/test_correlador.py", line 43, in ejecuta
+                                                            vistas.append((ciclo, dut.y.value.to_signed()))
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 806, in to_signed
+                                                            value = self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+  2860.00ns INFO     cocotb.regression                  running test_correlador.traza (5/5)
+                                                            Traza para el diagrama de tiempos: final de un bloque con un hueco y el pulso «listo».
+  3630.00ns WARNING  cocotb.regression                  test_correlador.traza failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/16a-correlador/semilla-3/intento-2/hdl/16a-correlador/tb/test_correlador.py", line 87, in traza
+                                                            await ejecuta(dut, modelo.coeficientes() * 2, huecos=0.1, rng=rng, reloj=False)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/16a-correlador/semilla-3/intento-2/hdl/16a-correlador/tb/test_correlador.py", line 43, in ejecuta
+                                                            vistas.append((ciclo, dut.y.value.to_signed()))
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 806, in to_signed
+                                                            value = self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+  3630.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_correlador.patron         FAIL         660.00           0.01      68848.02  **
+                                                        ** test_correlador.extremos       FAIL         670.00           0.01      75965.42  **
+                                                        ** test_correlador.ruido          FAIL         670.00           0.01      74542.28  **
+                                                        ** test_correlador.aleatoria      FAIL         860.00           0.01      61069.58  **
+                                                        ** test_correlador.traza          FAIL         770.00           0.02      48585.32  **
+                                                        **************************************************************************************
+                                                        ** TESTS=5 PASS=0 FAIL=5 SKIP=0               3630.00           0.06      59904.37  **
+                                                        **************************************************************************************
+WARNING: /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/16a-correlador/semilla-3/intento-2/hdl/16a-correlador/rtl/generado.v:48: $readmemh: Standard inconsistency, following 1364-2005.
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia/qwen2.5-7b/16a-correlador/s3-k2/16a-correlador/icarus-test_correlador/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_correlador/icarus": {"pasan": 0, "fallan": 5, "segundos": 0.4}}}

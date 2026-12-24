@@ -1,0 +1,89 @@
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.10.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/simulator.cpython-310-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.10.19 interpreter at /home/manuel/.venvs/fpga/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797704571
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_mac.producto_escalar (1/6)
+                                                            Dos productos escalares de 8 términos seguidos; el resultado es el exacto.
+     0.00ns WARNING  cocotb.regression                  test_mac.producto_escalar failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/02a-mac/semilla-3/intento-3/hdl/02a-mac/tb/test_mac.py", line 57, in producto_escalar
+                                                            await reinicia(dut)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/02a-mac/semilla-3/intento-3/hdl/02a-mac/tb/test_mac.py", line 21, in reinicia
+                                                            dut.rst.value = 1
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: mac contains no child object named rst
+     0.00ns INFO     cocotb.regression                  running test_mac.extremos (2/6)
+                                                            El producto más grande, (−2¹⁵)² = 2³⁰, sumado 511 veces: es lo máximo que cabe en 40 bits.
+     0.00ns WARNING  cocotb.regression                  test_mac.extremos failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/02a-mac/semilla-3/intento-3/hdl/02a-mac/tb/test_mac.py", line 69, in extremos
+                                                            await reinicia(dut)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/02a-mac/semilla-3/intento-3/hdl/02a-mac/tb/test_mac.py", line 21, in reinicia
+                                                            dut.rst.value = 1
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: mac contains no child object named rst
+     0.00ns INFO     cocotb.regression                  running test_mac.desborda (3/6)
+                                                            Con 512 productos máximos la suma vale 2³⁹ y el acumulador da la vuelta a −2³⁹, igual que el modelo.
+     0.00ns WARNING  cocotb.regression                  test_mac.desborda failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/02a-mac/semilla-3/intento-3/hdl/02a-mac/tb/test_mac.py", line 79, in desborda
+                                                            await reinicia(dut)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/02a-mac/semilla-3/intento-3/hdl/02a-mac/tb/test_mac.py", line 21, in reinicia
+                                                            dut.rst.value = 1
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: mac contains no child object named rst
+     0.00ns INFO     cocotb.regression                  running test_mac.aleatoria (4/6)
+                                                            5000 ciclos al azar (semilla 2): 80 % con dato, 5 % empiezan suma nueva.
+     0.00ns WARNING  cocotb.regression                  test_mac.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/02a-mac/semilla-3/intento-3/hdl/02a-mac/tb/test_mac.py", line 89, in aleatoria
+                                                            await reinicia(dut)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/02a-mac/semilla-3/intento-3/hdl/02a-mac/tb/test_mac.py", line 21, in reinicia
+                                                            dut.rst.value = 1
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: mac contains no child object named rst
+     0.00ns INFO     cocotb.regression                  running test_mac.reset_en_marcha (5/6)
+                                                            Un reset a mitad de una suma pone a cero el acumulador y la validez.
+     0.00ns WARNING  cocotb.regression                  test_mac.reset_en_marcha failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/02a-mac/semilla-3/intento-3/hdl/02a-mac/tb/test_mac.py", line 96, in reset_en_marcha
+                                                            await reinicia(dut)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/02a-mac/semilla-3/intento-3/hdl/02a-mac/tb/test_mac.py", line 21, in reinicia
+                                                            dut.rst.value = 1
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: mac contains no child object named rst
+     0.00ns INFO     cocotb.regression                  running test_mac.arranque (6/6)
+                                                            Traza del diagrama de tiempos: dos sumas de cuatro productos.
+     0.01ns WARNING  cocotb.regression                  test_mac.arranque failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/02a-mac/semilla-3/intento-3/hdl/02a-mac/tb/test_mac.py", line 109, in arranque
+                                                            await reinicia(dut, reloj=False)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/02a-mac/semilla-3/intento-3/hdl/02a-mac/tb/test_mac.py", line 21, in reinicia
+                                                            dut.rst.value = 1
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: mac contains no child object named rst
+     0.01ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_mac.producto_escalar      FAIL           0.00           0.00          0.00  **
+                                                        ** test_mac.extremos              FAIL           0.00           0.00          0.00  **
+                                                        ** test_mac.desborda              FAIL           0.00           0.00          0.00  **
+                                                        ** test_mac.aleatoria             FAIL           0.00           0.00          0.00  **
+                                                        ** test_mac.reset_en_marcha       FAIL           0.00           0.00          0.00  **
+                                                        ** test_mac.arranque              FAIL           0.00           0.00          0.00  **
+                                                        **************************************************************************************
+                                                        ** TESTS=6 PASS=0 FAIL=6 SKIP=0                  0.01           0.01          0.64  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia/llama3.1-8b/02a-mac/s3-k3/02a-mac/icarus-test_mac/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_mac/icarus": {"pasan": 0, "fallan": 6, "segundos": 0.3}}}

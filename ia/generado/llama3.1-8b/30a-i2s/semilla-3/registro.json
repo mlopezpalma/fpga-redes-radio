@@ -1,0 +1,77 @@
+{
+ "id": "25a-i2s",
+ "capitulo": 25,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_i2s.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 19.8,
+   "tokens": 1036,
+   "tokens_prompt": 2457,
+   "lineas": 114,
+   "objetivo": "i2s",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:23: error: lrck is not a valid l-value in i2s.\ngenerado.v:5:      : lrck is declared here as wire.\ngenerado.v:24: error: pide is not a valid l-value in i2s.\ngenerado.v:7:      : pide is declared here as wire.\ngenerado.v:25: error: sd_out is not a valid l-value in i2s.\ngenerado.v:6:      : sd_out is declared here as wire.\ngenerado.v:26: error: sd_in is not a valid l-value in i2s.\ngenerado.v:12:      : sd_in is declared here as wire.\ngenerado.v:27: error: val_rx is not a valid l-value in i2s.\ngenerado.v:13:      : val_rx is declared here as wire.\ngenerado.v:38: error: sd_out is not a valid l-value in i2s.\ngenerado.v:6:      : sd_out is declared here as wire.\ngenerado.v:39: error: pide is not a valid l-value in i2s.\ngenerado.v:7:      : pide is declared here as wire.\ngenerado.v:41: error: pide is not a valid l-value in i2s.\ngenerado.v:7:      : pide is declared here as wire.\ngenerado.v:47: error: sd_in is not a valid l-value in i2s.\ngenerado.v:12:      : sd_in is declared here as wire.\ngenerado.v:50: error: val_rx is not a valid l-value in i2s.\ngenerado.v:13:      : val_rx is declared here as wire.\ngenerado.v:58: error: izq_rx is not a valid l-value in i2s.\ngenerado.v:10:      : izq_rx is declared here as wire.\ngenerado.v:59: error: der_rx is not a valid l-value in i2s.\ngenerado.v:11:      : der_rx is declared here as wire.\ngenerado.v:62: error: izq_rx is not a valid l-value in i2s.\ngenerado.v:10:      : izq_rx is declared here as wire.\ngenerado.v:64: error: izq_rx is not a valid l-value in i2s.\ngenerado.v:10:      : izq_rx is declared here as wire.\ngenerado.v:68: error: der_rx is not a valid l-value in i2s.\ngenerado.v:11:      : der_rx is declared here as wire.\ngenerado.v:79: error: lrck is not a valid l-value in i2s.\ngenerado.v:5:      : lrck is declared here as wire.\ngenerado.v:81: error: lrck is not a valid l-value in i2s.\ngenerado.v:5:      : lrck is declared here as wire.\ngenerado.v:107: error: val_rx is not a valid l-value in i2s.\ngenerado.v:13:      : val_rx is declared here as wire.\ngenerado.v:109: error: val_rx is not a valid l-value in i2s.\ngenerado.v:13:      : val_rx is declared here as wire.\n19 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 17.0,
+   "tokens": 889,
+   "tokens_prompt": 4256,
+   "lineas": 113,
+   "objetivo": "i2s",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:23: error: pide Unable to assign to unresolved wires.\ngenerado.v:24: error: sd_out Unable to assign to unresolved wires.\ngenerado.v:25: error: sd_in is not a valid l-value in i2s.\ngenerado.v:12:      : sd_in is declared here as wire.\ngenerado.v:26: error: val_rx is not a valid l-value in i2s.\ngenerado.v:13:      : val_rx is declared here as wire.\ngenerado.v:36: error: Unable to bind wire/reg/memory `bclk_reg' in `i2s'\ngenerado.v:36: error: Unable to elaborate condition expression.\ngenerado.v:45: error: Unable to bind wire/reg/memory `bclk_reg' in `i2s'\ngenerado.v:45: error: Unable to elaborate condition expression.\ngenerado.v:49: error: val_rx is not a valid l-value in i2s.\ngenerado.v:13:      : val_rx is declared here as wire.\ngenerado.v:51: error: Could not find variable ``bclk_reg'' in ``i2s''\ngenerado.v:57: error: izq_rx is not a valid l-value in i2s.\ngenerado.v:10:      : izq_rx is declared here as wire.\ngenerado.v:58: error: der_rx is not a valid l-value in i2s.\ngenerado.v:11:      : der_rx is declared here as wire.\ngenerado.v:61: error: izq_rx is not a valid l-value in i2s.\ngenerado.v:10:      : izq_rx is declared here as wire.\ngenerado.v:63: error: izq_rx is not a valid l-value in i2s.\ngenerado.v:10:      : izq_rx is declared here as wire.\ngenerado.v:66: error: Unable to bind wire/reg/memory `bclk_reg' in `i2s'\ngenerado.v:66: error: Unable to elaborate condition expression.\ngenerado.v:70: error: Could not find variable ``bclk_reg'' in ``i2s''\ngenerado.v:92: error: Unable to bind wire/reg/memory `bclk_reg' in `i2s'\ngenerado.v:92: error: Unable to elaborate condition expression.\ngenerado.v:100: error: Could not find variable ``bclk_reg'' in ``i2s''\ngenerado.v:106: error: val_rx is not a valid l-value in i2s.\ngenerado.v:13:      : val_rx is declared here as wire.\ngenerado.v:108: error: val_rx is not a valid l-value in i2s.\ngenerado.v:13:      : val_rx is declared here as wire.\n22 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 17.9,
+   "tokens": 904,
+   "tokens_prompt": 5797,
+   "lineas": 114,
+   "objetivo": "i2s",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:21: error: lrck Unable to assign to unresolved wires.\ngenerado.v:22: error: pide Unable to assign to unresolved wires.\ngenerado.v:23: error: sd_out Unable to assign to unresolved wires.\ngenerado.v:24: error: sd_in is not a valid l-value in i2s.\ngenerado.v:12:      : sd_in is declared here as wire.\ngenerado.v:36: error: sd_out Unable to assign to unresolved wires.\ngenerado.v:37: error: pide Unable to assign to unresolved wires.\ngenerado.v:39: error: pide Unable to assign to unresolved wires.\ngenerado.v:45: error: sd_in is not a valid l-value in i2s.\ngenerado.v:12:      : sd_in is declared here as wire.\ngenerado.v:56: error: izq_rx is not a valid l-value in i2s.\ngenerado.v:10:      : izq_rx is declared here as wire.\ngenerado.v:57: error: der_rx is not a valid l-value in i2s.\ngenerado.v:11:      : der_rx is declared here as wire.\ngenerado.v:60: error: izq_rx is not a valid l-value in i2s.\ngenerado.v:10:      : izq_rx is declared here as wire.\ngenerado.v:62: error: izq_rx is not a valid l-value in i2s.\ngenerado.v:10:      : izq_rx is declared here as wire.\ngenerado.v:66: error: der_rx is not a valid l-value in i2s.\ngenerado.v:11:      : der_rx is declared here as wire.\ngenerado.v:77: error: lrck Unable to assign to unresolved wires.\ngenerado.v:79: error: lrck Unable to assign to unresolved wires.\n15 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 18.4,
+   "tokens": 906,
+   "tokens_prompt": 7156,
+   "lineas": 116,
+   "objetivo": "i2s",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:113: warning: implicit definition of wire 'sd_in'.\ngenerado.v:22: error: pide Unable to assign to unresolved wires.\ngenerado.v:23: error: sd_out Unable to assign to unresolved wires.\ngenerado.v:24: error: sd_in_reg is not a valid l-value in i2s.\ngenerado.v:12:      : sd_in_reg is declared here as wire.\ngenerado.v:33: error: lrck Unable to assign to unresolved wires.\ngenerado.v:36: error: sd_out Unable to assign to unresolved wires.\ngenerado.v:37: error: pide Unable to assign to unresolved wires.\ngenerado.v:39: error: pide Unable to assign to unresolved wires.\ngenerado.v:45: error: sd_in_reg is not a valid l-value in i2s.\ngenerado.v:12:      : sd_in_reg is declared here as wire.\ngenerado.v:56: error: izq_rx is not a valid l-value in i2s.\ngenerado.v:10:      : izq_rx is declared here as wire.\ngenerado.v:57: error: der_rx is not a valid l-value in i2s.\ngenerado.v:11:      : der_rx is declared here as wire.\ngenerado.v:60: error: izq_rx is not a valid l-value in i2s.\ngenerado.v:10:      : izq_rx is declared here as wire.\ngenerado.v:62: error: izq_rx is not a valid l-value in i2s.\ngenerado.v:10:      : izq_rx is declared here as wire.\ngenerado.v:66: error: der_rx is not a valid l-value in i2s.\ngenerado.v:11:      : der_rx is declared here as wire.\n13 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

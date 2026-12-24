@@ -1,0 +1,79 @@
+{
+ "id": "11a-fir-hls",
+ "capitulo": 11,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "hls",
+ "adjuntos": [
+  "fir_coef.h",
+  "fir_tb.cpp",
+  "tb/test_fir.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 9.4,
+   "tokens": 461,
+   "tokens_prompt": 2673,
+   "lineas": 46,
+   "objetivo": "fir",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "ERROR: [HLS 207-3776] use of undeclared identifier 'ap_axi_sdata' (fir.cpp:14:22)\nERROR: [HLS 207-3776] use of undeclared identifier 'ap_axi_sdata' (fir.cpp:17:5)\nERROR: [HLS 207-3776] use of undeclared identifier 'x_data' (fir.cpp:17:34)\nERROR: [HLS 207-3776] use of undeclared identifier 'y_data' (fir.cpp:17:42)\nERROR: [HLS 207-3776] use of undeclared identifier 'x' (fir.cpp:19:33)\nERROR: [HLS 207-3776] use of undeclared identifier 'y' (fir.cpp:20:33)\nERROR: [HLS 207-3776] use of undeclared identifier 'x_data' (fir.cpp:27:9)\nERROR: [HLS 207-3776] use of undeclared identifier 'x' (fir.cpp:27:18)\nERROR: [HLS 207-3776] use of undeclared identifier 'x_data' (fir.cpp:28:20)\nERROR: [HLS 207-3776] use of undeclared identifier 'x_data' (fir.cpp:33:9)\nERROR: [HLS 207-3776] use of undeclared identifier 'x' (fir.cpp:33:18)\nERROR: [HLS 207-3776] use of undeclared identifier 'x_data' (fir.cpp:34:25)\nERROR: [HLS 207-3325] use of overloaded operator '+=' is ambiguous (with operand types 'int64_t' (aka 'long') and 'typename RType<17, 15, true>::mult' (aka 'ap_fixed<34, 30>')) (fir.cpp:40:17)\nERROR: [HLS 207-3776] use of undeclared identifier 'y_data' (fir.cpp:42:9)\nERROR: [HLS 207-3776] use of undeclared identifier 'y' (fir.cpp:43:9)\nERROR: [HLS 207-3776] use of undeclared identifier 'y_data' (fir.cpp:43:17)",
+   "segundos_banco": 3.7,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 8.9,
+   "tokens": 473,
+   "tokens_prompt": 3765,
+   "lineas": 46,
+   "objetivo": "fir",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "ERROR: [HLS 207-3776] use of undeclared identifier 'ap_axi_sdata' (fir.cpp:14:22)\nERROR: [HLS 207-3776] use of undeclared identifier 'ap_axi_sdata' (fir.cpp:17:5)\nERROR: [HLS 207-3776] use of undeclared identifier 'x_data' (fir.cpp:17:34)\nERROR: [HLS 207-3776] use of undeclared identifier 'y_data' (fir.cpp:17:42)\nERROR: [HLS 207-3776] use of undeclared identifier 'x' (fir.cpp:19:33)\nERROR: [HLS 207-3776] use of undeclared identifier 'y' (fir.cpp:20:33)\nERROR: [HLS 207-3776] use of undeclared identifier 'x_data' (fir.cpp:27:9)\nERROR: [HLS 207-3776] use of undeclared identifier 'x' (fir.cpp:27:18)\nERROR: [HLS 207-3776] use of undeclared identifier 'x_data' (fir.cpp:28:20)\nERROR: [HLS 207-3776] use of undeclared identifier 'x_data' (fir.cpp:33:9)\nERROR: [HLS 207-3776] use of undeclared identifier 'x' (fir.cpp:33:18)\nERROR: [HLS 207-3776] use of undeclared identifier 'x_data' (fir.cpp:34:25)\nERROR: [HLS 207-3776] use of undeclared identifier 'y_data' (fir.cpp:42:9)\nERROR: [HLS 207-3776] use of undeclared identifier 'round' (fir.cpp:42:23)\nERROR: [HLS 207-3776] use of undeclared identifier 'y' (fir.cpp:43:9)\nERROR: [HLS 207-3776] use of undeclared identifier 'y_data' (fir.cpp:43:17)",
+   "segundos_banco": 3.7,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 9.8,
+   "tokens": 510,
+   "tokens_prompt": 4823,
+   "lineas": 47,
+   "objetivo": "fir",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "ERROR: [HLS 207-3776] use of undeclared identifier 'ap_axi_sdata' (fir.cpp:14:22)\nERROR: [HLS 207-3776] use of undeclared identifier 'x' (fir.cpp:18:33)\nERROR: [HLS 207-3776] use of undeclared identifier 'y' (fir.cpp:19:33)\nERROR: [HLS 207-3776] use of undeclared identifier 'x' (fir.cpp:26:25)\nERROR: [HLS 207-3776] use of undeclared identifier 'x' (fir.cpp:32:25)\nERROR: [HLS 207-3776] use of undeclared identifier 'round' (fir.cpp:41:22)\nERROR: [HLS 207-3776] use of undeclared identifier 'ap_axi_sdata' (fir.cpp:42:9)\nERROR: [HLS 207-3776] use of undeclared identifier 'y_data_axi' (fir.cpp:42:38)\nERROR: [HLS 207-3776] use of undeclared identifier 'y_data_axi' (fir.cpp:43:9)\nERROR: [HLS 207-3776] use of undeclared identifier 'y' (fir.cpp:44:9)\nERROR: [HLS 207-3776] use of undeclared identifier 'y_data_axi' (fir.cpp:44:17)",
+   "segundos_banco": 3.7,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 10.8,
+   "tokens": 546,
+   "tokens_prompt": 5756,
+   "lineas": 47,
+   "objetivo": "fir",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "ERROR: [HLS 207-3776] use of undeclared identifier 'ap_axi_sdata' (fir.cpp:14:22)\nERROR: [HLS 207-3776] use of undeclared identifier 'x' (fir.cpp:18:33)\nERROR: [HLS 207-3776] use of undeclared identifier 'y' (fir.cpp:19:33)\nERROR: [HLS 207-3776] use of undeclared identifier 'x' (fir.cpp:26:25)\nERROR: [HLS 207-3776] use of undeclared identifier 'x' (fir.cpp:32:25)\nERROR: [HLS 207-3776] use of undeclared identifier 'round' (fir.cpp:41:22)\nERROR: [HLS 207-3776] use of undeclared identifier 'ap_axi_sdata' (fir.cpp:42:9)\nERROR: [HLS 207-3776] use of undeclared identifier 'y_data_axi' (fir.cpp:42:38)\nERROR: [HLS 207-3776] use of undeclared identifier 'y_data_axi' (fir.cpp:43:9)\nERROR: [HLS 207-3776] use of undeclared identifier 'y' (fir.cpp:44:9)\nERROR: [HLS 207-3776] use of undeclared identifier 'y_data_axi' (fir.cpp:44:17)",
+   "segundos_banco": 3.7,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

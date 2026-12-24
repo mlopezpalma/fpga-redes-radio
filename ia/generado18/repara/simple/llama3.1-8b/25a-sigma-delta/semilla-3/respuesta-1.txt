@@ -1,0 +1,45 @@
+El problema se debe a que la variable `v` no está siendo actualizada correctamente en cada flanco del reloj. La variable `v` se utiliza para calcular la salida `y`, pero su valor no cambia cuando el signo de `w2` o `w1` cambia.
+
+Aquí está el código corregido:
+```verilog
+module sigma_delta #(parameter W = 16, ORDEN = 2, G = 5) (
+    input clk,
+    input rst,
+    input [W-1:0] x,
+    output reg signed [(W+G-1):0] w1,
+    output reg signed [(W+G-1):0] w2,
+    output reg y
+);
+
+reg signed [(W+G-1):0] v;
+reg s;
+
+always @(posedge clk) begin
+    if (rst) begin
+        w1 <= 0;
+        w2 <= 0;
+        s <= 0;
+        y <= 0;
+        v <= 0;
+    end else begin
+        s <= ORDEN == 2 ? w2 : w1;
+        if (s >= 0) begin
+            v <= (1 << (W-1)) - 1;
+        end else begin
+            v <= -(1 << (W-1));
+        end
+        if (ORDEN == 2) begin
+            w1 <= w1 + x - v;
+            w2 <= w2 + w1 - 2 * v;
+        end else begin
+            w1 <= w1 + x - v;
+        end
+        y <= ~s;
+    end
+end
+
+endmodule
+```
+En este código, la variable `v` se actualiza en cada flanco del reloj según el signo de `w2` o `w1`. La salida `y` también se calcula correctamente según el valor de `v`.
+
+Espero que esto resuelva el problema.

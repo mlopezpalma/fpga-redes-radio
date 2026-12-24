@@ -1,0 +1,101 @@
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.10.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/simulator.cpython-310-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.10.19 interpreter at /home/manuel/.venvs/fpga/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797701460
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_axi_lite.identificador (1/6)
+                                                            ID y la dirección sin registro (SLVERR en lectura y en escritura).
+     0.00ns WARNING  cocotb.regression                  test_axi_lite.identificador failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/13a-axi-lite/semilla-3/intento-3/hdl/13a-axi-lite/tb/test_axi_lite.py", line 40, in identificador
+                                                            m, ref = await arranca(dut), modelo.Periferico()
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/13a-axi-lite/semilla-3/intento-3/hdl/13a-axi-lite/tb/test_axi_lite.py", line 22, in arranca
+                                                            m = MaestroAxiLite(dut, p, q, semilla)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/13a-axi-lite/semilla-3/intento-3/hdl/13a-axi-lite/tb/maestro.py", line 22, in __init__
+                                                            getattr(dut, "s_axi_" + s).value = 0
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: axi_lite_mac contains no child object named s_axi_bready. Did you mean: 's_axi_rready'?
+     0.00ns INFO     cocotb.regression                  running test_axi_lite.bytes_con_strobe (2/6)
+                                                            WSTRB: solo cambian los bytes habilitados.
+     0.00ns WARNING  cocotb.regression                  test_axi_lite.bytes_con_strobe failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/13a-axi-lite/semilla-3/intento-3/hdl/13a-axi-lite/tb/test_axi_lite.py", line 50, in bytes_con_strobe
+                                                            m, ref = await arranca(dut), modelo.Periferico()
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/13a-axi-lite/semilla-3/intento-3/hdl/13a-axi-lite/tb/test_axi_lite.py", line 22, in arranca
+                                                            m = MaestroAxiLite(dut, p, q, semilla)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/13a-axi-lite/semilla-3/intento-3/hdl/13a-axi-lite/tb/maestro.py", line 22, in __init__
+                                                            getattr(dut, "s_axi_" + s).value = 0
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: axi_lite_mac contains no child object named s_axi_bready. Did you mean: 's_axi_rready'?
+     0.00ns INFO     cocotb.regression                  running test_axi_lite.orden_de_canales (3/6)
+                                                            AW antes que W, W antes que AW y los dos a la vez: la norma no impone orden.
+     0.00ns WARNING  cocotb.regression                  test_axi_lite.orden_de_canales failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/13a-axi-lite/semilla-3/intento-3/hdl/13a-axi-lite/tb/test_axi_lite.py", line 61, in orden_de_canales
+                                                            m, ref = await arranca(dut), modelo.Periferico()
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/13a-axi-lite/semilla-3/intento-3/hdl/13a-axi-lite/tb/test_axi_lite.py", line 22, in arranca
+                                                            m = MaestroAxiLite(dut, p, q, semilla)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/13a-axi-lite/semilla-3/intento-3/hdl/13a-axi-lite/tb/maestro.py", line 22, in __init__
+                                                            getattr(dut, "s_axi_" + s).value = 0
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: axi_lite_mac contains no child object named s_axi_bready. Did you mean: 's_axi_rready'?
+     0.00ns INFO     cocotb.regression                  running test_axi_lite.multiplica_acumula (4/6)
+                                                            A·B con signo, 300 acumulaciones y borrado.
+     0.00ns WARNING  cocotb.regression                  test_axi_lite.multiplica_acumula failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/13a-axi-lite/semilla-3/intento-3/hdl/13a-axi-lite/tb/test_axi_lite.py", line 72, in multiplica_acumula
+                                                            m, ref = await arranca(dut), modelo.Periferico()
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/13a-axi-lite/semilla-3/intento-3/hdl/13a-axi-lite/tb/test_axi_lite.py", line 22, in arranca
+                                                            m = MaestroAxiLite(dut, p, q, semilla)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/13a-axi-lite/semilla-3/intento-3/hdl/13a-axi-lite/tb/maestro.py", line 22, in __init__
+                                                            getattr(dut, "s_axi_" + s).value = 0
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: axi_lite_mac contains no child object named s_axi_bready. Did you mean: 's_axi_rready'?
+     0.00ns INFO     cocotb.regression                  running test_axi_lite.aleatoria (5/6)
+                                                            3000 transacciones al azar (semilla 13) con VALID retrasados y READY que bajan.
+     0.00ns WARNING  cocotb.regression                  test_axi_lite.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/13a-axi-lite/semilla-3/intento-3/hdl/13a-axi-lite/tb/test_axi_lite.py", line 91, in aleatoria
+                                                            m, ref = await arranca(dut, p=0.6, q=0.5, semilla=13), modelo.Periferico()
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/13a-axi-lite/semilla-3/intento-3/hdl/13a-axi-lite/tb/test_axi_lite.py", line 22, in arranca
+                                                            m = MaestroAxiLite(dut, p, q, semilla)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/13a-axi-lite/semilla-3/intento-3/hdl/13a-axi-lite/tb/maestro.py", line 22, in __init__
+                                                            getattr(dut, "s_axi_" + s).value = 0
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: axi_lite_mac contains no child object named s_axi_bready. Did you mean: 's_axi_rready'?
+     0.00ns INFO     cocotb.regression                  running test_axi_lite.caudal (6/6)
+                                                            Ciclos por transacción con un maestro que nunca espera y con READY al 50 %; deja la traza.
+     0.01ns WARNING  cocotb.regression                  test_axi_lite.caudal failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/13a-axi-lite/semilla-3/intento-3/hdl/13a-axi-lite/tb/test_axi_lite.py", line 108, in caudal
+                                                            m, ref = await arranca(dut), modelo.Periferico()
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/13a-axi-lite/semilla-3/intento-3/hdl/13a-axi-lite/tb/test_axi_lite.py", line 22, in arranca
+                                                            m = MaestroAxiLite(dut, p, q, semilla)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/13a-axi-lite/semilla-3/intento-3/hdl/13a-axi-lite/tb/maestro.py", line 22, in __init__
+                                                            getattr(dut, "s_axi_" + s).value = 0
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: axi_lite_mac contains no child object named s_axi_bready. Did you mean: 's_axi_rready'?
+     0.01ns INFO     cocotb.regression                  ******************************************************************************************
+                                                        ** TEST                              STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ******************************************************************************************
+                                                        ** test_axi_lite.identificador        FAIL           0.00           0.00          0.00  **
+                                                        ** test_axi_lite.bytes_con_strobe     FAIL           0.00           0.00          0.00  **
+                                                        ** test_axi_lite.orden_de_canales     FAIL           0.00           0.00          0.00  **
+                                                        ** test_axi_lite.multiplica_acumula   FAIL           0.00           0.00          0.00  **
+                                                        ** test_axi_lite.aleatoria            FAIL           0.00           0.00          0.00  **
+                                                        ** test_axi_lite.caudal               FAIL           0.00           0.00          0.00  **
+                                                        ******************************************************************************************
+                                                        ** TESTS=6 PASS=0 FAIL=6 SKIP=0                      0.01           0.04          0.11  **
+                                                        ******************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia/qwen2.5-7b/13a-axi-lite/s3-k3/13a-axi-lite/icarus-test_axi_lite/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_axi_lite/icarus": {"pasan": 0, "fallan": 6, "segundos": 0.4}}}

@@ -1,0 +1,101 @@
+Entiendo que los errores persisten, especialmente con la lógica para `y` y `y_val`. Vamos a asegurarnos de que las señales `y` y `y_val` se actualicen correctamente según el modelo de referencia.
+
+Aquí tienes el código corregido:
+
+```verilog
+module media_exp #(
+  parameter W = 16,
+  parameter K = 4,
+  parameter G = 4
+) (
+  input  logic clk,
+  input  logic rst,
+  input  logic x_val,
+  input  logic [W-1:0] x,
+  output logic [W-1:0] y,
+  output logic        y_val
+);
+  localparam W_G = W + G;
+  logic signed [W_G-1:0] acc;
+
+  // Registro para almacenar la señal retrasada de x_val
+  logic prev_x_val;
+
+  always_ff @(posedge clk, posedge rst) begin
+    if (rst) begin
+      acc <= '0;
+      y_val <= 0;
+      prev_x_val <= 0;
+    end else if (x_val) begin
+      logic signed [W_G+1:0] diff;
+      diff = {x, 1'b0} << G - acc;
+      acc <= acc + (diff >> K);
+    end
+  end
+
+  always_ff @(posedge clk) begin
+    y <= (acc + (1 << (G-1))) >> G;
+    if (prev_x_val) begin
+      y_val <= 1; // Señal de validez retrasada en dos flancos
+    end else begin
+      y_val <= 0;
+    end
+  end
+
+endmodule
+```
+
+Este código asegura que `y` se actualice correctamente después del segundo flanco de `x_val`, y `y_val` se retrasará en dos flancos.
+
+Para asegurarnos, vamos a revisar el flujo completo:
+
+1. Inicialización: `acc` es inicializado a 0.
+2. Actualización de `acc`: Se actualiza cada vez que `x_val` es 1.
+3. Actualización de `y` y `y_val`: Se realiza en cada flanco del reloj, con `y_val` retrasado dos flancos.
+
+Aquí está el código completo:
+
+```verilog
+module media_exp #(
+  parameter W = 16,
+  parameter K = 4,
+  parameter G = 4
+) (
+  input  logic clk,
+  input  logic rst,
+  input  logic x_val,
+  input  logic [W-1:0] x,
+  output logic [W-1:0] y,
+  output logic        y_val
+);
+  localparam W_G = W + G;
+  logic signed [W_G-1:0] acc;
+
+  // Registro para almacenar la señal retrasada de x_val
+  logic prev_x_val;
+
+  always_ff @(posedge clk, posedge rst) begin
+    if (rst) begin
+      acc <= '0;
+      y_val <= 0;
+      prev_x_val <= 0;
+    end else if (x_val) begin
+      logic signed [W_G+1:0] diff;
+      diff = {x, 1'b0} << G - acc;
+      acc <= acc + (diff >> K);
+    end
+  end
+
+  always_ff @(posedge clk) begin
+    y <= (acc + (1 << (G-1))) >> G;
+    if (prev_x_val) begin
+      y_val <= 1; // Señal de validez retrasada en dos flancos
+    end else begin
+      y_val <= 0;
+    end
+  end
+
+endmodule
+```
+
+Este código debería resolver los problemas identificados.

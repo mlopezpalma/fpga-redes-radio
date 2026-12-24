@@ -1,0 +1,110 @@
+{
+ "id": "09a-arbitro>verilog",
+ "capitulo": 18,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 5.3,
+   "tokens": 291,
+   "tokens_prompt": 624,
+   "lineas": 38,
+   "objetivo": "arbitro",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:19: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:20: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:22: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:32: syntax error\ngenerado.v:32: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 5.1,
+   "tokens": 285,
+   "tokens_prompt": 1040,
+   "lineas": 38,
+   "objetivo": "arbitro",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:22: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:32: syntax error\ngenerado.v:32: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 5.2,
+   "tokens": 285,
+   "tokens_prompt": 1412,
+   "lineas": 38,
+   "objetivo": "arbitro",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_arbitro/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "gnt"
+    ],
+    "lsb1": 0.222,
+    "prueba": "test_arbitro"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_arbitro.dirigida failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_arbitro.py\", line 45, in dirigida\n                                                            assert gnt == esperado, f\"{c}: gnt={gnt:04b}, modelo {esperado:04b}\"\n                                                        AssertionError: ciclo 3, req=1111: gnt=0000, modelo 0001\n                                                        assert 0 == 1\nINFO     cocotb.regression                  running test_arbitro.aleatoria (2/4)\nWARNING  cocotb.regression                  test_arbitro.aleatoria failed\n                                                          File \"test_arbitro.py\", line 59, in aleatoria\n                                                        AssertionError: ciclo 3, req=0111: gnt=0000, modelo 0001\nINFO     cocotb.regression                  running test_arbitro.carga_alta (3/4)\nWARNING  cocotb.regression                  test_arbitro.carga_alta failed\n                                                          File \"test_arbitro.py\", line 69, in carga_alta\nINFO     cocotb.regression                  running test_arbitro.arranque (4/4)\nWARNING  cocotb.regression                  test_arbitro.arranque failed\n                                                          File \"test_arbitro.py\", line 81, in arranque\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_arbitro.dirigida          FAIL          30.00           0.00      42652.47  **\n                                                        ** test_arbitro.aleatoria         FAIL          30.00           0.00      92518.07  **\n                                                        ** test_arbitro.carga_alta        FAIL          30.00           0.00      85246.65  **\n                                                        ** test_arbitro.arranque          FAIL          30.00           0.00      76088.83  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "no sintetizable"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 6.7,
+   "tokens": 366,
+   "tokens_prompt": 2216,
+   "lineas": 38,
+   "objetivo": "arbitro",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_arbitro/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "gnt"
+    ],
+    "lsb1": 0.222,
+    "prueba": "test_arbitro"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_arbitro.dirigida failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_arbitro.py\", line 45, in dirigida\n                                                            assert gnt == esperado, f\"{c}: gnt={gnt:04b}, modelo {esperado:04b}\"\n                                                        AssertionError: ciclo 3, req=1111: gnt=0000, modelo 0001\n                                                        assert 0 == 1\nINFO     cocotb.regression                  running test_arbitro.aleatoria (2/4)\nWARNING  cocotb.regression                  test_arbitro.aleatoria failed\n                                                          File \"test_arbitro.py\", line 59, in aleatoria\n                                                        AssertionError: ciclo 3, req=0111: gnt=0000, modelo 0001\nINFO     cocotb.regression                  running test_arbitro.carga_alta (3/4)\nWARNING  cocotb.regression                  test_arbitro.carga_alta failed\n                                                          File \"test_arbitro.py\", line 69, in carga_alta\nINFO     cocotb.regression                  running test_arbitro.arranque (4/4)\nWARNING  cocotb.regression                  test_arbitro.arranque failed\n                                                          File \"test_arbitro.py\", line 81, in arranque\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_arbitro.dirigida          FAIL          30.00           0.00      49860.89  **\n                                                        ** test_arbitro.aleatoria         FAIL          30.00           0.00      93674.48  **\n                                                        ** test_arbitro.carga_alta        FAIL          30.00           0.00      90953.46  **\n                                                        ** test_arbitro.arranque          FAIL          30.00           0.00      73624.87  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "no sintetizable"
+  }
+ ],
+ "fin": true
+}

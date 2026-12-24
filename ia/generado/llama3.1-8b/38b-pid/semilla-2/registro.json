@@ -1,0 +1,77 @@
+{
+ "id": "33b-pid",
+ "capitulo": 33,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_pid.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 23.2,
+   "tokens": 1197,
+   "tokens_prompt": 2806,
+   "lineas": 107,
+   "objetivo": "pid",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:87: syntax error\ngenerado.v:87: error: malformed statement\ngenerado.v:88: syntax error\ngenerado.v:88: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 17.9,
+   "tokens": 954,
+   "tokens_prompt": 4089,
+   "lineas": 106,
+   "objetivo": "pid",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:40: warning: implicit definition of wire 'prod1'.\ngenerado.v:41: warning: implicit definition of wire 'prod2'.\ngenerado.v:42: warning: implicit definition of wire 'prod3'.\ngenerado.v:60: error: para is not a valid l-value in pid.\ngenerado.v:32:      : para is declared here as wire.\ngenerado.v:62: error: No function named `max' found in this context (pid).\ngenerado.v:73: error: No function named `max' found in this context (pid).\ngenerado.v:84: error: pt is not a valid l-value in pid.\ngenerado.v:31:      : pt is declared here as wire.\ngenerado.v:90: error: u is not a valid l-value in pid.\ngenerado.v:12:      : u is declared here as wire.\n5 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 18.3,
+   "tokens": 947,
+   "tokens_prompt": 5286,
+   "lineas": 104,
+   "objetivo": "pid",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:60: error: The argument to $signed must be a vector type.\ngenerado.v:70: error: Unable to bind wire/reg/memory `dfil' in `pid'\ngenerado.v:71: error: The argument to $signed must be a vector type.\ngenerado.v:82: error: pt is not a valid l-value in pid.\ngenerado.v:31:      : pt is declared here as wire.\ngenerado.v:88: error: The argument to $signed must be a vector type.\n5 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 17.7,
+   "tokens": 895,
+   "tokens_prompt": 6399,
+   "lineas": 101,
+   "objetivo": "pid",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:60: error: The argument to $signed must be a vector type.\ngenerado.v:69: error: Unable to bind wire/reg/memory `dfil' in `pid'\ngenerado.v:79: error: pt is not a valid l-value in pid.\ngenerado.v:31:      : pt is declared here as wire.\ngenerado.v:80: warning: Part select [1000:0] is selecting after the vector pt[17:0].\ngenerado.v:80:        : Replacing the out of bound bits with 'bx.\ngenerado.v:80: error: Concatenation operand \"'sd0\" has indefinite width.\n",
+   "segundos_banco": 1.1,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

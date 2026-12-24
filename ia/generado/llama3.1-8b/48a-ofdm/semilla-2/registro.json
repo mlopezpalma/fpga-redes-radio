@@ -1,0 +1,74 @@
+{
+ "id": "43a-ofdm",
+ "capitulo": 43,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 30.3,
+   "tokens": 1742,
+   "tokens_prompt": 273,
+   "lineas": 190,
+   "objetivo": "ofdm_tx",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:16: syntax error\ngenerado.v:16: error: Syntax error between internal '}' and closing '}' of repeat concatenation.\ngenerado.v:16: syntax error\ngenerado.v:16: error: invalid port connection expression.\ngenerado.v:24: syntax error\ngenerado.v:24: error: invalid port connection expression.\ngenerado.v:25: syntax error\ngenerado.v:25: error: invalid port connection expression.\ngenerado.v:26: syntax error\ngenerado.v:26: error: invalid port connection expression.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 20.3,
+   "tokens": 1125,
+   "tokens_prompt": 2181,
+   "lineas": 124,
+   "objetivo": "ofdm_tx",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:20: warning: implicit definition of wire 'dout'.\ngenerado.v:13: error: port ``rst_n'' is not a port of fft64.\ngenerado.v:13: error: port ``din'' is not a port of fft64.\ngenerado.v:13: error: port ``waddr'' is not a port of fft64.\ngenerado.v:13: error: port ``wdata'' is not a port of fft64.\ngenerado.v:13: error: port ``dout'' is not a port of fft64.\ngenerado.v:13: warning: Instantiating module fft with dangling input port 2 (rst) floating.\ngenerado.v:13: warning: Instantiating module fft with dangling input port 3 (ent_val) floating.\ngenerado.v:13: warning: Instantiating module fft with dangling input port 4 (ent_re) floating.\ngenerado.v:13: warning: Instantiating module fft with dangling input port 5 (ent_im) floating.\ngenerado.v:42: error: Could not find variable ``fft64.din['sd15]'' in ``ofdm_tx''\ngenerado.v:43: error: Could not find variable ``fft64.din['sd14]'' in ``ofdm_tx''\ngenerado.v:44: error: Could not find variable ``fft64.din['sd13]'' in ``ofdm_tx''\ngenerado.v:45: error: Could not find variable ``fft64.waddr['sd0]'' in ``ofdm_tx''\ngenerado.v:46: error: Could not find variable ``fft64.wdata['sd0]'' in ``ofdm_tx''\ngenerado.v:52: error: Could not find variable ``fft64.waddr['sd0]'' in ``ofdm_tx''\ngenerado.v:53: error: Could not find variable ``fft64.wdata['sd0]'' in ``ofdm_tx''\ngenerado.v:55: error: Could not find variable ``fft64.waddr['sd0]'' in ``ofdm_tx''\ngenerado.v:56: error: Could not find variable ``fft64.wdata['sd0]'' in ``ofdm_tx''\ngenerado.v:61: error: Unable to bind wire/reg/memory `pide' in `ofdm_tx'\ngenerado.v:61: error: Unable to elaborate condition expression.\ngenerado.v:79: error: y_k Unable to assign to unresolved wires.\ngenerado.v:81: error: y_k Unable to assign to unresolved wires.\n18 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 21.1,
+   "tokens": 1113,
+   "tokens_prompt": 3899,
+   "lineas": 115,
+   "objetivo": "ofdm_tx",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:23: warning: implicit definition of wire 'dout'.\ngenerado.v:13: error: port ``din'' is not a port of fft64.\ngenerado.v:13: error: port ``waddr'' is not a port of fft64.\ngenerado.v:13: error: port ``wdata'' is not a port of fft64.\ngenerado.v:13: error: port ``dout'' is not a port of fft64.\ngenerado.v:45: error: Could not find variable ``fft64.din['sd15]'' in ``ofdm_tx''\ngenerado.v:46: error: Could not find variable ``fft64.din['sd14]'' in ``ofdm_tx''\ngenerado.v:47: error: Could not find variable ``fft64.waddr['sd0]'' in ``ofdm_tx''\ngenerado.v:48: error: Could not find variable ``fft64.wdata['sd0]'' in ``ofdm_tx''\ngenerado.v:53: error: Unable to bind wire/reg/memory `pide' in `ofdm_tx'\ngenerado.v:53: error: Unable to elaborate condition expression.\ngenerado.v:70: error: y_k Unable to assign to unresolved wires.\ngenerado.v:72: error: y_k Unable to assign to unresolved wires.\n12 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 17.2,
+   "tokens": 880,
+   "tokens_prompt": 5349,
+   "lineas": 101,
+   "objetivo": "ofdm_tx",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:27: error: d[i] is not a valid l-value in ofdm_tx.$ivl_for_loop0.\ngenerado.v:6:      : d[i] is declared here as wire.\ngenerado.v:34: error: fft64.ent_val is not a valid l-value in ofdm_tx.\nfft.v:124:      : fft64.ent_val is declared here as wire.\ngenerado.v:35: error: fft64.ent_re['sd15] is not a valid l-value in ofdm_tx.\nfft.v:125:      : fft64.ent_re['sd15] is declared here as wire.\ngenerado.v:36: error: fft64.ent_im['sd15] is not a valid l-value in ofdm_tx.\nfft.v:125:      : fft64.ent_im['sd15] is declared here as wire.\ngenerado.v:37: error: Could not find variable ``fft64.waddr['sd0]'' in ``ofdm_tx''\ngenerado.v:38: error: Could not find variable ``fft64.wdata['sd0]'' in ``ofdm_tx''\ngenerado.v:43: error: Unable to bind wire/reg/memory `pide' in `ofdm_tx'\ngenerado.v:43: error: Unable to elaborate condition expression.\ngenerado.v:54: error: d[(t)-('sd48)] is not a valid l-value in ofdm_tx.\ngenerado.v:6:      : d[(t)-('sd48)] is declared here as wire.\ngenerado.v:56: error: d['sd0] is not a valid l-value in ofdm_tx.\ngenerado.v:6:      : d['sd0] is declared here as wire.\n10 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

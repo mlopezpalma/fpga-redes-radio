@@ -1,0 +1,8 @@
+[
+ {
+  "capitulo": 56,
+  "id": "56a-bnn",
+  "prompt": "Escribe en Verilog-2005 sintetizable el módulo bnn #(N0=784, N1=128, N2=10, S=16, P=8, BT=10) con los puertos de hdl/56a-bnn/rtl/bnn.v: red binaria 784-N1-10 (bit 1 = +1, bit 0 = -1). Recibe 98 palabras de 64 bits con ent_val (el píxel 8m+k en el byte k) y usa como entrada el bit 7 de cada píxel. Cada ciclo, P neuronas leen una palabra de P·S bits de pesos de w.hex ($readmemh, lectura síncrona) y S bits de entrada, hacen XNOR y popcount (árbol de sumadores, módulo popcount de rtl/popcount.v) y suman al contador de BT bits. Capa 1: ceil(N1/P) pasadas de N0/S trozos; al final de cada pasada h[j] = (cuenta >= T[j]) con los umbrales de t.hex (P umbrales de BT bits por palabra). Capa 2: ceil(N2/P) pasadas de N1/S trozos sobre h, z[k] = cuenta. Después, argmax (en un empate gana el índice menor), clase y punt con val_sal un ciclo y listo alto mientras espera. Latencia de modelo.ciclos() desde la última palabra hasta val_sal. Reset síncrono rst activo alto. Debe pasar tb/test_bnn.py, que compara clase, puntuación y latencia bit a bit con modelo.py (adjuntos).",
+  "banco": "hdl/56a-bnn"
+ }
+]

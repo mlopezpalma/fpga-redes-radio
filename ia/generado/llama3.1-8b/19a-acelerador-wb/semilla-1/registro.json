@@ -1,0 +1,77 @@
+{
+ "id": "19a-acelerador-wb",
+ "capitulo": 19,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_acelerador.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 26.7,
+   "tokens": 1396,
+   "tokens_prompt": 2871,
+   "lineas": 147,
+   "objetivo": "acelerador_wb",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:16: wb_dat_o definition conflicts with definition at generado.v:5.\ngenerado.v:20: error: 'acc' has already been declared in this scope.\ngenerado.v:7:      : It was declared here as a variable.\ngenerado.v:101: syntax error\ngenerado.v:111: error: Syntax error in task/function port declaration.\ngenerado.v:114: syntax error\ngenerado.v:114: error: malformed statement\ngenerado.v:123: syntax error\ngenerado.v:123: error: I give up on this function definition.\ngenerado.v:129: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 24.0,
+   "tokens": 1281,
+   "tokens_prompt": 4450,
+   "lineas": 147,
+   "objetivo": "acelerador_wb",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:98: syntax error\ngenerado.v:108: error: Syntax error in task/function port declaration.\ngenerado.v:111: syntax error\ngenerado.v:111: error: malformed statement\ngenerado.v:120: syntax error\ngenerado.v:120: error: I give up on this function definition.\ngenerado.v:126: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 26.1,
+   "tokens": 1350,
+   "tokens_prompt": 5859,
+   "lineas": 146,
+   "objetivo": "acelerador_wb",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:97: syntax error\ngenerado.v:107: error: Syntax error in task/function port declaration.\ngenerado.v:110: syntax error\ngenerado.v:110: error: malformed statement\ngenerado.v:119: syntax error\ngenerado.v:119: error: I give up on this function definition.\ngenerado.v:125: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 13.5,
+   "tokens": 678,
+   "tokens_prompt": 7338,
+   "lineas": 77,
+   "objetivo": "acelerador_wb",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:48: error: Unable to bind wire/reg/memory `MASCARA' in `acelerador_wb'\ngenerado.v:49: error: Unable to bind wire/reg/memory `MASCARA' in `acelerador_wb'\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

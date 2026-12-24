@@ -1,0 +1,8 @@
+[
+ {
+  "capitulo": 25,
+  "id": "25a-sigma-delta",
+  "prompt": "Escribe en Verilog-2005 sintetizable el módulo sigma_delta #(W=16, ORDEN=2, G=5) con los puertos de hdl/25a-sigma-delta/rtl/sigma_delta.v. Integradores w1, w2 con signo de W+G bits, a cero con rst síncrono. s = bit de signo de w2 (o de w1 si ORDEN=1); y = ~s, combinacional. v = s ? -2^(W-1) : 2^(W-1). En cada flanco: w1 <= w1 + x - v; si ORDEN=2, w2 <= w2 + w1 - 2v (w1 viejo). Debe pasar tb/test_sigma_delta.py y test_sigma_delta_o1.py, que comparan bit a bit con modelo.py (adjuntos).",
+  "banco": "hdl/25a-sigma-delta"
+ }
+]

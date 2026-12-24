@@ -1,0 +1,94 @@
+{
+ "id": "20a-sigma-delta",
+ "modelo": "llama3.1-8b",
+ "semilla": 1,
+ "condicion": "rico",
+ "parte_de": 2,
+ "intentos": [
+  {
+   "intento": 0,
+   "compila": true,
+   "segundos_generacion": 0,
+   "sintetizable": true,
+   "pasa": false,
+   "pruebas": [
+    0,
+    7
+   ],
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "y"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_sigma_delta_o1"
+   },
+   "mensaje_extra": "Primera discrepancia con el modelo de referencia: prueba `test_sigma_delta_o1`, flanco 3 desde el arranque.\n  salida y: esperado 0, obtenido 1\nFlancos 0 a 3:\n  entrada rst: [1, 1, 0, 0]\n  entrada x: [0, 0, 0, 0]\n  salida y: esperada [1, 1, 1, 0], obtenida [1, 1, 1, 1]"
+  },
+  {
+   "intento": 1,
+   "compila": true,
+   "segundos_generacion": 9.0,
+   "sintetizable": true,
+   "pasa": false,
+   "pruebas": [
+    0,
+    7
+   ],
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "y"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_sigma_delta_o1"
+   },
+   "mensaje_extra": "Primera discrepancia con el modelo de referencia: prueba `test_sigma_delta_o1`, flanco 3 desde el arranque.\n  salida y: esperado 0, obtenido 1\nFlancos 0 a 3:\n  entrada rst: [1, 1, 0, 0]\n  entrada x: [0, 0, 0, 0]\n  salida y: esperada [1, 1, 1, 0], obtenida [1, 1, 1, 1]"
+  },
+  {
+   "intento": 2,
+   "compila": true,
+   "segundos_generacion": 8.0,
+   "sintetizable": true,
+   "pasa": false,
+   "pruebas": [
+    0,
+    7
+   ],
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "y"
+    ],
+    "tipo": "reset",
+    "prueba": "test_sigma_delta_o1"
+   },
+   "mensaje_extra": "Primera discrepancia con el modelo de referencia: prueba `test_sigma_delta_o1`, flanco 3 desde el arranque.\n  salida y: esperado 0, obtenido X\nFlancos 0 a 3:\n  entrada rst: [1, 1, 0, 0]\n  entrada x: [0, 0, 0, 0]\n  salida y: esperada [1, 1, 1, 0], obtenida [1, 1, 1, 'X']\nLo que parece: la salida no está definida (X): falta un reset o un valor en el reset síncrono."
+  },
+  {
+   "intento": 3,
+   "compila": true,
+   "segundos_generacion": 9.3,
+   "sintetizable": true,
+   "pasa": false,
+   "pruebas": [
+    0,
+    7
+   ],
+   "vcd": {
+    "diverge": true,
+    "ciclo": 2,
+    "senales": [
+     "y"
+    ],
+    "tipo": "reset",
+    "prueba": "test_sigma_delta_o1"
+   },
+   "mensaje_extra": "Primera discrepancia con el modelo de referencia: prueba `test_sigma_delta_o1`, flanco 2 desde el arranque.\n  salida y: esperado 1, obtenido X\nFlancos 0 a 2:\n  entrada rst: [1, 1, 0]\n  entrada x: [0, 0, 0]\n  salida y: esperada [1, 1, 1], obtenida [1, 1, 'X']\nLo que parece: la salida no está definida (X): falta un reset o un valor en el reset síncrono."
+  }
+ ],
+ "fin": true
+}

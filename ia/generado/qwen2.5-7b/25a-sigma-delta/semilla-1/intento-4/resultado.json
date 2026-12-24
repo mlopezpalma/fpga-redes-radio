@@ -1,0 +1,37 @@
+{
+ "intento": 4,
+ "segundos_generacion": 8.6,
+ "tokens": 455,
+ "tokens_prompt": 3323,
+ "lineas": 37,
+ "objetivo": "sigma_delta",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": false,
+ "simulacion": {
+  "test_sigma_delta/icarus": {
+   "pasan": 0,
+   "fallan": 4,
+   "segundos": 0.9
+  },
+  "test_sigma_delta_o1/icarus": {
+   "pasan": 0,
+   "fallan": 3,
+   "segundos": 0.8
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 0,
+  "senales": [
+   "y"
+  ],
+  "lsb1": 1.0,
+  "prueba": "test_sigma_delta"
+ },
+ "errores_sim": "a_delta.continua      FAIL          35.00           0.00      55314.46  **\n                                                        ** test_sigma_delta.seno          FAIL       40985.00           0.28     146372.18  **\n                                                        ** test_sigma_delta.aleatoria     FAIL       50025.00           0.26     195099.64  **\n                                                        ** test_sigma_delta.arranque      FAIL         445.00           0.00     101805.48  **\n                                                        **************************************************************************************\nWARNING  cocotb.regression                  test_sigma_delta_o1.continua_o1 failed\n                                                          File \"test_sigma_delta_o1.py\", line 15, in continua_o1\nINFO     cocotb.regression                  running test_sigma_delta_o1.seno_o1 (2/3)\nWARNING  cocotb.regression                  test_sigma_delta_o1.seno_o1 failed\n                                                          File \"test_sigma_delta_o1.py\", line 23, in seno_o1\n                                                        AssertionError: 2051 bits distintos del modelo (orden 1)\n                                                        assert 2051 == 0\nINFO     cocotb.regression                  running test_sigma_delta_o1.aleatoria_o1 (3/3)\nWARNING  cocotb.regression                  test_sigma_delta_o1.aleatoria_o1 failed\n                                                          File \"test_sigma_delta_o1.py\", line 28, in aleatoria_o1\n                                                        AssertionError: 2485 bits distintos del modelo (orden 1)\n                                                        assert 2485 == 0\nINFO     cocotb.regression                  ******************************************************************************************\n                                                        ** test_sigma_delta_o1.continua_o1    FAIL          35.00           0.00      61870.47  **\n                                                        ** test_sigma_delta_o1.seno_o1        FAIL       40985.00           0.21     193522.08  **\n                                                        ** test_sigma_delta_o1.aleatoria_o1   FAIL       50025.00           0.24     206859.59  **\n                                                        ******************************************************************************************",
+ "segundos_banco": 2.2,
+ "tipo_fallo": "no sintetizable"
+}

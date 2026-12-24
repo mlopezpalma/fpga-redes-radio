@@ -1,0 +1,43 @@
+{
+ "intento": 4,
+ "segundos_generacion": 23.4,
+ "tokens": 716,
+ "tokens_prompt": 12611,
+ "lineas": 59,
+ "objetivo": "suma_ventana",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_suma_ventana/icarus": {
+   "pasan": 0,
+   "fallan": 4,
+   "segundos": 0.4
+  },
+  "test_cadena/icarus": {
+   "pasan": 0,
+   "fallan": 3,
+   "segundos": 0.4
+  },
+  "test_arbol/icarus": {
+   "pasan": 0,
+   "fallan": 3,
+   "segundos": 0.4
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 2,
+  "senales": [
+   "sal_val"
+  ],
+  "tipo": "latencia",
+  "desfase": -4,
+  "prueba": "test_suma_ventana"
+ },
+ "errores_sim": "                                                       File \"test_suma_ventana.py\", line 99, in arranque\n                                                        AssertionError: 13 sumas distintas del modelo\n                                                        assert 13 == 0\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_suma_ventana.escalon      FAIL         281.00           0.00     114097.08  **\n                                                        ** test_suma_ventana.extremos     FAIL         411.00           0.00     142206.51  **\n                                                        ** test_suma_ventana.aleatoria    FAIL       30091.00           0.22     139330.24  **\n                                                        ** test_suma_ventana.arranque     FAIL         371.00           0.00      96409.59  **\n                                                        **************************************************************************************\n                                                        AssertionError: 2121 sumas distintas del modelo\n                                                        assert 2121 == 0\nINFO     cocotb.regression                  running test_suma_ventana.escalon (2/3)\nINFO     cocotb.regression                  running test_suma_ventana.extremos (3/3)\n                                                        ** test_suma_ventana.aleatoria    FAIL       30051.00           0.21     145150.19  **\n                                                        ** test_suma_ventana.escalon      FAIL         261.00           0.00     141266.56  **\n                                                        ** test_suma_ventana.extremos     FAIL         261.00           0.00     132172.51  **\n                                                        AssertionError: 52 sumas distintas del modelo\n                                                        assert 52 == 0\n                                                        ** test_suma_ventana.aleatoria    FAIL       30051.00           0.21     139859.30  **\n                                                        ** test_suma_ventana.escalon      FAIL         261.00           0.00     139080.28  **\n                                                        ** test_suma_ventana.extremos     FAIL         581.00           0.00     142865.43  **",
+ "segundos_banco": 3.3,
+ "tipo_fallo": "latencia"
+}

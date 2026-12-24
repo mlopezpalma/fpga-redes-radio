@@ -1,0 +1,78 @@
+{
+ "id": "47a-sistolico",
+ "capitulo": 47,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_sistolico.py",
+  "modelo.py",
+  "tb/comun.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 11.4,
+   "tokens": 546,
+   "tokens_prompt": 3349,
+   "lineas": 59,
+   "objetivo": "sistolico",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "error: Unable to find the root module \"sistolico\" in the Verilog source.\n     : Perhaps ``-s sistolico'' is incorrect?\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 10.1,
+   "tokens": 546,
+   "tokens_prompt": 3981,
+   "lineas": 59,
+   "objetivo": "sistolico",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:22: error: sal_val is not a valid l-value in sistolico.\ngenerado.v:7:      : sal_val is declared here as wire.\ngenerado.v:42: error: sal_val is not a valid l-value in sistolico.\ngenerado.v:7:      : sal_val is declared here as wire.\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 12.0,
+   "tokens": 636,
+   "tokens_prompt": 4657,
+   "lineas": 59,
+   "objetivo": "sistolico",
+   "compila": false,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/47a-sistolico/semilla-1/intento-3/hdl/47a-sistolico/rtl/sistolico8.v:8: warning: Port 7 (a_col) of sistolico expects 8 bits, got 64.",
+   "pasa": false,
+   "errores_sim": "sistolico8.v:8: error: port ``c'' is not a port of u.\nsistolico8.v:8: warning: Port 7 (a_col) of sistolico expects 8 bits, got 64.\nsistolico8.v:8:        : Pruning 56 high bits of the expression.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 13.1,
+   "tokens": 683,
+   "tokens_prompt": 5420,
+   "lineas": 59,
+   "objetivo": "sistolico",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:22: error: sal_c is not a valid l-value in sistolico.\ngenerado.v:7:      : sal_c is declared here as wire.\ngenerado.v:42: error: Could not find variable ``sal_val'' in ``sistolico''\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

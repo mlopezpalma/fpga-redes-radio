@@ -1,0 +1,40 @@
+El problema parece estar relacionado con la forma en que se está accediendo a los bits del registro `cuenta_reg`. Aquí te presento el código corregido:
+```verilog
+module led_respira #(parameter N = 25, parameter W = 8) (
+  input  logic clk,
+  input  logic rst,
+  output logic [N-1:0] cuenta,
+  output logic led_parpadeo,
+  output logic led_respira
+);
+
+  // Contador libre de N bits
+  reg [N-1:0] cuenta_reg;
+
+  always @(posedge clk) begin
+    if (rst) begin
+      cuenta_reg <= 0;
+    end else begin
+      cuenta_reg <= cuenta_reg + 1;
+    end
+  end
+
+  // Salidas registradas
+  assign led_parpadeo = (cuenta_reg[N-1]) & 1;
+
+  logic [W-1:0] brillo_val;
+
+  always_comb begin
+    if ((cuenta_reg[N-1]) & 1)
+      brillo_val = ~((cuenta_reg[N-2-W:N-2]) & ((1 << W) - 1));
+    else
+      brillo_val = (cuenta_reg[N-2-W:N-2]) & ((1 << W) - 1);
+  end
+
+  assign led_respira = (cuenta_reg[W-1:0] < brillo_val);
+
+endmodule
+```
+El problema estaba en la forma en que se estaban accediendo a los bits del registro `cuenta_reg`. He cambiado la forma de acceder a los bits para que sea correcta.
+
+Espero que esto resuelva tus problemas. ¡Si tienes alguna otra pregunta o necesitas más ayuda, no dudes en preguntar!

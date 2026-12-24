@@ -1,0 +1,77 @@
+{
+ "id": "39a-ddc",
+ "capitulo": 39,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_ddc.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 11.8,
+   "tokens": 586,
+   "tokens_prompt": 2977,
+   "lineas": 69,
+   "objetivo": "ddc",
+   "compila": false,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/39a-ddc/semilla-1/intento-1/hdl/39a-ddc/rtl/generado.v:23: warning: Port 3 (fcw) of nco expects 32 bits, got 28.",
+   "pasa": false,
+   "errores_sim": "generado.v:39: warning: parameter NF not found in ddc.fir_inst.\ngenerado.v:39: warning: parameter WM not found in ddc.fir_inst.\ngenerado.v:23: error: port ``c_val'' is not a port of nco_inst.\ngenerado.v:23: error: port ``mi'' is not a port of nco_inst.\ngenerado.v:23: error: port ``c_val'' is not a port of nco_inst.\ngenerado.v:23: warning: Port 3 (fcw) of nco expects 32 bits, got 28.\ngenerado.v:23:        : Padding 4 high bits of the port.\ngenerado.v:32: error: port ``win'' is not a port of cic_inst.\ngenerado.v:32: error: port ``wout'' is not a port of cic_inst.\ngenerado.v:32: warning: Instantiating module cic_dec with dangling input port 3 (x) floating.\ngenerado.v:32: warning: Instantiating module cic_dec with dangling input port 4 (x_val) floating.\ngenerado.v:39: error: port ``ci'' is not a port of fir_inst.\ngenerado.v:39: error: port ``cq'' is not a port of fir_inst.\ngenerado.v:39: error: port ``fi'' is not a port of fir_inst.\ngenerado.v:39: error: port ``fq'' is not a port of fir_inst.\ngenerado.v:39: warning: Instantiating module fir_ts with dangling input port 3 (x) floating.\ngenerado.v:39: warning: Instantiating module fir_ts with dangling input port 4 (x_val) floating.\ngenerado.v:54: error: mi is not a valid l-value in ddc.\ngenerado.v:19:      : mi is declared here as wire.\ngenerado.v:55: error: mq is not a valid l-value in ddc.\ngenerado.v:19:      : mq is declared here as wire.\ngenerado.v:57: error: ci is not a valid l-value in ddc.\ngenerado.v:20:      : ci is declared here as wire.\ngenerado.v:58: error: cq is not a valid l-value in ddc.\ngenerado.v:20:      : cq is declared here as wire.\ngenerado.v:60: error: fi is not a valid l-value in ddc.\ngenerado.v:21:      : fi is declared here as wire.\ngenerado.v:61: error: fq is not a valid l-value in ddc.\ngenerado.v:21:      : fq is declared here as wire.\n15 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 11.6,
+   "tokens": 615,
+   "tokens_prompt": 4219,
+   "lineas": 70,
+   "objetivo": "ddc",
+   "compila": false,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/39a-ddc/semilla-1/intento-2/hdl/39a-ddc/rtl/generado.v:23: warning: Port 3 (fcw) of nco expects 32 bits, got 16.",
+   "pasa": false,
+   "errores_sim": "generado.v:39: warning: parameter NF not found in ddc.fir_inst.\ngenerado.v:39: warning: parameter WM not found in ddc.fir_inst.\ngenerado.v:23: error: port ``c_val'' is not a port of nco_inst.\ngenerado.v:23: error: port ``mi'' is not a port of nco_inst.\ngenerado.v:23: error: port ``c_val'' is not a port of nco_inst.\ngenerado.v:23: warning: Port 3 (fcw) of nco expects 32 bits, got 16.\ngenerado.v:23:        : Padding 16 high bits of the port.\ngenerado.v:32: error: port ``win'' is not a port of cic_inst.\ngenerado.v:32: error: port ``wout'' is not a port of cic_inst.\ngenerado.v:32: warning: Instantiating module cic_dec with dangling input port 3 (x) floating.\ngenerado.v:32: warning: Instantiating module cic_dec with dangling input port 4 (x_val) floating.\ngenerado.v:39: error: port ``ci'' is not a port of fir_inst.\ngenerado.v:39: error: port ``cq'' is not a port of fir_inst.\ngenerado.v:39: error: port ``fi'' is not a port of fir_inst.\ngenerado.v:39: error: port ``fq'' is not a port of fir_inst.\ngenerado.v:39: warning: Instantiating module fir_ts with dangling input port 3 (x) floating.\ngenerado.v:39: warning: Instantiating module fir_ts with dangling input port 4 (x_val) floating.\ngenerado.v:51: error: y_i is not a valid l-value in ddc.\ngenerado.v:14:      : y_i is declared here as wire.\ngenerado.v:52: error: y_q is not a valid l-value in ddc.\ngenerado.v:15:      : y_q is declared here as wire.\ngenerado.v:55: error: mi is not a valid l-value in ddc.\ngenerado.v:19:      : mi is declared here as wire.\ngenerado.v:56: error: mq is not a valid l-value in ddc.\ngenerado.v:19:      : mq is declared here as wire.\ngenerado.v:58: error: ci is not a valid l-value in ddc.\ngenerado.v:20:      : ci is declared here as wire.\ngenerado.v:59: error: cq is not a valid l-value in ddc.\ngenerado.v:20:      : cq is declared here as wire.\ngenerado.v:61: error: fi is not a valid l-value in ddc.\ngenerado.v:21:      : fi is declared here as wire.\ngenerado.v:62: error: fq is not a valid l-value in ddc.\ngenerado.v:21:      : fq is declared here as wire.\ngenerado.v:65: error: y_i is not a valid l-value in ddc.\ngenerado.v:14:      : y_i is declared here as wire.\ngenerado.v:66: error: y_q is not a valid l-value in ddc.\ngenerado.v:15:      : y_q is declared here as wire.\n19 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 13.6,
+   "tokens": 689,
+   "tokens_prompt": 5643,
+   "lineas": 70,
+   "objetivo": "ddc",
+   "compila": false,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/39a-ddc/semilla-1/intento-3/hdl/39a-ddc/rtl/generado.v:23: warning: Port 3 (fcw) of nco expects 32 bits, got 16.",
+   "pasa": false,
+   "errores_sim": "generado.v:39: warning: parameter NF not found in ddc.fir_inst.\ngenerado.v:39: warning: parameter WM not found in ddc.fir_inst.\ngenerado.v:23: error: port ``c_val'' is not a port of nco_inst.\ngenerado.v:23: error: port ``mi'' is not a port of nco_inst.\ngenerado.v:23: error: port ``c_val'' is not a port of nco_inst.\ngenerado.v:23: warning: Port 3 (fcw) of nco expects 32 bits, got 16.\ngenerado.v:23:        : Padding 16 high bits of the port.\ngenerado.v:32: error: port ``win'' is not a port of cic_inst.\ngenerado.v:32: error: port ``wout'' is not a port of cic_inst.\ngenerado.v:32: warning: Instantiating module cic_dec with dangling input port 3 (x) floating.\ngenerado.v:32: warning: Instantiating module cic_dec with dangling input port 4 (x_val) floating.\ngenerado.v:39: error: port ``ci'' is not a port of fir_inst.\ngenerado.v:39: error: port ``cq'' is not a port of fir_inst.\ngenerado.v:39: error: port ``fi'' is not a port of fir_inst.\ngenerado.v:39: error: port ``fq'' is not a port of fir_inst.\ngenerado.v:39: warning: Instantiating module fir_ts with dangling input port 3 (x) floating.\ngenerado.v:39: warning: Instantiating module fir_ts with dangling input port 4 (x_val) floating.\ngenerado.v:51: error: y_i is not a valid l-value in ddc.\ngenerado.v:14:      : y_i is declared here as wire.\ngenerado.v:52: error: y_q is not a valid l-value in ddc.\ngenerado.v:15:      : y_q is declared here as wire.\ngenerado.v:55: error: mi is not a valid l-value in ddc.\ngenerado.v:19:      : mi is declared here as wire.\ngenerado.v:56: error: mq is not a valid l-value in ddc.\ngenerado.v:19:      : mq is declared here as wire.\ngenerado.v:58: error: ci is not a valid l-value in ddc.\ngenerado.v:20:      : ci is declared here as wire.\ngenerado.v:59: error: cq is not a valid l-value in ddc.\ngenerado.v:20:      : cq is declared here as wire.\ngenerado.v:61: error: fi is not a valid l-value in ddc.\ngenerado.v:21:      : fi is declared here as wire.\ngenerado.v:62: error: fq is not a valid l-value in ddc.\ngenerado.v:21:      : fq is declared here as wire.\ngenerado.v:65: error: y_i is not a valid l-value in ddc.\ngenerado.v:14:      : y_i is declared here as wire.\ngenerado.v:66: error: y_q is not a valid l-value in ddc.\ngenerado.v:15:      : y_q is declared here as wire.\n19 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 15.0,
+   "tokens": 730,
+   "tokens_prompt": 7141,
+   "lineas": 73,
+   "objetivo": "ddc",
+   "compila": false,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/39a-ddc/semilla-1/intento-4/hdl/39a-ddc/rtl/generado.v:24: warning: Port 3 (fcw) of nco expects 32 bits, got 16.",
+   "pasa": false,
+   "errores_sim": "generado.v:42: warning: parameter NF not found in ddc.fir_inst.\ngenerado.v:42: warning: parameter WM not found in ddc.fir_inst.\ngenerado.v:24: error: port ``c_val'' is not a port of nco_inst.\ngenerado.v:24: error: port ``mi'' is not a port of nco_inst.\ngenerado.v:24: error: port ``c_val'' is not a port of nco_inst.\ngenerado.v:24: warning: Port 3 (fcw) of nco expects 32 bits, got 16.\ngenerado.v:24:        : Padding 16 high bits of the port.\ngenerado.v:34: error: port ``win'' is not a port of cic_inst.\ngenerado.v:34: error: port ``wout'' is not a port of cic_inst.\ngenerado.v:34: warning: Instantiating module cic_dec with dangling input port 3 (x) floating.\ngenerado.v:34: warning: Instantiating module cic_dec with dangling input port 4 (x_val) floating.\ngenerado.v:42: error: port ``ci'' is not a port of fir_inst.\ngenerado.v:42: error: port ``cq'' is not a port of fir_inst.\ngenerado.v:42: error: port ``fi'' is not a port of fir_inst.\ngenerado.v:42: error: port ``fq'' is not a port of fir_inst.\ngenerado.v:42: warning: Instantiating module fir_ts with dangling input port 3 (x) floating.\ngenerado.v:42: warning: Instantiating module fir_ts with dangling input port 4 (x_val) floating.\ngenerado.v:54: error: y_i is not a valid l-value in ddc.\ngenerado.v:14:      : y_i is declared here as wire.\ngenerado.v:55: error: y_q is not a valid l-value in ddc.\ngenerado.v:15:      : y_q is declared here as wire.\ngenerado.v:58: error: mi is not a valid l-value in ddc.\ngenerado.v:19:      : mi is declared here as wire.\ngenerado.v:59: error: mq is not a valid l-value in ddc.\ngenerado.v:19:      : mq is declared here as wire.\ngenerado.v:61: error: ci is not a valid l-value in ddc.\ngenerado.v:20:      : ci is declared here as wire.\ngenerado.v:62: error: cq is not a valid l-value in ddc.\ngenerado.v:20:      : cq is declared here as wire.\ngenerado.v:64: error: fi is not a valid l-value in ddc.\ngenerado.v:21:      : fi is declared here as wire.\ngenerado.v:65: error: fq is not a valid l-value in ddc.\ngenerado.v:21:      : fq is declared here as wire.\ngenerado.v:68: error: y_i is not a valid l-value in ddc.\ngenerado.v:14:      : y_i is declared here as wire.\ngenerado.v:69: error: y_q is not a valid l-value in ddc.\ngenerado.v:15:      : y_q is declared here as wire.\n19 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

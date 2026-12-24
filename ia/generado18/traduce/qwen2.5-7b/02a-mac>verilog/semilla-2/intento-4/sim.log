@@ -1,0 +1,45 @@
+te-packages/cocotb/types/_logic_array.py", line 806, in to_signed
+                                                            value = self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+   240.00ns INFO     cocotb.regression                  running test_mac.reset_en_marcha (5/6)
+                                                            Un reset a mitad de una suma pone a cero el acumulador y la validez.
+   310.00ns WARNING  cocotb.regression                  test_mac.reset_en_marcha failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/02a-mac>verilog/semilla-2/intento-4/hdl/02a-mac/tb/test_mac.py", line 98, in reset_en_marcha
+                                                            await ejecuta(dut, aleatorio(rng, 50))
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/02a-mac>verilog/semilla-2/intento-4/hdl/02a-mac/tb/test_mac.py", line 41, in ejecuta
+                                                            acc, val = dut.acc.value.to_signed(), int(dut.val.value)
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 806, in to_signed
+                                                            value = self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+   310.00ns INFO     cocotb.regression                  running test_mac.arranque (6/6)
+                                                            Traza del diagrama de tiempos: dos sumas de cuatro productos.
+   370.00ns WARNING  cocotb.regression                  test_mac.arranque failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/02a-mac>verilog/semilla-2/intento-4/hdl/02a-mac/tb/test_mac.py", line 113, in arranque
+                                                            await ejecuta(dut, ent)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/02a-mac>verilog/semilla-2/intento-4/hdl/02a-mac/tb/test_mac.py", line 41, in ejecuta
+                                                            acc, val = dut.acc.value.to_signed(), int(dut.val.value)
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 806, in to_signed
+                                                            value = self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+   370.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_mac.producto_escalar      FAIL          50.00           0.00      75823.17  **
+                                                        ** test_mac.extremos              FAIL          60.00           0.00      87329.76  **
+                                                        ** test_mac.desborda              FAIL          60.00           0.00      86823.14  **
+                                                        ** test_mac.aleatoria             FAIL          70.00           0.01       7925.79  **
+                                                        ** test_mac.reset_en_marcha       FAIL          70.00           0.00     128864.79  **
+                                                        ** test_mac.arranque              FAIL          60.00           0.00     100255.48  **
+                                                        **************************************************************************************
+                                                        ** TESTS=6 PASS=0 FAIL=6 SKIP=0                370.00           0.01      26685.32  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia18/qwen2.5-7b/02a-mac>verilog/s2-k4/02a-mac/icarus-test_mac/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_mac/icarus": {"pasan": 0, "fallan": 6, "segundos": 0.2}}}

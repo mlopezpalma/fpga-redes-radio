@@ -1,0 +1,77 @@
+{
+ "id": "50a-bnn",
+ "capitulo": 50,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_bnn.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 16.0,
+   "tokens": 769,
+   "tokens_prompt": 3854,
+   "lineas": 74,
+   "objetivo": "bnn",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:43: error: Unable to bind wire/reg/memory `w_hex[((P)*(i))+(i)][(S)-('sd1):'sd0]' in `bnn.$ivl_for_loop1'\n",
+   "segundos_banco": 1.1,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 22.0,
+   "tokens": 1164,
+   "tokens_prompt": 4717,
+   "lineas": 107,
+   "objetivo": "bnn",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:81: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:91: error: 'popcount' has already been declared in this scope.\ngenerado.v:79:      : It was declared here as a function.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 36.2,
+   "tokens": 1843,
+   "tokens_prompt": 5984,
+   "lineas": 175,
+   "objetivo": "bnn",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:41: error: Array cannot be indexed by a range.\ngenerado.v:47: error: Array cannot be indexed by a range.\ngenerado.v:48: error: No function named `popcount' found in this context (bnn.$ivl_for_loop1).\ngenerado.v:53: error: Unable to bind wire/reg/memory `t_hex[(P)*(j)][(BT)-('sd1):'sd0]' in `bnn.$ivl_for_loop2'\ngenerado.v:53: error: Unable to elaborate condition expression.\ngenerado.v:62: error: Array cannot be indexed by a range.\ngenerado.v:63: error: No function named `popcount' found in this context (bnn.$ivl_for_loop3).\ngenerado.v:71: error: Unable to bind parameter `k' in `bnn'\ngenerado.v:71: error: Part select expressions must be constant.\ngenerado.v:71:      : This lsb expression violates the rule: k\ngenerado.v:71: error: Unable to bind parameter `k' in `bnn'\ngenerado.v:71: error: Part select expressions must be constant.\ngenerado.v:71:      : This msb expression violates the rule: k\ngenerado.v:71: error: Unable to bind wire/reg/memory `z_hex['sd9][k:'sd8]' in `bnn'\ngenerado.v:71: error: Concatenation/replication may not have zero width in this context.\ngenerado.v:71: error: Unable to bind wire/reg/memory `z_hex['sd9]['sd7:k]' in `bnn'\ngenerado.v:71: error: Concatenation/replication may not have zero width in this context.\n15 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 38.0,
+   "tokens": 1817,
+   "tokens_prompt": 8276,
+   "lineas": 170,
+   "objetivo": "bnn",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:80: syntax error\ngenerado.v:80: error: Syntax error defining function.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

@@ -1,0 +1,72 @@
+Vamos a revisar y asegurar que todos los aspectos del diseño estén correctamente implementados y sean compatibles con la simulación.
+
+```verilog
+module sincronizador (
+    input clk,
+    input rst,
+    output reg nivel_a,
+    input pulso_a,
+    input pet_a,
+    input envia_a,
+    output reg ocupado_a,
+    input clk_b,
+    input rst_b,
+    input pulso_b,
+    input pet_b,
+    output dato_b,
+    output reg valido_b
+);
+
+parameter N = 2;
+parameter D = 8;
+
+// Dominio A
+always_ff @(posedge clk, posedge rst) begin
+    if (rst)
+        nivel_a <= 0;
+    else if (pulso_a && envia_a)
+        nivel_a <= ~nivel_a;
+end
+
+assign ocupado_a = pet_a ^ {D{nivel_a}};
+
+// Dominio B
+reg [N-1:0] flip_flops_b;
+
+always_ff @(posedge clk_b, posedge rst_b) begin
+    if (rst_b)
+        flip_flops_b <= 4'b0000;
+    else if (pulso_b && pet_b)
+        flip_flops_b <= {flip_flops_b[N-2:0], 1'b1};
+end
+
+assign dato_b = flip_flops_b[D];
+
+always_ff @(posedge clk_b, posedge rst_b) begin
+    if (rst_b)
+        valido_b <= 0;
+    else if (pulso_b && pet_b)
+        valido_b <= 1;
+end
+
+endmodule
+```
+
+### Explicación del Código
+
+1. **Dominio A**:
+   - `nivel_a` se actualiza en el borde ascendente de `clk` solo si `pet_a` y `envia_a` están activos.
+   - `ocupado_a` es una combinación lógica de `pet_a` y el estado de `nivel_a`.
+
+2. **Dominio B**:
+   - `flip_flops_b` es un vector de registros que se actualiza en el borde ascendente de `clk_b` solo si `pulso_b` y `pet_b` están activos.
+   - `dato_b` toma el valor del último bit de `flip_flops_b`.
+   - `valido_b` se establece a 1 cuando `pet_b` cambia y `pulso_b` está activo.
+
+### Ajustes Importantes
+
+- **Sync Reset**: Los resets síncronos son correctos en ambos dominios.
+- **Biestables Sincronizados**: Se asegura que los biestables se actualicen solo cuando las condiciones apropiadas están presentes.
+- **Validación de Petición**: `valido_b` se establece a 1 solo si `pet_b` cambia y `pulso_b` está activo.
+
+Este código debería cumplir con todos los requisitos especificados y pasar la simulación. Si aún hay problemas, asegúrate de que el modelo de prueba (`test_sincronizador.py`) esté correctamente configurado para validar estos comportamientos.

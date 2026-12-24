@@ -1,0 +1,81 @@
+{
+ "id": "25a-i2s",
+ "modelo": "llama3.1-8b",
+ "semilla": 1,
+ "condicion": "rico",
+ "parte_de": 2,
+ "intentos": [
+  {
+   "intento": 0,
+   "compila": true,
+   "segundos_generacion": 0,
+   "sintetizable": true,
+   "pasa": false,
+   "pruebas": [
+    0,
+    4
+   ],
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "pide"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_i2s"
+   },
+   "mensaje_extra": "Primera discrepancia con el modelo de referencia: prueba `test_i2s`, flanco 0 desde el arranque.\n  salida pide: esperado 0, obtenido 1\nFlancos 0 a 0:\n  entrada rst: [1]\n  entrada izq: [8388607]\n  entrada der: [-8388608]\n  entrada sd_in: [0]\n  salida pide: esperada [0], obtenida [1]\n  salida lrck: esperada [1], obtenida [1]\n  salida sd_out: esperada [0], obtenida [0]\n  salida izq_rx: esperada ['X'], obtenida ['X']\n  salida der_rx: esperada ['X'], obtenida ['X']\n  salida val_rx: esperada [0], obtenida [0]"
+  },
+  {
+   "intento": 1,
+   "compila": true,
+   "segundos_generacion": 18.4,
+   "sintetizable": true,
+   "pasa": false,
+   "pruebas": [
+    0,
+    4
+   ],
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "pide"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_i2s"
+   },
+   "mensaje_extra": "Primera discrepancia con el modelo de referencia: prueba `test_i2s`, flanco 0 desde el arranque.\n  salida pide: esperado 0, obtenido 1\nFlancos 0 a 0:\n  entrada rst: [1]\n  entrada izq: [8388607]\n  entrada der: [-8388608]\n  entrada sd_in: [0]\n  salida pide: esperada [0], obtenida [1]\n  salida lrck: esperada [1], obtenida [1]\n  salida sd_out: esperada [0], obtenida [0]\n  salida izq_rx: esperada ['X'], obtenida ['X']\n  salida der_rx: esperada ['X'], obtenida ['X']\n  salida val_rx: esperada [0], obtenida [0]"
+  },
+  {
+   "intento": 2,
+   "compila": false,
+   "segundos_generacion": 17.6,
+   "pasa": false,
+   "mensaje_extra": ""
+  },
+  {
+   "intento": 3,
+   "compila": true,
+   "segundos_generacion": 16.2,
+   "sintetizable": true,
+   "pasa": false,
+   "pruebas": [
+    0,
+    4
+   ],
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "pide",
+     "val_rx"
+    ],
+    "tipo": "reset",
+    "prueba": "test_i2s"
+   },
+   "mensaje_extra": "Primera discrepancia con el modelo de referencia: prueba `test_i2s`, flanco 0 desde el arranque.\n  salida pide: esperado 0, obtenido 1\n  salida val_rx: esperado 0, obtenido X\nFlancos 0 a 0:\n  entrada rst: [1]\n  entrada izq: [8388607]\n  entrada der: [-8388608]\n  entrada sd_in: [0]\n  salida pide: esperada [0], obtenida [1]\n  salida lrck: esperada [1], obtenida [1]\n  salida sd_out: esperada [0], obtenida [0]\n  salida izq_rx: esperada ['X'], obtenida ['X']\n  salida der_rx: esperada ['X'], obtenida ['X']\n  salida val_rx: esperada [0], obtenida ['X']\nLo que parece: la salida no está definida (X): falta un reset o un valor en el reset síncrono."
+  }
+ ],
+ "fin": true
+}

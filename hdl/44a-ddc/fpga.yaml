@@ -1,0 +1,9 @@
+top: ddc
+reloj: clk
+# el DDC instancia, por su ruta y sin copiarlos, el NCO de 43a, el CIC de 29a y el FIR de 26a
+verilog: [rtl/ddc.v, ../43a-nco/rtl/nco.v, ../29a-cic/rtl/cic_dec.v, ../26a-fir/rtl/fir_ts.v]
+vhdl: [../43a-nco/rtl/nco.vhd, ../29a-cic/rtl/cic_dec.vhd, ../26a-fir/rtl/fir_ts.vhd, rtl/ddc.vhd]
+pruebas: [tb/test_ddc.py]
+frecuencia_mhz: 90
+vivado_mhz: 300
+familias: [ecp5, gowin, xilinx, intel, efinix, gatemate, nexus]   # 24 productos: no caben en los 8 DSP de la iCE40 UP5K

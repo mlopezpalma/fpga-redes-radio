@@ -1,0 +1,86 @@
+{
+ "id": "09a-arbitro>verilog",
+ "capitulo": 18,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 13.2,
+   "tokens": 740,
+   "tokens_prompt": 618,
+   "lineas": 46,
+   "objetivo": "arbitro",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:40: syntax error\ngenerado.v:40: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 8.6,
+   "tokens": 482,
+   "tokens_prompt": 1424,
+   "lineas": 47,
+   "objetivo": "arbitro",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:41: syntax error\ngenerado.v:41: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 8.4,
+   "tokens": 455,
+   "tokens_prompt": 1972,
+   "lineas": 48,
+   "objetivo": "arbitro",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:42: syntax error\ngenerado.v:42: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 8.5,
+   "tokens": 461,
+   "tokens_prompt": 2493,
+   "lineas": 45,
+   "objetivo": "arbitro",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_arbitro/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_arbitro.dirigida failed\n                                                        cocotb.regression.SimFailure: cocotb expected it would shut down the simulation, but the simulation ended prematurely. This could be due to an assertion failure or a call to an exit routine in the HDL, or due to the simulator running out of events to process (is your clock running?).\nWARNING  cocotb.regression                  test_arbitro.aleatoria failed\nWARNING  cocotb.regression                  test_arbitro.carga_alta failed\nWARNING  cocotb.regression                  test_arbitro.arranque failed\n                                                        ** test_arbitro.dirigida          FAIL           0.00           0.00          0.00  **\n                                                        ** test_arbitro.aleatoria         FAIL           0.00           0.00           nan  **\n                                                        ** test_arbitro.carga_alta        FAIL           0.00           0.00           nan  **\n                                                        ** test_arbitro.arranque          FAIL           0.00           0.00           nan  **\n                                                        **************************************************************************************\nERROR: generado.v:14: $readmemh's second argument must be a memory.\nRESULTADO {\"simulacion\": {\"test_arbitro/icarus\": {\"pasan\": 0, \"fallan\": 4, \"segundos\": 0.2}}}",
+   "segundos_banco": 2.0,
+   "tipo_fallo": "no sintetizable"
+  }
+ ],
+ "fin": true
+}

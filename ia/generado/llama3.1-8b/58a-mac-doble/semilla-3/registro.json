@@ -1,0 +1,77 @@
+{
+ "id": "52a-mac-doble",
+ "capitulo": 52,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_mac_doble.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 23.6,
+   "tokens": 1186,
+   "tokens_prompt": 3373,
+   "lineas": 117,
+   "objetivo": "mac_doble",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:45: warning: implicit definition of wire 'k'.\ngenerado.v:84: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 20.9,
+   "tokens": 1097,
+   "tokens_prompt": 4633,
+   "lineas": 122,
+   "objetivo": "mac_doble",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:89: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 18.7,
+   "tokens": 958,
+   "tokens_prompt": 5789,
+   "lineas": 127,
+   "objetivo": "mac_doble",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:107: syntax error\ngenerado.v:107: error: malformed statement\ngenerado.v:109: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 19.3,
+   "tokens": 968,
+   "tokens_prompt": 6826,
+   "lineas": 127,
+   "objetivo": "mac_doble",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:53: syntax error\ngenerado.v:53: error: Syntax error between internal '}' and closing '}' of repeat concatenation.\ngenerado.v:107: syntax error\ngenerado.v:107: error: malformed statement\ngenerado.v:109: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

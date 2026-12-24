@@ -1,0 +1,82 @@
+Aquí está el módulo `ventana3x3` en Verilog-2005:
+```verilog
+module ventana3x3 #(
+    parameter ANCHO = 160,
+    parameter BPP = 8
+)(
+    input clk,
+    input rst,
+    input val_e,
+    input sof_e,
+    input [BPP-1:0] pix_e,
+    output reg val_s,
+    output sof_s,
+    output dentro,
+    output reg [(3*BPP+2:BPP)*9-1 : (3*BPP-1)*9]
+    ventana
+);
+
+reg [BPP*2-1:0] memoria[ANCHO-1:0];
+reg [BPP*2-1:0] w[2:0]; // 3 ventanas de 2 líneas cada una
+reg [BPP*2-1:0] w_ant;
+reg dentro_prev;
+
+always @(posedge clk) begin
+    if (rst) begin
+        val_s <= 0;
+        sof_s <= 0;
+        dentro <= 0;
+        ventana <= {9{1'b0}};
+    end else if (!val_e || sof_e) begin
+        w_ant <= w[2];
+        memoria[ANCHO-1] <= memoria[ANCHO-2];
+        for (int i = ANCHO-3; i >= 0; i--) begin
+            memoria[i+1] <= memoria[i];
+        end
+    end else if (!dentro_prev) begin
+        w[2] <= memoria[ANCHO-1][BPP*2-1:BPP*2-BPP];
+        w[1] <= memoria[ANCHO-2][BPP*2-1:BPP*2-BPP];
+        w[0] <= memoria[ANCHO-3][BPP*2-1:BPP*2-BPP];
+    end else begin
+        val_s <= 1;
+        sof_s <= (sof_e && w_ant[BPP*2-1] == 0);
+        dentro <= (w_ant[BPP*2-1] != 0 && w[2][BPP-1] != 0 && w[2][BPP*2-BPP] != 0);
+        ventana <= {9{1'b0}};
+        for (int i = 0; i < 3; i++) begin
+            if ((w[i][BPP*2-1:BPP*2-BPP] >= BPP) && (i == 2)) begin
+                w_ant[BPP*2-1] <= 0;
+                w_ant[BPP*2-BPP] <= 0;
+                ventana[(3*i+BPP)*BPP+:(BPP)] <= w[i][BPP*2-1:BPP];
+            end else if (w[i][BPP*2-1:BPP*2-BPP] >= BPP) begin
+                w_ant[BPP*2-1] <= 0;
+                w_ant[BPP*2-BPP] <= w[i][BPP*2-BPP];
+                ventana[(3*i+BPP)*BPP+:(BPP)] <= w[i][BPP*2-1:BPP];
+            end else begin
+                w_ant[BPP*2-1] <= 0;
+                w_ant[BPP*2-BPP] <= 0;
+                ventana[(3*i+BPP)*BPP+:(BPP)] <= {w[i][BPP*2-1], 8'b0};
+            end
+        end
+    end
+
+always @(posedge clk) begin
+    if (!val_e || sof_e) begin
+        w_ant[BPP*2-1] <= 0;
+        w_ant[BPP*2-BPP] <= 0;
+    end else begin
+        w_ant[BPP*2-1] <= memoria[ANCHO-1][BPP*2-1];
+        w_ant[BPP*2-BPP] <= memoria[ANCHO-1][BPP*2-BPP];
+    end
+end
+
+always @(posedge clk) begin
+    dentro_prev <= dentro;
+end
+
+endmodule
+```
+Este módulo implementa la lógica de la ventana 3x3 con una sola memoria de ANCHO palabras de 2*BPP bits. El puerto `ventana` contiene los valores de las ventanas deslizantes de 3x3, cada una de 9 bits. El puerto `dentro` indica si la ventana cae entera en la imagen.
+
+El módulo utiliza dos reglas para actualizar los puertos: una para cuando no hay un píxel entrando (`!val_e`) y otra para cuando sí lo hay (`val_e`). La primera regla actualiza la memoria con los valores de las ventanas anteriores y el puerto `dentro` se mantiene en su valor anterior. La segunda regla actualiza los puertos `ventana`, `dentro` y `w_ant` según sea necesario.
+
+Espero que esto te ayude a compilar y simular la ventana 3x3 correctamente.

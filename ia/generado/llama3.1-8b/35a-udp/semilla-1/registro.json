@@ -1,0 +1,77 @@
+{
+ "id": "30a-udp",
+ "capitulo": 30,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_udp.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 29.1,
+   "tokens": 1469,
+   "tokens_prompt": 3785,
+   "lineas": 183,
+   "objetivo": "udp_tx",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "to is declared here as wire.\ngenerado.v:107: error: txd is not a valid l-value in udp_tx.\ngenerado.v:4:      : txd is declared here as wire.\ngenerado.v:108: error: tx_en is not a valid l-value in udp_tx.\ngenerado.v:5:      : tx_en is declared here as wire.\ngenerado.v:109: error: dir is not a valid l-value in udp_tx.\ngenerado.v:9:      : dir is declared here as wire.\ngenerado.v:110: error: dato is not a valid l-value in udp_tx.\ngenerado.v:10:      : dato is declared here as wire.\ngenerado.v:112: error: txd is not a valid l-value in udp_tx.\ngenerado.v:4:      : txd is declared here as wire.\ngenerado.v:113: error: tx_en is not a valid l-value in udp_tx.\ngenerado.v:5:      : tx_en is declared here as wire.\ngenerado.v:114: error: dir is not a valid l-value in udp_tx.\ngenerado.v:9:      : dir is declared here as wire.\ngenerado.v:115: error: dato is not a valid l-value in udp_tx.\ngenerado.v:10:      : dato is declared here as wire.\ngenerado.v:117: error: txd is not a valid l-value in udp_tx.\ngenerado.v:4:      : txd is declared here as wire.\ngenerado.v:118: error: tx_en is not a valid l-value in udp_tx.\ngenerado.v:5:      : tx_en is declared here as wire.\ngenerado.v:119: error: dir is not a valid l-value in udp_tx.\ngenerado.v:9:      : dir is declared here as wire.\ngenerado.v:120: error: dato is not a valid l-value in udp_tx.\ngenerado.v:10:      : dato is declared here as wire.\ngenerado.v:127: error: escribe is not a valid l-value in udp_tx.\ngenerado.v:13:      : escribe is declared here as wire.\ngenerado.v:128: error: envia is not a valid l-value in udp_tx.\ngenerado.v:14:      : envia is declared here as wire.\ngenerado.v:129: error: ocupado is not a valid l-value in udp_tx.\ngenerado.v:6:      : ocupado is declared here as wire.\ngenerado.v:131: error: escribe is not a valid l-value in udp_tx.\ngenerado.v:13:      : escribe is declared here as wire.\ngenerado.v:132: error: envia is not a valid l-value in udp_tx.\ngenerado.v:14:      : envia is declared here as wire.\ngenerado.v:133: error: ocupado is not a valid l-value in udp_tx.\ngenerado.v:6:      : ocupado is declared here as wire.\ngenerado.v:135: error: escribe is not a valid l-value in udp_tx.\ngenerado.v:13:      : escribe is declared here as wire.\ngenerado.v:136: error: envia is not a valid l-value in udp_tx.\ngenerado.v:14:      : envia is declared here as wire.\ngenerado.v:137: error: ocupado is not a valid l-value in udp_tx.\ngenerado.v:6:      : ocupado is declared here as wire.\n46 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 27.9,
+   "tokens": 1366,
+   "tokens_prompt": 6928,
+   "lineas": 171,
+   "objetivo": "udp_tx",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "04: warning: implicit definition of wire 'dir'.\ngenerado.v:105: warning: implicit definition of wire 'dato'.\ngenerado.v:102: error: Unable to bind wire/reg/memory `PREAMBULO['sd0]' in `udp_tx'\ngenerado.v:102: error: Unable to elaborate r-value: ((dir_out)==('sd0))?(PREAMBULO['sd0]):(((estado)==('sd2))?(SFD):(((estado)==('sd3))?(carga[ident]):(fcs[crc32])))\ngenerado.v:45: error: txd is not a valid l-value in udp_tx.\ngenerado.v:4:      : txd is declared here as wire.\ngenerado.v:46: error: tx_en is not a valid l-value in udp_tx.\ngenerado.v:5:      : tx_en is declared here as wire.\ngenerado.v:47: error: dir_out is not a valid l-value in udp_tx.\ngenerado.v:9:      : dir_out is declared here as wire.\ngenerado.v:48: error: dato_out is not a valid l-value in udp_tx.\ngenerado.v:10:      : dato_out is declared here as wire.\ngenerado.v:50: error: txd is not a valid l-value in udp_tx.\ngenerado.v:4:      : txd is declared here as wire.\ngenerado.v:51: error: tx_en is not a valid l-value in udp_tx.\ngenerado.v:5:      : tx_en is declared here as wire.\ngenerado.v:52: error: dir_out is not a valid l-value in udp_tx.\ngenerado.v:9:      : dir_out is declared here as wire.\ngenerado.v:53: error: dato_out is not a valid l-value in udp_tx.\ngenerado.v:10:      : dato_out is declared here as wire.\ngenerado.v:55: error: txd is not a valid l-value in udp_tx.\ngenerado.v:4:      : txd is declared here as wire.\ngenerado.v:56: error: tx_en is not a valid l-value in udp_tx.\ngenerado.v:5:      : tx_en is declared here as wire.\ngenerado.v:57: error: dir_out is not a valid l-value in udp_tx.\ngenerado.v:9:      : dir_out is declared here as wire.\ngenerado.v:58: error: dato_out is not a valid l-value in udp_tx.\ngenerado.v:10:      : dato_out is declared here as wire.\ngenerado.v:60: error: txd is not a valid l-value in udp_tx.\ngenerado.v:4:      : txd is declared here as wire.\ngenerado.v:61: error: tx_en is not a valid l-value in udp_tx.\ngenerado.v:5:      : tx_en is declared here as wire.\ngenerado.v:62: error: dir_out is not a valid l-value in udp_tx.\ngenerado.v:9:      : dir_out is declared here as wire.\ngenerado.v:63: error: dato_out is not a valid l-value in udp_tx.\ngenerado.v:10:      : dato_out is declared here as wire.\ngenerado.v:74: error: dir_out is not a valid l-value in udp_tx.\ngenerado.v:9:      : dir_out is declared here as wire.\ngenerado.v:75: error: dato_out is not a valid l-value in udp_tx.\ngenerado.v:10:      : dato_out is declared here as wire.\n20 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 24.1,
+   "tokens": 1147,
+   "tokens_prompt": 9116,
+   "lineas": 144,
+   "objetivo": "udp_tx",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:89: warning: implicit definition of wire 'dir'.\ngenerado.v:90: warning: implicit definition of wire 'dato'.\ngenerado.v:87: error: Unable to bind wire/reg/memory `SFD' in `udp_tx'\ngenerado.v:87: error: Unable to elaborate r-value: (envia)?(((estado)==('sd2))?(SFD):(((estado)==('sd3))?(carga[ident]):(fcs[crc32]))):(PREAMBULO['sd0])\ngenerado.v:26: error: crc32 Unable to assign to unresolved wires.\ngenerado.v:29: error: crc32 Unable to assign to unresolved wires.\ngenerado.v:32: error: crc32 Unable to assign to unresolved wires.\ngenerado.v:35: error: crc32 Unable to assign to unresolved wires.\ngenerado.v:38: error: crc32 Unable to assign to unresolved wires.\ngenerado.v:53: error: dir_out is not a valid l-value in udp_tx.\ngenerado.v:9:      : dir_out is declared here as wire.\ngenerado.v:54: error: dato_out is not a valid l-value in udp_tx.\ngenerado.v:10:      : dato_out is declared here as wire.\n9 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 25.2,
+   "tokens": 1182,
+   "tokens_prompt": 10585,
+   "lineas": 161,
+   "objetivo": "udp_tx",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:26: error: crc32 Unable to assign to unresolved wires.\ngenerado.v:29: error: crc32 Unable to assign to unresolved wires.\ngenerado.v:32: error: crc32 Unable to assign to unresolved wires.\ngenerado.v:35: error: crc32 Unable to assign to unresolved wires.\ngenerado.v:38: error: crc32 Unable to assign to unresolved wires.\ngenerado.v:53: error: dir_out is not a valid l-value in udp_tx.\ngenerado.v:9:      : dir_out is declared here as wire.\ngenerado.v:54: error: dato_out is not a valid l-value in udp_tx.\ngenerado.v:10:      : dato_out is declared here as wire.\ngenerado.v:92: error: Unable to bind wire/reg/memory `PREAMBULO['sd0]' in `udp_tx'\ngenerado.v:95: error: Unable to bind wire/reg/memory `SFD' in `udp_tx'\n9 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

@@ -1,0 +1,110 @@
+Aquí está el módulo `coma_fija` en Verilog-2005 sintetizable:
+```verilog
+module coma_fija(
+  input  logic       clk,
+  input  logic [WA-1:0] a,
+  input  logic [WB-1:0] b,
+  input  logic        modo,
+  input  logic        sat,
+  input  logic        rst,
+  output logic [WO-1:0] y,
+  output logic        desb
+);
+
+// Definición de constantes
+parameter WA = 16;
+parameter FA = 15;
+parameter WB = 16;
+parameter FB = 15;
+parameter WO = 16;
+parameter FO = 15;
+
+// Registros
+reg [WA+WB-1:0] producto;
+reg [FA+FB-FO-1:0] desvio;
+reg [WO-1:0] ajustado;
+reg [WO-1:0] y_salida;
+reg [1:0] modo_int;
+reg [1:0] sat_int;
+
+// Comportamiento
+always @(posedge clk)
+  if (rst) begin
+    producto <= '0;
+    desvio <= '0;
+    ajustado <= '0;
+    modo_int <= '0;
+    sat_int <= '0;
+  end
+  else begin
+    modo_int <= modo;
+    sat_int <= sat;
+
+    // Calculo del producto
+    producto <= a * b;
+
+    // Determinación del desvío y la salida
+    if (modo == TRUNCAR) begin
+      ajustado <= producto[WA+WB-1:WA+WB-FO];
+    end else if (modo == ARRIBA) begin
+      case (producto[FA+FB-FO])
+        0: ajustado <= producto[FA+FB-FO];
+        1: ajustado <= producto[FA+FB-FO] + (1 << FA+FB-FO-1);
+        default: ajustado <= producto[FA+FB-FO] - (1 << FA+FB-FO-1);
+      endcase
+    end else if (modo == CONVERGENTE) begin
+      case (producto[FA+FB-FO])
+        0: ajustado <= producto[FA+FB-FO];
+        1: ajustado <= producto[FA+FB-FO] + (1 << FA+FB-FO-1);
+        default: ajustado <= producto[FA+FB-FO] - (1 << FA+FB-FO-1);
+      endcase
+    end else if (modo == LEJOS) begin
+      case (producto[FA+FB-FO])
+        0: ajustado <= producto[FA+FB-FO];
+        1: ajustado <= producto[FA+FB-FO] + (1 << FA+FB-FO-1);
+        default: ajustado <= producto[FA+FB-FO] - (1 << FA+FB-FO-1);
+      endcase
+    end
+
+    // Ajuste de la salida
+    if (sat) begin
+      case (modo_int)
+        TRUNCAR: y_salida <= ajustado;
+        ARRIBA: y_salida <= ajustado[WO-1];
+        CONVERGENTE: y_salida <= ajustado[WO-1];
+        LEJOS: y_salida <= ajustado[WO-1];
+      endcase
+    end else begin
+      case (modo_int)
+        TRUNCAR: y_salida <= ajustado;
+        ARRIBA: y_salida <= ajustado[WO-1];
+        CONVERGENTE: y_salida <= ajustado[WO-1];
+        LEJOS: y_salida <= ajustado[WO-1];
+      endcase
+    end
+
+    // Desbordamiento
+    if (y_salida > (1 << WO - 1)) begin
+      desb <= '1;
+    end else begin
+      desb <= '0;
+    end
+
+    // Salidas
+    y <= {y_salida, producto[WA+WB-FO-1:WO]};
+  end
+
+endmodule
+```
+Este módulo implementa la lógica descrita en el problema. Los puertos de entrada son `clk`, `a`, `b`, `modo`, `sat` y `rst`. Los puertos de salida son `y` y `desb`.
+
+La lógica del módulo se divide en varias partes:
+
+1.  La parte de reset: cuando el reloj no está activo, los registros se inicializan a cero.
+2.  La parte de calculo del producto: se calcula el producto de `a` y `b`.
+3.  La parte de determinación del desvío y la salida: dependiendo del valor de `modo`, se determina el desvío y la salida.
+4.  La parte de ajuste de la salida: si `sat` es verdadero, se ajusta la salida según el valor de `modo`. Si `sat` es falso, se ajusta la salida según el valor de `modo`.
+5.  La parte de desbordamiento: se detecta si hay un desbordamiento en la salida.
+6.  Las salidas: se asignan los valores del producto y el desvío a las salidas `y` y `desb`.
+
+El módulo utiliza registros para almacenar los resultados intermedios, como el producto y el desvío. También utiliza casos para determinar el comportamiento según el valor de `modo`.

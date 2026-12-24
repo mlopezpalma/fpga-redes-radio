@@ -1,0 +1,153 @@
+{
+ "id": "02a-mac",
+ "capitulo": 2,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_mac.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 4.6,
+   "tokens": 209,
+   "tokens_prompt": 2030,
+   "lineas": 33,
+   "objetivo": "mac",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_mac/icarus": {
+     "pasan": 0,
+     "fallan": 6,
+     "segundos": 0.8
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "errores_sim": "                                             File \"test_mac.py\", line 82, in desborda\nINFO     cocotb.regression                  running test_mac.aleatoria (4/6)\nWARNING  cocotb.regression                  test_mac.aleatoria failed\n                                                          File \"test_mac.py\", line 90, in aleatoria\n                                                        AssertionError: 4999 ciclos distintos del modelo\n                                                        assert 4999 == 0\nINFO     cocotb.regression                  running test_mac.reset_en_marcha (5/6)\nWARNING  cocotb.regression                  test_mac.reset_en_marcha failed\n                                                          File \"test_mac.py\", line 98, in reset_en_marcha\n                                                        AssertionError: 50 ciclos distintos del modelo\n                                                        assert 50 == 0\nINFO     cocotb.regression                  running test_mac.arranque (6/6)\nWARNING  cocotb.regression                  test_mac.arranque failed\n                                                          File \"test_mac.py\", line 113, in arranque\n                                                        AssertionError: 12 ciclos distintos del modelo\n                                                        assert 12 == 0\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_mac.producto_escalar      FAIL          50.00           0.00      76744.67  **\n                                                        ** test_mac.extremos              FAIL        5171.00           0.04     129054.20  **\n                                                        ** test_mac.desborda              FAIL        5181.00           0.04     126317.54  **\n                                                        ** test_mac.aleatoria             FAIL       50061.00           0.54      92438.37  **\n                                                        ** test_mac.reset_en_marcha       FAIL         561.00           0.01      70858.75  **\n                                                        ** test_mac.arranque              FAIL         181.00           0.00      94963.72  **\n                                                        **************************************************************************************",
+   "segundos_banco": 1.1,
+   "tipo_fallo": "reset",
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "acc",
+     "val"
+    ],
+    "tipo": "reset",
+    "prueba": "test_mac"
+   }
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 6.3,
+   "tokens": 337,
+   "tokens_prompt": 2763,
+   "lineas": 33,
+   "objetivo": "mac",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_mac/icarus": {
+     "pasan": 0,
+     "fallan": 6,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "errores_sim": "                                                    ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_mac.extremos (2/6)\nWARNING  cocotb.regression                  test_mac.extremos failed\n                                                          File \"test_mac.py\", line 72, in extremos\nINFO     cocotb.regression                  running test_mac.desborda (3/6)\nWARNING  cocotb.regression                  test_mac.desborda failed\n                                                          File \"test_mac.py\", line 82, in desborda\nINFO     cocotb.regression                  running test_mac.aleatoria (4/6)\nWARNING  cocotb.regression                  test_mac.aleatoria failed\n                                                          File \"test_mac.py\", line 90, in aleatoria\nINFO     cocotb.regression                  running test_mac.reset_en_marcha (5/6)\nWARNING  cocotb.regression                  test_mac.reset_en_marcha failed\n                                                          File \"test_mac.py\", line 98, in reset_en_marcha\nINFO     cocotb.regression                  running test_mac.arranque (6/6)\nWARNING  cocotb.regression                  test_mac.arranque failed\n                                                          File \"test_mac.py\", line 113, in arranque\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_mac.producto_escalar      FAIL          50.00           0.00      78269.68  **\n                                                        ** test_mac.extremos              FAIL          60.00           0.00      82575.70  **\n                                                        ** test_mac.desborda              FAIL          60.00           0.00      79582.14  **\n                                                        ** test_mac.aleatoria             FAIL          60.00           0.01       6459.93  **\n                                                        ** test_mac.reset_en_marcha       FAIL          60.00           0.00     120994.10  **\n                                                        ** test_mac.arranque              FAIL          60.00           0.00      87286.05  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.5,
+   "tipo_fallo": "reset",
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "acc",
+     "val"
+    ],
+    "tipo": "reset",
+    "prueba": "test_mac"
+   }
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 7.9,
+   "tokens": 420,
+   "tokens_prompt": 3648,
+   "lineas": 33,
+   "objetivo": "mac",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_mac/icarus": {
+     "pasan": 0,
+     "fallan": 6,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "errores_sim": "                                                    ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_mac.extremos (2/6)\nWARNING  cocotb.regression                  test_mac.extremos failed\n                                                          File \"test_mac.py\", line 72, in extremos\nINFO     cocotb.regression                  running test_mac.desborda (3/6)\nWARNING  cocotb.regression                  test_mac.desborda failed\n                                                          File \"test_mac.py\", line 82, in desborda\nINFO     cocotb.regression                  running test_mac.aleatoria (4/6)\nWARNING  cocotb.regression                  test_mac.aleatoria failed\n                                                          File \"test_mac.py\", line 90, in aleatoria\nINFO     cocotb.regression                  running test_mac.reset_en_marcha (5/6)\nWARNING  cocotb.regression                  test_mac.reset_en_marcha failed\n                                                          File \"test_mac.py\", line 98, in reset_en_marcha\nINFO     cocotb.regression                  running test_mac.arranque (6/6)\nWARNING  cocotb.regression                  test_mac.arranque failed\n                                                          File \"test_mac.py\", line 113, in arranque\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_mac.producto_escalar      FAIL          50.00           0.00      81278.22  **\n                                                        ** test_mac.extremos              FAIL          60.00           0.00      82389.06  **\n                                                        ** test_mac.desborda              FAIL          60.00           0.00      88449.52  **\n                                                        ** test_mac.aleatoria             FAIL          60.00           0.01       6482.45  **\n                                                        ** test_mac.reset_en_marcha       FAIL          60.00           0.00     124707.45  **\n                                                        ** test_mac.arranque              FAIL          60.00           0.00      92359.27  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.5,
+   "tipo_fallo": "reset",
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "acc",
+     "val"
+    ],
+    "tipo": "reset",
+    "prueba": "test_mac"
+   }
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 13.1,
+   "tokens": 679,
+   "tokens_prompt": 4616,
+   "lineas": 33,
+   "objetivo": "mac",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_mac/icarus": {
+     "pasan": 0,
+     "fallan": 6,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "errores_sim": "                                                    ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_mac.extremos (2/6)\nWARNING  cocotb.regression                  test_mac.extremos failed\n                                                          File \"test_mac.py\", line 72, in extremos\nINFO     cocotb.regression                  running test_mac.desborda (3/6)\nWARNING  cocotb.regression                  test_mac.desborda failed\n                                                          File \"test_mac.py\", line 82, in desborda\nINFO     cocotb.regression                  running test_mac.aleatoria (4/6)\nWARNING  cocotb.regression                  test_mac.aleatoria failed\n                                                          File \"test_mac.py\", line 90, in aleatoria\nINFO     cocotb.regression                  running test_mac.reset_en_marcha (5/6)\nWARNING  cocotb.regression                  test_mac.reset_en_marcha failed\n                                                          File \"test_mac.py\", line 98, in reset_en_marcha\nINFO     cocotb.regression                  running test_mac.arranque (6/6)\nWARNING  cocotb.regression                  test_mac.arranque failed\n                                                          File \"test_mac.py\", line 113, in arranque\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_mac.producto_escalar      FAIL          50.00           0.00      77693.56  **\n                                                        ** test_mac.extremos              FAIL          60.00           0.00      83419.65  **\n                                                        ** test_mac.desborda              FAIL          60.00           0.00      89577.11  **\n                                                        ** test_mac.aleatoria             FAIL          60.00           0.01       6283.29  **\n                                                        ** test_mac.reset_en_marcha       FAIL          60.00           0.00     119047.85  **\n                                                        ** test_mac.arranque              FAIL          60.00           0.00      91433.73  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.5,
+   "tipo_fallo": "reset",
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "acc",
+     "val"
+    ],
+    "tipo": "reset",
+    "prueba": "test_mac"
+   }
+  }
+ ],
+ "fin": true
+}

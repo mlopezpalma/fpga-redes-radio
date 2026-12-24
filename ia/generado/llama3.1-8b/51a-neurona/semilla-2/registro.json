@@ -1,0 +1,77 @@
+{
+ "id": "46a-neurona",
+ "capitulo": 46,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_neurona.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 15.1,
+   "tokens": 732,
+   "tokens_prompt": 3330,
+   "lineas": 68,
+   "objetivo": "neurona",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:17: syntax error\ngenerado.v:1: Errors in port declarations.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 13.2,
+   "tokens": 700,
+   "tokens_prompt": 4127,
+   "lineas": 72,
+   "objetivo": "neurona",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:16: syntax error\ngenerado.v:1: Errors in port declarations.\ngenerado.v:27: error: 'val_sal' has already been declared in this scope.\ngenerado.v:5:      : It was declared here as a variable.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 13.8,
+   "tokens": 723,
+   "tokens_prompt": 4929,
+   "lineas": 74,
+   "objetivo": "neurona",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:16: syntax error\ngenerado.v:1: Errors in port declarations.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 14.9,
+   "tokens": 767,
+   "tokens_prompt": 5718,
+   "lineas": 82,
+   "objetivo": "neurona",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:16: syntax error\ngenerado.v:1: Errors in port declarations.\ngenerado.v:30: error: 'val_sal' has already been declared in this scope.\ngenerado.v:5:      : It was declared here as a variable.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

@@ -1,0 +1,8 @@
+[
+ {
+  "capitulo": 16,
+  "id": "16a-correlador",
+  "prompt": "Escribe en Verilog-2005 sintetizable el módulo correlador #(LN=6, B=8, W=2*B+LN) con los puertos de hdl/16a-correlador/rtl/correlador.v: clk, rst (síncrono, activo a 1), val, x con signo de B bits, y con signo de W bits y listo. Calcula por bloques de N=2^LN muestras válidas y = Σ c[k]·x[k], con c[k] en una ROM de N palabras de B bits con signo cargada con $readmemh(\"coef.hex\") y leída de forma síncrona. Tres etapas registradas: (1) índice k, lectura de c[k] y registro de x; (2) producto registrado; (3) acumulador que reinicia con el primer producto de cada bloque. Los ciclos sin val no cuentan. listo vale 1 un ciclo, con la suma completa en y, en el tercer flanco tras la última muestra del bloque. Debe pasar tb/test_correlador.py, que compara cada suma y el ciclo de listo con modelo.py (adjuntos).",
+  "banco": "hdl/16a-correlador"
+ }
+]

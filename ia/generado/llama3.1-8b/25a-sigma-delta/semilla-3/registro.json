@@ -1,0 +1,124 @@
+{
+ "id": "20a-sigma-delta",
+ "capitulo": 20,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_sigma_delta.py",
+  "test_sigma_delta_o1.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 10.2,
+   "tokens": 528,
+   "tokens_prompt": 1645,
+   "lineas": 34,
+   "objetivo": "sigma_delta",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:17: error: Could not find variable ``s'' in ``sigma_delta''\ngenerado.v:18: error: y is not a valid l-value in sigma_delta.\ngenerado.v:7:      : y is declared here as wire.\ngenerado.v:19: error: Unable to bind wire/reg/memory `s' in `sigma_delta'\ngenerado.v:30: error: Unable to bind wire/reg/memory `s' in `sigma_delta'\nElaboration failed\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 7.4,
+   "tokens": 402,
+   "tokens_prompt": 2322,
+   "lineas": 33,
+   "objetivo": "sigma_delta",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_sigma_delta/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.5
+    },
+    "test_sigma_delta_o1/icarus": {
+     "pasan": 0,
+     "fallan": 3,
+     "segundos": 0.5
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "y"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_sigma_delta"
+   },
+   "errores_sim": "cotb.regression                  test_sigma_delta.arranque failed\n                                                          File \"test_sigma_delta.py\", line 39, in arranque\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_sigma_delta.continua      FAIL          55.00           0.00      51390.58  **\n                                                        ** test_sigma_delta.seno          FAIL          55.00           0.00      31751.64  **\n                                                        ** test_sigma_delta.aleatoria     FAIL          55.00           0.01       8389.88  **\n                                                        ** test_sigma_delta.arranque      FAIL          55.00           0.00      52411.05  **\n                                                        **************************************************************************************\nWARNING  cocotb.regression                  test_sigma_delta_o1.continua_o1 failed\n                                                          File \"test_sigma_delta_o1.py\", line 15, in continua_o1\nINFO     cocotb.regression                  running test_sigma_delta_o1.seno_o1 (2/3)\nWARNING  cocotb.regression                  test_sigma_delta_o1.seno_o1 failed\n                                                          File \"test_sigma_delta_o1.py\", line 23, in seno_o1\nINFO     cocotb.regression                  running test_sigma_delta_o1.aleatoria_o1 (3/3)\nWARNING  cocotb.regression                  test_sigma_delta_o1.aleatoria_o1 failed\n                                                          File \"test_sigma_delta_o1.py\", line 28, in aleatoria_o1\nINFO     cocotb.regression                  ******************************************************************************************\n                                                        ** test_sigma_delta_o1.continua_o1    FAIL          55.00           0.00      51777.67  **\n                                                        ** test_sigma_delta_o1.seno_o1        FAIL          55.00           0.00      30394.80  **\n                                                        ** test_sigma_delta_o1.aleatoria_o1   FAIL          55.00           0.01       8472.03  **\n                                                        ******************************************************************************************",
+   "segundos_banco": 1.6,
+   "tipo_fallo": "otro"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 7.1,
+   "tokens": 368,
+   "tokens_prompt": 3201,
+   "lineas": 31,
+   "objetivo": "sigma_delta",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:16: error: y is not a valid l-value in sigma_delta.\ngenerado.v:7:      : y is declared here as wire.\ngenerado.v:18: error: Could not find variable ``s'' in ``sigma_delta''\ngenerado.v:19: error: Unable to bind wire/reg/memory `s' in `sigma_delta'\ngenerado.v:26: error: y is not a valid l-value in sigma_delta.\ngenerado.v:7:      : y is declared here as wire.\n4 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 7.6,
+   "tokens": 400,
+   "tokens_prompt": 3733,
+   "lineas": 33,
+   "objetivo": "sigma_delta",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_sigma_delta/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.5
+    },
+    "test_sigma_delta_o1/icarus": {
+     "pasan": 0,
+     "fallan": 3,
+     "segundos": 0.5
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "y"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_sigma_delta"
+   },
+   "errores_sim": "cotb.regression                  test_sigma_delta.arranque failed\n                                                          File \"test_sigma_delta.py\", line 39, in arranque\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_sigma_delta.continua      FAIL          55.00           0.00      86977.84  **\n                                                        ** test_sigma_delta.seno          FAIL          55.00           0.00      71611.60  **\n                                                        ** test_sigma_delta.aleatoria     FAIL          55.00           0.00      19000.44  **\n                                                        ** test_sigma_delta.arranque      FAIL          55.00           0.00      97728.09  **\n                                                        **************************************************************************************\nWARNING  cocotb.regression                  test_sigma_delta_o1.continua_o1 failed\n                                                          File \"test_sigma_delta_o1.py\", line 15, in continua_o1\nINFO     cocotb.regression                  running test_sigma_delta_o1.seno_o1 (2/3)\nWARNING  cocotb.regression                  test_sigma_delta_o1.seno_o1 failed\n                                                          File \"test_sigma_delta_o1.py\", line 23, in seno_o1\nINFO     cocotb.regression                  running test_sigma_delta_o1.aleatoria_o1 (3/3)\nWARNING  cocotb.regression                  test_sigma_delta_o1.aleatoria_o1 failed\n                                                          File \"test_sigma_delta_o1.py\", line 28, in aleatoria_o1\nINFO     cocotb.regression                  ******************************************************************************************\n                                                        ** test_sigma_delta_o1.continua_o1    FAIL          55.00           0.00      50858.68  **\n                                                        ** test_sigma_delta_o1.seno_o1        FAIL          55.00           0.00      31380.64  **\n                                                        ** test_sigma_delta_o1.aleatoria_o1   FAIL          55.00           0.01       8402.39  **\n                                                        ******************************************************************************************",
+   "segundos_banco": 1.6,
+   "tipo_fallo": "otro"
+  }
+ ],
+ "fin": true
+}

@@ -1,0 +1,80 @@
+{
+ "id": "17a-media-exp>vhdl",
+ "capitulo": 18,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "vhdl",
+ "adjuntos": [],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 7.2,
+   "tokens": 404,
+   "tokens_prompt": 605,
+   "lineas": 46,
+   "objetivo": "media_exp",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.vhd:36:92: no function declarations for operator \"sra\"\n",
+   "segundos_banco": 0.1,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 7.4,
+   "tokens": 423,
+   "tokens_prompt": 1073,
+   "lineas": 47,
+   "objetivo": "media_exp",
+   "compila": true,
+   "avisos_anchura": "",
+   "simulacion": {},
+   "tiempo_agotado": false,
+   "pasa": false,
+   "errores_sim": "                                                            Escalones de +1000, −1000 y 0: la exponencial y la latencia.\nINFO     cocotb.regression                  test_media_exp.escalones passed\n/usr/bin/ghdl-mcode:error: bound check failure at generado.vhd:42\nin process .media_exp(behavioral).P0\nWARNING  cocotb.regression                  test_media_exp.escalones failed\n                                                        cocotb.regression.SimFailure: cocotb expected it would shut down the simulation, but the simulation ended prematurely. This could be due to an assertion failure or a call to an exit routine in the HDL, or due to the simulator running out of events to process (is your clock running?).\nWARNING  cocotb.regression                  test_media_exp.extremos failed\nWARNING  cocotb.regression                  test_media_exp.huecos failed\nWARNING  cocotb.regression                  test_media_exp.reset_en_marcha failed\nWARNING  cocotb.regression                  test_media_exp.aleatoria failed\n                                                        ** test_media_exp.escalones         FAIL          10.00           0.00      16423.06  **\n                                                        ** test_media_exp.extremos          FAIL           0.00           0.00           nan  **\n                                                        ** test_media_exp.huecos            FAIL           0.00           0.00           nan  **\n                                                        ** test_media_exp.reset_en_marcha   FAIL           0.00           0.00           nan  **\n                                                        ** test_media_exp.aleatoria         FAIL           0.00           0.00           nan  **\n                                                        ****************************************************************************************\n/usr/bin/ghdl-mcode:error: simulation failed\nRESULTADO {\"simulacion\": {}, \"error\": \"RuntimeError: Command failed with return code: 1\"}\nloading VPI module '/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/libs/libcocotbvpi_ghdl.so'",
+   "segundos_banco": 1.2,
+   "tipo_fallo": "latencia"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 8.0,
+   "tokens": 436,
+   "tokens_prompt": 1961,
+   "lineas": 47,
+   "objetivo": "media_exp",
+   "compila": true,
+   "avisos_anchura": "",
+   "simulacion": {},
+   "tiempo_agotado": false,
+   "pasa": false,
+   "errores_sim": "                                                            Escalones de +1000, −1000 y 0: la exponencial y la latencia.\nINFO     cocotb.regression                  test_media_exp.escalones passed\n/usr/bin/ghdl-mcode:error: bound check failure at generado.vhd:32\nin process .media_exp(behavioral).P0\nWARNING  cocotb.regression                  test_media_exp.escalones failed\n                                                        cocotb.regression.SimFailure: cocotb expected it would shut down the simulation, but the simulation ended prematurely. This could be due to an assertion failure or a call to an exit routine in the HDL, or due to the simulator running out of events to process (is your clock running?).\nWARNING  cocotb.regression                  test_media_exp.extremos failed\nWARNING  cocotb.regression                  test_media_exp.huecos failed\nWARNING  cocotb.regression                  test_media_exp.reset_en_marcha failed\nWARNING  cocotb.regression                  test_media_exp.aleatoria failed\n                                                        ** test_media_exp.escalones         FAIL          10.00           0.00      18517.76  **\n                                                        ** test_media_exp.extremos          FAIL           0.00           0.00           nan  **\n                                                        ** test_media_exp.huecos            FAIL           0.00           0.00           nan  **\n                                                        ** test_media_exp.reset_en_marcha   FAIL           0.00           0.00           nan  **\n                                                        ** test_media_exp.aleatoria         FAIL           0.00           0.00           nan  **\n                                                        ****************************************************************************************\n/usr/bin/ghdl-mcode:error: simulation failed\nRESULTADO {\"simulacion\": {}, \"error\": \"RuntimeError: Command failed with return code: 1\"}\nloading VPI module '/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/libs/libcocotbvpi_ghdl.so'",
+   "segundos_banco": 1.2,
+   "tipo_fallo": "latencia"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 8.4,
+   "tokens": 451,
+   "tokens_prompt": 2862,
+   "lineas": 47,
+   "objetivo": "media_exp",
+   "compila": true,
+   "avisos_anchura": "",
+   "simulacion": {},
+   "tiempo_agotado": false,
+   "pasa": false,
+   "errores_sim": "                                                            Escalones de +1000, −1000 y 0: la exponencial y la latencia.\nINFO     cocotb.regression                  test_media_exp.escalones passed\n/usr/bin/ghdl-mcode:error: bound check failure at generado.vhd:32\nin process .media_exp(behavioral).P0\nWARNING  cocotb.regression                  test_media_exp.escalones failed\n                                                        cocotb.regression.SimFailure: cocotb expected it would shut down the simulation, but the simulation ended prematurely. This could be due to an assertion failure or a call to an exit routine in the HDL, or due to the simulator running out of events to process (is your clock running?).\nWARNING  cocotb.regression                  test_media_exp.extremos failed\nWARNING  cocotb.regression                  test_media_exp.huecos failed\nWARNING  cocotb.regression                  test_media_exp.reset_en_marcha failed\nWARNING  cocotb.regression                  test_media_exp.aleatoria failed\n                                                        ** test_media_exp.escalones         FAIL          10.00           0.00      19457.15  **\n                                                        ** test_media_exp.extremos          FAIL           0.00           0.00           nan  **\n                                                        ** test_media_exp.huecos            FAIL           0.00           0.00           nan  **\n                                                        ** test_media_exp.reset_en_marcha   FAIL           0.00           0.00           nan  **\n                                                        ** test_media_exp.aleatoria         FAIL           0.00           0.00           nan  **\n                                                        ****************************************************************************************\n/usr/bin/ghdl-mcode:error: simulation failed\nRESULTADO {\"simulacion\": {}, \"error\": \"RuntimeError: Command failed with return code: 1\"}\nloading VPI module '/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/libs/libcocotbvpi_ghdl.so'",
+   "segundos_banco": 1.2,
+   "tipo_fallo": "latencia"
+  }
+ ],
+ "fin": true
+}

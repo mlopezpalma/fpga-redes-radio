@@ -1,0 +1,77 @@
+{
+ "id": "38b-cordic",
+ "capitulo": 38,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_cordic.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 22.0,
+   "tokens": 1129,
+   "tokens_prompt": 2799,
+   "lineas": 96,
+   "objetivo": "cordic",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:16: error: 'val_sal' has already been declared in this scope.\ngenerado.v:10:      : It was declared here as a variable.\ngenerado.v:46: syntax error\ngenerado.v:46: error: malformed statement\ngenerado.v:58: syntax error\ngenerado.v:58: error: malformed statement\ngenerado.v:88: syntax error\ngenerado.v:88: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 20.6,
+   "tokens": 1096,
+   "tokens_prompt": 4070,
+   "lineas": 95,
+   "objetivo": "cordic",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:46: syntax error\ngenerado.v:46: error: malformed statement\ngenerado.v:58: syntax error\ngenerado.v:58: error: malformed statement\ngenerado.v:88: syntax error\ngenerado.v:88: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 21.1,
+   "tokens": 1097,
+   "tokens_prompt": 5272,
+   "lineas": 95,
+   "objetivo": "cordic",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:46: syntax error\ngenerado.v:46: error: malformed statement\ngenerado.v:58: syntax error\ngenerado.v:58: error: malformed statement\ngenerado.v:88: syntax error\ngenerado.v:88: error: malformed statement\ngenerado.v:91: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 21.8,
+   "tokens": 1107,
+   "tokens_prompt": 6488,
+   "lineas": 95,
+   "objetivo": "cordic",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:46: syntax error\ngenerado.v:46: error: malformed statement\ngenerado.v:58: syntax error\ngenerado.v:58: error: malformed statement\ngenerado.v:88: syntax error\ngenerado.v:88: error: malformed statement\ngenerado.v:91: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

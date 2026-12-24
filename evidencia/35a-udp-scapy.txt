@@ -1,0 +1,25 @@
+###[ Ethernet ]###
+  dst       = ff:ff:ff:ff:ff:ff
+  src       = 02:00:00:00:00:30
+  type      = IPv4
+###[ IP ]###
+     version   = 4
+     ihl       = 5
+     tos       = 0x0
+     len       = 92
+     id        = 0
+     flags     = DF
+     frag      = 0
+     ttl       = 64
+     proto     = udp
+     chksum    = 0xa521
+     src       = 192.168.10.30
+     dst       = 192.168.10.1
+     \options   \
+###[ UDP ]###
+        sport     = 30000
+        dport     = 30001
+        len       = 72
+        chksum    = 0x0
+###[ Raw ]###
+           load      = b'\x00\x01\x02\x03\x04\x05\x06\x07\x08\t\n\x0b…'

@@ -1,0 +1,77 @@
+{
+ "id": "28a-sobel",
+ "capitulo": 28,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_ventana.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 13.8,
+   "tokens": 713,
+   "tokens_prompt": 2142,
+   "lineas": 66,
+   "objetivo": "ventana3x3",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:21: error: val_s is not a valid l-value in sobel.u_ventana.\ngenerado.v:10:      : val_s is declared here as wire.\ngenerado.v:22: error: sof_s is not a valid l-value in sobel.u_ventana.\ngenerado.v:11:      : sof_s is declared here as wire.\ngenerado.v:23: error: dentro is not a valid l-value in sobel.u_ventana.\ngenerado.v:12:      : dentro is declared here as wire.\ngenerado.v:24: error: ventana[(('sd9)*(BPP))-('sd1):'sd0] is not a valid l-value in sobel.u_ventana.\ngenerado.v:13:      : ventana[(('sd9)*(BPP))-('sd1):'sd0] is declared here as wire.\ngenerado.v:33: error: Array cannot be indexed by a range.\ngenerado.v:36: error: sof_s is not a valid l-value in sobel.u_ventana.\ngenerado.v:11:      : sof_s is declared here as wire.\ngenerado.v:37: error: val_s is not a valid l-value in sobel.u_ventana.\ngenerado.v:10:      : val_s is declared here as wire.\ngenerado.v:42: error: val_s is not a valid l-value in sobel.u_ventana.\ngenerado.v:10:      : val_s is declared here as wire.\ngenerado.v:43: error: sof_s is not a valid l-value in sobel.u_ventana.\ngenerado.v:11:      : sof_s is declared here as wire.\ngenerado.v:53: error: ventana[i] is not a valid l-value in sobel.u_ventana.$ivl_for_loop2.\ngenerado.v:13:      : ventana[i] is declared here as wire.\ngenerado.v:54: error: dentro is not a valid l-value in sobel.u_ventana.\ngenerado.v:12:      : dentro is declared here as wire.\ngenerado.v:61: error: dentro is not a valid l-value in sobel.u_ventana.\ngenerado.v:12:      : dentro is declared here as wire.\nsobel.v:20: assert: elaborate.cc:1474: failed assertion rval_net->pin_count() == prts[0]->pin_count()\n",
+   "segundos_banco": 1.1,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 15.4,
+   "tokens": 816,
+   "tokens_prompt": 3420,
+   "lineas": 74,
+   "objetivo": "ventana3x3",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:25: error: val_s is not a valid l-value in sobel.u_ventana.\ngenerado.v:10:      : val_s is declared here as wire.\ngenerado.v:26: error: sof_s is not a valid l-value in sobel.u_ventana.\ngenerado.v:11:      : sof_s is declared here as wire.\ngenerado.v:27: error: dentro is not a valid l-value in sobel.u_ventana.\ngenerado.v:12:      : dentro is declared here as wire.\ngenerado.v:28: error: ventana[(('sd9)*(BPP))-('sd1):'sd0] is not a valid l-value in sobel.u_ventana.\ngenerado.v:13:      : ventana[(('sd9)*(BPP))-('sd1):'sd0] is declared here as wire.\ngenerado.v:37: error: Array cannot be indexed by a range.\ngenerado.v:40: error: sof_s_int is not a valid l-value in sobel.u_ventana.\ngenerado.v:20:      : sof_s_int is declared here as wire.\ngenerado.v:41: error: val_s_int is not a valid l-value in sobel.u_ventana.\ngenerado.v:19:      : val_s_int is declared here as wire.\ngenerado.v:46: error: val_s_int is not a valid l-value in sobel.u_ventana.\ngenerado.v:19:      : val_s_int is declared here as wire.\ngenerado.v:47: error: sof_s_int is not a valid l-value in sobel.u_ventana.\ngenerado.v:20:      : sof_s_int is declared here as wire.\ngenerado.v:57: error: ventana[i] is not a valid l-value in sobel.u_ventana.$ivl_for_loop2.\ngenerado.v:13:      : ventana[i] is declared here as wire.\ngenerado.v:58: error: dentro_int is not a valid l-value in sobel.u_ventana.\ngenerado.v:21:      : dentro_int is declared here as wire.\ngenerado.v:65: error: dentro_int is not a valid l-value in sobel.u_ventana.\ngenerado.v:21:      : dentro_int is declared here as wire.\nsobel.v:20: assert: elaborate.cc:1474: failed assertion rval_net->pin_count() == prts[0]->pin_count()\n",
+   "segundos_banco": 1.1,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 18.1,
+   "tokens": 934,
+   "tokens_prompt": 4813,
+   "lineas": 80,
+   "objetivo": "ventana3x3",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:27: error: val_s is not a valid l-value in sobel.u_ventana.\ngenerado.v:10:      : val_s is declared here as wire.\ngenerado.v:28: error: sof_s is not a valid l-value in sobel.u_ventana.\ngenerado.v:11:      : sof_s is declared here as wire.\ngenerado.v:29: error: dentro is not a valid l-value in sobel.u_ventana.\ngenerado.v:12:      : dentro is declared here as wire.\ngenerado.v:30: error: ventana[(('sd9)*(BPP))-('sd1):'sd0] is not a valid l-value in sobel.u_ventana.\ngenerado.v:13:      : ventana[(('sd9)*(BPP))-('sd1):'sd0] is declared here as wire.\ngenerado.v:39: error: Array cannot be indexed by a range.\ngenerado.v:42: error: sof_s_int is not a valid l-value in sobel.u_ventana.\ngenerado.v:20:      : sof_s_int is declared here as wire.\ngenerado.v:43: error: val_s_int is not a valid l-value in sobel.u_ventana.\ngenerado.v:19:      : val_s_int is declared here as wire.\ngenerado.v:48: error: val_s_int is not a valid l-value in sobel.u_ventana.\ngenerado.v:19:      : val_s_int is declared here as wire.\ngenerado.v:49: error: sof_s_int is not a valid l-value in sobel.u_ventana.\ngenerado.v:20:      : sof_s_int is declared here as wire.\ngenerado.v:56: error: dentro_int is not a valid l-value in sobel.u_ventana.\ngenerado.v:21:      : dentro_int is declared here as wire.\ngenerado.v:60: error: dentro_int is not a valid l-value in sobel.u_ventana.\ngenerado.v:21:      : dentro_int is declared here as wire.\ngenerado.v:71: error: ventana[(('sd9)*(BPP))-('sd1):'sd0] is not a valid l-value in sobel.u_ventana.\ngenerado.v:13:      : ventana[(('sd9)*(BPP))-('sd1):'sd0] is declared here as wire.\ngenerado.v:75: error: ventana[i] is not a valid l-value in sobel.u_ventana.$ivl_for_loop3.\ngenerado.v:13:      : ventana[i] is declared here as wire.\nsobel.v:20: assert: elaborate.cc:1474: failed assertion rval_net->pin_count() == prts[0]->pin_count()\n",
+   "segundos_banco": 1.1,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 21.5,
+   "tokens": 1073,
+   "tokens_prompt": 6394,
+   "lineas": 95,
+   "objetivo": "ventana3x3",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:27: error: val_s is not a valid l-value in sobel.u_ventana.\ngenerado.v:10:      : val_s is declared here as wire.\ngenerado.v:28: error: sof_s is not a valid l-value in sobel.u_ventana.\ngenerado.v:11:      : sof_s is declared here as wire.\ngenerado.v:29: error: dentro is not a valid l-value in sobel.u_ventana.\ngenerado.v:12:      : dentro is declared here as wire.\ngenerado.v:30: error: ventana[(('sd9)*(BPP))-('sd1):'sd0] is not a valid l-value in sobel.u_ventana.\ngenerado.v:13:      : ventana[(('sd9)*(BPP))-('sd1):'sd0] is declared here as wire.\ngenerado.v:39: error: Array cannot be indexed by a range.\ngenerado.v:42: error: sof_s_int is not a valid l-value in sobel.u_ventana.\ngenerado.v:20:      : sof_s_int is declared here as wire.\ngenerado.v:43: error: val_s_int is not a valid l-value in sobel.u_ventana.\ngenerado.v:19:      : val_s_int is declared here as wire.\ngenerado.v:48: error: val_s_int is not a valid l-value in sobel.u_ventana.\ngenerado.v:19:      : val_s_int is declared here as wire.\ngenerado.v:49: error: sof_s_int is not a valid l-value in sobel.u_ventana.\ngenerado.v:20:      : sof_s_int is declared here as wire.\ngenerado.v:56: error: dentro_int is not a valid l-value in sobel.u_ventana.\ngenerado.v:21:      : dentro_int is declared here as wire.\ngenerado.v:60: error: dentro_int is not a valid l-value in sobel.u_ventana.\ngenerado.v:21:      : dentro_int is declared here as wire.\ngenerado.v:71: error: ventana[(('sd9)*(BPP))-('sd1):'sd0] is not a valid l-value in sobel.u_ventana.\ngenerado.v:13:      : ventana[(('sd9)*(BPP))-('sd1):'sd0] is declared here as wire.\ngenerado.v:75: error: ventana[i] is not a valid l-value in sobel.u_ventana.$ivl_for_loop3.\ngenerado.v:13:      : ventana[i] is declared here as wire.\nsobel.v:20: assert: elaborate.cc:1474: failed assertion rval_net->pin_count() == prts[0]->pin_count()\n",
+   "segundos_banco": 1.1,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

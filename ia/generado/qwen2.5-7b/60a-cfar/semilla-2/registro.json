@@ -1,0 +1,77 @@
+{
+ "id": "54a-cfar",
+ "capitulo": 54,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_cfar.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 11.6,
+   "tokens": 554,
+   "tokens_prompt": 3193,
+   "lineas": 58,
+   "objetivo": "cfar",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:35: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:49: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:18: error: No function named `log2' found in this context (cfar).\ngenerado.v:18: error: Dimensions must be constant.\ngenerado.v:18       : This MSB expression violates the rule: (log2(N))-('sd1)\ngenerado.v:30: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:50: error: A reference to a wire or reg (`c') is not allowed in a constant expression.\n4 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 12.0,
+   "tokens": 639,
+   "tokens_prompt": 3956,
+   "lineas": 58,
+   "objetivo": "cfar",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:35: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:48: syntax error\ngenerado.v:49: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:48: error: Incomprehensible for loop.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 13.8,
+   "tokens": 724,
+   "tokens_prompt": 4705,
+   "lineas": 58,
+   "objetivo": "cfar",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:35: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:48: syntax error\ngenerado.v:49: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:48: error: Incomprehensible for loop.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 14.6,
+   "tokens": 744,
+   "tokens_prompt": 5539,
+   "lineas": 58,
+   "objetivo": "cfar",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:35: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:48: syntax error\ngenerado.v:49: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:48: error: Incomprehensible for loop.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

@@ -1,0 +1,56 @@
+module fm_discriminador #(parameter W=16, F=8, ALFA=5240)
+    (
+        input  wire clk,
+        input  wire rst_n,
+        input  wire [W-1:0] x_sal,
+        output reg signed [F-1:0] audio,
+        output reg signed [W-1:0] frec
+    );
+    
+    // Cordic Vector
+    cordic_vector #(W, F, 4) UUT (
+        .clk(clk),
+        .rst(rst_n),
+        .x(x_sal),
+        .z(z),
+        .val_ent(val_ent),
+        .x_ent(x_ent),
+        .y_ent(y_ent)
+    );
+
+    // Registros y señales de salida
+    reg signed [W-1:0] z_anterior;
+    reg signed [F-1:0] acc;
+    reg valid = 0;
+
+    reg signed [W-1:0] d;
+
+    always @(posedge clk) begin
+        if (!rst_n) begin
+            z_anterior <= 0;
+            acc <= 0;
+            valid <= 0;
+            val_ent <= 0;
+            x_ent <= 0;
+            y_ent <= 0;
+        end else begin
+            // Actualizar el valor de salida en cada ciclo
+            case (valid)
+                1'b0: begin
+                    d = z - z_anterior; // W bits
+                    acc <= (((d<<F) - acc)*ALFA + 2^15) >>> 16;
+                    valid <= 1'b1;
+                end
+                default: begin
+                    audio <= (acc + 2^(F-1)) >>> F;
+                    frec <= d;
+                    // modulo <= x_sal; // No es necesario, ya que se utiliza z_anterior en la siguiente iteración
+                    z_anterior <= z;
+                    acc <= 0;
+                    valid <= 1'b0;
+                end
+            endcase
+        end
+    end
+
+endmodule // fm_discriminador

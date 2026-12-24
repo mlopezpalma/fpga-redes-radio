@@ -1,0 +1,8 @@
+[
+ {
+  "capitulo": 52,
+  "id": "52a-sistolico",
+  "prompt": "Escribe en Verilog-2005 sintetizable el módulo sistolico #(N=4, W=8, ACC=24) con los puertos de hdl/52a-sistolico/rtl/sistolico.v: array sistólico N×N estacionario en salidas para C = A·B; cada ciclo entra la columna k de A (a_col, A[i][k] en los bits W·i) y la fila k de B (b_fila, B[k][j] en los bits W·j), con banderas ent_val, ent_pri (k = 0) y ent_ult (k = K−1); sesgo de i ciclos en la fila i y de j en la columna j; registros de entrada y de producto en cada PE; enteros con signo; acumulador de ACC bits que se carga con ent_pri; resultado en un registro aparte para encadenar productos; c con C[i][j] en los bits ACC·(N·i+j); reset síncrono rst que solo borra las banderas; sal_val cuando el PE (N−1, N−1) termina, K + 2N ciclos tras presentar k = 0. Debe pasar tb/test_sistolico.py, que compara bit a bit con modelo.py y cuenta los ciclos (adjuntos, con tb/comun.py).",
+  "banco": "hdl/52a-sistolico"
+ }
+]

@@ -1,0 +1,59 @@
+A continuación se muestra la traducción del diseño `arbitro` de VHDL-2008 a Verilog-2005 sintetizable:
+
+```verilog
+module arbitro (
+  input clk,
+  input rst,                  // síncrono, activo alto
+  input [N-1:0] req,
+  output reg [N-1:0] gnt
+);
+
+parameter N = 4; // valor por defecto
+
+reg [N-1:0] ptr;  // quién tiene la prioridad
+reg [N-1:0] idx;
+reg [2*N-2:0] j;
+reg hay;
+
+initial begin
+  $readmemh("arbitro.hex", req);
+end
+
+always @(posedge clk)
+begin
+  if (rst == 1) begin
+    ptr <= 0;
+  end else begin
+    // busca desde ptr+N-1 hasta ptr: la última asignación (k = 0) manda
+    idx <= 0;
+    hay <= 0;
+    for (int k = N-1; k >= 0; k--) begin
+      j[N-1+k] <= ptr + k;
+      if (j[N-1+k] >= N) begin
+        j[N-1+k] <= j[N-1+k] - N; // módulo N sin divisor
+      end
+      if (req[j[N-1+k]] == 1'b1) begin
+        idx <= j[N-1+k];
+        hay <= 1;
+      end
+    end
+    gnt <= 0;
+    if (hay == 1) begin
+      gnt[idx] <= 1;
+      ptr <= 0 when (idx == N-1) else idx + 1;
+    end
+  end
+end
+
+endmodule
+```
+
+En este código, se definen los mismos puertos y parámetros que en el diseño VHDL-2008. El módulo `arbitro` utiliza un proceso síncrono para implementar la lógica del arbitro de turno rotatorio.
+
+El proceso utiliza una variable `idx` para almacenar la posición actual de la prioridad, y una variable `hay` para indicar si se ha encontrado una petición activa. El proceso busca desde `ptr+N-1` hasta `ptr`, evaluando las peticiones en cada iteración. Si se encuentra una petición activa, se asigna la posición correspondiente a `idx` y se actualiza el valor de `hay`.
+
+Finalmente, si no se ha encontrado una petición activa o se ha producido un reset, se establece el valor de `gnt` en 0. Si se ha encontrado una petición activa, se establece el valor correspondiente a `gnt[idx]` en 1 y se actualiza el valor de `ptr`.
+
+El fichero `.hex` debe contener las peticiones en orden ascendente, con cada petición representada por un byte de 8 bits. El archivo debe tener el nombre "arbitro.hex" y estar ubicado en la misma carpeta que el código Verilog.
+
+Es importante mencionar que este código asume que el fichero `.hex` contiene las peticiones en orden ascendente, con cada petición representada por un byte de 8 bits. Si esto no es el caso, se deben realizar ajustes adecuados para leer correctamente las peticiones del fichero.

@@ -1,0 +1,32 @@
+{
+ "intento": 4,
+ "segundos_generacion": 17.7,
+ "tokens": 884,
+ "tokens_prompt": 6592,
+ "lineas": 79,
+ "objetivo": "histograma",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_histograma/icarus": {
+   "pasan": 0,
+   "fallan": 6,
+   "segundos": 2.5
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 1025,
+  "senales": [
+   "listo"
+  ],
+  "lsb1": 1.0,
+  "prueba": "test_histograma"
+ },
+ "errores_sim": " test_histograma.satura (4/6)\nWARNING  cocotb.regression                  test_histograma.satura failed\n                                                          File \"test_histograma.py\", line 82, in satura\n                                                        AssertionError: 3 ciclos distintos del modelo\n                                                        assert 3 == 0\nINFO     cocotb.regression                  running test_histograma.aleatoria (5/6)\nWARNING  cocotb.regression                  test_histograma.aleatoria failed\n                                                          File \"test_histograma.py\", line 105, in aleatoria\n                                                        AssertionError: 6398 ciclos distintos del modelo\n                                                        assert 6398 == 0\nINFO     cocotb.regression                  running test_histograma.traza_choque (6/6)\n                                                            Traza del diagrama de tiempos: tres muestras iguales seguidas, otra distinta y la consulta.\nWARNING  cocotb.regression                  test_histograma.traza_choque failed\n                                                          File \"test_histograma.py\", line 115, in traza_choque\nINFO     cocotb.regression                  ****************************************************************************************************\n                                                        ** test_histograma.borra_al_arrancar            FAIL       20536.00           0.33      61912.54  **\n                                                        ** test_histograma.muestra_constante            FAIL       13736.00           0.22      63406.32  **\n                                                        ** test_histograma.lectura_y_muestra_a_la_vez   FAIL       10386.00           0.16      63495.98  **\n                                                        ** test_histograma.satura                       FAIL       10276.00           0.16      63419.67  **\n                                                        ** test_histograma.aleatoria                    FAIL       70516.00           1.17      60258.46  **\n                                                        ** test_histograma.traza_choque                 FAIL       10276.00           0.16      63497.62  **\n                                                        ****************************************************************************************************",
+ "segundos_banco": 18.5,
+ "tipo_fallo": "otro"
+}

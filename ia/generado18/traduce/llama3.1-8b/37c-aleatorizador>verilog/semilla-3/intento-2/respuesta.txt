@@ -1,0 +1,56 @@
+El problema es que estás intentando asignar valores a variables `wire`, que no pueden ser modificadas directamente. En su lugar, puedes crear señales de tipo `reg` para almacenar los resultados temporales.
+
+Aquí tienes el código corregido:
+
+```verilog
+module aleatorizador (
+    input clk,
+    input rst,
+    input carga,
+    input [6:0] semilla,
+    input autosinc,
+    input deshacer,
+    input x_val,
+    input x,
+    output y,
+    output reg y_val
+);
+reg [6:0] r;
+wire t, sal;
+
+reg entra; // Declarar como reg
+
+always @(posedge clk)
+begin
+    if (rst == 1'b1) begin
+        r <= 7'b1111111;
+        y_val <= 1'b0;
+        entra <= 1'b0; // Inicializar la señal de entrada
+    end else begin
+        t = r[3] ^ r[6];
+        sal = x ^ t;
+        if (~autosinc) begin
+            entra <= t;
+        end else if (deshacer == 1'b1) begin
+            entra <= x;
+        end else begin
+            entra <= sal;
+        end
+        if (carga == 1'b1) begin
+            r <= semilla;
+        end else if (x_val == 1'b1) begin
+            r[5:0] <= r[6:1];
+            r[6] <= t; // Asignar a la entrada en lugar de sal
+        end
+        y_val <= x_val & ~carga;
+    end
+    y <= sal;
+end
+
+initial begin
+    $readmemh("aleatorizador.hex", r);
+end
+endmodule
+```
+
+En este código, he declarado `entra` como una señal de tipo `reg`, lo que permite asignarle valores en la lógica del bloque `always`. También he cambiado la línea donde se asigne el valor de `t` a `r[6]` para evitar conflicto con la variable `sal`.

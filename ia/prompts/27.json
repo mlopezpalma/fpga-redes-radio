@@ -1,0 +1,8 @@
+[
+ {
+  "capitulo": 27,
+  "id": "27a-biquad",
+  "banco": "hdl/27a-biquad",
+  "prompt": "Escribe en Verilog-2005 sintetizable el módulo biquad #(W=16, C=18) con los puertos de hdl/27a-biquad/rtl/biquad.v: forma directa I, y = b0x + b1x1 + b2x2 - a1y1 - a2y2, x e y Q1.(W-1), coeficientes Q2.(C-2); suma exacta en W+C+3 bits y un solo redondeo de C-2 bits: modo 0 al más cercano (empates arriba), 1 truncando hacia cero; re 1 suma 2e[n-1]-e[n-2] con e = acc - s·2^(C-2) antes de saturar; sat 1 satura y 0 da la vuelta; desb si no cabe; parte no recursiva registrada fuera del lazo; latencia 3; rst borra estados y validez. Debe pasar tb/test_biquad.py (adjunto)."
+ }
+]

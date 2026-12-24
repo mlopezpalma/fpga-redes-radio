@@ -1,0 +1,8 @@
+[
+ {
+  "capitulo": 7,
+  "id": "07a-suma-ventana",
+  "prompt": "Escribe en SystemVerilog sintetizable (el subconjunto que leen yosys con read_verilog -sv e Icarus 11 con -g2012) el módulo suma_ventana #(parameter int W = 12, N = 8, ARQ = 2) con los puertos clk, rst, ent_val, x (signed [W-1:0]), sal_val e y (signed [W+$clog2(N)-1:0]). Calcula y[n] = x[n] + x[n-1] + ... + x[n-N+1] sobre las muestras con ent_val alto, con un registro de desplazamiento de N muestras que solo avanza con ent_val y se pone a cero con rst (síncrono, activo alto). Con generate: ARQ = 0, cadena de N-1 sumadores; ARQ = 1, árbol binario sin registros; ARQ = 2, árbol con un registro detrás de cada nivel. El nivel l del árbol suma con W + l bits. Registro de salida siempre. Latencia de ent_val a sal_val: 2 ciclos, o 2 + $clog2(N) con ARQ = 2. Asignaciones no bloqueantes en todo lo secuencial, always_ff y nada de interfaces. Debe pasar tb/test_suma_ventana.py, que compara bit a bit con modelo.py (adjuntos), también con N que no es potencia de dos.",
+  "banco": "hdl/07a-suma-ventana"
+ }
+]

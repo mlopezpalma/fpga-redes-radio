@@ -1,0 +1,146 @@
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.10.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/simulator.cpython-310-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.10.19 interpreter at /home/manuel/.venvs/fpga/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797699007
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_udp.dirigida (1/5)
+                                                            Carga 0, 1, 2…; la trama se compara y se guarda para Wireshark.
+    32.00ns WARNING  cocotb.regression                  test_udp.dirigida failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/30a-udp/semilla-2/intento-2/hdl/30a-udp/tb/test_udp.py", line 116, in dirigida
+                                                            await escribe(dut, carga)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/30a-udp/semilla-2/intento-2/hdl/30a-udp/tb/test_udp.py", line 70, in escribe
+                                                            dut.dir.value = k
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 883, in value
+                                                            return self._set_value(value, _GPISetAction.DEPOSIT)
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 1143, in _set_value
+                                                            value_ = str(Logic(value))
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic.py", line 136, in __new__
+                                                            raise ValueError(
+                                                        ValueError: 2 is not convertible to Logic
+    32.00ns INFO     cocotb.regression                  running test_udp.seguidas (2/5)
+                                                            «envia» fijo a 1: tres tramas con la identificación 0, 1 y 2 y 12 bytes de hueco exactos.
+    72.00ns WARNING  cocotb.regression                  test_udp.seguidas failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/30a-udp/semilla-2/intento-2/hdl/30a-udp/tb/test_udp.py", line 137, in seguidas
+                                                            await escribe(dut, carga)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/30a-udp/semilla-2/intento-2/hdl/30a-udp/tb/test_udp.py", line 70, in escribe
+                                                            dut.dir.value = k
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 883, in value
+                                                            return self._set_value(value, _GPISetAction.DEPOSIT)
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 1143, in _set_value
+                                                            value_ = str(Logic(value))
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic.py", line 136, in __new__
+                                                            raise ValueError(
+                                                        ValueError: 2 is not convertible to Logic
+    72.00ns INFO     cocotb.regression                  running test_udp.ocupado_ignora (3/5)
+                                                            Un «envia» durante una trama no corta ni duplica nada.
+   112.00ns WARNING  cocotb.regression                  test_udp.ocupado_ignora failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/30a-udp/semilla-2/intento-2/hdl/30a-udp/tb/test_udp.py", line 153, in ocupado_ignora
+                                                            await escribe(dut, carga)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/30a-udp/semilla-2/intento-2/hdl/30a-udp/tb/test_udp.py", line 70, in escribe
+                                                            dut.dir.value = k
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 883, in value
+                                                            return self._set_value(value, _GPISetAction.DEPOSIT)
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 1143, in _set_value
+                                                            value_ = str(Logic(value))
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic.py", line 136, in __new__
+                                                            raise ValueError(
+                                                        ValueError: 2 is not convertible to Logic
+   112.00ns INFO     cocotb.regression                  running test_udp.aleatoria (4/5)
+                                                            Quince tramas con carga y esperas al azar (semilla 30).
+   152.00ns WARNING  cocotb.regression                  test_udp.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/30a-udp/semilla-2/intento-2/hdl/30a-udp/tb/test_udp.py", line 174, in aleatoria
+                                                            await escribe(dut, carga)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/30a-udp/semilla-2/intento-2/hdl/30a-udp/tb/test_udp.py", line 70, in escribe
+                                                            dut.dir.value = k
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 883, in value
+                                                            return self._set_value(value, _GPISetAction.DEPOSIT)
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 1143, in _set_value
+                                                            value_ = str(Logic(value))
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic.py", line 136, in __new__
+                                                            raise ValueError(
+                                                        ValueError: 2 is not convertible to Logic
+   152.00ns INFO     cocotb.regression                  running test_udp.traza (5/5)
+                                                            Traza de una trama entera para los diagramas de tiempos.
+   192.00ns WARNING  cocotb.regression                  test_udp.traza failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/30a-udp/semilla-2/intento-2/hdl/30a-udp/tb/test_udp.py", line 189, in traza
+                                                            await escribe(dut, bytes(range(M.LONG)))
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/30a-udp/semilla-2/intento-2/hdl/30a-udp/tb/test_udp.py", line 70, in escribe
+                                                            dut.dir.value = k
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 883, in value
+                                                            return self._set_value(value, _GPISetAction.DEPOSIT)
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 1143, in _set_value
+                                                            value_ = str(Logic(value))
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic.py", line 136, in __new__
+                                                            raise ValueError(
+                                                        ValueError: 2 is not convertible to Logic
+   192.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_udp.dirigida              FAIL          32.00           0.00      29698.24  **
+                                                        ** test_udp.seguidas              FAIL          40.00           0.00      63465.77  **
+                                                        ** test_udp.ocupado_ignora        FAIL          40.00           0.00      65757.14  **
+                                                        ** test_udp.aleatoria             FAIL          40.00           0.00      57830.13  **
+                                                        ** test_udp.traza                 FAIL          40.00           0.00      64978.32  **
+                                                        **************************************************************************************
+                                                        ** TESTS=5 PASS=0 FAIL=5 SKIP=0                192.00           0.01      28067.65  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia/llama3.1-8b/30a-udp/s2-k2/30a-udp/icarus-test_udp/puertos.vcd opened for output.
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.10.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/simulator.cpython-310-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.10.19 interpreter at /home/manuel/.venvs/fpga/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797699009
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_udp.aleatoria (1/2)
+                                                            Quince tramas con carga y esperas al azar (semilla 30).
+    32.00ns WARNING  cocotb.regression                  test_udp.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/30a-udp/semilla-2/intento-2/hdl/30a-udp/tb/test_udp.py", line 174, in aleatoria
+                                                            await escribe(dut, carga)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/30a-udp/semilla-2/intento-2/hdl/30a-udp/tb/test_udp.py", line 70, in escribe
+                                                            dut.dir.value = k
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 883, in value
+                                                            return self._set_value(value, _GPISetAction.DEPOSIT)
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 1143, in _set_value
+                                                            value_ = str(Logic(value))
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic.py", line 136, in __new__
+                                                            raise ValueError(
+                                                        ValueError: 2 is not convertible to Logic
+    32.00ns INFO     cocotb.regression                  running test_udp.dirigida (2/2)
+                                                            Carga 0, 1, 2…; la trama se compara y se guarda para Wireshark.
+    72.00ns WARNING  cocotb.regression                  test_udp.dirigida failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/30a-udp/semilla-2/intento-2/hdl/30a-udp/tb/test_udp.py", line 116, in dirigida
+                                                            await escribe(dut, carga)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/30a-udp/semilla-2/intento-2/hdl/30a-udp/tb/test_udp.py", line 70, in escribe
+                                                            dut.dir.value = k
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 883, in value
+                                                            return self._set_value(value, _GPISetAction.DEPOSIT)
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 1143, in _set_value
+                                                            value_ = str(Logic(value))
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic.py", line 136, in __new__
+                                                            raise ValueError(
+                                                        ValueError: 2 is not convertible to Logic
+    72.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_udp.aleatoria             FAIL          32.00           0.00      29510.90  **
+                                                        ** test_udp.dirigida              FAIL          40.00           0.00      65444.06  **
+                                                        **************************************************************************************
+                                                        ** TESTS=2 PASS=0 FAIL=2 SKIP=0                 72.00           0.00      21593.76  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia/llama3.1-8b/30a-udp/s2-k2/30a-udp/icarus-test_udp0/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_udp/icarus": {"pasan": 0, "fallan": 5, "segundos": 1.9}, "test_udp0/icarus": {"pasan": 0, "fallan": 2, "segundos": 1.9}}}
+:0: warning: parameter REG_RAM not found in udp_tx.

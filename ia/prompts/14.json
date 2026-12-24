@@ -1,0 +1,8 @@
+[
+ {
+  "capitulo": 14,
+  "id": "14a-avalon-mm",
+  "prompt": "Escribe en Verilog-2005 sintetizable el módulo divisor_avalon #(W=32) con los puertos de hdl/14a-avalon-mm/rtl/divisor_avalon.v: agente Avalon-MM de 32 bits con direcciones de palabra (3 bits); registros 0 ID=0x14A00100, 1 ESTADO (bit 0 ocupado, bit 1 división por cero), 2 DIVIDENDO y 3 DIVISOR de lectura y escritura con byteenable, 4 COCIENTE y 5 RESTO de solo lectura, 6 y 7 leen 0. Escribir DIVISOR lanza una división con restauración sin signo de un bit por ciclo (W ciclos); con divisor 0, cociente 2^W−1 y resto el dividendo. waitrequest combinacional: 1 si hay read o write a las direcciones 2 a 5 mientras divide. readdata registrado, latencia fija 1. rst síncrono activo a 1. Debe pasar tb/test_divisor.py, que compara waitrequest y readdata cada ciclo con modelo.py (adjuntos).",
+  "banco": "hdl/14a-avalon-mm"
+ }
+]

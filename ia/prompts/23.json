@@ -1,0 +1,14 @@
+[
+ {
+  "capitulo": 23,
+  "id": "23a-usb-linea",
+  "prompt": "Escribe en Verilog-2005 sintetizable el módulo usb_linea #(S=2) con los puertos de hdl/23a-usb-linea/rtl/usb_linea.v, reloj de 48 MHz. Emisor: un bit cada 4 ciclos; SYNC 0x80, bytes con el bit 0 primero, un 0 de relleno tras seis unos seguidos (también los del SYNC y antes del EOP), NRZI (un 0 cambia J/K), EOP = SE0, SE0, J y oe a 0. Toma un byte por pulso de tx_listo; con tx_crc16 en el primero añade el CRC16 de los bytes que siguen al PID (x^16+x^15+x^2+1, inicial 0xFFFF, invertido, bit 0 primero). Receptor: sincroniza D+ y D− con dos biestables, pone la fase a 1 en cada cambio y muestrea cuando fase = S, pero no en el ciclo del cambio; quita el relleno (siete unos = error), detecta SYNC y EOP, y da rx_fin con rx_crc16_ok y rx_crc5_ok por los residuos. Debe pasar tb/test_usb_linea.py contra modelo.py.",
+  "banco": "hdl/23a-usb-linea"
+ },
+ {
+  "capitulo": 23,
+  "id": "23b-can",
+  "prompt": "Escribe en Verilog-2005 sintetizable el módulo can_nodo #(BRP=2, TSEG1=6, TSEG2=3, SJW=2) con los puertos de hdl/23b-can/rtl/can_nodo.v. Temporización: tq de BRP ciclos, bit de 1+TSEG1+TSEG2 tq, muestra al final de TSEG1; sincronización dura con el flanco recesivo-dominante en reposo, resincronización con SJW (alarga PHASE_SEG1 si el flanco llega tarde, acorta PHASE_SEG2 si llega pronto, una vez por bit). Trama de datos estándar: SOF, 11 bits de identificador, RTR, IDE, r0, DLC, datos, CRC-15 (0x4599), relleno tras cinco bits iguales de SOF al CRC, delimitador, ACK, EOF de 7 y pausa de 3. Arbitraje: pierde quien envía 1 y lee 0 en el identificador o RTR, y reintenta. Tras un error espera 11 recesivos. Debe pasar tb/test_can.py (dos nodos con el bus como AND) contra modelo.py.",
+  "banco": "hdl/23b-can"
+ }
+]

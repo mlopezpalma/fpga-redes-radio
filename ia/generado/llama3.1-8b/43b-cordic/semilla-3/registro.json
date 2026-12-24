@@ -1,0 +1,80 @@
+{
+ "id": "38b-cordic",
+ "capitulo": 38,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_cordic.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 19.4,
+   "tokens": 991,
+   "tokens_prompt": 2799,
+   "lineas": 97,
+   "objetivo": "cordic",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:47: syntax error\ngenerado.v:48: Syntax in assignment statement l-value.\ngenerado.v:47: error: Incomprehensible case expression.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 19.8,
+   "tokens": 1060,
+   "tokens_prompt": 3873,
+   "lineas": 101,
+   "objetivo": "cordic",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:47: syntax error\ngenerado.v:48: Syntax in assignment statement l-value.\ngenerado.v:47: error: Incomprehensible case expression.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 20.4,
+   "tokens": 1064,
+   "tokens_prompt": 5016,
+   "lineas": 103,
+   "objetivo": "cordic",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:77: error: z_sal[(W)-('sd1):'sd0]Part select is double-driving unresolved wire.\ngenerado.v:79: error: x_sal[((W)+(('sd2)*(G)))-('sd1):W]Part select is double-driving unresolved wire.\ngenerado.v:80: error: y_sal[((W)+(('sd2)*(G)))-('sd1):W]Part select is double-driving unresolved wire.\n3 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 20.1,
+   "tokens": 1018,
+   "tokens_prompt": 6231,
+   "lineas": 99,
+   "objetivo": "cordic",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {},
+   "tiempo_agotado": true,
+   "pasa": false,
+   "errores_sim": "el simulador no termina",
+   "segundos_banco": 240.6,
+   "tipo_fallo": "latencia"
+  }
+ ],
+ "fin": true
+}

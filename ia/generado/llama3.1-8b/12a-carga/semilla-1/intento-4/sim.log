@@ -1,0 +1,117 @@
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.10.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/simulator.cpython-310-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.10.19 interpreter at /home/manuel/.venvs/fpga/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797688923
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_carga.hasta_parar (1/4)
+                                                            Desde el reset hasta CICLOS y 20 ciclos más: la firma se queda fija y fin sube a la vez.
+     0.00ns WARNING  gpi                                VPI: Not able to map type vpiNamedBegin(33) to object.
+     0.00ns WARNING  gpi                                Unable to create $ivl_for_loop0 via any registered implementation
+     0.00ns WARNING  gpi                                VPI: Not able to map type vpiNamedBegin(33) to object.
+     0.00ns WARNING  gpi                                Unable to create $ivl_for_loop1 via any registered implementation
+     0.00ns WARNING  gpi                                VPI: Not able to map type vpiNamedBegin(33) to object.
+     0.00ns WARNING  gpi                                Unable to create $ivl_for_loop2 via any registered implementation
+     0.00ns WARNING  gpi                                VPI: Not able to map type vpiNamedBegin(33) to object.
+     0.00ns WARNING  gpi                                Unable to create $ivl_for_loop3 via any registered implementation
+     0.00ns WARNING  cocotb.regression                  test_carga.hasta_parar failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/12a-carga/semilla-1/intento-4/hdl/12a-carga/tb/test_carga.py", line 20, in parametros
+                                                            int(dut.SALTO.value))
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: carga contains no child object named SALTO
+                                                        
+                                                        During handling of the above exception, another exception occurred:
+                                                        
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/12a-carga/semilla-1/intento-4/hdl/12a-carga/tb/test_carga.py", line 49, in hasta_parar
+                                                            ref, e = await arranca(dut)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/12a-carga/semilla-1/intento-4/hdl/12a-carga/tb/test_carga.py", line 40, in arranca
+                                                            ref = modelo.Carga(*parametros(dut))
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/12a-carga/semilla-1/intento-4/hdl/12a-carga/tb/test_carga.py", line 22, in parametros
+                                                            return 4, len(dut.firma), 0xB400, 300, 1
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: carga contains no child object named firma
+     0.00ns INFO     cocotb.regression                  running test_carga.reset_en_marcha (2/4)
+                                                            Un reset a mitad y otro tras parar: vuelve a la misma secuencia.
+     0.00ns WARNING  cocotb.regression                  test_carga.reset_en_marcha failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/12a-carga/semilla-1/intento-4/hdl/12a-carga/tb/test_carga.py", line 20, in parametros
+                                                            int(dut.SALTO.value))
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: carga contains no child object named SALTO
+                                                        
+                                                        During handling of the above exception, another exception occurred:
+                                                        
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/12a-carga/semilla-1/intento-4/hdl/12a-carga/tb/test_carga.py", line 59, in reset_en_marcha
+                                                            ref, e = await arranca(dut)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/12a-carga/semilla-1/intento-4/hdl/12a-carga/tb/test_carga.py", line 40, in arranca
+                                                            ref = modelo.Carga(*parametros(dut))
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/12a-carga/semilla-1/intento-4/hdl/12a-carga/tb/test_carga.py", line 22, in parametros
+                                                            return 4, len(dut.firma), 0xB400, 300, 1
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: carga contains no child object named firma
+     0.00ns INFO     cocotb.regression                  running test_carga.aleatoria (3/4)
+                                                            3000 ciclos con resets al azar (semilla 12): ráfagas de 1 a 400 ciclos entre resets de 1 a 3 ciclos.
+     0.00ns WARNING  cocotb.regression                  test_carga.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/12a-carga/semilla-1/intento-4/hdl/12a-carga/tb/test_carga.py", line 20, in parametros
+                                                            int(dut.SALTO.value))
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: carga contains no child object named SALTO
+                                                        
+                                                        During handling of the above exception, another exception occurred:
+                                                        
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/12a-carga/semilla-1/intento-4/hdl/12a-carga/tb/test_carga.py", line 67, in aleatoria
+                                                            ref, e = await arranca(dut)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/12a-carga/semilla-1/intento-4/hdl/12a-carga/tb/test_carga.py", line 40, in arranca
+                                                            ref = modelo.Carga(*parametros(dut))
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/12a-carga/semilla-1/intento-4/hdl/12a-carga/tb/test_carga.py", line 22, in parametros
+                                                            return 4, len(dut.firma), 0xB400, 300, 1
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: carga contains no child object named firma
+     0.00ns INFO     cocotb.regression                  running test_carga.traza_arranque (4/4)
+                                                            Traza para el diagrama de tiempos: el reset y los primeros ciclos de la unidad 0 y de la firma.
+     0.00ns WARNING  cocotb.regression                  test_carga.traza_arranque failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/12a-carga/semilla-1/intento-4/hdl/12a-carga/tb/test_carga.py", line 20, in parametros
+                                                            int(dut.SALTO.value))
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: carga contains no child object named SALTO
+                                                        
+                                                        During handling of the above exception, another exception occurred:
+                                                        
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/12a-carga/semilla-1/intento-4/hdl/12a-carga/tb/test_carga.py", line 85, in traza_arranque
+                                                            ref, e = await arranca(dut)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/12a-carga/semilla-1/intento-4/hdl/12a-carga/tb/test_carga.py", line 40, in arranca
+                                                            ref = modelo.Carga(*parametros(dut))
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/12a-carga/semilla-1/intento-4/hdl/12a-carga/tb/test_carga.py", line 22, in parametros
+                                                            return 4, len(dut.firma), 0xB400, 300, 1
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: carga contains no child object named firma
+     0.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_carga.hasta_parar         FAIL           0.00           0.00          0.00  **
+                                                        ** test_carga.reset_en_marcha     FAIL           0.00           0.00          0.00  **
+                                                        ** test_carga.aleatoria           FAIL           0.00           0.00          0.00  **
+                                                        ** test_carga.traza_arranque      FAIL           0.00           0.00          0.00  **
+                                                        **************************************************************************************
+                                                        ** TESTS=4 PASS=0 FAIL=4 SKIP=0                  0.00           0.01          0.42  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia/llama3.1-8b/12a-carga/s1-k4/12a-carga/icarus-test_carga/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_carga/icarus": {"pasan": 0, "fallan": 4, "segundos": 0.3}}}

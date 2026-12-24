@@ -1,0 +1,77 @@
+{
+ "id": "10a-ordenacion",
+ "capitulo": 10,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "amaranth",
+ "adjuntos": [
+  "tb/test_ordenacion.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 9.5,
+   "tokens": 480,
+   "tokens_prompt": 1789,
+   "lineas": 65,
+   "objetivo": "ordenacion",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado_amaranth.py:4: DeprecationWarning: the `amaranth.lib.coding` module will be removed without a replacement; copy the module into your project to continue using it\n  from amaranth.lib.coding import ParityTree\nTraceback (most recent call last):\n  File \"generado_amaranth.py\", line 4, in <module>\n    from amaranth.lib.coding import ParityTree\nImportError: cannot import name 'ParityTree' from 'amaranth.lib.coding' (coding.py)\n",
+   "segundos_banco": 0.2,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 10.6,
+   "tokens": 579,
+   "tokens_prompt": 2431,
+   "lineas": 84,
+   "objetivo": "ordenacion",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "Traceback (most recent call last):\n  File \"generado_amaranth.py\", line 4, in <module>\n    from amaranth import util\nImportError: cannot import name 'util' from 'amaranth' (__init__.py)\n",
+   "segundos_banco": 0.2,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 12.0,
+   "tokens": 636,
+   "tokens_prompt": 3109,
+   "lineas": 93,
+   "objetivo": "ordenacion",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "Traceback (most recent call last):\n  File \"generado_amaranth.py\", line 4, in <module>\n    from amaranth import util as am_util\nImportError: cannot import name 'util' from 'amaranth' (__init__.py)\n",
+   "segundos_banco": 0.2,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 10.4,
+   "tokens": 555,
+   "tokens_prompt": 3847,
+   "lineas": 75,
+   "objetivo": "ordenacion",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "Traceback (most recent call last):\n  File \"generado_amaranth.py\", line 4, in <module>\n    from amaranth import util as am_util  # Esto no es necesario, lo borro.\nImportError: cannot import name 'util' from 'amaranth' (__init__.py)\n",
+   "segundos_banco": 0.2,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

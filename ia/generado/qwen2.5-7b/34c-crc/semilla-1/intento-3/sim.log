@@ -1,0 +1,69 @@
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.10.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/simulator.cpython-310-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.10.19 interpreter at /home/manuel/.venvs/fpga/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797685448
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_crc.valor_de_control (1/4)
+                                                            «123456789» da 0xCBF43926 (el valor de control del CRC-32), y el residuo es el del modelo.
+     0.00ns WARNING  gpi                                VPI: Not able to map type vpiNamedBegin(33) to object.
+     0.00ns WARNING  gpi                                Unable to create $ivl_for_loop0 via any registered implementation
+     0.00ns WARNING  cocotb.regression                  test_crc.valor_de_control failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/29c-crc/semilla-1/intento-3/hdl/29c-crc/tb/test_crc.py", line 55, in valor_de_control
+                                                            await arranca(dut)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/29c-crc/semilla-1/intento-3/hdl/29c-crc/tb/test_crc.py", line 20, in arranca
+                                                            dut.inicio.value = 0
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: crc_paralelo contains no child object named inicio
+     0.00ns INFO     cocotb.regression                  running test_crc.matriz (2/4)
+                                                            La matriz de la teoría (A^8, B_8) da los mismos estados que el LFSR bit a bit.
+     0.00ns WARNING  cocotb.regression                  test_crc.matriz failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/29c-crc/semilla-1/intento-3/hdl/29c-crc/tb/test_crc.py", line 72, in matriz
+                                                            await arranca(dut)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/29c-crc/semilla-1/intento-3/hdl/29c-crc/tb/test_crc.py", line 20, in arranca
+                                                            dut.inicio.value = 0
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: crc_paralelo contains no child object named inicio
+     0.00ns INFO     cocotb.regression                  running test_crc.aleatoria (3/4)
+                                                            60 mensajes de 1 a 300 bytes al azar (semilla 29), con un 25 % de ciclos sin dato;
+     0.00ns WARNING  cocotb.regression                  test_crc.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/29c-crc/semilla-1/intento-3/hdl/29c-crc/tb/test_crc.py", line 81, in aleatoria
+                                                            await arranca(dut)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/29c-crc/semilla-1/intento-3/hdl/29c-crc/tb/test_crc.py", line 20, in arranca
+                                                            dut.inicio.value = 0
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: crc_paralelo contains no child object named inicio
+     0.00ns INFO     cocotb.regression                  running test_crc.tramas_seguidas (4/4)
+                                                            Traza: dos mensajes seguidos sin hueco; inicio en la primera palabra de cada uno.
+     0.00ns WARNING  cocotb.regression                  test_crc.tramas_seguidas failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/29c-crc/semilla-1/intento-3/hdl/29c-crc/tb/test_crc.py", line 99, in tramas_seguidas
+                                                            await arranca(dut)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/29c-crc/semilla-1/intento-3/hdl/29c-crc/tb/test_crc.py", line 20, in arranca
+                                                            dut.inicio.value = 0
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: crc_paralelo contains no child object named inicio
+     0.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_crc.valor_de_control      FAIL           0.00           0.00          0.00  **
+                                                        ** test_crc.matriz                FAIL           0.00           0.02          0.00  **
+                                                        ** test_crc.aleatoria             FAIL           0.00           0.00          0.00  **
+                                                        ** test_crc.tramas_seguidas       FAIL           0.00           0.00          0.00  **
+                                                        **************************************************************************************
+                                                        ** TESTS=4 PASS=0 FAIL=4 SKIP=0                  0.00           0.03          0.10  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia/qwen2.5-7b/29c-crc/s1-k3/29c-crc/icarus-test_crc/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_crc/icarus": {"pasan": 0, "fallan": 4, "segundos": 0.3}}}
+/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/29c-crc/semilla-1/intento-3/hdl/29c-crc/rtl/generado.v:2: warning: extra digits given for sized hex constant.
+/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/29c-crc/semilla-1/intento-3/hdl/29c-crc/rtl/generado.v:2: warning: Numeric constant truncated to 9 bits.

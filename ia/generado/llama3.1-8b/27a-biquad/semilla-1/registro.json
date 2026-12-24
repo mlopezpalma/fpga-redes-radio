@@ -1,0 +1,95 @@
+{
+ "id": "22a-biquad",
+ "capitulo": 22,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_biquad.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 23.1,
+   "tokens": 1244,
+   "tokens_prompt": 2181,
+   "lineas": 132,
+   "objetivo": "biquad",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:40: error: desb is not a valid l-value in biquad.\ngenerado.v:11:      : desb is declared here as wire.\ngenerado.v:49: error: desb is not a valid l-value in biquad.\ngenerado.v:11:      : desb is declared here as wire.\ngenerado.v:53: warning: Part select [16:0] is selecting after the vector y[15:0].\ngenerado.v:53:        : Replacing the out of bound bits with 'bx.\ngenerado.v:60: warning: Part select [16:0] is selecting after the vector y[15:0].\ngenerado.v:60:        : Replacing the out of bound bits with 'bx.\ngenerado.v:87: warning: Part select [39:38] is selecting after the vector s[37:0].\ngenerado.v:87:        : Replacing the out of bound bits with 'bx.\ngenerado.v:88: warning: Part select [41:40] is selecting after the vector s[37:0].\ngenerado.v:88:        : Replacing the out of bound bits with 'bx.\ngenerado.v:88: warning: Part select [39:38] is selecting after the vector s[37:0].\ngenerado.v:88:        : Replacing the out of bound bits with 'bx.\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 23.7,
+   "tokens": 1275,
+   "tokens_prompt": 3778,
+   "lineas": 136,
+   "objetivo": "biquad",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:39: error: desb is not a valid l-value in biquad.\ngenerado.v:10:      : desb is declared here as wire.\ngenerado.v:51: warning: Part select [16:0] is selecting after the vector y[15:0].\ngenerado.v:51:        : Replacing the out of bound bits with 'bx.\ngenerado.v:58: warning: Part select [16:0] is selecting after the vector y[15:0].\ngenerado.v:58:        : Replacing the out of bound bits with 'bx.\ngenerado.v:85: warning: Part select [39:38] is selecting after the vector s[37:0].\ngenerado.v:85:        : Replacing the out of bound bits with 'bx.\ngenerado.v:86: warning: Part select [41:40] is selecting after the vector s[37:0].\ngenerado.v:86:        : Replacing the out of bound bits with 'bx.\ngenerado.v:86: warning: Part select [39:38] is selecting after the vector s[37:0].\ngenerado.v:86:        : Replacing the out of bound bits with 'bx.\ngenerado.v:89: error: desb is not a valid l-value in biquad.\ngenerado.v:10:      : desb is declared here as wire.\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 26.2,
+   "tokens": 1362,
+   "tokens_prompt": 5406,
+   "lineas": 138,
+   "objetivo": "biquad",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_biquad/icarus": {
+     "pasan": 0,
+     "fallan": 6,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "desb",
+     "y"
+    ],
+    "tipo": "reset",
+    "prueba": "test_biquad"
+   },
+   "errores_sim": "           test_biquad.ciclo_limite failed\n                                                          File \"test_biquad.py\", line 111, in ciclo_limite\n                                                        ValueError: Int value (-124592) out of range for assignment of 17-bit signal ('a1')\nINFO     cocotb.regression                  running test_biquad.aleatoria (5/6)\nWARNING  cocotb.regression                  test_biquad.aleatoria failed\n                                                          File \"test_biquad.py\", line 59, in recoge\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: biquad contains no child object named val_sal\nINFO     cocotb.regression                  running test_biquad.arranque (6/6)\n                                                            Traza para el diagrama de tiempos: reset, latencia de 3 ciclos y respuesta al impulso.\nWARNING  cocotb.regression                  test_biquad.arranque failed\n                                                          File \"test_biquad.py\", line 139, in arranque\n                                                        ValueError: Int value (-97361) out of range for assignment of 17-bit signal ('a1')\nINFO     cocotb.regression                  ******************************************************************************************\n                                                        ** test_biquad.impulso_ecualizador    FAIL           0.00           0.00          0.00  **\n                                                        ** test_biquad.realimentacion_error   FAIL           0.00           0.00          0.00  **\n                                                        ** test_biquad.saturacion             FAIL           0.00           0.00          0.00  **\n                                                        ** test_biquad.ciclo_limite           FAIL           0.00           0.00          0.00  **\n                                                        ** test_biquad.aleatoria              FAIL          30.00           0.00      33225.09  **\n                                                        ** test_biquad.arranque               FAIL           0.00           0.00          0.00  **\n                                                        ******************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "reset"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 27.8,
+   "tokens": 1389,
+   "tokens_prompt": 7249,
+   "lineas": 141,
+   "objetivo": "biquad",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:39: error: desb is not a valid l-value in biquad.\ngenerado.v:10:      : desb is declared here as wire.\ngenerado.v:51: warning: Part select [16:0] is selecting after the vector y[15:0].\ngenerado.v:51:        : Replacing the out of bound bits with 'bx.\ngenerado.v:58: warning: Part select [16:0] is selecting after the vector y[15:0].\ngenerado.v:58:        : Replacing the out of bound bits with 'bx.\ngenerado.v:85: warning: Part select [39:38] is selecting after the vector s[37:0].\ngenerado.v:85:        : Replacing the out of bound bits with 'bx.\ngenerado.v:86: warning: Part select [41:40] is selecting after the vector s[37:0].\ngenerado.v:86:        : Replacing the out of bound bits with 'bx.\ngenerado.v:86: warning: Part select [39:38] is selecting after the vector s[37:0].\ngenerado.v:86:        : Replacing the out of bound bits with 'bx.\ngenerado.v:90: error: desb is not a valid l-value in biquad.\ngenerado.v:10:      : desb is declared here as wire.\ngenerado.v:93: error: desb is not a valid l-value in biquad.\ngenerado.v:10:      : desb is declared here as wire.\n3 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

@@ -1,0 +1,53 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2024.2 (lin64) Build 5239630 Fri Nov 08 22:34:34 MST 2024
+| Date         : Sat Dec 19 09:58:44 2026
+| Host         : manuel-All-Series running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_synchronizer_mtbf -file mtbf.txt
+| Design       : sincronizador
+| Device       : xck26-sfvc784-2LV-c
+| Design State : Fully Placed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Mean Time Between Failures (MTBF) due to metastability
+
+Table of Contents
+-----------------
+1. Design summary
+2. Default Synchronizer Chain Summary
+3. Default Hard FIFO Summary
+
+1. Design summary
+-----------------
+
++----------------+-----------------+----------------+
+| Structure Type | Total in Design | MTBF           |
++----------------+-----------------+----------------+
+| Synchronizers  | 4               | 1.03e+33 years |
+| FIFOs          | 0               |  ---           |
+| Overall        | 4               |  ---           |
++----------------+-----------------+----------------+
+
+
+2. Default Synchronizer Chain Summary
+-------------------------------------
+
++----------+----------------+------------------------+-----------------------+-------------------------+----------------+------------------+---------------+--------------+
+| CDC Path |    MTBF        | Data Toggle Rate(Mtrs) | Data Sample Rate(Mhz) | Total Settling Time(ns) | Sending Domain | Receiving Domain | Number Stages | CDC Net Name |
++----------+----------------+------------------------+-----------------------+-------------------------+----------------+------------------+---------------+--------------+
+| 1        | 1.53e+46 years | 75                     | 250                   | 6.88                    | clk            | clk_b            | 2             | conm_a       |
+| 2        | UNDEFINED      | 18.8                   | 250                   | INFINITE                | clk            | clk_b            | 2             | nivel_r      |
+| 3        | 1.33e+46 years | 8.11                   | 250                   | 6.74                    | clk            | clk_b            | 2             | pet_a        |
+| 4        | 1.03e+33 years | 6.76                   | 300                   | 5.15                    | clk_b          | clk              | 2             | pet_ant      |
++----------+----------------+------------------------+-----------------------+-------------------------+----------------+------------------+---------------+--------------+
+* Summary: Overall Synchronizer MTBF:1.03e+33 years
+
+
+3. Default Hard FIFO Summary
+----------------------------
+
+Glossary:
+
+   MTBF: Mean Time Between Failures
+   CDC: Clock Domain Crossing
+   Synchronizer Chain: A chain of registers connected as a shift register that captures a logic value from a different clock domain

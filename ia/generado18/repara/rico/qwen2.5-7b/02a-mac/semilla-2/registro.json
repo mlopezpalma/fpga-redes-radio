@@ -1,0 +1,100 @@
+{
+ "id": "02a-mac",
+ "modelo": "qwen2.5-7b",
+ "semilla": 2,
+ "condicion": "rico",
+ "parte_de": 1,
+ "intentos": [
+  {
+   "intento": 0,
+   "compila": true,
+   "segundos_generacion": 0,
+   "sintetizable": true,
+   "pasa": false,
+   "pruebas": [
+    0,
+    6
+   ],
+   "vcd": {
+    "diverge": true,
+    "ciclo": 4,
+    "senales": [
+     "acc",
+     "val"
+    ],
+    "tipo": "latencia",
+    "desfase": -1,
+    "prueba": "test_mac"
+   },
+   "mensaje_extra": "Primera discrepancia con el modelo de referencia: prueba `test_mac`, flanco 4 desde el arranque.\n  salida acc: esperado 0, obtenido 196602\n  salida val: esperado 0, obtenido 1\nFlancos 0 a 4:\n  entrada rst: [1, 1, 0, 0, 0]\n  entrada en: [0, 0, 1, 1, 1]\n  entrada clr: [0, 0, 1, 0, 0]\n  entrada a: [0, 0, 3, -7, 1200]\n  entrada b: [0, 0, -2, 9, 300]\n  salida acc: esperada [0, 0, 0, 0, 0], obtenida [0, 0, 0, 0, 196602]\n  salida val: esperada [0, 0, 0, 0, 0], obtenida [0, 0, 0, 0, 1]\nLo que parece: la salida obtenida es la esperada desplazada -1 ciclo(s): sobra o falta un registro."
+  },
+  {
+   "intento": 1,
+   "compila": true,
+   "segundos_generacion": 9.9,
+   "sintetizable": true,
+   "pasa": false,
+   "pruebas": [
+    0,
+    6
+   ],
+   "vcd": {
+    "diverge": true,
+    "ciclo": 4,
+    "senales": [
+     "acc",
+     "val"
+    ],
+    "tipo": "latencia",
+    "desfase": -1,
+    "prueba": "test_mac"
+   },
+   "mensaje_extra": "Primera discrepancia con el modelo de referencia: prueba `test_mac`, flanco 4 desde el arranque.\n  salida acc: esperado 0, obtenido 196602\n  salida val: esperado 0, obtenido 1\nFlancos 0 a 4:\n  entrada rst: [1, 1, 0, 0, 0]\n  entrada en: [0, 0, 1, 1, 1]\n  entrada clr: [0, 0, 1, 0, 0]\n  entrada a: [0, 0, 3, -7, 1200]\n  entrada b: [0, 0, -2, 9, 300]\n  salida acc: esperada [0, 0, 0, 0, 0], obtenida [0, 0, 0, 0, 196602]\n  salida val: esperada [0, 0, 0, 0, 0], obtenida [0, 0, 0, 0, 1]\nLo que parece: la salida obtenida es la esperada desplazada -1 ciclo(s): sobra o falta un registro."
+  },
+  {
+   "intento": 2,
+   "compila": true,
+   "segundos_generacion": 10.7,
+   "sintetizable": true,
+   "pasa": false,
+   "pruebas": [
+    0,
+    6
+   ],
+   "vcd": {
+    "diverge": true,
+    "ciclo": 4,
+    "senales": [
+     "acc",
+     "val"
+    ],
+    "tipo": "latencia",
+    "desfase": -1,
+    "prueba": "test_mac"
+   },
+   "mensaje_extra": "Primera discrepancia con el modelo de referencia: prueba `test_mac`, flanco 4 desde el arranque.\n  salida acc: esperado 0, obtenido 196602\n  salida val: esperado 0, obtenido 1\nFlancos 0 a 4:\n  entrada rst: [1, 1, 0, 0, 0]\n  entrada en: [0, 0, 1, 1, 1]\n  entrada clr: [0, 0, 1, 0, 0]\n  entrada a: [0, 0, 3, -7, 1200]\n  entrada b: [0, 0, -2, 9, 300]\n  salida acc: esperada [0, 0, 0, 0, 0], obtenida [0, 0, 0, 0, 196602]\n  salida val: esperada [0, 0, 0, 0, 0], obtenida [0, 0, 0, 0, 1]\nLo que parece: la salida obtenida es la esperada desplazada -1 ciclo(s): sobra o falta un registro."
+  },
+  {
+   "intento": 3,
+   "compila": true,
+   "segundos_generacion": 16.3,
+   "sintetizable": true,
+   "pasa": false,
+   "pruebas": [
+    0,
+    6
+   ],
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "val"
+    ],
+    "tipo": "reset",
+    "prueba": "test_mac"
+   },
+   "mensaje_extra": "Primera discrepancia con el modelo de referencia: prueba `test_mac`, flanco 0 desde el arranque.\n  salida val: esperado 0, obtenido X\nFlancos 0 a 0:\n  entrada rst: [1]\n  entrada en: [0]\n  entrada clr: [0]\n  entrada a: [0]\n  entrada b: [0]\n  salida acc: esperada [0], obtenida [0]\n  salida val: esperada [0], obtenida ['X']\nLo que parece: la salida no está definida (X): falta un reset o un valor en el reset síncrono."
+  }
+ ],
+ "fin": true
+}

@@ -1,0 +1,55 @@
+Vamos a corregir la implementación del módulo `crc_paralelo` para asegurar que se ajuste correctamente al diseño solicitado y pase los tests proporcionados por `test_crc.py`. Además, añadiremos el manejo del reset síncrono y las condiciones de fin del ciclo.
+
+```verilog
+module crc_paralelo #(parameter W = 8,
+                      parameter POLY = 9'h04C11DB7,
+                      parameter INIT = 8'b0000_0000,
+                      parameter XOROUT = 8'b0000_0000,
+                      parameter REFLEJADO = 1,
+                      parameter D = 8)
+                     (input wire clk, reset,
+                      input wire [7:0] data_in,
+                      output reg [7:0] crc_out,
+                      output reg residuo_ok);
+   localparam LFSR_WIDTH = W;
+   reg [LFSR_WIDTH-1:0] lfsr_reg;
+
+   always @(posedge clk or posedge reset) begin
+      if (reset) begin
+         lfsr_reg <= INIT;
+         crc_out <= INIT ^ XOROUT; // Inicializar el CRC con INIT ^ XOROUT en el mismo ciclo del reset
+      end else begin
+         for (integer i = 0; i < D; i = i + 1) begin
+            bit [LFSR_WIDTH-1:0] new_lfsr;
+            if (REFLEJADO)
+               new_lfsr = {lfsr_reg[6:0], lfsr_reg[LFSR_WIDTH-1]};
+            else
+               new_lfsr = {lfsr_reg[LFSR_WIDTH-2:0], 1'b0};
+            
+            // Aplicar el polinomio XOR con el dato de entrada
+            if (REFLEJADO)
+               new_lfsr ^= POLY ^ data_in;
+            else
+               new_lfsr ^= POLY ^ {data_in, lfsr_reg[LFSR_WIDTH-2:1]};
+            
+            lfsr_reg <= new_lfsr;
+         end
+         crc_out <= lfsr_reg ^ XOROUT; // Calcular el CRC final
+      end
+   end
+
+   always @(posedge clk) begin
+      if (lfsr_reg == 8'hF4) // RESIDUO para CRC-32
+         residuo_ok <= 1'b1;
+      else
+         residuo_ok <= 1'b0;
+   end
+endmodule
+```
+
+Este código corrige los siguientes puntos:
+1. Inicializa `crc_out` con el valor de `INIT ^ XOROUT` en el mismo ciclo del reset.
+2. Corrige la lógica para el reflejo y no reflejo del LFSR.
+3. Asegura que el CRC final se calcule correctamente al finalizar los ciclos de D.
+
+Este código debería pasar los tests proporcionados por `test_crc.py`.

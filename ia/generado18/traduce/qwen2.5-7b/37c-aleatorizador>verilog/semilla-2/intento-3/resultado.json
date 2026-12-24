@@ -1,0 +1,32 @@
+{
+ "intento": 3,
+ "segundos_generacion": 8.5,
+ "tokens": 471,
+ "tokens_prompt": 2401,
+ "lineas": 45,
+ "objetivo": "aleatorizador",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_aleatorizador/icarus": {
+   "pasan": 0,
+   "fallan": 4,
+   "segundos": 0.2
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 1,
+  "senales": [
+   "y"
+  ],
+  "tipo": "reset",
+  "prueba": "test_aleatorizador"
+ },
+ "errores_sim": ".ida_y_vuelta failed\n                                                          File \"test_aleatorizador.py\", line 66, in ida_y_vuelta\n                                                            assert a == modelo.procesa(msg, 0x5D, auto, 0)\n                                                        AssertionError: assert [1, 1, 0, 1, 1, 0, ...] == [0, 0, 1, 0, 0, 1, ...]\n                                                         +  where [0, 0, 1, 0, 0, 1, ...] = <function procesa at 0x7597d2a516c0>([0, 1, 0, 0, 1, 0, ...], 93, 0, 0)\n                                                            Autosincronizado: un bit erróneo en el canal da tres errores al deshacer (peso del polinomio).\nWARNING  cocotb.regression                  test_aleatorizador.multiplica_errores failed\n                                                          File \"test_aleatorizador.py\", line 81, in multiplica_errores\n                                                            assert errores == [40, 44, 47], errores\n                                                        AssertionError: [1, 4, 5, 6, 9, 10, ...]\n                                                        assert [1, 4, 5, 6, 9, 10, ...] == [40, 44, 47]\nINFO     cocotb.regression                  running test_aleatorizador.aleatoria (4/4)\nWARNING  cocotb.regression                  test_aleatorizador.aleatoria failed\n                                                          File \"test_aleatorizador.py\", line 92, in aleatoria\n                                                            assert int(dut.y_val.value) == 0\n                                                        AssertionError: assert 1 == 0\n                                                         +  where 1 = int(Logic('1'))\n                                                        ** test_aleatorizador.norma_80211          FAIL        2561.00           0.01     170893.22  **\n                                                        ** test_aleatorizador.ida_y_vuelta         FAIL        3031.00           0.02     179414.16  **\n                                                        ** test_aleatorizador.multiplica_errores   FAIL        1031.00           0.01     174344.74  **\n                                                        ** test_aleatorizador.aleatoria            FAIL         150.00           0.00     162784.44  **\n                                                        ***********************************************************************************************",
+ "segundos_banco": 0.6,
+ "tipo_fallo": "reset"
+}

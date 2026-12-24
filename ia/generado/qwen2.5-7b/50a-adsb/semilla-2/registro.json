@@ -1,0 +1,77 @@
+{
+ "id": "45a-adsb",
+ "capitulo": 45,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_adsb.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 25.1,
+   "tokens": 1167,
+   "tokens_prompt": 5295,
+   "lineas": 94,
+   "objetivo": "adsb_rx",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:28: error: ventana Unable to assign to unresolved wires.\ngenerado.v:40: error: ventana Unable to assign to unresolved wires.\ngenerado.v:41: error: Unable to bind wire/reg/memory `PULSOS' in `adsb_rx'\ngenerado.v:42: error: Unable to bind wire/reg/memory `SILENCIO' in `adsb_rx'\ngenerado.v:55: error: No function named `crc_paralelo' found in this context (adsb_rx).\n5 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 23.0,
+   "tokens": 1149,
+   "tokens_prompt": 6631,
+   "lineas": 101,
+   "objetivo": "adsb_rx",
+   "compila": false,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/45a-adsb/semilla-2/intento-2/hdl/45a-adsb/rtl/generado.v:25: warning: Numeric constant truncated to 4 bits.\n/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/45a-adsb/semilla-2/intento-2/hdl/45a-adsb/rtl/generado.v:26: warning: Numeric constant truncated to 6 bits.",
+   "pasa": false,
+   "errores_sim": "generado.v:25: warning: extra digits given for sized binary constant.\ngenerado.v:25: warning: Numeric constant truncated to 4 bits.\ngenerado.v:26: warning: Numeric constant truncated to 6 bits.\ngenerado.v:30: error: ventana Unable to assign to unresolved wires.\ngenerado.v:41: error: ventana Unable to assign to unresolved wires.\ngenerado.v:56: error: No function named `crc_paralelo' found in this context (adsb_rx).\ngenerado.v:60: error: No function named `crc_paralelo' found in this context (adsb_rx).\n4 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 24.8,
+   "tokens": 1197,
+   "tokens_prompt": 7973,
+   "lineas": 101,
+   "objetivo": "adsb_rx",
+   "compila": false,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/45a-adsb/semilla-2/intento-3/hdl/45a-adsb/rtl/generado.v:25: warning: Numeric constant truncated to 4 bits.\n/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/45a-adsb/semilla-2/intento-3/hdl/45a-adsb/rtl/generado.v:26: warning: Numeric constant truncated to 6 bits.",
+   "pasa": false,
+   "errores_sim": "generado.v:25: warning: extra digits given for sized binary constant.\ngenerado.v:25: warning: Numeric constant truncated to 4 bits.\ngenerado.v:26: warning: Numeric constant truncated to 6 bits.\ngenerado.v:30: error: ventana Unable to assign to unresolved wires.\ngenerado.v:41: error: ventana Unable to assign to unresolved wires.\ngenerado.v:56: error: No function named `crc_paralelo' found in this context (adsb_rx).\ngenerado.v:60: error: No function named `crc_paralelo' found in this context (adsb_rx).\n4 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 28.7,
+   "tokens": 1336,
+   "tokens_prompt": 9363,
+   "lineas": 101,
+   "objetivo": "adsb_rx",
+   "compila": false,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/45a-adsb/semilla-2/intento-4/hdl/45a-adsb/rtl/generado.v:25: warning: Numeric constant truncated to 4 bits.\n/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/45a-adsb/semilla-2/intento-4/hdl/45a-adsb/rtl/generado.v:26: warning: Numeric constant truncated to 6 bits.",
+   "pasa": false,
+   "errores_sim": "generado.v:25: warning: extra digits given for sized binary constant.\ngenerado.v:25: warning: Numeric constant truncated to 4 bits.\ngenerado.v:26: warning: Numeric constant truncated to 6 bits.\ngenerado.v:30: error: ventana Unable to assign to unresolved wires.\ngenerado.v:41: error: ventana Unable to assign to unresolved wires.\ngenerado.v:56: error: No function named `crc_paralelo' found in this context (adsb_rx).\ngenerado.v:60: error: No function named `crc_paralelo' found in this context (adsb_rx).\n4 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

@@ -1,0 +1,8 @@
+[
+ {
+  "capitulo": 54,
+  "id": "54a-motor-red",
+  "prompt": "Escribe en Verilog-2005 sintetizable el módulo motor #(P=8, LP=3, WA=32, AA=8, AB=6, AD=3, AF=6, T=16, AM=20, NZ=16) con los puertos de hdl/54a-motor-red/rtl/motor.v. Una tabla de descriptores (4 palabras de 32 bits por capa, escrita por cfg) dice para cada capa la dirección de los pesos, N, M, las palabras de entrada y salida, los sesgos, S, si es la última y, en la palabra 3, cuántas palabras de pesos tiene, ceil(M/P)·N. Cada capa: ceil(M/P) pasadas de N ciclos; cada ciclo un byte de entrada sin signo por P pesos con signo de una FIFO de 2^AF palabras. Un buscador recorre la tabla y pide ráfagas de hasta T palabras (mem_pide/mem_acepta) solo si caben en la FIFO contando las pedidas. Sin peso, el ciclo es una burbuja. h = sat(a >>> S); la última capa da los logits y el argmax con > estricto. Debe pasar tb/test_motor.py contra modelo.py.",
+  "banco": "hdl/54a-motor-red"
+ }
+]

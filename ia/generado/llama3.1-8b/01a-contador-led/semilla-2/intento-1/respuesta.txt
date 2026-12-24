@@ -1,0 +1,43 @@
+Aquí te muestro el código en Verilog-2005 sintetizable que implementa la lógica del módulo `led_respira`:
+```verilog
+module led_respira #(parameter N = 25, parameter W = 8) (
+    input clk,
+    input rst,
+    output reg led_parpadeo,
+    output reg led_respira
+);
+
+reg [N-1:0] cuenta;
+reg [W-1:0] brillo;
+
+always @(posedge clk)
+begin
+    if (rst)
+        cuenta <= 'b0;
+    else
+        cuenta <= cuenta + 1;
+end
+
+assign brillo = ~((cuenta >> (N - W)) & ((1 << W) - 1)) ? (cuenta >> (N - W)) : (((~(cuenta >> (N - 1))) & ((1 << W) - 1)));
+
+always @(posedge clk)
+begin
+    if (rst)
+        led_parpadeo <= 'b0;
+    else
+        led_parpadeo <= (cuenta >> (N - 1)) & 1;
+end
+
+always @(posedge clk)
+begin
+    if (rst)
+        led_respira <= 'b0;
+    else
+        led_respira <= (cuenta & ((1 << W) - 1)) < brillo;
+end
+
+endmodule
+```
+Este módulo tiene una cuenta de N bits que se incrementa por cada ciclo del reloj. La salida `led_parpadeo` toma el bit N-1 de la cuenta y la salida `led_respira` compara los W bits menos significativos de la cuenta con el brillo, que es una rampa invertida en la segunda mitad.
+
+Espero que esto te ayude. Recuerda que debes ajustar los parámetros N y W según las necesidades de tu diseño.

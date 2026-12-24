@@ -1,0 +1,8 @@
+[
+ {
+  "capitulo": 46,
+  "id": "46a-mod-qpsk",
+  "prompt": "Escribe en Verilog-2005 sintetizable el módulo mod_qpsk #(L=4) con los puertos de hdl/46a-mod-qpsk/rtl/mod_qpsk.v: modulador QPSK con filtro de raíz de coseno alzado. Tras el reset síncrono rst, pide = 1 un ciclo de cada L; en ese flanco lee d[1:0] y mapea con Gray: bit 1 → I, bit 0 → Q, 0 → +1 y 1 → −1; en los L−1 ciclos siguientes entra un cero (interpolación por relleno de ceros). Cada rama pasa por el módulo fir_ts de hdl/26a-fir/rtl/fir_ts.v con N=25, WX=2, WC=18, FRAC=4, WA=21, WO=16, SIMETRICO=1 y COEF=\"rrc_tx.hex\"; iq_val es la validez del FIR de I. Debe pasar tb/test_mod_qpsk.py, que compara bit a bit cada muestra con modelo.py (adjuntos).",
+  "banco": "hdl/46a-mod-qpsk"
+ }
+]

@@ -1,0 +1,44 @@
+El error sugiere que el valor del producto está sobrepasando los 40 bits, lo cual está causando problemas con la asignación al acumulador. Para manejar este problema, necesitamos asegurarnos de que el producto se ajuste correctamente a 40 bits y que el acumulador también maneje el desbordamiento adecuadamente.
+
+Aquí tienes el código corregido:
+
+```verilog
+module mac #(parameter WA=16, WB=16, WACC=40) (
+	input wire clk,
+	input wire rst,
+	input wire en,
+	input wire clr,
+	input wire [WA-1:0] a,
+	input wire [WB-1:0] b,
+	output reg [WACC-1:0] acc,
+	output reg val
+);
+	reg [2*WA-1:0] product;
+	
+	always @(posedge clk or posedge rst) begin
+		if (rst) begin
+			acc <= 0;
+			val <= 0;
+		end else if (en) begin
+			product <= a * b;
+			if (clr) begin
+				acc <= product[40:2]; // Ajustar el producto a 40 bits
+				val <= 1;
+			end else begin
+				acc <= acc + product[40:2]; // Ajustar el producto a 40 bits
+				val <= 1;
+			end
+		end else begin
+			acc <= acc;
+			val <= val;
+		end
+	end
+
+endmodule
+```
+
+Este código asegura que:
+1. El producto se ajuste correctamente a 40 bits utilizando la máscara `[40:2]`.
+2. El acumulador maneja el desbordamiento adecuadamente al sumar solo los 40 bits más significativos del producto.
+
+Asegúrate de que este código cumpla con todos los tests y corrija cualquier otro problema que pueda surgir.

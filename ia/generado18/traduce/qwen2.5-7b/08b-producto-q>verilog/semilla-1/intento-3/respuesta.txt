@@ -1,0 +1,36 @@
+Entendido, aquí tienes una versión corregida que debería ser sintácticamente correcta:
+
+```verilog
+module producto_q #
+  ( parameter W = 16, parameter F = 15 )
+  (
+    input  wire clk,
+    input  wire rst,
+    input  wire [W-1:0] a,
+    input  wire [W-1:0] b,
+    output reg  [W-1:0] y
+  );
+  localparam L = W - F - 1;
+  
+  reg [2*L+1:0] p;
+
+  always @(posedge clk or posedge rst) begin
+    if (rst) begin
+      p <= 0;
+      y <= 0;
+    end else begin
+      // etapa 1: producto exacto (un DSP)
+      p <= a * b;
+      
+      // etapa 2: vuelta al formato de salida
+      y <= $signed(p[L+L+F-1:0]);
+    end
+  end
+endmodule
+```
+
+### Explicación:
+1. **Tipo de datos `p_t`:** No es necesario definir un tipo de dato especializado en Verilog, ya que podemos manejar el producto directamente.
+2. **Resizing:** Usamos una subsecuencia de bits para obtener el resultado final.
+
+Este código debería ser sintácticamente correcto y funcional en un compilador de Verilog.

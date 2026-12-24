@@ -1,0 +1,74 @@
+{
+ "id": "30a-udp>verilog",
+ "capitulo": 18,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 36.3,
+   "tokens": 2009,
+   "tokens_prompt": 2210,
+   "lineas": 201,
+   "objetivo": "udp_tx",
+   "compila": false,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/30a-udp>verilog/semilla-2/intento-1/hdl/30a-udp/rtl/generado.v:117: warning: Numeric constant truncated to 2 bits.\n/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/30a-udp>verilog/semilla-2/intento-1/hdl/30a-udp/rtl/generado.v:118: warning: Numeric constant truncated to 3 bits.",
+   "pasa": false,
+   "errores_sim": "generado.v:114: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:117: warning: Numeric constant truncated to 2 bits.\ngenerado.v:118: warning: extra digits given for sized hex constant.\ngenerado.v:118: warning: Numeric constant truncated to 3 bits.\ngenerado.v:118: error: Concatenation operand \"(('sd20)+('sd8))+(LONG)\" has indefinite width.\ngenerado.v:119: error: Concatenation operand \"('sd8)+(LONG)\" has indefinite width.\ngenerado.v:123: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:123: error: Part select expressions must be constant.\ngenerado.v:123:      : This lsb expression violates the rule: ('sd320)-(('sd8)*(i))\ngenerado.v:123: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:123: error: Part select expressions must be constant.\ngenerado.v:123:      : This msb expression violates the rule: ('sd327)-(('sd8)*(i))\ngenerado.v:123: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:123: error: Part select expressions must be constant.\ngenerado.v:123:      : This lsb expression violates the rule: ('sd320)-(('sd8)*(i))\ngenerado.v:123: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:123: error: Part select expressions must be constant.\ngenerado.v:123:      : This msb expression violates the rule: ('sd327)-(('sd8)*(i))\ngenerado.v:129: error: Concatenation operand \"(('sd20)+('sd8))+(LONG)\" has indefinite width.\ngenerado.v:129: error: Concatenation operand \"(('sd20)+('sd8))+(LONG)\" has indefinite width.\ngenerado.v:129: error: Unable to elaborate r-value: ({{'sd16{16'd17664}}, (('sd20)+('sd8))+(LONG), (('sd20)+('sd8))+(LONG)})+({IP_SRC['sd31:'sd16], IP_SRC['sd15:'sd0], IP_DST['sd31:'sd16], IP_DST['sd15:'sd0]})\ngenerado.v:53: error: Concatenation operand \"(pos)-('sd48)\" has indefinite width.\ngenerado.v:60: error: Concatenation operand \"(pos)-('sd48)\" has indefinite width.\ngenerado.v:67: error: Concatenation operand \"(pos)-('sd48)\" has indefinite width.\ngenerado.v:74: error: Concatenation operand \"(pos)-('sd48)\" has indefinite width.\ngenerado.v:92: error: Concatenation operand \"(pos)-('sd48)\" has indefinite width.\ngenerado.v:97: error: Concatenation operand \"(pos)-('sd48)\" has indefinite width.\n19 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 38.5,
+   "tokens": 2014,
+   "tokens_prompt": 5015,
+   "lineas": 191,
+   "objetivo": "udp_tx",
+   "compila": false,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/30a-udp>verilog/semilla-2/intento-2/hdl/30a-udp/rtl/generado.v:110: warning: Numeric constant truncated to 2 bits.\n/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/30a-udp>verilog/semilla-2/intento-2/hdl/30a-udp/rtl/generado.v:111: warning: Numeric constant truncated to 3 bits.",
+   "pasa": false,
+   "errores_sim": "   : This msb expression violates the rule: ('sd327)-(('sd8)*(i))\ngenerado.v:122: error: Concatenation operand \"(('sd20)+('sd8))+(LONG)\" has indefinite width.\ngenerado.v:122: error: Concatenation operand \"(('sd20)+('sd8))+(LONG)\" has indefinite width.\ngenerado.v:122: error: Unable to elaborate r-value: ({{'sd16{16'd17664}}, (('sd20)+('sd8))+(LONG), (('sd20)+('sd8))+(LONG)})+({IP_SRC['sd31:'sd16], IP_SRC['sd15:'sd0], IP_DST['sd31:'sd16], IP_DST['sd15:'sd0]})\ngenerado.v:53: error: Concatenation operand \"(pos)-('sd48)\" has indefinite width.\ngenerado.v:60: error: Concatenation operand \"(pos)-('sd48)\" has indefinite width.\ngenerado.v:67: error: Concatenation operand \"(pos)-('sd48)\" has indefinite width.\ngenerado.v:85: error: Concatenation operand \"(pos)-('sd48)\" has indefinite width.\ngenerado.v:90: error: Concatenation operand \"(pos)-('sd48)\" has indefinite width.\ngenerado.v:136: error: crc is not a valid l-value in udp_tx.\ngenerado.v:131:      : crc is declared here as wire.\ngenerado.v:139: error: crc is not a valid l-value in udp_tx.\ngenerado.v:131:      : crc is declared here as wire.\ngenerado.v:143: error: crc is not a valid l-value in udp_tx.\ngenerado.v:131:      : crc is declared here as wire.\ngenerado.v:147: error: crc is not a valid l-value in udp_tx.\ngenerado.v:131:      : crc is declared here as wire.\ngenerado.v:152: error: crc is not a valid l-value in udp_tx.\ngenerado.v:131:      : crc is declared here as wire.\ngenerado.v:154: error: crc is not a valid l-value in udp_tx.\ngenerado.v:131:      : crc is declared here as wire.\ngenerado.v:158: error: crc is not a valid l-value in udp_tx.\ngenerado.v:131:      : crc is declared here as wire.\ngenerado.v:163: error: crc is not a valid l-value in udp_tx.\ngenerado.v:131:      : crc is declared here as wire.\ngenerado.v:165: error: crc is not a valid l-value in udp_tx.\ngenerado.v:131:      : crc is declared here as wire.\ngenerado.v:169: error: crc is not a valid l-value in udp_tx.\ngenerado.v:131:      : crc is declared here as wire.\ngenerado.v:174: error: crc is not a valid l-value in udp_tx.\ngenerado.v:131:      : crc is declared here as wire.\ngenerado.v:176: error: crc is not a valid l-value in udp_tx.\ngenerado.v:131:      : crc is declared here as wire.\ngenerado.v:180: error: crc is not a valid l-value in udp_tx.\ngenerado.v:131:      : crc is declared here as wire.\ngenerado.v:186: error: crc is not a valid l-value in udp_tx.\ngenerado.v:131:      : crc is declared here as wire.\n32 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 40.5,
+   "tokens": 1936,
+   "tokens_prompt": 8332,
+   "lineas": 181,
+   "objetivo": "udp_tx",
+   "compila": false,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/30a-udp>verilog/semilla-2/intento-3/hdl/30a-udp/rtl/generado.v:107: warning: Numeric constant truncated to 2 bits.\n/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/30a-udp>verilog/semilla-2/intento-3/hdl/30a-udp/rtl/generado.v:108: warning: Numeric constant truncated to 3 bits.",
+   "pasa": false,
+   "errores_sim": "gn to array nc. Did you forget a word index?\ngenerado.v:36: error: Cannot assign to array tipo. Did you forget a word index?\ngenerado.v:42: error: Cannot assign to array k_fcs. Did you forget a word index?\ngenerado.v:43: error: Cannot assign to array nc. Did you forget a word index?\ngenerado.v:50: error: Concatenation operand \"(pos)-('sd48)\" has indefinite width.\ngenerado.v:51: error: Cannot assign to array nc. Did you forget a word index?\ngenerado.v:57: error: Concatenation operand \"(pos)-('sd48)\" has indefinite width.\ngenerado.v:58: error: Cannot assign to array nc. Did you forget a word index?\ngenerado.v:64: error: Concatenation operand \"(pos)-('sd48)\" has indefinite width.\ngenerado.v:65: error: Cannot assign to array nc. Did you forget a word index?\ngenerado.v:82: error: Concatenation operand \"(pos)-('sd48)\" has indefinite width.\ngenerado.v:87: error: Concatenation operand \"(pos)-('sd48)\" has indefinite width.\ngenerado.v:93: error: Array cannot be indexed by a range.\ngenerado.v:129: error: crc is not a valid l-value in udp_tx.\ngenerado.v:124:      : crc is declared here as wire.\ngenerado.v:133: error: crc is not a valid l-value in udp_tx.\ngenerado.v:124:      : crc is declared here as wire.\ngenerado.v:137: error: crc is not a valid l-value in udp_tx.\ngenerado.v:124:      : crc is declared here as wire.\ngenerado.v:142: error: crc is not a valid l-value in udp_tx.\ngenerado.v:124:      : crc is declared here as wire.\ngenerado.v:144: error: crc is not a valid l-value in udp_tx.\ngenerado.v:124:      : crc is declared here as wire.\ngenerado.v:148: error: crc is not a valid l-value in udp_tx.\ngenerado.v:124:      : crc is declared here as wire.\ngenerado.v:153: error: crc is not a valid l-value in udp_tx.\ngenerado.v:124:      : crc is declared here as wire.\ngenerado.v:155: error: crc is not a valid l-value in udp_tx.\ngenerado.v:124:      : crc is declared here as wire.\ngenerado.v:159: error: crc is not a valid l-value in udp_tx.\ngenerado.v:124:      : crc is declared here as wire.\ngenerado.v:164: error: crc is not a valid l-value in udp_tx.\ngenerado.v:124:      : crc is declared here as wire.\ngenerado.v:166: error: crc is not a valid l-value in udp_tx.\ngenerado.v:124:      : crc is declared here as wire.\ngenerado.v:170: error: crc is not a valid l-value in udp_tx.\ngenerado.v:124:      : crc is declared here as wire.\ngenerado.v:176: error: crc is not a valid l-value in udp_tx.\ngenerado.v:124:      : crc is declared here as wire.\n40 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 44.0,
+   "tokens": 1930,
+   "tokens_prompt": 11730,
+   "lineas": 181,
+   "objetivo": "udp_tx",
+   "compila": false,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/30a-udp>verilog/semilla-2/intento-4/hdl/30a-udp/rtl/generado.v:107: warning: Numeric constant truncated to 2 bits.\n/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/30a-udp>verilog/semilla-2/intento-4/hdl/30a-udp/rtl/generado.v:108: warning: Numeric constant truncated to 3 bits.",
+   "pasa": false,
+   "errores_sim": "on operand \"(('sd20)+('sd8))+(LONG)\" has indefinite width.\ngenerado.v:119: error: Concatenation operand \"(('sd20)+('sd8))+(LONG)\" has indefinite width.\ngenerado.v:119: error: Unable to elaborate r-value: ({{'sd16{16'd17664}}, (('sd20)+('sd8))+(LONG), (('sd20)+('sd8))+(LONG)})+({IP_SRC['sd31:'sd16], IP_SRC['sd15:'sd0], IP_DST['sd31:'sd16], IP_DST['sd15:'sd0]})\ngenerado.v:35: error: Cannot assign to array nc. Did you forget a word index?\ngenerado.v:43: error: Cannot assign to array nc. Did you forget a word index?\ngenerado.v:50: error: Concatenation operand \"(pos)-('sd48)\" has indefinite width.\ngenerado.v:57: error: Concatenation operand \"(pos)-('sd48)\" has indefinite width.\ngenerado.v:64: error: Concatenation operand \"(pos)-('sd48)\" has indefinite width.\ngenerado.v:82: error: Concatenation operand \"(pos)-('sd48)\" has indefinite width.\ngenerado.v:87: error: Concatenation operand \"(pos)-('sd48)\" has indefinite width.\ngenerado.v:93: error: Array cannot be indexed by a range.\ngenerado.v:129: error: crc is not a valid l-value in udp_tx.\ngenerado.v:124:      : crc is declared here as wire.\ngenerado.v:133: error: crc is not a valid l-value in udp_tx.\ngenerado.v:124:      : crc is declared here as wire.\ngenerado.v:137: error: crc is not a valid l-value in udp_tx.\ngenerado.v:124:      : crc is declared here as wire.\ngenerado.v:142: error: crc is not a valid l-value in udp_tx.\ngenerado.v:124:      : crc is declared here as wire.\ngenerado.v:144: error: crc is not a valid l-value in udp_tx.\ngenerado.v:124:      : crc is declared here as wire.\ngenerado.v:148: error: crc is not a valid l-value in udp_tx.\ngenerado.v:124:      : crc is declared here as wire.\ngenerado.v:153: error: crc is not a valid l-value in udp_tx.\ngenerado.v:124:      : crc is declared here as wire.\ngenerado.v:155: error: crc is not a valid l-value in udp_tx.\ngenerado.v:124:      : crc is declared here as wire.\ngenerado.v:159: error: crc is not a valid l-value in udp_tx.\ngenerado.v:124:      : crc is declared here as wire.\ngenerado.v:164: error: crc is not a valid l-value in udp_tx.\ngenerado.v:124:      : crc is declared here as wire.\ngenerado.v:166: error: crc is not a valid l-value in udp_tx.\ngenerado.v:124:      : crc is declared here as wire.\ngenerado.v:170: error: crc is not a valid l-value in udp_tx.\ngenerado.v:124:      : crc is declared here as wire.\ngenerado.v:176: error: crc is not a valid l-value in udp_tx.\ngenerado.v:124:      : crc is declared here as wire.\n34 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

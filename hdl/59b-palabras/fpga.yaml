@@ -1,0 +1,11 @@
+# 59b-palabras: palabras clave con la red densa de 53a (rtl/mlp.v instanciado desde su carpeta,
+# sin copiarlo) con N0 = 384 (el espectrograma de 59a) y N2 = 6 clases; pesos propios en rtl/*.hex.
+top: mlp
+reloj: clk
+verilog: [../53a-mlp-mnist/rtl/mlp.v]
+parametros: {N0: 384, N2: 6}
+parametros_prueba: {test_palabras: {N0: 384, N2: 6}}
+pruebas: [tb/test_palabras.py]
+frecuencia_mhz: 100
+vivado_mhz: 250
+familias: [ecp5, gowin, xilinx, intel, efinix, gatemate, nexus]   # como 53a: la BRAM no basta en la iCE40 UP5K

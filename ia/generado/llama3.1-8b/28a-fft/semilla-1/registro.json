@@ -1,0 +1,77 @@
+{
+ "id": "23a-fft",
+ "capitulo": 23,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_fft.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 25.9,
+   "tokens": 1394,
+   "tokens_prompt": 2151,
+   "lineas": 175,
+   "objetivo": "fft",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:37: syntax error\ngenerado.v:35: error: Syntax error defining function.\ngenerado.v:72: syntax error\ngenerado.v:152: error: 'wr' has already been declared in this scope.\ngenerado.v:28:      : It was declared here as a net.\ngenerado.v:152: error: 'wi' has already been declared in this scope.\ngenerado.v:28:      : It was declared here as a net.\ngenerado.v:155: syntax error\ngenerado.v:155: error: invalid module item.\ngenerado.v:155: syntax error\ngenerado.v:155: error: Invalid module instantiation\ngenerado.v:155: error: Invalid module instantiation\ngenerado.v:157: syntax error\ngenerado.v:157: error: syntax error in continuous assignment\ngenerado.v:158: syntax error\ngenerado.v:158: error: syntax error in continuous assignment\ngenerado.v:162: syntax error\ngenerado.v:162: error: invalid module item.\ngenerado.v:163: syntax error\ngenerado.v:163: error: invalid module item.\ngenerado.v:164: syntax error\ngenerado.v:164: error: Invalid module instantiation\ngenerado.v:170: error: invalid module item.\ngenerado.v:171: warning: implicit definition of wire 'wrk'.\ngenerado.v:172: warning: implicit definition of wire 'wri'.\ngenerado.v:174: syntax error\nfft64.v:8: error: invalid module item.\nfft64.v:9: warning: implicit definition of wire 'rst'.\nfft64.v:10: warning: implicit definition of wire 'ent_val'.\nfft64.v:10: warning: implicit definition of wire 'ent_re'.\nfft64.v:10: warning: implicit definition of wire 'ent_im'.\nfft64.v:10: warning: implicit definition of wire 'sal_val'.\nfft64.v:11: warning: implicit definition of wire 'sal_ini'.\nfft64.v:11: warning: implicit definition of wire 'sal_k'.\nfft64.v:11: warning: implicit definition of wire 'sal_re'.\nfft64.v:11: warning: implicit definition of wire 'sal_im'.\nfft64.v:12: syntax error\nifft64.v:8: error: invalid module item.\nifft64.v:9: error: 'u' has already been declared in this scope.\nfft64.v:9:      : It was declared here as an instance name.\nifft64.v:12: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 25.5,
+   "tokens": 1354,
+   "tokens_prompt": 4136,
+   "lineas": 169,
+   "objetivo": "fft",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "v:74: error: port pi is not in the port list.\ngenerado.v:75: error: port r already has a port declaration.\ngenerado.v:55: error: Port ``r'' has already been declared a port.\ngenerado.v:78: syntax error\ngenerado.v:81: error: invalid module item.\ngenerado.v:82: xr_in definition conflicts with definition at generado.v:7.\ngenerado.v:82: xi_in definition conflicts with definition at generado.v:8.\ngenerado.v:83: Xr_out definition conflicts with definition at generado.v:11.\ngenerado.v:83: Xi_out definition conflicts with definition at generado.v:12.\ngenerado.v:86: syntax error\ngenerado.v:86: error: invalid module item.\ngenerado.v:86: syntax error\ngenerado.v:86: error: Invalid module instantiation\ngenerado.v:86: error: Invalid module instantiation\ngenerado.v:122: syntax error\ngenerado.v:122: error: Invalid module instantiation\ngenerado.v:123: error: Invalid module instantiation\ngenerado.v:132: error: invalid module item.\ngenerado.v:133: syntax error\ngenerado.v:133: error: Invalid module instantiation\ngenerado.v:135: error: invalid module item.\ngenerado.v:136: syntax error\ngenerado.v:136: error: Invalid module instantiation\ngenerado.v:143: error: invalid module item.\ngenerado.v:144: syntax error\ngenerado.v:144: error: Invalid module instantiation\ngenerado.v:146: error: invalid module item.\ngenerado.v:147: syntax error\ngenerado.v:147: error: Invalid module instantiation\ngenerado.v:148: error: Invalid module instantiation\ngenerado.v:156: error: invalid module item.\ngenerado.v:157: syntax error\ngenerado.v:157: error: Invalid module instantiation\ngenerado.v:160: error: invalid module item.\ngenerado.v:161: syntax error\ngenerado.v:165: error: invalid module item.\ngenerado.v:168: syntax error\nfft64.v:8: error: invalid module item.\nfft64.v:9: warning: implicit definition of wire 'rst'.\nfft64.v:10: warning: implicit definition of wire 'ent_val'.\nfft64.v:10: warning: implicit definition of wire 'ent_re'.\nfft64.v:10: warning: implicit definition of wire 'ent_im'.\nfft64.v:10: warning: implicit definition of wire 'sal_val'.\nfft64.v:11: warning: implicit definition of wire 'sal_ini'.\nfft64.v:11: warning: implicit definition of wire 'sal_k'.\nfft64.v:11: warning: implicit definition of wire 'sal_re'.\nfft64.v:11: warning: implicit definition of wire 'sal_im'.\nfft64.v:12: syntax error\nifft64.v:8: error: invalid module item.\nifft64.v:9: error: 'u' has already been declared in this scope.\nfft64.v:9:      : It was declared here as an instance name.\nifft64.v:12: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 26.9,
+   "tokens": 1343,
+   "tokens_prompt": 6577,
+   "lineas": 157,
+   "objetivo": "fft",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "do.v:61: error: port r already has a port declaration.\ngenerado.v:53: error: Port ``r'' has already been declared a port.\ngenerado.v:67: syntax error\ngenerado.v:67: error: Invalid module instantiation\ngenerado.v:71: error: invalid module item.\ngenerado.v:73: error: port r already has a port declaration.\ngenerado.v:53: error: Port ``r'' has already been declared a port.\ngenerado.v:76: syntax error\ngenerado.v:79: error: invalid module item.\ngenerado.v:80: xr_in definition conflicts with definition at generado.v:7.\ngenerado.v:80: xi_in definition conflicts with definition at generado.v:8.\ngenerado.v:81: Xr_out definition conflicts with definition at generado.v:11.\ngenerado.v:81: Xi_out definition conflicts with definition at generado.v:12.\ngenerado.v:84: syntax error\ngenerado.v:84: error: invalid module item.\ngenerado.v:84: syntax error\ngenerado.v:84: error: Invalid module instantiation\ngenerado.v:84: error: Invalid module instantiation\ngenerado.v:120: syntax error\ngenerado.v:120: error: Invalid module instantiation\ngenerado.v:121: error: Invalid module instantiation\ngenerado.v:130: error: invalid module item.\ngenerado.v:131: syntax error\ngenerado.v:131: error: Invalid module instantiation\ngenerado.v:133: error: invalid module item.\ngenerado.v:134: syntax error\ngenerado.v:134: error: Invalid module instantiation\ngenerado.v:142: error: invalid module item.\ngenerado.v:143: syntax error\ngenerado.v:143: error: Invalid module instantiation\ngenerado.v:146: error: invalid module item.\ngenerado.v:147: syntax error\ngenerado.v:147: error: Invalid module instantiation\ngenerado.v:148: error: Invalid module instantiation\ngenerado.v:153: error: invalid module item.\ngenerado.v:156: syntax error\nfft64.v:8: error: invalid module item.\nfft64.v:9: warning: implicit definition of wire 'rst'.\nfft64.v:10: warning: implicit definition of wire 'ent_val'.\nfft64.v:10: warning: implicit definition of wire 'ent_re'.\nfft64.v:10: warning: implicit definition of wire 'ent_im'.\nfft64.v:10: warning: implicit definition of wire 'sal_val'.\nfft64.v:11: warning: implicit definition of wire 'sal_ini'.\nfft64.v:11: warning: implicit definition of wire 'sal_k'.\nfft64.v:11: warning: implicit definition of wire 'sal_re'.\nfft64.v:11: warning: implicit definition of wire 'sal_im'.\nfft64.v:12: syntax error\nifft64.v:8: error: invalid module item.\nifft64.v:9: error: 'u' has already been declared in this scope.\nfft64.v:9:      : It was declared here as an instance name.\nifft64.v:12: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 28.3,
+   "tokens": 1352,
+   "tokens_prompt": 8919,
+   "lineas": 157,
+   "objetivo": "fft",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "do.v:61: error: port r already has a port declaration.\ngenerado.v:53: error: Port ``r'' has already been declared a port.\ngenerado.v:67: syntax error\ngenerado.v:67: error: Invalid module instantiation\ngenerado.v:71: error: invalid module item.\ngenerado.v:73: error: port r already has a port declaration.\ngenerado.v:53: error: Port ``r'' has already been declared a port.\ngenerado.v:76: syntax error\ngenerado.v:79: error: invalid module item.\ngenerado.v:80: xr_in definition conflicts with definition at generado.v:7.\ngenerado.v:80: xi_in definition conflicts with definition at generado.v:8.\ngenerado.v:81: Xr_out definition conflicts with definition at generado.v:11.\ngenerado.v:81: Xi_out definition conflicts with definition at generado.v:12.\ngenerado.v:84: syntax error\ngenerado.v:84: error: invalid module item.\ngenerado.v:84: syntax error\ngenerado.v:84: error: Invalid module instantiation\ngenerado.v:84: error: Invalid module instantiation\ngenerado.v:120: syntax error\ngenerado.v:120: error: Invalid module instantiation\ngenerado.v:121: error: Invalid module instantiation\ngenerado.v:130: error: invalid module item.\ngenerado.v:131: syntax error\ngenerado.v:131: error: Invalid module instantiation\ngenerado.v:133: error: invalid module item.\ngenerado.v:134: syntax error\ngenerado.v:134: error: Invalid module instantiation\ngenerado.v:142: error: invalid module item.\ngenerado.v:143: syntax error\ngenerado.v:143: error: Invalid module instantiation\ngenerado.v:146: error: invalid module item.\ngenerado.v:147: syntax error\ngenerado.v:147: error: Invalid module instantiation\ngenerado.v:148: error: Invalid module instantiation\ngenerado.v:153: error: invalid module item.\ngenerado.v:156: syntax error\nfft64.v:8: error: invalid module item.\nfft64.v:9: warning: implicit definition of wire 'rst'.\nfft64.v:10: warning: implicit definition of wire 'ent_val'.\nfft64.v:10: warning: implicit definition of wire 'ent_re'.\nfft64.v:10: warning: implicit definition of wire 'ent_im'.\nfft64.v:10: warning: implicit definition of wire 'sal_val'.\nfft64.v:11: warning: implicit definition of wire 'sal_ini'.\nfft64.v:11: warning: implicit definition of wire 'sal_k'.\nfft64.v:11: warning: implicit definition of wire 'sal_re'.\nfft64.v:11: warning: implicit definition of wire 'sal_im'.\nfft64.v:12: syntax error\nifft64.v:8: error: invalid module item.\nifft64.v:9: error: 'u' has already been declared in this scope.\nfft64.v:9:      : It was declared here as an instance name.\nifft64.v:12: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

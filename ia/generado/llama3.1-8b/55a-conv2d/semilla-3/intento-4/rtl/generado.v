@@ -1,0 +1,60 @@
+module conv3x3 (
+    input  wire clk,
+    input  wire rst_n,
+    input  wire [7:0] din_i [ANCHO*CI-2:0],
+    output reg [7:0] dout_o [CO-1:0]
+);
+
+parameter ANCHO = 224;
+parameter CI     = 3;
+parameter CO     = 64;
+parameter PI     = 9;
+parameter PO     = 16;
+parameter CAPA   = 1;
+
+// Ventana de convolución 3x3
+module ventana3x3 (
+    input  wire [7:0] din_i [ANCHO*CI-2:0],
+    output reg [7:0] dout_o [9:0]
+);
+
+endmodule
+
+// Instancia la ventana de convolución 3x3
+ventana3x3 u_ventana3x3 (
+    .din_i(din_i),
+    .dout_o(dout_o)
+);
+
+// Requántización y saturación
+wire [7:0] dout_req;
+assign dout_req = requantizar(dout_o[4], m0, c[CAPA].req.hex);
+
+// ReLU
+wire [7:0] dout_relu;
+assign dout_relu = relu(dout_req);
+
+// Saturación a 8 bits
+wire [7:0] dout_sat;
+assign dout_sat = saturar(dout_relu);
+
+// Acumulación y salida
+reg [CO-1:0][7:0] acumulado;
+always @(posedge clk) begin
+    if (rst_n == 1'b0) begin
+        acumulado <= {CO{8'd0}};
+    end else begin
+        for (genvar i = 0; i < CO; i++) begin
+            acumulado[i] <= dout_sat + acumulado[i];
+        end
+    end
+end
+
+// Salida de los canales juntos
+assign [7:0] val_s = {CO{1'b0}};
+assign sof_s = {CO{1'b0}};
+
+// Salidas finales
+assign dout_o[CO-1:0] = acumulado;
+
+endmodule

@@ -1,0 +1,74 @@
+{
+ "id": "42a-costas",
+ "capitulo": 42,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 13.7,
+   "tokens": 808,
+   "tokens_prompt": 307,
+   "lineas": 91,
+   "objetivo": "costas",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:16: warning: implicit definition of wire 'pi_cos'.\ngenerado.v:17: warning: implicit definition of wire 'pi_sen'.\ngenerado.v:82: error: Unable to bind parameter `A' in `$unit.sgn'\ngenerado.v:82: error: Dimensions must be constant.\ngenerado.v:82       : This MSB expression violates the rule: (A)-('sd1)\ngenerado.v:82: error: Unable to bind parameter `A' in `$unit'\ngenerado.v:84: error: Unable to bind parameter `A' in `$unit.sgn'\ngenerado.v:84: error: Cast size expression must be constant and greater than zero.\ngenerado.v:86: error: Unable to bind parameter `A' in `$unit.sgn'\ngenerado.v:86: error: Cast size expression must be constant and greater than zero.\ngenerado.v:88: error: Unable to bind parameter `A' in `$unit.sgn'\ngenerado.v:88: error: Cast size expression must be constant and greater than zero.\ngenerado.v:88: assert: elab_expr.cc:6331: failed assertion expr_type_ != IVL_VT_NO_TYPE\n",
+   "segundos_banco": 1.1,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 16.8,
+   "tokens": 957,
+   "tokens_prompt": 1433,
+   "lineas": 92,
+   "objetivo": "costas",
+   "compila": false,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/42a-costas/semilla-3/intento-2/hdl/42a-costas/rtl/generado.v:12: warning: Port 3 (fcw) of nco expects 12 bits, got 16.\n/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/42a-costas/semilla-3/intento-2/hdl/42a-costas/rtl/generado.v:12: warning: Port 4 (cos) of nco expects 32 bits, got 1.\n/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/42a-costas/semilla-3/intento-2/hdl/42a-costas/rtl/generado.v:12: warning: Port 5 (sen) of nco expects 32 bits, got 1.",
+   "pasa": false,
+   "errores_sim": "generado.v:16: warning: implicit definition of wire 'pi_cos'.\ngenerado.v:17: warning: implicit definition of wire 'pi_sen'.\ngenerado.v:12: warning: Port 3 (fcw) of nco expects 12 bits, got 16.\ngenerado.v:12:        : Pruning 4 high bits of the expression.\ngenerado.v:12: warning: Port 4 (cos) of nco expects 32 bits, got 1.\ngenerado.v:12:        : Padding 31 high bits of the port.\ngenerado.v:12: warning: Port 5 (sen) of nco expects 32 bits, got 1.\ngenerado.v:12:        : Padding 31 high bits of the port.\ngenerado.v:40: warning: Part select [27:12] is selecting after the vector ent_cos[11:0].\ngenerado.v:40:        : Replacing the out of bound bits with 'bx.\ngenerado.v:41: warning: Part select [27:12] is selecting after the vector ent_sen[11:0].\ngenerado.v:41:        : Replacing the out of bound bits with 'bx.\ngenerado.v:53: error: Unable to bind wire/reg/memory `qpsk' in `costas'\ngenerado.v:63: error: Unable to bind wire/reg/memory `qpsk' in `costas'\ngenerado.v:63: error: Unable to bind wire/reg/memory `qpsk' in `costas'\ngenerado.v:63: error: Unable to bind wire/reg/memory `freq' in `costas'\ngenerado.v:63: error: Concatenation/replication may not have zero width in this context.\n5 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 17.6,
+   "tokens": 962,
+   "tokens_prompt": 2847,
+   "lineas": 92,
+   "objetivo": "costas",
+   "compila": false,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/42a-costas/semilla-3/intento-3/hdl/42a-costas/rtl/generado.v:12: warning: Port 4 (cos) of nco expects 32 bits, got 1.\n/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/42a-costas/semilla-3/intento-3/hdl/42a-costas/rtl/generado.v:12: warning: Port 5 (sen) of nco expects 32 bits, got 1.",
+   "pasa": false,
+   "errores_sim": "generado.v:16: warning: implicit definition of wire 'pi_cos'.\ngenerado.v:17: warning: implicit definition of wire 'pi_sen'.\ngenerado.v:12: warning: Port 4 (cos) of nco expects 32 bits, got 1.\ngenerado.v:12:        : Padding 31 high bits of the port.\ngenerado.v:12: warning: Port 5 (sen) of nco expects 32 bits, got 1.\ngenerado.v:12:        : Padding 31 high bits of the port.\ngenerado.v:40: warning: Part select [27:12] is selecting after the vector ent_cos[11:0].\ngenerado.v:40:        : Replacing the out of bound bits with 'bx.\ngenerado.v:41: warning: Part select [27:12] is selecting after the vector ent_sen[11:0].\ngenerado.v:41:        : Replacing the out of bound bits with 'bx.\ngenerado.v:53: error: Unable to bind wire/reg/memory `qpsk' in `costas'\ngenerado.v:63: error: Unable to bind wire/reg/memory `qpsk' in `costas'\ngenerado.v:63: error: Unable to bind wire/reg/memory `qpsk' in `costas'\ngenerado.v:63: error: Unable to bind wire/reg/memory `freq' in `costas'\ngenerado.v:63: error: Concatenation/replication may not have zero width in this context.\n5 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 18.3,
+   "tokens": 962,
+   "tokens_prompt": 4217,
+   "lineas": 92,
+   "objetivo": "costas",
+   "compila": false,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/42a-costas/semilla-3/intento-4/hdl/42a-costas/rtl/generado.v:12: warning: Port 4 (cos) of nco expects 32 bits, got 1.\n/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/42a-costas/semilla-3/intento-4/hdl/42a-costas/rtl/generado.v:12: warning: Port 5 (sen) of nco expects 32 bits, got 1.",
+   "pasa": false,
+   "errores_sim": "generado.v:16: warning: implicit definition of wire 'pi_cos'.\ngenerado.v:17: warning: implicit definition of wire 'pi_sen'.\ngenerado.v:12: warning: Port 4 (cos) of nco expects 32 bits, got 1.\ngenerado.v:12:        : Padding 31 high bits of the port.\ngenerado.v:12: warning: Port 5 (sen) of nco expects 32 bits, got 1.\ngenerado.v:12:        : Padding 31 high bits of the port.\ngenerado.v:40: warning: Part select [27:12] is selecting after the vector ent_cos[11:0].\ngenerado.v:40:        : Replacing the out of bound bits with 'bx.\ngenerado.v:41: warning: Part select [27:12] is selecting after the vector ent_sen[11:0].\ngenerado.v:41:        : Replacing the out of bound bits with 'bx.\ngenerado.v:53: error: Unable to bind wire/reg/memory `qpsk' in `costas'\ngenerado.v:63: error: Unable to bind wire/reg/memory `qpsk' in `costas'\ngenerado.v:63: error: Unable to bind wire/reg/memory `qpsk' in `costas'\ngenerado.v:63: error: Unable to bind wire/reg/memory `freq' in `costas'\ngenerado.v:63: error: Concatenation/replication may not have zero width in this context.\n5 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

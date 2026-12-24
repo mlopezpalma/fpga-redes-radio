@@ -1,0 +1,47 @@
+ vale 2³⁹ y el acumulador da la vuelta a −2³⁹, igual que el modelo.
+ 10563.00ns INFO     cocotb.regression                  test_mac.desborda passed
+ 10563.00ns INFO     cocotb.regression                  running test_mac.aleatoria (4/6)
+                                                            5000 ciclos al azar (semilla 2): 80 % con dato, 5 % empiezan suma nueva.
+ 60624.00ns WARNING  cocotb.regression                  test_mac.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/02a-mac>vhdl/semilla-3/intento-4/hdl/02a-mac/tb/test_mac.py", line 90, in aleatoria
+                                                            await ejecuta(dut, aleatorio(random.Random(2), 5000))
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/02a-mac>vhdl/semilla-3/intento-4/hdl/02a-mac/tb/test_mac.py", line 44, in ejecuta
+                                                            assert errores == 0, f"{errores} ciclos distintos del modelo"
+                                                        AssertionError: 4998 ciclos distintos del modelo
+                                                        assert 4998 == 0
+ 60624.00ns INFO     cocotb.regression                  running test_mac.reset_en_marcha (5/6)
+                                                            Un reset a mitad de una suma pone a cero el acumulador y la validez.
+ 61185.00ns WARNING  cocotb.regression                  test_mac.reset_en_marcha failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/02a-mac>vhdl/semilla-3/intento-4/hdl/02a-mac/tb/test_mac.py", line 98, in reset_en_marcha
+                                                            await ejecuta(dut, aleatorio(rng, 50))
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/02a-mac>vhdl/semilla-3/intento-4/hdl/02a-mac/tb/test_mac.py", line 44, in ejecuta
+                                                            assert errores == 0, f"{errores} ciclos distintos del modelo"
+                                                        AssertionError: 49 ciclos distintos del modelo
+                                                        assert 49 == 0
+ 61185.00ns INFO     cocotb.regression                  running test_mac.arranque (6/6)
+                                                            Traza del diagrama de tiempos: dos sumas de cuatro productos.
+ 61366.00ns WARNING  cocotb.regression                  test_mac.arranque failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/02a-mac>vhdl/semilla-3/intento-4/hdl/02a-mac/tb/test_mac.py", line 113, in arranque
+                                                            await ejecuta(dut, ent)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/02a-mac>vhdl/semilla-3/intento-4/hdl/02a-mac/tb/test_mac.py", line 44, in ejecuta
+                                                            assert errores == 0, f"{errores} ciclos distintos del modelo"
+                                                        AssertionError: 10 ciclos distintos del modelo
+                                                        assert 10 == 0
+ 61366.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_mac.producto_escalar      FAIL         211.00           0.00     116713.87  **
+                                                        ** test_mac.extremos              PASS        5171.00           0.03     172406.25  **
+                                                        ** test_mac.desborda              PASS        5181.00           0.03     175155.99  **
+                                                        ** test_mac.aleatoria             FAIL       50061.00           0.38     130405.18  **
+                                                        ** test_mac.reset_en_marcha       FAIL         561.00           0.00     137161.47  **
+                                                        ** test_mac.arranque              FAIL         181.00           0.00      96387.65  **
+                                                        **************************************************************************************
+                                                        ** TESTS=6 PASS=2 FAIL=4 SKIP=0              61366.00           0.45     135500.86  **
+                                                        **************************************************************************************
+RESULTADO {"simulacion": {"test_mac/icarus": {"pasan": 6, "fallan": 0, "segundos": 0.6}, "test_mac/ghdl": {"pasan": 2, "fallan": 4, "segundos": 0.7}}}
+loading VPI module '/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/libs/libcocotbvpi_ghdl.so'
+VPI module loaded!

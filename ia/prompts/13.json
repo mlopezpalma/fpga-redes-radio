@@ -1,0 +1,14 @@
+[
+ {
+  "capitulo": 13,
+  "id": "13a-axi-lite",
+  "prompt": "Escribe en Verilog-2005 sintetizable el módulo axi_lite_mac #(AW=5) con los puertos de hdl/13a-axi-lite/rtl/axi_lite_mac.v: esclavo AXI4-Lite de 32 bits, reset síncrono rst activo alto. AW y W se aceptan en cualquier orden, cada uno con su registro; READY solo depende de biestables. Mapa: 0x00 ID=0x13A00100, 0x04 CTRL (bit 0 acumula A*B, bit 1 borra ACC y N), 0x08 A, 0x0C B (con WSTRB), 0x10 PROD = A[15:0]*B[15:0] con signo, 0x14 ACC, 0x18 N, 0x1C responde SLVERR. Escritura en 3 ciclos y lectura en 2 con un maestro que no espera. Debe pasar tb/test_axi_lite.py, que compara con modelo.py (adjuntos).",
+  "banco": "hdl/13a-axi-lite"
+ },
+ {
+  "capitulo": 13,
+  "id": "13b-axis",
+  "prompt": "Escribe en Verilog-2005 sintetizable el módulo axis_ganancia #(W=16, SH=8, MODO=2) con los puertos de hdl/13b-axis/rtl/axis_ganancia.v: etapa AXI-Stream que calcula y = sat((x*g) >>> SH) con x de W bits con signo y ganancia g de 16 bits con signo, y pasa TLAST. MODO 0: s_tready = registro vacío. MODO 1: s_tready = vacío o m_tready. MODO 2: registro de salida más uno de reserva (skid) y s_tready = ¬r_val, sacado de un biestable. TVALID y TDATA de la salida no cambian mientras se espera TREADY. Debe pasar tb/test_skid.py, tb/test_segmentado.py y tb/test_espera.py, que comparan con modelo.py (adjuntos).",
+  "banco": "hdl/13b-axis"
+ }
+]

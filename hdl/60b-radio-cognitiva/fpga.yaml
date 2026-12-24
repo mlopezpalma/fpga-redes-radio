@@ -1,0 +1,18 @@
+# 60b-radio-cognitiva: proyecto final del capítulo 60. Detecta los canales ocupados de una banda real
+# (ADC de 12 bits, una muestra por ciclo) y clasifica la señal de cada uno (AM, FM, QPSK, OFDM, LoRa).
+# Instancia por su ruta, sin copiarlos: el espectrómetro de soluciones/28-e10 (con la FFT de 28a, N = 128),
+# el CFAR de 60a, el DDC de 44a (con 43a, 29a y 26a) y la red densa de 53a con los pesos de entrena.py.
+# Las tablas rtl/w*.hex, tabla_cuarto.hex y ddc_comp.hex son enlaces a las de 28a y 44a.
+# rasgos.v es nuevo: se prueba solo (test_rasgos) y en la cadena (test_radio, con la banda de banda.py).
+top: radio_cognitiva
+reloj: clk
+verilog: [rtl/radio_cognitiva.v, rtl/rasgos.v, ../../soluciones/28-e10-espectrometro/rtl/espectrometro.v,
+          ../28a-fft/rtl/fft.v, ../60a-cfar/rtl/cfar.v, ../44a-ddc/rtl/ddc.v, ../43a-nco/rtl/nco.v,
+          ../29a-cic/rtl/cic_dec.v, ../26a-fir/rtl/fir_ts.v, ../53a-mlp-mnist/rtl/mlp.v]
+pruebas: [tb/test_rasgos.py, tb/test_radio.py]
+top_prueba: {test_rasgos: rasgos}
+frecuencia_mhz: 90
+vivado_mhz: 200
+# unos 60 multiplicadores: no caben en la ECP5 25K (28) ni en la GW2A-18 (48) del banco;
+# la ECP5 85K se coloca y se ruta aparte con ecp5_85k.py
+familias: [xilinx, intel, efinix, gatemate, nexus]

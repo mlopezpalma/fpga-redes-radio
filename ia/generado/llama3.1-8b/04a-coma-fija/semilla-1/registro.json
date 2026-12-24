@@ -1,0 +1,77 @@
+{
+ "id": "04a-coma-fija",
+ "capitulo": 4,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_coma_fija.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 26.8,
+   "tokens": 1468,
+   "tokens_prompt": 1877,
+   "lineas": 147,
+   "objetivo": "coma_fija",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:70: syntax error\ngenerado.v:70: error: Syntax error in task/function port declaration.\ngenerado.v:97: syntax error\ngenerado.v:113: error: Syntax error in task/function port declaration.\ngenerado.v:115: syntax error\ngenerado.v:116: error: Syntax error in task/function port declaration.\ngenerado.v:121: syntax error\ngenerado.v:122: error: malformed statement\ngenerado.v:132: syntax error\ngenerado.v:132: error: Incomprehensible case expression.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 25.7,
+   "tokens": 1394,
+   "tokens_prompt": 3510,
+   "lineas": 144,
+   "objetivo": "coma_fija",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:50: syntax error\ngenerado.v:50: error: Incomprehensible case expression.\ngenerado.v:70: syntax error\ngenerado.v:70: error: Syntax error in task/function port declaration.\ngenerado.v:96: syntax error\ngenerado.v:112: error: Syntax error in task/function port declaration.\ngenerado.v:114: syntax error\ngenerado.v:113: error: Port ``b'' has already been declared a port.\ngenerado.v:119: error: Syntax error in task/function port declaration.\ngenerado.v:119: syntax error\ngenerado.v:94: error: Syntax error defining function.\ngenerado.v:129: syntax error\ngenerado.v:129: error: Incomprehensible case expression.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 13.8,
+   "tokens": 725,
+   "tokens_prompt": 5114,
+   "lineas": 71,
+   "objetivo": "coma_fija",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:27: syntax error\ngenerado.v:27: error: Incomprehensible case expression.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 14.1,
+   "tokens": 729,
+   "tokens_prompt": 5909,
+   "lineas": 79,
+   "objetivo": "coma_fija",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:27: error: y is not a valid l-value in coma_fija.\ngenerado.v:13:      : y is declared here as wire.\ngenerado.v:33: error: y is not a valid l-value in coma_fija.\ngenerado.v:13:      : y is declared here as wire.\ngenerado.v:41: error: y is not a valid l-value in coma_fija.$unm_blk_5.\ngenerado.v:13:      : y is declared here as wire.\ngenerado.v:45: error: y is not a valid l-value in coma_fija.$unm_blk_5.\ngenerado.v:13:      : y is declared here as wire.\ngenerado.v:49: error: y is not a valid l-value in coma_fija.$unm_blk_5.\ngenerado.v:13:      : y is declared here as wire.\ngenerado.v:53: error: y is not a valid l-value in coma_fija.$unm_blk_5.\ngenerado.v:13:      : y is declared here as wire.\ngenerado.v:61: error: y is not a valid l-value in coma_fija.$unm_blk_5.\ngenerado.v:13:      : y is declared here as wire.\ngenerado.v:65: error: y is not a valid l-value in coma_fija.$unm_blk_5.\ngenerado.v:13:      : y is declared here as wire.\n8 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

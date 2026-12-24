@@ -1,0 +1,8 @@
+[
+ {
+  "capitulo": 9,
+  "id": "09a-arbitro",
+  "prompt": "Escribe en Verilog-2005 sintetizable el módulo arbitro #(N=4) con puertos clk, rst (síncrono, activo alto), req[N-1:0] y gnt[N-1:0] registrado. Turno rotatorio: busca desde ptr en orden circular la primera petición activa; gnt tiene un solo bit a 1 (el ganador) y ptr pasa al ganador + 1 (módulo N). Sin peticiones, gnt = 0 y ptr no cambia; rst pone gnt y ptr a 0. Sin divisores. Debe pasar tb/test_arbitro.py, que compara bit a bit con modelo.py (adjuntos). Escribe además un módulo arbitro_formal para SymbiYosys con las propiedades P1–P4 (una concesión, solo a quien pidió, sin ciclos perdidos, espera < N).",
+  "banco": "hdl/09a-arbitro"
+ }
+]

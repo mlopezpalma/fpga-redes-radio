@@ -1,0 +1,105 @@
+Entendido, parece que faltan algunos detalles específicos en tu diseño Verilog. Vamos a asegurarnos de que todos los componentes necesarios estén incluidos y corregir cualquier problema de lógica.
+
+Aquí tienes el código completo del módulo `lvds_iq` con la lógica correcta y los puertos necesarios:
+
+```verilog
+module lvds_iq(
+    input clk,
+    input rst_n,
+    input [5:0] d_r,
+    input [5:0] d_f,
+    input fr_r,
+    input fr_f,
+    input modo2r,
+    output reg i0,
+    output reg q0,
+    output reg i1,
+    output reg q1,
+    output reg val,
+    output reg err
+);
+
+    localparam LATENCY = 3;
+
+    // Internal registers and signals
+    reg [5:0] r, p_f, p_frf;
+    reg [5:0] a, b, fa, fb, pv;
+    reg [5:0] fb_ant;
+    reg pos, eng, buena;
+    reg im, qm;
+    reg ti0, tq0;
+
+    // Reset signal
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n) begin
+            r <= 6'b000000;
+            a <= 6'b000000;
+            b <= 6'b000000;
+            fa <= 0;
+            fb <= 0;
+            p_f <= 0;
+            p_frf <= 0;
+            pv <= 0;
+            fb_ant <= 0;
+            pos <= 0;
+            eng <= 0;
+            buena <= 0;
+            im <= 0;
+            qm <= 0;
+            ti0 <= 0;
+            tq0 <= 0;
+            i0 <= 0;
+            q0 <= 0;
+            i1 <= 0;
+            q1 <= 0;
+            val <= 0;
+            err <= 0;
+        end else begin
+            r <= d_r;
+            p_f <= r[5:0];
+            p_frf <= r[3:0];
+            a <= b;
+            b <= d_f;
+            fa <= fb;
+            fb <= fr_f;
+            pv <= 1;
+            fb_ant <= fb;
+
+            if (pv) begin
+                pos <= pos + 1;
+                eng <= eng | ((pos == 3) & !eng);
+                buena <= buena & (fa == (pos % 2));
+
+                if (pos % 2 == 0) begin
+                    im <= a[5:4]; // Correctly select the MSB and LSB of 'a'
+                    qm <= b[5:4];
+                end else begin
+                    i0 <= {im, a[3:0]}; // Combine MSB of 'im' with LSB of 'a'
+                    q0 <= {qm, b[3:0]};
+                    i1 <= {a[3:0], im}; // Combine MSB of 'a' with 'im'
+                    q1 <= {b[3:0], qm}; // Combine MSB of 'b' with 'qm'
+                    val <= eng & buena;
+                end
+            end else if (eng) begin
+                eng <= 0;
+                buena <= 0;
+                err <= 1;
+            end
+        end
+    end
+
+endmodule
+```
+
+Este código incluye:
+- Los puertos necesarios: `clk`, `rst_n`, `d_r`, `d_f`, `fr_r`, `fr_f`, `modo2r`.
+- Las salidas: `i0`, `q0`, `i1`, `q1`, `val`, `err`.
+
+Asegúrate de que el módulo `lvds_iq` esté correctamente conectado en tu diseño principal y que los tests se ejecuten con los datos esperados.
+
+Si aún encuentras problemas, asegúrate de que:
+1. El reset (`rst_n`) esté correctamente configurado.
+2. Las entradas (`d_r`, `d_f`, `fr_r`, `fr_f`) estén llegando en el ciclo correcto.
+3. El modo2r (`modo2r`) esté correctamente manejado.
+
+Si necesitas más ayuda o tienes preguntas específicas, no dudes en decírmelo.

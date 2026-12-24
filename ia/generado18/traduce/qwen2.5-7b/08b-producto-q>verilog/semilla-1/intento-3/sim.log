@@ -1,0 +1,44 @@
+semilla-1/intento-3/hdl/08b-producto-q/tb/test_producto_q.py", line 40, in compara
+                                                            y = dut.y.value.to_signed()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 806, in to_signed
+                                                            value = self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+    30.00ns INFO     cocotb.regression                  running test_producto_q.aleatoria (2/3)
+                                                            3000 pares al azar (semilla 8), uno de cada diez en los extremos.
+    70.00ns WARNING  cocotb.regression                  test_producto_q.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/08b-producto-q>verilog/semilla-1/intento-3/hdl/08b-producto-q/tb/test_producto_q.py", line 67, in aleatoria
+                                                            await compara(dut, [(valor(), valor()) for _ in range(3000)])
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/08b-producto-q>verilog/semilla-1/intento-3/hdl/08b-producto-q/tb/test_producto_q.py", line 40, in compara
+                                                            y = dut.y.value.to_signed()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 806, in to_signed
+                                                            value = self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+    70.00ns INFO     cocotb.regression                  running test_producto_q.arranque (3/3)
+                                                            Traza para el diagrama de tiempos: reset y latencia de 2 ciclos; cada par se mantiene dos ciclos.
+   110.00ns WARNING  cocotb.regression                  test_producto_q.arranque failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/08b-producto-q>verilog/semilla-1/intento-3/hdl/08b-producto-q/tb/test_producto_q.py", line 77, in arranque
+                                                            await compara(dut, [x for x in pares for _ in range(2)])
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/08b-producto-q>verilog/semilla-1/intento-3/hdl/08b-producto-q/tb/test_producto_q.py", line 40, in compara
+                                                            y = dut.y.value.to_signed()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 806, in to_signed
+                                                            value = self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+   110.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_producto_q.esquinas       FAIL          30.00           0.00      59976.61  **
+                                                        ** test_producto_q.aleatoria      FAIL          40.00           0.00      10307.16  **
+                                                        ** test_producto_q.arranque       FAIL          40.00           0.00      91156.46  **
+                                                        **************************************************************************************
+                                                        ** TESTS=3 PASS=0 FAIL=3 SKIP=0                110.00           0.01      14918.42  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia18/qwen2.5-7b/08b-producto-q>verilog/s1-k3/08b-producto-q/icarus-test_producto_q/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_producto_q/icarus": {"pasan": 0, "fallan": 3, "segundos": 0.2}}}

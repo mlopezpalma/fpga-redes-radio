@@ -1,0 +1,77 @@
+{
+ "id": "50a-bnn",
+ "capitulo": 50,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_bnn.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 18.8,
+   "tokens": 918,
+   "tokens_prompt": 3854,
+   "lineas": 105,
+   "objetivo": "bnn",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "ns must be constant.\ngenerado.v:16       : This MSB expression violates the rule: (C2)-('sd1)\ngenerado.v:16: error: Unable to bind parameter `C2' in `bnn'\ngenerado.v:16: error: Dimensions must be constant.\ngenerado.v:16       : This MSB expression violates the rule: (C2)-('sd1)\ngenerado.v:13: error: Unable to bind parameter `Q1' in `bnn'\ngenerado.v:13: error: Dimensions must be constant.\ngenerado.v:13       : This MSB expression violates the rule: (Q1)-('sd1)\ngenerado.v:13: error: Unable to bind parameter `Q1' in `bnn'\ngenerado.v:13: error: Dimensions must be constant.\ngenerado.v:13       : This MSB expression violates the rule: (Q1)-('sd1)\ngenerado.v:14: error: Unable to bind parameter `Q2' in `bnn'\ngenerado.v:14: error: Dimensions must be constant.\ngenerado.v:14       : This MSB expression violates the rule: (Q2)-('sd1)\ngenerado.v:14: error: Unable to bind parameter `Q2' in `bnn'\ngenerado.v:14: error: Dimensions must be constant.\ngenerado.v:14       : This MSB expression violates the rule: (Q2)-('sd1)\ngenerado.v:21: error: port ``clk'' is not a port of u_popcount.\ngenerado.v:21: error: port ``rst'' is not a port of u_popcount.\ngenerado.v:21: error: port ``popcount'' is not a port of u_popcount.\ngenerado.v:36: error: Unable to bind wire/reg/memory `Q1' in `bnn'\ngenerado.v:36: error: Unable to bind wire/reg/memory `C1' in `bnn'\ngenerado.v:36: error: Unable to elaborate condition expression.\ngenerado.v:45: error: Unable to bind wire/reg/memory `C1' in `bnn'\ngenerado.v:45: error: Unable to elaborate condition expression.\ngenerado.v:50: error: Unable to bind wire/reg/memory `Q1' in `bnn'\ngenerado.v:50: error: Unable to bind wire/reg/memory `C1' in `bnn'\ngenerado.v:50: error: Unable to elaborate condition expression.\ngenerado.v:65: error: Unable to bind wire/reg/memory `Q2' in `bnn'\ngenerado.v:65: error: Unable to bind wire/reg/memory `C2' in `bnn'\ngenerado.v:65: error: Unable to elaborate condition expression.\ngenerado.v:70: error: Unable to bind wire/reg/memory `C2' in `bnn'\ngenerado.v:70: error: Unable to elaborate condition expression.\ngenerado.v:75: error: Unable to bind wire/reg/memory `Q2' in `bnn'\ngenerado.v:75: error: Unable to bind wire/reg/memory `C2' in `bnn'\ngenerado.v:75: error: Unable to elaborate condition expression.\ngenerado.v:89: error: Unable to bind wire/reg/memory `Q2' in `bnn'\ngenerado.v:89: error: Unable to bind wire/reg/memory `C2' in `bnn'\ngenerado.v:89: error: Unable to elaborate condition expression.\n38 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 21.2,
+   "tokens": 1056,
+   "tokens_prompt": 5845,
+   "lineas": 105,
+   "objetivo": "bnn",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "ns must be constant.\ngenerado.v:16       : This MSB expression violates the rule: (C2)-('sd1)\ngenerado.v:16: error: Unable to bind parameter `C2' in `bnn'\ngenerado.v:16: error: Dimensions must be constant.\ngenerado.v:16       : This MSB expression violates the rule: (C2)-('sd1)\ngenerado.v:13: error: Unable to bind parameter `Q1' in `bnn'\ngenerado.v:13: error: Dimensions must be constant.\ngenerado.v:13       : This MSB expression violates the rule: (Q1)-('sd1)\ngenerado.v:13: error: Unable to bind parameter `Q1' in `bnn'\ngenerado.v:13: error: Dimensions must be constant.\ngenerado.v:13       : This MSB expression violates the rule: (Q1)-('sd1)\ngenerado.v:14: error: Unable to bind parameter `Q2' in `bnn'\ngenerado.v:14: error: Dimensions must be constant.\ngenerado.v:14       : This MSB expression violates the rule: (Q2)-('sd1)\ngenerado.v:14: error: Unable to bind parameter `Q2' in `bnn'\ngenerado.v:14: error: Dimensions must be constant.\ngenerado.v:14       : This MSB expression violates the rule: (Q2)-('sd1)\ngenerado.v:21: error: port ``clk'' is not a port of u_popcount.\ngenerado.v:21: error: port ``rst'' is not a port of u_popcount.\ngenerado.v:21: error: port ``popcount'' is not a port of u_popcount.\ngenerado.v:36: error: Unable to bind wire/reg/memory `Q1' in `bnn'\ngenerado.v:36: error: Unable to bind wire/reg/memory `C1' in `bnn'\ngenerado.v:36: error: Unable to elaborate condition expression.\ngenerado.v:45: error: Unable to bind wire/reg/memory `C1' in `bnn'\ngenerado.v:45: error: Unable to elaborate condition expression.\ngenerado.v:50: error: Unable to bind wire/reg/memory `Q1' in `bnn'\ngenerado.v:50: error: Unable to bind wire/reg/memory `C1' in `bnn'\ngenerado.v:50: error: Unable to elaborate condition expression.\ngenerado.v:65: error: Unable to bind wire/reg/memory `Q2' in `bnn'\ngenerado.v:65: error: Unable to bind wire/reg/memory `C2' in `bnn'\ngenerado.v:65: error: Unable to elaborate condition expression.\ngenerado.v:70: error: Unable to bind wire/reg/memory `C2' in `bnn'\ngenerado.v:70: error: Unable to elaborate condition expression.\ngenerado.v:75: error: Unable to bind wire/reg/memory `Q2' in `bnn'\ngenerado.v:75: error: Unable to bind wire/reg/memory `C2' in `bnn'\ngenerado.v:75: error: Unable to elaborate condition expression.\ngenerado.v:89: error: Unable to bind wire/reg/memory `Q2' in `bnn'\ngenerado.v:89: error: Unable to bind wire/reg/memory `C2' in `bnn'\ngenerado.v:89: error: Unable to elaborate condition expression.\n38 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 24.7,
+   "tokens": 1166,
+   "tokens_prompt": 7974,
+   "lineas": 111,
+   "objetivo": "bnn",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:12: syntax error\ngenerado.v:11: error: syntax error in parameter list.\ngenerado.v:96: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:96: warning: Static variable initialization requires explicit lifetime in this context.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 24.7,
+   "tokens": 1158,
+   "tokens_prompt": 9249,
+   "lineas": 111,
+   "objetivo": "bnn",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:96: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:96: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:27: warning: parameter BT not found in bnn.u_popcount.\ngenerado.v:27: warning: parameter S not found in bnn.u_popcount.\ngenerado.v:27: error: port ``clk'' is not a port of u_popcount.\ngenerado.v:27: error: port ``rst'' is not a port of u_popcount.\ngenerado.v:27: error: port ``popcount'' is not a port of u_popcount.\n3 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

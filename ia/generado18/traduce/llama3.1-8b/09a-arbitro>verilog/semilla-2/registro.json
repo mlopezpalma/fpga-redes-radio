@@ -1,0 +1,116 @@
+{
+ "id": "09a-arbitro>verilog",
+ "capitulo": 18,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 7.1,
+   "tokens": 400,
+   "tokens_prompt": 618,
+   "lineas": 46,
+   "objetivo": "arbitro",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_arbitro/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_arbitro.dirigida failed\n                                                        cocotb.regression.SimFailure: cocotb expected it would shut down the simulation, but the simulation ended prematurely. This could be due to an assertion failure or a call to an exit routine in the HDL, or due to the simulator running out of events to process (is your clock running?).\nWARNING  cocotb.regression                  test_arbitro.aleatoria failed\nWARNING  cocotb.regression                  test_arbitro.carga_alta failed\nWARNING  cocotb.regression                  test_arbitro.arranque failed\n                                                        ** test_arbitro.dirigida          FAIL           0.00           0.00          0.00  **\n                                                        ** test_arbitro.aleatoria         FAIL           0.00           0.00           nan  **\n                                                        ** test_arbitro.carga_alta        FAIL           0.00           0.00           nan  **\n                                                        ** test_arbitro.arranque          FAIL           0.00           0.00           nan  **\n                                                        **************************************************************************************\nERROR: generado.v:42: $readmemh's second argument must be a memory.\nRESULTADO {\"simulacion\": {\"test_arbitro/icarus\": {\"pasan\": 0, \"fallan\": 4, \"segundos\": 0.2}}}",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "no sintetizable"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 9.6,
+   "tokens": 543,
+   "tokens_prompt": 1364,
+   "lineas": 58,
+   "objetivo": "arbitro",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_arbitro/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_arbitro.dirigida failed\n                                                        cocotb.regression.SimFailure: cocotb expected it would shut down the simulation, but the simulation ended prematurely. This could be due to an assertion failure or a call to an exit routine in the HDL, or due to the simulator running out of events to process (is your clock running?).\nWARNING  cocotb.regression                  test_arbitro.aleatoria failed\nWARNING  cocotb.regression                  test_arbitro.carga_alta failed\nWARNING  cocotb.regression                  test_arbitro.arranque failed\n                                                        ** test_arbitro.dirigida          FAIL           0.00           0.00          0.00  **\n                                                        ** test_arbitro.aleatoria         FAIL           0.00           0.00           nan  **\n                                                        ** test_arbitro.carga_alta        FAIL           0.00           0.00           nan  **\n                                                        ** test_arbitro.arranque          FAIL           0.00           0.00           nan  **\n                                                        **************************************************************************************\nERROR: generado.v:21: $fscanf requires at least three argument.\nRESULTADO {\"simulacion\": {\"test_arbitro/icarus\": {\"pasan\": 0, \"fallan\": 4, \"segundos\": 0.2}}}",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "no sintetizable"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 9.4,
+   "tokens": 520,
+   "tokens_prompt": 2250,
+   "lineas": 59,
+   "objetivo": "arbitro",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:22: sorry: break statements not supported.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 10.1,
+   "tokens": 560,
+   "tokens_prompt": 2829,
+   "lineas": 61,
+   "objetivo": "arbitro",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_arbitro/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "gnt"
+    ],
+    "lsb1": 0.222,
+    "prueba": "test_arbitro"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_arbitro.dirigida failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_arbitro.py\", line 45, in dirigida\n                                                            assert gnt == esperado, f\"{c}: gnt={gnt:04b}, modelo {esperado:04b}\"\n                                                        AssertionError: ciclo 3, req=1111: gnt=0000, modelo 0001\n                                                        assert 0 == 1\nINFO     cocotb.regression                  running test_arbitro.aleatoria (2/4)\nWARNING  cocotb.regression                  test_arbitro.aleatoria failed\n                                                          File \"test_arbitro.py\", line 59, in aleatoria\n                                                        AssertionError: ciclo 3, req=0111: gnt=0000, modelo 0001\nINFO     cocotb.regression                  running test_arbitro.carga_alta (3/4)\nWARNING  cocotb.regression                  test_arbitro.carga_alta failed\n                                                          File \"test_arbitro.py\", line 69, in carga_alta\nINFO     cocotb.regression                  running test_arbitro.arranque (4/4)\nWARNING  cocotb.regression                  test_arbitro.arranque failed\n                                                          File \"test_arbitro.py\", line 81, in arranque\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_arbitro.dirigida          FAIL          30.00           0.00      48278.24  **\n                                                        ** test_arbitro.aleatoria         FAIL          30.00           0.00      97455.44  **\n                                                        ** test_arbitro.carga_alta        FAIL          30.00           0.00      96089.17  **\n                                                        ** test_arbitro.arranque          FAIL          30.00           0.00      80917.71  **\n                                                        **************************************************************************************\nERROR: generado.v:28: No se pudo abrir el fichero de configuración.\n       Time: 0 Scope: arbitro",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "no sintetizable"
+  }
+ ],
+ "fin": true
+}

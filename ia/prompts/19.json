@@ -1,0 +1,8 @@
+[
+ {
+  "capitulo": 19,
+  "id": "19a-acelerador-wb",
+  "prompt": "Escribe en Verilog-2005 sintetizable el módulo acelerador_wb con los puertos de hdl/19a-acelerador-wb/rtl/acelerador_wb.v: esclavo Wishbone B4 clásico de 32 bits, reset síncrono rst activo alto, wb_adr_i de 3 bits (dirección de palabra), ACK registrado (ack <= cyc & stb & ~ack) y dato de lectura registrado que sale con el ACK. Mapa: 0 ID=0x19A00100; 1 CTRL (escribir el bit 0 con wb_sel_i[0] borra ACC y N; se lee 0); 2 A, cuatro int8 con wb_sel_i por byte; 3 B, ídem, y escribirlo suma a ACC A0·B0+A1·B1+A2·B2+A3·B3 con signo (productos registrados en una etapa, árbol de 18 bits y acumulador de 32 bits que da la vuelta en la siguiente; borrar tiene prioridad); 4 ACC; 5 N, número de escrituras de B; 6 DESPL (bits 4:0, solo con wb_sel_i[0]); 7 RES = min(max(ACC >>> DESPL, 0), 127). Debe pasar tb/test_acelerador.py, que compara bit a bit con modelo.py (adjuntos).",
+  "banco": "hdl/19a-acelerador-wb"
+ }
+]

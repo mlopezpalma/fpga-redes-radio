@@ -1,0 +1,77 @@
+{
+ "id": "37a-mezclador-iq",
+ "capitulo": 37,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_mezclador_iq.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 11.9,
+   "tokens": 612,
+   "tokens_prompt": 1906,
+   "lineas": 56,
+   "objetivo": "mezclador_iq",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:15: warning: implicit definition of wire 'fcw'.\ngenerado.v:16: warning: implicit definition of wire 'coseno'.\ngenerado.v:17: warning: implicit definition of wire 'sen'.\ngenerado.v:37: warning: implicit definition of wire 'producto_iq'.\ngenerado.v:38: warning: implicit definition of wire 'producto_q'.\ngenerado.v:12: error: Unable to bind parameter `A' in `mezclador_iq'\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 13.5,
+   "tokens": 727,
+   "tokens_prompt": 2676,
+   "lineas": 61,
+   "objetivo": "mezclador_iq",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:7: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 16.6,
+   "tokens": 896,
+   "tokens_prompt": 3462,
+   "lineas": 90,
+   "objetivo": "mezclador_iq",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:18: warning: implicit definition of wire 'coseno'.\ngenerado.v:19: warning: implicit definition of wire 'sen'.\ngenerado.v:63: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 16.7,
+   "tokens": 882,
+   "tokens_prompt": 4449,
+   "lineas": 93,
+   "objetivo": "mezclador_iq",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:18: warning: implicit definition of wire 'coseno'.\ngenerado.v:19: warning: implicit definition of wire 'sen'.\ngenerado.v:70: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

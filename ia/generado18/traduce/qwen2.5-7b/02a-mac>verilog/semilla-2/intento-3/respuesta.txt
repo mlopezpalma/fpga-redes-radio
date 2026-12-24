@@ -1,0 +1,64 @@
+El problema se debe a la forma en que se están declarando y utilizando los parámetros y señales en Verilog. Asegurémonos de que todas las declaraciones sean correctas y consistentes.
+
+Aquí tienes el código corregido:
+
+```verilog
+module mac #(
+  parameter int WA = 16,
+  parameter int WB = 16,
+  parameter int WACC = 40
+) (
+  input wire clk,
+  input wire rst,
+  input wire en,
+  input wire clr,
+  input signed [WA-1:0] a,
+  input signed [WB-1:0] b,
+  output reg signed [WACC-1:0] acc,
+  output reg val
+);
+  reg [WA-1:0] ar;
+  reg [WB-1:0] br;
+  reg [WA+WB-1:0] p;
+  reg en1, clr1, en2, clr2;
+
+  always @(posedge clk) begin
+    if (rst) begin
+      ar <= 0;
+      br <= 0;
+      en1 <= 0;
+      clr1 <= 0;
+      en2 <= 0;
+      clr2 <= 0;
+      acc <= 0;
+      val <= 0;
+    end else begin
+      ar <= a;
+      br <= b;
+      en1 <= !(rst) ? en : 0;
+      clr1 <= clr;
+      p <= ar * br;
+      en2 <= !(rst) ? en1 : 0;
+      clr2 <= clr1;
+      if (rst) begin
+        acc <= 0;
+        val <= 0;
+      end else if (en2) begin
+        if (clr2) begin
+          acc <= p[WACC-1:0];
+        end else begin
+          acc <= acc + p[WACC-1:0];
+        end
+        val <= en2;
+      end
+    end
+  end
+endmodule
+```
+
+### Explicación de las correcciones:
+1. **Parámetros y Declaraciones**: Aseguramos que los parámetros se declaren correctamente y que las señales sean consistentes.
+2. **Condicionales en `always` block**: Se utilizan operadores lógicos para simplificar la condición (`!(rst)` en lugar de `rst == 0`).
+3. **Inicialización en `always` block**: Se inicializan todas las señales al inicio del bloque `always`.
+
+Este código debería correr sin errores y cumplir con el diseño especificado.

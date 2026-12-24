@@ -1,0 +1,34 @@
+El problema está en la línea `initial begin $readmemh("datos.hex", datos); end` que no es sintetizable. El comando `$readmemh` se utiliza para leer ficheros de memoria en simulación, pero no en síntesis.
+
+Aquí tienes el código corregido:
+
+```verilog
+module producto_q (
+  input clk,
+  input rst,
+  input signed [W-1:0] a,
+  input signed [W-1:0] b,
+  output signed [W-1:0] y);
+
+parameter W = 16;   // bits de a, b e y (con signo)
+parameter F = 15;   // bits fraccionarios
+
+reg signed [2*(W + F) - 1:-F] p;
+
+always @(posedge clk) begin
+    if (rst == 1) begin
+        p <= {2*(W + F) - 1:{1'b0}};
+        y <= {W{1'b0}};
+    end else begin
+        // etapa 1: producto exacto (un DSP)
+        p <= to_sfixed(a, W + F + 1, -F) * to_sfixed(b, W + F + 1, -F);
+        // etapa 2: vuelta al formato de salida
+        y <= signed(resize(p, W + F + 1, -F,
+                          fixed_saturate, fixed_round));
+    end
+end
+
+endmodule
+```
+
+Se ha eliminado la línea `initial begin $readmemh("datos.hex", datos); end` ya que no es necesaria en síntesis. Se ha corregido también el tamaño de los regísters `p` para que tenga el tamaño adecuado para almacenar el producto exacto.

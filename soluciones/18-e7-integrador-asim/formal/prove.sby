@@ -1,0 +1,14 @@
+# 18.7: prove de P2 y P3 (`ifdef FORMAL de rtl/integrador_asim.v)
+[options]
+mode prove
+depth 24
+
+[engines]
+smtbmc z3
+
+[script]
+read -formal integrador_asim.v
+prep -top integrador_asim
+
+[files]
+../rtl/integrador_asim.v

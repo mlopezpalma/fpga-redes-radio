@@ -1,0 +1,34 @@
+{
+ "intento": 2,
+ "segundos_generacion": 9.7,
+ "tokens": 571,
+ "tokens_prompt": 1407,
+ "lineas": 65,
+ "objetivo": "fifo_sincrona",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_fifo_sincrona/icarus": {
+   "pasan": 0,
+   "fallan": 4,
+   "segundos": 0.6
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 2,
+  "senales": [
+   "llena",
+   "ocupacion",
+   "vacia"
+  ],
+  "lsb1": 0.71,
+  "prueba": "test_fifo_sincrona"
+ },
+ "errores_sim": ", 1, 1, 0), (1, 1,...0, 1, 1, 0), (2, 1, 0, 0, 1)), (4, (None, 0, 1, 1, 0), (3, 1, 0, 0, 1)), (5, (None, 0, 1, 1, 0), (4, 1, 0, 0, 1)), ...]\nINFO     cocotb.regression                  running test_fifo_sincrona.aleatoria (3/4)\nWARNING  cocotb.regression                  test_fifo_sincrona.aleatoria failed\n                                                          File \"test_fifo_sincrona.py\", line 62, in aleatoria\n                                                        AssertionError: 6000 ciclos distintos del modelo, el primero (0, (None, 0, 1, 1, 0), (None, 0, 0, 0, 1))\n                                                        assert not [(0, (None, 0, 1, 1, 0), (None, 0, 0, 0, 1)), (1, (None, 0, 1, 1, 0), (None, 0, 0, 0, 1)), (2, (None, 0, 1, 1, 0), (No... 0), (183, 1, 0, 1, 0)), (4, (None, 0, 1, 1, 0), (None, 0, 0, 1, 0)), (5, (None, 0, 1, 1, 0), (None, 0, 0, 0, 1)), ...]\nINFO     cocotb.regression                  running test_fifo_sincrona.traza (4/4)\nWARNING  cocotb.regression                  test_fifo_sincrona.traza failed\n                                                          File \"test_fifo_sincrona.py\", line 72, in traza\n                                                        AssertionError: 12 ciclos distintos del modelo, el primero (0, (None, 0, 1, 1, 0), (None, 0, 0, 0, 1))\n                                                        assert not [(0, (None, 0, 1, 1, 0), (None, 0, 0, 0, 1)), (1, (None, 0, 1, 1, 0), (None, 0, 0, 0, 2)), (2, (None, 0, 1, 1, 0), (No... 1, 0), (17, 1, 0, 0, 2)), (4, (None, 0, 1, 1, 0), (34, 1, 0, 0, 2)), (5, (None, 0, 1, 1, 0), (None, 0, 0, 0, 2)), ...]\nINFO     cocotb.regression                  ********************************************************************************************\n                                                        ** test_fifo_sincrona.llenar_y_vaciar   FAIL         415.00           0.00     128074.80  **\n                                                        ** test_fifo_sincrona.a_la_vez          FAIL         525.00           0.00     145218.78  **\n                                                        ** test_fifo_sincrona.aleatoria         FAIL       60015.00           0.41     148086.28  **\n                                                        ** test_fifo_sincrona.traza             FAIL         135.00           0.00      82497.51  **\n                                                        ********************************************************************************************",
+ "segundos_banco": 1.0,
+ "tipo_fallo": "otro"
+}

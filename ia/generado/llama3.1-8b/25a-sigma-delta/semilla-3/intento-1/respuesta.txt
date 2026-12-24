@@ -1,0 +1,45 @@
+Aquí está el código en Verilog-2005 sintetizable para el módulo `sigma_delta`:
+```verilog
+module sigma_delta #(parameter W = 16, ORDEN = 2, G = 5) (
+    input clk,
+    input rst,
+    input [W-1:0] x,
+    output reg signed [(W+G-1):0] w1,
+    output reg signed [(W+G-1):0] w2,
+    output y
+);
+
+reg signed [(W+G-1):0] v;
+
+always @(posedge clk) begin
+    if (rst) begin
+        w1 <= 0;
+        w2 <= 0;
+    end else begin
+        s = w2 ? 1 : (ORDEN == 1 ? 1 : 0);
+        y <= ~s;
+        v <= (s == 1) ? ((1 << (W-1)) - 1) : -(1 << (W-1));
+        if (ORDEN == 2) begin
+            w1 <= w1 + x - v;
+            w2 <= w2 + w1 - 2 * v;
+        end else begin
+            w1 <= w1 + x - v;
+        end
+    end
+end
+
+always_comb begin
+    v = (s == 1) ? ((1 << (W-1)) - 1) : -(1 << (W-1));
+end
+
+endmodule
+```
+Este código define el módulo `sigma_delta` con los parámetros `W`, `ORDEN` y `G`. Los puertos de entrada son `clk` (reloj), `rst` (reset) y `x` (entrada de señal). El puerto de salida es `y` (salida del integrador).
+
+El módulo utiliza un bloque `always @(posedge clk)` para actualizar los valores de los integradores y la salida en cada flanco del reloj. Si el reset está activo, se inicializan los integradores a cero.
+
+En la rama `else`, se calcula el signo `s` de los integradores según el orden seleccionado. Luego, se calcula la salida `y` como el complemento de dos del signo `s`.
+
+El bloque `always_comb` define una función combinacional para calcular la salida `v` en cada instante.
+
+Este código debería ser sintetizable y pasar los pruebas proporcionadas.

@@ -1,0 +1,32 @@
+{
+ "intento": 3,
+ "segundos_generacion": 16.0,
+ "tokens": 862,
+ "tokens_prompt": 4176,
+ "lineas": 101,
+ "objetivo": "barrido",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_barrido/icarus": {
+   "pasan": 0,
+   "fallan": 4,
+   "segundos": 0.5
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 0,
+  "senales": [
+   "led"
+  ],
+  "lsb1": 0.188,
+  "prueba": "test_barrido"
+ },
+ "errores_sim": "on el modelo\"\n                                                        AssertionError: 106 discrepancias con el modelo\n                                                        assert 106 == 0\nINFO     cocotb.regression                  running test_barrido.rebote_corto_no_cuenta (2/4)\nWARNING  cocotb.regression                  test_barrido.rebote_corto_no_cuenta failed\n                                                          File \"test_barrido.py\", line 69, in rebote_corto_no_cuenta\n                                                        AssertionError: 157 discrepancias con el modelo\n                                                        assert 157 == 0\nINFO     cocotb.regression                  running test_barrido.aleatoria (3/4)\nWARNING  cocotb.regression                  test_barrido.aleatoria failed\n                                                          File \"test_barrido.py\", line 83, in aleatoria\n                                                        AssertionError: 7506 discrepancias con el modelo\n                                                        assert 7506 == 0\nINFO     cocotb.regression                  running test_barrido.traza_pulsacion (4/4)\nWARNING  cocotb.regression                  test_barrido.traza_pulsacion failed\n                                                          File \"traza.py\", line 39, in captura\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: barrido contains no child object named s2\nINFO     cocotb.regression                  *********************************************************************************************\n                                                        ** test_barrido.barrido_libre            FAIL        1060.00           0.01     131968.48  **\n                                                        ** test_barrido.rebote_corto_no_cuenta   FAIL        1220.00           0.01     140303.23  **\n                                                        ** test_barrido.aleatoria                FAIL       50040.00           0.34     149199.08  **\n                                                        ** test_barrido.traza_pulsacion          FAIL          10.00           0.00      42993.36  **\n                                                        *********************************************************************************************",
+ "segundos_banco": 0.8,
+ "tipo_fallo": "otro"
+}

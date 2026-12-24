@@ -1,0 +1,113 @@
+{
+ "id": "02a-mac>vhdl",
+ "capitulo": 18,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "vhdl",
+ "adjuntos": [],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 8.6,
+   "tokens": 501,
+   "tokens_prompt": 689,
+   "lineas": 61,
+   "objetivo": "mac",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.vhd:54:40: can't match type conversion with type array type \"unresolved_signed\"\n",
+   "segundos_banco": 0.1,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 8.5,
+   "tokens": 486,
+   "tokens_prompt": 1261,
+   "lineas": 61,
+   "objetivo": "mac",
+   "compila": true,
+   "avisos_anchura": "",
+   "simulacion": {
+    "test_mac/icarus": {
+     "pasan": 6,
+     "fallan": 0,
+     "segundos": 0.6
+    },
+    "test_mac/ghdl": {
+     "pasan": 2,
+     "fallan": 4,
+     "segundos": 0.8
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "errores_sim": " errores == 0, f\"{errores} ciclos distintos del modelo\"\n                                                        AssertionError: 16 ciclos distintos del modelo\n                                                        assert 16 == 0\nINFO     cocotb.regression                  running test_mac.extremos (2/6)\nWARNING  cocotb.regression                  test_mac.aleatoria failed\n                                                          File \"test_mac.py\", line 90, in aleatoria\n                                                        AssertionError: 4998 ciclos distintos del modelo\n                                                        assert 4998 == 0\nINFO     cocotb.regression                  running test_mac.reset_en_marcha (5/6)\nWARNING  cocotb.regression                  test_mac.reset_en_marcha failed\n                                                          File \"test_mac.py\", line 98, in reset_en_marcha\n                                                        AssertionError: 49 ciclos distintos del modelo\n                                                        assert 49 == 0\nINFO     cocotb.regression                  running test_mac.arranque (6/6)\nWARNING  cocotb.regression                  test_mac.arranque failed\n                                                          File \"test_mac.py\", line 113, in arranque\n                                                        AssertionError: 10 ciclos distintos del modelo\n                                                        assert 10 == 0\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_mac.producto_escalar      FAIL         211.00           0.00     112701.75  **\n                                                        ** test_mac.extremos              PASS        5171.00           0.03     169020.59  **\n                                                        ** test_mac.aleatoria             FAIL       50061.00           0.39     128146.62  **\n                                                        ** test_mac.reset_en_marcha       FAIL         561.00           0.00     129589.60  **\n                                                        ** test_mac.arranque              FAIL         181.00           0.00      92065.48  **\n                                                        **************************************************************************************",
+   "segundos_banco": 1.7,
+   "tipo_fallo": "otro"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 9.9,
+   "tokens": 539,
+   "tokens_prompt": 2262,
+   "lineas": 60,
+   "objetivo": "mac",
+   "compila": true,
+   "avisos_anchura": "",
+   "simulacion": {
+    "test_mac/icarus": {
+     "pasan": 6,
+     "fallan": 0,
+     "segundos": 0.6
+    },
+    "test_mac/ghdl": {
+     "pasan": 2,
+     "fallan": 4,
+     "segundos": 0.7
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "errores_sim": " errores == 0, f\"{errores} ciclos distintos del modelo\"\n                                                        AssertionError: 16 ciclos distintos del modelo\n                                                        assert 16 == 0\nINFO     cocotb.regression                  running test_mac.extremos (2/6)\nWARNING  cocotb.regression                  test_mac.aleatoria failed\n                                                          File \"test_mac.py\", line 90, in aleatoria\n                                                        AssertionError: 4998 ciclos distintos del modelo\n                                                        assert 4998 == 0\nINFO     cocotb.regression                  running test_mac.reset_en_marcha (5/6)\nWARNING  cocotb.regression                  test_mac.reset_en_marcha failed\n                                                          File \"test_mac.py\", line 98, in reset_en_marcha\n                                                        AssertionError: 49 ciclos distintos del modelo\n                                                        assert 49 == 0\nINFO     cocotb.regression                  running test_mac.arranque (6/6)\nWARNING  cocotb.regression                  test_mac.arranque failed\n                                                          File \"test_mac.py\", line 113, in arranque\n                                                        AssertionError: 10 ciclos distintos del modelo\n                                                        assert 10 == 0\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_mac.producto_escalar      FAIL         211.00           0.00     109175.67  **\n                                                        ** test_mac.extremos              PASS        5171.00           0.03     171013.28  **\n                                                        ** test_mac.aleatoria             FAIL       50061.00           0.38     130247.19  **\n                                                        ** test_mac.reset_en_marcha       FAIL         561.00           0.00     135284.52  **\n                                                        ** test_mac.arranque              FAIL         181.00           0.00      97271.30  **\n                                                        **************************************************************************************",
+   "segundos_banco": 1.7,
+   "tipo_fallo": "otro"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 13.3,
+   "tokens": 737,
+   "tokens_prompt": 3316,
+   "lineas": 60,
+   "objetivo": "mac",
+   "compila": true,
+   "avisos_anchura": "",
+   "simulacion": {
+    "test_mac/icarus": {
+     "pasan": 6,
+     "fallan": 0,
+     "segundos": 0.6
+    },
+    "test_mac/ghdl": {
+     "pasan": 2,
+     "fallan": 4,
+     "segundos": 0.7
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "errores_sim": " errores == 0, f\"{errores} ciclos distintos del modelo\"\n                                                        AssertionError: 16 ciclos distintos del modelo\n                                                        assert 16 == 0\nINFO     cocotb.regression                  running test_mac.extremos (2/6)\nWARNING  cocotb.regression                  test_mac.aleatoria failed\n                                                          File \"test_mac.py\", line 90, in aleatoria\n                                                        AssertionError: 4998 ciclos distintos del modelo\n                                                        assert 4998 == 0\nINFO     cocotb.regression                  running test_mac.reset_en_marcha (5/6)\nWARNING  cocotb.regression                  test_mac.reset_en_marcha failed\n                                                          File \"test_mac.py\", line 98, in reset_en_marcha\n                                                        AssertionError: 49 ciclos distintos del modelo\n                                                        assert 49 == 0\nINFO     cocotb.regression                  running test_mac.arranque (6/6)\nWARNING  cocotb.regression                  test_mac.arranque failed\n                                                          File \"test_mac.py\", line 113, in arranque\n                                                        AssertionError: 10 ciclos distintos del modelo\n                                                        assert 10 == 0\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_mac.producto_escalar      FAIL         211.00           0.00     116713.87  **\n                                                        ** test_mac.extremos              PASS        5171.00           0.03     172406.25  **\n                                                        ** test_mac.aleatoria             FAIL       50061.00           0.38     130405.18  **\n                                                        ** test_mac.reset_en_marcha       FAIL         561.00           0.00     137161.47  **\n                                                        ** test_mac.arranque              FAIL         181.00           0.00      96387.65  **\n                                                        **************************************************************************************",
+   "segundos_banco": 1.7,
+   "tipo_fallo": "otro"
+  }
+ ],
+ "fin": true
+}

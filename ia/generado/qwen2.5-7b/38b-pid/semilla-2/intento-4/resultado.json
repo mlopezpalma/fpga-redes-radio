@@ -1,0 +1,34 @@
+{
+ "intento": 4,
+ "segundos_generacion": 15.3,
+ "tokens": 767,
+ "tokens_prompt": 5784,
+ "lineas": 68,
+ "objetivo": "pid",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_pid/icarus": {
+   "pasan": 0,
+   "fallan": 5,
+   "segundos": 0.8
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 3,
+  "senales": [
+   "sat",
+   "u",
+   "val"
+  ],
+  "tipo": "reset",
+  "prueba": "test_pid"
+ },
+ "errores_sim": "                                                       Traceback (most recent call last):\n                                                          File \"test_pid.py\", line 87, in escalones\n                                                            assert int(dut.val.value) == 1, \"val no sube a la latencia esperada\"\n                                                        AssertionError: val no sube a la latencia esperada\n                                                        assert 0 == 1\n                                                         +  where 0 = int(Logic('0'))\nWARNING  cocotb.regression                  test_pid.aleatoria failed\n                                                          File \"test_pid.py\", line 102, in aleatoria\nWARNING  cocotb.regression                  test_pid.lazo_cerrado failed\n                                                          File \"test_pid.py\", line 113, in lazo_cerrado\nWARNING  cocotb.regression                  test_pid.antiwindup failed\n                                                          File \"test_pid.py\", line 127, in antiwindup\nWARNING  cocotb.regression                  test_pid.ondas failed\n                                                          File \"traza.py\", line 39, in captura\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: pid contains no child object named fase\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_pid.escalones             FAIL          80.00           0.00      76040.35  **\n                                                        ** test_pid.aleatoria             FAIL          80.00           0.00     102433.70  **\n                                                        ** test_pid.lazo_cerrado          FAIL         110.00           0.00      41243.59  **\n                                                        ** test_pid.antiwindup            FAIL         110.00           0.00     102265.46  **\n                                                        ** test_pid.ondas                 FAIL          30.00           0.00      58348.27  **\n                                                        **************************************************************************************",
+ "segundos_banco": 1.4,
+ "tipo_fallo": "reset"
+}

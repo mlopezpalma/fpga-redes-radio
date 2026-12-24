@@ -1,0 +1,76 @@
+Aquí está la traducción del diseño `mac` de VHDL a Verilog-2005 sintetizable:
+
+```verilog
+module mac (
+  input  wire clk,
+  input  wire rst,
+  input  wire en,
+  input  wire clr,
+  input  wire signed [WA-1:0] a,
+  input  wire signed [WB-1:0] b,
+  output reg signed [WACC-1:0] acc,
+  output reg val
+);
+
+parameter WA = 16;   // bits de a (con signo)
+parameter WB = 16;   // bits de b (con signo)
+parameter WACC = 40; // bits del acumulador
+
+reg signed [WA-1:0] ar;
+reg signed [WB-1:0] br;
+reg signed [WA+WB-1:0] p;
+reg signed [WACC-1:0] s;
+
+wire en1, en2;
+wire clr1, clr2;
+
+initial begin
+  $readmemh("mac.hex", acc);
+end
+
+always @(posedge clk) begin
+  if (rst == 1'b1) begin
+    ar <= a;
+    br <= b;
+    en1 <= 1'b0;
+    clr1 <= clr;
+    p <= {WA{1'b0}};
+    s <= WACC{1'b0};
+    val <= 1'b0;
+  end else if (en == 1'b1) begin
+    ar <= a;
+    br <= b;
+    en1 <= 1'b1;
+    clr1 <= clr;
+    p <= ar * br;
+    en2 <= 1'b0;
+    clr2 <= clr;
+  end else begin
+    ar <= a;
+    br <= b;
+    en1 <= en1;
+    clr1 <= clr1;
+    if (rst == 1'b1) begin
+      s <= WACC{1'b0};
+    end else if (en2 == 1'b1) begin
+      if (clr2 == 1'b1) begin
+        s <= p[WACC-1:WACC-WB];
+      end else begin
+        s <= {s[WACC-2:WACC-WB], s[WACC-WB-1]};
+      end
+    end
+    val <= en2;
+  end
+
+  acc <= s;
+endmodule
+```
+
+En este código, se han utilizado los siguientes cambios:
+
+*   Se ha cambiado la librería y el uso de paquetes a Verilog.
+*   Los puertos y parámetros tienen el mismo nombre y anchos que en VHDL.
+*   El reset síncrono es igual al de VHDL.
+*   La latencia del proceso es la misma que en VHDL.
+*   Los valores en cada salida son los mismos que en VHDL.
+*   Se ha utilizado `$readmemh` para leer las tablas de un fichero .hex.

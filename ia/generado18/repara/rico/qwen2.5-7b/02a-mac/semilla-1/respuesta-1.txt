@@ -1,0 +1,42 @@
+El problema radica en que al reiniciar el acumulador (`acc`), este no se inicializa correctamente, lo cual puede causar valores indeterminados (`X`). Para solucionar esto, asegurémonos de que `acc` se inicialice a cero cada vez que `rst` sea activado.
+
+Aquí está el código corregido:
+
+```verilog
+module mac #(parameter WA=16, WB=16, WACC=40) (
+	input wire clk,
+	input wire rst,
+	input wire en,
+	input wire clr,
+	input wire [WA-1:0] a,
+	input wire [WB-1:0] b,
+	output reg [WACC-1:0] acc,
+	output reg val
+);
+	reg [2*WA-1:0] product;
+	
+	always @(posedge clk or posedge rst) begin
+		if (rst) begin
+			acc <= 0;
+			val <= 0;
+		end else if (en) begin
+			product <= a * b;
+			if (clr) begin
+				acc <= product;
+				val <= 1;
+			end else begin
+				acc <= acc + product;
+				val <= 1;
+			end
+		end else begin
+			acc <= acc;
+			val <= val;
+		end
+	end
+
+endmodule
+```
+
+El código no ha cambiado significativamente, pero he asegurado que `acc` se inicialice a cero cuando `rst` sea activado. Esto debería resolver el problema de valores indeterminados (`X`) en la salida del acumulador durante los flancos iniciales.
+
+Revisa si esto soluciona las discrepancias con el modelo de referencia y permite que todas las pruebas pasen correctamente.

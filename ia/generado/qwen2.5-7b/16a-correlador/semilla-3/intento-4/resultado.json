@@ -1,0 +1,32 @@
+{
+ "intento": 4,
+ "segundos_generacion": 11.9,
+ "tokens": 606,
+ "tokens_prompt": 5004,
+ "lineas": 47,
+ "objetivo": "correlador",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_correlador/icarus": {
+   "pasan": 0,
+   "fallan": 5,
+   "segundos": 0.4
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 0,
+  "senales": [
+   "y"
+  ],
+  "tipo": "reset",
+  "prueba": "test_correlador"
+ },
+ "errores_sim": " cocotb.regression                  test_correlador.patron failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_correlador.py\", line 56, in patron\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_correlador.extremos (2/5)\nWARNING  cocotb.regression                  test_correlador.extremos failed\n                                                          File \"test_correlador.py\", line 63, in extremos\nINFO     cocotb.regression                  running test_correlador.ruido (3/5)\nWARNING  cocotb.regression                  test_correlador.ruido failed\n                                                          File \"test_correlador.py\", line 69, in ruido\nINFO     cocotb.regression                  running test_correlador.aleatoria (4/5)\nWARNING  cocotb.regression                  test_correlador.aleatoria failed\n                                                          File \"test_correlador.py\", line 77, in aleatoria\nINFO     cocotb.regression                  running test_correlador.traza (5/5)\nWARNING  cocotb.regression                  test_correlador.traza failed\n                                                          File \"test_correlador.py\", line 87, in traza\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_correlador.patron         FAIL         660.00           0.01      70842.47  **\n                                                        ** test_correlador.extremos       FAIL         670.00           0.01      78478.43  **\n                                                        ** test_correlador.ruido          FAIL         670.00           0.01      76981.93  **\n                                                        ** test_correlador.aleatoria      FAIL         860.00           0.01      62620.33  **\n                                                        ** test_correlador.traza          FAIL         770.00           0.02      49911.62  **\n                                                        **************************************************************************************",
+ "segundos_banco": 0.8,
+ "tipo_fallo": "reset"
+}

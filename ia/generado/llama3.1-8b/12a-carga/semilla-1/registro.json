@@ -1,0 +1,86 @@
+{
+ "id": "12a-carga",
+ "capitulo": 12,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 12.5,
+   "tokens": 732,
+   "tokens_prompt": 280,
+   "lineas": 63,
+   "objetivo": "carga",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:19: error: Cannot assign to array a. Did you forget a word index?\ngenerado.v:30: error: array 'l' index must be a constant in this context.\ngenerado.v:47: error: Could not find variable ``firma'' in ``carga''\ngenerado.v:48: error: Could not find variable ``fin'' in ``carga''\ngenerado.v:14: error: Unable to bind wire/reg/memory `clk' in `carga'\ngenerado.v:14: error: Failed to evaluate event expression 'posedge clk'.\n6 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 15.6,
+   "tokens": 891,
+   "tokens_prompt": 1189,
+   "lineas": 114,
+   "objetivo": "carga",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:63: syntax error\ngenerado.v:63: error: Invalid module instantiation\ngenerado.v:65: syntax error\ngenerado.v:65: error: Invalid module instantiation\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 13.0,
+   "tokens": 734,
+   "tokens_prompt": 2168,
+   "lineas": 100,
+   "objetivo": "carga",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:62: syntax error\ngenerado.v:62: error: Invalid module instantiation\ngenerado.v:64: syntax error\ngenerado.v:64: error: Invalid module instantiation\ngenerado.v:66: syntax error\ngenerado.v:66: error: Invalid module instantiation\ngenerado.v:68: syntax error\ngenerado.v:68: error: Invalid module instantiation\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 11.4,
+   "tokens": 629,
+   "tokens_prompt": 3032,
+   "lineas": 86,
+   "objetivo": "carga",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_carga/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.3
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_carga.hasta_parar failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_carga.py\", line 20, in parametros\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: carga contains no child object named SALTO\n                                                        During handling of the above exception, another exception occurred:\n                                                          File \"test_carga.py\", line 49, in hasta_parar\n                                                        AttributeError: carga contains no child object named firma\nINFO     cocotb.regression                  running test_carga.reset_en_marcha (2/4)\nWARNING  cocotb.regression                  test_carga.reset_en_marcha failed\n                                                          File \"test_carga.py\", line 59, in reset_en_marcha\nINFO     cocotb.regression                  running test_carga.aleatoria (3/4)\nWARNING  cocotb.regression                  test_carga.aleatoria failed\n                                                          File \"test_carga.py\", line 67, in aleatoria\nINFO     cocotb.regression                  running test_carga.traza_arranque (4/4)\nWARNING  cocotb.regression                  test_carga.traza_arranque failed\n                                                          File \"test_carga.py\", line 85, in traza_arranque\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_carga.hasta_parar         FAIL           0.00           0.00          0.00  **\n                                                        ** test_carga.reset_en_marcha     FAIL           0.00           0.00          0.00  **\n                                                        ** test_carga.aleatoria           FAIL           0.00           0.00          0.00  **\n                                                        ** test_carga.traza_arranque      FAIL           0.00           0.00          0.00  **\n                                                        **************************************************************************************",
+   "segundos_banco": 1.5,
+   "tipo_fallo": "no sintetizable"
+  }
+ ],
+ "fin": true
+}

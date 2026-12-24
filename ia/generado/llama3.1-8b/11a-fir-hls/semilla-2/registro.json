@@ -1,0 +1,79 @@
+{
+ "id": "11a-fir-hls",
+ "capitulo": 11,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "hls",
+ "adjuntos": [
+  "fir_coef.h",
+  "fir_tb.cpp",
+  "tb/test_fir.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 4.0,
+   "tokens": 146,
+   "tokens_prompt": 2564,
+   "lineas": 17,
+   "objetivo": "fir",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "ERROR: [HLS 207-3801] unknown type name 'coef_t' (./fir_coef.h:2:14)\nERROR: [HLS 207-3776] use of undeclared identifier 'N' (./fir_coef.h:2:26)\nERROR: [HLS 207-3776] use of undeclared identifier 'hls' (fir.cpp:4:10)\nERROR: [HLS 207-3701] variable has incomplete type 'void' (fir.cpp:4:6)\nERROR: [HLS 207-1198] expected '(' for function-style cast or type construction (fir.cpp:4:32)\nERROR: [HLS 207-3776] use of undeclared identifier 'x' (fir.cpp:4:35)\nERROR: [HLS 207-3776] use of undeclared identifier 'hls' (fir.cpp:4:38)\nERROR: [HLS 207-1198] expected '(' for function-style cast or type construction (fir.cpp:4:60)\nERROR: [HLS 207-3776] use of undeclared identifier 'y' (fir.cpp:4:63)\nERROR: [HLS 207-1263] expected ';' after top level declarator (fir.cpp:4:65)\nERROR: [HLS 207-5514] '#pragma HLS' is only allowed in function scope (fir.cpp:13:9)\nERROR: [HLS 207-3801] unknown type name 'y' (fir.cpp:14:2)\nERROR: [HLS 207-1228] expected unqualified-id (fir.cpp:14:4)\nERROR: [HLS 207-1237] extraneous closing brace ('}') (fir.cpp:15:3)\nERROR: [HLS 207-1237] extraneous closing brace ('}') (fir.cpp:16:1)",
+   "segundos_banco": 6.1,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 2.8,
+   "tokens": 130,
+   "tokens_prompt": 3158,
+   "lineas": 15,
+   "objetivo": "fir",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "ERROR: [HLS 207-3801] unknown type name 'coef_t' (./fir_coef.h:2:14)\nERROR: [HLS 207-3776] use of undeclared identifier 'N' (./fir_coef.h:2:26)\nERROR: [HLS 207-3776] use of undeclared identifier 'hls' (fir.cpp:4:10)\nERROR: [HLS 207-3701] variable has incomplete type 'void' (fir.cpp:4:6)\nERROR: [HLS 207-1198] expected '(' for function-style cast or type construction (fir.cpp:4:32)\nERROR: [HLS 207-3776] use of undeclared identifier 'x' (fir.cpp:4:35)\nERROR: [HLS 207-3776] use of undeclared identifier 'hls' (fir.cpp:4:38)\nERROR: [HLS 207-1198] expected '(' for function-style cast or type construction (fir.cpp:4:60)\nERROR: [HLS 207-3776] use of undeclared identifier 'y' (fir.cpp:4:63)\nERROR: [HLS 207-1263] expected ';' after top level declarator (fir.cpp:4:65)",
+   "segundos_banco": 4.6,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 4.1,
+   "tokens": 206,
+   "tokens_prompt": 3609,
+   "lineas": 18,
+   "objetivo": "fir",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "ERROR: [HLS 207-3801] unknown type name 'coef_t' (./fir_coef.h:2:14)\nERROR: [HLS 207-3776] use of undeclared identifier 'N' (./fir_coef.h:2:26)\nERROR: [HLS 207-3776] use of undeclared identifier 'hls' (fir.cpp:4:10)\nERROR: [HLS 207-3701] variable has incomplete type 'void' (fir.cpp:4:6)\nERROR: [HLS 207-1198] expected '(' for function-style cast or type construction (fir.cpp:4:32)\nERROR: [HLS 207-3776] use of undeclared identifier 'x' (fir.cpp:4:35)\nERROR: [HLS 207-3776] use of undeclared identifier 'hls' (fir.cpp:4:38)\nERROR: [HLS 207-1198] expected '(' for function-style cast or type construction (fir.cpp:4:60)\nERROR: [HLS 207-3776] use of undeclared identifier 'y' (fir.cpp:4:63)\nERROR: [HLS 207-1263] expected ';' after top level declarator (fir.cpp:4:65)",
+   "segundos_banco": 6.1,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 4.4,
+   "tokens": 220,
+   "tokens_prompt": 4136,
+   "lineas": 21,
+   "objetivo": "fir",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "ERROR: [HLS 207-3801] unknown type name 'coef_t' (./fir_coef.h:2:14)\nERROR: [HLS 207-3776] use of undeclared identifier 'N' (./fir_coef.h:2:26)\nERROR: [HLS 207-3776] use of undeclared identifier 'hls' (fir.cpp:7:10)\nERROR: [HLS 207-3701] variable has incomplete type 'void' (fir.cpp:7:6)\nERROR: [HLS 207-3789] unexpected type name 'dato_t': expected expression (fir.cpp:7:22)\nERROR: [HLS 207-3776] use of undeclared identifier 'x' (fir.cpp:7:31)\nERROR: [HLS 207-3776] use of undeclared identifier 'hls' (fir.cpp:7:34)\nERROR: [HLS 207-3789] unexpected type name 'dato_t': expected expression (fir.cpp:7:46)\nERROR: [HLS 207-3776] use of undeclared identifier 'y' (fir.cpp:7:55)\nERROR: [HLS 207-1263] expected ';' after top level declarator (fir.cpp:7:57)",
+   "segundos_banco": 6.1,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

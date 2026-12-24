@@ -1,0 +1,33 @@
+{
+ "intento": 2,
+ "segundos_generacion": 9.6,
+ "tokens": 519,
+ "tokens_prompt": 3474,
+ "lineas": 63,
+ "objetivo": "pid",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_pid/icarus": {
+   "pasan": 0,
+   "fallan": 5,
+   "segundos": 0.8
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 3,
+  "senales": [
+   "sat",
+   "u"
+  ],
+  "tipo": "reset",
+  "prueba": "test_pid"
+ },
+ "errores_sim": "int(dut.val.value) == 1, \"val no sube a la latencia esperada\"\n                                                          File \"handle.py\", line 461, in __getattr__\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: pid contains no child object named val\nINFO     cocotb.regression                  running test_pid.aleatoria (2/5)\nWARNING  cocotb.regression                  test_pid.aleatoria failed\n                                                          File \"test_pid.py\", line 102, in aleatoria\nINFO     cocotb.regression                  running test_pid.lazo_cerrado (3/5)\nWARNING  cocotb.regression                  test_pid.lazo_cerrado failed\n                                                          File \"test_pid.py\", line 113, in lazo_cerrado\nINFO     cocotb.regression                  running test_pid.antiwindup (4/5)\nWARNING  cocotb.regression                  test_pid.antiwindup failed\n                                                          File \"test_pid.py\", line 127, in antiwindup\nINFO     cocotb.regression                  running test_pid.ondas (5/5)\nWARNING  cocotb.regression                  test_pid.ondas failed\n                                                          File \"traza.py\", line 39, in captura\n                                                        AttributeError: pid contains no child object named fase\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_pid.escalones             FAIL          80.00           0.00      90403.85  **\n                                                        ** test_pid.aleatoria             FAIL          80.00           0.00     157322.99  **\n                                                        ** test_pid.lazo_cerrado          FAIL         110.00           0.00      92167.29  **\n                                                        ** test_pid.antiwindup            FAIL         110.00           0.00      97594.04  **\n                                                        ** test_pid.ondas                 FAIL          30.00           0.00      59790.50  **\n                                                        **************************************************************************************",
+ "segundos_banco": 3.3,
+ "tipo_fallo": "reset"
+}

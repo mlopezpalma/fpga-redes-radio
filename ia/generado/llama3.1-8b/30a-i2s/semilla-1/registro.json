@@ -1,0 +1,113 @@
+{
+ "id": "25a-i2s",
+ "capitulo": 25,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_i2s.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 15.9,
+   "tokens": 821,
+   "tokens_prompt": 2457,
+   "lineas": 93,
+   "objetivo": "i2s",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:25: error: Unable to bind parameter `PERIODOS' in `i2s'\ngenerado.v:25: error: Dimensions must be constant.\ngenerado.v:25       : This MSB expression violates the rule: (PERIODOS)-('sd1)\ngenerado.v:24: error: Unable to bind parameter `PERIODOS' in `i2s'\ngenerado.v:24: error: Dimensions must be constant.\ngenerado.v:24       : This MSB expression violates the rule: ((PERIODOS)*('sd2))-('sd1)\ngenerado.v:66: error: Unable to bind wire/reg/memory `PERIODOS' in `i2s'\ngenerado.v:66: error: Unable to bind wire/reg/memory `PERIODOS' in `i2s'\ngenerado.v:66: error: Unable to elaborate condition expression.\n7 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 15.2,
+   "tokens": 827,
+   "tokens_prompt": 3520,
+   "lineas": 92,
+   "objetivo": "i2s",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_i2s/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "pide"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_i2s"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_i2s.tx_dirigida failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_i2s.py\", line 73, in tx_dirigida\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: i2s contains no child object named bclk. Did you mean: 'clk'?\nINFO     cocotb.regression                  running test_i2s.rx_aleatoria (2/4)\nWARNING  cocotb.regression                  test_i2s.rx_aleatoria failed\n                                                          File \"test_i2s.py\", line 86, in rx_aleatoria\nINFO     cocotb.regression                  running test_i2s.lazo_aleatorio (3/4)\nWARNING  cocotb.regression                  test_i2s.lazo_aleatorio failed\n                                                          File \"test_i2s.py\", line 98, in lazo_aleatorio\nINFO     cocotb.regression                  running test_i2s.arranque (4/4)\nWARNING  cocotb.regression                  test_i2s.arranque failed\n                                                          File \"traza.py\", line 39, in captura\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_i2s.tx_dirigida           FAIL          30.00           0.00      61184.65  **\n                                                        ** test_i2s.rx_aleatoria          FAIL          40.00           0.00      73714.38  **\n                                                        ** test_i2s.lazo_aleatorio        FAIL          40.00           0.00     141126.33  **\n                                                        ** test_i2s.arranque              FAIL          10.00           0.00      49900.69  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.5,
+   "tipo_fallo": "otro"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 17.3,
+   "tokens": 908,
+   "tokens_prompt": 4787,
+   "lineas": 95,
+   "objetivo": "i2s",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:73: error: Could not find variable ``bclk'' in ``i2s''\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 17.0,
+   "tokens": 883,
+   "tokens_prompt": 5771,
+   "lineas": 94,
+   "objetivo": "i2s",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_i2s/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "pide"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_i2s"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_i2s.tx_dirigida failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_i2s.py\", line 73, in tx_dirigida\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_i2s.rx_aleatoria (2/4)\nWARNING  cocotb.regression                  test_i2s.rx_aleatoria failed\n                                                          File \"test_i2s.py\", line 86, in rx_aleatoria\nINFO     cocotb.regression                  running test_i2s.lazo_aleatorio (3/4)\nWARNING  cocotb.regression                  test_i2s.lazo_aleatorio failed\n                                                          File \"test_i2s.py\", line 98, in lazo_aleatorio\nINFO     cocotb.regression                  running test_i2s.arranque (4/4)\nWARNING  cocotb.regression                  test_i2s.arranque failed\n                                                          File \"test_i2s.py\", line 109, in arranque\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_i2s.tx_dirigida           FAIL          90.00           0.00      91674.25  **\n                                                        ** test_i2s.rx_aleatoria          FAIL         100.00           0.00     103227.72  **\n                                                        ** test_i2s.lazo_aleatorio        FAIL         100.00           0.00     138218.53  **\n                                                        ** test_i2s.arranque              FAIL         100.00           0.00     111614.87  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.5,
+   "tipo_fallo": "reset"
+  }
+ ],
+ "fin": true
+}

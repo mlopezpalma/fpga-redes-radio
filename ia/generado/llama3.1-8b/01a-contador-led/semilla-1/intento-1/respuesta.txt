@@ -1,0 +1,57 @@
+A continuación, te presento el módulo `led_respira` en Verilog-2005 sintetizable:
+```verilog
+module led_respira #(
+  parameter N = 25,
+  parameter W = 8
+) (
+  input clk,
+  input rst,
+  output reg [N-1:0] cuenta,
+  output reg led_parpadeo,
+  output reg led_respira
+);
+
+reg [N-1:0] cuenta_ant;
+wire brillo;
+
+always @(posedge clk)
+begin
+  if (rst)
+    cuenta <= '0;
+  else
+    cuenta <= cuenta + 1;
+end
+
+assign brillo = (cuenta[W-1:W-N+1] == 'b1) ? ~((cuenta[N-2:N-W]) & ((1 << W) - 1)) : (cuenta[N-2:N-W]);
+
+always @(posedge clk)
+begin
+  if (rst)
+    led_parpadeo <= 0;
+  else
+    led_parpadeo <= (cuenta[N-1] == 'b1);
+end
+
+assign led_respira = ((cuenta[W-1:0] < brillo) && (cuenta[W-1:0] < cuenta_ant[W-1:0]));
+
+always @(posedge clk)
+begin
+  if (rst)
+    cuenta_ant <= '0;
+  else
+    cuenta_ant <= cuenta;
+end
+
+endmodule
+```
+Este módulo tiene las siguientes entradas y salidas:
+
+* `clk`: reloj de entrada.
+* `rst`: reset síncrono, activo alto.
+* `cuenta`: contador de N bits, salida registrada.
+* `led_parpadeo`: bit del contador N-1, salida registrada.
+* `led_respira`: valor booleano que indica si el LED está encendido, salida registrada.
+
+El módulo cuenta con un estado interno llamado `cuenta_ant` que almacena el valor de la cuenta en el ciclo anterior. El brillo se calcula a partir del valor de la cuenta y se invierte en la segunda mitad si el bit N-1 es 1. La salida `led_respira` se calcula como la comparación entre el valor actual de la cuenta y el brillo, con el valor de la cuenta en el ciclo anterior.
+
+Espero que esto te sea útil. Recuerda que debes adaptar los parámetros N y W a las necesidades específicas de tu diseño.

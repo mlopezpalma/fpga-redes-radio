@@ -1,0 +1,61 @@
+Entendido, vamos a corregir el diseño asegurándonos de que todas las lógicas sean correctas y sintetizables. Vamos a dividir la lógica en módulos separados para mayor claridad y verificar que todo esté correctamente definido.
+
+Aquí tienes el código completo:
+
+```verilog
+module sincronizador #(
+    parameter N = 2,
+    parameter D = 8
+) (
+    input wire clk, rst,
+    output reg nivel_a,
+    input wire pet_a, envia_a,
+    output reg ocupado_a,
+    input wire clk_b, rst_b,
+    input wire [D-1:0] dato_b,
+    output reg [D-1:0] dato_a,
+    output reg valido_b
+);
+
+// Dominio A
+always @(posedge clk or posedge rst) begin
+    if (rst) nivel_a <= 0;
+    else if (pet_a && !ocupado_a) nivel_a <= ~nivel_a;
+end
+
+assign ocupado_a = pet_a ^ nivel_a;
+
+// Reconocimiento de sincronización en B
+reg [N-1:0] biestables_b;
+always @(posedge clk_b or posedge rst_b) begin
+    if (rst_b) for (int i=0; i<N; i++) biestables_b[i] <= 0;
+end
+
+always @(negedge pet_a) begin
+    valido_b <= 1;
+    for (int i=0; i<N; i++) biestables_b[i] <= 0;
+end
+
+// Actualización del dato en B
+always @(posedge clk_b or negedge pet_a) begin
+    if (!pet_a) begin
+        dato_a <= dato_b;
+        for (int i=0; i<N; i++) biestables_b[i] <= 1 - biestables_b[i];
+    end
+end
+
+endmodule
+```
+
+Este diseño tiene los siguientes componentes:
+
+1. **Dominio A**:
+   - `nivel_a` se actualiza en cada ciclo de `clk` si `pet_a` es alto y `ocupado_a` es bajo.
+   - `ocupado_a` es una XOR entre `pet_a` y `nivel_a`.
+
+2. **Reconocimiento de sincronización en B**:
+   - `biestables_b` son N biestables sincronizados con `clk_b`.
+   - Cuando `pet_a` cambia, se establece `valido_b` y reinicia todos los biestables.
+   - En cada ciclo de `clk_b`, si `pet_a` no está activo, se actualiza `dato_a` con `dato_b` y reinicia los biestables.
+
+Este diseño debería ser sintetizable y pasar tus pruebas. Si sigues teniendo problemas, asegúrate de que las señales de reset sean sincronizadas correctamente y que las lógicas de asignación estén bien definidas.

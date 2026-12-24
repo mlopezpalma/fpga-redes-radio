@@ -1,0 +1,77 @@
+{
+ "id": "35b-kalman",
+ "capitulo": 35,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_kalman.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 28.9,
+   "tokens": 1450,
+   "tokens_prompt": 3776,
+   "lineas": 120,
+   "objetivo": "kalman",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:20: syntax error\ngenerado.v:20: error: syntax error in parameter list.\ngenerado.v:26: error: 'k0' has already been declared in this scope.\ngenerado.v:10:      : It was declared here as a variable.\ngenerado.v:66: syntax error\ngenerado.v:66: error: malformed statement\ngenerado.v:86: syntax error\ngenerado.v:86: error: malformed statement\ngenerado.v:120: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 26.1,
+   "tokens": 1348,
+   "tokens_prompt": 5384,
+   "lineas": 116,
+   "objetivo": "kalman",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:20: syntax error\ngenerado.v:20: error: syntax error in parameter list.\ngenerado.v:35: syntax error\ngenerado.v:35: error: malformed statement\ngenerado.v:46: syntax error\ngenerado.v:46: error: malformed statement\ngenerado.v:65: syntax error\ngenerado.v:65: error: malformed statement\ngenerado.v:116: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 27.2,
+   "tokens": 1364,
+   "tokens_prompt": 6874,
+   "lineas": 115,
+   "objetivo": "kalman",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:20: syntax error\ngenerado.v:20: error: syntax error in parameter list.\ngenerado.v:35: syntax error\ngenerado.v:35: error: malformed statement\ngenerado.v:46: syntax error\ngenerado.v:46: error: malformed statement\ngenerado.v:65: syntax error\ngenerado.v:65: error: malformed statement\ngenerado.v:115: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 27.9,
+   "tokens": 1359,
+   "tokens_prompt": 8380,
+   "lineas": 117,
+   "objetivo": "kalman",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:20: syntax error\ngenerado.v:20: error: syntax error in parameter list.\ngenerado.v:35: syntax error\ngenerado.v:35: error: malformed statement\ngenerado.v:46: syntax error\ngenerado.v:46: error: malformed statement\ngenerado.v:65: syntax error\ngenerado.v:65: error: malformed statement\ngenerado.v:116: val_sal definition conflicts with definition at generado.v:6.\ngenerado.v:117: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

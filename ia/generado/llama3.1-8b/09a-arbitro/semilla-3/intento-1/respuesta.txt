@@ -1,0 +1,60 @@
+Aquí tienes el módulo `arbitro` en Verilog-2005 sintetizable:
+```verilog
+module arbitro #(parameter N = 4)
+    (
+        input  logic clk,
+        input  logic rst,
+        input  logic [N-1:0] req,
+        output logic [N-1:0] gnt
+    );
+
+    reg [N-1:0] ptr;
+    reg [N-1:0] gnt_reg;
+
+    always @(posedge clk)
+        if (rst)
+            ptr <= 0;
+        else
+            ptr <= ptr + 1;
+
+    always @(posedge clk)
+        if (rst)
+            gnt_reg <= 0;
+        else begin
+            logic [N-1:0] idx;
+            if (req == (1 << N) - 1) begin
+                idx = ptr + (ptr < N-1 ? 1 : 0);
+            end
+            else begin
+                for (int i = 0; i < N; i++) begin
+                    if ((req >> i) & 1)
+                        idx[i] = 1;
+                end
+                idx[ptr] = 1;
+            end
+            gnt_reg <= 1 << idx.ptr;
+        end
+
+    always @(posedge clk)
+        gnt <= gnt_reg;
+
+endmodule
+```
+Y aquí tienes el módulo `arbitro_formal` en SymbiYosys para probar las propiedades P1-P4:
+```sbsv
+module arbitro_formal(N, req, gnt);
+
+input  [N-1:0] N; // número de peticiones
+input  [N-1:0] req; // peticiones activas
+output logic [N-1:0] gnt; // concesión
+
+property P1: (req == 0) |-> (gnt == 0);
+property P2: (req != 0) |-> (gnt != 0);
+property P3: (req != 0) & (gnt == 0) |-> ((next req == 0) |-> (next gnt == 1));
+property P4: (req != 0) & (gnt != 0) |-> ((next req == 0) |-> (next gnt == 0));
+
+assert property(P1 & P2 & P3 & P4);
+
+endmodule
+```
+Espero que esto te ayude a probar la funcionalidad del árbitro y a verificar las propiedades P1-P4.

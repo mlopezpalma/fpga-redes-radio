@@ -1,0 +1,8 @@
+[
+ {
+  "capitulo": 42,
+  "id": "42a-mezclador-iq",
+  "prompt": "Escribe en Verilog-2005 sintetizable el módulo mezclador_iq #(W=12) con los puertos de hdl/42a-mezclador-iq/rtl/mezclador_iq.v: entrada real x con signo de W bits, una muestra por ciclo; oscilador local con el módulo nco de hdl/43a-nco (N=32, P=12, A=16, latencia 4, adjunto); x se retrasa 4 ciclos para multiplicarla por su muestra del oscilador; i = (x·coseno + 2^14) >>> 15 y q = (2^14 − x·seno) >>> 15, ambas de W+1 bits con signo; un registro tras los productos y otro tras el redondeo, latencia 6 de x a (i, q); reset síncrono rst que solo va al NCO. Debe pasar tb/test_mezclador_iq.py, que compara bit a bit con modelo.py (adjuntos).",
+  "banco": "hdl/42a-mezclador-iq"
+ }
+]

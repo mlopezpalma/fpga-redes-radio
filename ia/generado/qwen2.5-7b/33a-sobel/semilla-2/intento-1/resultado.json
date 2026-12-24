@@ -1,0 +1,37 @@
+{
+ "intento": 1,
+ "segundos_generacion": 10.4,
+ "tokens": 536,
+ "tokens_prompt": 2183,
+ "lineas": 62,
+ "objetivo": "ventana3x3",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_sobel/icarus": {
+   "pasan": 0,
+   "fallan": 4,
+   "segundos": 0.5
+  },
+  "test_ventana/icarus": {
+   "pasan": 0,
+   "fallan": 3,
+   "segundos": 0.4
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 5,
+  "senales": [
+   "val_s"
+  ],
+  "lsb1": 1.0,
+  "prueba": "test_sobel"
+ },
+ "errores_sim": "ia failed\nINFO     cocotb.regression                  running test_sobel.saturacion (4/4)\nWARNING  cocotb.regression                  test_sobel.saturacion failed\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_sobel.imagen_real         FAIL          50.00           0.09        534.55  **\n                                                        ** test_sobel.con_huecos          FAIL          80.00           0.08        954.10  **\n                                                        ** test_sobel.aleatoria           FAIL          60.00           0.02       3505.69  **\n                                                        ** test_sobel.saturacion          FAIL          60.00           0.01      11324.33  **\n                                                        **************************************************************************************\nWARNING  cocotb.regression                  test_ventana.imagen_real failed\nINFO     cocotb.regression                  running test_ventana.aleatoria (2/3)\nWARNING  cocotb.regression                  test_ventana.aleatoria failed\nINFO     cocotb.regression                  running test_ventana.traza_cambio_de_linea (3/3)\nWARNING  cocotb.regression                  test_ventana.traza_cambio_de_linea failed\n                                                          File \"traza.py\", line 39, in captura\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: ventana3x3 contains no child object named col\nINFO     cocotb.regression                  ********************************************************************************************\n                                                        ** test_ventana.imagen_real             FAIL          30.00           0.07        433.66  **\n                                                        ** test_ventana.aleatoria               FAIL          40.00           0.00       8000.40  **\n                                                        ** test_ventana.traza_cambio_de_linea   FAIL          30.00           0.00      31298.87  **\n                                                        ********************************************************************************************",
+ "segundos_banco": 12.6,
+ "tipo_fallo": "otro"
+}

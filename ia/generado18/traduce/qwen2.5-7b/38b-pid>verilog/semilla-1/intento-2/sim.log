@@ -1,0 +1,40 @@
+    Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/33b-pid>verilog/semilla-1/intento-2/hdl/33b-pid/tb/test_pid.py", line 127, in antiwindup
+                                                            res[f"aw{aw}"] = await lazo(dut, 2.0, 0.5, 0.0, 450, 60, aw=aw)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/33b-pid>verilog/semilla-1/intento-2/hdl/33b-pid/tb/test_pid.py", line 69, in lazo
+                                                            hw = await muestra(dut, ref, med, kp, ki, kd, aw)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/33b-pid>verilog/semilla-1/intento-2/hdl/33b-pid/tb/test_pid.py", line 47, in muestra
+                                                            assert int(dut.val.value) == 1, "val no sube a la latencia esperada"
+                                                        AssertionError: val no sube a la latencia esperada
+                                                        assert 0 == 1
+                                                         +  where 0 = int(Logic('0'))
+                                                         +    where Logic('0') = LogicObject(pid.val).value
+                                                         +      where LogicObject(pid.val) = HierarchyObject(pid with definition pid (at /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/33b-pid>verilog/semilla-1/intento-2/hdl/33b-pid/rtl/generado.v)).val
+   380.00ns INFO     cocotb.regression                  running test_pid.ondas (5/5)
+                                                            Traza para el diagrama de tiempos: dos muestras y el multiplicador compartido.
+   460.00ns WARNING  cocotb.regression                  test_pid.ondas failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/33b-pid>verilog/semilla-1/intento-2/hdl/33b-pid/tb/test_pid.py", line 141, in ondas
+                                                            hw = await muestra(dut, ref, med, g(1.5), g(0.25), g(0.5))
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/33b-pid>verilog/semilla-1/intento-2/hdl/33b-pid/tb/test_pid.py", line 47, in muestra
+                                                            assert int(dut.val.value) == 1, "val no sube a la latencia esperada"
+                                                        AssertionError: val no sube a la latencia esperada
+                                                        assert 0 == 1
+                                                         +  where 0 = int(Logic('0'))
+                                                         +    where Logic('0') = LogicObject(pid.val).value
+                                                         +      where LogicObject(pid.val) = HierarchyObject(pid with definition pid (at /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/33b-pid>verilog/semilla-1/intento-2/hdl/33b-pid/rtl/generado.v)).val
+   460.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_pid.escalones             FAIL          80.00           0.00      92870.56  **
+                                                        ** test_pid.aleatoria             FAIL          80.00           0.00     166017.82  **
+                                                        ** test_pid.lazo_cerrado          FAIL         110.00           0.00      26254.47  **
+                                                        ** test_pid.antiwindup            FAIL         110.00           0.00     106386.78  **
+                                                        ** test_pid.ondas                 FAIL          80.00           0.00      69629.40  **
+                                                        **************************************************************************************
+                                                        ** TESTS=5 PASS=0 FAIL=5 SKIP=0                460.00           0.01      48337.39  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia18/qwen2.5-7b/33b-pid>verilog/s1-k2/33b-pid/icarus-test_pid/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_pid/icarus": {"pasan": 0, "fallan": 5, "segundos": 0.8}}}
+/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/33b-pid>verilog/semilla-1/intento-2/hdl/33b-pid/rtl/generado.v:56: warning: Static variable initialization requires explicit lifetime in this context.
+/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/33b-pid>verilog/semilla-1/intento-2/hdl/33b-pid/rtl/generado.v:57: warning: Static variable initialization requires explicit lifetime in this context.

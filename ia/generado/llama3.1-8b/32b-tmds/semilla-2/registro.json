@@ -1,0 +1,149 @@
+{
+ "id": "27b-tmds",
+ "capitulo": 27,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_tmds.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 17.5,
+   "tokens": 895,
+   "tokens_prompt": 2588,
+   "lineas": 54,
+   "objetivo": "tmds",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_tmds/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.6
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "q"
+    ],
+    "lsb1": 0.029,
+    "prueba": "test_tmds"
+   },
+   "errores_sim": "              File \"test_tmds.py\", line 41, in caracteres_de_control\n                                                            assert errores == 0, f\"{errores} caracteres distintos del modelo\"\n                                                        AssertionError: 11 caracteres distintos del modelo\n                                                        assert 11 == 0\nINFO     cocotb.regression                  running test_tmds.exhaustiva (2/4)\nWARNING  cocotb.regression                  test_tmds.exhaustiva failed\n                                                          File \"test_tmds.py\", line 61, in exhaustiva\n                                                            assert modelo.decodifica(q) == (\"d\", entradas[k - modelo.LATENCIA][2])\n                                                        AssertionError: assert ('d', 254) == ('d', 0)\n                                                         +  where ('d', 254) = <function decodifica at 0x7d7e1acf17e0>(0)\nWARNING  cocotb.regression                  test_tmds.aleatoria failed\n                                                          File \"test_tmds.py\", line 75, in aleatoria\n                                                        AssertionError: assert ('d', 72) == ('d', 146)\n                                                         +  where ('d', 72) = <function decodifica at 0x7d7e1acf17e0>(146)\nWARNING  cocotb.regression                  test_tmds.arranque failed\n                                                          File \"test_tmds.py\", line 87, in arranque\n                                                        AssertionError: assert ('c', 0) == ('d', 7)\n                                                         +  where ('c', 0) = <function decodifica at 0x7d7e1acf17e0>(852)\n                                                        ** test_tmds.caracteres_de_control   FAIL         255.00           0.00      64421.42  **\n                                                        ** test_tmds.exhaustiva              FAIL          45.00           0.07        689.31  **\n                                                        ** test_tmds.aleatoria               FAIL          45.00           0.18        243.44  **\n                                                        ** test_tmds.arranque                FAIL         125.00           0.00      37697.45  **\n                                                        *****************************************************************************************",
+   "segundos_banco": 1.4,
+   "tipo_fallo": "latencia"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 20.6,
+   "tokens": 1087,
+   "tokens_prompt": 3998,
+   "lineas": 78,
+   "objetivo": "tmds",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_tmds/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.6
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "q"
+    ],
+    "lsb1": 0.029,
+    "prueba": "test_tmds"
+   },
+   "errores_sim": "                                           Traceback (most recent call last):\n                                                          File \"test_tmds.py\", line 41, in caracteres_de_control\n                                                            assert errores == 0, f\"{errores} caracteres distintos del modelo\"\n                                                        AssertionError: 11 caracteres distintos del modelo\n                                                        assert 11 == 0\nINFO     cocotb.regression                  running test_tmds.exhaustiva (2/4)\nWARNING  cocotb.regression                  test_tmds.exhaustiva failed\n                                                          File \"test_tmds.py\", line 61, in exhaustiva\n                                                            assert modelo.decodifica(q) == (\"d\", entradas[k - modelo.LATENCIA][2])\n                                                        AssertionError: assert ('d', 254) == ('d', 0)\n                                                         +  where ('d', 254) = <function decodifica at 0x73e5aa5617e0>(0)\nWARNING  cocotb.regression                  test_tmds.aleatoria failed\n                                                          File \"test_tmds.py\", line 75, in aleatoria\n                                                        AssertionError: assert ('d', 254) == ('d', 146)\nWARNING  cocotb.regression                  test_tmds.arranque failed\n                                                          File \"test_tmds.py\", line 87, in arranque\n                                                        AssertionError: assert ('c', 0) == ('d', 7)\n                                                         +  where ('c', 0) = <function decodifica at 0x73e5aa5617e0>(852)\n                                                        ** test_tmds.caracteres_de_control   FAIL         255.00           0.00      64827.25  **\n                                                        ** test_tmds.exhaustiva              FAIL          45.00           0.07        689.41  **\n                                                        ** test_tmds.aleatoria               FAIL          45.00           0.19        242.88  **\n                                                        ** test_tmds.arranque                FAIL         125.00           0.00      35269.92  **\n                                                        *****************************************************************************************",
+   "segundos_banco": 1.4,
+   "tipo_fallo": "latencia"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 26.1,
+   "tokens": 1337,
+   "tokens_prompt": 5575,
+   "lineas": 104,
+   "objetivo": "tmds",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_tmds/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.6
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "q"
+    ],
+    "lsb1": 0.029,
+    "prueba": "test_tmds"
+   },
+   "errores_sim": "                                           Traceback (most recent call last):\n                                                          File \"test_tmds.py\", line 41, in caracteres_de_control\n                                                            assert errores == 0, f\"{errores} caracteres distintos del modelo\"\n                                                        AssertionError: 11 caracteres distintos del modelo\n                                                        assert 11 == 0\nINFO     cocotb.regression                  running test_tmds.exhaustiva (2/4)\nWARNING  cocotb.regression                  test_tmds.exhaustiva failed\n                                                          File \"test_tmds.py\", line 61, in exhaustiva\n                                                            assert modelo.decodifica(q) == (\"d\", entradas[k - modelo.LATENCIA][2])\n                                                        AssertionError: assert ('d', 254) == ('d', 0)\n                                                         +  where ('d', 254) = <function decodifica at 0x7a7c5bbf17e0>(0)\nWARNING  cocotb.regression                  test_tmds.aleatoria failed\n                                                          File \"test_tmds.py\", line 75, in aleatoria\n                                                        AssertionError: assert ('d', 254) == ('d', 146)\nWARNING  cocotb.regression                  test_tmds.arranque failed\n                                                          File \"test_tmds.py\", line 87, in arranque\n                                                        AssertionError: assert ('c', 0) == ('d', 7)\n                                                         +  where ('c', 0) = <function decodifica at 0x7a7c5bbf17e0>(852)\n                                                        ** test_tmds.caracteres_de_control   FAIL         255.00           0.00      63994.41  **\n                                                        ** test_tmds.exhaustiva              FAIL          45.00           0.07        691.77  **\n                                                        ** test_tmds.aleatoria               FAIL          45.00           0.18        244.56  **\n                                                        ** test_tmds.arranque                FAIL         125.00           0.00      37872.48  **\n                                                        *****************************************************************************************",
+   "segundos_banco": 1.4,
+   "tipo_fallo": "latencia"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 26.1,
+   "tokens": 1286,
+   "tokens_prompt": 7406,
+   "lineas": 104,
+   "objetivo": "tmds",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_tmds/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.6
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "q"
+    ],
+    "lsb1": 0.029,
+    "prueba": "test_tmds"
+   },
+   "errores_sim": "                                           Traceback (most recent call last):\n                                                          File \"test_tmds.py\", line 41, in caracteres_de_control\n                                                            assert errores == 0, f\"{errores} caracteres distintos del modelo\"\n                                                        AssertionError: 11 caracteres distintos del modelo\n                                                        assert 11 == 0\nINFO     cocotb.regression                  running test_tmds.exhaustiva (2/4)\nWARNING  cocotb.regression                  test_tmds.exhaustiva failed\n                                                          File \"test_tmds.py\", line 61, in exhaustiva\n                                                            assert modelo.decodifica(q) == (\"d\", entradas[k - modelo.LATENCIA][2])\n                                                        AssertionError: assert ('d', 254) == ('d', 0)\n                                                         +  where ('d', 254) = <function decodifica at 0x759266c357e0>(0)\nWARNING  cocotb.regression                  test_tmds.aleatoria failed\n                                                          File \"test_tmds.py\", line 75, in aleatoria\n                                                        AssertionError: assert ('d', 254) == ('d', 146)\nWARNING  cocotb.regression                  test_tmds.arranque failed\n                                                          File \"test_tmds.py\", line 87, in arranque\n                                                        AssertionError: assert ('c', 0) == ('d', 7)\n                                                         +  where ('c', 0) = <function decodifica at 0x759266c357e0>(852)\n                                                        ** test_tmds.caracteres_de_control   FAIL         255.00           0.00      61630.02  **\n                                                        ** test_tmds.exhaustiva              FAIL          45.00           0.07        675.38  **\n                                                        ** test_tmds.aleatoria               FAIL          45.00           0.19        238.15  **\n                                                        ** test_tmds.arranque                FAIL         125.00           0.00      36941.51  **\n                                                        *****************************************************************************************",
+   "segundos_banco": 1.4,
+   "tipo_fallo": "latencia"
+  }
+ ],
+ "fin": true
+}

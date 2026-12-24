@@ -1,0 +1,488 @@
+{
+ "diseno": "33b-pid",
+ "fuente": "rtl/pid.v",
+ "mutantes": [
+  {
+   "tipo": "operador",
+   "linea": 53,
+   "antes": "<=",
+   "despues": "<",
+   "n": 0,
+   "compila": false
+  },
+  {
+   "tipo": "constante",
+   "linea": 70,
+   "antes": "4",
+   "despues": "5",
+   "n": 1,
+   "compila": true,
+   "pasa": false,
+   "agotado": false,
+   "segundos": 0.6,
+   "pruebas": {
+    "test_pid/icarus": [
+     0,
+     5
+    ]
+   },
+   "error": "",
+   "log": "                                    ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **\n                                                        **************************************************************************************\n                                                        ** test_pid.escalones             FAIL          85.00           0.00      98913.93  **\n                                                        ** test_pid.aleatoria             FAIL          95.00           0.00     168647.54  **\n                                                        ** test_pid.lazo_cerrado          FAIL         115.00           0.00     126098.29  **\n                                                        ** test_pid.antiwindup            FAIL         115.00           0.00     155656.56  **\n                                                        ** test_pid.ondas                 FAIL          85.00           0.00      98560.78  **\n                                                        **************************************************************************************\n                                                        ** TESTS=5 PASS=0 FAIL=5 SKIP=0                495.00           0.01      91547.62  **\n                                                        **************************************************************************************\nRESULTADO {\"simulacion\": {\"test_pid/icarus\": {\"pasan\": 0, \"fallan\": 5, \"segundos\": 0.5}}}\n"
+  },
+  {
+   "tipo": "constante",
+   "linea": 64,
+   "antes": "0",
+   "despues": "1",
+   "n": 2,
+   "compila": true,
+   "pasa": false,
+   "agotado": false,
+   "segundos": 0.6,
+   "pruebas": {
+    "test_pid/icarus": [
+     0,
+     5
+    ]
+   },
+   "error": "",
+   "log": "                                    ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **\n                                                        **************************************************************************************\n                                                        ** test_pid.escalones             FAIL          85.00           0.00      97381.80  **\n                                                        ** test_pid.aleatoria             FAIL          95.00           0.00     162842.44  **\n                                                        ** test_pid.lazo_cerrado          FAIL         115.00           0.00     109408.57  **\n                                                        ** test_pid.antiwindup            FAIL         115.00           0.00     146186.01  **\n                                                        ** test_pid.ondas                 FAIL          85.00           0.00      99257.09  **\n                                                        **************************************************************************************\n                                                        ** TESTS=5 PASS=0 FAIL=5 SKIP=0                495.00           0.01      88149.57  **\n                                                        **************************************************************************************\nRESULTADO {\"simulacion\": {\"test_pid/icarus\": {\"pasan\": 0, \"fallan\": 5, \"segundos\": 0.5}}}\n"
+  },
+  {
+   "tipo": "operador",
+   "linea": 69,
+   "antes": ">>>",
+   "despues": ">>",
+   "n": 3,
+   "compila": true,
+   "pasa": false,
+   "agotado": false,
+   "segundos": 0.8,
+   "pruebas": {
+    "test_pid/icarus": [
+     2,
+     3
+    ]
+   },
+   "error": "",
+   "log": "                                    ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **\n                                                        **************************************************************************************\n                                                        ** test_pid.escalones             FAIL         685.00           0.00     199426.18  **\n                                                        ** test_pid.aleatoria             FAIL          95.00           0.00     164414.48  **\n                                                        ** test_pid.lazo_cerrado          PASS       14515.00           0.10     144306.11  **\n                                                        ** test_pid.antiwindup            PASS        7285.00           0.05     144909.88  **\n                                                        ** test_pid.ondas                 FAIL          85.00           0.00      89135.16  **\n                                                        **************************************************************************************\n                                                        ** TESTS=5 PASS=2 FAIL=3 SKIP=0              22665.00           0.16     144123.00  **\n                                                        **************************************************************************************\nRESULTADO {\"simulacion\": {\"test_pid/icarus\": {\"pasan\": 2, \"fallan\": 3, \"segundos\": 0.7}}}\n"
+  },
+  {
+   "tipo": "operador",
+   "linea": 59,
+   "antes": "&&",
+   "despues": "||",
+   "n": 4,
+   "compila": true,
+   "pasa": true,
+   "agotado": false,
+   "segundos": 1.2,
+   "pruebas": {
+    "test_pid/icarus": [
+     5,
+     0
+    ]
+   },
+   "error": "",
+   "log": ""
+  },
+  {
+   "tipo": "condicion",
+   "linea": 70,
+   "antes": "fase[4]",
+   "despues": "!(fase[4])",
+   "n": 5,
+   "compila": true,
+   "pasa": false,
+   "agotado": false,
+   "segundos": 0.8,
+   "pruebas": {
+    "test_pid/icarus": [
+     2,
+     3
+    ]
+   },
+   "error": "",
+   "log": "                                    ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **\n                                                        **************************************************************************************\n                                                        ** test_pid.escalones             FAIL         625.00           0.00     175565.25  **\n                                                        ** test_pid.aleatoria             FAIL          95.00           0.00     150825.97  **\n                                                        ** test_pid.lazo_cerrado          PASS       14515.00           0.10     145443.97  **\n                                                        ** test_pid.antiwindup            PASS        7285.00           0.05     145102.22  **\n                                                        ** test_pid.ondas                 FAIL          85.00           0.00      94853.16  **\n                                                        **************************************************************************************\n                                                        ** TESTS=5 PASS=2 FAIL=3 SKIP=0              22605.00           0.16     144425.25  **\n                                                        **************************************************************************************\nRESULTADO {\"simulacion\": {\"test_pid/icarus\": {\"pasan\": 2, \"fallan\": 3, \"segundos\": 0.7}}}\n"
+  },
+  {
+   "tipo": "constante",
+   "linea": 64,
+   "antes": "2",
+   "despues": "3",
+   "n": 6,
+   "compila": true,
+   "pasa": true,
+   "agotado": false,
+   "segundos": 1.2,
+   "pruebas": {
+    "test_pid/icarus": [
+     5,
+     0
+    ]
+   },
+   "error": "",
+   "log": ""
+  },
+  {
+   "tipo": "constante",
+   "linea": 76,
+   "antes": "0",
+   "despues": "1",
+   "n": 7,
+   "compila": true,
+   "pasa": false,
+   "agotado": false,
+   "segundos": 0.7,
+   "pruebas": {
+    "test_pid/icarus": [
+     0,
+     5
+    ]
+   },
+   "error": "",
+   "log": "                                    ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **\n                                                        **************************************************************************************\n                                                        ** test_pid.escalones             FAIL          85.00           0.00      92869.18  **\n                                                        ** test_pid.aleatoria             FAIL          95.00           0.00     152875.43  **\n                                                        ** test_pid.lazo_cerrado          FAIL         115.00           0.00     120834.49  **\n                                                        ** test_pid.antiwindup            FAIL         655.00           0.01     130405.84  **\n                                                        ** test_pid.ondas                 FAIL          85.00           0.00      92303.01  **\n                                                        **************************************************************************************\n                                                        ** TESTS=5 PASS=0 FAIL=5 SKIP=0               1035.00           0.01     103023.80  **\n                                                        **************************************************************************************\nRESULTADO {\"simulacion\": {\"test_pid/icarus\": {\"pasan\": 0, \"fallan\": 5, \"segundos\": 0.5}}}\n"
+  },
+  {
+   "tipo": "operador",
+   "linea": 74,
+   "antes": "<=",
+   "despues": "<",
+   "n": 8,
+   "compila": false
+  },
+  {
+   "tipo": "constante",
+   "linea": 58,
+   "antes": "4",
+   "despues": "5",
+   "n": 9,
+   "compila": true,
+   "pasa": false,
+   "agotado": false,
+   "segundos": 0.6,
+   "pruebas": {
+    "test_pid/icarus": [
+     0,
+     5
+    ]
+   },
+   "error": "",
+   "log": "                                    ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **\n                                                        **************************************************************************************\n                                                        ** test_pid.escalones             FAIL          80.00           0.00     106247.48  **\n                                                        ** test_pid.aleatoria             FAIL          80.00           0.00     165245.55  **\n                                                        ** test_pid.lazo_cerrado          FAIL         110.00           0.00     132727.45  **\n                                                        ** test_pid.antiwindup            FAIL         110.00           0.00     164304.91  **\n                                                        ** test_pid.ondas                 FAIL          80.00           0.00      91461.29  **\n                                                        **************************************************************************************\n                                                        ** TESTS=5 PASS=0 FAIL=5 SKIP=0                460.00           0.01      89477.55  **\n                                                        **************************************************************************************\nRESULTADO {\"simulacion\": {\"test_pid/icarus\": {\"pasan\": 0, \"fallan\": 5, \"segundos\": 0.5}}}\n"
+  },
+  {
+   "tipo": "operador",
+   "linea": 53,
+   "antes": "<=",
+   "despues": "<",
+   "n": 10,
+   "compila": false
+  },
+  {
+   "tipo": "operador",
+   "linea": 64,
+   "antes": "!=",
+   "despues": "==",
+   "n": 11,
+   "compila": true,
+   "pasa": false,
+   "agotado": false,
+   "segundos": 0.6,
+   "pruebas": {
+    "test_pid/icarus": [
+     0,
+     5
+    ]
+   },
+   "error": "",
+   "log": "                                    ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **\n                                                        **************************************************************************************\n                                                        ** test_pid.escalones             FAIL          85.00           0.00      99651.57  **\n                                                        ** test_pid.aleatoria             FAIL          95.00           0.00     161693.05  **\n                                                        ** test_pid.lazo_cerrado          FAIL         115.00           0.00     128779.68  **\n                                                        ** test_pid.antiwindup            FAIL         115.00           0.00     148468.32  **\n                                                        ** test_pid.ondas                 FAIL          85.00           0.00      99952.73  **\n                                                        **************************************************************************************\n                                                        ** TESTS=5 PASS=0 FAIL=5 SKIP=0                495.00           0.01      88605.89  **\n                                                        **************************************************************************************\nRESULTADO {\"simulacion\": {\"test_pid/icarus\": {\"pasan\": 0, \"fallan\": 5, \"segundos\": 0.5}}}\n"
+  },
+  {
+   "tipo": "operador",
+   "linea": 72,
+   "antes": "<=",
+   "despues": "<",
+   "n": 12,
+   "compila": false
+  },
+  {
+   "tipo": "constante",
+   "linea": 53,
+   "antes": "0",
+   "despues": "1",
+   "n": 13,
+   "compila": true,
+   "pasa": true,
+   "agotado": false,
+   "segundos": 1.2,
+   "pruebas": {
+    "test_pid/icarus": [
+     5,
+     0
+    ]
+   },
+   "error": "",
+   "log": ""
+  },
+  {
+   "tipo": "constante",
+   "linea": 58,
+   "antes": "4",
+   "despues": "3",
+   "n": 14,
+   "compila": true,
+   "pasa": false,
+   "agotado": false,
+   "segundos": 0.7,
+   "pruebas": {
+    "test_pid/icarus": [
+     0,
+     5
+    ]
+   },
+   "error": "",
+   "log": "                                    ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **\n                                                        **************************************************************************************\n                                                        ** test_pid.escalones             FAIL          80.00           0.00     103490.74  **\n                                                        ** test_pid.aleatoria             FAIL          80.00           0.00     150331.01  **\n                                                        ** test_pid.lazo_cerrado          FAIL         110.00           0.00     132167.69  **\n                                                        ** test_pid.antiwindup            FAIL         110.00           0.00     162597.54  **\n                                                        ** test_pid.ondas                 FAIL          80.00           0.00      99908.21  **\n                                                        **************************************************************************************\n                                                        ** TESTS=5 PASS=0 FAIL=5 SKIP=0                460.00           0.01      89050.18  **\n                                                        **************************************************************************************\nRESULTADO {\"simulacion\": {\"test_pid/icarus\": {\"pasan\": 0, \"fallan\": 5, \"segundos\": 0.5}}}\n"
+  },
+  {
+   "tipo": "operador",
+   "linea": 74,
+   "antes": "<=",
+   "despues": "<",
+   "n": 15,
+   "compila": false
+  },
+  {
+   "tipo": "constante",
+   "linea": 66,
+   "antes": "1",
+   "despues": "2",
+   "n": 16,
+   "compila": true,
+   "pasa": false,
+   "agotado": false,
+   "segundos": 0.6,
+   "pruebas": {
+    "test_pid/icarus": [
+     0,
+     5
+    ]
+   },
+   "error": "",
+   "log": "                                    ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **\n                                                        **************************************************************************************\n                                                        ** test_pid.escalones             FAIL          85.00           0.00      94664.07  **\n                                                        ** test_pid.aleatoria             FAIL          95.00           0.00     157370.75  **\n                                                        ** test_pid.lazo_cerrado          FAIL         115.00           0.00     125854.44  **\n                                                        ** test_pid.antiwindup            FAIL         115.00           0.00     153061.70  **\n                                                        ** test_pid.ondas                 FAIL          85.00           0.00      87687.54  **\n                                                        **************************************************************************************\n                                                        ** TESTS=5 PASS=0 FAIL=5 SKIP=0                495.00           0.01      87949.52  **\n                                                        **************************************************************************************\nRESULTADO {\"simulacion\": {\"test_pid/icarus\": {\"pasan\": 0, \"fallan\": 5, \"segundos\": 0.5}}}\n"
+  },
+  {
+   "tipo": "constante",
+   "linea": 67,
+   "antes": "2",
+   "despues": "1",
+   "n": 17,
+   "compila": true,
+   "pasa": false,
+   "agotado": false,
+   "segundos": 0.7,
+   "pruebas": {
+    "test_pid/icarus": [
+     0,
+     5
+    ]
+   },
+   "error": "",
+   "log": "                                    ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **\n                                                        **************************************************************************************\n                                                        ** test_pid.escalones             FAIL          85.00           0.00      92570.61  **\n                                                        ** test_pid.aleatoria             FAIL          95.00           0.00     168416.72  **\n                                                        ** test_pid.lazo_cerrado          FAIL         115.00           0.00     124595.74  **\n                                                        ** test_pid.antiwindup            FAIL         655.00           0.00     144158.28  **\n                                                        ** test_pid.ondas                 FAIL          85.00           0.00      99207.16  **\n                                                        **************************************************************************************\n                                                        ** TESTS=5 PASS=0 FAIL=5 SKIP=0               1035.00           0.01     110796.39  **\n                                                        **************************************************************************************\nRESULTADO {\"simulacion\": {\"test_pid/icarus\": {\"pasan\": 0, \"fallan\": 5, \"segundos\": 0.5}}}\n"
+  },
+  {
+   "tipo": "constante",
+   "linea": 53,
+   "antes": "0",
+   "despues": "1",
+   "n": 18,
+   "compila": true,
+   "pasa": true,
+   "agotado": false,
+   "segundos": 1.2,
+   "pruebas": {
+    "test_pid/icarus": [
+     5,
+     0
+    ]
+   },
+   "error": "",
+   "log": ""
+  },
+  {
+   "tipo": "constante",
+   "linea": 53,
+   "antes": "0",
+   "despues": "1",
+   "n": 19,
+   "compila": true,
+   "pasa": true,
+   "agotado": false,
+   "segundos": 1.2,
+   "pruebas": {
+    "test_pid/icarus": [
+     5,
+     0
+    ]
+   },
+   "error": "",
+   "log": ""
+  },
+  {
+   "tipo": "constante",
+   "linea": 57,
+   "antes": "0",
+   "despues": "1",
+   "n": 20,
+   "compila": true,
+   "pasa": false,
+   "agotado": false,
+   "segundos": 0.6,
+   "pruebas": {
+    "test_pid/icarus": [
+     0,
+     5
+    ]
+   },
+   "error": "",
+   "log": "                                    ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **\n                                                        **************************************************************************************\n                                                        ** test_pid.escalones             FAIL          80.00           0.00      91658.61  **\n                                                        ** test_pid.aleatoria             FAIL          80.00           0.00     154554.73  **\n                                                        ** test_pid.lazo_cerrado          FAIL         110.00           0.00     127007.44  **\n                                                        ** test_pid.antiwindup            FAIL         110.00           0.00     161532.62  **\n                                                        ** test_pid.ondas                 FAIL          80.00           0.00     103845.66  **\n                                                        **************************************************************************************\n                                                        ** TESTS=5 PASS=0 FAIL=5 SKIP=0                460.00           0.01      85830.53  **\n                                                        **************************************************************************************\nRESULTADO {\"simulacion\": {\"test_pid/icarus\": {\"pasan\": 0, \"fallan\": 5, \"segundos\": 0.5}}}\n"
+  },
+  {
+   "tipo": "operador",
+   "linea": 53,
+   "antes": "<=",
+   "despues": "<",
+   "n": 21,
+   "compila": false
+  },
+  {
+   "tipo": "condicion",
+   "linea": 64,
+   "antes": "fase[2:0] != 0",
+   "despues": "!(fase[2:0] != 0)",
+   "n": 22,
+   "compila": true,
+   "pasa": false,
+   "agotado": false,
+   "segundos": 0.6,
+   "pruebas": {
+    "test_pid/icarus": [
+     0,
+     5
+    ]
+   },
+   "error": "",
+   "log": "                                    ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **\n                                                        **************************************************************************************\n                                                        ** test_pid.escalones             FAIL          85.00           0.00      90666.47  **\n                                                        ** test_pid.aleatoria             FAIL          95.00           0.00     170551.65  **\n                                                        ** test_pid.lazo_cerrado          FAIL         115.00           0.00     133785.49  **\n                                                        ** test_pid.antiwindup            FAIL         115.00           0.00     158177.57  **\n                                                        ** test_pid.ondas                 FAIL          85.00           0.00      94427.87  **\n                                                        **************************************************************************************\n                                                        ** TESTS=5 PASS=0 FAIL=5 SKIP=0                495.00           0.01      91698.60  **\n                                                        **************************************************************************************\nRESULTADO {\"simulacion\": {\"test_pid/icarus\": {\"pasan\": 0, \"fallan\": 5, \"segundos\": 0.5}}}\n"
+  },
+  {
+   "tipo": "operador",
+   "linea": 55,
+   "antes": "<=",
+   "despues": "<",
+   "n": 23,
+   "compila": false
+  },
+  {
+   "tipo": "constante",
+   "linea": 68,
+   "antes": "3",
+   "despues": "2",
+   "n": 24,
+   "compila": true,
+   "pasa": false,
+   "agotado": false,
+   "segundos": 0.6,
+   "pruebas": {
+    "test_pid/icarus": [
+     0,
+     5
+    ]
+   },
+   "error": "",
+   "log": "                                    ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **\n                                                        **************************************************************************************\n                                                        ** test_pid.escalones             FAIL         265.00           0.00     151725.78  **\n                                                        ** test_pid.aleatoria             FAIL          95.00           0.00     142989.81  **\n                                                        ** test_pid.lazo_cerrado          FAIL         115.00           0.00     124094.78  **\n                                                        ** test_pid.antiwindup            FAIL         655.00           0.00     139325.45  **\n                                                        ** test_pid.ondas                 FAIL          85.00           0.00      97204.07  **\n                                                        **************************************************************************************\n                                                        ** TESTS=5 PASS=0 FAIL=5 SKIP=0               1215.00           0.01     116559.04  **\n                                                        **************************************************************************************\nRESULTADO {\"simulacion\": {\"test_pid/icarus\": {\"pasan\": 0, \"fallan\": 5, \"segundos\": 0.5}}}\n"
+  },
+  {
+   "tipo": "operador",
+   "linea": 59,
+   "antes": "==",
+   "despues": "!=",
+   "n": 25,
+   "compila": true,
+   "pasa": false,
+   "agotado": false,
+   "segundos": 0.6,
+   "pruebas": {
+    "test_pid/icarus": [
+     0,
+     5
+    ]
+   },
+   "error": "",
+   "log": "                                    ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **\n                                                        **************************************************************************************\n                                                        ** test_pid.escalones             FAIL          85.00           0.00      95252.08  **\n                                                        ** test_pid.aleatoria             FAIL          95.00           0.00     161806.23  **\n                                                        ** test_pid.lazo_cerrado          FAIL         115.00           0.00     124558.22  **\n                                                        ** test_pid.antiwindup            FAIL         115.00           0.00     160295.50  **\n                                                        ** test_pid.ondas                 FAIL          85.00           0.00     102527.24  **\n                                                        **************************************************************************************\n                                                        ** TESTS=5 PASS=0 FAIL=5 SKIP=0                495.00           0.01      90459.82  **\n                                                        **************************************************************************************\nRESULTADO {\"simulacion\": {\"test_pid/icarus\": {\"pasan\": 0, \"fallan\": 5, \"segundos\": 0.5}}}\n"
+  },
+  {
+   "tipo": "operador",
+   "linea": 53,
+   "antes": "<=",
+   "despues": "<",
+   "n": 26,
+   "compila": false
+  },
+  {
+   "tipo": "operador",
+   "linea": 78,
+   "antes": "-",
+   "despues": "+",
+   "n": 27,
+   "compila": true,
+   "pasa": false,
+   "agotado": false,
+   "segundos": 0.7,
+   "pruebas": {
+    "test_pid/icarus": [
+     0,
+     5
+    ]
+   },
+   "error": "",
+   "log": "                                    ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **\n                                                        **************************************************************************************\n                                                        ** test_pid.escalones             FAIL          85.00           0.00      94751.23  **\n                                                        ** test_pid.aleatoria             FAIL          95.00           0.00     164770.65  **\n                                                        ** test_pid.lazo_cerrado          FAIL         115.00           0.00     105838.12  **\n                                                        ** test_pid.antiwindup            FAIL         655.00           0.01     106703.19  **\n                                                        ** test_pid.ondas                 FAIL          85.00           0.00      91430.69  **\n                                                        **************************************************************************************\n                                                        ** TESTS=5 PASS=0 FAIL=5 SKIP=0               1035.00           0.01      92028.77  **\n                                                        **************************************************************************************\nRESULTADO {\"simulacion\": {\"test_pid/icarus\": {\"pasan\": 0, \"fallan\": 5, \"segundos\": 0.5}}}\n"
+  },
+  {
+   "tipo": "constante",
+   "linea": 53,
+   "antes": "0",
+   "despues": "1",
+   "n": 28,
+   "compila": true,
+   "pasa": true,
+   "agotado": false,
+   "segundos": 1.2,
+   "pruebas": {
+    "test_pid/icarus": [
+     5,
+     0
+    ]
+   },
+   "error": "",
+   "log": ""
+  },
+  {
+   "tipo": "operador",
+   "linea": 76,
+   "antes": "-",
+   "despues": "+",
+   "n": 29,
+   "compila": true,
+   "pasa": true,
+   "agotado": false,
+   "segundos": 1.2,
+   "pruebas": {
+    "test_pid/icarus": [
+     5,
+     0
+    ]
+   },
+   "error": "",
+   "log": ""
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+Lo siento, parece que he cometido un error en la implementación del módulo `sigma_delta`. A continuación te proporciono el código corregido:
+```verilog
+module sigma_delta #(parameter W = 16, parameter ORDEN = 2, parameter G = 5) (
+    input rst,
+    input clk,
+    input signed [W-1:0] x,
+    output reg signed [W-1:0] y
+);
+
+reg signed [W+G-1:0] w1, w2;
+reg signed [W-1:0] s;
+
+always @(posedge clk) begin
+    if (rst) begin
+        w1 <= 0;
+        w2 <= 0;
+    end else begin
+        s = (ORDEN == 2) ? w2 : w1;
+        y <= (~s) ? 1'b1 : 1'b0;
+
+        integer i;
+        for (i = W-1; i >= 0; i--) begin
+            if ((ORDEN == 2) && (i == 0)) begin
+                w2[i+G] <= w2[i+G] + w1[i] - 2 * (~s);
+            end else begin
+                w1[i+G] <= w1[i+G] + x[i] - (~s);
+            end
+        end
+
+        integer i;
+        for (i = W-1; i >= 0; i--) begin
+            if ((ORDEN == 2) && (i == 0)) begin
+                w2[i] <= w2[i+G];
+            end else begin
+                w1[i] <= w1[i+G];
+            end
+        end
+    end
+end
+
+endmodule
+```
+En este código, he movido la lógica de actualización de los registros `w1` y `w2` al bloque siempre que se ejecuta. También he agregado un bucle para actualizar los bits de los registros `w1` y `w2` con el valor correcto.
+
+Espero que esto resuelva el problema y permita compilar y simular el diseño correctamente.

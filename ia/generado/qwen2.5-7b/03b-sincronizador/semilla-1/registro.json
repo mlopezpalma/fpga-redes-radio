@@ -1,0 +1,98 @@
+{
+ "id": "03b-sincronizador",
+ "capitulo": 3,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 5.3,
+   "tokens": 316,
+   "tokens_prompt": 266,
+   "lineas": 51,
+   "objetivo": "sincronizador",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:39: warning: Constant bit select [8] is after vector flip_flops_b[1:0].\ngenerado.v:39:        : Replacing select with a constant 1'bx.\ngenerado.v:40: warning: Constant bit select [8] is after vector flip_flops_b[1:0].\ngenerado.v:40:        : Replacing select with a constant 1'bx.\ngenerado.v:45: error: Could not find variable ``valid_b'' in ``sincronizador''\ngenerado.v:47: error: Could not find variable ``valid_b'' in ``sincronizador''\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 5.5,
+   "tokens": 322,
+   "tokens_prompt": 778,
+   "lineas": 52,
+   "objetivo": "sincronizador",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:40: warning: Constant bit select [8] is after vector flip_flops_b[1:0].\ngenerado.v:40:        : Replacing select with a constant 1'bx.\ngenerado.v:44: error: valido_b is not a valid l-value in sincronizador.\ngenerado.v:14:      : valido_b is declared here as wire.\ngenerado.v:46: error: valido_b is not a valid l-value in sincronizador.\ngenerado.v:14:      : valido_b is declared here as wire.\ngenerado.v:48: error: valido_b is not a valid l-value in sincronizador.\ngenerado.v:14:      : valido_b is declared here as wire.\n3 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 6.3,
+   "tokens": 362,
+   "tokens_prompt": 1318,
+   "lineas": 50,
+   "objetivo": "sincronizador",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_sincronizador/icarus": {
+     "pasan": 0,
+     "fallan": 7,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "errores_sim": "       File \"test_sincronizador.py\", line 121, in pulsos_cercanos\nINFO     cocotb.regression                  running test_sincronizador.datos (4/7)\nWARNING  cocotb.regression                  test_sincronizador.datos failed\n                                                          File \"test_sincronizador.py\", line 130, in datos\nINFO     cocotb.regression                  running test_sincronizador.aleatoria (5/7)\nWARNING  cocotb.regression                  test_sincronizador.aleatoria failed\n                                                          File \"test_sincronizador.py\", line 139, in aleatoria\nINFO     cocotb.regression                  running test_sincronizador.aleatoria_lento (6/7)\nWARNING  cocotb.regression                  test_sincronizador.aleatoria_lento failed\n                                                          File \"test_sincronizador.py\", line 150, in aleatoria_lento\nINFO     cocotb.regression                  running test_sincronizador.traza (7/7)\nWARNING  cocotb.regression                  test_sincronizador.traza failed\n                                                          File \"test_sincronizador.py\", line 159, in traza\nINFO     cocotb.regression                  ********************************************************************************************\n                                                        ** test_sincronizador.nivel             FAIL           0.00           0.00          0.00  **\n                                                        ** test_sincronizador.pulsos            FAIL           0.00           0.00          0.00  **\n                                                        ** test_sincronizador.pulsos_cercanos   FAIL           0.00           0.00          0.00  **\n                                                        ** test_sincronizador.datos             FAIL           0.00           0.00          0.00  **\n                                                        ** test_sincronizador.aleatoria         FAIL           0.00           0.00          0.00  **\n                                                        ** test_sincronizador.aleatoria_lento   FAIL           0.00           0.00          0.00  **\n                                                        ** test_sincronizador.traza             FAIL           0.00           0.00          0.00  **\n                                                        ********************************************************************************************",
+   "segundos_banco": 0.5,
+   "tipo_fallo": "otro",
+   "vcd": {
+    "diverge": false
+   }
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 8.9,
+   "tokens": 489,
+   "tokens_prompt": 2230,
+   "lineas": 52,
+   "objetivo": "sincronizador",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_sincronizador/icarus": {
+     "pasan": 0,
+     "fallan": 7,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "errores_sim": "       File \"test_sincronizador.py\", line 121, in pulsos_cercanos\nINFO     cocotb.regression                  running test_sincronizador.datos (4/7)\nWARNING  cocotb.regression                  test_sincronizador.datos failed\n                                                          File \"test_sincronizador.py\", line 130, in datos\nINFO     cocotb.regression                  running test_sincronizador.aleatoria (5/7)\nWARNING  cocotb.regression                  test_sincronizador.aleatoria failed\n                                                          File \"test_sincronizador.py\", line 139, in aleatoria\nINFO     cocotb.regression                  running test_sincronizador.aleatoria_lento (6/7)\nWARNING  cocotb.regression                  test_sincronizador.aleatoria_lento failed\n                                                          File \"test_sincronizador.py\", line 150, in aleatoria_lento\nINFO     cocotb.regression                  running test_sincronizador.traza (7/7)\nWARNING  cocotb.regression                  test_sincronizador.traza failed\n                                                          File \"test_sincronizador.py\", line 159, in traza\nINFO     cocotb.regression                  ********************************************************************************************\n                                                        ** test_sincronizador.nivel             FAIL           0.00           0.00          0.00  **\n                                                        ** test_sincronizador.pulsos            FAIL           0.00           0.00          0.00  **\n                                                        ** test_sincronizador.pulsos_cercanos   FAIL           0.00           0.00          0.00  **\n                                                        ** test_sincronizador.datos             FAIL           0.00           0.00          0.00  **\n                                                        ** test_sincronizador.aleatoria         FAIL           0.00           0.00          0.00  **\n                                                        ** test_sincronizador.aleatoria_lento   FAIL           0.00           0.00          0.00  **\n                                                        ** test_sincronizador.traza             FAIL           0.00           0.00          0.00  **\n                                                        ********************************************************************************************",
+   "segundos_banco": 0.5,
+   "tipo_fallo": "no sintetizable",
+   "vcd": {
+    "diverge": false
+   }
+  }
+ ],
+ "fin": true
+}

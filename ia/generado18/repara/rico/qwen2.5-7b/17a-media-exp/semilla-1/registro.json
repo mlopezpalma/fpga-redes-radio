@@ -1,0 +1,83 @@
+{
+ "id": "17a-media-exp",
+ "modelo": "qwen2.5-7b",
+ "semilla": 1,
+ "condicion": "rico",
+ "parte_de": 1,
+ "intentos": [
+  {
+   "intento": 0,
+   "compila": true,
+   "segundos_generacion": 0,
+   "sintetizable": true,
+   "pasa": false,
+   "pruebas": [
+    0,
+    5
+   ],
+   "vcd": {
+    "diverge": true,
+    "ciclo": 5,
+    "senales": [
+     "y_val"
+    ],
+    "tipo": "latencia",
+    "desfase": -1,
+    "prueba": "test_media_exp"
+   },
+   "mensaje_extra": "Primera discrepancia con el modelo de referencia: prueba `test_media_exp`, flanco 5 desde el arranque.\n  salida y_val: esperado 0, obtenido 1\nFlancos 1 a 5:\n  entrada rst: [1, 0, 0, 0, 0]\n  entrada x: [0, 0, 0, 1000, 1000]\n  entrada x_val: [0, 0, 0, 1, 1]\n  salida y: esperada [0, 0, 0, 0, 0], obtenida [0, 0, 0, 0, 0]\n  salida y_val: esperada [0, 0, 0, 0, 0], obtenida [0, 0, 0, 0, 1]\nLo que parece: la salida obtenida es la esperada desplazada -1 ciclo(s): sobra o falta un registro."
+  },
+  {
+   "intento": 1,
+   "compila": false,
+   "segundos_generacion": 8.8,
+   "pasa": false,
+   "mensaje_extra": ""
+  },
+  {
+   "intento": 2,
+   "compila": true,
+   "segundos_generacion": 7.1,
+   "sintetizable": true,
+   "pasa": false,
+   "pruebas": [
+    0,
+    5
+   ],
+   "vcd": {
+    "diverge": true,
+    "ciclo": 6,
+    "senales": [
+     "y",
+     "y_val"
+    ],
+    "lsb1": 0.5,
+    "prueba": "test_media_exp"
+   },
+   "mensaje_extra": "Primera discrepancia con el modelo de referencia: prueba `test_media_exp`, flanco 6 desde el arranque.\n  salida y: esperado 63, obtenido 125\n  salida y_val: esperado 1, obtenido 0\nFlancos 2 a 6:\n  entrada rst: [0, 0, 0, 0, 0]\n  entrada x: [0, 0, 1000, 1000, 1000]\n  entrada x_val: [0, 0, 1, 1, 1]\n  salida y: esperada [0, 0, 0, 0, 63], obtenida [0, 0, 0, 0, 125]\n  salida y_val: esperada [0, 0, 0, 0, 1], obtenida [0, 0, 0, 0, 0]"
+  },
+  {
+   "intento": 3,
+   "compila": true,
+   "segundos_generacion": 15.3,
+   "sintetizable": true,
+   "pasa": false,
+   "pruebas": [
+    0,
+    5
+   ],
+   "vcd": {
+    "diverge": true,
+    "ciclo": 6,
+    "senales": [
+     "y",
+     "y_val"
+    ],
+    "lsb1": 0.5,
+    "prueba": "test_media_exp"
+   },
+   "mensaje_extra": "Primera discrepancia con el modelo de referencia: prueba `test_media_exp`, flanco 6 desde el arranque.\n  salida y: esperado 63, obtenido 125\n  salida y_val: esperado 1, obtenido 0\nFlancos 2 a 6:\n  entrada rst: [0, 0, 0, 0, 0]\n  entrada x: [0, 0, 1000, 1000, 1000]\n  entrada x_val: [0, 0, 1, 1, 1]\n  salida y: esperada [0, 0, 0, 0, 63], obtenida [0, 0, 0, 0, 125]\n  salida y_val: esperada [0, 0, 0, 0, 1], obtenida [0, 0, 0, 0, 0]"
+  }
+ ],
+ "fin": true
+}

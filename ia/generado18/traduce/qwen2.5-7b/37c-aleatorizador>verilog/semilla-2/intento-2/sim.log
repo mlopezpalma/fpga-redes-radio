@@ -1,0 +1,42 @@
+ 0, 0, 0, 1, 1, ...] + [0, 0, 0, 0, 1, 1, ...])
+  2561.00ns INFO     cocotb.regression                  running test_aleatorizador.ida_y_vuelta (2/4)
+                                                            Aditivo y autosincronizado: deshacer lo aleatorizado devuelve el mensaje.
+  5592.00ns WARNING  cocotb.regression                  test_aleatorizador.ida_y_vuelta failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/32c-aleatorizador>verilog/semilla-2/intento-2/hdl/32c-aleatorizador/tb/test_aleatorizador.py", line 66, in ida_y_vuelta
+                                                            assert a == modelo.procesa(msg, 0x5D, auto, 0)
+                                                        AssertionError: assert [1, 1, 0, 1, 1, 0, ...] == [0, 0, 1, 0, 0, 1, ...]
+                                                         +  where [0, 0, 1, 0, 0, 1, ...] = <function procesa at 0x7cc0940516c0>([0, 1, 0, 0, 1, 0, ...], 93, 0, 0)
+                                                         +    where <function procesa at 0x7cc0940516c0> = modelo.procesa
+  5592.00ns INFO     cocotb.regression                  running test_aleatorizador.multiplica_errores (3/4)
+                                                            Autosincronizado: un bit erróneo en el canal da tres errores al deshacer (peso del polinomio).
+  6623.00ns WARNING  cocotb.regression                  test_aleatorizador.multiplica_errores failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/32c-aleatorizador>verilog/semilla-2/intento-2/hdl/32c-aleatorizador/tb/test_aleatorizador.py", line 81, in multiplica_errores
+                                                            assert errores == [40, 44, 47], errores
+                                                        AssertionError: [1, 4, 5, 6, 9, 10, ...]
+                                                        assert [1, 4, 5, 6, 9, 10, ...] == [40, 44, 47]
+  6623.00ns INFO     cocotb.regression                  running test_aleatorizador.aleatoria (4/4)
+                                                            Diez tramas al azar (semilla 32) en los tres modos, con un 20 % de ciclos sin dato.
+  6773.00ns WARNING  cocotb.regression                  test_aleatorizador.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/32c-aleatorizador>verilog/semilla-2/intento-2/hdl/32c-aleatorizador/tb/test_aleatorizador.py", line 92, in aleatoria
+                                                            sal = await pasa(dut, msg, sem, auto, desh, 0.2, rng)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/32c-aleatorizador>verilog/semilla-2/intento-2/hdl/32c-aleatorizador/tb/test_aleatorizador.py", line 36, in pasa
+                                                            assert int(dut.y_val.value) == 0
+                                                        AssertionError: assert 1 == 0
+                                                         +  where 1 = int(Logic('1'))
+                                                         +    where Logic('1') = LogicObject(aleatorizador.y_val).value
+                                                         +      where LogicObject(aleatorizador.y_val) = HierarchyObject(aleatorizador with definition aleatorizador (at /home/manuel/proyectos/fabrica-agentes/80-Productos/Li...o/ia/generado18/traduce/qwen2.5-7b/32c-aleatorizador>verilog/semilla-2/intento-2/hdl/32c-aleatorizador/rtl/generado.v)).y_val
+  6773.00ns INFO     cocotb.regression                  ***********************************************************************************************
+                                                        ** TEST                                   STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***********************************************************************************************
+                                                        ** test_aleatorizador.norma_80211          FAIL        2561.00           0.02     164712.00  **
+                                                        ** test_aleatorizador.ida_y_vuelta         FAIL        3031.00           0.02     175350.16  **
+                                                        ** test_aleatorizador.multiplica_errores   FAIL        1031.00           0.01     174467.97  **
+                                                        ** test_aleatorizador.aleatoria            FAIL         150.00           0.00     150889.64  **
+                                                        ***********************************************************************************************
+                                                        ** TESTS=4 PASS=0 FAIL=4 SKIP=0                        6773.00           0.04     165555.99  **
+                                                        ***********************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia18/qwen2.5-7b/32c-aleatorizador>verilog/s2-k2/32c-aleatorizador/icarus-test_aleatorizador/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_aleatorizador/icarus": {"pasan": 0, "fallan": 4, "segundos": 0.2}}}

@@ -1,0 +1,78 @@
+{
+ "id": "20a-sigma-delta",
+ "capitulo": 20,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_sigma_delta.py",
+  "test_sigma_delta_o1.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 5.6,
+   "tokens": 276,
+   "tokens_prompt": 1678,
+   "lineas": 37,
+   "objetivo": "sigma_delta",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:15: error: Could not find variable ``s'' in ``sigma_delta''\ngenerado.v:16: error: Unable to bind wire/reg/memory `s' in `sigma_delta'\ngenerado.v:17: error: Could not find variable ``v'' in ``sigma_delta''\ngenerado.v:20: error: Unable to bind wire/reg/memory `v' in `sigma_delta'\ngenerado.v:23: error: Unable to bind wire/reg/memory `v' in `sigma_delta'\ngenerado.v:25: error: Concatenation operand \"'sd0\" has indefinite width.\ngenerado.v:28: error: Concatenation operand \"'sd0\" has indefinite width.\ngenerado.v:30: error: Unable to bind wire/reg/memory `v' in `sigma_delta'\n8 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 5.6,
+   "tokens": 309,
+   "tokens_prompt": 2184,
+   "lineas": 38,
+   "objetivo": "sigma_delta",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:18: error: Could not find variable ``v'' in ``sigma_delta''\ngenerado.v:21: error: Unable to bind wire/reg/memory `v' in `sigma_delta'\ngenerado.v:24: error: Unable to bind wire/reg/memory `v' in `sigma_delta'\ngenerado.v:26: error: Concatenation operand \"'sd0\" has indefinite width.\ngenerado.v:29: error: Concatenation operand \"'sd0\" has indefinite width.\ngenerado.v:31: error: Unable to bind wire/reg/memory `v' in `sigma_delta'\n6 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 7.0,
+   "tokens": 382,
+   "tokens_prompt": 2679,
+   "lineas": 39,
+   "objetivo": "sigma_delta",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:27: error: Concatenation operand \"'sd0\" has indefinite width.\ngenerado.v:30: error: Concatenation operand \"'sd0\" has indefinite width.\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 12.7,
+   "tokens": 696,
+   "tokens_prompt": 3157,
+   "lineas": 39,
+   "objetivo": "sigma_delta",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:27: error: Concatenation operand \"'sd0\" has indefinite width.\ngenerado.v:30: error: Concatenation operand \"'sd0\" has indefinite width.\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

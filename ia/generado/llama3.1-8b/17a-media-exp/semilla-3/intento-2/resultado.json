@@ -1,0 +1,32 @@
+{
+ "intento": 2,
+ "segundos_generacion": 9.8,
+ "tokens": 537,
+ "tokens_prompt": 2406,
+ "lineas": 54,
+ "objetivo": "media_exp",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_media_exp/icarus": {
+   "pasan": 0,
+   "fallan": 5,
+   "segundos": 1.2
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 2,
+  "senales": [
+   "y_val"
+  ],
+  "tipo": "reset",
+  "prueba": "test_media_exp"
+ },
+ "errores_sim": "                                AssertionError: 550 ciclos distintos; el primero, el 0\n                                                        assert not [0, 1, 2, 3, 4, 5, ...]\nINFO     cocotb.regression                  running test_media_exp.huecos (3/5)\nWARNING  cocotb.regression                  test_media_exp.huecos failed\n                                                          File \"test_media_exp.py\", line 74, in huecos\n                                                        AssertionError: 298 ciclos distintos; el primero, el 2\nINFO     cocotb.regression                  running test_media_exp.reset_en_marcha (4/5)\nWARNING  cocotb.regression                  test_media_exp.reset_en_marcha failed\n                                                          File \"test_media_exp.py\", line 81, in reset_en_marcha\n                                                        AssertionError: 30 ciclos distintos; el primero, el 0\nINFO     cocotb.regression                  running test_media_exp.aleatoria (5/5)\nWARNING  cocotb.regression                  test_media_exp.aleatoria failed\n                                                          File \"test_media_exp.py\", line 97, in aleatoria\n                                                        AssertionError: 4816 ciclos distintos; el primero, el 0\n                                                        assert not [0, 1, 2, 3, 4, 6, ...]\nINFO     cocotb.regression                  ****************************************************************************************\n                                                        ** test_media_exp.escalones         FAIL        1141.00           0.02      53859.91  **\n                                                        ** test_media_exp.extremos          FAIL        5531.00           0.08      70463.59  **\n                                                        ** test_media_exp.huecos            FAIL        4031.00           0.06      73195.82  **\n                                                        ** test_media_exp.reset_en_marcha   FAIL         331.00           0.00      71594.97  **\n                                                        ** test_media_exp.aleatoria         FAIL       50031.00           0.71      70455.10  **\n                                                        ****************************************************************************************\ngenerado.v:27: warning: System task ($error) cannot be synthesized in an always_ff process.",
+ "segundos_banco": 1.7,
+ "tipo_fallo": "reset"
+}

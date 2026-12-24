@@ -1,0 +1,8 @@
+[
+ {
+  "capitulo": 48,
+  "id": "48a-ofdm",
+  "prompt": "Escribe en Verilog-2005 el módulo ofdm_tx #(A=16384, AP=23170) con los puertos de hdl/48a-ofdm/rtl/ofdm_tx.v. Instancia ifft64 de hdl/28a-fft (no la reescribas). Trama de 80 ciclos: con t < 64 la subportadora k = t entra en la IFFT (nulas 0 y 27…37; pilotos reales +AP en 7, 43, 57 y −AP en 21; datos QPSK Gray ±A leídos de d cuando pide = 1); con t ≥ 64, ent_val = 0. Prefijo de 16 con una BRAM de 2 × 64 palabras: escribe por y_k, lee 48…63 y 0…63. Debe pasar tb/test_ofdm_tx.py, que compara bit a bit con modelo.py.",
+  "banco": "hdl/48a-ofdm"
+ }
+]

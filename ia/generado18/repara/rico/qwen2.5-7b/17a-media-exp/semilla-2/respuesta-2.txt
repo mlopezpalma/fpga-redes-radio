@@ -1,0 +1,34 @@
+El problema identificado es que la salida `y` no está definida durante los ciclos de reset. Esto se debe a que en el módulo Verilog, las salidas deben estar inicializadas correctamente durante el ciclo de reset. Vamos a corregir esto y asegurarnos de que todas las salidas estén correctamente inicializadas.
+
+Aquí tienes el código completo:
+
+```verilog
+module media_exp #(parameter W=16, parameter K=4, parameter G=4) (
+    input wire clk,
+    input wire rst,
+    input wire x_val,
+    input wire signed [W-1:0] x,
+    output reg signed [W-1:0] y,
+    output reg y_val
+);
+    reg signed [W+G-1:0] acc;
+
+    always @(posedge clk) begin
+        if (rst) begin
+            acc <= 0;
+            y <= 0;
+            y_val <= 0;
+        end else if (x_val) begin
+            acc <= acc + ((x << G) - acc) >> K;
+            y <= (acc + (1 << (G-1))) >> G;
+            y_val <= x_val;
+        end
+    end
+endmodule
+```
+
+En este código:
+1. Se inicializan `y` y `y_val` en el bloque `always` que se activa en cada flanco de reloj.
+2. Durante el reset (`rst`), todas las salidas (`acc`, `y`, `y_val`) se inicializan a cero.
+
+Esto asegura que la salida `y` esté correctamente definida durante los ciclos de reset y en cada ciclo posterior, lo que debería resolver los problemas identificados.

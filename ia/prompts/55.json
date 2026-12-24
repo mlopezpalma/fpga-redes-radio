@@ -1,0 +1,8 @@
+[
+ {
+  "capitulo": 55,
+  "id": "55a-conv2d",
+  "prompt": "Escribe en Verilog-2005 sintetizable conv3x3 #(ANCHO, CI, CO, PI, PO, CAPA) con los puertos de hdl/55a-conv2d/rtl/conv3x3.v. Instancia ventana3x3 de hdl/33a-sobel con BPP = 8*CI. Para cada ventana con dentro, cópiala y haz F = (CI/PI)*(CO/PO) pasos: en cada uno, 9*PI*PO productos de píxel sin signo por peso con signo de 8 bits (ROM c<CAPA>_pesos.hex, paso k = og*CI/PI + ig); acumula con el sesgo en el primer paso; requantiza con m0 y desp de c<CAPA>_req.hex como 51a; ReLU y saturación a 8 bits; saca los CO canales juntos con val_s y sof_s en la primera salida. Debe pasar tb/test_cnn.py contra modelo.py con el top cnn.v.",
+  "banco": "hdl/55a-conv2d"
+ }
+]

@@ -1,0 +1,86 @@
+{
+ "id": "24a-cic",
+ "capitulo": 24,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_cic.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 21.2,
+   "tokens": 1035,
+   "tokens_prompt": 3750,
+   "lineas": 69,
+   "objetivo": "cic_dec",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:48: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:28: error: Cannot assign to array dl. Did you forget a word index?\ngenerado.v:45: warning: returning 'bx for out of bounds array access dl[4].\ngenerado.v:63: error: Cannot assign to array dl. Did you forget a word index?\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 12.0,
+   "tokens": 623,
+   "tokens_prompt": 4920,
+   "lineas": 71,
+   "objetivo": "cic_dec",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {},
+   "tiempo_agotado": true,
+   "pasa": false,
+   "errores_sim": "el simulador no termina",
+   "segundos_banco": 240.3,
+   "tipo_fallo": "no sintetizable"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 14.3,
+   "tokens": 743,
+   "tokens_prompt": 5596,
+   "lineas": 71,
+   "objetivo": "cic_dec",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {},
+   "tiempo_agotado": true,
+   "pasa": false,
+   "errores_sim": "el simulador no termina",
+   "segundos_banco": 240.3,
+   "tipo_fallo": "no sintetizable"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 25.9,
+   "tokens": 1319,
+   "tokens_prompt": 6392,
+   "lineas": 65,
+   "objetivo": "cic_dec",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {},
+   "tiempo_agotado": true,
+   "pasa": false,
+   "errores_sim": "el simulador no termina",
+   "segundos_banco": 240.3,
+   "tipo_fallo": "latencia"
+  }
+ ],
+ "fin": true
+}

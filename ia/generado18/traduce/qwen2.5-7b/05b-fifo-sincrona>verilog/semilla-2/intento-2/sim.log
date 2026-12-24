@@ -1,0 +1,43 @@
+                                           ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+    50.00ns INFO     cocotb.regression                  running test_fifo_sincrona.aleatoria (3/4)
+                                                            6000 ciclos con probabilidades de escritura y lectura cambiantes (semilla 5).
+    75.00ns WARNING  cocotb.regression                  test_fifo_sincrona.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/05b-fifo-sincrona>verilog/semilla-2/intento-2/hdl/05b-fifo-sincrona/tb/test_fifo_sincrona.py", line 62, in aleatoria
+                                                            await compara(dut, ent)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/05b-fifo-sincrona>verilog/semilla-2/intento-2/hdl/05b-fifo-sincrona/tb/test_fifo_sincrona.py", line 34, in compara
+                                                            int(dut.ocupacion.value))
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 924, in __int__
+                                                            return self.to_unsigned()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 792, in to_unsigned
+                                                            return self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+    75.00ns INFO     cocotb.regression                  running test_fifo_sincrona.traza (4/4)
+                                                            Traza para el diagrama de tiempos: tres escrituras, lecturas solapadas y vaciado.
+   100.00ns WARNING  cocotb.regression                  test_fifo_sincrona.traza failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/05b-fifo-sincrona>verilog/semilla-2/intento-2/hdl/05b-fifo-sincrona/tb/test_fifo_sincrona.py", line 72, in traza
+                                                            await compara(dut, ent)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/05b-fifo-sincrona>verilog/semilla-2/intento-2/hdl/05b-fifo-sincrona/tb/test_fifo_sincrona.py", line 34, in compara
+                                                            int(dut.ocupacion.value))
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 924, in __int__
+                                                            return self.to_unsigned()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 792, in to_unsigned
+                                                            return self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+   100.00ns INFO     cocotb.regression                  ********************************************************************************************
+                                                        ** TEST                                STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ********************************************************************************************
+                                                        ** test_fifo_sincrona.llenar_y_vaciar   FAIL          25.00           0.00      43074.19  **
+                                                        ** test_fifo_sincrona.a_la_vez          FAIL          25.00           0.00      79582.60  **
+                                                        ** test_fifo_sincrona.aleatoria         FAIL          25.00           0.01       2372.98  **
+                                                        ** test_fifo_sincrona.traza             FAIL          25.00           0.00      67047.50  **
+                                                        ********************************************************************************************
+                                                        ** TESTS=4 PASS=0 FAIL=4 SKIP=0                      100.00           0.01       7618.58  **
+                                                        ********************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia18/qwen2.5-7b/05b-fifo-sincrona>verilog/s2-k2/05b-fifo-sincrona/icarus-test_fifo_sincrona/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_fifo_sincrona/icarus": {"pasan": 0, "fallan": 4, "segundos": 0.2}}}

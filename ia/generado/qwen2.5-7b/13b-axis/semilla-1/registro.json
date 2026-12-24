@@ -1,0 +1,145 @@
+{
+ "id": "13b-axis",
+ "capitulo": 13,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_skid.py",
+  "tb/test_segmentado.py",
+  "tb/test_espera.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 10.7,
+   "tokens": 604,
+   "tokens_prompt": 1020,
+   "lineas": 67,
+   "objetivo": "axis_ganancia",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:23: error: m_axis_tvalid is not a valid l-value in axis_ganancia.\ngenerado.v:12:      : m_axis_tvalid is declared here as wire.\ngenerado.v:44: error: m_axis_tvalid is not a valid l-value in axis_ganancia.\ngenerado.v:12:      : m_axis_tvalid is declared here as wire.\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 11.8,
+   "tokens": 668,
+   "tokens_prompt": 1766,
+   "lineas": 65,
+   "objetivo": "axis_ganancia",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_skid/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.2
+    },
+    "test_segmentado/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.2
+    },
+    "test_espera/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": ")\nWARNING  cocotb.regression                  test_segmentado.caudal failed\n                                                          File \"test_segmentado.py\", line 21, in caudal\nINFO     cocotb.regression                  running test_segmentado.ondas (4/4)\nWARNING  cocotb.regression                  test_segmentado.ondas failed\n                                                          File \"test_segmentado.py\", line 26, in ondas\n                                                        ** test_segmentado.dirigida       FAIL           0.00           0.00          0.00  **\n                                                        ** test_segmentado.aleatoria      FAIL           0.00           0.00          0.00  **\n                                                        ** test_segmentado.caudal         FAIL           0.00           0.00          0.00  **\n                                                        ** test_segmentado.ondas          FAIL           0.00           0.00          0.00  **\nWARNING  cocotb.regression                  test_espera.dirigida failed\n                                                          File \"test_espera.py\", line 11, in dirigida\nINFO     cocotb.regression                  running test_espera.aleatoria (2/4)\nWARNING  cocotb.regression                  test_espera.aleatoria failed\n                                                          File \"test_espera.py\", line 16, in aleatoria\nINFO     cocotb.regression                  running test_espera.caudal (3/4)\nWARNING  cocotb.regression                  test_espera.caudal failed\n                                                          File \"test_espera.py\", line 21, in caudal\nINFO     cocotb.regression                  running test_espera.ondas (4/4)\nWARNING  cocotb.regression                  test_espera.ondas failed\n                                                          File \"test_espera.py\", line 26, in ondas\n                                                        ** test_espera.dirigida           FAIL           0.00           0.00          0.00  **\n                                                        ** test_espera.aleatoria          FAIL           0.00           0.00          0.00  **\n                                                        ** test_espera.caudal             FAIL           0.00           0.00          0.00  **\n                                                        ** test_espera.ondas              FAIL           0.00           0.00          0.00  **",
+   "segundos_banco": 61.3,
+   "tipo_fallo": "signo"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 13.3,
+   "tokens": 707,
+   "tokens_prompt": 3015,
+   "lineas": 69,
+   "objetivo": "axis_ganancia",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_skid/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.3
+    },
+    "test_segmentado/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.2
+    },
+    "test_espera/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": ")\nWARNING  cocotb.regression                  test_segmentado.caudal failed\n                                                          File \"test_segmentado.py\", line 21, in caudal\nINFO     cocotb.regression                  running test_segmentado.ondas (4/4)\nWARNING  cocotb.regression                  test_segmentado.ondas failed\n                                                          File \"test_segmentado.py\", line 26, in ondas\n                                                        ** test_segmentado.dirigida       FAIL           0.00           0.00          0.00  **\n                                                        ** test_segmentado.aleatoria      FAIL           0.00           0.00          0.00  **\n                                                        ** test_segmentado.caudal         FAIL           0.00           0.00          0.00  **\n                                                        ** test_segmentado.ondas          FAIL           0.00           0.00          0.00  **\nWARNING  cocotb.regression                  test_espera.dirigida failed\n                                                          File \"test_espera.py\", line 11, in dirigida\nINFO     cocotb.regression                  running test_espera.aleatoria (2/4)\nWARNING  cocotb.regression                  test_espera.aleatoria failed\n                                                          File \"test_espera.py\", line 16, in aleatoria\nINFO     cocotb.regression                  running test_espera.caudal (3/4)\nWARNING  cocotb.regression                  test_espera.caudal failed\n                                                          File \"test_espera.py\", line 21, in caudal\nINFO     cocotb.regression                  running test_espera.ondas (4/4)\nWARNING  cocotb.regression                  test_espera.ondas failed\n                                                          File \"test_espera.py\", line 26, in ondas\n                                                        ** test_espera.dirigida           FAIL           0.00           0.00          0.00  **\n                                                        ** test_espera.aleatoria          FAIL           0.00           0.00          0.00  **\n                                                        ** test_espera.caudal             FAIL           0.00           0.00          0.00  **\n                                                        ** test_espera.ondas              FAIL           0.00           0.00          0.00  **",
+   "segundos_banco": 4.2,
+   "tipo_fallo": "signo"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 25.3,
+   "tokens": 1347,
+   "tokens_prompt": 4304,
+   "lineas": 71,
+   "objetivo": "axis_ganancia",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_skid/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.2
+    },
+    "test_segmentado/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.2
+    },
+    "test_espera/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": ")\nWARNING  cocotb.regression                  test_segmentado.caudal failed\n                                                          File \"test_segmentado.py\", line 21, in caudal\nINFO     cocotb.regression                  running test_segmentado.ondas (4/4)\nWARNING  cocotb.regression                  test_segmentado.ondas failed\n                                                          File \"test_segmentado.py\", line 26, in ondas\n                                                        ** test_segmentado.dirigida       FAIL           0.00           0.00          0.00  **\n                                                        ** test_segmentado.aleatoria      FAIL           0.00           0.00          0.00  **\n                                                        ** test_segmentado.caudal         FAIL           0.00           0.00          0.00  **\n                                                        ** test_segmentado.ondas          FAIL           0.00           0.00          0.00  **\nWARNING  cocotb.regression                  test_espera.dirigida failed\n                                                          File \"test_espera.py\", line 11, in dirigida\nINFO     cocotb.regression                  running test_espera.aleatoria (2/4)\nWARNING  cocotb.regression                  test_espera.aleatoria failed\n                                                          File \"test_espera.py\", line 16, in aleatoria\nINFO     cocotb.regression                  running test_espera.caudal (3/4)\nWARNING  cocotb.regression                  test_espera.caudal failed\n                                                          File \"test_espera.py\", line 21, in caudal\nINFO     cocotb.regression                  running test_espera.ondas (4/4)\nWARNING  cocotb.regression                  test_espera.ondas failed\n                                                          File \"test_espera.py\", line 26, in ondas\n                                                        ** test_espera.dirigida           FAIL           0.00           0.00          0.00  **\n                                                        ** test_espera.aleatoria          FAIL           0.00           0.00          0.00  **\n                                                        ** test_espera.caudal             FAIL           0.00           0.00          0.00  **\n                                                        ** test_espera.ondas              FAIL           0.00           0.00          0.00  **",
+   "segundos_banco": 3.9,
+   "tipo_fallo": "signo"
+  }
+ ],
+ "fin": true
+}

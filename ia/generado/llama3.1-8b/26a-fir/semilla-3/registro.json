@@ -1,0 +1,74 @@
+{
+ "id": "21a-fir",
+ "capitulo": 21,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 13.6,
+   "tokens": 788,
+   "tokens_prompt": 259,
+   "lineas": 73,
+   "objetivo": "fir_ts",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:43: error: part select y[15:18] is out of order.\ngenerado.v:52: error: part select y[15:18] is out of order.\ngenerado.v:58: error: part select y[15:18] is out of order.\ngenerado.v:66: error: Unable to bind wire/reg/memory `W' in `fir_ts'\n4 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 13.7,
+   "tokens": 780,
+   "tokens_prompt": 1186,
+   "lineas": 77,
+   "objetivo": "fir_ts",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:69: error: Unable to bind wire/reg/memory `W' in `fir_ts'\ngenerado.v:69: warning: Constant bit select [35] is after vector y[15:0].\ngenerado.v:69:        : Replacing select with a constant 1'bx.\ngenerado.v:70: error: Unable to bind wire/reg/memory `W' in `fir_ts'\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 17.2,
+   "tokens": 954,
+   "tokens_prompt": 2106,
+   "lineas": 93,
+   "objetivo": "fir_ts",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:84: error: Unable to bind wire/reg/memory `W' in `fir_ts'\ngenerado.v:85: error: Unable to bind wire/reg/memory `W' in `fir_ts'\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 17.1,
+   "tokens": 929,
+   "tokens_prompt": 3158,
+   "lineas": 95,
+   "objetivo": "fir_ts",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:81: error: Unable to bind wire/reg/memory `W' in `fir_ts'\ngenerado.v:81: error: Unable to bind wire/reg/memory `W' in `fir_ts'\ngenerado.v:81: error: Unable to elaborate condition expression.\ngenerado.v:87: error: Unable to bind wire/reg/memory `W' in `fir_ts'\n4 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

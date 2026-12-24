@@ -1,0 +1,87 @@
+{
+ "id": "05b-fifo-sincrona>vhdl",
+ "capitulo": 18,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "vhdl",
+ "adjuntos": [],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 17.2,
+   "tokens": 972,
+   "tokens_prompt": 681,
+   "lineas": 80,
+   "objetivo": "fifo_sincrona",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.vhd:58:22: process labeled \"e\" not allowed in an expression\ngenerado.vhd:58:20: no function declarations for operator \"+\"\ngenerado.vhd:59:22: process labeled \"l\" not allowed in an expression\ngenerado.vhd:59:20: no function declarations for operator \"+\"\ngenerado.vhd:60:17: process labeled \"l\" not allowed in an expression\n",
+   "segundos_banco": 0.1,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 14.4,
+   "tokens": 809,
+   "tokens_prompt": 1791,
+   "lineas": 90,
+   "objetivo": "fifo_sincrona",
+   "compila": true,
+   "avisos_anchura": "",
+   "simulacion": {
+    "test_fifo_sincrona/icarus": {
+     "pasan": 4,
+     "fallan": 0,
+     "segundos": 0.6
+    },
+    "test_fifo_sincrona/ghdl": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.3
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "errores_sim": "WARNING  cocotb.regression                  test_fifo_sincrona.llenar_y_vaciar failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_fifo_sincrona.py\", line 44, in llenar_y_vaciar\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_fifo_sincrona.a_la_vez (2/4)\nWARNING  cocotb.regression                  test_fifo_sincrona.a_la_vez failed\n                                                          File \"test_fifo_sincrona.py\", line 52, in a_la_vez\nINFO     cocotb.regression                  running test_fifo_sincrona.aleatoria (3/4)\nWARNING  cocotb.regression                  test_fifo_sincrona.aleatoria failed\n                                                          File \"test_fifo_sincrona.py\", line 62, in aleatoria\nINFO     cocotb.regression                  running test_fifo_sincrona.traza (4/4)\nWARNING  cocotb.regression                  test_fifo_sincrona.traza failed\n                                                          File \"test_fifo_sincrona.py\", line 72, in traza\nINFO     cocotb.regression                  ********************************************************************************************\n                                                        ** test_fifo_sincrona.llenar_y_vaciar   FAIL          25.00           0.00      40256.55  **\n                                                        ** test_fifo_sincrona.a_la_vez          FAIL          35.00           0.00      96758.32  **\n                                                        ** test_fifo_sincrona.aleatoria         FAIL          25.00           0.01       2225.24  **\n                                                        ** test_fifo_sincrona.traza             FAIL          25.00           0.00      69142.52  **\n                                                        ********************************************************************************************",
+   "segundos_banco": 1.3,
+   "tipo_fallo": "reset"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 19.3,
+   "tokens": 1048,
+   "tokens_prompt": 3053,
+   "lineas": 112,
+   "objetivo": "fifo_sincrona",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.vhd:36:23: 'others' choice not allowed for an aggregate in this context\ngenerado.vhd:50:24: 'others' choice not allowed for an aggregate in this context\ngenerado.vhd:69:23: 'others' choice not allowed for an aggregate in this context\ngenerado.vhd:70:13: no declaration for \"pe\"\ngenerado.vhd:76:24: 'others' choice not allowed for an aggregate in this context\ngenerado.vhd:77:13: no declaration for \"pl\"\ngenerado.vhd:82:9: no declaration for \"pe\"\ngenerado.vhd:82:15: no declaration for \"pe\"\ngenerado.vhd:83:9: no declaration for \"pl\"\ngenerado.vhd:83:15: no declaration for \"pl\"\ngenerado.vhd:96:30: no declaration for \"pe\"\ngenerado.vhd:96:34: no declaration for \"pl\"\ngenerado.vhd:98:56: no declaration for \"pe\"\ngenerado.vhd:98:83: no declaration for \"pl\"\ngenerado.vhd:98:34: conversion allowed only between closely related types\ngenerado.vhd:101:25: no declaration for \"pl\"\ngenerado.vhd:103:43: no declaration for \"pl\"\ngenerado.vhd:106:25: no declaration for \"pe\"\ngenerado.vhd:106:29: no declaration for \"pl\"\ngenerado.vhd:108:44: no declaration for \"pe\"\ngenerado.vhd:108:66: no declaration for \"pe\"\n",
+   "segundos_banco": 0.1,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 17.4,
+   "tokens": 915,
+   "tokens_prompt": 4492,
+   "lineas": 99,
+   "objetivo": "fifo_sincrona",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.vhd:37:23: 'others' choice not allowed for an aggregate in this context\ngenerado.vhd:52:24: 'others' choice not allowed for an aggregate in this context\ngenerado.vhd:85:34: conversion allowed only between closely related types\n",
+   "segundos_banco": 0.1,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

@@ -1,0 +1,101 @@
+{
+ "id": "06a-barrido",
+ "capitulo": 6,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_barrido.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 9.8,
+   "tokens": 507,
+   "tokens_prompt": 2130,
+   "lineas": 72,
+   "objetivo": "barrido",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:39: error: Could not find variable ``previo'' in ``barrido''\ngenerado.v:40: error: Unable to bind wire/reg/memory `previo' in `barrido'\ngenerado.v:40: error: Unable to elaborate condition expression.\ngenerado.v:57: error: Unable to bind wire/reg/memory `dir' in `barrido.$unm_blk_10'\ngenerado.v:57: error: Unable to elaborate condition expression.\n5 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 14.0,
+   "tokens": 784,
+   "tokens_prompt": 2800,
+   "lineas": 96,
+   "objetivo": "barrido",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:59: error: Unable to bind wire/reg/memory `dir' in `barrido.$unm_blk_10'\ngenerado.v:59: error: Unable to elaborate condition expression.\ngenerado.v:77: error: Could not find variable ``dir'' in ``barrido''\ngenerado.v:81: error: Unable to bind wire/reg/memory `dir' in `barrido.$unm_blk_17'\ngenerado.v:81: error: Unable to elaborate condition expression.\n5 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 11.0,
+   "tokens": 595,
+   "tokens_prompt": 3752,
+   "lineas": 76,
+   "objetivo": "barrido",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_barrido/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "errores_sim": "WARNING  cocotb.regression                  test_barrido.barrido_libre failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_barrido.py\", line 50, in barrido_libre\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: barrido contains no child object named boton\nINFO     cocotb.regression                  running test_barrido.rebote_corto_no_cuenta (2/4)\nWARNING  cocotb.regression                  test_barrido.rebote_corto_no_cuenta failed\n                                                          File \"test_barrido.py\", line 59, in rebote_corto_no_cuenta\nINFO     cocotb.regression                  running test_barrido.aleatoria (3/4)\nWARNING  cocotb.regression                  test_barrido.aleatoria failed\n                                                          File \"test_barrido.py\", line 75, in aleatoria\nINFO     cocotb.regression                  running test_barrido.traza_pulsacion (4/4)\nWARNING  cocotb.regression                  test_barrido.traza_pulsacion failed\n                                                          File \"test_barrido.py\", line 91, in traza_pulsacion\nINFO     cocotb.regression                  *********************************************************************************************\n                                                        ** test_barrido.barrido_libre            FAIL           0.00           0.00          0.00  **\n                                                        ** test_barrido.rebote_corto_no_cuenta   FAIL           0.00           0.00          0.00  **\n                                                        ** test_barrido.aleatoria                FAIL           0.00           0.00          0.00  **\n                                                        ** test_barrido.traza_pulsacion          FAIL           0.00           0.00          0.00  **\n                                                        *********************************************************************************************",
+   "segundos_banco": 0.5,
+   "tipo_fallo": "otro",
+   "vcd": {
+    "diverge": false
+   }
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 12.8,
+   "tokens": 665,
+   "tokens_prompt": 4809,
+   "lineas": 76,
+   "objetivo": "barrido",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_barrido/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "errores_sim": "WARNING  cocotb.regression                  test_barrido.barrido_libre failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_barrido.py\", line 50, in barrido_libre\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: barrido contains no child object named boton\nINFO     cocotb.regression                  running test_barrido.rebote_corto_no_cuenta (2/4)\nWARNING  cocotb.regression                  test_barrido.rebote_corto_no_cuenta failed\n                                                          File \"test_barrido.py\", line 59, in rebote_corto_no_cuenta\nINFO     cocotb.regression                  running test_barrido.aleatoria (3/4)\nWARNING  cocotb.regression                  test_barrido.aleatoria failed\n                                                          File \"test_barrido.py\", line 75, in aleatoria\nINFO     cocotb.regression                  running test_barrido.traza_pulsacion (4/4)\nWARNING  cocotb.regression                  test_barrido.traza_pulsacion failed\n                                                          File \"test_barrido.py\", line 91, in traza_pulsacion\nINFO     cocotb.regression                  *********************************************************************************************\n                                                        ** test_barrido.barrido_libre            FAIL           0.00           0.00          0.00  **\n                                                        ** test_barrido.rebote_corto_no_cuenta   FAIL           0.00           0.00          0.00  **\n                                                        ** test_barrido.aleatoria                FAIL           0.00           0.00          0.00  **\n                                                        ** test_barrido.traza_pulsacion          FAIL           0.00           0.00          0.00  **\n                                                        *********************************************************************************************",
+   "segundos_banco": 0.5,
+   "tipo_fallo": "otro",
+   "vcd": {
+    "diverge": false
+   }
+  }
+ ],
+ "fin": true
+}

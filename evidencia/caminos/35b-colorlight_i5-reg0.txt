@@ -1,0 +1,27 @@
+# nextpnr 0.11 (YoWASP), 35b-rgmii-tx en la Colorlight i5, REG_RAM = 0, --freq 125 --seed 1
+Device utilisation:
+     TRELLIS_IO:    10/   197    5%
+           DCCA:     1/    56    1%
+         DP16KD:     1/    56    1%
+        EHXPLLL:     1/     2   50%
+        IOLOGIC:     6/   128    4%
+     TRELLIS_FF:   215/ 24288    0%
+   TRELLIS_COMB:   590/ 24288    2%
+
+Critical path (clock to clock):
+  type      curr  total  name
+  clk-to-q  5.83   5.83  nucleo.emisor.mem.0.0.DOB2
+  routing   1.00   6.83  nucleo.emisor.mem.0.0_DOB2[4]
+  logic     0.26   7.09  nucleo.emisor.mem.0.0_DOB2_LUT4_B~
+  routing   1.00   8.09  nucleo.emisor.mem.0.0_DOB2_LUT4_B~
+  logic     0.24   8.32  nucleo.emisor.mem.0.0_DOB2_LUT4_B~
+  routing   0.66   8.98  nucleo.emisor.crc32.estado_TRELLI~
+  logic     0.24   9.21  nucleo.emisor.mem.0.0_DOB4_LUT4_D~
+  routing   0.75   9.96  nucleo.emisor.txd_TRELLIS_FF_Q_3_~
+  logic     0.24  10.20  nucleo.emisor.crc32.estado_TRELLI~
+  routing   0.00  10.20  nucleo.emisor.crc32.estado_TRELLI~
+  logic     0.17  10.36  nucleo.emisor.crc32.estado_TRELLI~
+  routing   0.62  10.98  nucleo.emisor.crc32.estado_TRELLI~
+  setup     0.00  10.98  nucleo.emisor.crc32.estado_TRELLI~
+
+Max frequency: 91.04 MHz (FAIL at 125.00 MHz)

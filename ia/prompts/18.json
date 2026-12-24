@@ -1,0 +1,8 @@
+[
+ {
+  "capitulo": 18,
+  "id": "18a-integrador",
+  "prompt": "Escribe en Verilog-2005 sintetizable el módulo integrador #(W=16, A=20) con los puertos de hdl/18a-integrador/rtl/integrador.v (clk, rst, x con signo de W bits, x_val, resta; salidas y con signo de A bits y sat): en cada flanco con x_val, s = y + x (resta = 0) o s = y - x (resta = 1), y <- s saturado a [-LIM, LIM] con LIM = 2^(A-1) - 1, y sat <- 1 si s estaba fuera de ese intervalo; sin x_val, y y sat no cambian; latencia 1; reset síncrono rst que pone y = 0 y sat = 0. Ojo: -x de x = -2^(W-1) no cabe en W bits. Debe pasar tb/test_integrador.py, que compara cada salida bit a bit con modelo.py (adjuntos).",
+  "banco": "hdl/18a-integrador"
+ }
+]

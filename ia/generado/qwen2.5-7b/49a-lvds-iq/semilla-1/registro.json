@@ -1,0 +1,89 @@
+{
+ "id": "44a-lvds-iq",
+ "capitulo": 44,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_lvds_iq.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 14.2,
+   "tokens": 664,
+   "tokens_prompt": 4094,
+   "lineas": 83,
+   "objetivo": "lvds_iq",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:25: error: 'i0' has already been declared in this scope.\ngenerado.v:8:      : It was declared here as a variable.\ngenerado.v:25: error: 'q0' has already been declared in this scope.\ngenerado.v:9:      : It was declared here as a variable.\ngenerado.v:25: error: 'i1' has already been declared in this scope.\ngenerado.v:10:      : It was declared here as a variable.\ngenerado.v:25: error: 'q1' has already been declared in this scope.\ngenerado.v:11:      : It was declared here as a variable.\ngenerado.v:26: error: 'val' has already been declared in this scope.\ngenerado.v:12:      : It was declared here as a variable.\ngenerado.v:26: error: 'err' has already been declared in this scope.\ngenerado.v:13:      : It was declared here as a variable.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 14.4,
+   "tokens": 757,
+   "tokens_prompt": 5028,
+   "lineas": 81,
+   "objetivo": "lvds_iq",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:66: error: can not select part of scalar: im\ngenerado.v:67: error: can not select part of scalar: qm\ngenerado.v:68: error: can not select part of scalar: im\ngenerado.v:69: error: can not select part of scalar: qm\n4 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 14.7,
+   "tokens": 754,
+   "tokens_prompt": 5913,
+   "lineas": 83,
+   "objetivo": "lvds_iq",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:68: error: can not select part of scalar: im\ngenerado.v:69: error: can not select part of scalar: qm\ngenerado.v:70: error: can not select part of scalar: im\ngenerado.v:71: error: can not select part of scalar: qm\n4 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 16.0,
+   "tokens": 802,
+   "tokens_prompt": 6795,
+   "lineas": 83,
+   "objetivo": "lvds_iq",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_lvds_iq/icarus": {
+     "pasan": 0,
+     "fallan": 6,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "s_iq contains no child object named modo2r\nINFO     cocotb.regression                  running test_lvds_iq.r1_medio_ciclo (2/6)\nWARNING  cocotb.regression                  test_lvds_iq.r1_medio_ciclo failed\n                                                          File \"test_lvds_iq.py\", line 71, in r1_medio_ciclo\nINFO     cocotb.regression                  running test_lvds_iq.r2_en_fase (3/6)\nWARNING  cocotb.regression                  test_lvds_iq.r2_en_fase failed\n                                                          File \"test_lvds_iq.py\", line 76, in r2_en_fase\nINFO     cocotb.regression                  running test_lvds_iq.r2_medio_ciclo (4/6)\nWARNING  cocotb.regression                  test_lvds_iq.r2_medio_ciclo failed\n                                                          File \"test_lvds_iq.py\", line 81, in r2_medio_ciclo\nINFO     cocotb.regression                  running test_lvds_iq.aleatoria (5/6)\nWARNING  cocotb.regression                  test_lvds_iq.aleatoria failed\n                                                          File \"test_lvds_iq.py\", line 96, in aleatoria\nINFO     cocotb.regression                  running test_lvds_iq.arranque (6/6)\nWARNING  cocotb.regression                  test_lvds_iq.arranque failed\n                                                          File \"test_lvds_iq.py\", line 107, in arranque\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_lvds_iq.r1_en_fase        FAIL           0.00           0.00          0.00  **\n                                                        ** test_lvds_iq.r1_medio_ciclo    FAIL           0.00           0.00          0.00  **\n                                                        ** test_lvds_iq.r2_en_fase        FAIL           0.00           0.00          0.00  **\n                                                        ** test_lvds_iq.r2_medio_ciclo    FAIL           0.00           0.00          0.00  **\n                                                        ** test_lvds_iq.aleatoria         FAIL           0.00           0.00          0.00  **\n                                                        ** test_lvds_iq.arranque          FAIL           0.00           0.00          0.00  **\n                                                        **************************************************************************************",
+   "segundos_banco": 1.6,
+   "tipo_fallo": "signo"
+  }
+ ],
+ "fin": true
+}

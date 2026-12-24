@@ -1,0 +1,77 @@
+{
+ "id": "41a-mod-qpsk",
+ "capitulo": 41,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_mod_qpsk.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 12.6,
+   "tokens": 635,
+   "tokens_prompt": 2942,
+   "lineas": 89,
+   "objetivo": "mod_qpsk",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:72: error: port ``rst_n'' is not a port of fir_i.\ngenerado.v:72: error: port ``pide'' is not a port of fir_i.\ngenerado.v:72: error: port ``d'' is not a port of fir_i.\ngenerado.v:72: error: port ``val'' is not a port of fir_i.\ngenerado.v:72: error: port ``out'' is not a port of fir_i.\ngenerado.v:72: warning: Instantiating module fir_ts with dangling input port 2 (rst) floating.\ngenerado.v:72: warning: Instantiating module fir_ts with dangling input port 3 (x) floating.\ngenerado.v:72: warning: Instantiating module fir_ts with dangling input port 4 (x_val) floating.\ngenerado.v:84: error: port ``rst_n'' is not a port of fir_q.\ngenerado.v:84: error: port ``pide'' is not a port of fir_q.\ngenerado.v:84: error: port ``d'' is not a port of fir_q.\ngenerado.v:84: error: port ``val'' is not a port of fir_q.\ngenerado.v:84: error: port ``out'' is not a port of fir_q.\ngenerado.v:84: warning: Instantiating module fir_ts with dangling input port 2 (rst) floating.\ngenerado.v:84: warning: Instantiating module fir_ts with dangling input port 3 (x) floating.\ngenerado.v:84: warning: Instantiating module fir_ts with dangling input port 4 (x_val) floating.\ngenerado.v:31: error: can not select part of scalar: d\n11 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 12.8,
+   "tokens": 688,
+   "tokens_prompt": 4016,
+   "lineas": 90,
+   "objetivo": "mod_qpsk",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:73: error: port ``pide'' is not a port of fir_i.\ngenerado.v:73: error: port ``d'' is not a port of fir_i.\ngenerado.v:73: error: port ``val'' is not a port of fir_i.\ngenerado.v:73: error: port ``out'' is not a port of fir_i.\ngenerado.v:73: warning: Instantiating module fir_ts with dangling input port 3 (x) floating.\ngenerado.v:73: warning: Instantiating module fir_ts with dangling input port 4 (x_val) floating.\ngenerado.v:85: error: port ``pide'' is not a port of fir_q.\ngenerado.v:85: error: port ``d'' is not a port of fir_q.\ngenerado.v:85: error: port ``val'' is not a port of fir_q.\ngenerado.v:85: error: port ``out'' is not a port of fir_q.\ngenerado.v:85: warning: Instantiating module fir_ts with dangling input port 3 (x) floating.\ngenerado.v:85: warning: Instantiating module fir_ts with dangling input port 4 (x_val) floating.\ngenerado.v:25: error: pide is not a valid l-value in mod_qpsk.\ngenerado.v:4:      : pide is declared here as wire.\ngenerado.v:31: error: can not select part of scalar: d\ngenerado.v:33: error: pide is not a valid l-value in mod_qpsk.\ngenerado.v:4:      : pide is declared here as wire.\ngenerado.v:38: error: pide is not a valid l-value in mod_qpsk.\ngenerado.v:4:      : pide is declared here as wire.\ngenerado.v:46: error: pide is not a valid l-value in mod_qpsk.\ngenerado.v:4:      : pide is declared here as wire.\ngenerado.v:50: error: pide is not a valid l-value in mod_qpsk.\ngenerado.v:4:      : pide is declared here as wire.\n14 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 15.2,
+   "tokens": 785,
+   "tokens_prompt": 5244,
+   "lineas": 89,
+   "objetivo": "mod_qpsk",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:72: error: port ``pide'' is not a port of fir_i.\ngenerado.v:72: error: port ``d'' is not a port of fir_i.\ngenerado.v:72: error: port ``val'' is not a port of fir_i.\ngenerado.v:72: error: port ``out'' is not a port of fir_i.\ngenerado.v:72: warning: Instantiating module fir_ts with dangling input port 3 (x) floating.\ngenerado.v:72: warning: Instantiating module fir_ts with dangling input port 4 (x_val) floating.\ngenerado.v:84: error: port ``pide'' is not a port of fir_q.\ngenerado.v:84: error: port ``d'' is not a port of fir_q.\ngenerado.v:84: error: port ``val'' is not a port of fir_q.\ngenerado.v:84: error: port ``out'' is not a port of fir_q.\ngenerado.v:84: warning: Instantiating module fir_ts with dangling input port 3 (x) floating.\ngenerado.v:84: warning: Instantiating module fir_ts with dangling input port 4 (x_val) floating.\ngenerado.v:24: error: pide is not a valid l-value in mod_qpsk.\ngenerado.v:4:      : pide is declared here as wire.\ngenerado.v:30: error: can not select part of scalar: d\ngenerado.v:32: error: pide is not a valid l-value in mod_qpsk.\ngenerado.v:4:      : pide is declared here as wire.\ngenerado.v:37: error: pide is not a valid l-value in mod_qpsk.\ngenerado.v:4:      : pide is declared here as wire.\ngenerado.v:45: error: pide is not a valid l-value in mod_qpsk.\ngenerado.v:4:      : pide is declared here as wire.\ngenerado.v:49: error: pide is not a valid l-value in mod_qpsk.\ngenerado.v:4:      : pide is declared here as wire.\n14 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 15.7,
+   "tokens": 779,
+   "tokens_prompt": 6569,
+   "lineas": 89,
+   "objetivo": "mod_qpsk",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:72: error: port ``pide'' is not a port of fir_i.\ngenerado.v:72: error: port ``d'' is not a port of fir_i.\ngenerado.v:72: error: port ``val'' is not a port of fir_i.\ngenerado.v:72: error: port ``out'' is not a port of fir_i.\ngenerado.v:72: warning: Instantiating module fir_ts with dangling input port 3 (x) floating.\ngenerado.v:72: warning: Instantiating module fir_ts with dangling input port 4 (x_val) floating.\ngenerado.v:84: error: port ``pide'' is not a port of fir_q.\ngenerado.v:84: error: port ``d'' is not a port of fir_q.\ngenerado.v:84: error: port ``val'' is not a port of fir_q.\ngenerado.v:84: error: port ``out'' is not a port of fir_q.\ngenerado.v:84: warning: Instantiating module fir_ts with dangling input port 3 (x) floating.\ngenerado.v:84: warning: Instantiating module fir_ts with dangling input port 4 (x_val) floating.\ngenerado.v:24: error: pide is not a valid l-value in mod_qpsk.\ngenerado.v:4:      : pide is declared here as wire.\ngenerado.v:30: error: can not select part of scalar: d\ngenerado.v:32: error: pide is not a valid l-value in mod_qpsk.\ngenerado.v:4:      : pide is declared here as wire.\ngenerado.v:37: error: pide is not a valid l-value in mod_qpsk.\ngenerado.v:4:      : pide is declared here as wire.\ngenerado.v:45: error: pide is not a valid l-value in mod_qpsk.\ngenerado.v:4:      : pide is declared here as wire.\ngenerado.v:49: error: pide is not a valid l-value in mod_qpsk.\ngenerado.v:4:      : pide is declared here as wire.\n14 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

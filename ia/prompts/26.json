@@ -1,0 +1,8 @@
+[
+ {
+  "capitulo": 26,
+  "id": "26a-fir",
+  "prompt": "Escribe en Verilog-2005 sintetizable el módulo fir_ts con los parámetros N=41, WX=16, WC=18, FRAC=17, WA=34, WO=16, SIMETRICO=1 y COEF=\"fir_coef.hex\" y los puertos clk, rst, x[WX], x_val, y[WO], y_val. Forma transpuesta: registro de entrada, ceil(N/2) productos registrados compartidos por las tomas k y N-1-k, N sumas parciales de WA bits que solo avanzan con la validez de los productos, y redondeo al más cercano (+2^(FRAC-1), >>>) con saturación. Latencia de 4 flancos; rst borra sumas y validez. Debe pasar tb/test_fir.py, que compara bit a bit con modelo.py.",
+  "banco": "hdl/26a-fir"
+ }
+]

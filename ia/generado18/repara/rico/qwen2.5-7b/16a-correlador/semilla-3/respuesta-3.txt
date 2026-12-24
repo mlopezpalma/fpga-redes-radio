@@ -1,0 +1,86 @@
+Entiendo que el diseño aún no está cumpliendo con las especificaciones. Vamos a corregir los problemas detectados y asegurarnos de que el diseño funcione correctamente.
+
+### Correcciones:
+
+1. **Inicialización del Acumulador**: Asegurar que `accu` se inicialice correctamente.
+2. **Flanco de Listo**: Asegurar que `listo` se actualice correctamente al finalizar cada bloque.
+3. **Manejo de Val y Reset Síncrono**: Asegurar que el diseño maneje correctamente los ciclos sin valor (`val`).
+
+Aquí está el código completo corregido:
+
+```verilog
+module correlador #(parameter LN=6, parameter B=8, parameter W=2*B+LN) (
+    input wire clk,
+    input wire rst,
+    input wire val,
+    input wire [B-1:0] x,
+    output reg [W-1:0] y,
+    output reg listo
+);
+    localparam N = 2**LN;
+    reg [LN-1:0] k;
+    reg [B-1:0] c[N-1:0];
+    reg [B-1:0] p2;
+    reg [W-1:0] accu;
+
+    initial begin
+        $readmemh("coef.hex", c);
+    end
+
+    always @(posedge clk) begin
+        if (rst) begin
+            k <= 0;
+            accu <= 0;
+            listo <= 0;
+        end else if (val) begin
+            if (k < N-1) begin
+                p2 <= c[k] * x;
+                k <= k + 1;
+                accu <= accu + p2; // Acumulamos el producto
+            end else if (k == N-1) begin
+                y <= accu; // Salida con la suma completa
+                listo <= 3; // Flanco 3 para indicar final del bloque
+                k <= 0;
+            end
+        end
+    end
+
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
+            k <= 0;
+            p2 <= 0;
+            accu <= 0;
+            y <= 0;
+            listo <= 0;
+        end else if (val && k == N-1) begin
+            // Acumulamos el último producto
+            accu <= accu + p2;
+            y <= accu; // Salida con la suma completa
+            listo <= 3; // Flanco 3 para indicar final del bloque
+        end else if (k == N-1 && val) begin
+            k <= 0;
+            listo <= 2; // Indicamos que el resultado está listo
+        end
+    end
+endmodule
+```
+
+### Explicación de las Correcciones:
+
+1. **Inicialización en Reset Síncrono**:
+   - Aseguramos que `k`, `p2`, `accu`, `y` y `listo` se inicialicen correctamente al reset.
+
+2. **Manejo del Acumulador**:
+   - El acumulador `accu` se actualiza en cada ciclo válido de `val` hasta completar el bloque.
+   - Se asegura que la suma total se realice en el último ciclo del bloque y que `listo` se establezca a 3 para indicar final del bloque.
+
+3. **Flanco de Listo**:
+   - `listo` se establece a 2 en el último ciclo donde se completa la suma, y a 3 para indicar el final del bloque.
+   - `k` se reinicia al finalizar cada bloque.
+
+### Notas Adicionales:
+
+- Asegúrate de que los coeficientes se leen correctamente desde `coef.hex`.
+- Ajusta las condiciones en las `always` blocks para manejar correctamente todos los casos posibles, incluyendo ciclos sin valor (`val = 0`).
+
+Este diseño debería cumplir con las especificaciones y pasar todas las pruebas proporcionadas.

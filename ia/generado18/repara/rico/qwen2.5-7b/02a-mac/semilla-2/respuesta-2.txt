@@ -1,0 +1,45 @@
+Entiendo que el problema persiste debido a la latencia incorrecta. Vamos a corregir esto asegurándonos de que las señales `acc` y `val` estén correctamente sincronizadas con el ciclo del reloj.
+
+Aquí tienes el código completo en Verilog:
+
+```verilog
+module mac #(parameter WA=16, WB=16, WACC=40) (input clk, input rst, input en, input clr, input [WA-1:0] a, input [WB-1:0] b, output reg signed [WACC-1:0] acc, output reg val);
+    reg signed [2*WA-1:0] prod;
+    
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
+            acc <= 0;
+            val <= 0;
+            prod <= 0;
+        end else begin
+            if (en) begin
+                prod <= a * b;
+                if (!clr)
+                    acc <= acc + prod;
+                else
+                    acc <= prod;
+                // Aseguramos que val sea sincronizado correctamente con el reloj
+                val <= en & !clr;
+            end
+        end
+    end
+    
+    always @(posedge clk) begin
+        // Aseguramos que val se actualice correctamente al flanco ascendente del reloj
+        val <= en & !clr;
+    end
+endmodule
+```
+
+Este código corrige la latencia asegurando que `val` se actualice correctamente al flanco ascendente del reloj. Aquí hay una explicación detallada:
+
+1. **Bloque `always @(posedge clk or posedge rst)`**:
+   - Se inicializan los registros `acc`, `val` y `prod` en el borde ascendente del reloj o cuando `rst` está activo.
+   - Cuando `en` es 1, se calcula el producto de `a` e `b` y se almacena en `prod`.
+   - Se actualiza `acc` si `clr` no está activado; de lo contrario, se carga `prod` en `acc`.
+   - `val` se actualiza inmediatamente cuando `en` es 1 y `clr` no está activado.
+
+2. **Bloque `always @(posedge clk)`**:
+   - Este bloque asegura que `val` se actualice correctamente al flanco ascendente del reloj, garantizando que la latencia sea correcta.
+
+Este diseño debería resolver el problema de latencia y hacer que el diseño pase todos los tests.

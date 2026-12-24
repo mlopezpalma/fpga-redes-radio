@@ -1,0 +1,146 @@
+{
+ "id": "32c-aleatorizador>verilog",
+ "capitulo": 18,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 5.7,
+   "tokens": 327,
+   "tokens_prompt": 580,
+   "lineas": 38,
+   "objetivo": "aleatorizador",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_aleatorizador/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 1,
+    "senales": [
+     "y"
+    ],
+    "tipo": "reset",
+    "prueba": "test_aleatorizador"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_aleatorizador.norma_80211 failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_aleatorizador.py\", line 54, in norma_80211\n                                                            assert int(dut.y_val.value) == 1\n                                                        AssertionError: assert 0 == 1\n                                                         +  where 0 = int(Logic('0'))\nWARNING  cocotb.regression                  test_aleatorizador.ida_y_vuelta failed\n                                                          File \"test_aleatorizador.py\", line 65, in ida_y_vuelta\n                                                            Autosincronizado: un bit erróneo en el canal da tres errores al deshacer (peso del polinomio).\nWARNING  cocotb.regression                  test_aleatorizador.multiplica_errores failed\n                                                          File \"test_aleatorizador.py\", line 79, in multiplica_errores\n                                                            b = await pasa(dut, a, 0x11, 1, 1)\nWARNING  cocotb.regression                  test_aleatorizador.aleatoria failed\n                                                          File \"test_aleatorizador.py\", line 92, in aleatoria\n                                                        ** test_aleatorizador.norma_80211          FAIL          30.00           0.00      44769.44  **\n                                                        ** test_aleatorizador.ida_y_vuelta         FAIL          40.00           0.00     119943.98  **\n                                                        ** test_aleatorizador.multiplica_errores   FAIL          40.00           0.00     113332.75  **\n                                                        ** test_aleatorizador.aleatoria            FAIL          40.00           0.00     130060.15  **\n                                                        ***********************************************************************************************",
+   "segundos_banco": 0.8,
+   "tipo_fallo": "reset"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 6.6,
+   "tokens": 375,
+   "tokens_prompt": 1388,
+   "lineas": 45,
+   "objetivo": "aleatorizador",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_aleatorizador/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 1,
+    "senales": [
+     "y"
+    ],
+    "tipo": "reset",
+    "prueba": "test_aleatorizador"
+   },
+   "errores_sim": ".ida_y_vuelta failed\n                                                          File \"test_aleatorizador.py\", line 66, in ida_y_vuelta\n                                                            assert a == modelo.procesa(msg, 0x5D, auto, 0)\n                                                        AssertionError: assert [1, 1, 0, 1, 1, 0, ...] == [0, 0, 1, 0, 0, 1, ...]\n                                                         +  where [0, 0, 1, 0, 0, 1, ...] = <function procesa at 0x7cc0940516c0>([0, 1, 0, 0, 1, 0, ...], 93, 0, 0)\n                                                            Autosincronizado: un bit erróneo en el canal da tres errores al deshacer (peso del polinomio).\nWARNING  cocotb.regression                  test_aleatorizador.multiplica_errores failed\n                                                          File \"test_aleatorizador.py\", line 81, in multiplica_errores\n                                                            assert errores == [40, 44, 47], errores\n                                                        AssertionError: [1, 4, 5, 6, 9, 10, ...]\n                                                        assert [1, 4, 5, 6, 9, 10, ...] == [40, 44, 47]\nINFO     cocotb.regression                  running test_aleatorizador.aleatoria (4/4)\nWARNING  cocotb.regression                  test_aleatorizador.aleatoria failed\n                                                          File \"test_aleatorizador.py\", line 92, in aleatoria\n                                                            assert int(dut.y_val.value) == 0\n                                                        AssertionError: assert 1 == 0\n                                                         +  where 1 = int(Logic('1'))\n                                                        ** test_aleatorizador.norma_80211          FAIL        2561.00           0.02     164712.00  **\n                                                        ** test_aleatorizador.ida_y_vuelta         FAIL        3031.00           0.02     175350.16  **\n                                                        ** test_aleatorizador.multiplica_errores   FAIL        1031.00           0.01     174467.97  **\n                                                        ** test_aleatorizador.aleatoria            FAIL         150.00           0.00     150889.64  **\n                                                        ***********************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "reset"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 8.5,
+   "tokens": 471,
+   "tokens_prompt": 2401,
+   "lineas": 45,
+   "objetivo": "aleatorizador",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_aleatorizador/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 1,
+    "senales": [
+     "y"
+    ],
+    "tipo": "reset",
+    "prueba": "test_aleatorizador"
+   },
+   "errores_sim": ".ida_y_vuelta failed\n                                                          File \"test_aleatorizador.py\", line 66, in ida_y_vuelta\n                                                            assert a == modelo.procesa(msg, 0x5D, auto, 0)\n                                                        AssertionError: assert [1, 1, 0, 1, 1, 0, ...] == [0, 0, 1, 0, 0, 1, ...]\n                                                         +  where [0, 0, 1, 0, 0, 1, ...] = <function procesa at 0x7597d2a516c0>([0, 1, 0, 0, 1, 0, ...], 93, 0, 0)\n                                                            Autosincronizado: un bit erróneo en el canal da tres errores al deshacer (peso del polinomio).\nWARNING  cocotb.regression                  test_aleatorizador.multiplica_errores failed\n                                                          File \"test_aleatorizador.py\", line 81, in multiplica_errores\n                                                            assert errores == [40, 44, 47], errores\n                                                        AssertionError: [1, 4, 5, 6, 9, 10, ...]\n                                                        assert [1, 4, 5, 6, 9, 10, ...] == [40, 44, 47]\nINFO     cocotb.regression                  running test_aleatorizador.aleatoria (4/4)\nWARNING  cocotb.regression                  test_aleatorizador.aleatoria failed\n                                                          File \"test_aleatorizador.py\", line 92, in aleatoria\n                                                            assert int(dut.y_val.value) == 0\n                                                        AssertionError: assert 1 == 0\n                                                         +  where 1 = int(Logic('1'))\n                                                        ** test_aleatorizador.norma_80211          FAIL        2561.00           0.01     170893.22  **\n                                                        ** test_aleatorizador.ida_y_vuelta         FAIL        3031.00           0.02     179414.16  **\n                                                        ** test_aleatorizador.multiplica_errores   FAIL        1031.00           0.01     174344.74  **\n                                                        ** test_aleatorizador.aleatoria            FAIL         150.00           0.00     162784.44  **\n                                                        ***********************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "reset"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 10.1,
+   "tokens": 546,
+   "tokens_prompt": 3511,
+   "lineas": 45,
+   "objetivo": "aleatorizador",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_aleatorizador/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 1,
+    "senales": [
+     "y"
+    ],
+    "tipo": "reset",
+    "prueba": "test_aleatorizador"
+   },
+   "errores_sim": ".ida_y_vuelta failed\n                                                          File \"test_aleatorizador.py\", line 66, in ida_y_vuelta\n                                                            assert a == modelo.procesa(msg, 0x5D, auto, 0)\n                                                        AssertionError: assert [1, 1, 0, 1, 1, 0, ...] == [0, 0, 1, 0, 0, 1, ...]\n                                                         +  where [0, 0, 1, 0, 0, 1, ...] = <function procesa at 0x757b84d396c0>([0, 1, 0, 0, 1, 0, ...], 93, 0, 0)\n                                                            Autosincronizado: un bit erróneo en el canal da tres errores al deshacer (peso del polinomio).\nWARNING  cocotb.regression                  test_aleatorizador.multiplica_errores failed\n                                                          File \"test_aleatorizador.py\", line 81, in multiplica_errores\n                                                            assert errores == [40, 44, 47], errores\n                                                        AssertionError: [1, 4, 5, 6, 9, 10, ...]\n                                                        assert [1, 4, 5, 6, 9, 10, ...] == [40, 44, 47]\nINFO     cocotb.regression                  running test_aleatorizador.aleatoria (4/4)\nWARNING  cocotb.regression                  test_aleatorizador.aleatoria failed\n                                                          File \"test_aleatorizador.py\", line 92, in aleatoria\n                                                            assert int(dut.y_val.value) == 0\n                                                        AssertionError: assert 1 == 0\n                                                         +  where 1 = int(Logic('1'))\n                                                        ** test_aleatorizador.norma_80211          FAIL        2561.00           0.02     168609.29  **\n                                                        ** test_aleatorizador.ida_y_vuelta         FAIL        3031.00           0.02     177876.39  **\n                                                        ** test_aleatorizador.multiplica_errores   FAIL        1031.00           0.01     175955.59  **\n                                                        ** test_aleatorizador.aleatoria            FAIL         150.00           0.00     158203.48  **\n                                                        ***********************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "reset"
+  }
+ ],
+ "fin": true
+}

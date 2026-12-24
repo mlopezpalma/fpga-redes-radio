@@ -1,0 +1,127 @@
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:   lui     sp,0x1
+   4:   jal     a8 <main>
+   8:   j       8 <_start+0x8>
+
+0000000c <producto_sw>:
+   c:   blez    a2,3c <producto_sw+0x30>
+  10:   mv      a5,a0
+  14:   add     a2,a0,a2
+  18:   li      a0,0
+  1c:   lb      a4,0(a5)
+  20:   lb      a3,0(a1)
+  24:   addi    a5,a5,1
+  28:   addi    a1,a1,1
+  2c:   mul     a4,a4,a3
+  30:   add     a0,a0,a4
+  34:   bne     a2,a5,1c <producto_sw+0x10>
+  38:   ret
+  3c:   li      a0,0
+  40:   ret
+
+00000044 <producto_hw>:
+  44:   srai    a3,a2,0x1f
+  48:   lui     a5,0x10000
+  4c:   andi    a3,a3,3
+  50:   li      a4,1
+  54:   add     a3,a3,a2
+  58:   sw      a4,4(a5) # 10000004 <tallas.0+0xffffe40>
+  5c:   li      a5,3
+  60:   srai    a3,a3,0x2
+  64:   bge     a5,a2,9c <producto_hw+0x58>
+  68:   lui     a6,0x10000
+  6c:   mv      a2,a6
+  70:   addi    a2,a2,12
+  74:   addi    a6,a6,8 # 10000008 <tallas.0+0xffffe44>
+  78:   li      a5,0
+  7c:   lw      a4,0(a0)
+  80:   addi    a5,a5,1
+  84:   addi    a0,a0,4
+  88:   sw      a4,0(a6)
+  8c:   lw      a4,0(a1)
+  90:   addi    a1,a1,4
+  94:   sw      a4,0(a2)
+  98:   blt     a5,a3,7c <producto_hw+0x38>
+  9c:   lui     a5,0x10000
+  a0:   lw      a0,16(a5) # 10000010 <tallas.0+0xffffe4c>
+  a4:   ret
+
+000000a8 <main>:
+  a8:   addi    sp,sp,-48 # fd0 <tallas.0+0xe0c>
+  ac:   sw      s1,36(sp)
+  b0:   sw      s3,28(sp)
+  b4:   lui     s3,0x10000
+  b8:   sw      s2,32(sp)
+  bc:   li      s1,452
+  c0:   mv      s2,s3
+  c4:   sw      s0,40(sp)
+  c8:   sw      s4,24(sp)
+  cc:   sw      s5,20(sp)
+  d0:   sw      ra,44(sp)
+  d4:   sw      s6,16(sp)
+  d8:   sw      s7,12(sp)
+  dc:   sw      s8,8(sp)
+  e0:   addi    s5,s1,28
+  e4:   addi    s3,s3,24 # 10000018 <tallas.0+0xffffe54>
+  e8:   addi    s2,s2,28
+  ec:   lui     s0,0x20000
+  f0:   li      s4,8
+  f4:   lw      s6,0(s1)
+  f8:   rdcycle s8
+  fc:   rdinstret       s7
+ 100:   lui     a1,0x1
+ 104:   mv      a0,a1
+ 108:   mv      a2,s6
+ 10c:   addi    a1,a1,-1024 # c00 <tallas.0+0xa3c>
+ 110:   addi    a0,a0,-2048
+ 114:   jal     c <producto_sw>
+ 118:   rdcycle a4
+ 11c:   rdinstret       a5
+ 120:   sw      a0,0(s0) # 20000000 <tallas.0+0x1ffffe3c>
+ 124:   sub     a4,a4,s8
+ 128:   sw      a4,0(s0)
+ 12c:   sub     a5,a5,s7
+ 130:   sw      a5,0(s0)
+ 134:   rdcycle s8
+ 138:   rdinstret       s7
+ 13c:   lui     a1,0x1
+ 140:   mv      a0,a1
+ 144:   mv      a2,s6
+ 148:   addi    a1,a1,-1024 # c00 <tallas.0+0xa3c>
+ 14c:   addi    a0,a0,-2048
+ 150:   jal     44 <producto_hw>
+ 154:   rdcycle a4
+ 158:   rdinstret       a5
+ 15c:   sw      a0,0(s0)
+ 160:   sub     a4,a4,s8
+ 164:   sw      a4,0(s0)
+ 168:   sub     a5,a5,s7
+ 16c:   sw      a5,0(s0)
+ 170:   sw      s4,0(s3)
+ 174:   lw      a5,0(s2)
+ 178:   addi    s1,s1,4
+ 17c:   sw      a5,0(s0)
+ 180:   bne     s1,s5,f4 <main+0x4c>
+ 184:   lui     a5,0x19b10
+ 188:   addi    a5,a5,-1 # 19b0ffff <tallas.0+0x19b0fe3b>
+ 18c:   lw      ra,44(sp)
+ 190:   sw      a5,0(s0)
+ 194:   lw      s0,40(sp)
+ 198:   lw      s1,36(sp)
+ 19c:   lw      s2,32(sp)
+ 1a0:   lw      s3,28(sp)
+ 1a4:   lw      s4,24(sp)
+ 1a8:   lw      s5,20(sp)
+ 1ac:   lw      s6,16(sp)
+ 1b0:   lw      s7,12(sp)
+ 1b4:   lw      s8,8(sp)
+ 1b8:   li      a0,0
+ 1bc:   addi    sp,sp,48
+ 1c0:   ret
+
+000001c4 <tallas.0>:
+ 1c4:   ............ ...
+ 1d4:   @...........

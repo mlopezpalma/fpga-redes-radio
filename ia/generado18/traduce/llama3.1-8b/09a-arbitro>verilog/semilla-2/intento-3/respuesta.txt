@@ -1,0 +1,64 @@
+El problema es que `$fscanf` espera tres argumentos, pero se están pasando sólo dos: el fichero abierto y la variable a leer.
+
+Aquí está el código corregido:
+```verilog
+module arbitro (
+  input clk,
+  input rst,                  // síncrono, activo alto
+  input [N-1:0] req,
+  output reg [N-1:0] gnt
+);
+
+parameter N = 4; // valor por defecto
+
+reg [N-1:0] ptr;
+reg [N-1:0] gnt_reg;
+
+integer file_ptr;
+reg [31:0] hex_value;
+reg [N-1:0] req_internal;
+
+initial begin
+  file_ptr = $fopen("arbitro.hex", "r");
+  if (file_ptr) begin
+    for (int i = 0; i < N; i++) begin
+      hex_value = $fscanf(file_ptr, "%x", req_internal[i]);
+      if ($feof(file_ptr)) break;
+    end
+    $fclose(file_ptr);
+  end else begin
+    $error("No se pudo abrir el fichero de configuración.");
+  end
+end
+
+always @(posedge clk)
+  if (rst) begin
+    ptr <= 0;
+  end else begin
+    reg [N-1:0] idx;
+    reg hay;
+    integer j;
+    for (integer k = N-1; k >= 0; k--) begin
+      j = ptr + k;
+      if (j >= N) begin
+        j = j - N; // módulo N sin divisor
+      end
+      if (req_internal[j] == 32'h00000001) begin
+        idx = j;
+        hay = 1;
+      end
+    end
+    gnt <= {N{1'b0}};
+    if (hay) begin
+      gnt[idx] <= 1'b1;
+      if (idx == N-1) begin
+        ptr <= 0;
+      end else begin
+        ptr <= idx + 1;
+      end
+    end
+  end
+
+endmodule
+```
+En este código, se ha agregado el tercer argumento a `$fscanf`, que es la variable `req_internal[i]` donde se almacenará el valor leído del fichero. También se ha agregado un ciclo para leer los valores hasta que se llegue al final del archivo.

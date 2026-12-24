@@ -1,0 +1,101 @@
+Aquí te dejo el diseño en Verilog-2005 sintetizable:
+
+```verilog
+module fir_ts (
+  input clk,
+  input rst,
+  input [WX-1:0] x,
+  input x_val,
+  output signed [WO-1:0] y,
+  output y_val
+);
+
+parameter N = 41;     // tomas
+parameter WX = 16;    // bits de la entrada
+parameter WC = 18;    // bits de los coeficientes
+parameter FRAC = 17;  // bits fraccionarios de c
+parameter WA = 34;    // bits de las sumas (cota L1)
+parameter WO = 16;    // bits de la salida
+parameter SIMETRICO = 1;      // 1: c(k) = c(N-1-k)
+parameter COEF = "fir_coef.hex";
+
+reg signed [WX-1:0] xr;
+reg signed [WA-1:0] s[N];
+reg signed [WA+WC-1:0] p[M];
+reg v1, v2, v3;
+
+initial begin
+  $readmemh(COEF, coef);
+end
+
+always @(posedge clk) begin
+  if (rst == 1'b1) begin
+    xr <= 0;
+    for (int i = 0; i < N; i++) begin
+      s[i] <= {WA{1'b0}};
+    end
+  end else begin
+    xr <= x;
+
+    for (int i = 0; i < M; i++) begin
+      p[i] <= xr * coef[i];
+    end
+
+    for (int i = 0; i < N; i++) begin
+      int j;
+      if (i < M) begin
+        j = i;
+      end else begin
+        j = N - 1 - i;
+      end
+
+      if (rst == 1'b1) begin
+        s[i] <= {WA{1'b0}};
+      end else if (v2 == 1'b1) begin
+        s[i] <= s[i+1] + ajusta(p[j]);
+      end
+    end
+
+    reg r;
+    r = shift_right(resize(s[0], WA+1) + 2**(FRAC-1), FRAC);
+
+    if (v3 == 1'b1) begin
+      if (r > 2**(WO-1) - 1) begin
+        y <= $signed(2**(WO-1) - 1);
+      end else if (r < -2**(WO-1)) begin
+        y <= $signed(-2**(WO-1));
+      end else begin
+        y <= r(WO-1:0);
+      end
+    end
+
+    if (rst == 1'b1) begin
+      v1 <= 1'b0;
+      v2 <= 1'b0;
+      v3 <= 1'b0;
+      y_val <= 1'b0;
+    end else begin
+      v1 <= x_val;
+      v2 <= v1;
+      v3 <= v2;
+      y_val <= v3;
+    end
+  end
+end
+
+function [WA-1:0] ajusta (input signed [WC+1:0] v);
+  reg e;
+  e = resize(v, WC + WA);
+  ajusta = e[WA-1:0];
+end
+
+reg [WC-1:0] coef[M];
+
+endmodule
+```
+
+Ten en cuenta que esto es una traducción directa del código VHDL al Verilog. Hay algunas diferencias importantes entre los dos lenguajes, por lo que es posible que debas hacer algunos ajustes para que el código se comporte exactamente igual a como lo hace el código VHDL original.
+
+En particular, en VHDL, las entradas y salidas de un módulo deben ser declaradas con la palabra clave `in` o `out`, mientras que en Verilog, los puertos simplemente son declarados como variables. También es importante tener en cuenta que en Verilog, los tipos de datos se declaran con el prefijo `$signed` para números enteros signados.
+
+Espero que esto te ayude a entender la traducción del código VHDL al Verilog. Si tienes alguna pregunta o necesitas más ayuda, no dudes en preguntar.

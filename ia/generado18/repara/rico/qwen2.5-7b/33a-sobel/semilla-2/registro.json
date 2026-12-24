@@ -1,0 +1,66 @@
+{
+ "id": "28a-sobel",
+ "modelo": "qwen2.5-7b",
+ "semilla": 2,
+ "condicion": "rico",
+ "parte_de": 1,
+ "intentos": [
+  {
+   "intento": 0,
+   "compila": true,
+   "segundos_generacion": 0,
+   "sintetizable": true,
+   "pasa": false,
+   "pruebas": [
+    0,
+    7
+   ],
+   "vcd": {
+    "diverge": true,
+    "ciclo": 5,
+    "senales": [
+     "val_s"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_sobel"
+   },
+   "mensaje_extra": "Primera discrepancia con el modelo de referencia: prueba `test_sobel`, flanco 5 desde el arranque.\n  salida val_s: esperado 0, obtenido 1\nFlancos 1 a 5:\n  entrada rst: [1, 0, 0, 0, 0]\n  entrada val_e: [0, 1, 1, 1, 1]\n  entrada sof_e: [0, 1, 0, 0, 0]\n  entrada pix_e: [0, -49, -49, -49, -48]\n  salida val_s: esperada [0, 0, 0, 0, 0], obtenida [0, 0, 0, 0, 1]\n  salida sof_s: esperada ['X', 'X', 'X', 'X', 'X'], obtenida ['X', 0, 0, 0, 0]\n  salida pix_s: esperada ['X', 'X', 'X', 'X', 'X'], obtenida ['X', 0, 0, 0, 'X']"
+  },
+  {
+   "intento": 1,
+   "compila": true,
+   "segundos_generacion": 13.9,
+   "sintetizable": true,
+   "pasa": false,
+   "pruebas": [
+    0,
+    7
+   ],
+   "vcd": {
+    "diverge": true,
+    "ciclo": 5,
+    "senales": [
+     "val_s"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_sobel"
+   },
+   "mensaje_extra": "Primera discrepancia con el modelo de referencia: prueba `test_sobel`, flanco 5 desde el arranque.\n  salida val_s: esperado 0, obtenido 1\nFlancos 1 a 5:\n  entrada rst: [1, 0, 0, 0, 0]\n  entrada val_e: [0, 1, 1, 1, 1]\n  entrada sof_e: [0, 1, 0, 0, 0]\n  entrada pix_e: [0, -49, -49, -49, -48]\n  salida val_s: esperada [0, 0, 0, 0, 0], obtenida [0, 0, 0, 0, 1]\n  salida sof_s: esperada ['X', 'X', 'X', 'X', 'X'], obtenida ['X', 0, 0, 0, 1]\n  salida pix_s: esperada ['X', 'X', 'X', 'X', 'X'], obtenida ['X', 0, 0, 0, -1]"
+  },
+  {
+   "intento": 2,
+   "compila": false,
+   "segundos_generacion": 24.8,
+   "pasa": false,
+   "mensaje_extra": ""
+  },
+  {
+   "intento": 3,
+   "compila": false,
+   "segundos_generacion": 17.6,
+   "pasa": false,
+   "mensaje_extra": ""
+  }
+ ],
+ "fin": true
+}

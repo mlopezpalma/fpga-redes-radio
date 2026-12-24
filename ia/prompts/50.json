@@ -1,0 +1,8 @@
+[
+ {
+  "capitulo": 50,
+  "id": "50a-adsb",
+  "prompt": "Escribe en Verilog-2005 sintetizable el módulo adsb_rx #(W=12, K=4) con los puertos de hdl/50a-adsb/rtl/adsb.v: magnitud max(|I|,|Q|) + min/2 registrada; ventana de 16 magnitudes que incluye la actual; preámbulo si p = e0+e2+e7+e9 > umbral, 3p > 2K·s con s = e4+e5+e11+e12+e13+e14, y e0>e1<e2>e3, e6<e7>e8<e9; un preámbulo reinicia siempre la recepción; bit PPM = primera mitad > segunda; 112 bits si el primero es 1, si no 56; paridad con crc_paralelo de hdl/34c-crc (W=24, D=1, POLY=FFF409, INIT=0, XOROUT=0, REFLEJADO=0) solo sobre los datos; síndrome = paridad XOR los 24 últimos bits; msg alineado a la izquierda; msg_val 2 ciclos tras la última muestra; reset síncrono rst. Debe pasar tb/test_adsb.py, que compara cada mensaje y su ciclo con modelo.py (adjuntos).",
+  "banco": "hdl/50a-adsb"
+ }
+]

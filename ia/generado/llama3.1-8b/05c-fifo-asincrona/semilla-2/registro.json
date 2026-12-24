@@ -1,0 +1,77 @@
+{
+ "id": "05c-fifo-asincrona",
+ "capitulo": 5,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_fifo_asincrona.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 33.8,
+   "tokens": 1741,
+   "tokens_prompt": 3326,
+   "lineas": 162,
+   "objetivo": "fifo_asincrona",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:119: error: 'bl_gray' has already been declared in this scope.\ngenerado.v:20:      : It was declared here as a variable.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 41.1,
+   "tokens": 2084,
+   "tokens_prompt": 5149,
+   "lineas": 239,
+   "objetivo": "fifo_asincrona",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:133: error: 'mem' has already been declared in this scope.\ngenerado.v:27:      : It was declared here as a variable.\ngenerado.v:194: error: 'ge_gray' has already been declared in this scope.\ngenerado.v:89:      : It was declared here as a variable.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 21.1,
+   "tokens": 1052,
+   "tokens_prompt": 7350,
+   "lineas": 112,
+   "objetivo": "fifo_asincrona",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:27: error: Unable to bind parameter `D' in `fifo_asincrona'\ngenerado.v:27: error: Dimensions must be constant.\ngenerado.v:27       : This LSB expression violates the rule: (D)-('sd1)\ngenerado.v:43: error: Unable to bind wire/reg/memory `D' in `fifo_asincrona'\ngenerado.v:62: error: Unable to bind wire/reg/memory `D' in `fifo_asincrona'\ngenerado.v:90: error: be_bin is not a valid l-value in fifo_asincrona.\ngenerado.v:24:      : be_bin is declared here as wire.\ngenerado.v:91: error: gl2_bin is not a valid l-value in fifo_asincrona.\ngenerado.v:24:      : gl2_bin is declared here as wire.\ngenerado.v:99: error: Could not find variable ``ge_bin'' in ``fifo_asincrona''\ngenerado.v:100: error: bl_bin is not a valid l-value in fifo_asincrona.\ngenerado.v:25:      : bl_bin is declared here as wire.\ngenerado.v:94: warning: A non-blocking assignment should not be used in an always_comb process.\ngenerado.v:96: warning: A non-blocking assignment should not be used in an always_comb process.\ngenerado.v:103: warning: A non-blocking assignment should not be used in an always_comb process.\ngenerado.v:105: warning: A non-blocking assignment should not be used in an always_comb process.\ngenerado.v:108: warning: A non-blocking assignment should not be used in an always_comb process.\n8 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 22.4,
+   "tokens": 1075,
+   "tokens_prompt": 8816,
+   "lineas": 115,
+   "objetivo": "fifo_asincrona",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:90: error: 'mem' has already been declared in this scope.\ngenerado.v:28:      : It was declared here as a variable.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

@@ -1,0 +1,10 @@
+# Modulador OFDM: 64 subportadoras, la IFFT de 28a instanciada desde su carpeta (sin copiarla)
+# y prefijo cíclico de 16. Las tablas de giros rtl/w*.hex son enlaces a las de 28a.
+top: ofdm_tx
+reloj: clk
+verilog: [../28a-fft/rtl/fft.v, ../28a-fft/rtl/ifft64.v, rtl/ofdm_tx.v]
+vhdl: [../28a-fft/rtl/fft.vhd, ../28a-fft/rtl/ifft64.vhd, rtl/ofdm_tx.vhd]
+pruebas: [tb/test_ofdm_tx.py]
+frecuencia_mhz: 100
+vivado_mhz: 250
+familias: [ecp5, gowin, xilinx, intel, efinix, gatemate, nexus]   # la IFFT de 64 no cabe en la iCE40 UP5K (ver 28a)

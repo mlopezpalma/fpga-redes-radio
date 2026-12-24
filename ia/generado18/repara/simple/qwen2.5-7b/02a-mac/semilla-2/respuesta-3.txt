@@ -1,0 +1,28 @@
+Entendido, el problema es con la parte de selección del registro `acc`. En Verilog, cuando se utiliza una parte selecta (part select), debe asegurarse que los índices estén en orden ascendente.
+
+Vamos a corregir esta parte y asegurar que la lógica de envoltura en complemento a dos funcione correctamente. Aquí tienes el código completo:
+
+```verilog
+module mac #(parameter WA=16, WB=16, WACC=40) (input clk, input rst, input en, input clr, input [WA-1:0] a, input [WB-1:0] b, output reg signed [WACC-1:0] acc, output reg val);
+    reg signed [2*WA-1:0] prod;
+
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
+            acc <= 0;
+            val <= 0;
+            prod <= 0;
+        end else begin
+            if (en) begin
+                prod <= a * b;
+                if (!clr)
+                    acc <= {acc[WACC-2:0], acc[WACC-1]};
+                else
+                    acc <= prod;
+                val <= en & !clr;
+            end
+        end
+    end
+endmodule
+```
+
+En esta versión, hemos corregido la parte selecta para asegurar que los índices estén en orden ascendente. Esto debería resolver el error de selección del registro y mejorar la lógica general.

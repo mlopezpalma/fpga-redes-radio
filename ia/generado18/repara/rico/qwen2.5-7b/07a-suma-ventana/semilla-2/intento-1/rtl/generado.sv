@@ -1,0 +1,50 @@
+module suma_ventana #(
+  parameter int W = 12,
+  parameter int N = 8,
+  parameter int ARQ = 2
+) (
+  input wire clk,
+  input wire rst,
+  input wire ent_val,
+  input wire [W-1:0] x,
+  output reg sal_val,
+  output reg signed [W+$clog2(N)-1:0] y
+);
+
+  reg [W-1:0] buffer [N-1:0];
+  reg [W+($clog2(N)-1):0] sum;
+  reg [3:0] cnt;
+
+  always @(posedge clk or posedge rst) begin
+    if (rst) begin
+      sal_val <= 0;
+      y <= 0;
+      for (int i = 0; i < N; i = i + 1) begin
+        buffer[i] <= 0;
+      end
+      sum <= 0;
+      cnt <= 0;
+    end else if (ent_val && ~sal_val) begin
+      sal_val <= 1;
+      y <= sum;
+      for (int i = 0; i < N-1; i = i + 1) begin
+        buffer[i] <= buffer[i+1];
+      end
+      buffer[N-1] <= x;
+    end else if (~ent_val && sal_val) begin
+      sal_val <= 0;
+      for (int i = 0; i < N-1; i = i + 1) begin
+        sum <= sum - buffer[i] + buffer[i+1];
+      end
+    end
+  end
+
+  always @(posedge clk or posedge rst) begin
+    if (rst) begin
+      cnt <= 0;
+    end else if (ent_val && sal_val) begin
+      cnt <= cnt + 1;
+    end
+  end
+
+endmodule

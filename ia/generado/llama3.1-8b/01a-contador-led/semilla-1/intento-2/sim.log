@@ -1,0 +1,63 @@
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.10.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/simulator.cpython-310-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.10.19 interpreter at /home/manuel/.venvs/fpga/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797688116
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_led.dos_vueltas (1/4)
+                                                            Dos vueltas completas del contador, 2·2^N ciclos, bit a bit.
+   180.00ns WARNING  cocotb.regression                  test_led.dos_vueltas failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/01a-contador-led/semilla-1/intento-2/hdl/01a-contador-led/tb/test_led.py", line 42, in dos_vueltas
+                                                            errores = await compara(dut, 2 << N)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/01a-contador-led/semilla-1/intento-2/hdl/01a-contador-led/tb/test_led.py", line 31, in compara
+                                                            par, res = int(dut.led_parpadeo.value), int(dut.led_respira.value)
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic.py", line 255, in __int__
+                                                            raise ValueError(f"Cannot convert {self!r} to int")
+                                                        ValueError: Cannot convert Logic('X') to int
+   180.00ns INFO     cocotb.regression                  running test_led.ciclo_de_trabajo (2/4)
+                                                            Física: en cada periodo de PWM el LED está encendido brillo/2^W del tiempo.
+   370.00ns WARNING  cocotb.regression                  test_led.ciclo_de_trabajo failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/01a-contador-led/semilla-1/intento-2/hdl/01a-contador-led/tb/test_led.py", line 57, in ciclo_de_trabajo
+                                                            encendido += int(dut.led_respira.value)
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic.py", line 255, in __int__
+                                                            raise ValueError(f"Cannot convert {self!r} to int")
+                                                        ValueError: Cannot convert Logic('X') to int
+   370.00ns INFO     cocotb.regression                  running test_led.aleatoria (3/4)
+                                                            Resets en instantes al azar (semilla 1): tras cada uno la secuencia vuelve a empezar igual.
+   550.00ns WARNING  cocotb.regression                  test_led.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/01a-contador-led/semilla-1/intento-2/hdl/01a-contador-led/tb/test_led.py", line 70, in aleatoria
+                                                            errores = await compara(dut, rng.randrange(1, 3 << N))
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/01a-contador-led/semilla-1/intento-2/hdl/01a-contador-led/tb/test_led.py", line 31, in compara
+                                                            par, res = int(dut.led_parpadeo.value), int(dut.led_respira.value)
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic.py", line 255, in __int__
+                                                            raise ValueError(f"Cannot convert {self!r} to int")
+                                                        ValueError: Cannot convert Logic('X') to int
+   550.00ns INFO     cocotb.regression                  running test_led.arranque (4/4)
+                                                            Traza para el diagrama de tiempos: reset y primeros periodos de PWM.
+   740.00ns WARNING  cocotb.regression                  test_led.arranque failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/01a-contador-led/semilla-1/intento-2/hdl/01a-contador-led/tb/test_led.py", line 81, in arranque
+                                                            await compara(dut, 4400)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/01a-contador-led/semilla-1/intento-2/hdl/01a-contador-led/tb/test_led.py", line 31, in compara
+                                                            par, res = int(dut.led_parpadeo.value), int(dut.led_respira.value)
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic.py", line 255, in __int__
+                                                            raise ValueError(f"Cannot convert {self!r} to int")
+                                                        ValueError: Cannot convert Logic('X') to int
+   740.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_led.dos_vueltas           FAIL         180.00           0.01      29264.59  **
+                                                        ** test_led.ciclo_de_trabajo      FAIL         190.00           0.00     218203.44  **
+                                                        ** test_led.aleatoria             FAIL         180.00           0.01      28863.71  **
+                                                        ** test_led.arranque              FAIL         190.00           0.01      20355.41  **
+                                                        **************************************************************************************
+                                                        ** TESTS=4 PASS=0 FAIL=4 SKIP=0                740.00           0.02      30669.70  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia/llama3.1-8b/01a-contador-led/s1-k2/01a-contador-led/icarus-test_led/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_led/icarus": {"pasan": 0, "fallan": 4, "segundos": 0.2}}}

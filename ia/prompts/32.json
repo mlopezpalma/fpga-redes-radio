@@ -1,0 +1,8 @@
+[
+ {
+  "capitulo": 32,
+  "id": "32b-tmds",
+  "prompt": "Escribe en Verilog-2005 sintetizable el módulo tmds con los puertos de hdl/32b-tmds/rtl/tmds.v (clk, rst, de, c[1:0] = {C1, C0}, d[7:0], q[9:0]): el codificador TMDS de la norma DVI 1.0, figura 3-5, segmentado en dos etapas (latencia 2). Etapa 1: q_m con XOR o XNOR encadenadas, XNOR si N1(d) > 4 o si N1(d) = 4 y d[0] = 0, y q_m[8] = 1 con XOR. Etapa 2: inversión de q_m[7:0] según la disparidad acumulada cnt (con signo, de -8 a 8) y la de q_m[7:0]. Con de = 0, cnt = 0 y q es el carácter de control de c: 00 → 10'b1101010100, 01 → 10'b0010101011, 10 → 10'b0101010100, 11 → 10'b1010101011 (q[9:0]; q[0] se transmite primero). rst síncrono, activo alto: cnt = 0 y q = carácter de control 00. Debe pasar tb/test_tmds.py, que compara cada carácter bit a bit con modelo.py (adjuntos).",
+  "banco": "hdl/32b-tmds"
+ }
+]

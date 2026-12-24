@@ -1,0 +1,89 @@
+Aquí está el módulo `mlp` en Verilog-2005 sintetizable:
+```verilog
+module mlp (
+    input [63:0] ent_val,
+    output reg [7:0] h_out
+);
+
+parameter N0 = 784;
+parameter N1 = 32;
+parameter N2 = 10;
+parameter P = 8;
+parameter WA = 32;
+
+reg [WA-1:0] w1 [N1-1:0];
+wire [P-1:0] a_p [N1-1:0];
+
+// Capa 1
+reg [P-1:0] s1_out [N1-1:0];
+always @(ent_val) begin
+    for (int i = 0; i < N1; i++) begin
+        // Carga el sesgo en el primer término
+        a_p[i][0] = ent_val[WA-2:P*8+WA-2] + {P{1'b1}};
+        // Multiplica cada píxel con P pesos y acumula en P acumuladores
+        for (int j = 1; j < P; j++) begin
+            a_p[i][j] = ent_val[j*WA:P*j*8+WA-2] * w1[i][j];
+        end
+    end
+end
+
+// Reducción de la capa 1
+reg [P-1:0] s1_out_temp [N1-1:0];
+always @(posedge clk) begin
+    for (int i = 0; i < N1; i++) begin
+        // Acumula en P acumuladores
+        s1_out_temp[i] = {a_p[i][P-1], a_p[i][P-2], ..., a_p[i][0]};
+    end
+end
+
+// Capa 2
+reg [WA-1:0] w2 [N2-1:0];
+wire [P-1:0] h_p [N2-1:0];
+
+always @(posedge clk) begin
+    for (int i = 0; i < N2; i++) begin
+        // Carga el sesgo en el primer término
+        h_p[i][0] = s1_out_temp[WA-2:P*8+WA-2] + {P{1'b1}};
+        // Multiplica cada píxel con P pesos y acumula en P acumuladores
+        for (int j = 1; j < P; j++) begin
+            h_p[i][j] = s1_out_temp[j*WA:P*j*8+WA-2] * w2[i][j];
+        end
+    end
+end
+
+// Reducción de la capa 2 y obtención del resultado final
+reg [P-1:0] h_out_temp;
+always @(posedge clk) begin
+    // Acumula en P acumuladores
+    h_out_temp = {h_p[N2-1][P-1], h_p[N2-1][P-2], ..., h_p[N2-1][0]};
+end
+
+// Obtención del resultado final con argmax
+reg [7:0] h_out;
+always @(posedge clk) begin
+    // Busca el valor máximo en la salida de la capa 2
+    for (int i = 0; i < N2; i++) begin
+        if (h_p[i][P-1] > h_p[h_out_temp][P-1]) begin
+            h_out_temp = i;
+        end
+    end
+    // Aplica la función de activación
+    h_out = {7{h_p[h_out_temp][0] >> 8}};
+end
+
+// Inicialización de la BRAM
+initial begin
+    $readmemh("w1.hex", w1);
+end
+
+endmodule
+```
+Este módulo `mlp` implementa una red neuronal multilayer perceptron (MLP) con dos capas. La primera capa tiene `N1` neuronas y la segunda capa tiene `N2` neuronas. Cada neurona en la primera capa multiplica cada píxel de la entrada con `P` pesos y acumula el resultado en un acumulador. La salida de la primera capa se utiliza como entrada para la segunda capa, que funciona de manera similar a la primera capa.
+
+La función de activación utilizada es la función sigmoidal, pero se aplica una versión simplificada de esta función que solo toma el valor máximo de los resultados de las neuronas en la última capa.
+
+El módulo `mlp` utiliza una BRAM para almacenar los pesos de las conexiones entre las neuronas. La BRAM se inicializa con los valores leídos del archivo "w1.hex".
+
+Es importante tener en cuenta que este código es solo un ejemplo y puede necesitar ser modificado o adaptado según sea necesario para funcionar correctamente en tu entorno específico.
+
+Para verificar el funcionamiento de este módulo, puedes utilizar un simulador de Verilog como Icarus o ModelSim. También puedes crear un archivo de prueba utilizando Python y la biblioteca `tb/test_mlp.py` para verificar que el modelo se comporta correctamente contra el modelo predeterminado en `modelo.py`.

@@ -1,0 +1,8 @@
+[
+ {
+  "capitulo": 28,
+  "id": "28a-fft",
+  "prompt": "Escribe en Verilog-2005 sintetizable el módulo fft #(N=256, W=16, ESCALA=-1, INVERSA=0) con los puertos de hdl/28a-fft/rtl/fft.v: FFT radix-2 SDF por diezmado en frecuencia, una muestra por ciclo; ent_val habilita todo el cauce; tramas de N muestras válidas desde el reset; en cada etapa, suma y resta, división entre 2 con redondeo al par si el bit s de ESCALA vale 1, saturación a W bits; producto por W_M^k de 18 bits con escala 2^16, leídos de w{M}.hex, redondeo +2^15 y >>>16, saturación; 3 ciclos por etapa; salida reordenada a orden natural con una RAM de N; INVERSA intercambia re e im a la entrada y a la salida; latencia 2N+3·log2(N)+1. Debe pasar tb/test_fft.py, que compara bit a bit con modelo.py (adjuntos).",
+  "banco": "hdl/28a-fft"
+ }
+]

@@ -1,0 +1,97 @@
+{
+ "id": "33b-pid",
+ "modelo": "qwen2.5-7b",
+ "semilla": 2,
+ "condicion": "rico",
+ "parte_de": 2,
+ "intentos": [
+  {
+   "intento": 0,
+   "compila": true,
+   "segundos_generacion": 0,
+   "sintetizable": true,
+   "pasa": false,
+   "pruebas": [
+    0,
+    5
+   ],
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "sat",
+     "u"
+    ],
+    "tipo": "reset",
+    "prueba": "test_pid"
+   },
+   "mensaje_extra": "Primera discrepancia con el modelo de referencia: prueba `test_pid`, flanco 3 desde el arranque.\n  salida sat: esperado 0, obtenido X\n  salida u: esperado 0, obtenido X\nFlancos 0 a 3:\n  entrada rst: [1, 1, 0, 0]\n  entrada en: [0, 0, 1, 0]\n  entrada aw: [1, 1, 1, 1]\n  entrada cons: [0, 0, 100, 100]\n  entrada med: [0, 0, 0, 0]\n  entrada kp: [0, 0, 6144, 6144]\n  entrada ki: [0, 0, 0, 0]\n  entrada kd: [0, 0, 0, 0]\n  salida u: esperada ['X', 0, 0, 0], obtenida [0, 0, 0, 'X']\n  salida sat: esperada ['X', 0, 0, 0], obtenida [0, 0, 0, 'X']\nLo que parece: la salida no está definida (X): falta un reset o un valor en el reset síncrono."
+  },
+  {
+   "intento": 1,
+   "compila": true,
+   "segundos_generacion": 11.2,
+   "sintetizable": true,
+   "pasa": false,
+   "pruebas": [
+    0,
+    5
+   ],
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "sat"
+    ],
+    "tipo": "reset",
+    "prueba": "test_pid"
+   },
+   "mensaje_extra": "Primera discrepancia con el modelo de referencia: prueba `test_pid`, flanco 3 desde el arranque.\n  salida sat: esperado 0, obtenido X\nFlancos 0 a 3:\n  entrada rst: [1, 1, 0, 0]\n  entrada en: [0, 0, 1, 0]\n  entrada aw: [1, 1, 1, 1]\n  entrada cons: [0, 0, 100, 100]\n  entrada med: [0, 0, 0, 0]\n  entrada kp: [0, 0, 6144, 6144]\n  entrada ki: [0, 0, 0, 0]\n  entrada kd: [0, 0, 0, 0]\n  salida u: esperada ['X', 0, 0, 0], obtenida [0, 0, 0, 'X']\n  salida sat: esperada ['X', 0, 0, 0], obtenida [0, 0, 0, 'X']\nLo que parece: la salida no está definida (X): falta un reset o un valor en el reset síncrono."
+  },
+  {
+   "intento": 2,
+   "compila": true,
+   "segundos_generacion": 14.6,
+   "sintetizable": true,
+   "pasa": false,
+   "pruebas": [
+    0,
+    5
+   ],
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "sat",
+     "val"
+    ],
+    "tipo": "reset",
+    "prueba": "test_pid"
+   },
+   "mensaje_extra": "Primera discrepancia con el modelo de referencia: prueba `test_pid`, flanco 3 desde el arranque.\n  salida sat: esperado 0, obtenido X\n  salida val: esperado 0, obtenido 1\nFlancos 0 a 3:\n  entrada rst: [1, 1, 0, 0]\n  entrada en: [0, 0, 1, 0]\n  entrada aw: [1, 1, 1, 1]\n  entrada cons: [0, 0, 100, 100]\n  entrada med: [0, 0, 0, 0]\n  entrada kp: [0, 0, 6144, 6144]\n  entrada ki: [0, 0, 0, 0]\n  entrada kd: [0, 0, 0, 0]\n  salida u: esperada ['X', 0, 0, 0], obtenida [0, 0, 0, 'X']\n  salida sat: esperada ['X', 0, 0, 0], obtenida [0, 0, 0, 'X']\n  salida val: esperada ['X', 0, 0, 0], obtenida [0, 0, 0, 1]\nLo que parece: la salida no está definida (X): falta un reset o un valor en el reset síncrono."
+  },
+  {
+   "intento": 3,
+   "compila": true,
+   "segundos_generacion": 15.3,
+   "sintetizable": true,
+   "pasa": false,
+   "pruebas": [
+    0,
+    5
+   ],
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "sat",
+     "val"
+    ],
+    "tipo": "reset",
+    "prueba": "test_pid"
+   },
+   "mensaje_extra": "Primera discrepancia con el modelo de referencia: prueba `test_pid`, flanco 3 desde el arranque.\n  salida sat: esperado 0, obtenido X\n  salida val: esperado 0, obtenido 1\nFlancos 0 a 3:\n  entrada rst: [1, 1, 0, 0]\n  entrada en: [0, 0, 1, 0]\n  entrada aw: [1, 1, 1, 1]\n  entrada cons: [0, 0, 100, 100]\n  entrada med: [0, 0, 0, 0]\n  entrada kp: [0, 0, 6144, 6144]\n  entrada ki: [0, 0, 0, 0]\n  entrada kd: [0, 0, 0, 0]\n  salida u: esperada ['X', 0, 0, 0], obtenida [0, 0, 0, 'X']\n  salida sat: esperada ['X', 0, 0, 0], obtenida [0, 0, 0, 'X']\n  salida val: esperada ['X', 0, 0, 0], obtenida [0, 0, 0, 1]\nLo que parece: la salida no está definida (X): falta un reset o un valor en el reset síncrono."
+  }
+ ],
+ "fin": true
+}

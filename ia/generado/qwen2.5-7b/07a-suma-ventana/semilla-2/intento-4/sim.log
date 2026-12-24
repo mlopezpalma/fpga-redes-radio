@@ -1,0 +1,159 @@
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.10.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/simulator.cpython-310-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.10.19 interpreter at /home/manuel/.venvs/fpga/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797692650
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_suma_ventana.escalon (1/4)
+                                                            Un escalón de amplitud 100: la suma sube 100 por muestra hasta N·100.
+   281.00ns WARNING  cocotb.regression                  test_suma_ventana.escalon failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/07a-suma-ventana/semilla-2/intento-4/hdl/07a-suma-ventana/tb/test_suma_ventana.py", line 70, in escalon
+                                                            await compara(dut, [(1, 100)] * 20)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/07a-suma-ventana/semilla-2/intento-4/hdl/07a-suma-ventana/tb/test_suma_ventana.py", line 61, in compara
+                                                            assert malas == 0, f"{malas} sumas distintas del modelo"
+                                                        AssertionError: 20 sumas distintas del modelo
+                                                        assert 20 == 0
+   281.00ns INFO     cocotb.regression                  running test_suma_ventana.extremos (2/4)
+                                                            Todas las muestras al mínimo y luego al máximo: la suma llega a ±N·2^(W-1) sin desbordar.
+   692.00ns WARNING  cocotb.regression                  test_suma_ventana.extremos failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/07a-suma-ventana/semilla-2/intento-4/hdl/07a-suma-ventana/tb/test_suma_ventana.py", line 78, in extremos
+                                                            await compara(dut, [(1, lo)] * (2 * N) + [(1, hi)] * (2 * N))
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/07a-suma-ventana/semilla-2/intento-4/hdl/07a-suma-ventana/tb/test_suma_ventana.py", line 61, in compara
+                                                            assert malas == 0, f"{malas} sumas distintas del modelo"
+                                                        AssertionError: 32 sumas distintas del modelo
+                                                        assert 32 == 0
+   692.00ns INFO     cocotb.regression                  running test_suma_ventana.aleatoria (3/4)
+                                                            3000 ciclos con muestras al azar y un 30 % de ciclos sin muestra (semilla 7).
+ 30783.00ns WARNING  cocotb.regression                  test_suma_ventana.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/07a-suma-ventana/semilla-2/intento-4/hdl/07a-suma-ventana/tb/test_suma_ventana.py", line 88, in aleatoria
+                                                            await compara(dut, ent)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/07a-suma-ventana/semilla-2/intento-4/hdl/07a-suma-ventana/tb/test_suma_ventana.py", line 61, in compara
+                                                            assert malas == 0, f"{malas} sumas distintas del modelo"
+                                                        AssertionError: 2122 sumas distintas del modelo
+                                                        assert 2122 == 0
+ 30783.00ns INFO     cocotb.regression                  running test_suma_ventana.arranque (4/4)
+                                                            Traza para el diagrama de tiempos: un pulso y un escalón, una muestra cada dos ciclos.
+ 31154.00ns WARNING  cocotb.regression                  test_suma_ventana.arranque failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/07a-suma-ventana/semilla-2/intento-4/hdl/07a-suma-ventana/tb/test_suma_ventana.py", line 99, in arranque
+                                                            await compara(dut, ent)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/07a-suma-ventana/semilla-2/intento-4/hdl/07a-suma-ventana/tb/test_suma_ventana.py", line 61, in compara
+                                                            assert malas == 0, f"{malas} sumas distintas del modelo"
+                                                        AssertionError: 13 sumas distintas del modelo
+                                                        assert 13 == 0
+ 31154.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_suma_ventana.escalon      FAIL         281.00           0.00     114097.08  **
+                                                        ** test_suma_ventana.extremos     FAIL         411.00           0.00     142206.51  **
+                                                        ** test_suma_ventana.aleatoria    FAIL       30091.00           0.22     139330.24  **
+                                                        ** test_suma_ventana.arranque     FAIL         371.00           0.00      96409.59  **
+                                                        **************************************************************************************
+                                                        ** TESTS=4 PASS=0 FAIL=4 SKIP=0              31154.00           0.23     137493.22  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia/qwen2.5-7b/07a-suma-ventana/s2-k4/07a-suma-ventana/icarus-test_suma_ventana/puertos.vcd opened for output.
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.10.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/simulator.cpython-310-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.10.19 interpreter at /home/manuel/.venvs/fpga/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797692650
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_suma_ventana.aleatoria (1/3)
+                                                            3000 ciclos con muestras al azar y un 30 % de ciclos sin muestra (semilla 7).
+ 30051.00ns WARNING  cocotb.regression                  test_suma_ventana.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/07a-suma-ventana/semilla-2/intento-4/hdl/07a-suma-ventana/tb/test_suma_ventana.py", line 88, in aleatoria
+                                                            await compara(dut, ent)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/07a-suma-ventana/semilla-2/intento-4/hdl/07a-suma-ventana/tb/test_suma_ventana.py", line 61, in compara
+                                                            assert malas == 0, f"{malas} sumas distintas del modelo"
+                                                        AssertionError: 2121 sumas distintas del modelo
+                                                        assert 2121 == 0
+ 30051.00ns INFO     cocotb.regression                  running test_suma_ventana.escalon (2/3)
+                                                            Un escalón de amplitud 100: la suma sube 100 por muestra hasta N·100.
+ 30312.00ns WARNING  cocotb.regression                  test_suma_ventana.escalon failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/07a-suma-ventana/semilla-2/intento-4/hdl/07a-suma-ventana/tb/test_suma_ventana.py", line 70, in escalon
+                                                            await compara(dut, [(1, 100)] * 20)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/07a-suma-ventana/semilla-2/intento-4/hdl/07a-suma-ventana/tb/test_suma_ventana.py", line 61, in compara
+                                                            assert malas == 0, f"{malas} sumas distintas del modelo"
+                                                        AssertionError: 20 sumas distintas del modelo
+                                                        assert 20 == 0
+ 30312.00ns INFO     cocotb.regression                  running test_suma_ventana.extremos (3/3)
+                                                            Todas las muestras al mínimo y luego al máximo: la suma llega a ±N·2^(W-1) sin desbordar.
+ 30573.00ns WARNING  cocotb.regression                  test_suma_ventana.extremos failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/07a-suma-ventana/semilla-2/intento-4/hdl/07a-suma-ventana/tb/test_suma_ventana.py", line 78, in extremos
+                                                            await compara(dut, [(1, lo)] * (2 * N) + [(1, hi)] * (2 * N))
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/07a-suma-ventana/semilla-2/intento-4/hdl/07a-suma-ventana/tb/test_suma_ventana.py", line 61, in compara
+                                                            assert malas == 0, f"{malas} sumas distintas del modelo"
+                                                        AssertionError: 20 sumas distintas del modelo
+                                                        assert 20 == 0
+ 30573.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_suma_ventana.aleatoria    FAIL       30051.00           0.21     145150.19  **
+                                                        ** test_suma_ventana.escalon      FAIL         261.00           0.00     141266.56  **
+                                                        ** test_suma_ventana.extremos     FAIL         261.00           0.00     132172.51  **
+                                                        **************************************************************************************
+                                                        ** TESTS=3 PASS=0 FAIL=3 SKIP=0              30573.00           0.21     144223.58  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia/qwen2.5-7b/07a-suma-ventana/s2-k4/07a-suma-ventana/icarus-test_cadena/puertos.vcd opened for output.
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.10.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/simulator.cpython-310-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.10.19 interpreter at /home/manuel/.venvs/fpga/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797692650
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_suma_ventana.aleatoria (1/3)
+                                                            3000 ciclos con muestras al azar y un 30 % de ciclos sin muestra (semilla 7).
+ 30051.00ns WARNING  cocotb.regression                  test_suma_ventana.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/07a-suma-ventana/semilla-2/intento-4/hdl/07a-suma-ventana/tb/test_suma_ventana.py", line 88, in aleatoria
+                                                            await compara(dut, ent)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/07a-suma-ventana/semilla-2/intento-4/hdl/07a-suma-ventana/tb/test_suma_ventana.py", line 61, in compara
+                                                            assert malas == 0, f"{malas} sumas distintas del modelo"
+                                                        AssertionError: 2122 sumas distintas del modelo
+                                                        assert 2122 == 0
+ 30051.00ns INFO     cocotb.regression                  running test_suma_ventana.escalon (2/3)
+                                                            Un escalón de amplitud 100: la suma sube 100 por muestra hasta N·100.
+ 30312.00ns WARNING  cocotb.regression                  test_suma_ventana.escalon failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/07a-suma-ventana/semilla-2/intento-4/hdl/07a-suma-ventana/tb/test_suma_ventana.py", line 70, in escalon
+                                                            await compara(dut, [(1, 100)] * 20)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/07a-suma-ventana/semilla-2/intento-4/hdl/07a-suma-ventana/tb/test_suma_ventana.py", line 61, in compara
+                                                            assert malas == 0, f"{malas} sumas distintas del modelo"
+                                                        AssertionError: 20 sumas distintas del modelo
+                                                        assert 20 == 0
+ 30312.00ns INFO     cocotb.regression                  running test_suma_ventana.extremos (3/3)
+                                                            Todas las muestras al mínimo y luego al máximo: la suma llega a ±N·2^(W-1) sin desbordar.
+ 30893.00ns WARNING  cocotb.regression                  test_suma_ventana.extremos failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/07a-suma-ventana/semilla-2/intento-4/hdl/07a-suma-ventana/tb/test_suma_ventana.py", line 78, in extremos
+                                                            await compara(dut, [(1, lo)] * (2 * N) + [(1, hi)] * (2 * N))
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/07a-suma-ventana/semilla-2/intento-4/hdl/07a-suma-ventana/tb/test_suma_ventana.py", line 61, in compara
+                                                            assert malas == 0, f"{malas} sumas distintas del modelo"
+                                                        AssertionError: 52 sumas distintas del modelo
+                                                        assert 52 == 0
+ 30893.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_suma_ventana.aleatoria    FAIL       30051.00           0.21     139859.30  **
+                                                        ** test_suma_ventana.escalon      FAIL         261.00           0.00     139080.28  **
+                                                        ** test_suma_ventana.extremos     FAIL         581.00           0.00     142865.43  **
+                                                        **************************************************************************************
+                                                        ** TESTS=3 PASS=0 FAIL=3 SKIP=0              30893.00           0.22     139148.63  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia/qwen2.5-7b/07a-suma-ventana/s2-k4/07a-suma-ventana/icarus-test_arbol/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_suma_ventana/icarus": {"pasan": 0, "fallan": 4, "segundos": 0.4}, "test_cadena/icarus": {"pasan": 0, "fallan": 3, "segundos": 0.4}, "test_arbol/icarus": {"pasan": 0, "fallan": 3, "segundos": 0.4}}}

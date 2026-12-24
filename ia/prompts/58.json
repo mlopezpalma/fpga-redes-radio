@@ -1,0 +1,8 @@
+[
+ {
+  "capitulo": 58,
+  "id": "58a-mac-doble",
+  "prompt": "Escribe en Verilog-2005 sintetizable el módulo mac_doble #(NLOG=10, G=7, WA=16+NLOG) con los puertos de hdl/58a-mac-doble/rtl/mac_doble.v. Cada ciclo con val llega un trío (a, w1, w2) de 8 bits con signo; primero y ultimo delimitan un producto escalar. Calcula acc1 = Σ a·w1 y acc2 = Σ a·w2 con UN solo multiplicador: k = w1·2^18 + w2 (27 bits), p = k·a; acumula p en 36 bits en grupos de G productos; al cerrar un grupo separa S2 = sp[17:0] con signo y S1 = sp[35:18] + sp[17], y súmalos a dos acumuladores de WA bits. Al final, y = sat(floor((acc + 2^(desp-1)) / 2^desp), -128, 127), sin el medio si desp = 0, y max(y, 0) si relu. Cinco etapas, latencia 5, productos escalares seguidos sin huecos; rst solo borra la validez. Debe pasar tb/test_mac_doble.py, que compara con modelo.py (adjuntos).",
+  "banco": "hdl/58a-mac-doble"
+ }
+]

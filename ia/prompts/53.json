@@ -1,0 +1,8 @@
+[
+ {
+  "capitulo": 53,
+  "id": "53a-mlp-mnist",
+  "prompt": "Escribe en Verilog-2005 sintetizable el módulo mlp #(N0=784, N1=32, N2=10, P=8, WA=32) con los puertos de hdl/53a-mlp-mnist/rtl/mlp.v. Recibe la imagen en 98 palabras de 64 bits con ent_val mientras listo = 1. Capa 1: ceil(N1/P) pasadas de N0 ciclos; cada ciclo multiplica un píxel sin signo por P pesos con signo de 8 bits de una BRAM (w1.hex, neurona q·P+k en el byte k) y acumula en P acumuladores que cargan el sesgo en el primer término (el sesgo ya lleva 2^(S1-1)). h = min(max(a >>> S1, 0), 255), S1 de red.vh. Capa 2 igual sobre h. argmax con > estricto. Debe pasar tb/test_mlp.py contra modelo.py.",
+  "banco": "hdl/53a-mlp-mnist"
+ }
+]

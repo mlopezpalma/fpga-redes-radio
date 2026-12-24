@@ -1,0 +1,32 @@
+{
+ "intento": 2,
+ "segundos_generacion": 5.2,
+ "tokens": 295,
+ "tokens_prompt": 1356,
+ "lineas": 36,
+ "objetivo": "aleatorizador",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": false,
+ "simulacion": {
+  "test_aleatorizador/icarus": {
+   "pasan": 0,
+   "fallan": 4,
+   "segundos": 0.2
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 3,
+  "senales": [
+   "y_val"
+  ],
+  "lsb1": 1.0,
+  "prueba": "test_aleatorizador"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_aleatorizador.norma_80211 failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_aleatorizador.py\", line 54, in norma_80211\n                                                            assert int(dut.y_val.value) == 1\n                                                        AssertionError: assert 0 == 1\n                                                         +  where 0 = int(Logic('0'))\nWARNING  cocotb.regression                  test_aleatorizador.ida_y_vuelta failed\n                                                          File \"test_aleatorizador.py\", line 65, in ida_y_vuelta\n                                                            Autosincronizado: un bit erróneo en el canal da tres errores al deshacer (peso del polinomio).\nWARNING  cocotb.regression                  test_aleatorizador.multiplica_errores failed\n                                                          File \"test_aleatorizador.py\", line 79, in multiplica_errores\n                                                            b = await pasa(dut, a, 0x11, 1, 1)\nWARNING  cocotb.regression                  test_aleatorizador.aleatoria failed\n                                                          File \"test_aleatorizador.py\", line 92, in aleatoria\n                                                        ** test_aleatorizador.norma_80211          FAIL          30.00           0.00      47746.14  **\n                                                        ** test_aleatorizador.ida_y_vuelta         FAIL          40.00           0.00     121192.29  **\n                                                        ** test_aleatorizador.multiplica_errores   FAIL          40.00           0.00     116887.97  **\n                                                        ** test_aleatorizador.aleatoria            FAIL          40.00           0.00     131809.61  **\n                                                        ***********************************************************************************************",
+ "segundos_banco": 0.5,
+ "tipo_fallo": "no sintetizable"
+}

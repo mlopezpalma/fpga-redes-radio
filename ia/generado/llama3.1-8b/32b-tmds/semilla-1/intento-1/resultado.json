@@ -1,0 +1,32 @@
+{
+ "intento": 1,
+ "segundos_generacion": 11.6,
+ "tokens": 573,
+ "tokens_prompt": 2588,
+ "lineas": 51,
+ "objetivo": "tmds",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": false,
+ "simulacion": {
+  "test_tmds/icarus": {
+   "pasan": 0,
+   "fallan": 4,
+   "segundos": 0.3
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 6,
+  "senales": [
+   "q"
+  ],
+  "tipo": "reset",
+  "prueba": "test_tmds"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_tmds.caracteres_de_control failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_tmds.py\", line 41, in caracteres_de_control\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_tmds.exhaustiva (2/4)\nWARNING  cocotb.regression                  test_tmds.exhaustiva failed\n                                                          File \"test_tmds.py\", line 61, in exhaustiva\nINFO     cocotb.regression                  running test_tmds.aleatoria (3/4)\nWARNING  cocotb.regression                  test_tmds.aleatoria failed\n                                                          File \"test_tmds.py\", line 75, in aleatoria\nINFO     cocotb.regression                  running test_tmds.arranque (4/4)\nWARNING  cocotb.regression                  test_tmds.arranque failed\n                                                          File \"test_tmds.py\", line 87, in arranque\nINFO     cocotb.regression                  *****************************************************************************************\n                                                        ** test_tmds.caracteres_de_control   FAIL          65.00           0.00      76755.76  **\n                                                        ** test_tmds.exhaustiva              FAIL          35.00           0.03       1059.29  **\n                                                        ** test_tmds.aleatoria               FAIL          35.00           0.09        400.47  **\n                                                        ** test_tmds.arranque                FAIL          65.00           0.00      62187.63  **\n                                                        *****************************************************************************************",
+ "segundos_banco": 4.2,
+ "tipo_fallo": "no sintetizable"
+}

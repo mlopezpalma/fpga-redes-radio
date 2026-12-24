@@ -1,0 +1,147 @@
+```verilog
+// DDC.v: módulo de conversor de frecuencia digital (DDC) 39a.
+
+module ddc(
+    input clk,
+    input rst,
+
+    // entrada del ADC
+    input [WX-1:0] x,
+
+    // salida del NCO
+    output reg signed [WA-1:0] y_i, y_q,
+
+    // estado del CIC
+    output reg signed [WM-1:0] c_val,
+    output reg mi, mq,
+
+    // salida del FIR
+    output reg signed [WM-1:0] f_val,
+    output reg y_val,
+
+    // configuración
+    input [WX-1:0] fcw
+);
+
+// NCO (38a)
+wire signed [WA-1:0] s_, c_;
+nco #(
+    .N(32),
+    .P(12),
+    .A(16)
+) nco_inst (
+    .clk(clk),
+    .rst(rst),
+    .fcw(fcw),
+    .s(s_),
+    .c(c_)
+);
+
+// mezclador
+wire signed [WM-1:0] mi, mq;
+always @(posedge clk)
+begin
+    if (rst)
+        begin
+            mi = 0;
+            mq = 0;
+        end
+    else
+        begin
+            mi = ((x & c_) + (1 << (WX+15-WM))) >> (WX+15-WM);
+            mq = (- (x & s_) + (1 << (WX+15-WM))) >> (WX+15-WM);
+        end
+end
+
+// CIC (24a)
+wire signed [WM-1:0] ci, cq;
+cic #(
+    .N(16),
+    .R(16),
+    .NC(4)
+) cic_inst (
+    .clk(clk),
+    .rst(rst),
+    .mi(mi),
+    .mq(mq),
+    .ci(ci),
+    .cq(cq)
+);
+
+// FIR (21a)
+wire signed [WM-1:0] fi, fq;
+fir #(
+    .NF(21),
+    .WA(36)
+) fir_inst (
+    .clk(clk),
+    .rst(rst),
+    .mi(mi),
+    .mq(mq),
+    .fi(fi),
+    .fq(fq)
+);
+
+// salida
+always @(posedge clk)
+begin
+    if (rst)
+        begin
+            y_val = 0;
+            f_val = 0;
+            y_i = 0;
+            y_q = 0;
+        end
+    else
+        begin
+            y_val = 1'b1;
+            f_val = fi[1];
+            y_i = fi[2];
+            y_q = fq[2];
+        end
+end
+
+// retraso para alinear con la fase del NCO
+reg signed [WM-1:0] y_i_re, y_q_re;
+always @(posedge clk)
+begin
+    if (rst)
+        begin
+            y_i_re = 0;
+            y_q_re = 0;
+        end
+    else
+        begin
+            if ((s_ >> WA) == fcw)
+                begin
+                    y_i_re <= fi[2];
+                    y_q_re <= fq[2];
+                end
+        end
+end
+
+// salida retrasada
+always @(posedge clk)
+begin
+    if (rst)
+        begin
+            y_val = 0;
+            f_val = 0;
+            y_i = 0;
+            y_q = 0;
+        end
+    else
+        begin
+            y_val = y_val & (~y_val);
+            f_val = f_val & (~f_val);
+            y_i = y_i_re[3];
+            y_q = y_q_re[3];
+        end
+end
+
+// CIC (24a)
+assign c_val = ci;
+
+endmodule
+
+```

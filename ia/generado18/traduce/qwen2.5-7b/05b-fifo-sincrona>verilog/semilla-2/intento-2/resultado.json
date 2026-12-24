@@ -1,0 +1,32 @@
+{
+ "intento": 2,
+ "segundos_generacion": 5.5,
+ "tokens": 324,
+ "tokens_prompt": 1161,
+ "lineas": 40,
+ "objetivo": "fifo_sincrona",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_fifo_sincrona/icarus": {
+   "pasan": 0,
+   "fallan": 4,
+   "segundos": 0.2
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 0,
+  "senales": [
+   "ocupacion"
+  ],
+  "tipo": "reset",
+  "prueba": "test_fifo_sincrona"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_fifo_sincrona.llenar_y_vaciar failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_fifo_sincrona.py\", line 44, in llenar_y_vaciar\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_fifo_sincrona.a_la_vez (2/4)\nWARNING  cocotb.regression                  test_fifo_sincrona.a_la_vez failed\n                                                          File \"test_fifo_sincrona.py\", line 52, in a_la_vez\nINFO     cocotb.regression                  running test_fifo_sincrona.aleatoria (3/4)\nWARNING  cocotb.regression                  test_fifo_sincrona.aleatoria failed\n                                                          File \"test_fifo_sincrona.py\", line 62, in aleatoria\nINFO     cocotb.regression                  running test_fifo_sincrona.traza (4/4)\nWARNING  cocotb.regression                  test_fifo_sincrona.traza failed\n                                                          File \"test_fifo_sincrona.py\", line 72, in traza\nINFO     cocotb.regression                  ********************************************************************************************\n                                                        ** test_fifo_sincrona.llenar_y_vaciar   FAIL          25.00           0.00      43074.19  **\n                                                        ** test_fifo_sincrona.a_la_vez          FAIL          25.00           0.00      79582.60  **\n                                                        ** test_fifo_sincrona.aleatoria         FAIL          25.00           0.01       2372.98  **\n                                                        ** test_fifo_sincrona.traza             FAIL          25.00           0.00      67047.50  **\n                                                        ********************************************************************************************",
+ "segundos_banco": 1.5,
+ "tipo_fallo": "reset"
+}

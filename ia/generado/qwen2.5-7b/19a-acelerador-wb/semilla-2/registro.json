@@ -1,0 +1,77 @@
+{
+ "id": "19a-acelerador-wb",
+ "capitulo": 19,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_acelerador.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 13.1,
+   "tokens": 655,
+   "tokens_prompt": 3005,
+   "lineas": 67,
+   "objetivo": "acelerador_wb",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:53: error: Concatenation operand \"'sd0\" has indefinite width.\ngenerado.v:53: error: Concatenation operand \"'sd0\" has indefinite width.\ngenerado.v:52: error: Unable to elaborate statement in function producto.\n3 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 13.1,
+   "tokens": 715,
+   "tokens_prompt": 3773,
+   "lineas": 67,
+   "objetivo": "acelerador_wb",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:53: error: Concatenation operand \"'sd0\" has indefinite width.\ngenerado.v:53: error: Concatenation operand \"'sd0\" has indefinite width.\ngenerado.v:52: error: Unable to elaborate statement in function producto.\n3 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 16.6,
+   "tokens": 882,
+   "tokens_prompt": 4601,
+   "lineas": 75,
+   "objetivo": "acelerador_wb",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:66: syntax error\ngenerado.v:66: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 17.1,
+   "tokens": 888,
+   "tokens_prompt": 5550,
+   "lineas": 77,
+   "objetivo": "acelerador_wb",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:67: syntax error\ngenerado.v:67: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

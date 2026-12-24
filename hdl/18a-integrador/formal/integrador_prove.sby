@@ -1,0 +1,14 @@
+# 18a-integrador: prove de las propiedades P1-P3 (`ifdef FORMAL de rtl/integrador.v)
+[options]
+mode prove
+depth 24
+
+[engines]
+smtbmc z3
+
+[script]
+read -formal integrador.v
+prep -top integrador
+
+[files]
+../rtl/integrador.v

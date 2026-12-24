@@ -1,0 +1,86 @@
+{
+ "id": "21a-fir",
+ "capitulo": 21,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 13.0,
+   "tokens": 753,
+   "tokens_prompt": 259,
+   "lineas": 86,
+   "objetivo": "fir_ts",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:52: error: Unable to bind wire/reg/memory `coef[i]' in `fir_ts.$ivl_for_loop1'\ngenerado.v:68: error: Unable to bind wire/reg/memory `W0' in `fir_ts'\ngenerado.v:68: error: Unable to elaborate condition expression.\ngenerado.v:81: error: Could not find variable ``coef[i]'' in ``fir_ts.$ivl_for_loop3''\n4 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 13.1,
+   "tokens": 743,
+   "tokens_prompt": 1160,
+   "lineas": 88,
+   "objetivo": "fir_ts",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:79: error: Unable to bind wire/reg/memory `W0' in `fir_ts'\ngenerado.v:79: error: Unable to elaborate condition expression.\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 12.7,
+   "tokens": 708,
+   "tokens_prompt": 1994,
+   "lineas": 88,
+   "objetivo": "fir_ts",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {},
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "sim.vvp: Program not runnable, 1 errors.\nRESULTADO {\"simulacion\": {}, \"error\": \"RuntimeError: Command failed with return code: 1\"}\ngenerado.v:39: Error: $readmemh() is a system task, it cannot be called as a function.",
+   "segundos_banco": 2.5,
+   "tipo_fallo": "no sintetizable"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 13.3,
+   "tokens": 722,
+   "tokens_prompt": 2810,
+   "lineas": 91,
+   "objetivo": "fir_ts",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {},
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "sim.vvp: Program not runnable, 1 errors.\nRESULTADO {\"simulacion\": {}, \"error\": \"RuntimeError: Command failed with return code: 1\"}\ngenerado.v:42: Error: $readmemh() is a system task, it cannot be called as a function.",
+   "segundos_banco": 0.4,
+   "tipo_fallo": "no sintetizable"
+  }
+ ],
+ "fin": true
+}

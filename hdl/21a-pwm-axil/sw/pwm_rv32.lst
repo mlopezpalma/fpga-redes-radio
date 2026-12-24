@@ -1,0 +1,14 @@
+# riscv32-esp-elf-gcc -march=rv32im -mabi=ilp32 -O2 -ffreestanding -c pwm.c
+00000050 <pwm_espera_fin>:
+  50:	mv	a3,a0
+  54:	addi	a4,a0,8
+  58:	li	a0,0
+
+0000005c <.L7>:
+  5c:	lw	a5,0(a4)
+  60:	addi	a0,a0,1
+  64:	andi	a5,a5,1
+  68:	beqz	a5,5c <.L7>
+  6c:	li	a5,1
+  70:	sw	a5,8(a3)
+  74:	ret

@@ -1,0 +1,40 @@
+module media_exp #(
+  parameter W = 16,
+  parameter K = 4,
+  parameter G = 4
+) (
+  input clk,
+  input rst,
+  input signed [W-1:0] x,
+  input x_val,
+  output reg signed [W+G-1:0] y,
+  output reg y_val
+);
+
+reg signed [W+G-1:0] acc;
+reg signed [W+G-1:0] prev_acc;
+
+always @(posedge clk) begin
+  if (rst)
+    acc <= 0;
+  else if (x_val) begin
+    acc <= acc + ((({signed'[W+G][W+G]}(x << G)) - {signed'[W+G-1:0]}) >> K);
+  end
+end
+
+always @(posedge clk)
+  y <= ({signed'[W][W]}(acc + (1 << (G-1)))) >> G;
+
+initial begin
+  prev_acc = 0;
+end
+
+always @(posedge clk) begin
+  if (rst || !x_val)
+    y_val <= 0;
+  else
+    prev_acc <= acc;
+    y_val <= x_val;
+end
+
+endmodule

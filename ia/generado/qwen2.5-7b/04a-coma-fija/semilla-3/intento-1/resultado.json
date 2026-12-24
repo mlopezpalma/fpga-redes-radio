@@ -1,0 +1,37 @@
+{
+ "intento": 1,
+ "segundos_generacion": 12.6,
+ "tokens": 675,
+ "tokens_prompt": 1909,
+ "lineas": 60,
+ "objetivo": "coma_fija",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_coma_fija/icarus": {
+   "pasan": 0,
+   "fallan": 4,
+   "segundos": 0.3
+  },
+  "test_coma_fija_q/icarus": {
+   "pasan": 0,
+   "fallan": 1,
+   "segundos": 0.3
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 3,
+  "senales": [
+   "y"
+  ],
+  "tipo": "reset",
+  "prueba": "test_coma_fija"
+ },
+ "errores_sim": "                               ValueError: 2 is not convertible to Logic\nINFO     cocotb.regression                  running test_coma_fija.empates (2/4)\nWARNING  cocotb.regression                  test_coma_fija.empates failed\n                                                          File \"test_coma_fija.py\", line 35, in empates\nINFO     cocotb.regression                  running test_coma_fija.aleatoria (3/4)\nWARNING  cocotb.regression                  test_coma_fija.aleatoria failed\n                                                          File \"test_coma_fija.py\", line 47, in aleatoria\nINFO     cocotb.regression                  running test_coma_fija.latencia (4/4)\nWARNING  cocotb.regression                  test_coma_fija.latencia failed\n                                                          File \"test_coma_fija.py\", line 70, in latencia\n                                                            await flujo(dut, [(q // 2, q // 2, 0, 1), (-q, -q, 0, 1), (-q, -q, 0, 0),\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_coma_fija.esquinas        FAIL          60.00           0.00      36848.29  **\n                                                        ** test_coma_fija.empates         FAIL          50.00           0.00      21646.24  **\n                                                        ** test_coma_fija.aleatoria       FAIL          50.00           0.02       2103.41  **\n                                                        ** test_coma_fija.latencia        FAIL         130.00           0.00      45613.84  **\n                                                        **************************************************************************************\nWARNING  cocotb.regression                  test_coma_fija_q.aleatoria_otro_formato failed\n                                                          File \"test_coma_fija_q.py\", line 14, in aleatoria_otro_formato\nINFO     cocotb.regression                  *************************************************************************************************\n                                                        ** test_coma_fija_q.aleatoria_otro_formato   FAIL          40.00           0.02       2089.35  **\n                                                        *************************************************************************************************",
+ "segundos_banco": 1.2,
+ "tipo_fallo": "reset"
+}

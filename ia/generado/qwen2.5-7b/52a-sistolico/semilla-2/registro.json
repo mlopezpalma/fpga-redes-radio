@@ -1,0 +1,150 @@
+{
+ "id": "47a-sistolico",
+ "capitulo": 47,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_sistolico.py",
+  "modelo.py",
+  "tb/comun.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 9.7,
+   "tokens": 443,
+   "tokens_prompt": 3349,
+   "lineas": 55,
+   "objetivo": "sistolico",
+   "compila": true,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/47a-sistolico/semilla-2/intento-1/hdl/47a-sistolico/rtl/sistolico8.v:8: warning: Port 3 (a_col) of sistolico expects 8 bits, got 64.\n/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/47a-sistolico/semilla-2/intento-1/hdl/47a-sistolico/rtl/sistolico8.v:8: warning: Port 4 (b_fila) of sistolico expects 8 bits, got 64.\n/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/47a-sistolico/semilla-2/intento-1/hdl/47a-sistolico/rtl/sistolico8.v:8: warning: Port 9 (c) of sistolico expects 24 bits, got 1536.",
+   "sintetizable": true,
+   "simulacion": {
+    "test_sistolico/icarus": {
+     "pasan": 0,
+     "fallan": 5,
+     "segundos": 0.5
+    },
+    "test_sistolico8/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.4
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 15,
+    "senales": [
+     "sal_val"
+    ],
+    "tipo": "latencia",
+    "desfase": -1,
+    "prueba": "test_sistolico"
+   },
+   "errores_sim": "                             File \"comun.py\", line 96, in latencias\n                                                            compara(prod, sal)\nWARNING  cocotb.regression                  test_sistolico.aleatoria failed\n                                                          File \"test_sistolico.py\", line 57, in aleatoria\n                                                        AssertionError: 0 salidas para 24 productos\n                                                        assert 0 == 24\nWARNING  cocotb.regression                  test_sistolico.arranque failed\n                                                          File \"test_sistolico.py\", line 73, in arranque\n                                                        ** test_sistolico.identidad         FAIL         480.00           0.00     112243.26  **\n                                                        ** test_sistolico.extremos          FAIL        3010.00           0.03     111278.81  **\n                                                        ** test_sistolico.ciclos_aislados   FAIL         130.00           0.00      87998.14  **\n                                                        ** test_sistolico.aleatoria         FAIL        1080.00           0.01     112169.85  **\n                                                        ** test_sistolico.arranque          FAIL         350.00           0.00      85245.22  **\n                                                        ****************************************************************************************\nWARNING  cocotb.regression                  test_sistolico8.ciclos_aislados_n8 failed\n                                                          File \"test_sistolico8.py\", line 10, in ciclos_aislados_n8\n                                                            Ks, med = await latencias(dut, 48, \"47a-ciclos-n8\")\nWARNING  cocotb.regression                  test_sistolico8.aleatoria_n8 failed\n                                                          File \"test_sistolico8.py\", line 18, in aleatoria_n8\n                                                        ** test_sistolico8.ciclos_aislados_n8   FAIL         260.00           0.00      82450.71  **\n                                                        ** test_sistolico8.aleatoria_n8         FAIL        6430.00           0.09      74820.16  **\n                                                        ********************************************************************************************",
+   "segundos_banco": 4.1,
+   "tipo_fallo": "latencia"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 20.9,
+   "tokens": 1100,
+   "tokens_prompt": 4355,
+   "lineas": 55,
+   "objetivo": "sistolico",
+   "compila": true,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/47a-sistolico/semilla-2/intento-2/hdl/47a-sistolico/rtl/sistolico8.v:8: warning: Port 3 (a_col) of sistolico expects 8 bits, got 64.\n/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/47a-sistolico/semilla-2/intento-2/hdl/47a-sistolico/rtl/sistolico8.v:8: warning: Port 4 (b_fila) of sistolico expects 8 bits, got 64.\n/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/47a-sistolico/semilla-2/intento-2/hdl/47a-sistolico/rtl/sistolico8.v:8: warning: Port 9 (c) of sistolico expects 24 bits, got 1536.",
+   "sintetizable": true,
+   "simulacion": {
+    "test_sistolico/icarus": {
+     "pasan": 0,
+     "fallan": 5,
+     "segundos": 0.5
+    },
+    "test_sistolico8/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.6
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 15,
+    "senales": [
+     "sal_val"
+    ],
+    "tipo": "latencia",
+    "desfase": -1,
+    "prueba": "test_sistolico"
+   },
+   "errores_sim": "                             File \"comun.py\", line 96, in latencias\n                                                            compara(prod, sal)\nWARNING  cocotb.regression                  test_sistolico.aleatoria failed\n                                                          File \"test_sistolico.py\", line 57, in aleatoria\n                                                        AssertionError: 0 salidas para 24 productos\n                                                        assert 0 == 24\nWARNING  cocotb.regression                  test_sistolico.arranque failed\n                                                          File \"test_sistolico.py\", line 73, in arranque\n                                                        ** test_sistolico.identidad         FAIL         480.00           0.00     111368.42  **\n                                                        ** test_sistolico.extremos          FAIL        3010.00           0.03     110484.35  **\n                                                        ** test_sistolico.ciclos_aislados   FAIL         130.00           0.00      88244.78  **\n                                                        ** test_sistolico.aleatoria         FAIL        1080.00           0.01     108319.10  **\n                                                        ** test_sistolico.arranque          FAIL         350.00           0.00      84280.47  **\n                                                        ****************************************************************************************\nWARNING  cocotb.regression                  test_sistolico8.ciclos_aislados_n8 failed\n                                                          File \"test_sistolico8.py\", line 10, in ciclos_aislados_n8\n                                                            Ks, med = await latencias(dut, 48, \"47a-ciclos-n8\")\nWARNING  cocotb.regression                  test_sistolico8.aleatoria_n8 failed\n                                                          File \"test_sistolico8.py\", line 18, in aleatoria_n8\n                                                        ** test_sistolico8.ciclos_aislados_n8   FAIL         260.00           0.00      68564.68  **\n                                                        ** test_sistolico8.aleatoria_n8         FAIL        6430.00           0.10      66140.22  **\n                                                        ********************************************************************************************",
+   "segundos_banco": 1.5,
+   "tipo_fallo": "latencia"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 14.0,
+   "tokens": 694,
+   "tokens_prompt": 6018,
+   "lineas": 61,
+   "objetivo": "sistolico",
+   "compila": true,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/47a-sistolico/semilla-2/intento-3/hdl/47a-sistolico/rtl/sistolico8.v:8: warning: Port 3 (a_col) of sistolico expects 8 bits, got 64.\n/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/47a-sistolico/semilla-2/intento-3/hdl/47a-sistolico/rtl/sistolico8.v:8: warning: Port 4 (b_fila) of sistolico expects 8 bits, got 64.\n/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/47a-sistolico/semilla-2/intento-3/hdl/47a-sistolico/rtl/sistolico8.v:8: warning: Port 9 (c) of sistolico expects 24 bits, got 1536.",
+   "sintetizable": true,
+   "simulacion": {
+    "test_sistolico/icarus": {
+     "pasan": 0,
+     "fallan": 5,
+     "segundos": 0.5
+    },
+    "test_sistolico8/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.3
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 15,
+    "senales": [
+     "sal_val"
+    ],
+    "tipo": "latencia",
+    "desfase": -1,
+    "prueba": "test_sistolico"
+   },
+   "errores_sim": "             File \"test_sistolico.py\", line 57, in aleatoria\nINFO     cocotb.regression                  running test_sistolico.arranque (5/5)\nWARNING  cocotb.regression                  test_sistolico.arranque failed\n                                                          File \"test_sistolico.py\", line 72, in arranque\nINFO     cocotb.regression                  ****************************************************************************************\n                                                        ** test_sistolico.identidad         FAIL          40.00           0.00      52553.09  **\n                                                        ** test_sistolico.extremos          FAIL        2600.00           0.02     114261.52  **\n                                                        ** test_sistolico.ciclos_aislados   FAIL          50.00           0.00      60583.52  **\n                                                        ** test_sistolico.aleatoria         FAIL          70.00           0.00      74912.06  **\n                                                        ** test_sistolico.arranque          FAIL         110.00           0.00      77513.10  **\n                                                        ****************************************************************************************\nWARNING  cocotb.regression                  test_sistolico8.ciclos_aislados_n8 failed\n                                                          File \"test_sistolico8.py\", line 10, in ciclos_aislados_n8\n                                                            Ks, med = await latencias(dut, 48, \"47a-ciclos-n8\")\nINFO     cocotb.regression                  running test_sistolico8.aleatoria_n8 (2/2)\nWARNING  cocotb.regression                  test_sistolico8.aleatoria_n8 failed\n                                                          File \"test_sistolico8.py\", line 18, in aleatoria_n8\nINFO     cocotb.regression                  ********************************************************************************************\n                                                        ** test_sistolico8.ciclos_aislados_n8   FAIL          40.00           0.00      35050.64  **\n                                                        ** test_sistolico8.aleatoria_n8         FAIL         360.00           0.01      34791.07  **\n                                                        ********************************************************************************************",
+   "segundos_banco": 1.2,
+   "tipo_fallo": "latencia"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 16.8,
+   "tokens": 789,
+   "tokens_prompt": 7272,
+   "lineas": 61,
+   "objetivo": "sistolico",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:51: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

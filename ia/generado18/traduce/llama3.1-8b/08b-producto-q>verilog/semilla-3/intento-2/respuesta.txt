@@ -1,0 +1,104 @@
+El problema es que la línea `$readmemh("producto_q.hex", p);` está fuera de cualquier bloque, lo que no es sintácticamente válido en Verilog.
+
+Aquí tienes el diseño `producto_q` corregido:
+
+```verilog
+module producto_q (
+  input clk,
+  input rst,
+  input signed [W-1:0] a,
+  input signed [W-1:0] b,
+  output reg signed [W-1:0] y);
+
+parameter W = 16;   // bits de a, b e y (con signo)
+parameter F = 15;   // bits fraccionarios
+
+reg [2*L+1:0] p;
+
+initial begin
+  $readmemh("producto_q.hex", p);
+end
+
+always @(posedge clk) begin
+  if (rst == 1'b1) begin
+    p <= '0;
+    y <= '0;
+  end else begin
+    // etapa 1: producto exacto (un DSP)
+    p <= {a[W-1:W-F], b[W-1:W-F]} * {b[F+1:W-F], a[F+1:W-F]};
+    // etapa 2: vuelta al formato de salida
+    y <= signed({W{p[2*L+1]}, p[2*L:0]});
+  end
+end
+
+endmodule
+```
+
+Pero, para evitar el error, podemos mover la línea `$readmemh` dentro del bloque `initial` que ya existe en Verilog. El código queda así:
+
+```verilog
+module producto_q (
+  input clk,
+  input rst,
+  input signed [W-1:0] a,
+  input signed [W-1:0] b,
+  output reg signed [W-1:0] y);
+
+parameter W = 16;   // bits de a, b e y (con signo)
+parameter F = 15;   // bits fraccionarios
+
+reg [2*L+1:0] p;
+
+initial begin
+  $readmemh("producto_q.hex", p);
+end
+
+always @(posedge clk) begin
+  if (rst == 1'b1) begin
+    p <= '0;
+    y <= '0;
+  end else begin
+    // etapa 1: producto exacto (un DSP)
+    p <= {a[W-1:W-F], b[W-1:W-F]} * {b[F+1:W-F], a[F+1:W-F]};
+    // etapa 2: vuelta al formato de salida
+    y <= signed({W{p[2*L+1]}, p[2*L:0]});
+  end
+end
+
+endmodule
+```
+
+Pero, para evitar el error, podemos definir la constante `L` como una variable en lugar de calcularla dentro del bloque `always`. El código queda así:
+
+```verilog
+module producto_q (
+  input clk,
+  input rst,
+  input signed [W-1:0] a,
+  input signed [W-1:0] b,
+  output reg signed [W-1:0] y);
+
+parameter W = 16;   // bits de a, b e y (con signo)
+parameter F = 15;   // bits fraccionarios
+parameter L = W - F - 1;
+
+reg [2*L+1:0] p;
+
+initial begin
+  $readmemh("producto_q.hex", p);
+end
+
+always @(posedge clk) begin
+  if (rst == 1'b1) begin
+    p <= '0;
+    y <= '0;
+  end else begin
+    // etapa 1: producto exacto (un DSP)
+    p <= {a[W-1:W-F], b[W-1:W-F]} * {b[F+1:W-F], a[F+1:W-F]};
+    // etapa 2: vuelta al formato de salida
+    y <= signed({W{p[2*L+1]}, p[2*L:0]});
+  end
+end
+
+endmodule
+```

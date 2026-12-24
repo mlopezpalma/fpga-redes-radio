@@ -1,0 +1,8 @@
+[
+ {
+  "capitulo": 60,
+  "id": "60a-cfar",
+  "prompt": "Escribe en Verilog-2005 sintetizable el módulo cfar #(N=128, WP=35, H=4, G=2, FT=8, WT=12, TQ=87, KMIN=1, KMAX=63, CB=4, C=15) con los puertos de hdl/60a-cfar/rtl/cfar.v. Guarda en una RAM los N bins (ent_val, ent_k, ent_pot); al llegar el bin N-1, para cada k de KMIN a KMAX lee la celda y sus 2H referencias (k±(G+1)…k±(G+H), índices módulo N), y decide det = (2^FT·Y > TQ·Z) sin dividir; una decisión por bin con det_val y det_k; al final, ocu_mask[c-1] = det[CB·c-1] | det[CB·c] | det[CB·c+1] y un pulso ocu_val. Debe pasar tb/test_cfar.py contra modelo.py (adjuntos).",
+  "banco": "hdl/60a-cfar"
+ }
+]

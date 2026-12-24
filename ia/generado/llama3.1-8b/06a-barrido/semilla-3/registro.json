@@ -1,0 +1,77 @@
+{
+ "id": "06a-barrido",
+ "capitulo": 6,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_barrido.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 15.6,
+   "tokens": 812,
+   "tokens_prompt": 2111,
+   "lineas": 107,
+   "objetivo": "barrido",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:88: warning: implicit definition of wire 'clk'.\ngenerado.v:89: warning: implicit definition of wire 'rst'.\ngenerado.v:90: warning: implicit definition of wire 'boton'.\ngenerado.v:91: warning: implicit definition of wire 'led'.\ngenerado.v:92: warning: implicit definition of wire 'pausa'.\ngenerado.v:97: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 10.9,
+   "tokens": 593,
+   "tokens_prompt": 3059,
+   "lineas": 92,
+   "objetivo": "barrido",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:85: error: port clk already has a port declaration.\ngenerado.v:2: error: Port ``clk'' has already been declared a port.\ngenerado.v:86: error: port rst already has a port declaration.\ngenerado.v:3: error: Port ``rst'' has already been declared a port.\ngenerado.v:87: error: port boton already has a port declaration.\ngenerado.v:4: error: Port ``boton'' has already been declared a port.\ngenerado.v:88: led definition conflicts with definition at generado.v:5.\ngenerado.v:89: pausa definition conflicts with definition at generado.v:6.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 10.9,
+   "tokens": 580,
+   "tokens_prompt": 3839,
+   "lineas": 85,
+   "objetivo": "barrido",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:24: error: pausa Unable to assign to unresolved wires.\ngenerado.v:42: error: pausa Unable to assign to unresolved wires.\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 12.1,
+   "tokens": 636,
+   "tokens_prompt": 4507,
+   "lineas": 84,
+   "objetivo": "barrido",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:25: error: pausa Unable to assign to unresolved wires.\ngenerado.v:43: error: pausa Unable to assign to unresolved wires.\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

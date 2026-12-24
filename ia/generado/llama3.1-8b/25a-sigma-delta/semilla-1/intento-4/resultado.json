@@ -1,0 +1,37 @@
+{
+ "intento": 4,
+ "segundos_generacion": 8.6,
+ "tokens": 453,
+ "tokens_prompt": 4024,
+ "lineas": 37,
+ "objetivo": "sigma_delta",
+ "compila": true,
+ "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/20a-sigma-delta/semilla-1/intento-4/hdl/20a-sigma-delta/rtl/sigma_delta_o1.v:8: warning: Port 4 (y) of sigma_delta expects 16 bits, got 1.",
+ "sintetizable": true,
+ "simulacion": {
+  "test_sigma_delta/icarus": {
+   "pasan": 0,
+   "fallan": 4,
+   "segundos": 0.8
+  },
+  "test_sigma_delta_o1/icarus": {
+   "pasan": 0,
+   "fallan": 3,
+   "segundos": 0.8
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 0,
+  "senales": [
+   "y"
+  ],
+  "lsb1": 1.0,
+  "prueba": "test_sigma_delta_o1"
+ },
+ "errores_sim": "                  ** test_sigma_delta.seno          FAIL       40985.00           0.19     211161.80  **\n                                                        ** test_sigma_delta.aleatoria     FAIL       50025.00           0.24     207321.95  **\n                                                        ** test_sigma_delta.arranque      FAIL         445.00           0.00     120022.99  **\n                                                        **************************************************************************************\nWARNING  cocotb.regression                  test_sigma_delta_o1.continua_o1 failed\n                                                          File \"test_sigma_delta_o1.py\", line 15, in continua_o1\n                                                        AssertionError: 1001 bits distintos del modelo (orden 1)\nINFO     cocotb.regression                  running test_sigma_delta_o1.seno_o1 (2/3)\nWARNING  cocotb.regression                  test_sigma_delta_o1.seno_o1 failed\n                                                          File \"test_sigma_delta_o1.py\", line 23, in seno_o1\n                                                        AssertionError: 2049 bits distintos del modelo (orden 1)\n                                                        assert 2049 == 0\nINFO     cocotb.regression                  running test_sigma_delta_o1.aleatoria_o1 (3/3)\nWARNING  cocotb.regression                  test_sigma_delta_o1.aleatoria_o1 failed\n                                                          File \"test_sigma_delta_o1.py\", line 28, in aleatoria_o1\n                                                        AssertionError: 2481 bits distintos del modelo (orden 1)\n                                                        assert 2481 == 0\nINFO     cocotb.regression                  ******************************************************************************************\n                                                        ** test_sigma_delta_o1.continua_o1    FAIL       20025.00           0.08     236709.86  **\n                                                        ** test_sigma_delta_o1.seno_o1        FAIL       40985.00           0.17     241507.64  **\n                                                        ** test_sigma_delta_o1.aleatoria_o1   FAIL       50025.00           0.20     245055.28  **\n                                                        ******************************************************************************************",
+ "segundos_banco": 2.1,
+ "tipo_fallo": "anchura"
+}

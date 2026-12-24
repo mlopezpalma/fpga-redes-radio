@@ -1,0 +1,89 @@
+{
+ "id": "31a-8b10b",
+ "capitulo": 31,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_c8b10b.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 17.0,
+   "tokens": 813,
+   "tokens_prompt": 3967,
+   "lineas": 105,
+   "objetivo": "c8b10b",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:45: error: Unable to bind wire/reg/memory `A7' in `c8b10b'\ngenerado.v:69: error: Unable to bind wire/reg/memory `T4_K[dato['sd7]]' in `c8b10b'\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 18.4,
+   "tokens": 972,
+   "tokens_prompt": 4893,
+   "lineas": 122,
+   "objetivo": "c8b10b",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_c8b10b/icarus": {
+     "pasan": 0,
+     "fallan": 5,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "ins no child object named ent_val\nINFO     cocotb.regression                  running test_c8b10b.decodifica_los_1024 (2/5)\n                                                            Los 1024 símbolos posibles, dos veces: la tabla entera y el error de disparidad.\nWARNING  cocotb.regression                  test_c8b10b.decodifica_los_1024 failed\n                                                          File \"test_c8b10b.py\", line 104, in decodifica_los_1024\nINFO     cocotb.regression                  running test_c8b10b.ida_y_vuelta (3/5)\n                                                            Flujo aleatorio (semilla 31) con un 5 % de K y huecos: lo codificado se decodifica sin error.\nWARNING  cocotb.regression                  test_c8b10b.ida_y_vuelta failed\n                                                          File \"test_c8b10b.py\", line 113, in ida_y_vuelta\nINFO     cocotb.regression                  running test_c8b10b.errores_de_canal (4/5)\nWARNING  cocotb.regression                  test_c8b10b.errores_de_canal failed\n                                                          File \"test_c8b10b.py\", line 127, in errores_de_canal\n                                                            await arranca(dut)\nINFO     cocotb.regression                  running test_c8b10b.traza (5/5)\nWARNING  cocotb.regression                  test_c8b10b.traza failed\n                                                          File \"test_c8b10b.py\", line 146, in traza\nINFO     cocotb.regression                  ******************************************************************************************\n                                                        ** test_c8b10b.todos_los_caracteres   FAIL           0.00           0.00          0.00  **\n                                                        ** test_c8b10b.decodifica_los_1024    FAIL           0.00           0.00          0.00  **\n                                                        ** test_c8b10b.ida_y_vuelta           FAIL           0.00           0.00          0.00  **\n                                                        ** test_c8b10b.errores_de_canal       FAIL           0.00           0.00          0.00  **\n                                                        ** test_c8b10b.traza                  FAIL           0.00           0.00          0.00  **\n                                                        ******************************************************************************************",
+   "segundos_banco": 2.1,
+   "tipo_fallo": "no sintetizable"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 25.8,
+   "tokens": 1304,
+   "tokens_prompt": 6438,
+   "lineas": 169,
+   "objetivo": "c8b10b",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:124: error: err_cod is not a valid l-value in c8b10b.\ngenerado.v:32:      : err_cod is declared here as wire.\ngenerado.v:125: error: err_disp is not a valid l-value in c8b10b.\ngenerado.v:35:      : err_disp is declared here as wire.\ngenerado.v:132: error: err_cod is not a valid l-value in c8b10b.\ngenerado.v:32:      : err_cod is declared here as wire.\ngenerado.v:133: error: err_disp is not a valid l-value in c8b10b.\ngenerado.v:35:      : err_disp is declared here as wire.\ngenerado.v:141: error: err_disp is not a valid l-value in c8b10b.\ngenerado.v:35:      : err_disp is declared here as wire.\n5 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 28.0,
+   "tokens": 1386,
+   "tokens_prompt": 7991,
+   "lineas": 176,
+   "objetivo": "c8b10b",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:150: error: err_cod is not a valid l-value in c8b10b.\ngenerado.v:32:      : err_cod is declared here as wire.\ngenerado.v:151: error: err_disp is not a valid l-value in c8b10b.\ngenerado.v:35:      : err_disp is declared here as wire.\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

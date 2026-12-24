@@ -1,0 +1,115 @@
+{
+ "id": "15a-histograma",
+ "capitulo": 15,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_histograma.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 9.9,
+   "tokens": 475,
+   "tokens_prompt": 3121,
+   "lineas": 55,
+   "objetivo": "histograma",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_histograma/icarus": {
+     "pasan": 0,
+     "fallan": 6,
+     "segundos": 0.8
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 1029,
+    "senales": [
+     "listo",
+     "val_cuenta"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_histograma"
+   },
+   "errores_sim": ", line 83, in satura\n                                                        ValueError: 512 is not convertible to Logic\nINFO     cocotb.regression                  running test_histograma.aleatoria (5/6)\nWARNING  cocotb.regression                  test_histograma.aleatoria failed\n                                                          File \"test_histograma.py\", line 105, in aleatoria\n                                                        ValueError: 500 is not convertible to Logic\nINFO     cocotb.regression                  running test_histograma.traza_choque (6/6)\n                                                            Traza del diagrama de tiempos: tres muestras iguales seguidas, otra distinta y la consulta.\nWARNING  gpi                                VPI: Not able to map type vpiNamedBegin(33) to object.\nWARNING  cocotb.regression                  test_histograma.traza_choque failed\n                                                          File \"traza.py\", line 39, in captura\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: histograma contains no child object named fwd\nINFO     cocotb.regression                  ****************************************************************************************************\n                                                        ** test_histograma.borra_al_arrancar            FAIL       10296.00           0.09     119310.69  **\n                                                        ** test_histograma.muestra_constante            FAIL       10276.00           0.08     131697.05  **\n                                                        ** test_histograma.lectura_y_muestra_a_la_vez   FAIL       10276.00           0.08     135102.26  **\n                                                        ** test_histograma.satura                       FAIL       10276.00           0.08     133364.52  **\n                                                        ** test_histograma.aleatoria                    FAIL       10276.00           0.18      56784.34  **\n                                                        ** test_histograma.traza_choque                 FAIL       10285.00           0.09     114751.62  **\n                                                        ****************************************************************************************************",
+   "segundos_banco": 14.8,
+   "tipo_fallo": "otro"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 9.0,
+   "tokens": 475,
+   "tokens_prompt": 4128,
+   "lineas": 55,
+   "objetivo": "histograma",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_histograma/icarus": {
+     "pasan": 0,
+     "fallan": 6,
+     "segundos": 0.7
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 1029,
+    "senales": [
+     "listo",
+     "val_cuenta"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_histograma"
+   },
+   "errores_sim": ", line 83, in satura\n                                                        ValueError: 512 is not convertible to Logic\nINFO     cocotb.regression                  running test_histograma.aleatoria (5/6)\nWARNING  cocotb.regression                  test_histograma.aleatoria failed\n                                                          File \"test_histograma.py\", line 105, in aleatoria\n                                                        ValueError: 500 is not convertible to Logic\nINFO     cocotb.regression                  running test_histograma.traza_choque (6/6)\n                                                            Traza del diagrama de tiempos: tres muestras iguales seguidas, otra distinta y la consulta.\nWARNING  gpi                                VPI: Not able to map type vpiNamedBegin(33) to object.\nWARNING  cocotb.regression                  test_histograma.traza_choque failed\n                                                          File \"traza.py\", line 39, in captura\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: histograma contains no child object named fwd\nINFO     cocotb.regression                  ****************************************************************************************************\n                                                        ** test_histograma.borra_al_arrancar            FAIL       10296.00           0.08     131377.37  **\n                                                        ** test_histograma.muestra_constante            FAIL       10276.00           0.08     131709.81  **\n                                                        ** test_histograma.lectura_y_muestra_a_la_vez   FAIL       10276.00           0.08     134915.54  **\n                                                        ** test_histograma.satura                       FAIL       10276.00           0.08     135125.07  **\n                                                        ** test_histograma.aleatoria                    FAIL       10276.00           0.11      89595.87  **\n                                                        ** test_histograma.traza_choque                 FAIL       10285.00           0.08     135823.91  **\n                                                        ****************************************************************************************************",
+   "segundos_banco": 5.6,
+   "tipo_fallo": "otro"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 10.7,
+   "tokens": 553,
+   "tokens_prompt": 5135,
+   "lineas": 55,
+   "objetivo": "histograma",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:34: syntax error\ngenerado.v:34: error: Syntax error between internal '}' and closing '}' of repeat concatenation.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 12.3,
+   "tokens": 639,
+   "tokens_prompt": 5768,
+   "lineas": 55,
+   "objetivo": "histograma",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:34: syntax error\ngenerado.v:34: error: Syntax error between internal '}' and closing '}' of repeat concatenation.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

@@ -1,0 +1,74 @@
+{
+ "id": "09a-arbitro>vhdl",
+ "capitulo": 18,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "vhdl",
+ "adjuntos": [],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 10.3,
+   "tokens": 606,
+   "tokens_prompt": 781,
+   "lineas": 69,
+   "objetivo": "arbitro",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.vhd:53:8: unknown tool directive \"ifdef\" ignored\ngenerado.vhd:57:5: unexpected token 'signal' in a concurrent statement list\ngenerado.vhd:58:1: unexpected token 'begin' in a concurrent statement list\ngenerado.vhd:66:7: unknown tool directive \"endif\" ignored\n",
+   "segundos_banco": 0.1,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 7.9,
+   "tokens": 464,
+   "tokens_prompt": 1511,
+   "lineas": 53,
+   "objetivo": "arbitro",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.vhd:18:30: no declaration for \"ifthenelse\"\ngenerado.vhd:24:25: no declaration for \"text\"\ngenerado.vhd:24:14: file subtype expected for a file declaration\ngenerado.vhd:25:32: no declaration for \"line\"\ngenerado.vhd:34:17: signal \"idx\" is not a variable to be assigned\ngenerado.vhd:34:24: can't match integer literal with type array type \"unresolved_unsigned\"\ngenerado.vhd:35:17: signal \"hay\" is not a variable to be assigned\ngenerado.vhd:36:21:warning: declaration of \"k\" hides variable \"k\" [-Whide]\ngenerado.vhd:40:25: signal \"idx\" is not a variable to be assigned\ngenerado.vhd:41:25: signal \"hay\" is not a variable to be assigned\ngenerado.vhd:46:29: can't match function call with type integer\n",
+   "segundos_banco": 0.1,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 7.9,
+   "tokens": 448,
+   "tokens_prompt": 2257,
+   "lineas": 53,
+   "objetivo": "arbitro",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.vhd:18:30: unexpected token 'if' in a primary\ngenerado.vhd:18:29: missing \";\" at end of object declaration\n",
+   "segundos_banco": 0.1,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 8.0,
+   "tokens": 449,
+   "tokens_prompt": 2790,
+   "lineas": 53,
+   "objetivo": "arbitro",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.vhd:18:30: unexpected token 'if' in a primary\ngenerado.vhd:18:29: missing \";\" at end of object declaration\n",
+   "segundos_banco": 0.1,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

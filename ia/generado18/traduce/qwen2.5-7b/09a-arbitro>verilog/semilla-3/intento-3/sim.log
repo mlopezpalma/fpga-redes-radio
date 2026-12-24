@@ -1,0 +1,44 @@
+           assert 0 == 1
+    30.00ns INFO     cocotb.regression                  running test_arbitro.aleatoria (2/4)
+                                                            5000 ciclos con cada petición activa la mitad del tiempo (semilla 9).
+    60.00ns WARNING  cocotb.regression                  test_arbitro.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/09a-arbitro>verilog/semilla-3/intento-3/hdl/09a-arbitro/tb/test_arbitro.py", line 59, in aleatoria
+                                                            await m.flanco(rng.getrandbits(N))
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/09a-arbitro>verilog/semilla-3/intento-3/hdl/09a-arbitro/tb/comprobador.py", line 24, in flanco
+                                                            assert gnt == esperado, f"{c}: gnt={gnt:04b}, modelo {esperado:04b}"
+                                                        AssertionError: ciclo 3, req=0111: gnt=0000, modelo 0001
+                                                        assert 0 == 1
+    60.00ns INFO     cocotb.regression                  running test_arbitro.carga_alta (3/4)
+                                                            5000 ciclos con cada petición activa el 90 % del tiempo.
+    90.00ns WARNING  cocotb.regression                  test_arbitro.carga_alta failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/09a-arbitro>verilog/semilla-3/intento-3/hdl/09a-arbitro/tb/test_arbitro.py", line 69, in carga_alta
+                                                            await m.flanco(sum((rng.random() < 0.9) << i for i in range(N)))
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/09a-arbitro>verilog/semilla-3/intento-3/hdl/09a-arbitro/tb/comprobador.py", line 24, in flanco
+                                                            assert gnt == esperado, f"{c}: gnt={gnt:04b}, modelo {esperado:04b}"
+                                                        AssertionError: ciclo 3, req=1111: gnt=0000, modelo 0001
+                                                        assert 0 == 1
+    90.00ns INFO     cocotb.regression                  running test_arbitro.arranque (4/4)
+                                                            Traza para el diagrama de tiempos: reset, turno y peticiones sueltas.
+   120.00ns WARNING  cocotb.regression                  test_arbitro.arranque failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/09a-arbitro>verilog/semilla-3/intento-3/hdl/09a-arbitro/tb/test_arbitro.py", line 81, in arranque
+                                                            await m.flanco(r)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/09a-arbitro>verilog/semilla-3/intento-3/hdl/09a-arbitro/tb/comprobador.py", line 24, in flanco
+                                                            assert gnt == esperado, f"{c}: gnt={gnt:04b}, modelo {esperado:04b}"
+                                                        AssertionError: ciclo 3, req=1111: gnt=0000, modelo 0001
+                                                        assert 0 == 1
+   120.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_arbitro.dirigida          FAIL          30.00           0.00      42652.47  **
+                                                        ** test_arbitro.aleatoria         FAIL          30.00           0.00      92518.07  **
+                                                        ** test_arbitro.carga_alta        FAIL          30.00           0.00      85246.65  **
+                                                        ** test_arbitro.arranque          FAIL          30.00           0.00      76088.83  **
+                                                        **************************************************************************************
+                                                        ** TESTS=4 PASS=0 FAIL=4 SKIP=0                120.00           0.00      39047.63  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia18/qwen2.5-7b/09a-arbitro>verilog/s3-k3/09a-arbitro/icarus-test_arbitro/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_arbitro/icarus": {"pasan": 0, "fallan": 4, "segundos": 0.2}}}
+/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/09a-arbitro>verilog/semilla-3/intento-3/hdl/09a-arbitro/rtl/generado.v:22: warning: Static variable initialization requires explicit lifetime in this context.

@@ -1,0 +1,10 @@
+# Modulador QPSK con el FIR de 26a, instanciado desde su carpeta (sin copiarlo).
+# Los parámetros del FIR se fijan en el propio top (el banco no admite parametros: con submódulos).
+top: mod_qpsk
+reloj: clk
+verilog: [../26a-fir/rtl/fir_ts.v, rtl/mod_qpsk.v]
+vhdl: [../26a-fir/rtl/fir_ts.vhd, rtl/mod_qpsk.vhd]
+pruebas: [tb/test_mod_qpsk.py]
+frecuencia_mhz: 100
+vivado_mhz: 400
+familias: [ecp5, gowin, xilinx, intel, efinix, gatemate, nexus]   # yosys lleva los 26 productos de 2 × 18 a DSP: no caben en la iCE40 UP5K (8)

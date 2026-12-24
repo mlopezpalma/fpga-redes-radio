@@ -1,0 +1,82 @@
+{
+ "id": "16a-correlador",
+ "modelo": "llama3.1-8b",
+ "semilla": 1,
+ "condicion": "rico",
+ "parte_de": 2,
+ "intentos": [
+  {
+   "intento": 0,
+   "compila": true,
+   "segundos_generacion": 0,
+   "sintetizable": true,
+   "pasa": false,
+   "pruebas": [
+    0,
+    5
+   ],
+   "vcd": {
+    "diverge": false
+   },
+   "mensaje_extra": ""
+  },
+  {
+   "intento": 1,
+   "compila": true,
+   "segundos_generacion": 11.8,
+   "sintetizable": true,
+   "pasa": false,
+   "pruebas": [
+    0,
+    5
+   ],
+   "vcd": {
+    "diverge": false
+   },
+   "mensaje_extra": ""
+  },
+  {
+   "intento": 2,
+   "compila": true,
+   "segundos_generacion": 11.5,
+   "sintetizable": true,
+   "pasa": false,
+   "pruebas": [
+    0,
+    5
+   ],
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "y"
+    ],
+    "lsb1": 0.0,
+    "prueba": "test_correlador"
+   },
+   "mensaje_extra": "Primera discrepancia con el modelo de referencia: prueba `test_correlador`, flanco 3 desde el arranque.\n  salida y: esperado 0, obtenido 64\nFlancos 0 a 3:\n  entrada rst: [1, 1, 0, 0]\n  entrada val: [0, 0, 1, 1]\n  entrada x: [0, 0, 120, 120]\n  salida y: esperada [0, 0, 0, 0], obtenida [0, 0, 0, 64]\n  salida listo: esperada [0, 0, 0, 0], obtenida [0, 0, 0, 0]"
+  },
+  {
+   "intento": 3,
+   "compila": true,
+   "segundos_generacion": 12.1,
+   "sintetizable": true,
+   "pasa": false,
+   "pruebas": [
+    0,
+    5
+   ],
+   "vcd": {
+    "diverge": true,
+    "ciclo": 4,
+    "senales": [
+     "y"
+    ],
+    "lsb1": 0.0,
+    "prueba": "test_correlador"
+   },
+   "mensaje_extra": "Primera discrepancia con el modelo de referencia: prueba `test_correlador`, flanco 4 desde el arranque.\n  salida y: esperado 0, obtenido 64\nFlancos 0 a 4:\n  entrada rst: [1, 1, 0, 0, 0]\n  entrada val: [0, 0, 1, 1, 1]\n  entrada x: [0, 0, 120, 120, 118]\n  salida y: esperada [0, 0, 0, 0, 0], obtenida [0, 0, 0, 0, 64]\n  salida listo: esperada [0, 0, 0, 0, 0], obtenida [0, 0, 0, 0, 0]"
+  }
+ ],
+ "fin": true
+}

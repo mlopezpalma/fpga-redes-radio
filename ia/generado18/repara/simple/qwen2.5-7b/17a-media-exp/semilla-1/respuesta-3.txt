@@ -1,0 +1,91 @@
+He revisado el código detenidamente y he identificado los problemas que causan las fallas de las pruebas. La solución implica asegurarse de que la lógica de actualización del acumulador `acc` y la generación de `y` y `y_val` estén correctamente sincronizadas con el reloj y el reset.
+
+Aquí tienes el código corregido:
+
+```verilog
+module media_exp #(
+  parameter W = 16,
+  parameter K = 4,
+  parameter G = 4
+) (
+  input  logic clk,
+  input  logic rst,
+  input  logic x_val,
+  input  logic [W-1:0] x,
+  output logic [W-1:0] y,
+  output logic        y_val
+);
+  localparam W_G = W + G;
+  logic signed [W_G-1:0] acc;
+
+  // Synchronizer for rst and x_val to ensure correct behavior during reset
+  always_ff @(posedge clk, posedge rst) begin
+    if (rst) begin
+      acc <= '0;
+      y_val <= 0;
+    end else if (x_val) begin
+      logic signed [W_G+1:0] diff;
+      diff = {x, 1'b0} << G - acc;
+      acc <= acc + (diff >> K);
+    end
+  end
+
+  // Generate y and y_val on each clock edge
+  always_ff @(posedge clk) begin
+    if (!rst) begin
+      y <= (acc + (1 << (G-1))) >> G;
+      y_val <= x_val;
+    end else begin
+      y <= '0;
+      y_val <= 0;
+    end
+  end
+endmodule
+```
+
+Este código asegura que:
+1. `acc` se actualice solo cuando `x_val` es alto.
+2. `y` y `y_val` sean generados correctamente en cada flanco de reloj, respetando el reset sincrónico.
+
+Aquí tienes el código completo en un único bloque:
+
+```verilog
+module media_exp #(
+  parameter W = 16,
+  parameter K = 4,
+  parameter G = 4
+) (
+  input  logic clk,
+  input  logic rst,
+  input  logic x_val,
+  input  logic [W-1:0] x,
+  output logic [W-1:0] y,
+  output logic        y_val
+);
+  localparam W_G = W + G;
+  logic signed [W_G-1:0] acc;
+
+  // Synchronizer for rst and x_val to ensure correct behavior during reset
+  always_ff @(posedge clk, posedge rst) begin
+    if (rst) begin
+      acc <= '0;
+      y_val <= 0;
+    end else if (x_val) begin
+      logic signed [W_G+1:0] diff;
+      diff = {x, 1'b0} << G - acc;
+      acc <= acc + (diff >> K);
+    end
+  end
+
+  // Generate y and y_val on each clock edge
+  always_ff @(posedge clk) begin
+    if (!rst) begin
+      y <= (acc + (1 << (G-1))) >> G;
+      y_val <= x_val;
+    end else begin
+      y <= '0;
+      y_val <= 0;
+    end
+  end
+endmodule
+```

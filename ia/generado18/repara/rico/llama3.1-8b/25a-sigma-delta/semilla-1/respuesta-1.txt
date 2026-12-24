@@ -1,0 +1,38 @@
+Después de analizar el código y los mensajes de error, creo que la causa principal del problema es que la salida `y` no se está actualizando correctamente en cada flanco.
+
+Aquí te muestro el código corregido:
+```verilog
+module sigma_delta #(parameter W = 16, parameter ORDEN = 2, parameter G = 5) (
+    input rst,
+    input clk,
+    input signed [W+G-1:0] w1_i,
+    input signed [W+G-1:0] w2_i,
+    input signed [W-1:0] x,
+    output reg signed [W-1:0] y
+);
+
+reg signed [W+G-1:0] w1, w2;
+reg signed [W-1:0] s;
+
+always @(posedge clk) begin
+    if (rst) begin
+        w1 <= 0;
+        w2 <= 0;
+        y <= 1'b1; // inicializar la salida a 1 en el reset
+    end else begin
+        s = (ORDEN == 2) ? w2 : w1;
+        y <= (~s[0]) ? 1'b1 : 1'b0; // actualizar la salida según el signo de s
+
+        if (ORDEN == 2) begin
+            w2 <= w2 + w1 - 2 * {W{~s[0]}}; // actualizar w2 con el valor correcto
+        end else begin
+            w1 <= w1 + x - {W{~s[0]}};
+        end
+    end
+end
+
+endmodule
+```
+En este código, he agregado una asignación directa a la salida `y` en cada flanco, para asegurarme de que se actualice correctamente según el signo de `s`. También he cambiado la forma en que se actualiza `w2`, para que tenga en cuenta el valor correcto del signo.
+
+Espero que esto resuelva el problema y permita compilar y simular el diseño correctamente.

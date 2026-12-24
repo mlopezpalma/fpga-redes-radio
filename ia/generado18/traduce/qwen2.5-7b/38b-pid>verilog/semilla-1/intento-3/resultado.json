@@ -1,0 +1,33 @@
+{
+ "intento": 3,
+ "segundos_generacion": 18.5,
+ "tokens": 991,
+ "tokens_prompt": 3992,
+ "lineas": 74,
+ "objetivo": "pid",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": false,
+ "simulacion": {
+  "test_pid/icarus": {
+   "pasan": 0,
+   "fallan": 5,
+   "segundos": 0.5
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 8,
+  "senales": [
+   "u",
+   "val"
+  ],
+  "lsb1": 0.179,
+  "prueba": "test_pid"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_pid.escalones failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_pid.py\", line 87, in escalones\n                                                            assert int(dut.val.value) == 1, \"val no sube a la latencia esperada\"\n                                                        AssertionError: val no sube a la latencia esperada\n                                                        assert 0 == 1\n                                                         +  where 0 = int(Logic('0'))\nWARNING  cocotb.regression                  test_pid.aleatoria failed\n                                                          File \"test_pid.py\", line 102, in aleatoria\nWARNING  cocotb.regression                  test_pid.lazo_cerrado failed\n                                                          File \"test_pid.py\", line 113, in lazo_cerrado\nWARNING  cocotb.regression                  test_pid.antiwindup failed\n                                                          File \"test_pid.py\", line 127, in antiwindup\nWARNING  cocotb.regression                  test_pid.ondas failed\n                                                          File \"test_pid.py\", line 141, in ondas\n                                                        ** test_pid.escalones             FAIL          80.00           0.00      93077.48  **\n                                                        ** test_pid.aleatoria             FAIL          80.00           0.00     167334.96  **\n                                                        ** test_pid.lazo_cerrado          FAIL         110.00           0.00     130762.46  **\n                                                        ** test_pid.antiwindup            FAIL         110.00           0.00     164651.43  **\n                                                        ** test_pid.ondas                 FAIL          80.00           0.00      95364.45  **\n                                                        **************************************************************************************",
+ "segundos_banco": 0.9,
+ "tipo_fallo": "no sintetizable"
+}

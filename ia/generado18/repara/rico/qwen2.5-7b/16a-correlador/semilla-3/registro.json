@@ -1,0 +1,94 @@
+{
+ "id": "16a-correlador",
+ "modelo": "qwen2.5-7b",
+ "semilla": 3,
+ "condicion": "rico",
+ "parte_de": 1,
+ "intentos": [
+  {
+   "intento": 0,
+   "compila": true,
+   "segundos_generacion": 0,
+   "sintetizable": true,
+   "pasa": false,
+   "pruebas": [
+    0,
+    5
+   ],
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "y"
+    ],
+    "tipo": "reset",
+    "prueba": "test_correlador"
+   },
+   "mensaje_extra": "Primera discrepancia con el modelo de referencia: prueba `test_correlador`, flanco 0 desde el arranque.\n  salida y: esperado 0, obtenido X\nFlancos 0 a 0:\n  entrada rst: [1]\n  entrada val: [0]\n  entrada x: [0]\n  salida y: esperada [0], obtenida ['X']\n  salida listo: esperada [0], obtenida [0]\nLo que parece: la salida no está definida (X): falta un reset o un valor en el reset síncrono."
+  },
+  {
+   "intento": 1,
+   "compila": true,
+   "segundos_generacion": 9.3,
+   "sintetizable": true,
+   "pasa": false,
+   "pruebas": [
+    0,
+    5
+   ],
+   "vcd": {
+    "diverge": true,
+    "ciclo": 5,
+    "senales": [
+     "y"
+    ],
+    "lsb1": 0.0,
+    "prueba": "test_correlador"
+   },
+   "mensaje_extra": "Primera discrepancia con el modelo de referencia: prueba `test_correlador`, flanco 5 desde el arranque.\n  salida y: esperado 14400, obtenido 0\nFlancos 1 a 5:\n  entrada rst: [1, 0, 0, 0, 0]\n  entrada val: [0, 1, 1, 1, 1]\n  entrada x: [0, 120, 120, 118, 108]\n  salida y: esperada [0, 0, 0, 0, 14400], obtenida [0, 0, 0, 0, 0]\n  salida listo: esperada [0, 0, 0, 0, 0], obtenida [0, 0, 0, 0, 0]"
+  },
+  {
+   "intento": 2,
+   "compila": true,
+   "segundos_generacion": 15.9,
+   "sintetizable": true,
+   "pasa": false,
+   "pruebas": [
+    0,
+    5
+   ],
+   "vcd": {
+    "diverge": true,
+    "ciclo": 5,
+    "senales": [
+     "y"
+    ],
+    "lsb1": 0.0,
+    "prueba": "test_correlador"
+   },
+   "mensaje_extra": "Primera discrepancia con el modelo de referencia: prueba `test_correlador`, flanco 5 desde el arranque.\n  salida y: esperado 14400, obtenido 0\nFlancos 1 a 5:\n  entrada rst: [1, 0, 0, 0, 0]\n  entrada val: [0, 1, 1, 1, 1]\n  entrada x: [0, 120, 120, 118, 108]\n  salida y: esperada [0, 0, 0, 0, 14400], obtenida [0, 0, 0, 0, 0]\n  salida listo: esperada [0, 0, 0, 0, 0], obtenida [0, 0, 0, 0, 0]"
+  },
+  {
+   "intento": 3,
+   "compila": true,
+   "segundos_generacion": 17.3,
+   "sintetizable": true,
+   "pasa": false,
+   "pruebas": [
+    0,
+    5
+   ],
+   "vcd": {
+    "diverge": true,
+    "ciclo": 5,
+    "senales": [
+     "y"
+    ],
+    "lsb1": 0.0,
+    "prueba": "test_correlador"
+   },
+   "mensaje_extra": "Primera discrepancia con el modelo de referencia: prueba `test_correlador`, flanco 5 desde el arranque.\n  salida y: esperado 14400, obtenido 0\nFlancos 1 a 5:\n  entrada rst: [1, 0, 0, 0, 0]\n  entrada val: [0, 1, 1, 1, 1]\n  entrada x: [0, 120, 120, 118, 108]\n  salida y: esperada [0, 0, 0, 0, 14400], obtenida [0, 0, 0, 0, 0]\n  salida listo: esperada [0, 0, 0, 0, 0], obtenida [0, 0, 0, 0, 0]"
+  }
+ ],
+ "fin": true
+}

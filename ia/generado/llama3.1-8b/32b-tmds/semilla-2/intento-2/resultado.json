@@ -1,0 +1,32 @@
+{
+ "intento": 2,
+ "segundos_generacion": 20.6,
+ "tokens": 1087,
+ "tokens_prompt": 3998,
+ "lineas": 78,
+ "objetivo": "tmds",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_tmds/icarus": {
+   "pasan": 0,
+   "fallan": 4,
+   "segundos": 0.6
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 0,
+  "senales": [
+   "q"
+  ],
+  "lsb1": 0.029,
+  "prueba": "test_tmds"
+ },
+ "errores_sim": "                                           Traceback (most recent call last):\n                                                          File \"test_tmds.py\", line 41, in caracteres_de_control\n                                                            assert errores == 0, f\"{errores} caracteres distintos del modelo\"\n                                                        AssertionError: 11 caracteres distintos del modelo\n                                                        assert 11 == 0\nINFO     cocotb.regression                  running test_tmds.exhaustiva (2/4)\nWARNING  cocotb.regression                  test_tmds.exhaustiva failed\n                                                          File \"test_tmds.py\", line 61, in exhaustiva\n                                                            assert modelo.decodifica(q) == (\"d\", entradas[k - modelo.LATENCIA][2])\n                                                        AssertionError: assert ('d', 254) == ('d', 0)\n                                                         +  where ('d', 254) = <function decodifica at 0x73e5aa5617e0>(0)\nWARNING  cocotb.regression                  test_tmds.aleatoria failed\n                                                          File \"test_tmds.py\", line 75, in aleatoria\n                                                        AssertionError: assert ('d', 254) == ('d', 146)\nWARNING  cocotb.regression                  test_tmds.arranque failed\n                                                          File \"test_tmds.py\", line 87, in arranque\n                                                        AssertionError: assert ('c', 0) == ('d', 7)\n                                                         +  where ('c', 0) = <function decodifica at 0x73e5aa5617e0>(852)\n                                                        ** test_tmds.caracteres_de_control   FAIL         255.00           0.00      64827.25  **\n                                                        ** test_tmds.exhaustiva              FAIL          45.00           0.07        689.41  **\n                                                        ** test_tmds.aleatoria               FAIL          45.00           0.19        242.88  **\n                                                        ** test_tmds.arranque                FAIL         125.00           0.00      35269.92  **\n                                                        *****************************************************************************************",
+ "segundos_banco": 1.4,
+ "tipo_fallo": "latencia"
+}

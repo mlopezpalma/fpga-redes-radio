@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- GENERADO por genera.py desde registros.yaml -->
+<html lang="es"><head><meta charset="utf-8"><title>pwm: mapa de registros</title></head><body>
+<h1>pwm: mapa de registros</h1>
+<p>Cuatro salidas PWM con preescalado e interrupción de fin de periodo</p>
+<table border="1"><tr><th>Desp.</th><th>Registro</th><th>Campo</th><th>Bits</th><th>Acceso</th><th>Reset</th><th>Qué hace</th></tr>
+<tr><td>0x00</td><td>ID</td><td>VALOR</td><td>31:0</td><td>constante</td><td>0x21A00100</td><td>Identificador: 21A, versión 1.0</td></tr>
+<tr><td>0x04</td><td>CTRL</td><td>EN</td><td>0</td><td>lectura y escritura</td><td>0x0</td><td>1 cuenta; 0 para y pone la cuenta a 0</td></tr>
+<tr><td></td><td></td><td>IRQ_EN</td><td>1</td><td>lectura y escritura</td><td>0x0</td><td>1 deja salir FIN por irq</td></tr>
+<tr><td></td><td></td><td>PRESC</td><td>15:8</td><td>lectura y escritura</td><td>0x0</td><td>La cuenta avanza cada PRESC+1 ciclos</td></tr>
+<tr><td>0x08</td><td>ESTADO</td><td>FIN</td><td>0</td><td>escribir 1 borra</td><td>0x0</td><td>Fin de periodo; se borra escribiendo 1</td></tr>
+<tr><td>0x0C</td><td>PERIODO</td><td>VALOR</td><td>15:0</td><td>lectura y escritura</td><td>0xFFFF</td><td>La cuenta va de 0 a PERIODO</td></tr>
+<tr><td>0x10</td><td>CUENTA</td><td>VALOR</td><td>15:0</td><td>solo lectura</td><td>0x0</td><td>Valor del contador del núcleo</td></tr>
+<tr><td>0x14</td><td>CMP0</td><td>VALOR</td><td>15:0</td><td>lectura y escritura</td><td>0x0</td><td>pwm_o[0] = 1 mientras CUENTA < VALOR</td></tr>
+<tr><td>0x18</td><td>CMP1</td><td>VALOR</td><td>15:0</td><td>lectura y escritura</td><td>0x0</td><td>pwm_o[1] = 1 mientras CUENTA < VALOR</td></tr>
+<tr><td>0x1C</td><td>CMP2</td><td>VALOR</td><td>15:0</td><td>lectura y escritura</td><td>0x0</td><td>pwm_o[2] = 1 mientras CUENTA < VALOR</td></tr>
+<tr><td>0x20</td><td>CMP3</td><td>VALOR</td><td>15:0</td><td>lectura y escritura</td><td>0x0</td><td>pwm_o[3] = 1 mientras CUENTA < VALOR</td></tr>
+</table></body></html>

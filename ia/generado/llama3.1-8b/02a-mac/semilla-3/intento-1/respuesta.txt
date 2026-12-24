@@ -1,0 +1,49 @@
+Aquí está el módulo `mac` en Verilog-2005 sintetizable:
+```verilog
+module mac(
+  input  wire       clk,
+  input  wire [1:0] en_clr,
+  input  wire [15:0] a, b,
+  output reg [39:0] acc,
+  output reg        val
+);
+
+  // Registro de acumulador con signo
+  reg signed [39:0] producto;
+
+  // Etapa 1: multiplicación
+  always @(posedge clk)
+    if (en_clr[0])
+      producto = a * b;
+
+  // Etapa 2: suma o carga del producto en el acumulador
+  always @(posedge clk)
+    if (~en_clr[0]) begin
+      acc <= {40{1'b1}} + producto;
+      val <= 1;
+    end else if (en_clr[1])
+      acc <= producto;
+
+  // Etapa 3: envolver en complemento a dos
+  always @(posedge clk)
+    if (~en_clr[0]) begin
+      acc <= {40{1'b1}} + acc - (1 << 40);
+    end
+
+endmodule
+```
+Este módulo tiene los siguientes puertos de entrada y salida:
+
+* `clk`: reloj sincronizado para controlar el flujo de datos.
+* `en_clr`: señal combinada que indica si se debe realizar una suma o cargar un producto en el acumulador (bit más significativo) y si se debe resetear el acumulador (bit menos significativo).
+* `a` y `b`: entradas de los operandos para la multiplicación.
+* `acc`: salida del acumulador con signo, que almacena el producto de las entradas `a` y `b`.
+* `val`: señal que indica si se ha realizado una suma o no (1 significa que sí).
+
+El módulo utiliza tres etapas para calcular el producto y almacenarlo en el acumulador:
+
+1.  La primera etapa realiza la multiplicación de las entradas `a` y `b`.
+2.  La segunda etapa carga el resultado de la multiplicación en el acumulador si se indica con `en_clr[1]`, o lo suma al contenido actual del acumulador si no se indica.
+3.  La tercera etapa envuelve el contenido del acumulador en complemento a dos.
+
+El módulo utiliza reglas de sincronización para asegurarse de que las señales de entrada y salida sean coherentes con el reloj `clk`.

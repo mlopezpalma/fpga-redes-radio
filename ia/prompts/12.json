@@ -1,0 +1,8 @@
+[
+ {
+  "capitulo": 12,
+  "id": "12a-carga",
+  "prompt": "Escribe en Verilog-2005 el módulo carga #(K=4, W=16, POLY=16'hB400, CICLOS=300) con los puertos de hdl/12a-carga/rtl/carga.v: rst síncrono activo a 1; contador de 32 bits y en = (CICLOS==0) || (cuenta!=CICLOS); K unidades con generate: LFSR de Galois l (semilla i+1, desplaza a la derecha y XOR con POLY si sale un 1), a <= a + (l ^ l de la unidad (i+1)%K), x <= x de la unidad i-1 (0 en la 0) ^ a; todo habilitado por en; firma = x de la unidad K-1; fin = (CICLOS!=0) && (cuenta==CICLOS). Debe pasar tb/test_carga.py, que compara cada ciclo con modelo.py.",
+  "banco": "hdl/12a-carga"
+ }
+]

@@ -1,0 +1,8 @@
+[
+ {
+  "capitulo": 39,
+  "id": "39b-svpwm",
+  "prompt": "Escribe en Verilog-2005 sintetizable el módulo svpwm #(W=16, B=11, C3=56756) con los puertos de hdl/39b-svpwm/rtl/svpwm.v: (valfa, vbeta) con signo de W bits, 2^15 = V_dc; Clarke inversa con √3/2 en Q0.16 (redondeo sumando 2^15 y desplazando 16) y −valfa/2 como desplazamiento aritmético; secuencia cero v0 = −(máx+mín)/2 con desplazamiento aritmético; c = 2^(B-1) + redondeo((v+v0)/2^(W-1-B)) saturado a [0, 2^B]; latencia 6 de val_ent a val_sal con ca, cb, cc; portadora triangular de B bits 0…2^B−1, 2^B−1…0 (periodo 2·2^B) y comparaciones cargadas al empezar el periodo; pwm = portadora < c, registrado; pico = 1 en el ciclo central; reset síncrono rst que pone las comparaciones al 50 %. Debe pasar tb/test_svpwm.py, que compara bit a bit con modelo.py (adjuntos).",
+  "banco": "hdl/39b-svpwm"
+ }
+]

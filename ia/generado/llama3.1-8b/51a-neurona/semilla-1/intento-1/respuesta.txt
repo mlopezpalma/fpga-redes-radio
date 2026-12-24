@@ -1,0 +1,78 @@
+El siguiente es un módulo Verilog que implementa una neurona con los puertos especificados en el archivo `hdl/46a-neurona/rtl/neurona.v`.
+
+```verilog
+module neurona(
+    input clk,
+    input rst,
+    output val_sal,
+
+    // Entradas de la neurona
+    input [BX-1:0] x,  // Entrada sin signo
+    input [BW-1:0] w,  // Entrada con signo
+    input sesgo,       // Sesgo
+
+    // Parámetros de la neurona
+    input [BM-1:0] m0,   // Multiplicador M
+    input [7:0] desp     // Desplazamiento
+
+);
+
+// Variables internas
+reg [WA-1:0] acc;  // Acumulador
+reg [WA-1:0] prod; // Producto por m0
+reg [BM-1:0] t;   // Resultado del desplazamiento
+reg [BX-1:0] r;   // Redondeo y recorte
+
+// Comportamiento de la neurona
+always @(posedge clk) begin
+    if (rst) begin
+        val_sal <= 0;
+        acc <= 0;
+        prod <= 0;
+        t <= 0;
+        r <= 0;
+    end else begin
+        // Etapa 1: producto x·w
+        if (val) begin
+            acc <= (acc + x * w);
+        end
+
+        // Etapa 2: acumulador
+        if (ultimo) begin
+            prod <= (acc * m0);
+        end
+
+        // Etapa 3: producto por m0
+        if (fin2) begin
+            t <= (prod >> (desp - 1));
+        end
+
+        // Etapa 4: desplazamiento
+        r <= ((t + 1) >> 1);
+
+        // Etapa 5: redondeo y recorte
+        if (val_sal) begin
+            val_sal <= 1;
+            y <= min(max(r, 0), (1 << BX) - 1);
+        end
+    end
+end
+
+// Comportamiento de los puertos de salida
+assign val_sal = (val && primero) ? 1 : 0;
+
+endmodule
+```
+
+Este módulo Verilog implementa una neurona con los siguientes comportamientos:
+
+*   La neurona tiene un acumulador `acc` que se actualiza en función de las entradas `x`, `w` y el sesgo.
+*   En la etapa 1, se calcula el producto `x*w`.
+*   En la etapa 2, se suma el producto a la entrada anterior del acumulador.
+*   En la etapa 3, se multiplica el acumulador por el multiplicador `m0`.
+*   En la etapa 4, se desplaza el resultado del producto por `desp` bits hacia la derecha.
+*   En la etapa 5, se redondea y recorta el resultado.
+
+El módulo también incluye los puertos de salida `val_sal`, `y` y los parámetros `m0` y `desp`.
+
+Espero que esto te ayude a implementar una neurona con los comportamientos especificados.

@@ -1,0 +1,110 @@
+{
+ "id": "08b-producto-q>verilog",
+ "capitulo": 18,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 5.0,
+   "tokens": 280,
+   "tokens_prompt": 627,
+   "lineas": 27,
+   "objetivo": "producto_q",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:12: syntax error\ngenerado.v:12: error: Syntax error in typedef clause.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 4.3,
+   "tokens": 255,
+   "tokens_prompt": 978,
+   "lineas": 27,
+   "objetivo": "producto_q",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:23: error: No function named `resize' found in this context (producto_q).\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 4.4,
+   "tokens": 256,
+   "tokens_prompt": 1310,
+   "lineas": 27,
+   "objetivo": "producto_q",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_producto_q/icarus": {
+     "pasan": 0,
+     "fallan": 3,
+     "segundos": 0.4
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "y"
+    ],
+    "lsb1": 0.055,
+    "prueba": "test_producto_q"
+   },
+   "errores_sim": "768, -32768, 0, 32767), (-32768, 32767, 0, -32767), (32767, 32767, 0, 32766)]\n                                                        assert not [(-32768, -32768, 0, 32767), (-32768, 32767, 0, -32767), (32767, 32767, 0, 32766), (-32768, 1, 0, -1), (32767, 1, 0, 1), (3, 16384, 0, 2), ...]\nINFO     cocotb.regression                  running test_producto_q.aleatoria (2/3)\nWARNING  cocotb.regression                  test_producto_q.aleatoria failed\n                                                          File \"test_producto_q.py\", line 67, in aleatoria\n                                                        AssertionError: 2754 distintas del modelo, p. ej. [(16432, -27030, 0, -13555), (32767, -5322, 0, -5322), (-28798, 26624, 0, -23398)]\n                                                        assert not [(16432, -27030, 0, -13555), (32767, -5322, 0, -5322), (-28798, 26624, 0, -23398), (-7572, 20012, 0, -4624), (32767, 2197, 0, 2197), (29402, 16918, 0, 15180), ...]\nINFO     cocotb.regression                  running test_producto_q.arranque (3/3)\n                                                            Traza para el diagrama de tiempos: reset y latencia de 2 ciclos; cada par se mantiene dos ciclos.\nWARNING  cocotb.regression                  test_producto_q.arranque failed\n                                                          File \"test_producto_q.py\", line 77, in arranque\n                                                        AssertionError: 10 distintas del modelo, p. ej. [(16384, 16384, 0, 8192), (16384, 16384, 0, 8192), (-32768, -32768, 0, 32767)]\n                                                        assert not [(16384, 16384, 0, 8192), (16384, 16384, 0, 8192), (-32768, -32768, 0, 32767), (-32768, -32768, 0, 32767), (3, 16384, 0, 2), (3, 16384, 0, 2), ...]\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_producto_q.esquinas       FAIL         131.00           0.00     102547.64  **\n                                                        ** test_producto_q.aleatoria      FAIL       30031.00           0.19     158761.70  **\n                                                        ** test_producto_q.arranque       FAIL         131.00           0.00      99435.65  **\n                                                        **************************************************************************************",
+   "segundos_banco": 1.0,
+   "tipo_fallo": "latencia"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 6.2,
+   "tokens": 328,
+   "tokens_prompt": 2519,
+   "lineas": 27,
+   "objetivo": "producto_q",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_producto_q/icarus": {
+     "pasan": 0,
+     "fallan": 3,
+     "segundos": 0.4
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "y"
+    ],
+    "lsb1": 0.055,
+    "prueba": "test_producto_q"
+   },
+   "errores_sim": "768, -32768, 0, 32767), (-32768, 32767, 0, -32767), (32767, 32767, 0, 32766)]\n                                                        assert not [(-32768, -32768, 0, 32767), (-32768, 32767, 0, -32767), (32767, 32767, 0, 32766), (-32768, 1, 0, -1), (32767, 1, 0, 1), (3, 16384, 0, 2), ...]\nINFO     cocotb.regression                  running test_producto_q.aleatoria (2/3)\nWARNING  cocotb.regression                  test_producto_q.aleatoria failed\n                                                          File \"test_producto_q.py\", line 67, in aleatoria\n                                                        AssertionError: 2754 distintas del modelo, p. ej. [(16432, -27030, 0, -13555), (32767, -5322, 0, -5322), (-28798, 26624, 0, -23398)]\n                                                        assert not [(16432, -27030, 0, -13555), (32767, -5322, 0, -5322), (-28798, 26624, 0, -23398), (-7572, 20012, 0, -4624), (32767, 2197, 0, 2197), (29402, 16918, 0, 15180), ...]\nINFO     cocotb.regression                  running test_producto_q.arranque (3/3)\n                                                            Traza para el diagrama de tiempos: reset y latencia de 2 ciclos; cada par se mantiene dos ciclos.\nWARNING  cocotb.regression                  test_producto_q.arranque failed\n                                                          File \"test_producto_q.py\", line 77, in arranque\n                                                        AssertionError: 10 distintas del modelo, p. ej. [(16384, 16384, 0, 8192), (16384, 16384, 0, 8192), (-32768, -32768, 0, 32767)]\n                                                        assert not [(16384, 16384, 0, 8192), (16384, 16384, 0, 8192), (-32768, -32768, 0, 32767), (-32768, -32768, 0, 32767), (3, 16384, 0, 2), (3, 16384, 0, 2), ...]\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_producto_q.esquinas       FAIL         131.00           0.00      55555.08  **\n                                                        ** test_producto_q.aleatoria      FAIL       30031.00           0.22     134378.05  **\n                                                        ** test_producto_q.arranque       FAIL         131.00           0.00     101657.72  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.8,
+   "tipo_fallo": "latencia"
+  }
+ ],
+ "fin": true
+}

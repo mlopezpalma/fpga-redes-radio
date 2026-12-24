@@ -1,0 +1,106 @@
+{
+ "id": "07a-suma-ventana",
+ "capitulo": 7,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_suma_ventana.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 114.9,
+   "tokens": 6144,
+   "tokens_prompt": 1854,
+   "lineas": 555,
+   "objetivo": "suma_ventana",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.sv:1: warning: macro verilog undefined (and assumed null) at this point.\ngenerado.sv:1: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 133.1,
+   "tokens": 6144,
+   "tokens_prompt": 8081,
+   "lineas": 555,
+   "objetivo": "suma_ventana",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.sv:1: warning: macro verilog undefined (and assumed null) at this point.\ngenerado.sv:1: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 147.6,
+   "tokens": 6144,
+   "tokens_prompt": 14308,
+   "lineas": 553,
+   "objetivo": "suma_ventana",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.sv:3: warning: macro always_comb undefined (and assumed null) at this point.\ngenerado.sv:5: warning: macro verilog undefined (and assumed null) at this point.\ngenerado.sv:1: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 23.4,
+   "tokens": 716,
+   "tokens_prompt": 12611,
+   "lineas": 59,
+   "objetivo": "suma_ventana",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_suma_ventana/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.4
+    },
+    "test_cadena/icarus": {
+     "pasan": 0,
+     "fallan": 3,
+     "segundos": 0.4
+    },
+    "test_arbol/icarus": {
+     "pasan": 0,
+     "fallan": 3,
+     "segundos": 0.4
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 2,
+    "senales": [
+     "sal_val"
+    ],
+    "tipo": "latencia",
+    "desfase": -4,
+    "prueba": "test_suma_ventana"
+   },
+   "errores_sim": "                                                       File \"test_suma_ventana.py\", line 99, in arranque\n                                                        AssertionError: 13 sumas distintas del modelo\n                                                        assert 13 == 0\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_suma_ventana.escalon      FAIL         281.00           0.00     114097.08  **\n                                                        ** test_suma_ventana.extremos     FAIL         411.00           0.00     142206.51  **\n                                                        ** test_suma_ventana.aleatoria    FAIL       30091.00           0.22     139330.24  **\n                                                        ** test_suma_ventana.arranque     FAIL         371.00           0.00      96409.59  **\n                                                        **************************************************************************************\n                                                        AssertionError: 2121 sumas distintas del modelo\n                                                        assert 2121 == 0\nINFO     cocotb.regression                  running test_suma_ventana.escalon (2/3)\nINFO     cocotb.regression                  running test_suma_ventana.extremos (3/3)\n                                                        ** test_suma_ventana.aleatoria    FAIL       30051.00           0.21     145150.19  **\n                                                        ** test_suma_ventana.escalon      FAIL         261.00           0.00     141266.56  **\n                                                        ** test_suma_ventana.extremos     FAIL         261.00           0.00     132172.51  **\n                                                        AssertionError: 52 sumas distintas del modelo\n                                                        assert 52 == 0\n                                                        ** test_suma_ventana.aleatoria    FAIL       30051.00           0.21     139859.30  **\n                                                        ** test_suma_ventana.escalon      FAIL         261.00           0.00     139080.28  **\n                                                        ** test_suma_ventana.extremos     FAIL         581.00           0.00     142865.43  **",
+   "segundos_banco": 3.3,
+   "tipo_fallo": "latencia"
+  }
+ ],
+ "fin": true
+}

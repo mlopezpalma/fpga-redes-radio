@@ -1,0 +1,77 @@
+{
+ "id": "01a-contador-led",
+ "capitulo": 1,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_led.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 6.4,
+   "tokens": 217,
+   "tokens_prompt": 1524,
+   "lineas": 22,
+   "objetivo": "led_respira",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:11: syntax error\ngenerado.v:11: error: Syntax error between internal '}' and closing '}' of repeat concatenation.\ngenerado.v:11: warning: implicit definition of wire 'brillo'.\ngenerado.v:17: syntax error\ngenerado.v:18: Syntax in assignment statement l-value.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 3.9,
+   "tokens": 223,
+   "tokens_prompt": 1862,
+   "lineas": 22,
+   "objetivo": "led_respira",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:11: syntax error\ngenerado.v:11: error: Syntax error between internal '}' and closing '}' of repeat concatenation.\ngenerado.v:17: syntax error\ngenerado.v:18: Syntax in assignment statement l-value.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 8.7,
+   "tokens": 497,
+   "tokens_prompt": 2189,
+   "lineas": 25,
+   "objetivo": "led_respira",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:11: syntax error\ngenerado.v:11: error: Syntax error between internal '}' and closing '}' of repeat concatenation.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 5.4,
+   "tokens": 300,
+   "tokens_prompt": 2766,
+   "lineas": 25,
+   "objetivo": "led_respira",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:11: syntax error\ngenerado.v:11: error: Syntax error between internal '}' and closing '}' of repeat concatenation.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

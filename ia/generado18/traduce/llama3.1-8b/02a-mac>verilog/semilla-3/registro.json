@@ -1,0 +1,92 @@
+{
+ "id": "02a-mac>verilog",
+ "capitulo": 18,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 11.4,
+   "tokens": 641,
+   "tokens_prompt": 728,
+   "lineas": 72,
+   "objetivo": "mac",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:37: syntax error\ngenerado.v:38: Syntax in assignment statement l-value.\ngenerado.v:48: syntax error\ngenerado.v:52: Syntax in assignment statement l-value.\ngenerado.v:53: syntax error\ngenerado.v:54: Syntax in assignment statement l-value.\ngenerado.v:56: syntax error\ngenerado.v:59: error: invalid module item.\ngenerado.v:60: syntax error\ngenerado.v:63: error: invalid module item.\ngenerado.v:72: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 11.1,
+   "tokens": 630,
+   "tokens_prompt": 1536,
+   "lineas": 73,
+   "objetivo": "mac",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:52: error: No function named `resize' found in this context (mac).\ngenerado.v:54: error: No function named `resize' found in this context (mac).\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 11.1,
+   "tokens": 622,
+   "tokens_prompt": 2262,
+   "lineas": 73,
+   "objetivo": "mac",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:52: syntax error\ngenerado.v:52: error: malformed statement\ngenerado.v:54: syntax error\ngenerado.v:54: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 11.7,
+   "tokens": 648,
+   "tokens_prompt": 2970,
+   "lineas": 73,
+   "objetivo": "mac",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_mac/icarus": {
+     "pasan": 0,
+     "fallan": 6,
+     "segundos": 0.6
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 5,
+    "senales": [
+     "acc"
+    ],
+    "lsb1": 0.0,
+    "prueba": "test_mac"
+   },
+   "errores_sim": "         running test_mac.aleatoria (4/6)\nWARNING  cocotb.regression                  test_mac.aleatoria failed\n                                                          File \"test_mac.py\", line 90, in aleatoria\n                                                        AssertionError: 4975 ciclos distintos del modelo\n                                                        assert 4975 == 0\nINFO     cocotb.regression                  running test_mac.reset_en_marcha (5/6)\nWARNING  cocotb.regression                  test_mac.reset_en_marcha failed\n                                                          File \"test_mac.py\", line 98, in reset_en_marcha\n                                                        AssertionError: 46 ciclos distintos del modelo\n                                                        assert 46 == 0\nINFO     cocotb.regression                  running test_mac.arranque (6/6)\nWARNING  cocotb.regression                  test_mac.arranque failed\n                                                          File \"test_mac.py\", line 113, in arranque\n                                                        AssertionError: 12 ciclos distintos del modelo\n                                                        assert 12 == 0\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_mac.producto_escalar      FAIL         211.00           0.00     107261.56  **\n                                                        ** test_mac.extremos              FAIL        5171.00           0.04     137289.16  **\n                                                        ** test_mac.desborda              FAIL        5181.00           0.04     140228.54  **\n                                                        ** test_mac.aleatoria             FAIL       50061.00           0.38     130355.87  **\n                                                        ** test_mac.reset_en_marcha       FAIL         561.00           0.00     135306.22  **\n                                                        ** test_mac.arranque              FAIL         181.00           0.00     100564.49  **\n                                                        **************************************************************************************\nERROR: generado.v:66: $readmemh: Unable to open tabla.hex for reading.\nVCD info: dumpfile puertos.vcd opened for output.",
+   "segundos_banco": 1.1,
+   "tipo_fallo": "no sintetizable"
+  }
+ ],
+ "fin": true
+}

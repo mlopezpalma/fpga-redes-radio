@@ -1,0 +1,33 @@
+{
+ "intento": 4,
+ "segundos_generacion": 20.0,
+ "tokens": 974,
+ "tokens_prompt": 7485,
+ "lineas": 57,
+ "objetivo": "neurona",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_neurona/icarus": {
+   "pasan": 0,
+   "fallan": 4,
+   "segundos": 2.2
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 8,
+  "senales": [
+   "val_sal"
+  ],
+  "tipo": "latencia",
+  "desfase": -4,
+  "prueba": "test_neurona"
+ },
+ "errores_sim": "e a modelo [28, 0, 255]…\n                                                        assert [1, 1, 1] == [28, 0, 255]\nINFO     cocotb.regression                  running test_neurona.extremos (2/4)\nWARNING  cocotb.regression                  test_neurona.extremos failed\n                                                          File \"test_neurona.py\", line 97, in extremos\n                                                        AssertionError: hardware [0, 0, 0, 0]… frente a modelo [0, 1, 0, 0]…\n                                                        assert [0, 0, 0, 0] == [0, 1, 0, 0]\nINFO     cocotb.regression                  running test_neurona.aleatoria (3/4)\nWARNING  cocotb.regression                  test_neurona.aleatoria failed\n                                                          File \"test_neurona.py\", line 117, in aleatoria\n                                                        AssertionError: hardware [0, 0, 0, 0, 0, 0, 0, 0]… frente a modelo [93, 154, 0, 255, 124, 0, 251, 0]…\n                                                        assert [0, 0, 0, 0, 0, 0, ...] == [93, 154, 0, 255, 124, 0, ...]\nINFO     cocotb.regression                  running test_neurona.capa_real (4/4)\nWARNING  cocotb.regression                  test_neurona.capa_real failed\n                                                          File \"test_neurona.py\", line 131, in capa_real\n                                                        AssertionError: hardware [0, 0, 1, 1, 0, 0, 1, 1]… frente a modelo [37, 0, 0, 48, 0, 0, 142, 0]…\n                                                        assert [0, 0, 1, 1, 0, 0, ...] == [37, 0, 0, 48, 0, 0, ...]\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_neurona.dirigida          FAIL         450.00           0.00     117988.19  **\n                                                        ** test_neurona.extremos          FAIL       10590.00           0.08     133891.42  **\n                                                        ** test_neurona.aleatoria         FAIL       46100.00           0.24     191021.91  **\n                                                        ** test_neurona.capa_real         FAIL      214630.00           1.71     125306.07  **\n                                                        **************************************************************************************",
+ "segundos_banco": 2.8,
+ "tipo_fallo": "latencia"
+}

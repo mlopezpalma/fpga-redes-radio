@@ -1,0 +1,75 @@
+Aquí tienes el módulo suma_ventana en Verilog sintetizable:
+
+```verilog
+module suma_ventana #(
+  parameter int W = 12,
+  parameter int N = 8,
+  parameter int ARQ = 2
+) (
+  input  clk,
+  input  rst,
+  input  ent_val,
+  input signed [W-1:0] x,
+  output reg signed [$clog2(N)+W-1:$clog2(N)-1] y,
+  output sal_val
+);
+
+reg signed [$clog2(N)+W-1:$clog2(N)-1] ventana[N];
+reg signed [$clog2(N)+W-1:$clog2(N)-1] suma;
+reg [$clog2(N):$clog2(N)] desplazamiento;
+
+always_ff @(posedge clk) begin
+  if (rst)
+    desplazamiento <= 0;
+  else if (ent_val)
+    desplazamiento <= desplazamiento + 1;
+end
+
+generate
+case (ARQ)
+  0:
+    for (genvar i = N-2; i >= 0; i--)
+      begin
+        assign ventana[i] = x + ventana[i+1];
+      end
+  1:
+    for (genvar i = N-1; i > 0; i--) begin
+      assign ventana[i] = {x, ventana[i]}[i];
+      assign suma = {ventana[i], ventana[i-1]};
+    end
+    assign ventana[N-1] = x;
+    assign y = suma;
+  default:
+    for (genvar i = N-2; i >= 0; i--)
+      begin
+        assign ventana[i] = x + ventana[i+1];
+      end
+    assign {ventana[0], ventana} = {{x, ventana[N-1]}, ventana};
+endcase
+endgenerate
+
+always_ff @(posedge clk) begin
+  if (rst)
+    y <= 0;
+  else if (ent_val && desplazamiento == N-1)
+    y <= x + ventana[0];
+end
+
+assign sal_val = ent_val && desplazamiento == N-1;
+
+endmodule
+```
+
+Este código define el módulo `suma_ventana` con los puertos especificados. El comportamiento del módulo se describe en la siguiente sección.
+
+**Comportamiento**
+
+El módulo tiene tres estados principales:
+
+1.  **Reset**: Cuando `rst` es alto, el módulo se resetea y todos los registros se ponen a cero.
+2.  **Entada de muestra**: Cuando `ent_val` es alto, el módulo avanza un paso en la ventana y calcula la suma correspondiente. El registro `desplazamiento` se incrementa en cada ciclo de entrada de muestra.
+3.  **Salida de muestra**: Cuando `desplazamiento` alcanza el valor `N-1`, el módulo produce la salida correspondiente (`y`) y pone a cero `sal_val`.
+
+El comportamiento depende del valor de `ARQ`. Si `ARQ` es 0, se calcula la suma directamente. Si `ARQ` es 1, se utiliza un árbol binario para calcular la suma. Si `ARQ` es 2, se utiliza un árbol con registros detrás de cada nivel.
+
+El módulo tiene una latencia de 2 ciclos (o 2 + `$clog2(N)` si `ARQ` es 2) entre la entrada de muestra y la salida correspondiente.

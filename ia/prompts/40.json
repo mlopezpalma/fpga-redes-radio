@@ -1,0 +1,8 @@
+[
+ {
+  "capitulo": 40,
+  "id": "40b-kalman",
+  "prompt": "Escribe en Verilog-2005 sintetizable el módulo kalman con los parámetros y puertos de hdl/40b-kalman/rtl/kalman.v: filtro de Kalman de dos estados (ángulo y sesgo del giróscopo) con el ángulo en pasos del giróscopo (θ⁻ = θ + w − b); θ y b con 16 bits fraccionarios en 48 bits; P00, P01, P11 en 48 bits con 16 fraccionarios; predicción P00⁻ = P00 − 2·P01 + P11 + Q00, P01⁻ = P01 − P11, P11⁻ = P11 + Q11; K0 = P00⁻/S en Q0.24 y K1 = P01⁻/S con 24 bits de magnitud y 28 fraccionarios (saturada), por división con resto de un bit por ciclo; un único multiplicador registrado de 25 × 48 bits compartido por una máquina de estados; cada producto se redondea sumando medio LSB antes del desplazamiento aritmético; anomalía si y no cabe en 25 bits o y²·2^16 > GAMMA·S, y entonces no se corrige salvo tras NREJ rechazos seguidos; reset síncrono rst; val_sal un ciclo con theta, sesgo (Q16.16), anom y k0. Debe pasar tb/test_kalman.py, que compara cada salida bit a bit con modelo.py (adjuntos).",
+  "banco": "hdl/40b-kalman"
+ }
+]

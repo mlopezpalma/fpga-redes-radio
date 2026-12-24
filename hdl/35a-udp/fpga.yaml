@@ -1,0 +1,10 @@
+top: udp_tx
+reloj: clk
+# el CRC-32 es el diseño del capítulo 34 (hdl/34c-crc), con sus valores por defecto
+verilog: [rtl/udp_tx.v, ../34c-crc/rtl/crc.v]
+vhdl: [../34c-crc/rtl/crc.vhd, rtl/udp_tx.vhd]
+pruebas: [tb/test_udp.py, tb/test_udp0.py]
+parametros_prueba:
+  test_udp0: {REG_RAM: 0}
+frecuencia_mhz: 125
+vivado_mhz: 300

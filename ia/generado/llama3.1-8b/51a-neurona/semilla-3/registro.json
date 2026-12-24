@@ -1,0 +1,77 @@
+{
+ "id": "46a-neurona",
+ "capitulo": 46,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_neurona.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 21.0,
+   "tokens": 1047,
+   "tokens_prompt": 3330,
+   "lineas": 138,
+   "objetivo": "neurona",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:16: error: Unable to bind parameter `BX' in `neurona'\ngenerado.v:16: error: Unable to bind parameter `BW' in `neurona'\ngenerado.v:16: error: Unable to bind parameter `NLOG' in `neurona'\n3 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 17.4,
+   "tokens": 917,
+   "tokens_prompt": 4495,
+   "lineas": 122,
+   "objetivo": "neurona",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:24: error: can not select part of scalar: prod\ngenerado.v:24: error: Concatenation/replication may not have zero width in this context.\ngenerado.v:24: error: Unable to elaborate r-value: {prod[(desp)-('sd1)+:'sd16]}\ngenerado.v:39: error: prod is not a valid l-value in neurona.\ngenerado.v:22:      : prod is declared here as wire.\ngenerado.v:42: error: t is not a valid l-value in neurona.\ngenerado.v:22:      : t is declared here as wire.\ngenerado.v:45: error: prod is not a valid l-value in neurona.\ngenerado.v:22:      : prod is declared here as wire.\ngenerado.v:71: error: Unable to bind wire/reg/memory `val' in `neurona'\ngenerado.v:71: error: Unable to elaborate condition expression.\n8 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 18.1,
+   "tokens": 924,
+   "tokens_prompt": 5673,
+   "lineas": 124,
+   "objetivo": "neurona",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:34: error: t is not a valid l-value in neurona.\ngenerado.v:22:      : t is declared here as wire.\ngenerado.v:35: error: prod is not a valid l-value in neurona.\ngenerado.v:23:      : prod is declared here as wire.\ngenerado.v:41: error: prod is not a valid l-value in neurona.\ngenerado.v:23:      : prod is declared here as wire.\ngenerado.v:44: error: t is not a valid l-value in neurona.\ngenerado.v:22:      : t is declared here as wire.\ngenerado.v:47: error: prod is not a valid l-value in neurona.\ngenerado.v:23:      : prod is declared here as wire.\n5 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 16.9,
+   "tokens": 842,
+   "tokens_prompt": 6821,
+   "lineas": 102,
+   "objetivo": "neurona",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:46: error: t_wire is not a valid l-value in neurona.\ngenerado.v:22:      : t_wire is declared here as wire.\ngenerado.v:49: error: prod_wire is not a valid l-value in neurona.\ngenerado.v:23:      : prod_wire is declared here as wire.\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

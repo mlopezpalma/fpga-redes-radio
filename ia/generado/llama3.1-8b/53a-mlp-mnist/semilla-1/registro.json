@@ -1,0 +1,74 @@
+{
+ "id": "48a-mlp-mnist",
+ "capitulo": 48,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 24.7,
+   "tokens": 1438,
+   "tokens_prompt": 292,
+   "lineas": 115,
+   "objetivo": "mlp",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:17: error: acumulado[i] is not a valid l-value in mlp.$ivl_for_loop0.\ngenerado.v:13:      : acumulado[i] is declared here as wire.\ngenerado.v:19: error: acumulado[i][j] is not a valid l-value in mlp.$ivl_for_loop0.$ivl_for_loop1.\ngenerado.v:13:      : acumulado[i][j] is declared here as wire.\ngenerado.v:27: error: h[(i)*('sd32)+:'sd32] is not a valid l-value in mlp.$ivl_for_loop2.\ngenerado.v:24:      : h[(i)*('sd32)+:'sd32] is declared here as wire.\ngenerado.v:29: error: h[(j)+(((i)*(P))*('sd32))] is not a valid l-value in mlp.$ivl_for_loop2.$ivl_for_loop3.\ngenerado.v:24:      : h[(j)+(((i)*(P))*('sd32))] is declared here as wire.\ngenerado.v:37: error: h_s[(i)*('sd32)+:'sd32] is not a valid l-value in mlp.$ivl_for_loop4.\ngenerado.v:34:      : h_s[(i)*('sd32)+:'sd32] is declared here as wire.\ngenerado.v:44: error: h_max[(i)*('sd32)+:'sd32] is not a valid l-value in mlp.$ivl_for_loop5.\ngenerado.v:41:      : h_max[(i)*('sd32)+:'sd32] is declared here as wire.\ngenerado.v:51: error: h_min[(i)*('sd32)+:'sd32] is not a valid l-value in mlp.$ivl_for_loop6.\ngenerado.v:48:      : h_min[(i)*('sd32)+:'sd32] is declared here as wire.\ngenerado.v:58: error: a[(i)*('sd32)+:'sd32] is not a valid l-value in mlp.$ivl_for_loop7.\ngenerado.v:55:      : a[(i)*('sd32)+:'sd32] is declared here as wire.\ngenerado.v:65: error: h2[(i)*('sd32)+:'sd32] is not a valid l-value in mlp.$ivl_for_loop8.\ngenerado.v:62:      : h2[(i)*('sd32)+:'sd32] is declared here as wire.\ngenerado.v:72: error: h2_s[(i)*('sd32)+:'sd32] is not a valid l-value in mlp.$ivl_for_loop9.\ngenerado.v:69:      : h2_s[(i)*('sd32)+:'sd32] is declared here as wire.\ngenerado.v:79: error: h2_max[(i)*('sd32)+:'sd32] is not a valid l-value in mlp.$ivl_for_loop10.\ngenerado.v:76:      : h2_max[(i)*('sd32)+:'sd32] is declared here as wire.\ngenerado.v:86: error: h2_min[(i)*('sd32)+:'sd32] is not a valid l-value in mlp.$ivl_for_loop11.\ngenerado.v:83:      : h2_min[(i)*('sd32)+:'sd32] is declared here as wire.\ngenerado.v:100: error: acumulado2[i] is not a valid l-value in mlp.$ivl_for_loop12.\ngenerado.v:96:      : acumulado2[i] is declared here as wire.\ngenerado.v:102: error: acumulado2[i][j] is not a valid l-value in mlp.$ivl_for_loop12.$ivl_for_loop13.\ngenerado.v:96:      : acumulado2[i][j] is declared here as wire.\n14 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 28.0,
+   "tokens": 1527,
+   "tokens_prompt": 2640,
+   "lineas": 119,
+   "objetivo": "mlp",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "o_temp[i][j] is not a valid l-value in mlp.$ivl_for_loop0.$ivl_for_loop1.\ngenerado.v:13:      : acumulado_temp[i][j] is declared here as wire.\ngenerado.v:27: error: h[(i)*('sd32)+:'sd32] is not a valid l-value in mlp.$ivl_for_loop2.\ngenerado.v:24:      : h[(i)*('sd32)+:'sd32] is declared here as wire.\ngenerado.v:29: error: h[(j)+(((i)*(P))*('sd32))] is not a valid l-value in mlp.$ivl_for_loop2.$ivl_for_loop3.\ngenerado.v:24:      : h[(j)+(((i)*(P))*('sd32))] is declared here as wire.\ngenerado.v:37: error: h_s[(i)*('sd32)+:'sd32] is not a valid l-value in mlp.$ivl_for_loop4.\ngenerado.v:34:      : h_s[(i)*('sd32)+:'sd32] is declared here as wire.\ngenerado.v:44: error: h_max[(i)*('sd32)+:'sd32] is not a valid l-value in mlp.$ivl_for_loop5.\ngenerado.v:41:      : h_max[(i)*('sd32)+:'sd32] is declared here as wire.\ngenerado.v:51: error: h_min[(i)*('sd32)+:'sd32] is not a valid l-value in mlp.$ivl_for_loop6.\ngenerado.v:48:      : h_min[(i)*('sd32)+:'sd32] is declared here as wire.\ngenerado.v:58: error: a[(i)*('sd32)+:'sd32] is not a valid l-value in mlp.$ivl_for_loop7.\ngenerado.v:55:      : a[(i)*('sd32)+:'sd32] is declared here as wire.\ngenerado.v:65: error: h2[(i)*('sd32)+:'sd32] is not a valid l-value in mlp.$ivl_for_loop8.\ngenerado.v:62:      : h2[(i)*('sd32)+:'sd32] is declared here as wire.\ngenerado.v:72: error: h2_s[(i)*('sd32)+:'sd32] is not a valid l-value in mlp.$ivl_for_loop9.\ngenerado.v:69:      : h2_s[(i)*('sd32)+:'sd32] is declared here as wire.\ngenerado.v:79: error: h2_max[(i)*('sd32)+:'sd32] is not a valid l-value in mlp.$ivl_for_loop10.\ngenerado.v:76:      : h2_max[(i)*('sd32)+:'sd32] is declared here as wire.\ngenerado.v:86: error: h2_min[(i)*('sd32)+:'sd32] is not a valid l-value in mlp.$ivl_for_loop11.\ngenerado.v:83:      : h2_min[(i)*('sd32)+:'sd32] is declared here as wire.\ngenerado.v:100: error: acumulado_temp2[i] is not a valid l-value in mlp.$ivl_for_loop12.\ngenerado.v:96:      : acumulado_temp2[i] is declared here as wire.\ngenerado.v:102: error: acumulado_temp2[i][j] is not a valid l-value in mlp.$ivl_for_loop12.$ivl_for_loop13.\ngenerado.v:96:      : acumulado_temp2[i][j] is declared here as wire.\ngenerado.v:112: warning: Constant bit select [31] is after array word acumulado_temp2[][7:0].\ngenerado.v:112:        : Replacing select with a constant 1'bx.\ngenerado.v:112: warning: Constant bit select [31] is after array word acumulado_temp2[][7:0].\ngenerado.v:112:        : Replacing select with a constant 1'bx.\n14 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 29.1,
+   "tokens": 1500,
+   "tokens_prompt": 5177,
+   "lineas": 120,
+   "objetivo": "mlp",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:35: error: All but the final index in a chain of indices must be a single value, not a range.\ngenerado.v:35: error: All but the final index in a chain of indices must be a single value, not a range.\ngenerado.v:35: error: Concatenation/replication may not have zero width in this context.\n",
+   "segundos_banco": 1.1,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 27.3,
+   "tokens": 1383,
+   "tokens_prompt": 6802,
+   "lineas": 120,
+   "objetivo": "mlp",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:35: error: All but the final index in a chain of indices must be a single value, not a range.\ngenerado.v:35: error: All but the final index in a chain of indices must be a single value, not a range.\ngenerado.v:35: error: Concatenation/replication may not have zero width in this context.\n",
+   "segundos_banco": 1.1,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

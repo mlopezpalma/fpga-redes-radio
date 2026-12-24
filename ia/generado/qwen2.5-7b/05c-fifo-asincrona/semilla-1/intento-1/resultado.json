@@ -1,0 +1,33 @@
+{
+ "intento": 1,
+ "segundos_generacion": 13.7,
+ "tokens": 667,
+ "tokens_prompt": 3400,
+ "lineas": 93,
+ "objetivo": "fifo_asincrona",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": false,
+ "simulacion": {
+  "test_fifo_asincrona/icarus": {
+   "pasan": 1,
+   "fallan": 3,
+   "segundos": 1.2
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "errores_sim": "ert not [((81333.0, 'r', None, 0, 1), (81333.0, 'r', None, 0, 0)), ((94333.0, 'r', None, 0, 1), (94333.0, 'r', 142, 1, 1)), ((...133333.0, 'r', None, 0, 1), (133333.0, 'r', 188, 1, 0)), ((146333.0, 'r', None, 0, 1), (146333.0, 'r', 98, 1, 0)), ...]\nINFO     cocotb.regression                  running test_fifo_asincrona.lector_rapido (2/4)\nWARNING  cocotb.regression                  test_fifo_asincrona.lector_rapido failed\n                                                          File \"test_fifo_asincrona.py\", line 87, in lector_rapido\n                                                        AssertionError: 2929 flancos distintos del modelo, el primero ((30138334.0, 'r', None, 0, 1), (30138334.0, 'r', None, 0, 0))\n                                                        assert not [((30138334.0, 'r', None, 0, 1), (30138334.0, 'r', None, 0, 0)), ((30148334.0, 'r', None, 0, 1), (30148334.0, 'r', Non...0, 'r', None, 0, 1), (30178334.0, 'r', 255, 1, 0)), ((30188334.0, 'r', None, 0, 1), (30188334.0, 'r', 193, 1, 0)), ...]\nINFO     cocotb.regression                  running test_fifo_asincrona.relojes_lejanos (3/4)\nWARNING  cocotb.regression                  test_fifo_asincrona.relojes_lejanos failed\n                                                          File \"test_fifo_asincrona.py\", line 94, in relojes_lejanos\n                                                        AssertionError: 3324 flancos distintos del modelo, el primero ((60266668.0, 'r', None, 0, 1), (60266668.0, 'r', None, 0, 0))\n                                                        assert not [((60266668.0, 'r', None, 0, 1), (60266668.0, 'r', None, 0, 0)), ((60307335.0, 'w', 0), (60307335.0, 'w', 1)), ((60296...(60321335.0, 'w', 1)), ((60328335.0, 'w', 0), (60328335.0, 'w', 1)), ((60335335.0, 'w', 0), (60335335.0, 'w', 1)), ...]\nINFO     cocotb.regression                  running test_fifo_asincrona.traza (4/4)\n                                                        ** test_fifo_asincrona.escritor_rapido   FAIL       30045.00           0.33      91293.06  **\n                                                        ** test_fifo_asincrona.lector_rapido     FAIL       30038.33           0.33      91567.80  **\n                                                        ** test_fifo_asincrona.relojes_lejanos   FAIL       28031.50           0.31      89498.03  **\n                                                        ** test_fifo_asincrona.traza             PASS         203.33           0.01      13854.33  **",
+ "segundos_banco": 1.5,
+ "tipo_fallo": "no sintetizable",
+ "vcd": {
+  "diverge": true,
+  "ciclo": 0,
+  "senales": [
+   "vacia",
+   "valido"
+  ],
+  "tipo": "reset",
+  "prueba": "test_fifo_asincrona"
+ }
+}

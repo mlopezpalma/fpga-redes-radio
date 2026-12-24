@@ -1,0 +1,78 @@
+{
+ "id": "20a-sigma-delta",
+ "capitulo": 20,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_sigma_delta.py",
+  "test_sigma_delta_o1.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 10.0,
+   "tokens": 516,
+   "tokens_prompt": 1645,
+   "lineas": 34,
+   "objetivo": "sigma_delta",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:18: syntax error\ngenerado.v:18: error: malformed statement\ngenerado.v:19: syntax error\ngenerado.v:19: error: malformed statement\ngenerado.v:21: syntax error\ngenerado.v:21: error: malformed statement\ngenerado.v:27: warning: implicit definition of wire 's'.\ngenerado.v:31: warning: implicit definition of wire 'v'.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 7.2,
+   "tokens": 390,
+   "tokens_prompt": 2297,
+   "lineas": 27,
+   "objetivo": "sigma_delta",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:26: syntax error\nsigma_delta_o1.v:7: error: malformed statement\nsigma_delta_o1.v:8: syntax error\nsigma_delta_o1.v:8: error: malformed statement\nsigma_delta_o1.v:9: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 10.0,
+   "tokens": 548,
+   "tokens_prompt": 2794,
+   "lineas": 39,
+   "objetivo": "sigma_delta",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:38: syntax error\nsigma_delta_o1.v:7: error: malformed statement\nsigma_delta_o1.v:8: syntax error\nsigma_delta_o1.v:8: error: malformed statement\nsigma_delta_o1.v:9: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 10.8,
+   "tokens": 580,
+   "tokens_prompt": 3449,
+   "lineas": 43,
+   "objetivo": "sigma_delta",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:42: syntax error\nsigma_delta_o1.v:7: error: malformed statement\nsigma_delta_o1.v:8: syntax error\nsigma_delta_o1.v:8: error: malformed statement\nsigma_delta_o1.v:9: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

@@ -1,0 +1,9 @@
+# 59c-modulaciones: la red del capítulo 48 (28-32-16-7) en 8 bits con P = 8 neuronas de 51a
+# (rtl/neurona.v instanciado desde su carpeta, sin copiarlo). Pesos propios en rtl/*.hex.
+top: red_mod
+reloj: clk
+verilog: [../51a-neurona/rtl/neurona.v, rtl/red_mod.v]
+pruebas: [tb/test_red_mod.py]
+frecuencia_mhz: 100
+vivado_mhz: 300
+familias: [ecp5, gowin, xilinx, intel, efinix, gatemate, nexus]   # ocho neuronas de 51a: 17 SB_MAC16, más de los 8 de la iCE40 UP5K

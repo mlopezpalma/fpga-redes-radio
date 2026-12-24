@@ -1,0 +1,54 @@
+{
+ "id": "04a-coma-fija",
+ "modelo": "qwen2.5-7b",
+ "semilla": 1,
+ "condicion": "rico",
+ "parte_de": 1,
+ "intentos": [
+  {
+   "intento": 0,
+   "compila": true,
+   "segundos_generacion": 0,
+   "sintetizable": true,
+   "pasa": false,
+   "pruebas": [
+    0,
+    0
+   ],
+   "vcd": {
+    "diverge": true,
+    "ciclo": 5,
+    "senales": [
+     "desb",
+     "val_sal",
+     "y"
+    ],
+    "lsb1": 0.58,
+    "prueba": "test_coma_fija"
+   },
+   "mensaje_extra": "Primera discrepancia con el modelo de referencia: prueba `test_coma_fija`, flanco 5 desde el arranque.\n  salida desb: esperado 1, obtenido 0\n  salida val_sal: esperado 1, obtenido 0\n  salida y: esperado -32768, obtenido 0\nFlancos 1 a 5:\n  entrada rst: [1, 0, 0, 0, 0]\n  entrada val_ent: [0, 1, 1, 1, 1]\n  entrada a: [0, -32768, -32768, -32768, -32768]\n  entrada b: [0, -32768, -32768, -32768, -32768]\n  entrada modo: [0, 0, 0, 1, 1]\n  entrada sat: [0, 0, 1, 0, 1]\n  salida val_sal: esperada [0, 0, 0, 0, 1], obtenida [0, 0, 0, 0, 0]\n  salida y: esperada ['X', 0, 0, 0, -32768], obtenida [0, 0, 0, 0, 0]\n  salida desb: esperada ['X', 0, 0, 0, 1], obtenida [0, 0, 0, 0, 0]"
+  },
+  {
+   "intento": 1,
+   "compila": false,
+   "segundos_generacion": 21.5,
+   "pasa": false,
+   "mensaje_extra": ""
+  },
+  {
+   "intento": 2,
+   "compila": false,
+   "segundos_generacion": 19.3,
+   "pasa": false,
+   "mensaje_extra": ""
+  },
+  {
+   "intento": 3,
+   "compila": false,
+   "segundos_generacion": 20.3,
+   "pasa": false,
+   "mensaje_extra": ""
+  }
+ ],
+ "fin": true
+}

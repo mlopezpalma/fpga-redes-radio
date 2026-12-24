@@ -1,0 +1,41 @@
+Entiendo que el problema persiste debido a la lógica de retraso incorrecta para `y_val`. Vamos a asegurarnos de que `y_val` esté correctamente retrasada en dos flancos con respecto a `x_val`.
+
+Aquí tienes el código corregido:
+
+```verilog
+module media_exp #(parameter W=16, parameter K=4, parameter G=4) (
+    input wire clk,
+    input wire rst,
+    input wire x_val,
+    input wire signed [W-1:0] x,
+    output reg signed [W-1:0] y,
+    output reg y_val
+);
+    reg signed [W+G-1:0] acc;
+
+    always @(posedge clk) begin
+        if (rst) begin
+            acc <= 0;
+            y <= 0;
+            y_val <= 0;
+        end else if (x_val) begin
+            acc <= acc + ((x << G) - acc) >> K;
+            y <= (acc + (1 << (G-1))) >> G;
+        end
+    end
+    
+    always @(posedge clk) begin
+        if (!rst && !y_val) begin
+            y_val <= 0; // Inicialización en el primer ciclo sin reset
+        end else if (x_val) begin
+            y_val <= x_val;
+        end
+    end
+endmodule
+```
+
+En este código:
+1. El `always` bloque que maneja la lógica principal (`acc`, `y`, `y_val`) se asegura de que todas las salidas estén inicializadas correctamente durante el reset.
+2. El segundo `always` bloque maneja la lógica para retrasar `y_val` en dos flancos con respecto a `x_val`.
+
+Esto debería corregir los problemas identificados y asegurar que `y_val` esté correctamente retrasado.

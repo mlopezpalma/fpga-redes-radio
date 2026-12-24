@@ -1,0 +1,74 @@
+{
+ "id": "03b-sincronizador",
+ "capitulo": 3,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 15.1,
+   "tokens": 867,
+   "tokens_prompt": 265,
+   "lineas": 106,
+   "objetivo": "sincronizador",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:51: error: Unresolved net/uwire ocupado_a cannot have multiple drivers.\ngenerado.v:100: error: Unresolved net/uwire ocupado_a cannot have multiple drivers.\ngenerado.v:92: error: reconocimiento Unable to assign to unresolved wires.\ngenerado.v:94: error: reconocimiento Unable to assign to unresolved wires.\n4 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 14.0,
+   "tokens": 778,
+   "tokens_prompt": 1265,
+   "lineas": 97,
+   "objetivo": "sincronizador",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:89: error: Could not find variable ``occupado_a'' in ``sincronizador''\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 13.2,
+   "tokens": 735,
+   "tokens_prompt": 2121,
+   "lineas": 97,
+   "objetivo": "sincronizador",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:87: error: Could not find variable ``occupado_a'' in ``sincronizador''\ngenerado.v:89: error: Could not find variable ``occupado_a'' in ``sincronizador''\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 13.6,
+   "tokens": 744,
+   "tokens_prompt": 2958,
+   "lineas": 101,
+   "objetivo": "sincronizador",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:86: error: Could not find variable ``occupado_a'' in ``sincronizador''\ngenerado.v:91: error: Could not find variable ``occupado_a'' in ``sincronizador''\ngenerado.v:93: error: Could not find variable ``occupado_a'' in ``sincronizador''\nElaboration failed\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

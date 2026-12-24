@@ -1,0 +1,89 @@
+{
+ "id": "25a-i2s",
+ "capitulo": 25,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_i2s.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 11.4,
+   "tokens": 577,
+   "tokens_prompt": 2501,
+   "lineas": 68,
+   "objetivo": "i2s",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:28: error: Could not find variable ``subidas[(k)+('sd1)]'' in ``i2s''\ngenerado.v:33: error: Unable to bind wire/reg/memory `bclk_prev' in `i2s'\ngenerado.v:33: error: Unable to elaborate condition expression.\ngenerado.v:64: error: Could not find variable ``bclk_prev'' in ``i2s''\n4 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 10.5,
+   "tokens": 571,
+   "tokens_prompt": 3227,
+   "lineas": 68,
+   "objetivo": "i2s",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:41: error: bclk is not a valid l-value in i2s.\ngenerado.v:8:      : bclk is declared here as wire.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 12.2,
+   "tokens": 657,
+   "tokens_prompt": 3890,
+   "lineas": 68,
+   "objetivo": "i2s",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_i2s/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_i2s.tx_dirigida failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_i2s.py\", line 70, in tx_dirigida\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: i2s contains no child object named izq\nINFO     cocotb.regression                  running test_i2s.rx_aleatoria (2/4)\nWARNING  cocotb.regression                  test_i2s.rx_aleatoria failed\n                                                          File \"test_i2s.py\", line 81, in rx_aleatoria\nINFO     cocotb.regression                  running test_i2s.lazo_aleatorio (3/4)\nWARNING  cocotb.regression                  test_i2s.lazo_aleatorio failed\n                                                          File \"test_i2s.py\", line 94, in lazo_aleatorio\nINFO     cocotb.regression                  running test_i2s.arranque (4/4)\nWARNING  cocotb.regression                  test_i2s.arranque failed\n                                                          File \"test_i2s.py\", line 109, in arranque\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_i2s.tx_dirigida           FAIL           0.00           0.00          0.00  **\n                                                        ** test_i2s.rx_aleatoria          FAIL           0.00           0.00          0.00  **\n                                                        ** test_i2s.lazo_aleatorio        FAIL           0.00           0.00          0.00  **\n                                                        ** test_i2s.arranque              FAIL           0.00           0.00          0.00  **\n                                                        **************************************************************************************",
+   "segundos_banco": 1.8,
+   "tipo_fallo": "otro"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 13.6,
+   "tokens": 699,
+   "tokens_prompt": 4995,
+   "lineas": 61,
+   "objetivo": "i2s",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:37: error: bclk is not a valid l-value in i2s.\ngenerado.v:8:      : bclk is declared here as wire.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

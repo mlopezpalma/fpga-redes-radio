@@ -1,0 +1,11 @@
+# 59a-espectrograma: espectrograma mel logarítmico en flujo (capítulo 59).
+# Ventana de Hann, la FFT de 28a instanciada desde su carpeta (sin copiarla), potencia,
+# 16 bandas mel y log2 de Mitchell. Las tablas de giros rtl/w*.hex son enlaces a las de 28a.
+top: espectrograma
+reloj: clk
+verilog: [../28a-fft/rtl/fft.v, rtl/espectrograma.v]
+vhdl: [../28a-fft/rtl/fft.vhd, rtl/tablas_pkg.vhd, rtl/espectrograma.vhd]
+pruebas: [tb/test_espectrograma.py]
+frecuencia_mhz: 100
+vivado_mhz: 250
+familias: [ecp5, gowin, xilinx, intel, efinix, gatemate, nexus]   # la FFT de 256 no cabe en la iCE40 UP5K (ver 28a)

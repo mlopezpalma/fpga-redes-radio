@@ -1,0 +1,64 @@
+# 21a-pwm-axil: la descripción única del mapa de registros.
+# De aquí salen, con genera.py: rtl/pwm_regs.v (decodificación AXI4-Lite),
+# sw/pwm_regs.h (cabecera C), doc/registros.html (tabla),
+# ipxact/pwm_axil.xml (IEEE 1685-2014) y vivado/registros.tcl.
+# Accesos: rw (lee y escribe), ro (solo lectura, valor del núcleo),
+# w1c (el núcleo pone a 1, escribir 1 borra), const (constante).
+nombre: pwm
+descripcion: Cuatro salidas PWM con preescalado e interrupción de fin de periodo
+ancho_direccion: 6          # 16 registros de 32 bits = 64 bytes
+registros:
+  - {nombre: ID, desp: 0x00, acceso: const, reset: 0x21A00100,
+     descripcion: "Identificador: 21A, versión 1.0"}
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0,
+         descripcion: "1 cuenta; 0 para y pone la cuenta a 0"}
+      - {nombre: IRQ_EN, bits: "1", acceso: rw, reset: 0,
+         descripcion: "1 deja salir FIN por irq"}
+      - {nombre: PRESC, bits: "15:8", acceso: rw, reset: 0,
+         descripcion: "La cuenta avanza cada PRESC+1 ciclos"}
+  - nombre: ESTADO
+    desp: 0x08
+    descripcion: Estado
+    campos:
+      - {nombre: FIN, bits: "0", acceso: w1c, reset: 0,
+         descripcion: "Fin de periodo; se borra escribiendo 1"}
+  - nombre: PERIODO
+    desp: 0x0C
+    descripcion: Periodo
+    campos:
+      - {nombre: VALOR, bits: "15:0", acceso: rw, reset: 0xFFFF,
+         descripcion: "La cuenta va de 0 a PERIODO"}
+  - nombre: CUENTA
+    desp: 0x10
+    descripcion: Cuenta actual
+    campos:
+      - {nombre: VALOR, bits: "15:0", acceso: ro,
+         descripcion: "Valor del contador del núcleo"}
+  - nombre: CMP0
+    desp: 0x14
+    descripcion: Comparador del canal 0
+    campos:
+      - {nombre: VALOR, bits: "15:0", acceso: rw, reset: 0,
+         descripcion: "pwm_o[0] = 1 mientras CUENTA < VALOR"}
+  - nombre: CMP1
+    desp: 0x18
+    descripcion: Comparador del canal 1
+    campos:
+      - {nombre: VALOR, bits: "15:0", acceso: rw, reset: 0,
+         descripcion: "pwm_o[1] = 1 mientras CUENTA < VALOR"}
+  - nombre: CMP2
+    desp: 0x1C
+    descripcion: Comparador del canal 2
+    campos:
+      - {nombre: VALOR, bits: "15:0", acceso: rw, reset: 0,
+         descripcion: "pwm_o[2] = 1 mientras CUENTA < VALOR"}
+  - nombre: CMP3
+    desp: 0x20
+    descripcion: Comparador del canal 3
+    campos:
+      - {nombre: VALOR, bits: "15:0", acceso: rw, reset: 0,
+         descripcion: "pwm_o[3] = 1 mientras CUENTA < VALOR"}

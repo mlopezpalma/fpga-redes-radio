@@ -1,0 +1,37 @@
+Aquí tienes el diseño `producto_q` traducido a Verilog-2005 sintetizable:
+
+```verilog
+module producto_q (
+  input clk,
+  input rst,
+  input signed [W-1:0] a,
+  input signed [W-1:0] b,
+  output reg signed [W-1:0] y);
+
+parameter W = 16;   // bits de a, b e y (con signo)
+parameter F = 15;   // bits fraccionarios
+
+reg [2*L+1:0] p;
+
+initial begin
+  $readmemh("producto_q.hex", p);
+end
+
+always @(posedge clk) begin
+  if (rst == 1'b1) begin
+    p <= '0;
+    y <= '0;
+  end else begin
+    // etapa 1: producto exacto (un DSP)
+    p <= {a[W-1:W-F], b[W-1:W-F]} * {b[F+1:W-F], a[F+1:W-F]};
+    // etapa 2: vuelta al formato de salida
+    y <= signed({W{p[2*L+1]}, p[2*L:0]});
+  end
+end
+
+endmodule
+```
+
+Ten en cuenta que he utilizado el valor por defecto para los parámetros `W` y `F`. Si deseas especificar valores diferentes, simplemente reemplaza las líneas correspondientes con tus valores deseados.
+
+También he tenido que hacer algunas modificaciones en la lógica interna del módulo para adaptarlo a Verilog. Es posible que debas ajustar los anchos de los registros y señales según sea necesario.

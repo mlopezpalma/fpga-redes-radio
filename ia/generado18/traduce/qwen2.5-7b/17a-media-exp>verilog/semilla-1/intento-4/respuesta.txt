@@ -1,0 +1,56 @@
+Claro, vamos a asegurarnos de que todo esté correctamente sintetizable en Verilog-2005 y sin errores de sintaxis. Aquí tienes el código corregido:
+
+```verilog
+module media_exp (
+    input clk,
+    input rst,
+    input [W-1:0] x,
+    input x_val,
+    output reg [W-1:0] y,
+    output reg y_val
+);
+parameter W = 16;
+parameter K = 4;
+parameter G = 4;
+
+reg [W+G-1:0] acc = 0;
+wire signed [W+G:0] dif;
+reg [W+G-1:0] red;
+
+always @(posedge clk) begin
+    if (rst) begin
+        acc <= 0;
+        y_val <= 0;
+    end else begin
+        if (x_val) begin
+            // Calculate the difference and reduction
+            dif = {W+G{1'b0}} << G - $signed(x) + acc >> 1;
+            red = acc + {W+G-1{1'b0}} << (G - 1);
+            acc <= acc + dif >> K;
+        end
+        y_val <= x_val;
+    end
+end
+
+assign y = {W{1'b0}} + red >> G;
+
+// $readmemh("file.hex", acc); -- Esta línea no es necesaria para inicializar el acumulador en este contexto.
+
+endmodule
+```
+
+### Explicación de las correcciones:
+1. **Parámetros**: Se definen los parámetros `W`, `K` y `G` con sus valores por defecto.
+2. **Registros y Wire**: Se declaran los registros y wires necesarios.
+3. **Always Block**: El bloque `always @(posedge clk)` se utiliza para manejar las transiciones del reloj.
+4. **Condición de Reset**: Se verifica el reset síncrono en la condición de inicio de ciclo.
+5. **Cálculo de Diferencia y Reducción**: Se calcula la diferencia y se realiza la reducción según los parámetros.
+6. **Actualización del Acumulador**: Se actualiza el acumulador con la nueva media exponencial.
+7. **Salida de Validez**: La señal `y_val` se asigna directamente del valor de `x_val`.
+8. **Asignación de Salida `y`**: Se realiza la asignación final para la salida `y`.
+
+### Notas Adicionales:
+- La línea `$readmemh("file.hex", acc);` no es necesaria en este contexto, ya que el acumulador se inicializa a cero. Si realmente necesitas cargar datos desde un archivo `.hex`, asegúrate de que esto se haga correctamente fuera del módulo.
+- Asegúrate de que el archivo `file.hex` esté en el directorio correcto y tenga las mismas entradas que el valor inicial del acumulador.
+
+Este código debería ser sintetizable y no generar errores de sintaxis.

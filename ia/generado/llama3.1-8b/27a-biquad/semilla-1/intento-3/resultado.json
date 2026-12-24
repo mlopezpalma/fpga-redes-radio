@@ -1,0 +1,33 @@
+{
+ "intento": 3,
+ "segundos_generacion": 26.2,
+ "tokens": 1362,
+ "tokens_prompt": 5406,
+ "lineas": 138,
+ "objetivo": "biquad",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_biquad/icarus": {
+   "pasan": 0,
+   "fallan": 6,
+   "segundos": 0.2
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 0,
+  "senales": [
+   "desb",
+   "y"
+  ],
+  "tipo": "reset",
+  "prueba": "test_biquad"
+ },
+ "errores_sim": "           test_biquad.ciclo_limite failed\n                                                          File \"test_biquad.py\", line 111, in ciclo_limite\n                                                        ValueError: Int value (-124592) out of range for assignment of 17-bit signal ('a1')\nINFO     cocotb.regression                  running test_biquad.aleatoria (5/6)\nWARNING  cocotb.regression                  test_biquad.aleatoria failed\n                                                          File \"test_biquad.py\", line 59, in recoge\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: biquad contains no child object named val_sal\nINFO     cocotb.regression                  running test_biquad.arranque (6/6)\n                                                            Traza para el diagrama de tiempos: reset, latencia de 3 ciclos y respuesta al impulso.\nWARNING  cocotb.regression                  test_biquad.arranque failed\n                                                          File \"test_biquad.py\", line 139, in arranque\n                                                        ValueError: Int value (-97361) out of range for assignment of 17-bit signal ('a1')\nINFO     cocotb.regression                  ******************************************************************************************\n                                                        ** test_biquad.impulso_ecualizador    FAIL           0.00           0.00          0.00  **\n                                                        ** test_biquad.realimentacion_error   FAIL           0.00           0.00          0.00  **\n                                                        ** test_biquad.saturacion             FAIL           0.00           0.00          0.00  **\n                                                        ** test_biquad.ciclo_limite           FAIL           0.00           0.00          0.00  **\n                                                        ** test_biquad.aleatoria              FAIL          30.00           0.00      33225.09  **\n                                                        ** test_biquad.arranque               FAIL           0.00           0.00          0.00  **\n                                                        ******************************************************************************************",
+ "segundos_banco": 0.6,
+ "tipo_fallo": "reset"
+}

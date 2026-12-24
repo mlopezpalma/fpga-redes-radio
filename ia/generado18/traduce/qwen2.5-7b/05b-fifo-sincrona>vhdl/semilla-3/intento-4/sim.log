@@ -1,0 +1,39 @@
+{len(errores)} ciclos distintos del modelo, el primero {errores[0]}"
+                                                        AssertionError: 25 ciclos distintos del modelo, el primero (15, (None, 0, 0, 0, 16), (None, 0, 1, 0, 16))
+                                                        assert not [(15, (None, 0, 0, 0, 16), (None, 0, 1, 0, 16)), (16, (None, 0, 0, 0, 17), (None, 0, 1, 0, 16)), (17, (None, 0, 0, 0, ...None, 0, 1, 0, 16)), (19, (None, 0, 0, 0, 20), (None, 0, 1, 0, 16)), (20, (176, 1, 0, 0, 19), (160, 1, 0, 0, 15)), ...]
+   415.00ns INFO     cocotb.regression                  running test_fifo_sincrona.a_la_vez (2/4)
+                                                            Escribe y lee en el mismo ciclo con la FIFO vacía, a medias y llena.
+   940.00ns WARNING  cocotb.regression                  test_fifo_sincrona.a_la_vez failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/05b-fifo-sincrona>vhdl/semilla-3/intento-4/hdl/05b-fifo-sincrona/tb/test_fifo_sincrona.py", line 52, in a_la_vez
+                                                            await compara(dut, ent)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/05b-fifo-sincrona>vhdl/semilla-3/intento-4/hdl/05b-fifo-sincrona/tb/test_fifo_sincrona.py", line 37, in compara
+                                                            assert not errores, f"{len(errores)} ciclos distintos del modelo, el primero {errores[0]}"
+                                                        AssertionError: 29 ciclos distintos del modelo, el primero (20, (None, 0, 0, 0, 16), (None, 0, 1, 0, 16))
+                                                        assert not [(20, (None, 0, 0, 0, 16), (None, 0, 1, 0, 16)), (21, (None, 0, 0, 0, 17), (None, 0, 1, 0, 16)), (22, (None, 0, 0, 0, ..., 18), (5, 1, 0, 0, 15)), (24, (80, 1, 0, 0, 18), (64, 1, 0, 0, 15)), (25, (128, 1, 0, 0, 18), (65, 1, 0, 0, 15)), ...]
+   940.00ns INFO     cocotb.regression                  running test_fifo_sincrona.aleatoria (3/4)
+                                                            6000 ciclos con probabilidades de escritura y lectura cambiantes (semilla 5).
+ 60955.00ns WARNING  cocotb.regression                  test_fifo_sincrona.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/05b-fifo-sincrona>vhdl/semilla-3/intento-4/hdl/05b-fifo-sincrona/tb/test_fifo_sincrona.py", line 62, in aleatoria
+                                                            await compara(dut, ent)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado18/traduce/qwen2.5-7b/05b-fifo-sincrona>vhdl/semilla-3/intento-4/hdl/05b-fifo-sincrona/tb/test_fifo_sincrona.py", line 37, in compara
+                                                            assert not errores, f"{len(errores)} ciclos distintos del modelo, el primero {errores[0]}"
+                                                        AssertionError: 3936 ciclos distintos del modelo, el primero (62, (None, 0, 0, 0, 16), (None, 0, 1, 0, 16))
+                                                        assert not [(62, (None, 0, 0, 0, 16), (None, 0, 1, 0, 16)), (63, (None, 0, 0, 0, 16), (None, 0, 1, 0, 16)), (65, (None, 0, 0, 0, ... (None, 0, 1, 0, 16)), (67, (81, 1, 0, 0, 17), (86, 1, 0, 0, 15)), (68, (None, 0, 0, 0, 18), (None, 0, 1, 0, 16)), ...]
+ 60955.00ns INFO     cocotb.regression                  running test_fifo_sincrona.traza (4/4)
+                                                            Traza para el diagrama de tiempos: tres escrituras, lecturas solapadas y vaciado.
+ 61125.00ns INFO     cocotb.regression                  test_fifo_sincrona.traza passed
+ 61125.00ns INFO     cocotb.regression                  ********************************************************************************************
+                                                        ** TEST                                STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ********************************************************************************************
+                                                        ** test_fifo_sincrona.llenar_y_vaciar   FAIL         415.00           0.00     150719.18  **
+                                                        ** test_fifo_sincrona.a_la_vez          FAIL         525.00           0.00     177014.07  **
+                                                        ** test_fifo_sincrona.aleatoria         FAIL       60015.00           0.31     196523.52  **
+                                                        ** test_fifo_sincrona.traza             PASS         170.00           0.00     124780.53  **
+                                                        ********************************************************************************************
+                                                        ** TESTS=4 PASS=1 FAIL=3 SKIP=0                    61125.00           0.31     194824.80  **
+                                                        ********************************************************************************************
+RESULTADO {"simulacion": {"test_fifo_sincrona/icarus": {"pasan": 4, "fallan": 0, "segundos": 0.6}, "test_fifo_sincrona/ghdl": {"pasan": 1, "fallan": 3, "segundos": 0.6}}}
+loading VPI module '/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/libs/libcocotbvpi_ghdl.so'
+VPI module loaded!

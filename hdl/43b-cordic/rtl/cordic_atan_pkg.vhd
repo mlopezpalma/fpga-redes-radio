@@ -1,0 +1,37 @@
+-- Generado por modelo.py: atan(2^-i) en unidades de 2*pi/2^32.
+package cordic_atan_pkg is
+  type enteros_t is array (natural range <>) of integer;
+  constant ATAN32 : enteros_t(0 to 31) := (
+    536870912,
+    316933406,
+    167458907,
+    85004756,
+    42667331,
+    21354465,
+    10679838,
+    5340245,
+    2670163,
+    1335087,
+    667544,
+    333772,
+    166886,
+    83443,
+    41722,
+    20861,
+    10430,
+    5215,
+    2608,
+    1304,
+    652,
+    326,
+    163,
+    81,
+    41,
+    20,
+    10,
+    5,
+    3,
+    1,
+    1,
+    0);
+end package;

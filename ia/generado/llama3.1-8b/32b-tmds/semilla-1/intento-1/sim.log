@@ -1,0 +1,80 @@
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.10.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/simulator.cpython-310-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.10.19 interpreter at /home/manuel/.venvs/fpga/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797689891
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_tmds.caracteres_de_control (1/4)
+    65.00ns WARNING  cocotb.regression                  test_tmds.caracteres_de_control failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/27b-tmds/semilla-1/intento-1/hdl/27b-tmds/tb/test_tmds.py", line 41, in caracteres_de_control
+                                                            await corre(dut, [(0, c, 0x5A) for c in (0, 1, 2, 3, 2, 1, 0) for _ in range(3)])
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/27b-tmds/semilla-1/intento-1/hdl/27b-tmds/tb/test_tmds.py", line 30, in corre
+                                                            q = int(dut.q.value)
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 924, in __int__
+                                                            return self.to_unsigned()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 792, in to_unsigned
+                                                            return self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+    65.00ns INFO     cocotb.regression                  running test_tmds.exhaustiva (2/4)
+                                                            Los 256 bytes desde cada una de las 9 disparidades alcanzables (-8 a 8).
+   100.00ns WARNING  cocotb.regression                  test_tmds.exhaustiva failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/27b-tmds/semilla-1/intento-1/hdl/27b-tmds/tb/test_tmds.py", line 61, in exhaustiva
+                                                            await corre(dut, ent)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/27b-tmds/semilla-1/intento-1/hdl/27b-tmds/tb/test_tmds.py", line 30, in corre
+                                                            q = int(dut.q.value)
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 924, in __int__
+                                                            return self.to_unsigned()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 792, in to_unsigned
+                                                            return self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+   100.00ns INFO     cocotb.regression                  running test_tmds.aleatoria (3/4)
+                                                            20 000 ciclos con semilla 27: ráfagas de datos y de control como en una línea.
+   135.00ns WARNING  cocotb.regression                  test_tmds.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/27b-tmds/semilla-1/intento-1/hdl/27b-tmds/tb/test_tmds.py", line 75, in aleatoria
+                                                            await corre(dut, ent)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/27b-tmds/semilla-1/intento-1/hdl/27b-tmds/tb/test_tmds.py", line 30, in corre
+                                                            q = int(dut.q.value)
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 924, in __int__
+                                                            return self.to_unsigned()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 792, in to_unsigned
+                                                            return self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+   135.00ns INFO     cocotb.regression                  running test_tmds.arranque (4/4)
+                                                            Traza para el diagrama de tiempos: borrado con sincronismo y una rampa.
+   200.00ns WARNING  cocotb.regression                  test_tmds.arranque failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/27b-tmds/semilla-1/intento-1/hdl/27b-tmds/tb/test_tmds.py", line 87, in arranque
+                                                            await corre(dut, ent, traza=t)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/llama3.1-8b/27b-tmds/semilla-1/intento-1/hdl/27b-tmds/tb/test_tmds.py", line 30, in corre
+                                                            q = int(dut.q.value)
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 924, in __int__
+                                                            return self.to_unsigned()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 792, in to_unsigned
+                                                            return self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+   200.00ns INFO     cocotb.regression                  *****************************************************************************************
+                                                        ** TEST                             STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *****************************************************************************************
+                                                        ** test_tmds.caracteres_de_control   FAIL          65.00           0.00      76755.76  **
+                                                        ** test_tmds.exhaustiva              FAIL          35.00           0.03       1059.29  **
+                                                        ** test_tmds.aleatoria               FAIL          35.00           0.09        400.47  **
+                                                        ** test_tmds.arranque                FAIL          65.00           0.00      62187.63  **
+                                                        *****************************************************************************************
+                                                        ** TESTS=4 PASS=0 FAIL=4 SKIP=0                   200.00           0.12       1609.97  **
+                                                        *****************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia/llama3.1-8b/27b-tmds/s1-k1/27b-tmds/icarus-test_tmds/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_tmds/icarus": {"pasan": 0, "fallan": 4, "segundos": 0.3}}}

@@ -1,0 +1,24 @@
+# Verificación formal del árbitro (lo lanza formal/ejecuta.py)
+[tasks]
+bmc
+prove
+cover
+
+[options]
+bmc: mode bmc
+bmc: depth 20
+prove: mode prove
+prove: depth 4
+cover: mode cover
+cover: depth 12
+
+[engines]
+smtbmc z3
+
+[script]
+read -formal arbitro.v arbitro_formal.sv
+prep -top arbitro_formal
+
+[files]
+../rtl/arbitro.v
+arbitro_formal.sv

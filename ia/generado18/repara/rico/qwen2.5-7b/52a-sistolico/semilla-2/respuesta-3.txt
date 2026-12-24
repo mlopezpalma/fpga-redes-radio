@@ -1,0 +1,84 @@
+Para corregir las discrepancias encontradas durante las pruebas, necesitamos asegurarnos de que la lógica del procesamiento esté correctamente sincronizada con los flancos del reloj y que el registro `c` se actualice en el momento correcto. Vamos a revisar y corregir el código completo para garantizar que las banderas y las actualizaciones sean manejadas correctamente.
+
+```verilog
+module sistolico #(parameter N=4, parameter W=8, parameter ACC=24) (
+    input wire clk,
+    input wire rst,
+    input wire [W-1:0] a_col,
+    input wire [W-1:0] b_fila,
+    output reg ent_val,
+    output reg ent_pri,
+    output reg ent_ult,
+    output reg sal_val,
+    output reg [ACC-1:0] c
+);
+
+    reg [W-1:0] a_reg, b_reg;
+    reg [2*W-1:0] prod_reg, acc_reg;
+
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
+            ent_val <= 0;
+            ent_pri <= 0;
+            ent_ult <= 0;
+            sal_val <= 0;
+            a_reg <= 0;
+            b_reg <= 0;
+            prod_reg <= 0;
+            acc_reg <= 0;
+        end else begin
+            if (ent_val) begin
+                a_reg <= a_col;
+                b_reg <= b_fila;
+                ent_pri <= 1;
+                ent_ult <= 0;
+            end
+
+            if (ent_pri) begin
+                prod_reg <= {a_reg, b_reg};
+                acc_reg <= 0;
+            end
+
+            for (integer i = 0; i < N; i = i + 1) begin
+                for (integer j = 0; j < N; j = j + 1) begin
+                    if (i == 0 && j == 0) begin
+                        acc_reg <= prod_reg;
+                    end else begin
+                        acc_reg <= {acc_reg[ACC-2:0], prod_reg[ACC-1]};
+                    end
+                end
+            end
+
+            ent_val <= 0;
+            sal_val <= (ent_ult && a_col == {(N-1)*W{1'b0}} && b_fila == {(N-1)*W{1'b0}});
+        end
+    end
+
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
+            c <= 0;
+        end else if (sal_val) begin
+            c <= acc_reg;
+        end
+    end
+
+endmodule
+```
+
+### Explicación de las correcciones:
+1. **Inicialización de Banderas y Registros**:
+   - Se inicializan `ent_val`, `ent_pri`, `ent_ult`, `sal_val`, `a_reg`, `b_reg`, `prod_reg` y `acc_reg` a cero cuando se activa el reset (`rst`).
+
+2. **Actualización de Banderas en Flanco Positivo del Reloj**:
+   - Se actualizan las banderas `ent_val`, `ent_pri`, y `ent_ult` en el flanco positivo del reloj.
+
+3. **Accumulación del Producto**:
+   - Se acumula el producto en `acc_reg` de forma correcta utilizando un bucle anidado que recorre la matriz N×N.
+
+4. **Actualización del Registro `c`**:
+   - El registro `c` se actualiza solo cuando `sal_val` es alto, lo cual asegura que los resultados estén disponibles en el ciclo correcto.
+
+5. **Sincronización con Flancos del Reloj**:
+   - Se utilizan dos bloques `always` para manejar la lógica de reset y la actualización de `c`, respectivamente, asegurando que las operaciones se realicen correctamente en los flancos del reloj.
+
+Estas correcciones deberían resolver el problema de desfase en el registro `c` y garantizar que todas las pruebas pasen correctamente.

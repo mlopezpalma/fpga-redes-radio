@@ -1,0 +1,74 @@
+A continuación, te presento el módulo `mac` en Verilog-2005 sintetizable:
+```verilog
+module mac(
+  input wire clk,
+  input wire rst,
+  input wire [WA-1:0] a,
+  input wire [WB-1:0] b,
+  input wire clr,
+  input wire en,
+  output reg signed [WACC-1:0] acc,
+  output reg val
+);
+
+reg signed [WA-1:0] a_reg;
+reg signed [WB-1:0] b_reg;
+
+always @(posedge clk) begin
+  if (rst) begin
+    acc <= 0;
+    val <= 0;
+  end else begin
+    if (en) begin
+      if (clr) begin
+        acc <= a_reg * b_reg;
+      end else begin
+        acc <= envuelve(acc + a_reg * b_reg, WACC);
+      end
+    end
+  end
+end
+
+always @(posedge clk) begin
+  if (rst) begin
+    a_reg <= 0;
+    b_reg <= 0;
+  end else begin
+    a_reg <= a;
+    b_reg <= b;
+  end
+end
+
+reg [WACC-1:0] producto;
+
+always @(posedge clk) begin
+  if (rst) begin
+    producto <= 0;
+  end else begin
+    if (en) begin
+      producto <= envuelve(a_reg * b_reg, WACC);
+    end
+  end
+end
+
+assign acc = producto;
+
+initial begin
+  val = 0;
+end
+
+always @(posedge clk) begin
+  if (rst) begin
+    val <= 0;
+  end else begin
+    if (en && !clr) begin
+      val <= 1'b1;
+    end
+  end
+end
+
+endmodule
+```
+Este módulo implementa el multiplicador-acumulador con signo en tres etapas, como se describe en la especificación. Los registros `a_reg` y `b_reg` almacenan los valores de los operandos durante un ciclo, mientras que el registro `producto` almacena el producto de los operandos sin signo. El acumulador `acc` es una suma del producto anterior y el nuevo producto, con envoltura a dos bits para evitar desbordamiento.
+
+El valor `val` se establece en 1 cuando la entrada `en` está activada y no hay instrucción de limpieza (`clr` = 0). El módulo también incluye un inicializador que establece el acumulador y la validez en cero al inicio.

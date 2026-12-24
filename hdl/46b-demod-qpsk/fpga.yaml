@@ -1,0 +1,9 @@
+# Demodulador QPSK con el FIR de 26a como filtro adaptado, instanciado desde su carpeta.
+# Los parámetros del FIR se fijan en el propio top (el banco no admite parametros: con submódulos).
+top: demod_qpsk
+reloj: clk
+verilog: [../26a-fir/rtl/fir_ts.v, rtl/demod_qpsk.v]
+pruebas: [tb/test_demod_qpsk.py]
+frecuencia_mhz: 100
+vivado_mhz: 400
+familias: [ecp5, gowin, xilinx, intel, efinix, gatemate, nexus]   # 26 productos de 16 × 18: no caben en la iCE40 UP5K

@@ -1,0 +1,110 @@
+{
+ "id": "08b-producto-q>verilog",
+ "capitulo": 18,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 4.4,
+   "tokens": 247,
+   "tokens_prompt": 627,
+   "lineas": 29,
+   "objetivo": "producto_q",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:11: syntax error\ngenerado.v:11: error: Syntax error in typedef clause.\ngenerado.v:12: syntax error\ngenerado.v:12: error: Syntax error in typedef clause.\ngenerado.v:24: syntax error\ngenerado.v:24: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 6.3,
+   "tokens": 383,
+   "tokens_prompt": 992,
+   "lineas": 27,
+   "objetivo": "producto_q",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:23: syntax error\ngenerado.v:23: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 5.1,
+   "tokens": 307,
+   "tokens_prompt": 1443,
+   "lineas": 27,
+   "objetivo": "producto_q",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_producto_q/icarus": {
+     "pasan": 0,
+     "fallan": 3,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 2,
+    "senales": [
+     "y"
+    ],
+    "tipo": "reset",
+    "prueba": "test_producto_q"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_producto_q.esquinas failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_producto_q.py\", line 54, in esquinas\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_producto_q.aleatoria (2/3)\nWARNING  cocotb.regression                  test_producto_q.aleatoria failed\n                                                          File \"test_producto_q.py\", line 67, in aleatoria\nINFO     cocotb.regression                  running test_producto_q.arranque (3/3)\n                                                            Traza para el diagrama de tiempos: reset y latencia de 2 ciclos; cada par se mantiene dos ciclos.\nWARNING  cocotb.regression                  test_producto_q.arranque failed\n                                                          File \"test_producto_q.py\", line 77, in arranque\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_producto_q.esquinas       FAIL          30.00           0.00      59976.61  **\n                                                        ** test_producto_q.aleatoria      FAIL          40.00           0.00      10307.16  **\n                                                        ** test_producto_q.arranque       FAIL          40.00           0.00      91156.46  **\n                                                        **************************************************************************************",
+   "segundos_banco": 1.5,
+   "tipo_fallo": "reset"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 11.8,
+   "tokens": 688,
+   "tokens_prompt": 2122,
+   "lineas": 70,
+   "objetivo": "producto_q",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_producto_q/icarus": {
+     "pasan": 0,
+     "fallan": 3,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 2,
+    "senales": [
+     "y"
+    ],
+    "tipo": "reset",
+    "prueba": "test_producto_q"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_producto_q.esquinas failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_producto_q.py\", line 54, in esquinas\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_producto_q.aleatoria (2/3)\nWARNING  cocotb.regression                  test_producto_q.aleatoria failed\n                                                          File \"test_producto_q.py\", line 67, in aleatoria\nINFO     cocotb.regression                  running test_producto_q.arranque (3/3)\n                                                            Traza para el diagrama de tiempos: reset y latencia de 2 ciclos; cada par se mantiene dos ciclos.\nWARNING  cocotb.regression                  test_producto_q.arranque failed\n                                                          File \"test_producto_q.py\", line 77, in arranque\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_producto_q.esquinas       FAIL          30.00           0.00      60253.43  **\n                                                        ** test_producto_q.aleatoria      FAIL          40.00           0.00      10315.87  **\n                                                        ** test_producto_q.arranque       FAIL          40.00           0.00      90356.48  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.4,
+   "tipo_fallo": "no sintetizable"
+  }
+ ],
+ "fin": true
+}

@@ -1,0 +1,112 @@
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.10.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/simulator.cpython-310-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.10.19 interpreter at /home/manuel/.venvs/fpga/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797684942
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_sigma_delta.continua (1/4)
+                                                            Siete niveles fijos; además, la densidad de unos debe dar el nivel (física, no solo el modelo).
+    35.00ns WARNING  cocotb.regression                  test_sigma_delta.continua failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/20a-sigma-delta/semilla-1/intento-3/hdl/20a-sigma-delta/tb/test_sigma_delta.py", line 16, in continua
+                                                            y = await compara(dut, [nivel] * 2000, ORDEN, reloj=primero)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/20a-sigma-delta/semilla-1/intento-3/hdl/20a-sigma-delta/tb/comun.py", line 42, in compara
+                                                            y = await envia(dut, x)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/20a-sigma-delta/semilla-1/intento-3/hdl/20a-sigma-delta/tb/comun.py", line 35, in envia
+                                                            y.append(int(dut.y.value))
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic.py", line 255, in __int__
+                                                            raise ValueError(f"Cannot convert {self!r} to int")
+                                                        ValueError: Cannot convert Logic('X') to int
+    35.00ns INFO     cocotb.regression                  running test_sigma_delta.seno (2/4)
+ 41020.00ns WARNING  cocotb.regression                  test_sigma_delta.seno failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/20a-sigma-delta/semilla-1/intento-3/hdl/20a-sigma-delta/tb/test_sigma_delta.py", line 24, in seno
+                                                            await compara(dut, modelo.seno(4096, 0.8, 5), ORDEN)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/20a-sigma-delta/semilla-1/intento-3/hdl/20a-sigma-delta/tb/comun.py", line 45, in compara
+                                                            assert malos == 0, f"{malos} bits distintos del modelo (orden {orden})"
+                                                        AssertionError: 2001 bits distintos del modelo (orden 2)
+                                                        assert 2001 == 0
+ 41020.00ns INFO     cocotb.regression                  running test_sigma_delta.aleatoria (3/4)
+                                                            5000 muestras al azar entre ±0,9 del fondo de escala (semilla 20).
+ 91045.00ns WARNING  cocotb.regression                  test_sigma_delta.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/20a-sigma-delta/semilla-1/intento-3/hdl/20a-sigma-delta/tb/test_sigma_delta.py", line 30, in aleatoria
+                                                            await compara(dut, aleatorias(5000), ORDEN)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/20a-sigma-delta/semilla-1/intento-3/hdl/20a-sigma-delta/tb/comun.py", line 45, in compara
+                                                            assert malos == 0, f"{malos} bits distintos del modelo (orden {orden})"
+                                                        AssertionError: 2428 bits distintos del modelo (orden 2)
+                                                        assert 2428 == 0
+ 91045.00ns INFO     cocotb.regression                  running test_sigma_delta.arranque (4/4)
+                                                            Traza para el diagrama de tiempos: reset, entrada fija de FS/4 y los dos integradores.
+ 91490.00ns WARNING  cocotb.regression                  test_sigma_delta.arranque failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/20a-sigma-delta/semilla-1/intento-3/hdl/20a-sigma-delta/tb/test_sigma_delta.py", line 40, in arranque
+                                                            assert y[:38] == modelo.sigma_delta([FS // 4] * 38, ORDEN=ORDEN)
+                                                        AssertionError: assert [0, 0, 1, 1, 1, 1, ...] == [1, 0, 0, 1, 1, 1, ...]
+                                                         +  where [1, 0, 0, 1, 1, 1, ...] = <function sigma_delta at 0x7eee623c4b80>(([8192] * 38), ORDEN=2)
+                                                         +    where <function sigma_delta at 0x7eee623c4b80> = modelo.sigma_delta
+ 91490.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_sigma_delta.continua      FAIL          35.00           0.00      60215.88  **
+                                                        ** test_sigma_delta.seno          FAIL       40985.00           0.19     213864.65  **
+                                                        ** test_sigma_delta.aleatoria     FAIL       50025.00           0.24     206916.25  **
+                                                        ** test_sigma_delta.arranque      FAIL         445.00           0.00     108344.15  **
+                                                        **************************************************************************************
+                                                        ** TESTS=4 PASS=0 FAIL=4 SKIP=0              91490.00           0.44     207751.76  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia/qwen2.5-7b/20a-sigma-delta/s1-k3/20a-sigma-delta/icarus-test_sigma_delta/puertos.vcd opened for output.
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.10.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/simulator.cpython-310-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.10.19 interpreter at /home/manuel/.venvs/fpga/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797684942
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_sigma_delta_o1.continua_o1 (1/3)
+    35.00ns WARNING  cocotb.regression                  test_sigma_delta_o1.continua_o1 failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/20a-sigma-delta/semilla-1/intento-3/hdl/20a-sigma-delta/tb/test_sigma_delta_o1.py", line 15, in continua_o1
+                                                            y = await compara(dut, [nivel] * 2000, ORDEN, reloj=primero)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/20a-sigma-delta/semilla-1/intento-3/hdl/20a-sigma-delta/tb/comun.py", line 42, in compara
+                                                            y = await envia(dut, x)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/20a-sigma-delta/semilla-1/intento-3/hdl/20a-sigma-delta/tb/comun.py", line 35, in envia
+                                                            y.append(int(dut.y.value))
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic.py", line 255, in __int__
+                                                            raise ValueError(f"Cannot convert {self!r} to int")
+                                                        ValueError: Cannot convert Logic('X') to int
+    35.00ns INFO     cocotb.regression                  running test_sigma_delta_o1.seno_o1 (2/3)
+ 41020.00ns WARNING  cocotb.regression                  test_sigma_delta_o1.seno_o1 failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/20a-sigma-delta/semilla-1/intento-3/hdl/20a-sigma-delta/tb/test_sigma_delta_o1.py", line 23, in seno_o1
+                                                            await compara(dut, modelo.seno(4096, 0.8, 5), ORDEN)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/20a-sigma-delta/semilla-1/intento-3/hdl/20a-sigma-delta/tb/comun.py", line 45, in compara
+                                                            assert malos == 0, f"{malos} bits distintos del modelo (orden {orden})"
+                                                        AssertionError: 2051 bits distintos del modelo (orden 1)
+                                                        assert 2051 == 0
+ 41020.00ns INFO     cocotb.regression                  running test_sigma_delta_o1.aleatoria_o1 (3/3)
+ 91045.00ns WARNING  cocotb.regression                  test_sigma_delta_o1.aleatoria_o1 failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/20a-sigma-delta/semilla-1/intento-3/hdl/20a-sigma-delta/tb/test_sigma_delta_o1.py", line 28, in aleatoria_o1
+                                                            await compara(dut, aleatorias(5000, semilla=21), ORDEN)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/20a-sigma-delta/semilla-1/intento-3/hdl/20a-sigma-delta/tb/comun.py", line 45, in compara
+                                                            assert malos == 0, f"{malos} bits distintos del modelo (orden {orden})"
+                                                        AssertionError: 2485 bits distintos del modelo (orden 1)
+                                                        assert 2485 == 0
+ 91045.00ns INFO     cocotb.regression                  ******************************************************************************************
+                                                        ** TEST                              STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ******************************************************************************************
+                                                        ** test_sigma_delta_o1.continua_o1    FAIL          35.00           0.00      58969.71  **
+                                                        ** test_sigma_delta_o1.seno_o1        FAIL       40985.00           0.18     226063.08  **
+                                                        ** test_sigma_delta_o1.aleatoria_o1   FAIL       50025.00           0.23     217943.19  **
+                                                        ******************************************************************************************
+                                                        ** TESTS=3 PASS=0 FAIL=3 SKIP=0                  91045.00           0.41     220280.67  **
+                                                        ******************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia/qwen2.5-7b/20a-sigma-delta/s1-k3/20a-sigma-delta/icarus-test_sigma_delta_o1/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_sigma_delta/icarus": {"pasan": 0, "fallan": 4, "segundos": 0.8}, "test_sigma_delta_o1/icarus": {"pasan": 0, "fallan": 3, "segundos": 0.7}}}
+/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/20a-sigma-delta/semilla-1/intento-3/hdl/20a-sigma-delta/rtl/sigma_delta_o1.v:8: warning: parameter ORDEN not found in sigma_delta_o1.u.

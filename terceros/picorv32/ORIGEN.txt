@@ -1,0 +1,10 @@
+PicoRV32, núcleo RISC-V RV32IMC de Claire Xenia Wolf (YosysHQ).
+Origen:   https://github.com/YosysHQ/picorv32
+Commit:   ef203c2b0a3fb793280f5114941416c425c5b461 (7 de septiembre de 2026)
+Fichero:  picorv32.v con un solo cambio, en la línea 352: el atributo
+          (* fsm_encoding = "none" *) en el registro mem_wordsize. yosys 0.72 (YoWASP)
+          aborta al extraer esa máquina de estados («Assert cell->hasPort(ID::Y)
+          failed» en consteval.h) en todas las familias; con el atributo la deja como
+          lógica normal. No cambia el comportamiento: el banco de 19b pasa igual.
+Licencia: ISC (ver COPYING). Se redistribuye con su aviso de copyright, como pide la licencia.
+Uso en el libro: hdl/19b-soc-picorv32 (capítulo 19, «Procesadores dentro de la FPGA»).

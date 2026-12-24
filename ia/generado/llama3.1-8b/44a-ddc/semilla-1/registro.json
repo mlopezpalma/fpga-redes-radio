@@ -1,0 +1,77 @@
+{
+ "id": "39a-ddc",
+ "capitulo": 39,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_ddc.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 16.4,
+   "tokens": 830,
+   "tokens_prompt": 2872,
+   "lineas": 146,
+   "objetivo": "ddc",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:40: error: 'mi' has already been declared in this scope.\ngenerado.v:15:      : It was declared here as a variable.\ngenerado.v:40: error: 'mq' has already been declared in this scope.\ngenerado.v:15:      : It was declared here as a variable.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 16.2,
+   "tokens": 857,
+   "tokens_prompt": 3818,
+   "lineas": 145,
+   "objetivo": "ddc",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:61: error: Unknown module type: cic\ngenerado.v:75: error: Unknown module type: fir\n3 error(s) during elaboration.\n*** These modules were missing:\n        cic referenced 1 times.\n        fir referenced 1 times.\n***\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 30.4,
+   "tokens": 1608,
+   "tokens_prompt": 4778,
+   "lineas": 276,
+   "objetivo": "ddc",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "`WM' in `ddc.fir_inst'\ngenerado.v:94: error: Dimensions must be constant.\ngenerado.v:94       : This MSB expression violates the rule: (WM)-('sd1)\ngenerado.v:94: error: Unable to bind parameter `WM' in `ddc.fir_inst'\ngenerado.v:94: error: Dimensions must be constant.\ngenerado.v:94       : This MSB expression violates the rule: (WM)-('sd1)\ngenerado.v:97: error: Unable to bind parameter `NF' in `ddc.fir_inst'\ngenerado.v:97: error: Dimensions must be constant.\ngenerado.v:97       : This MSB expression violates the rule: (NF)-('sd1)\ngenerado.v:18: error: No function named `sin' found in this context (ddc.nco_inst.$ivl_for_loop0).\ngenerado.v:19: error: No function named `cos' found in this context (ddc.nco_inst.$ivl_for_loop0).\ngenerado.v:17: error: Unable to bind wire/reg/memory `WX' in `ddc.nco_inst.$ivl_for_loop0'\ngenerado.v:192: warning: Instantiating module cic with dangling input port 5 (r) floating.\ngenerado.v:192: warning: Instantiating module cic with dangling input port 6 (nc) floating.\ngenerado.v:206: warning: Instantiating module fir with dangling input port 5 (nf) floating.\ngenerado.v:206: warning: Instantiating module fir with dangling input port 6 (coef) floating.\ngenerado.v:176: error: mi_ is not a valid l-value in ddc.\ngenerado.v:171:      : mi_ is declared here as wire.\ngenerado.v:177: error: mq_ is not a valid l-value in ddc.\ngenerado.v:171:      : mq_ is declared here as wire.\ngenerado.v:181: error: mi_ is not a valid l-value in ddc.\ngenerado.v:171:      : mi_ is declared here as wire.\ngenerado.v:182: error: mq_ is not a valid l-value in ddc.\ngenerado.v:171:      : mq_ is declared here as wire.\ngenerado.v:228: warning: Constant bit select [1] is after vector fi[0:0].\ngenerado.v:228:        : Replacing select with a constant 1'bx.\ngenerado.v:229: warning: Constant bit select [2] is after vector fi[0:0].\ngenerado.v:229:        : Replacing select with a constant 1'bx.\ngenerado.v:230: warning: Constant bit select [2] is after vector fq[0:0].\ngenerado.v:230:        : Replacing select with a constant 1'bx.\ngenerado.v:245: error: Unable to bind wire/reg/memory `WA' in `ddc'\ngenerado.v:245: error: Unable to elaborate condition expression.\ngenerado.v:267: warning: Constant bit select [3] is after vector y_i_re[0:0].\ngenerado.v:267:        : Replacing select with a constant 1'bx.\ngenerado.v:268: warning: Constant bit select [3] is after vector y_q_re[0:0].\ngenerado.v:268:        : Replacing select with a constant 1'bx.\n86 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 36.3,
+   "tokens": 1620,
+   "tokens_prompt": 9340,
+   "lineas": 277,
+   "objetivo": "ddc",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:55: syntax error\ngenerado.v:1: Errors in port declarations.\ngenerado.v:98: syntax error\ngenerado.v:1: Errors in port declarations.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

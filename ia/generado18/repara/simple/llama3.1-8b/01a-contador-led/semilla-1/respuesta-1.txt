@@ -1,0 +1,49 @@
+Lo siento, parece que la salida del contador no se estaba registrando correctamente. Aquí te dejo el código corregido:
+```verilog
+module led_respira #(
+  parameter N = 25,
+  parameter W = 8
+) (
+  input clk,
+  input rst,
+  output reg [N-1:0] cuenta,
+  output reg led_parpadeo,
+  output reg led_respira
+);
+
+reg [N-1:0] cuenta_ant;
+wire brillo;
+
+always @(posedge clk)
+begin
+  if (rst)
+    cuenta <= '0;
+  else
+    cuenta <= cuenta + 1;
+end
+
+assign brillo = (cuenta[W-1:W-N+1] == 'b1) ? ~((cuenta[N-2:N-W]) & ((1 << W) - 1)) : (cuenta[N-2:N-W]);
+
+always @(posedge clk)
+begin
+  if (rst)
+    led_parpadeo <= 0;
+  else
+    led_parpadeo <= (cuenta[N-1] == 'b1);
+end
+
+assign led_respira = ((cuenta[W-1:0] < brillo) && (cuenta[W-1:0] < cuenta_ant[W-1:0]));
+
+always @(posedge clk)
+begin
+  if (rst)
+    cuenta_ant <= '0;
+  else
+    cuenta_ant <= cuenta;
+end
+
+endmodule
+```
+La única diferencia con el código anterior es que he cambiado la línea `assign led_respira = ((cuenta[W-1:0] < brillo) && (cuenta[W-1:0] < cuenta))` por `assign led_respira = ((cuenta[W-1:0] < brillo) && (cuenta[W-1:0] < cuenta_ant[W-1:0]))`. Esto es porque la salida de `led_respira` debe comparar el valor actual de la cuenta con el valor anterior, no con el valor actual.
+
+Espero que esto resuelva el problema.

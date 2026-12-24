@@ -1,0 +1,33 @@
+{
+ "intento": 4,
+ "segundos_generacion": 11.2,
+ "tokens": 563,
+ "tokens_prompt": 5080,
+ "lineas": 38,
+ "objetivo": "mac",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_mac/icarus": {
+   "pasan": 0,
+   "fallan": 6,
+   "segundos": 0.3
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 3,
+  "senales": [
+   "acc",
+   "val"
+  ],
+  "tipo": "reset",
+  "prueba": "test_mac"
+ },
+ "errores_sim": "                                                    ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_mac.extremos (2/6)\nWARNING  cocotb.regression                  test_mac.extremos failed\n                                                          File \"test_mac.py\", line 72, in extremos\nINFO     cocotb.regression                  running test_mac.desborda (3/6)\nWARNING  cocotb.regression                  test_mac.desborda failed\n                                                          File \"test_mac.py\", line 82, in desborda\nINFO     cocotb.regression                  running test_mac.aleatoria (4/6)\nWARNING  cocotb.regression                  test_mac.aleatoria failed\n                                                          File \"test_mac.py\", line 90, in aleatoria\nINFO     cocotb.regression                  running test_mac.reset_en_marcha (5/6)\nWARNING  cocotb.regression                  test_mac.reset_en_marcha failed\n                                                          File \"test_mac.py\", line 98, in reset_en_marcha\nINFO     cocotb.regression                  running test_mac.arranque (6/6)\nWARNING  cocotb.regression                  test_mac.arranque failed\n                                                          File \"test_mac.py\", line 113, in arranque\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_mac.producto_escalar      FAIL          50.00           0.00      34166.92  **\n                                                        ** test_mac.extremos              FAIL          60.00           0.00      38238.97  **\n                                                        ** test_mac.desborda              FAIL          60.00           0.00      40236.43  **\n                                                        ** test_mac.aleatoria             FAIL          60.00           0.02       2878.39  **\n                                                        ** test_mac.reset_en_marcha       FAIL          60.00           0.00      58472.01  **\n                                                        ** test_mac.arranque              FAIL          60.00           0.00      43324.49  **\n                                                        **************************************************************************************",
+ "segundos_banco": 0.8,
+ "tipo_fallo": "reset"
+}

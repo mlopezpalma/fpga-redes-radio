@@ -1,0 +1,21 @@
+# 28a-fft: FFT radix-2 SDF en flujo, una muestra por ciclo (capítulo 28).
+# Reutilizable (OFDM, cap. 48; espectrómetro y radio cognitiva, cap. 60). Interfaz:
+#   fft #(N=256 [8..4096, potencia de 2], W=16, ESCALA=-1 [bit s: la etapa s divide
+#        entre 2; -1 = todas], INVERSA=0 [1: IDFT, con ESCALA=-1 exacta: (1/N)·Σ X·W^-nk])
+#   entradas: clk, rst (síncrono, alto), ent_val (habilita TODO el cauce),
+#             ent_re/ent_im con signo, W bits; condición sin saturación: |x| ≤ 2^(W-1)-1
+#   salidas:  sal_val (un ciclo tras cada ent_val, cuando el cauce está lleno),
+#             sal_ini (bin 0), sal_k (índice del bin), sal_re/sal_im = X[k]/N (escalada)
+#   tramas: grupos de N muestras válidas desde el reset; orden natural a la salida;
+#   latencia: 2N + 3·log2(N) + 1 muestras válidas (modelo.latencia); para vaciar, meter ceros.
+#   Copiar rtl/fft.v (o fft.vhd) y los rtl/w*.hex que hagan falta (M = 8 … N) al proyecto.
+#   Envoltorios: fft64 (N=64) e ifft64 (N=64, inversa). Especificación: modelo.py (fft, latencia).
+top: fft
+reloj: clk
+verilog: [rtl/fft.v, rtl/fft64.v, rtl/ifft64.v]
+vhdl: [rtl/fft.vhd, rtl/fft64.vhd, rtl/ifft64.vhd]
+pruebas: [tb/test_fft.py, tb/test_fft64.py, tb/test_ifft64.py]
+top_prueba: {test_fft64: fft64, test_ifft64: ifft64}
+frecuencia_mhz: 100
+vivado_mhz: 250
+familias: [ecp5, gowin, xilinx, intel, efinix, gatemate, nexus]   # no cabe en la iCE40 UP5K: 24 productos de 16 × 18 y 8 DSP de 16 × 16

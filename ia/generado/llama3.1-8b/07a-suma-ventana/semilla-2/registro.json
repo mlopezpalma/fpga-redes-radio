@@ -1,0 +1,77 @@
+{
+ "id": "07a-suma-ventana",
+ "capitulo": 7,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_suma_ventana.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 14.3,
+   "tokens": 756,
+   "tokens_prompt": 1830,
+   "lineas": 65,
+   "objetivo": "suma_ventana",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.sv:54: syntax error\ngenerado.sv:54: error: invalid module item.\ngenerado.sv:54: syntax error\ngenerado.sv:54: error: Invalid module instantiation\ngenerado.sv:54: error: Invalid module instantiation\ngenerado.sv:61: error: invalid module item.\ngenerado.sv:62: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 12.5,
+   "tokens": 682,
+   "tokens_prompt": 2718,
+   "lineas": 62,
+   "objetivo": "suma_ventana",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.sv:11: error: Unable to bind wire/reg/memory `N' in `suma_ventana'\ngenerado.sv:11: error: Dimensions must be constant.\ngenerado.sv:11       : This MSB expression violates the rule: $clog2(N)\ngenerado.sv:12: error: Unable to bind parameter `W' in `suma_ventana'\ngenerado.sv:12: error: Unable to bind wire/reg/memory `N' in `suma_ventana'\ngenerado.sv:12: error: Dimensions must be constant.\ngenerado.sv:12       : This MSB expression violates the rule: ((W)+($clog2(N)))-('sd1)\ngenerado.sv:5: error: Unable to bind parameter `W' in `suma_ventana'\ngenerado.sv:5: error: Dimensions must be constant.\ngenerado.sv:5       : This MSB expression violates the rule: (W)-('sd1)\ngenerado.sv:6: error: Unable to bind parameter `W' in `suma_ventana'\ngenerado.sv:6: error: Unable to bind wire/reg/memory `N' in `suma_ventana'\ngenerado.sv:6: error: Dimensions must be constant.\ngenerado.sv:6       : This MSB expression violates the rule: ((W)+($clog2(N)))-('sd1)\ngenerado.sv:24: error: Unable to bind wire/reg/memory `ARQ' in `suma_ventana'\ngenerado.sv:24: error: Unable to elaborate condition expression.\n12 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 13.8,
+   "tokens": 730,
+   "tokens_prompt": 3800,
+   "lineas": 66,
+   "objetivo": "suma_ventana",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.sv:31: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.sv:31: error: Part select expressions must be constant.\ngenerado.sv:31:      : This lsb expression violates the rule: ($clog2(N))+(i)\ngenerado.sv:31: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.sv:31: error: Part select expressions must be constant.\ngenerado.sv:31:      : This lsb expression violates the rule: i\ngenerado.sv:31: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.sv:31: error: Part select expressions must be constant.\ngenerado.sv:31:      : This lsb expression violates the rule: ($clog2(N))+(i)\ngenerado.sv:31: warning: Part select [14:0] is selecting before the vector suma[14:3].\ngenerado.sv:31:        : Replacing the out of bound bits with 'bx.\ngenerado.sv:31: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.sv:31: error: Part select expressions must be constant.\ngenerado.sv:31:      : This lsb expression violates the rule: i\ngenerado.sv:33: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.sv:33: error: Part select expressions must be constant.\ngenerado.sv:33:      : This lsb expression violates the rule: (($clog2(N))+(i))+('sd1)\ngenerado.sv:33: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.sv:33: error: Part select expressions must be constant.\ngenerado.sv:33:      : This lsb expression violates the rule: (i)+('sd1)\ngenerado.sv:33: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.sv:33: error: Part select expressions must be constant.\ngenerado.sv:33:      : This lsb expression violates the rule: (($clog2(N))+(i))+('sd1)\ngenerado.sv:33: warning: Part select [14:0] is selecting before the vector suma[14:3].\ngenerado.sv:33:        : Replacing the out of bound bits with 'bx.\ngenerado.sv:33: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.sv:33: error: Part select expressions must be constant.\ngenerado.sv:33:      : This lsb expression violates the rule: (i)+('sd1)\n16 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 14.4,
+   "tokens": 727,
+   "tokens_prompt": 5220,
+   "lineas": 69,
+   "objetivo": "suma_ventana",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.sv:32: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.sv:32: error: Part select expressions must be constant.\ngenerado.sv:32:      : This lsb expression violates the rule: ($clog2(N))+(i)\ngenerado.sv:32: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.sv:32: error: Part select expressions must be constant.\ngenerado.sv:32:      : This lsb expression violates the rule: i\ngenerado.sv:32: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.sv:32: error: Part select expressions must be constant.\ngenerado.sv:32:      : This lsb expression violates the rule: ($clog2(N))+(i)\ngenerado.sv:32: warning: Part select [14:0] is selecting before the vector suma[14:3].\ngenerado.sv:32:        : Replacing the out of bound bits with 'bx.\ngenerado.sv:32: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.sv:32: error: Part select expressions must be constant.\ngenerado.sv:32:      : This lsb expression violates the rule: i\ngenerado.sv:34: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.sv:34: error: Part select expressions must be constant.\ngenerado.sv:34:      : This lsb expression violates the rule: (($clog2(N))+(i))+('sd1)\ngenerado.sv:34: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.sv:34: error: Part select expressions must be constant.\ngenerado.sv:34:      : This lsb expression violates the rule: (i)+('sd1)\ngenerado.sv:34: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.sv:34: error: Part select expressions must be constant.\ngenerado.sv:34:      : This lsb expression violates the rule: (($clog2(N))+(i))+('sd1)\ngenerado.sv:34: warning: Part select [14:0] is selecting before the vector suma[14:3].\ngenerado.sv:34:        : Replacing the out of bound bits with 'bx.\ngenerado.sv:34: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.sv:34: error: Part select expressions must be constant.\ngenerado.sv:34:      : This lsb expression violates the rule: (i)+('sd1)\n16 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

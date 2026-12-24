@@ -1,0 +1,26 @@
+El problema parece estar en la lógica de actualización del acumulador `acc`. Según los errores, parece que el valor de `acc` no está siendo actualizado correctamente en cada ciclo. Vamos a revisar y corregir la lógica.
+
+```verilog
+module mac #(parameter WA=16, WB=16, WACC=40) (input clk, input rst, input en, input clr, input [WA-1:0] a, input [WB-1:0] b, output reg signed [WACC-1:0] acc, output reg val);
+    reg signed [2*WA-1:0] prod;
+
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
+            acc <= 0;
+            val <= 0;
+            prod <= 0;
+        end else begin
+            if (en) begin
+                prod <= a * b;
+                if (!clr)
+                    acc <= {acc[WACC-1:0], acc[2*WA-1:WACC]};
+                else
+                    acc <= prod;
+                val <= en & !clr;
+            end
+        end
+    end
+endmodule
+```
+
+En esta corrección, se asegura que el valor de `acc` se actualice correctamente y se envuelva en complemento a dos al final del registro. Esto debería resolver los problemas detectados por el modelo de referencia.

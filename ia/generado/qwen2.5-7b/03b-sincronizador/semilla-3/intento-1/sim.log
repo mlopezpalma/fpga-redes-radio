@@ -1,0 +1,105 @@
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.10.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/simulator.cpython-310-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.10.19 interpreter at /home/manuel/.venvs/fpga/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1797700926
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_sincronizador.nivel (1/7)
+                                                            Un nivel que cambia cada 1 a 6 ciclos de A llega igual a B, con 2 o 3 flancos de B de retraso.
+     0.00ns WARNING  gpi                                VPI: Not able to map type vpiNamedBegin(33) to object.
+     0.00ns WARNING  gpi                                Unable to create $ivl_for_loop0 via any registered implementation
+     0.00ns WARNING  gpi                                VPI: Not able to map type vpiNamedBegin(33) to object.
+     0.00ns WARNING  gpi                                Unable to create $ivl_for_loop1 via any registered implementation
+     0.00ns WARNING  cocotb.regression                  test_sincronizador.nivel failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/03b-sincronizador/semilla-3/intento-1/hdl/03b-sincronizador/tb/test_sincronizador.py", line 102, in nivel
+                                                            await ejecuta(dut, con_reset(filas))
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/03b-sincronizador/semilla-3/intento-1/hdl/03b-sincronizador/tb/test_sincronizador.py", line 69, in ejecuta
+                                                            dut.rst.value, dut.nivel_a.value, dut.pulso_a.value = rst, nivel, pulso
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: sincronizador contains no child object named pulso_a
+     0.00ns INFO     cocotb.regression                  running test_sincronizador.pulsos (2/7)
+                                                            Pulsos separados 3 ciclos de A o más: ninguno se pierde.
+     0.00ns WARNING  cocotb.regression                  test_sincronizador.pulsos failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/03b-sincronizador/semilla-3/intento-1/hdl/03b-sincronizador/tb/test_sincronizador.py", line 112, in pulsos
+                                                            _, ref_b = await ejecuta(dut, con_reset(filas))
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/03b-sincronizador/semilla-3/intento-1/hdl/03b-sincronizador/tb/test_sincronizador.py", line 69, in ejecuta
+                                                            dut.rst.value, dut.nivel_a.value, dut.pulso_a.value = rst, nivel, pulso
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: sincronizador contains no child object named pulso_a
+     0.00ns INFO     cocotb.regression                  running test_sincronizador.pulsos_cercanos (3/7)
+                                                            Pulsos en ciclos seguidos de A: el modelo y el diseño pierden los mismos.
+     0.00ns WARNING  cocotb.regression                  test_sincronizador.pulsos_cercanos failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/03b-sincronizador/semilla-3/intento-1/hdl/03b-sincronizador/tb/test_sincronizador.py", line 121, in pulsos_cercanos
+                                                            _, ref_b = await ejecuta(dut, con_reset(filas))
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/03b-sincronizador/semilla-3/intento-1/hdl/03b-sincronizador/tb/test_sincronizador.py", line 69, in ejecuta
+                                                            dut.rst.value, dut.nivel_a.value, dut.pulso_a.value = rst, nivel, pulso
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: sincronizador contains no child object named pulso_a
+     0.00ns INFO     cocotb.regression                  running test_sincronizador.datos (4/7)
+                                                            Envía 8 bits al azar en cada ciclo; el diseño acepta uno cuando no está ocupado.
+     0.00ns WARNING  cocotb.regression                  test_sincronizador.datos failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/03b-sincronizador/semilla-3/intento-1/hdl/03b-sincronizador/tb/test_sincronizador.py", line 130, in datos
+                                                            await ejecuta(dut, con_reset(filas))
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/03b-sincronizador/semilla-3/intento-1/hdl/03b-sincronizador/tb/test_sincronizador.py", line 69, in ejecuta
+                                                            dut.rst.value, dut.nivel_a.value, dut.pulso_a.value = rst, nivel, pulso
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: sincronizador contains no child object named pulso_a
+     0.00ns INFO     cocotb.regression                  running test_sincronizador.aleatoria (5/7)
+                                                            Todas las entradas al azar (semilla 3), con clk_b de 7,3 ns, más rápido que clk.
+     0.00ns WARNING  cocotb.regression                  test_sincronizador.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/03b-sincronizador/semilla-3/intento-1/hdl/03b-sincronizador/tb/test_sincronizador.py", line 139, in aleatoria
+                                                            await ejecuta(dut, con_reset(filas))
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/03b-sincronizador/semilla-3/intento-1/hdl/03b-sincronizador/tb/test_sincronizador.py", line 69, in ejecuta
+                                                            dut.rst.value, dut.nivel_a.value, dut.pulso_a.value = rst, nivel, pulso
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: sincronizador contains no child object named pulso_a
+     0.00ns INFO     cocotb.regression                  running test_sincronizador.aleatoria_lento (6/7)
+                                                            Lo mismo con clk_b de 23,3 ns, más lento que clk: los pulsos deben ir separados 3 ciclos de B.
+     0.01ns WARNING  cocotb.regression                  test_sincronizador.aleatoria_lento failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/03b-sincronizador/semilla-3/intento-1/hdl/03b-sincronizador/tb/test_sincronizador.py", line 150, in aleatoria_lento
+                                                            _, ref_b = await ejecuta(dut, con_reset(filas), tb=23_300)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/03b-sincronizador/semilla-3/intento-1/hdl/03b-sincronizador/tb/test_sincronizador.py", line 69, in ejecuta
+                                                            dut.rst.value, dut.nivel_a.value, dut.pulso_a.value = rst, nivel, pulso
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: sincronizador contains no child object named pulso_a
+     0.01ns INFO     cocotb.regression                  running test_sincronizador.traza (7/7)
+                                                            Traza para el diagrama de tiempos: un nivel, un pulso y un dato.
+     0.01ns WARNING  cocotb.regression                  test_sincronizador.traza failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/03b-sincronizador/semilla-3/intento-1/hdl/03b-sincronizador/tb/test_sincronizador.py", line 159, in traza
+                                                            await ejecuta(dut, con_reset(filas), traza="03b-sincronizador")
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/03b-sincronizador/semilla-3/intento-1/hdl/03b-sincronizador/tb/test_sincronizador.py", line 69, in ejecuta
+                                                            dut.rst.value, dut.nivel_a.value, dut.pulso_a.value = rst, nivel, pulso
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: sincronizador contains no child object named pulso_a
+     0.01ns INFO     cocotb.regression                  ********************************************************************************************
+                                                        ** TEST                                STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ********************************************************************************************
+                                                        ** test_sincronizador.nivel             FAIL           0.00           0.00          0.00  **
+                                                        ** test_sincronizador.pulsos            FAIL           0.00           0.00          0.00  **
+                                                        ** test_sincronizador.pulsos_cercanos   FAIL           0.00           0.00          0.00  **
+                                                        ** test_sincronizador.datos             FAIL           0.00           0.00          0.00  **
+                                                        ** test_sincronizador.aleatoria         FAIL           0.00           0.01          0.00  **
+                                                        ** test_sincronizador.aleatoria_lento   FAIL           0.00           0.00          0.00  **
+                                                        ** test_sincronizador.traza             FAIL           0.00           0.00          0.00  **
+                                                        ********************************************************************************************
+                                                        ** TESTS=7 PASS=0 FAIL=7 SKIP=0                        0.01           0.04          0.17  **
+                                                        ********************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia/qwen2.5-7b/03b-sincronizador/s3-k1/03b-sincronizador/icarus-test_sincronizador/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_sincronizador/icarus": {"pasan": 0, "fallan": 7, "segundos": 0.4}}}

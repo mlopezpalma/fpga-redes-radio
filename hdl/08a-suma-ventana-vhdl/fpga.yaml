@@ -1,0 +1,9 @@
+top: suma_ventana
+reloj: clk
+# el diseño Verilog es el de 07a; aquí está su versión VHDL-2008
+verilog: [../07a-suma-ventana/rtl/suma_ventana.sv, tb/variantes.sv]
+vhdl: [rtl/suma_ventana_pkg.vhd, rtl/suma_ventana.vhd, tb/variantes.vhd]
+pruebas: [tb/test_misma.py, tb/test_arranque.py, tb/test_cadena.py, tb/test_arbol.py]
+top_prueba: {test_cadena: suma_ventana_cadena, test_arbol: suma_ventana_arbol}
+frecuencia_mhz: 100
+vivado_mhz: 400

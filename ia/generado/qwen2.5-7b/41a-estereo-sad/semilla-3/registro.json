@@ -1,0 +1,77 @@
+{
+ "id": "36a-estereo-sad",
+ "capitulo": 36,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_estereo.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 25.0,
+   "tokens": 1244,
+   "tokens_prompt": 3946,
+   "lineas": 112,
+   "objetivo": "estereo_sad",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:64: sorry: break statements not supported.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 25.0,
+   "tokens": 1294,
+   "tokens_prompt": 5250,
+   "lineas": 112,
+   "objetivo": "estereo_sad",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:64: sorry: break statements not supported.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 26.8,
+   "tokens": 1342,
+   "tokens_prompt": 6604,
+   "lineas": 113,
+   "objetivo": "estereo_sad",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:59: syntax error\ngenerado.v:60: Syntax in assignment statement l-value.\ngenerado.v:60: syntax error\ngenerado.v:60: error: malformed statement\ngenerado.v:60: syntax error\ngenerado.v:61: Syntax in assignment statement l-value.\ngenerado.v:61: syntax error\ngenerado.v:61: error: malformed statement\ngenerado.v:61: syntax error\ngenerado.v:63: Syntax in assignment statement l-value.\ngenerado.v:68: syntax error\ngenerado.v:70: error: invalid module item.\ngenerado.v:71: syntax error\ngenerado.v:71: error: Invalid module instantiation\ngenerado.v:73: error: invalid module item.\ngenerado.v:74: syntax error\ngenerado.v:74: error: Invalid module instantiation\ngenerado.v:75: error: Invalid module instantiation\ngenerado.v:88: error: invalid module item.\ngenerado.v:89: error: 'W' has already been declared in this scope.\ngenerado.v:13:      : It was declared here as a parameter.\ngenerado.v:90: error: 'pixel_izq' has already been declared in this scope.\ngenerado.v:16:      : It was declared here as a net.\ngenerado.v:90: error: 'pixel_der' has already been declared in this scope.\ngenerado.v:16:      : It was declared here as a net.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 28.4,
+   "tokens": 1346,
+   "tokens_prompt": 8331,
+   "lineas": 112,
+   "objetivo": "estereo_sad",
+   "compila": false,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/36a-estereo-sad/semilla-3/intento-4/hdl/36a-estereo-sad/rtl/generado.v:21: warning: Port 5 (izq_e) of sobel expects 1 bits, got 24.\n/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/36a-estereo-sad/semilla-3/intento-4/hdl/36a-estereo-sad/rtl/generado.v:21: warning: Port 6 (der_e) of sobel expects 1 bits, got 24.\n/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/36a-estereo-sad/semilla-3/intento-4/hdl/36a-estereo-sad/rtl/generado.v:21: warning: Port 7 (costes) of sobel expects 1 bits, got 19200.",
+   "pasa": false,
+   "errores_sim": "generado.v:21:        : Pruning 23 high bits of the expression.\ngenerado.v:21: warning: Port 6 (der_e) of sobel expects 1 bits, got 24.\ngenerado.v:21:        : Pruning 23 high bits of the expression.\ngenerado.v:21: warning: Port 7 (costes) of sobel expects 1 bits, got 19200.\ngenerado.v:21:        : Padding 19199 high bits of the expression.\ngenerado.v:39: error: sof_s is not a valid l-value in estereo_sad.\ngenerado.v:11:      : sof_s is declared here as wire.\ngenerado.v:47: error: A reference to a wire or reg (`d') is not allowed in a constant expression.\ngenerado.v:47: error: Part select expressions must be constant.\ngenerado.v:47:      : This lsb expression violates the rule: ((d)*(ANCHO))*(BPP)\ngenerado.v:47: error: A reference to a wire or reg (`d') is not allowed in a constant expression.\ngenerado.v:47: error: Part select expressions must be constant.\ngenerado.v:47:      : This msb expression violates the rule: ((((d)*(ANCHO))*(BPP))+(W))-('sd1)\ngenerado.v:47: error: A reference to a wire or reg (`d') is not allowed in a constant expression.\ngenerado.v:47: error: Part select expressions must be constant.\ngenerado.v:47:      : This lsb expression violates the rule: ((d)*(ANCHO))*(BPP)\ngenerado.v:47: error: A reference to a wire or reg (`d') is not allowed in a constant expression.\ngenerado.v:47: error: Part select expressions must be constant.\ngenerado.v:47:      : This msb expression violates the rule: ((((d)*(ANCHO))*(BPP))+(W))-('sd1)\ngenerado.v:48: error: A reference to a wire or reg (`d') is not allowed in a constant expression.\ngenerado.v:48: error: Part select expressions must be constant.\ngenerado.v:48:      : This lsb expression violates the rule: ((d)*(ANCHO))*(BPP)\ngenerado.v:48: error: A reference to a wire or reg (`d') is not allowed in a constant expression.\ngenerado.v:48: error: Part select expressions must be constant.\ngenerado.v:48:      : This msb expression violates the rule: ((((d)*(ANCHO))*(BPP))+(W))-('sd1)\ngenerado.v:48: error: A reference to a wire or reg (`d') is not allowed in a constant expression.\ngenerado.v:48: error: Part select expressions must be constant.\ngenerado.v:48:      : This lsb expression violates the rule: ((d)*(ANCHO))*(BPP)\ngenerado.v:48: error: A reference to a wire or reg (`d') is not allowed in a constant expression.\ngenerado.v:48: error: Part select expressions must be constant.\ngenerado.v:48:      : This msb expression violates the rule: ((((d)*(ANCHO))*(BPP))+(W))-('sd1)\n37 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

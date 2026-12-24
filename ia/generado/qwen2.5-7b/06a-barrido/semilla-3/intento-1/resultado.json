@@ -1,0 +1,32 @@
+{
+ "intento": 1,
+ "segundos_generacion": 8.8,
+ "tokens": 443,
+ "tokens_prompt": 2130,
+ "lineas": 61,
+ "objetivo": "barrido",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_barrido/icarus": {
+   "pasan": 0,
+   "fallan": 4,
+   "segundos": 0.3
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 0,
+  "senales": [
+   "led"
+  ],
+  "tipo": "reset",
+  "prueba": "test_barrido"
+ },
+ "errores_sim": "                                            File \"test_barrido.py\", line 33, in ciclos\n                                                            errores += (dut.led.value.to_unsigned() != led) + (int(dut.pausa.value) != pausa)\n                                                          File \"_logic_array.py\", line 792, in to_unsigned\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_barrido.rebote_corto_no_cuenta (2/4)\nWARNING  cocotb.regression                  test_barrido.rebote_corto_no_cuenta failed\n                                                          File \"test_barrido.py\", line 59, in rebote_corto_no_cuenta\nINFO     cocotb.regression                  running test_barrido.aleatoria (3/4)\nWARNING  cocotb.regression                  test_barrido.aleatoria failed\n                                                          File \"test_barrido.py\", line 75, in aleatoria\nINFO     cocotb.regression                  running test_barrido.traza_pulsacion (4/4)\nWARNING  cocotb.regression                  test_barrido.traza_pulsacion failed\n                                                          File \"traza.py\", line 39, in captura\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: barrido contains no child object named paso\nINFO     cocotb.regression                  *********************************************************************************************\n                                                        ** test_barrido.barrido_libre            FAIL          10.00           0.00      12861.90  **\n                                                        ** test_barrido.rebote_corto_no_cuenta   FAIL          20.00           0.00      53241.34  **\n                                                        ** test_barrido.aleatoria                FAIL          20.00           0.00      54773.37  **\n                                                        ** test_barrido.traza_pulsacion          FAIL          10.00           0.00      22674.30  **\n                                                        *********************************************************************************************",
+ "segundos_banco": 0.8,
+ "tipo_fallo": "reset"
+}

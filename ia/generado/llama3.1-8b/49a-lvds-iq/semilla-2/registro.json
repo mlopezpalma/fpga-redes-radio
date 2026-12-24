@@ -1,0 +1,77 @@
+{
+ "id": "44a-lvds-iq",
+ "capitulo": 44,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_lvds_iq.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 22.7,
+   "tokens": 1106,
+   "tokens_prompt": 4043,
+   "lineas": 154,
+   "objetivo": "lvds_iq",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:151: syntax error\ngenerado.v:151: error: syntax error in continuous assignment\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 21.6,
+   "tokens": 1108,
+   "tokens_prompt": 5215,
+   "lineas": 157,
+   "objetivo": "lvds_iq",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:48: error: Could not find variable ``d_r_d_f'' in ``lvds_iq''\ngenerado.v:49: error: Could not find variable ``fr_r_fr_f'' in ``lvds_iq''\ngenerado.v:52: error: Unable to bind wire/reg/memory `d_r_d_f['sd5:'sd0]' in `lvds_iq'\ngenerado.v:60: error: Unable to bind wire/reg/memory `d_r_d_f['sd5:'sd0]' in `lvds_iq'\ngenerado.v:62: error: Unable to bind wire/reg/memory `fr_r_fr_f['sd3]' in `lvds_iq'\ngenerado.v:63: error: Unable to bind wire/reg/memory `fr_r_fr_f['sd2]' in `lvds_iq'\ngenerado.v:76: error: No function named `s12' found in this context (lvds_iq).\ngenerado.v:77: error: No function named `s12' found in this context (lvds_iq).\ngenerado.v:111: error: err is not a valid l-value in lvds_iq.\ngenerado.v:14:      : err is declared here as wire.\ngenerado.v:116: error: err is not a valid l-value in lvds_iq.\ngenerado.v:14:      : err is declared here as wire.\ngenerado.v:141: error: err is not a valid l-value in lvds_iq.\ngenerado.v:14:      : err is declared here as wire.\n11 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 26.9,
+   "tokens": 1345,
+   "tokens_prompt": 6711,
+   "lineas": 163,
+   "objetivo": "lvds_iq",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:160: syntax error\ngenerado.v:160: error: syntax error in continuous assignment\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 23.2,
+   "tokens": 1140,
+   "tokens_prompt": 8125,
+   "lineas": 160,
+   "objetivo": "lvds_iq",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:157: syntax error\ngenerado.v:157: error: syntax error in continuous assignment\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}

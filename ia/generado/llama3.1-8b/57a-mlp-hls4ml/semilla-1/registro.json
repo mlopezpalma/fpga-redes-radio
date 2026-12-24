@@ -1,0 +1,77 @@
+{
+ "id": "51a-mlp-hls4ml",
+ "capitulo": 51,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py",
+  "tb/test_mlp.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 8.3,
+   "tokens": 370,
+   "tokens_prompt": 3079,
+   "lineas": 26,
+   "objetivo": "mlp_hls4ml",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:1: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 22.9,
+   "tokens": 1248,
+   "tokens_prompt": 3508,
+   "lineas": 128,
+   "objetivo": "mlp_hls4ml",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:3: Include file ap_common.vh not found\nerror: Unable to find the root module \"mlp_hls4ml\" in the Verilog source.\n     : Perhaps ``-s mlp_hls4ml'' is incorrect?\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 24.8,
+   "tokens": 1279,
+   "tokens_prompt": 4858,
+   "lineas": 146,
+   "objetivo": "mlp_hls4ml",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:10: syntax error\ngenerado.v:10: error: Syntax error in typedef clause.\ngenerado.v:11: syntax error\ngenerado.v:11: error: Syntax error in typedef clause.\ngenerado.v:12: syntax error\ngenerado.v:12: error: Syntax error in typedef clause.\ngenerado.v:13: syntax error\ngenerado.v:13: error: Syntax error in typedef clause.\ngenerado.v:14: syntax error\ngenerado.v:14: error: Syntax error in typedef clause.\nivl: parse.y:4294: int VLparse(): Assertion `rng->empty()' failed.\n",
+   "segundos_banco": 1.1,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 22.4,
+   "tokens": 1149,
+   "tokens_prompt": 6319,
+   "lineas": 130,
+   "objetivo": "mlp_hls4ml",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:10: syntax error\ngenerado.v:10: error: Syntax error in typedef clause.\ngenerado.v:11: syntax error\ngenerado.v:11: error: Syntax error in typedef clause.\ngenerado.v:12: syntax error\ngenerado.v:12: error: Syntax error in typedef clause.\ngenerado.v:13: syntax error\ngenerado.v:13: error: Syntax error in typedef clause.\ngenerado.v:14: syntax error\ngenerado.v:14: error: Syntax error in typedef clause.\nivl: parse.y:4294: int VLparse(): Assertion `rng->empty()' failed.\n",
+   "segundos_banco": 1.1,
+   "tipo_fallo": "sintaxis"
+  }
+ ],
+ "fin": true
+}
