@@ -1,0 +1,44 @@
+fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/58-e10-requant-segmentada/semilla-1/intento-4/hdl/58-e10-requant-segmentada/tb/test_mac_seg.py", line 74, in latencia
+                                                            if dut.val_sal.value == 1:
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: mac_seg contains no child object named val_sal
+    50.00ns INFO     cocotb.regression                  running test_mac_seg.extremos (2/4)
+                                                            1024 productos a fondo de escala: grupos de 7 llenos y acumuladores al límite.
+    90.00ns WARNING  cocotb.regression                  test_mac_seg.extremos failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/58-e10-requant-segmentada/semilla-1/intento-4/hdl/58-e10-requant-segmentada/tb/test_mac_seg.py", line 25, in recoge
+                                                            if dut.val_sal.value == 1:
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: mac_seg contains no child object named val_sal
+    90.00ns INFO     cocotb.regression                  running test_mac_seg.requantizacion (3/4)
+                                                            Todos los desplazamientos de 0 a 31, con y sin ReLU, y medios exactos.
+   140.00ns WARNING  cocotb.regression                  test_mac_seg.requantizacion failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/58-e10-requant-segmentada/semilla-1/intento-4/hdl/58-e10-requant-segmentada/tb/test_mac_seg.py", line 25, in recoge
+                                                            if dut.val_sal.value == 1:
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: mac_seg contains no child object named val_sal
+   140.00ns INFO     cocotb.regression                  running test_mac_seg.aleatoria (4/4)
+                                                            Productos escalares de 1 a 1024 tríos al azar (semilla 52), con huecos del 20 %.
+   190.00ns WARNING  cocotb.regression                  test_mac_seg.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/58-e10-requant-segmentada/semilla-1/intento-4/hdl/58-e10-requant-segmentada/tb/test_mac_seg.py", line 25, in recoge
+                                                            if dut.val_sal.value == 1:
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: mac_seg contains no child object named val_sal
+   190.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_mac_seg.latencia          FAIL          50.00           0.00      70640.53  **
+                                                        ** test_mac_seg.extremos          FAIL          40.00           0.00     118195.27  **
+                                                        ** test_mac_seg.requantizacion    FAIL          50.00           0.00     101756.93  **
+                                                        ** test_mac_seg.aleatoria         FAIL          50.00           0.00      12223.90  **
+                                                        **************************************************************************************
+                                                        ** TESTS=4 PASS=0 FAIL=4 SKIP=0                190.00           0.01      15909.82  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/qwen2.5-7b/58-e10-requant-segmentada/s1-k4/58-e10-requant-segmentada/icarus-test_mac_seg/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_mac_seg/icarus": {"pasan": 0, "fallan": 4, "segundos": 0.2}}}

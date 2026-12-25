@@ -1,0 +1,48 @@
+Parece que la ruta de los ficheros de RTL está mal especificada. Aquí está el `ip.yaml` completo con la ruta correcta:
+
+```yaml
+nombre: nco
+titulo: NCO generador de seno y coseno con tabla cuarto de onda
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: nco
+  ficheros: [hdl/43a-nco/nco.v]
+  datos: [rtl/tabla_cuarto.hex]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  N:     {valor: 32, descripcion: muestras}
+  P:     {valor: 12, descripcion: desplazamiento de la tabla cuarto de onda}
+  A:     {valor: 16, descripcion: amplitud de la tabla cuarto de onda}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el núcleo}
+  - {nombre: FCW, acceso: w1c, puerto: fcw, descripcion: frecuencia de la onda}
+flujos:
+  entrada:
+    - nombre: x
+      datos: fcw
+      valido: ~fcw_val
+      listo: "~llena"
+      ultimo: "@4" # tlast generado cada 4 muestras
+      signo: true
+conduits:
+  - {nombre: seno, puerto: seno, descripcion: salida del núcleo}
+  - {nombre: coseno, puerto: coseno, descripcion: salida del núcleo}
+prueba:
+  parametros: {F_CLK: 100000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.nco(x)"}
+interrupcion:
+  - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

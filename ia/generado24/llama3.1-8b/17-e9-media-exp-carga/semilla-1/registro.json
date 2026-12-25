@@ -1,0 +1,155 @@
+{
+ "id": "17-e9-media-exp-carga",
+ "capitulo": 17,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_media_exp_carga.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 10.4,
+   "tokens": 581,
+   "tokens_prompt": 1025,
+   "lineas": 36,
+   "objetivo": "media_exp_carga",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_media_exp_carga/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.5
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 4,
+    "senales": [
+     "y"
+    ],
+    "lsb1": 0.0,
+    "prueba": "test_media_exp_carga"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_media_exp_carga.carga_inicial failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_media_exp_carga.py\", line 43, in carga_inicial\n                                                            assert not malas, f\"{len(malas)} ciclos distintos; el primero, el {malas[0]}\"\n                                                        AssertionError: 21 ciclos distintos; el primero, el 0\n                                                        assert not [0, 1, 2, 3, 4, 5, ...]\nINFO     cocotb.regression                  running test_media_exp_carga.aleatoria (2/2)\nWARNING  cocotb.regression                  test_media_exp_carga.aleatoria failed\n                                                          File \"test_media_exp_carga.py\", line 52, in aleatoria\n                                                        AssertionError: 3831 ciclos distintos; el primero, el 1\n                                                        assert not [1, 2, 5, 6, 7, 8, ...]\nINFO     cocotb.regression                  ********************************************************************************************\n                                                        ** test_media_exp_carga.carga_inicial   FAIL         231.00           0.00     112974.62  **\n                                                        ** test_media_exp_carga.aleatoria       FAIL       40031.00           0.28     141732.67  **\n                                                        ********************************************************************************************",
+   "segundos_banco": 0.9,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.9
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 7.6,
+   "tokens": 422,
+   "tokens_prompt": 1943,
+   "lineas": 36,
+   "objetivo": "media_exp_carga",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_media_exp_carga/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.5
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 4,
+    "senales": [
+     "y"
+    ],
+    "lsb1": 0.0,
+    "prueba": "test_media_exp_carga"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_media_exp_carga.carga_inicial failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_media_exp_carga.py\", line 43, in carga_inicial\n                                                            assert not malas, f\"{len(malas)} ciclos distintos; el primero, el {malas[0]}\"\n                                                        AssertionError: 21 ciclos distintos; el primero, el 0\n                                                        assert not [0, 1, 2, 3, 4, 5, ...]\nINFO     cocotb.regression                  running test_media_exp_carga.aleatoria (2/2)\nWARNING  cocotb.regression                  test_media_exp_carga.aleatoria failed\n                                                          File \"test_media_exp_carga.py\", line 52, in aleatoria\n                                                        AssertionError: 3831 ciclos distintos; el primero, el 1\n                                                        assert not [1, 2, 5, 6, 7, 8, ...]\nINFO     cocotb.regression                  ********************************************************************************************\n                                                        ** test_media_exp_carga.carga_inicial   FAIL         231.00           0.00     109676.19  **\n                                                        ** test_media_exp_carga.aleatoria       FAIL       40031.00           0.29     137591.38  **\n                                                        ********************************************************************************************",
+   "segundos_banco": 0.9,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.9
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 8.0,
+   "tokens": 438,
+   "tokens_prompt": 2702,
+   "lineas": 30,
+   "objetivo": "media_exp_carga",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_media_exp_carga/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.5
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 4,
+    "senales": [
+     "y"
+    ],
+    "lsb1": 0.0,
+    "prueba": "test_media_exp_carga"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_media_exp_carga.carga_inicial failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_media_exp_carga.py\", line 43, in carga_inicial\n                                                            assert not malas, f\"{len(malas)} ciclos distintos; el primero, el {malas[0]}\"\n                                                        AssertionError: 21 ciclos distintos; el primero, el 0\n                                                        assert not [0, 1, 2, 3, 4, 5, ...]\nINFO     cocotb.regression                  running test_media_exp_carga.aleatoria (2/2)\nWARNING  cocotb.regression                  test_media_exp_carga.aleatoria failed\n                                                          File \"test_media_exp_carga.py\", line 52, in aleatoria\n                                                        AssertionError: 3831 ciclos distintos; el primero, el 1\n                                                        assert not [1, 2, 5, 6, 7, 8, ...]\nINFO     cocotb.regression                  ********************************************************************************************\n                                                        ** test_media_exp_carga.carga_inicial   FAIL         231.00           0.00     110398.01  **\n                                                        ** test_media_exp_carga.aleatoria       FAIL       40031.00           0.30     135055.68  **\n                                                        ********************************************************************************************",
+   "segundos_banco": 0.9,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.9
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 9.9,
+   "tokens": 539,
+   "tokens_prompt": 3477,
+   "lineas": 34,
+   "objetivo": "media_exp_carga",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_media_exp_carga/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.4
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 4,
+    "senales": [
+     "y"
+    ],
+    "lsb1": 0.0,
+    "prueba": "test_media_exp_carga"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_media_exp_carga.carga_inicial failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_media_exp_carga.py\", line 43, in carga_inicial\n                                                            assert not malas, f\"{len(malas)} ciclos distintos; el primero, el {malas[0]}\"\n                                                        AssertionError: 21 ciclos distintos; el primero, el 0\n                                                        assert not [0, 1, 2, 3, 4, 5, ...]\nINFO     cocotb.regression                  running test_media_exp_carga.aleatoria (2/2)\nWARNING  cocotb.regression                  test_media_exp_carga.aleatoria failed\n                                                          File \"test_media_exp_carga.py\", line 52, in aleatoria\n                                                        AssertionError: 3176 ciclos distintos; el primero, el 2\n                                                        assert not [2, 6, 7, 8, 9, 10, ...]\nINFO     cocotb.regression                  ********************************************************************************************\n                                                        ** test_media_exp_carga.carga_inicial   FAIL         231.00           0.00     116653.00  **\n                                                        ** test_media_exp_carga.aleatoria       FAIL       40031.00           0.28     142428.57  **\n                                                        ********************************************************************************************",
+   "segundos_banco": 0.9,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.9
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

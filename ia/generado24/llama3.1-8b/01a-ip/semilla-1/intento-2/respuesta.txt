@@ -1,0 +1,38 @@
+Lo siento, parece que falta la descripción del puerto "en" en el fichero rtl/led_respira.v. Aquí está el archivo `ip.yaml` corregido:
+
+```yaml
+nombre: led_respira
+titulo: LED que se pone a parpadear y respirar después del reset
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: led_respira
+  ficheros: [rtl/led_respira.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  N:     {valor: 25, descripcion: tomas}
+  W:     {valor: 8, expone: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita el núcleo}
+  - {nombre: LED, acceso: ro, puerto: led_parpadeo, descripcion: Parpadeo del LED}
+  - {nombre: RESPIRA, acceso: ro, puerto: led_respira, descripcion: Respiración del LED}
+conduits:
+  - {nombre: parpadeo, puerto: led_parpadeo, descripcion: Parpadeo del LED, reposo: 0}
+  - {nombre: respira, puerto: led_respira, descripcion: Respiración del LED, reposo: 0}
+prueba:
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.salidas(12, 4)"}
+interrupciones: []
+```

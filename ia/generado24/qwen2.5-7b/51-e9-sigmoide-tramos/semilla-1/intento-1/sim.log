@@ -1,0 +1,42 @@
+  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.10.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/simulator.cpython-310-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.10.19 interpreter at /home/manuel/.venvs/fpga/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798134894
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_sigmoide.todas (1/2)
+                                                            Las 4096 entradas; error máximo ≤ h²/(48√3) + 1/512 + 2^-16 con h = 1.
+     0.00ns WARNING  cocotb.regression                  test_sigmoide.todas failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/51-e9-sigmoide-tramos/semilla-1/intento-1/hdl/51-e9-sigmoide-tramos/tb/test_sigmoide.py", line 48, in todas
+                                                            await arranca(dut)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/51-e9-sigmoide-tramos/semilla-1/intento-1/hdl/51-e9-sigmoide-tramos/tb/test_sigmoide.py", line 15, in arranca
+                                                            dut.val.value, dut.a.value, dut.rst.value = 0, 0, 1
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: sigmoide contains no child object named val
+     0.00ns INFO     cocotb.regression                  running test_sigmoide.aleatoria (2/2)
+                                                            1000 entradas al azar (semilla 46) con un 30 % de ciclos sin dato.
+     0.00ns WARNING  cocotb.regression                  test_sigmoide.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/51-e9-sigmoide-tramos/semilla-1/intento-1/hdl/51-e9-sigmoide-tramos/tb/test_sigmoide.py", line 59, in aleatoria
+                                                            await arranca(dut)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/51-e9-sigmoide-tramos/semilla-1/intento-1/hdl/51-e9-sigmoide-tramos/tb/test_sigmoide.py", line 15, in arranca
+                                                            dut.val.value, dut.a.value, dut.rst.value = 0, 0, 1
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: sigmoide contains no child object named val
+     0.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_sigmoide.todas            FAIL           0.00           0.00          0.00  **
+                                                        ** test_sigmoide.aleatoria        FAIL           0.00           0.00          0.00  **
+                                                        **************************************************************************************
+                                                        ** TESTS=2 PASS=0 FAIL=2 SKIP=0                  0.00           0.00          0.61  **
+                                                        **************************************************************************************
+WARNING: /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/51-e9-sigmoide-tramos/semilla-1/intento-1/hdl/51-e9-sigmoide-tramos/rtl/generado.v:25: Excess hex digits (1 of '00016') while reading 16-bit words.
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/qwen2.5-7b/51-e9-sigmoide-tramos/s1-k1/51-e9-sigmoide-tramos/icarus-test_sigmoide/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_sigmoide/icarus": {"pasan": 0, "fallan": 2, "segundos": 0.2}}}

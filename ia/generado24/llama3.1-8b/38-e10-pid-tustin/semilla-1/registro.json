@@ -1,0 +1,83 @@
+{
+ "id": "38-e10-pid-tustin",
+ "capitulo": 38,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "planta.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 11.4,
+   "tokens": 594,
+   "tokens_prompt": 2017,
+   "lineas": 73,
+   "objetivo": "pid_tustin",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:65: error: Unable to bind parameter `W' in `$unit'\ngenerado.v:65: error: Unable to bind parameter `C' in `$unit'\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 10.9,
+   "tokens": 612,
+   "tokens_prompt": 2703,
+   "lineas": 65,
+   "objetivo": "pid_tustin",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:25: error: Unable to bind parameter `WP' in `pid_tustin'\ngenerado.v:25: error: Dimensions must be constant.\ngenerado.v:25       : This MSB expression violates the rule: ((WP)+('sd1))-('sd1)\ngenerado.v:28: error: Unable to bind parameter `WP' in `pid_tustin'\ngenerado.v:28: error: Dimensions must be constant.\ngenerado.v:28       : This MSB expression violates the rule: ((WP)+('sd1))-('sd1)\ngenerado.v:40: error: pt is not a valid l-value in pid_tustin.\ngenerado.v:27:      : pt is declared here as wire.\ngenerado.v:41: error: inc is not a valid l-value in pid_tustin.\ngenerado.v:27:      : inc is declared here as wire.\ngenerado.v:45: error: dprod is not a valid l-value in pid_tustin.\ngenerado.v:27:      : dprod is declared here as wire.\ngenerado.v:47: error: v is not a valid l-value in pid_tustin.\ngenerado.v:28:      : v is declared here as wire.\ngenerado.v:59: error: Unable to bind wire/reg/memory `LATENCIA' in `pid_tustin'\ngenerado.v:59: error: Unable to elaborate condition expression.\n10 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 11.2,
+   "tokens": 610,
+   "tokens_prompt": 3670,
+   "lineas": 65,
+   "objetivo": "pid_tustin",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:40: error: pt is not a valid l-value in pid_tustin.\ngenerado.v:27:      : pt is declared here as wire.\ngenerado.v:41: error: inc is not a valid l-value in pid_tustin.\ngenerado.v:27:      : inc is declared here as wire.\ngenerado.v:45: error: dprod is not a valid l-value in pid_tustin.\ngenerado.v:27:      : dprod is declared here as wire.\ngenerado.v:47: error: v is not a valid l-value in pid_tustin.\ngenerado.v:28:      : v is declared here as wire.\n4 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 12.2,
+   "tokens": 656,
+   "tokens_prompt": 4476,
+   "lineas": 65,
+   "objetivo": "pid_tustin",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:40: error: pt_wire is not a valid l-value in pid_tustin.\ngenerado.v:27:      : pt_wire is declared here as wire.\ngenerado.v:41: error: inc_wire is not a valid l-value in pid_tustin.\ngenerado.v:27:      : inc_wire is declared here as wire.\ngenerado.v:45: error: dprod_wire is not a valid l-value in pid_tustin.\ngenerado.v:27:      : dprod_wire is declared here as wire.\ngenerado.v:47: error: v_wire is not a valid l-value in pid_tustin.\ngenerado.v:28:      : v_wire is declared here as wire.\n4 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

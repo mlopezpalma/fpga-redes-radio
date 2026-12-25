@@ -1,0 +1,28 @@
+A continuación, te presento el código en Verilog-2005 para la implementación del árbitro de prioridad fija:
+```verilog
+module Prioridad #(parameter N=4) (
+  input  clk,
+  input  rst,
+  input [N-1:0] req,
+  output reg [N-1:0] gnt
+);
+
+reg [N-1:0] gnt_reg;
+
+always @(posedge clk)
+begin
+  if (rst)
+    gnt_reg <= 0;
+  else
+    gnt_reg <= req & -req;
+end
+
+assign gnt = gnt_reg;
+
+endmodule
+```
+Este módulo implementa la lógica del árbitro de prioridad fija. La salida `gnt` es una reg con un reloj sincronizado por el clock, y se actualiza en cada flanco ascendente del clock según la condición `req & -req`. Si el reset está activo, la salida se pone a cero.
+
+Para probar este módulo, puedes utilizar el código de prueba proporcionado (`tb/test_prioridad.py`) y ajustarlo para que utilice el nombre del módulo `Prioridad` en lugar de `dut`.
+
+Recuerda que debes compilar y sintetizar el código Verilog antes de poder ejecutar las pruebas.

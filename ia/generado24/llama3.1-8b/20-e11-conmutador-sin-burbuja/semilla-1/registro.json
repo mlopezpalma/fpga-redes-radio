@@ -1,0 +1,103 @@
+{
+ "id": "20-e11-conmutador-sin-burbuja",
+ "capitulo": 20,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_conmutador_sb.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 25.2,
+   "tokens": 1227,
+   "tokens_prompt": 4662,
+   "lineas": 91,
+   "objetivo": "conmutador_sb",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_conmutador_sb/icarus": {
+     "pasan": 0,
+     "fallan": 3,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "m_tdata",
+     "m_tlast",
+     "m_tvalid"
+    ],
+    "tipo": "reset",
+    "prueba": "test_conmutador_sb"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_conmutador_sb.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_conmutador_sb.py\", line 163, in aleatoria\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: conmutador_sb contains no child object named s_tready. Did you mean: 'm_tready'?\nINFO     cocotb.regression                  running test_conmutador_sb.crossbar_y_bus (2/3)\nWARNING  cocotb.regression                  test_conmutador_sb.crossbar_y_bus failed\n                                                          File \"test_conmutador_sb.py\", line 179, in crossbar_y_bus\nINFO     cocotb.regression                  running test_conmutador_sb.arbitraje (3/3)\nWARNING  cocotb.regression                  test_conmutador_sb.arbitraje failed\n                                                          File \"test_conmutador_sb.py\", line 193, in arbitraje\n                                                            raise ValueError(\n                                                        ValueError: Int value (15) out of range for assignment of 2-bit signal ('s_tvalid')\nINFO     cocotb.regression                  *******************************************************************************************\n                                                        ** test_conmutador_sb.aleatoria        FAIL          30.00           0.00      42580.07  **\n                                                        ** test_conmutador_sb.crossbar_y_bus   FAIL          40.00           0.00     110042.79  **\n                                                        ** test_conmutador_sb.arbitraje        FAIL          40.00           0.00     143975.53  **\n                                                        *******************************************************************************************",
+   "segundos_banco": 0.8,
+   "tipo_fallo": "reset",
+   "segundos_juez": 0.8
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 17.8,
+   "tokens": 910,
+   "tokens_prompt": 6280,
+   "lineas": 92,
+   "objetivo": "conmutador_sb",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:32: error: compartido is not a valid l-value in conmutador_sb.\ngenerado.v:22:      : compartido is declared here as wire.\ngenerado.v:33: error: fija is not a valid l-value in conmutador_sb.\ngenerado.v:23:      : fija is declared here as wire.\ngenerado.v:77: error: Unable to bind wire/reg/memory `s_tlast[dueno[i]]' in `conmutador_sb.$ivl_for_loop3'\n3 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 26.3,
+   "tokens": 1334,
+   "tokens_prompt": 7357,
+   "lineas": 134,
+   "objetivo": "conmutador_sb",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:75: error: Unable to bind wire/reg/memory `s_tlast[dueno[i]]' in `conmutador_sb.$ivl_for_loop3'\ngenerado.v:120: error: Unable to bind wire/reg/memory `s_tlast[dueno[i]]' in `conmutador_sb.$ivl_for_loop7'\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 19.1,
+   "tokens": 942,
+   "tokens_prompt": 8819,
+   "lineas": 95,
+   "objetivo": "conmutador_sb",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:73: error: m_tlast Unable to assign to unresolved wires.\ngenerado.v:78: assert: elab_lval.cc:728: failed assertion reg->type()!=NetNet::UNRESOLVED_WIRE\n",
+   "segundos_banco": 1.1,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 1.1
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

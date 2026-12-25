@@ -1,0 +1,67 @@
+nombre: mac_doble  
+titulo: MAC duple de 41 tomas con DSP48E2 y acumuladores anchos  
+version: "1.0"  
+modelo: modelo.py  
+
+nucleo:
+  modulo: mac_doble_ts  
+  ficheros: [rtl/mac_doble_ts.v]  
+  datos: []  
+  reloj: clk  
+  reset: rst  
+  habilita: CTRL.EN  
+  fijos: {puerto: 0}  
+
+parametros:
+  NLOG: {valor: 10}
+  G: {valor: 7}
+
+registros:
+- nombre: CTRL
+  desp: 0x04
+  descripcion: Control
+  campos:
+    - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: ...}
+    - {nombre: FIN, bits: "0", acceso: w1c, puerto: fin, descripcion: ...}
+
+- nombre: CUENTA
+  acceso: ro
+  puerto: cuenta
+  descripcion: ...
+
+flujos:
+entrada:
+  - nombre: x
+    datos: [a, w2, w1]
+    valido: val
+    listo: "~llena"
+    ultimo: ult
+    usuario: primero
+
+salida:
+  - nombre: y
+    datos: [y2, y1]
+    valido: y_val
+    listo: ...
+    pide: lee
+    latencia: 1
+    fifo: 16
+    credito: x
+
+interrupciones:
+- {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+
+conduits:
+- {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}
+
+prueba:
+parametros: {}
+bucle: {rxd: txd}
+flujo:
+  - nombre: impulso
+    programa: {CTRL.EN: 1}
+    entradas: {x: "[32767] + [0]*45"}
+    salidas: {y: "modelo.mac_doble(x)"}
+
+interrupcion:
+- {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}

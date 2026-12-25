@@ -1,0 +1,41 @@
+cursiva.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/07-e8-suma-recursiva/semilla-1/intento-4/hdl/07-e8-suma-recursiva/tb/test_suma_recursiva.py", line 87, in aleatoria
+                                                            await compara(dut, ent)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/07-e8-suma-recursiva/semilla-1/intento-4/hdl/07-e8-suma-recursiva/tb/test_suma_recursiva.py", line 60, in compara
+                                                            assert malas == 0, f"{malas} sumas distintas del modelo"
+                                                        AssertionError: 2122 sumas distintas del modelo
+                                                        assert 2122 == 0
+ 30041.00ns INFO     cocotb.regression                  running test_suma_recursiva.escalon (2/3)
+                                                            Un escalón de amplitud 100: la suma sube 100 por muestra hasta N·100.
+ 30292.00ns WARNING  cocotb.regression                  test_suma_recursiva.escalon failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/07-e8-suma-recursiva/semilla-1/intento-4/hdl/07-e8-suma-recursiva/tb/test_suma_recursiva.py", line 69, in escalon
+                                                            await compara(dut, [(1, 100)] * 20)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/07-e8-suma-recursiva/semilla-1/intento-4/hdl/07-e8-suma-recursiva/tb/test_suma_recursiva.py", line 60, in compara
+                                                            assert malas == 0, f"{malas} sumas distintas del modelo"
+                                                        AssertionError: 20 sumas distintas del modelo
+                                                        assert 20 == 0
+ 30292.00ns INFO     cocotb.regression                  running test_suma_recursiva.extremos (3/3)
+                                                            Todas las muestras al mínimo y luego al máximo: la suma llega a ±N·2^(W-1) sin desbordar.
+ 30543.00ns WARNING  cocotb.regression                  test_suma_recursiva.extremos failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/07-e8-suma-recursiva/semilla-1/intento-4/hdl/07-e8-suma-recursiva/tb/test_suma_recursiva.py", line 77, in extremos
+                                                            await compara(dut, [(1, lo)] * (2 * N) + [(1, hi)] * (2 * N))
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/07-e8-suma-recursiva/semilla-1/intento-4/hdl/07-e8-suma-recursiva/tb/test_suma_recursiva.py", line 60, in compara
+                                                            assert malas == 0, f"{malas} sumas distintas del modelo"
+                                                        AssertionError: 20 sumas distintas del modelo
+                                                        assert 20 == 0
+ 30543.00ns INFO     cocotb.regression                  ***************************************************************************************
+                                                        ** TEST                           STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***************************************************************************************
+                                                        ** test_suma_recursiva.aleatoria   FAIL       30041.00           0.20     150469.90  **
+                                                        ** test_suma_recursiva.escalon     FAIL         251.00           0.00     149697.03  **
+                                                        ** test_suma_recursiva.extremos    FAIL         251.00           0.00     152274.32  **
+                                                        ***************************************************************************************
+                                                        ** TESTS=3 PASS=0 FAIL=3 SKIP=0               30543.00           0.20     149727.96  **
+                                                        ***************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/llama3.1-8b/07-e8-suma-recursiva/s1-k4/07-e8-suma-recursiva/icarus-test_n5/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_suma_recursiva/icarus": {"pasan": 0, "fallan": 4, "segundos": 0.4}, "test_n5/icarus": {"pasan": 0, "fallan": 3, "segundos": 0.4}}}
+/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/07-e8-suma-recursiva/semilla-1/intento-4/hdl/07-e8-suma-recursiva/rtl/generado.sv:24: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/07-e8-suma-recursiva/semilla-1/intento-4/hdl/07-e8-suma-recursiva/rtl/generado.sv:24: sorry: constant selects in always_* processes are not currently supported (all bits will be included).

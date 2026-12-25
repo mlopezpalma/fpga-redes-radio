@@ -1,0 +1,14 @@
+{
+ "intento": 2,
+ "segundos_generacion": 7.1,
+ "tokens": 407,
+ "tokens_prompt": 1675,
+ "espera_cerrojo": 0.0,
+ "lineas": 39,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": "DOR_CTRL_IRQ_EN_POS_POS’ undeclared (first use in this function); did you mean ‘REGISTRADOR_CTRL_IRQ_EN_POS’?\n   21 |     uint32_t ctrl = REGISTRADOR_PON(REGISTRADOR_CTRL_IRQ_EN_POS, 1);\n      |                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~\nregistrador.h:56:50: note: in definition of macro ‘REGISTRADOR_PON’\n   56 | #define REGISTRADOR_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                  ^\nregistrador_driver.c:21:37: note: each undeclared identifier is reported only once for each function it appears in\n   21 |     uint32_t ctrl = REGISTRADOR_PON(REGISTRADOR_CTRL_IRQ_EN_POS, 1);\n      |                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~\nregistrador.h:56:50: note: in definition of macro ‘REGISTRADOR_PON’\n   56 | #define REGISTRADOR_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                  ^\nregistrador_driver.c:21:37: error: ‘REGISTRADOR_CTRL_IRQ_EN_POS_MSK’ undeclared (first use in this function); did you mean ‘REGISTRADOR_CTRL_IRQ_EN_MSK’?\n   21 |     uint32_t ctrl = REGISTRADOR_PON(REGISTRADOR_CTRL_IRQ_EN_POS, 1);\n      |                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~\nregistrador.h:56:61: note: in definition of macro ‘REGISTRADOR_PON’\n   56 | #define REGISTRADOR_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                             ^\nregistrador_driver.c:25:51: error: ‘REGISTRADOR_CTRL_EN_POS_POS’ undeclared (first use in this function); did you mean ‘REGISTRADOR_CTRL_EN_POS’?\n   25 |     registrador_pon_ctrl_en(base, REGISTRADOR_PON(REGISTRADOR_CTRL_EN_POS, 1));\n      |                                                   ^~~~~~~~~~~~~~~~~~~~~~~\nregistrador.h:56:50: note: in definition of macro ‘REGISTRADOR_PON’\n   56 | #define REGISTRADOR_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                  ^\nregistrador_driver.c:25:51: error: ‘REGISTRADOR_CTRL_EN_POS_MSK’ undeclared (first use in this function); did you mean ‘REGISTRADOR_CTRL_EN_POS’?\n   25 |     registrador_pon_ctrl_en(base, REGISTRADOR_PON(REGISTRADOR_CTRL_EN_POS, 1));\n      |                                                   ^~~~~~~~~~~~~~~~~~~~~~~\nregistrador.h:56:61: note: in definition of macro ‘REGISTRADOR_PON’\n   56 | #define REGISTRADOR_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                             ^\n",
+ "segundos_juez": 0.0
+}

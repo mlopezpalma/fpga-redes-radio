@@ -1,0 +1,26 @@
+Lo siento, parece que cometí un error al escribir el código. Aquí te dejo la versión corregida del módulo Verilog:
+```verilog
+module prioridad #(parameter N=4) (
+  input  clk,
+  input  rst,
+  input [N-1:0] req,
+  output reg [N-1:0] gnt
+);
+
+reg [N-1:0] gnt_reg;
+
+always @(posedge clk)
+begin
+  if (rst)
+    gnt_reg <= 0;
+  else
+    gnt_reg <= req & -req;
+end
+
+assign gnt = gnt_reg;
+
+endmodule
+```
+La única modificación que hice fue cambiar el nombre del módulo de `Prioridad` a `prioridad`, ya que en Verilog, los nombres de los módulos deben comenzar con una letra mayúscula. Ahora debería funcionar correctamente.
+
+Espero que esto resuelva el problema. ¡Si tienes alguna otra pregunta o necesitas ayuda adicional, no dudes en preguntar!

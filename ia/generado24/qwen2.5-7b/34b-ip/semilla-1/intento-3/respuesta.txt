@@ -1,0 +1,50 @@
+```yaml
+nombre: spi_34b
+titulo: Maestro SPI con Flujo
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: spi_master_ts
+  ficheros: [rtl/34b-spi.v]
+  reloj: clk
+  reset: rst
+parametros:
+  - {nombre: MODO, valor: 0x0, descripcion: Modo de operación (CPHA, CPOL)}
+  - {nombre: DIV, valor: 50, expone: true, descripcion: Divisor medio período SCK (≥ 1)}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: INICIO, bits: "0", acceso: rw, reset: 0, puerto: inicio, descripcion: Inicia transmisión}
+      - {nombre: TX_DATO, bits: "7:0", acceso: wo, reset: 0, puerto: tx_dato, descripcion: Dato a enviar}
+      - {nombre: ULTIMO, bits: "1", acceso: ro, puerto: ultimo, descripcion: Última palabra transmitida}
+flujos:
+  entrada:
+    - nombre: rx
+      datos: rx_dato[7:0]
+      valido: rx_val
+      listo: ~llena
+  salida:
+    - nombre: tx
+      datos: tx_dato[7:0]
+      valido: tx_val
+      listo: listo
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.LISTO], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: sck, puerto: sck, descripcion: Sinalização de reloj SPI, reposo: 0}
+  - {nombre: mosi, puerto: mosi, descripcion: Dado enviado a la esclava SPI, reposo: 1}
+  - {nombre: cs_n, puerto: cs_n, descripcion: Señal de seleção de dispositivo SPI, reposo: 0}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {rx: "[0]*45 + [32767]"}
+      salidas: {tx: "modelo.spi_master(rx)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

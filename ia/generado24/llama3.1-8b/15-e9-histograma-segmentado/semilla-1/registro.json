@@ -1,0 +1,83 @@
+{
+ "id": "15-e9-histograma-segmentado",
+ "capitulo": 15,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_histograma.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 115.4,
+   "tokens": 6144,
+   "tokens_prompt": 2416,
+   "lineas": 895,
+   "objetivo": "histograma",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:3: warning: macro verilog undefined (and assumed null) at this point.\ngenerado.v:1: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 129.7,
+   "tokens": 6144,
+   "tokens_prompt": 8641,
+   "lineas": 899,
+   "objetivo": "histograma",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:3: warning: macro verilog undefined (and assumed null) at this point.\ngenerado.v:1: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 25.5,
+   "tokens": 1122,
+   "tokens_prompt": 14866,
+   "lineas": 154,
+   "objetivo": "histograma",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:150: syntax error\ngenerado.v:150: error: Invalid module instantiation\ngenerado.v:152: error: Invalid module instantiation\ngenerado.v:153: error: Invalid module instantiation\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 13.3,
+   "tokens": 573,
+   "tokens_prompt": 16083,
+   "lineas": 71,
+   "objetivo": "histograma",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:71: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

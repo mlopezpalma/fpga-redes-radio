@@ -1,0 +1,100 @@
+nombre: cfar
+titulo: CFAR de promedio de celdas para 60a
+version: "1.0"
+nucleo:
+  modulo: cfar_ts
+  ficheros: [rtl/cfar_ts.v]
+  datos: []
+  reloj: clk
+  reset: rst
+parametros:
+  N:     {valor: 128, descripcion: puntos de la FFT}
+  WP:    {valor: 35, expone: true, descripcion: bits de la potencia acumulada (2·16 + 3 del espectrómetro)}
+  H:     {valor: 4, descripcion: celdas de referencia a cada lado}
+  G:     {valor: 2, descripcion: celdas de guarda a cada lado}
+  FT:    {valor: 8, expone: true, descripcion: bits fraccionarios del umbral}
+  TQ:    {valor: 87, expone: true, descripcion: umbral: t = TQ/2^FT ≈ 0,34 (Pfa por bin ≈ 1e-3 con M = 8 y 2H = 8)}
+  KMIN:  {valor: 1, descripcion: inicio del barrido}
+  KMAX:  {valor: 63, descripcion: fin del barrido}
+  CB:    {valor: 4, descripcion: bins por canal (canales de fs/32 con N = 128)}
+  C:     {valor: 15, descripcion: canales 1…15}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita la operación}
+      - {nombre: KMIN, bits: "12-8", acceso: ro, puerto: kmin, descripcion: inicio del barrido}
+      - {nombre: KMAX, bits: "23-16", acceso: ro, puerto: kmax, descripcion: fin del barrido}
+  - nombre: ESTADO
+    acceso: ro
+    campos:
+      - {nombre: FIN, bits: "0", acceso: ro, puerto: fin, descripcion: fin de la operación}
+      - {nombre: OCCUPADO, bits: "1", acceso: ro, puerto: ocupado, descripcion: estado del barrido (barriendo)}
+  - nombre: MASCARA
+    acceso: rw
+    campos:
+      - {nombre: MASK, bits: "31-24", acceso: ro, puerto: mascara, descripcion: máscara de canales ocupados}
+  - nombre: DESB_DET
+    acceso: w1c
+    campos:
+      - {nombre: DEBO, bits: "0", acceso: w1c, puerto: desborde_det, reset: 0, descripcion: desborde del flujo de detección}
+  - nombre: DESB_OCU
+    acceso: w1c
+    campos:
+      - {nombre: DEBO, bits: "0", acceso: w1c, puerto: desborde_ociu, reset: 0, descripcion: desborde del flujo de ocupación}
+flujos:
+  entrada:
+    - nombre: ESP
+      datos: {ent_k: 6, ent_pot: WP-1}, tvalid: ent_val, tready: ~ocupado
+  salida:
+    - nombre: DET
+      datos: {det_k: 6, det: 0}, tdata: det_data, tvalid: det_valid, tlast: det_last, credito: 1, fifo: 64
+    - nombre: OCU
+      datos: ocu_mask, tdata: ocu_data, tvalid: ocu_valid, tlast: ocu_last, credito: 4, fifo: 4
+interrupciones:
+  - {nombre: irq, fuente: [MASCARA, DESB_DET, DESB_OCU], habilita: CTRL.IRQ_EN}
+conduits:
+  - nombre: det_k
+    puerto: det_k
+    descripcion: salidas del flujo de detección (k)
+  - nombre: det_data
+    puerto: det_data
+    descripcion: salidas del flujo de detección (datos)
+  - nombre: det_valid
+    puerto: det_valid
+    descripcion: validación del flujo de detección
+  - nombre: det_last
+    puerto: det_last
+    descripcion: último dato del flujo de detección
+  - nombre: ocu_mask
+    puerto: ocu_mask
+    descripcion: salidas del flujo de ocupación (máscara)
+  - nombre: ocu_data
+    puerto: ocu_data
+    descripcion: salidas del flujo de ocupación (datos)
+  - nombre: ocu_valid
+    puerto: ocu_valid
+    descripcion: validación del flujo de ocupación
+  - nombre: ocu_last
+    puerto: ocu_last
+    descripcion: último dato del flujo de ocupación
+prueba:
+  parametros: {N: 128, WP: 35, H: 4, G: 2, FT: 8, TQ: 87, KMIN: 1, KMAX: 63, CB: 4, C: 15}
+  bucle:
+    - rxd: txd
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {ent_val: "[1]*20", ent_k: "range(7)", ent_pot: "range(WP)"}
+      salidas: {det_valid: "det_data", det_last: "det_last"}
+  conduit:
+    - nombre: onda
+      programa: {PER: 10, CTRL.EN: 1}
+      arranque: CTRL.EN
+      ciclos: 200
+      salidas: "<dict n_det_k: [64], n_det_data: [64], n_ocu_mask: [32], n_ocu_data: [32], n_ocu_valid: [1], n_ocu_last: [1]>"
+  interrupcion:
+    - nombre: irq
+      provoca: {registros: {CTRL.EN: 1}, flujo: {ent_val: "[1]*50", ent_k: "range(7)", ent_pot: "range(WP)"}}
+      ciclos: 300
+      para: {CTRL.EN: 0}

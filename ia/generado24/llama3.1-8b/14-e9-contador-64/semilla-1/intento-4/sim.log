@@ -1,0 +1,44 @@
+I support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798147943
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_contador64.atomica (1/2)
+                                                            Carga 2^32·5 − 6 y lee LO y HI mientras la mitad baja da la vuelta.
+    35.00ns WARNING  cocotb.regression                  test_contador64.atomica failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/14-e9-contador-64/semilla-1/intento-4/hdl/14-e9-contador-64/tb/test_contador64.py", line 40, in atomica
+                                                            await h.ciclo(3, wr=1, dato=4)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/14-e9-contador-64/semilla-1/intento-4/hdl/14-e9-contador-64/tb/test_contador64.py", line 24, in ciclo
+                                                            self.errores += d.avs_readdata.value.to_unsigned() != self.mod.readdata
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 792, in to_unsigned
+                                                            return self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+    35.00ns INFO     cocotb.regression                  running test_contador64.aleatoria (2/2)
+                                                            5000 ciclos de lecturas y escrituras al azar (semilla 14).
+    70.00ns WARNING  cocotb.regression                  test_contador64.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/14-e9-contador-64/semilla-1/intento-4/hdl/14-e9-contador-64/tb/test_contador64.py", line 70, in aleatoria
+                                                            await h.ciclo()
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/14-e9-contador-64/semilla-1/intento-4/hdl/14-e9-contador-64/tb/test_contador64.py", line 24, in ciclo
+                                                            self.errores += d.avs_readdata.value.to_unsigned() != self.mod.readdata
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 792, in to_unsigned
+                                                            return self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+    70.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_contador64.atomica        FAIL          35.00           0.00      57115.91  **
+                                                        ** test_contador64.aleatoria      FAIL          35.00           0.00     105439.78  **
+                                                        **************************************************************************************
+                                                        ** TESTS=2 PASS=0 FAIL=2 SKIP=0                 70.00           0.00      41014.86  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/llama3.1-8b/14-e9-contador-64/s1-k4/14-e9-contador-64/icarus-test_contador64/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_contador64/icarus": {"pasan": 0, "fallan": 2, "segundos": 0.2}}}
+/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/14-e9-contador-64/semilla-1/intento-4/hdl/14-e9-contador-64/rtl/generado.v:31: warning: extra digits given for sized hex constant.
+/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/14-e9-contador-64/semilla-1/intento-4/hdl/14-e9-contador-64/rtl/generado.v:31: warning: Numeric constant truncated to 16 bits.

@@ -1,0 +1,100 @@
+```yaml
+nombre: 19a-acelerador-wb
+titulo: Acelerador de ReLU con desplazamiento aritmético
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: acelerador_wb
+  ficheros: [rtl/acelerador_wb.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {}
+parametros:
+  N: {valor: 4, descripcion: int8}
+  F_CLK: {valor: 100000000, expone: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita el acelerador}
+      - {nombre: IRQ_EN, bits: "1", acceso: w1c, reset: 0, puerto: , descripcion: Habilita la interrupción}
+      - {nombre: BORRA, bits: "2", acceso: pulso, reset: 0, puerto: , descripcion: Borra el acelerador}
+  - nombre: A
+    desp: 0x08
+    descripcion: Entrada A
+    campos:
+      - {nombre: VALOR, bits: "32", acceso: ro, puerto: dat_i, descripcion: Valor de la entrada A}
+  - nombre: B
+    desp: 0x0C
+    descripcion: Entrada B
+    campos:
+      - {nombre: VALOR, bits: "32", acceso: ro, puerto: dat_i, descripcion: Valor de la entrada B}
+  - nombre: ACC
+    desp: 0x10
+    descripcion: Acumulador
+    campos:
+      - {nombre: VALOR, bits: "32", acceso: ro, puerto: dat_o, descripcion: Valor del acumulador}
+  - nombre: N
+    desp: 0x14
+    descripcion: Contador de operaciones
+    campos:
+      - {nombre: VALOR, bits: "8", acceso: ro, puerto: , descripcion: Valor del contador de operaciones}
+  - nombre: DESPL
+    desp: 0x18
+    descripcion: Desplazamiento aritmético
+    campos:
+      - {nombre: VALOR, bits: "5", acceso: w1c, reset: 0, puerto: dat_i, descripcion: Valor del desplazamiento}
+  - nombre: RES
+    desp: 0x1C
+    descripcion: Resultado de la ReLU
+    campos:
+      - {nombre: VALOR, bits: "8", acceso: ro, puerto: dat_o, descripcion: Valor del resultado de la ReLU}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      ultimo: tlast
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: ~lleno
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.fir(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```
+
+Este archivo `ip.yaml` describe la IP del acelerador de ReLU con desplazamiento aritmético. La IP tiene un núcleo llamado `acelerador_wb` que se encuentra en el fichero `rtl/acelerador_wb.v`. El núcleo tiene varias entradas y salidas, incluyendo las entradas A y B, el acumulador, el contador de operaciones, el desplazamiento aritmético y el resultado de la ReLU.
+
+La IP también tiene varios registros que se encuentran en la memoria del FPGA. Los registros son CTRL, A, B, ACC, N, DESPL y RES.
+
+La IP tiene un flujo de entrada llamado x y un flujo de salida llamado y. El flujo de entrada x es una señal de datos que se lee desde el núcleo, mientras que el flujo de salida y es una señal de datos que se escribe en el núcleo.
+
+La IP también tiene una interrupción llamada irq que se genera cuando el núcleo termina de realizar una operación.
+
+El archivo `ip.yaml` también describe la prueba que se debe realizar para verificar la correcta funcionamiento de la IP. La prueba consiste en escribir valores en las entradas A y B, leer los resultados del acumulador y del contador de operaciones, y verificar que el resultado de la ReLU sea correcto.
+
+Finalmente, el archivo `ip.yaml` describe cómo se debe generar el código para implementar la IP en un FPGA. El código se genera utilizando herramientas como Vivado o Quartus, dependiendo del tipo de FPGA utilizado.

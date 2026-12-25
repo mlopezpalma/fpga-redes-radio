@@ -1,0 +1,14 @@
+{
+ "intento": 4,
+ "segundos_generacion": 8.3,
+ "tokens": 435,
+ "tokens_prompt": 4051,
+ "espera_cerrojo": 0.0,
+ "lineas": 38,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": "In function ‘pwm_arranca’:\npwm_driver.c:15:56: error: ‘PWM_CMP0_POS’ undeclared (first use in this function); did you mean ‘PWM_CMP0_OFS’?\n   15 |         PWM_REG(base, PWM_CMP0_OFS + i * 4) = (PWM_PON(PWM_CMP0, 0));\n      |                                                        ^~~~~~~~\npwm.h:63:42: note: in definition of macro ‘PWM_PON’\n   63 | #define PWM_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                          ^\npwm_driver.c:15:56: note: each undeclared identifier is reported only once for each function it appears in\n   15 |         PWM_REG(base, PWM_CMP0_OFS + i * 4) = (PWM_PON(PWM_CMP0, 0));\n      |                                                        ^~~~~~~~\npwm.h:63:42: note: in definition of macro ‘PWM_PON’\n   63 | #define PWM_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                          ^\npwm_driver.c:15:56: error: ‘PWM_CMP0_MSK’ undeclared (first use in this function); did you mean ‘PWM_CMP0_OFS’?\n   15 |         PWM_REG(base, PWM_CMP0_OFS + i * 4) = (PWM_PON(PWM_CMP0, 0));\n      |                                                        ^~~~~~~~\npwm.h:63:53: note: in definition of macro ‘PWM_PON’\n   63 | #define PWM_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                     ^\npwm_driver.c: In function ‘pwm_ciclo’:\npwm_driver.c:29:20: error: ‘f_pwm’ undeclared (first use in this function)\n   29 |     uint32_t cmp = f_pwm * milesimas / 1000; // Eliminado el cast a uint32_t innecesario\n      |                    ^~~~~\nIn file included from pwm_driver.c:1:\npwm_driver.c:30:56: error: ‘PWM_CMP0_POS’ undeclared (first use in this function); did you mean ‘PWM_CMP0_OFS’?\n   30 |     PWM_REG(base, PWM_CMP0_OFS + canal * 4) = (PWM_PON(PWM_CMP0, cmp));\n      |                                                        ^~~~~~~~\npwm.h:63:42: note: in definition of macro ‘PWM_PON’\n   63 | #define PWM_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                          ^\npwm_driver.c:30:56: error: ‘PWM_CMP0_MSK’ undeclared (first use in this function); did you mean ‘PWM_CMP0_OFS’?\n   30 |     PWM_REG(base, PWM_CMP0_OFS + canal * 4) = (PWM_PON(PWM_CMP0, cmp));\n      |                                                        ^~~~~~~~\npwm.h:63:53: note: in definition of macro ‘PWM_PON’\n   63 | #define PWM_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                     ^\n",
+ "segundos_juez": 0.0
+}

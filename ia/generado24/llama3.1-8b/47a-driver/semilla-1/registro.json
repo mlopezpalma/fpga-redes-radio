@@ -1,0 +1,79 @@
+{
+ "id": "47a-driver",
+ "capitulo": 47,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "hdl/47a-costas/ip/sw/costas.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 5.4,
+   "tokens": 293,
+   "tokens_prompt": 780,
+   "espera_cerrojo": 0.0,
+   "lineas": 18,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "costas_mide.c: In function ‘costas_desvio_hz’:\ncostas_mide.c:16:32: error: left shift count >= width of type [-Werror=shift-count-overflow]\n   16 |     return (frec * fs_hz) / (1 << 32);\n      |                                ^~\ncostas_mide.c:16:27: error: division by zero [-Werror=div-by-zero]\n   16 |     return (frec * fs_hz) / (1 << 32);\n      |                           ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 5.7,
+   "tokens": 324,
+   "tokens_prompt": 1237,
+   "espera_cerrojo": 0.0,
+   "lineas": 20,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "In file included from stdint.h:9,\n                 from costas.h:5,\n                 from costas_mide.c:1:\ncostas_mide.c: In function ‘costas_desvio_hz’:\ncostas_mide.c:18:48: error: invalid operands to binary << (have ‘double’ and ‘unsigned int’)\n   18 |     return ((double)frec * fs_hz) / UINT32_C(1 << 32);\n      |                                                ^~\ncostas_mide.c:19:1: error: control reaches end of non-void function [-Werror=return-type]\n   19 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 5.6,
+   "tokens": 314,
+   "tokens_prompt": 1745,
+   "espera_cerrojo": 0.0,
+   "lineas": 21,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "In file included from stdint.h:9,\n                 from costas.h:5,\n                 from costas_mide.c:1:\ncostas_mide.c: In function ‘costas_desvio_hz’:\ncostas_mide.c:18:73: error: invalid operands to binary << (have ‘double’ and ‘unsigned int’)\n   18 |     uint64_t resultado = (uint64_t)frec * (uint64_t)(fs_hz * UINT32_C(1 << 32));\n      |                                                                         ^~\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 5.7,
+   "tokens": 319,
+   "tokens_prompt": 2208,
+   "espera_cerrojo": 0.0,
+   "lineas": 23,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": true,
+   "a_mano": [],
+   "pasa": true,
+   "tipo_fallo": null,
+   "errores": "",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true
+}

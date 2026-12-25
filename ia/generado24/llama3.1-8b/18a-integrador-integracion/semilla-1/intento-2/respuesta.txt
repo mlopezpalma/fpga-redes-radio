@@ -1,0 +1,41 @@
+```c
+#include "integrador.h"
+#include <stdint.h>
+
+int integ_inicia(uintptr_t base, int restar) {
+    uint32_t id = INTEGRADOR_REG(base, INTEGRADOR_ID_OFS);
+    if (id != INTEGRADOR_ID_RESET) {
+        return -1;
+    }
+    
+    uint32_t ctrl = INTEGRADOR_REG(base, INTEGRADOR_CTRL_OFS);
+    ctrl &= ~INTEGRADOR_PON(INTEGRADOR_CTRL_EN_POS, 1u);
+    ctrl |= INTEGRADOR_PON(INTEGRADOR_CTRL_RESTA_POS, restar);
+    ctrl |= INTEGRADOR_PON(INTEGRADOR_CTRL_IRQ_EN_POS, 1u);
+    
+    INTEGRADOR_REG(base, INTEGRADOR_CTRL_OFS) = ctrl;
+    
+    integrador_borra_estado_saturo(base);
+    
+    return 0;
+}
+
+int32_t integ_lee(uintptr_t base) {
+    uint32_t acum = INTEGRADOR_REG(base, INTEGRADOR_ACUM_OFS);
+    return (acum >> (INTEGRADOR_ACUM_VALOR_POS + 20)) ^ ((1u << 31) - 1);
+}
+
+int integrador_saturo(uintptr_t base) {
+    uint32_t sat = INTEGRADOR_CAMPO(INTEGRADOR_REG(base, INTEGRADOR_ESTADO_OFS), INTEGRADOR_ESTADO_SATURO_POS);
+    integrador_borra_estado_saturo(base);
+    return sat;
+}
+```
+He corregido los errores que se presentaban en el código original. Los cambios realizados son:
+
+*   Reemplacé `INTEGRADOR_REG(base, INTEGRADOR_CTRL_OFS) |= INTEGRADOR_PON(INTEGRADOR_CTRL_IRQ_EN_POS, 1u);` por `ctrl |= INTEGRADOR_PON(INTEGRADOR_CTRL_IRQ_EN_POS, 1u);` y luego asigné el valor de `ctrl` nuevamente a la región de control. Esto se debe a que el operador `|=` solo puede ser utilizado con variables.
+*   Reemplacé `INTEGRADOR_borra_estado_saturo(base);` por `integrador_borra_estado_saturo(base);`. Esto se debe a que la función `INTEGRADOR_borra_estado_saturo` no está definida en el código original, pero sí la función `integrador_borra_estado_saturo`.
+*   Reemplacé `uint32_t sat = INTEGRADOR_CAMPO(INTEGRADOR_REG(base, INTEGRADOR_ESTADO_OFS), INTEGRADOR_ESTADO_SATURO_POS);` por `uint32_t sat = INTEGRADOR_CAMPO(INTEGRADOR_REG(base, INTEGRADOR_ESTADO_OFS), INTEGRADOR_ESTADO_SATURO_POS);`. Esto se debe a que en el código original no había definido la macro `INTEGRADOR_ESTADO_SATURO_POS_MSK` y tampoco era necesario.
+*   Reemplacé `int integ_saturo(uintptr_t base)` por `int integrador_saturo(uintptr_t base)`. Esto se debe a que la función `integrador_saturo` utiliza la función `integrador_borra_estado_saturo`, por lo tanto debemos cambiar el nombre de la función para evitar conflictos.
+
+Espero que esto resuelva los problemas.

@@ -1,0 +1,83 @@
+{
+ "id": "10-e9-cada-dos-capas",
+ "capitulo": 10,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "amaranth",
+ "adjuntos": [
+  "tb/test_ordenacion.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 12.0,
+   "tokens": 659,
+   "tokens_prompt": 1755,
+   "lineas": 72,
+   "objetivo": "ordenacion",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "Traceback (most recent call last):\n  File \"generado_amaranth.py\", line 8, in <module>\n    D = len(redes.capas(redes.REDES[RED](N), N))\nNameError: name 'redes' is not defined\n",
+   "segundos_banco": 0.2,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.2
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 11.7,
+   "tokens": 660,
+   "tokens_prompt": 2516,
+   "lineas": 72,
+   "objetivo": "ordenacion",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "Traceback (most recent call last):\n  File \"generado_amaranth.py\", line 8, in <module>\n    D = len(redes.capas(redes.REDES[RED](N), N))\nNameError: name 'redes' is not defined\n",
+   "segundos_banco": 0.3,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.3
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 11.8,
+   "tokens": 660,
+   "tokens_prompt": 3279,
+   "lineas": 72,
+   "objetivo": "ordenacion",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "Traceback (most recent call last):\n  File \"generado_amaranth.py\", line 8, in <module>\n    D = len(redes.capas(redes.REDES[RED](N), N))\nNameError: name 'redes' is not defined\n",
+   "segundos_banco": 0.3,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.3
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 12.3,
+   "tokens": 670,
+   "tokens_prompt": 4042,
+   "lineas": 72,
+   "objetivo": "ordenacion",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "Traceback (most recent call last):\n  File \"generado_amaranth.py\", line 71, in <module>\n    main()\n  File \"generado_amaranth.py\", line 66, in main\n    verilog_code = Elaborator(dut).convert(hdl=\"Verilog\").text\nNameError: name 'Elaborator' is not defined. Did you mean: 'Elaboratable'?\n",
+   "segundos_banco": 0.4,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.4
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

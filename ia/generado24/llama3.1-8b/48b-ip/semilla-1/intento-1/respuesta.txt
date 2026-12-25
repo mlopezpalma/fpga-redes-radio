@@ -1,0 +1,69 @@
+Aquí te dejo el `ip.yaml` completo para la IP del receptor LoRa:
+```yaml
+nombre: lora_rx
+titulo: Receptor LoRa con FFT 28a y demodulación por bin
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: lora_rx
+  ficheros: [hdl/48b-lora/lora_rx.v]
+  datos: [rtl/chirp_sf7.hex, rtl/w8.hex, rtl/w16.hex, rtl/w32.hex, rtl/w64.hex, rtl/w128.hex]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos:
+    - puerto: SF
+      valor: 7
+parametros:
+  M: {valor: 128, descripcion: muestras por símbolo}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el receptor}
+      - {nombre: SF, bits: "7:0", acceso: ro, puerto: sf, descripcion: frecuencia de muestreo}
+flujos:
+  entrada:
+    - nombre: x
+      datos: [ent_re, ent_im]
+      valido: x_val
+      listo: "~llena"
+      ultimo: "@cada 128"
+      signo: true
+  salida:
+    - nombre: sim
+      datos: [sim[6:0], pico[32:0]]
+      valido: y_val
+      listo: "~llena"
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: chirp, puerto: chirp_o, descripcion: chirp de salida, reposo: 1}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*127"}
+      salidas: {sim: "modelo.demodula(x)"}
+    - nombre: chirp
+      programa: {CTRL.SF: 7, CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*128"}
+      salidas: {chirp_o: "modelo.chirp([99])"}
+```
+Este archivo define la IP del receptor LoRa con FFT 28a y demodulación por bin. La IP tiene los siguientes componentes:
+
+* El núcleo `lora_rx` es el módulo principal de la IP.
+* Los ficheros `hdl/48b-lora/lora_rx.v`, `rtl/chirp_sf7.hex`, `rtl/w8.hex`, `rtl/w16.hex`, `rtl/w32.hex`, `rtl/w64.hex` y `rtl/w128.hex` son los que se leen por el núcleo.
+* El reloj es `clk` y el reset es `rst`.
+* La habilitación del receptor es controlada por el campo `CTRL.EN`.
+* Los registros `CTRL` y `ESTADO` contienen los campos necesarios para la IP.
+* Los flujos de entrada y salida son `x` y `sim`, respectivamente. El flujo de entrada tiene un crédito de 128:1 y un FIFO de 16 palabras.
+* La interrupción es controlada por el campo `CTRL.IRQ_EN`.
+* La prueba consiste en enviar seis chirps sin ruido y doce símbolos al azar con SNR -5 dB, seguidos de tres símbolos de ceros.
+
+Espero que esto sea lo que estabas buscando. ¡Si tienes alguna pregunta o necesitas más ayuda, no dudes en preguntar!

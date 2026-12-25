@@ -1,0 +1,58 @@
+nombre: pwm_centrado
+titulo: PWM Centrado sin Tiempo Muerto
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: pwm_centrado_ts
+  ficheros: [rtl/pwm_centrado.v]
+parametros:
+  W: {valor: 12, descripcion: Ancho del período en bits}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Control de habilitación}
+  - nombre: ESTADO
+    acceso: ro
+    puerto: estado, descripcion: Estado del PWM
+    campos:
+      - {nombre: VALLE, acceso: w1c, reset: 0, puerto: inicio, descripcion: Inicio del ciclo en el valle}
+  - nombre: PER
+    acceso: rw
+    reset: 0x0A, descripcion: Periodo medio en ciclos (2^W)
+  - nombre: CICLO
+    acceso: rw
+    reset: 0, descripcion: Ciclos altos a cada lado del valle
+  - nombre: TM
+    acceso: rw
+    reset: 1, descripcion: Tiempo muerto en ciclos
+flujos:
+  entrada:
+    - nombre: per
+      datos: per
+      valido: per_val
+      listo: "~llena"
+  salida:
+    - nombre: alto
+      datos: alto
+      valido: alto_val
+      listo: ""
+    - nombre: bajo
+      datos: bajo
+      valido: bajo_val
+      listo: ""
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.VALLE], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: alto, puerto: pwm_o[0], descripcion: Salida alto del PWM, reposo: 1}
+  - {nombre: bajo, puerto: pwm_o[1], descripcion: Salida bajo del PWM, reposo: 1}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: onda
+      programa: {CTRL.EN: 1}
+      entradas: {per: "10", ciclo: "3", tm: "2"}
+      salidas: {alto: "resultado.alto", bajo: "resultado.bajo"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {per: [50], ciclo: [25], tm: [3]}}, ciclos: 500, para: {CTRL.EN: 0}}

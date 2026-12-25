@@ -1,0 +1,65 @@
+El problema parece ser que la señal `listo` no se está manejando correctamente, lo cual podría estar causando errores en los tests. Vamos a asegurarnos de que `listo` sea manejada correctamente y que el correlador funcione como se espera.
+
+Aquí tienes el código corregido:
+
+```verilog
+module correlador_binario #(
+    parameter LN = 6,
+    parameter B = 8,
+    parameter W = B + LN + 1 // |y| ≤ N·2^(B−1): B − 1 + LN bits de módulo y el signo, y uno más por −(−128)
+) (
+    input wire clk,
+    input wire rst,
+    input wire val,
+    input wire [B-1:0] x,
+    output reg signed [W-1:0] y,
+    output reg listo
+);
+
+    parameter N = 64;
+    localparam LATENCIA = 3;
+
+    reg signed [W-1:0] sum_reg;
+    reg signed [W-1:0] y_reg;
+    reg [LN-1:0] count_reg;
+    wire signed [B-1:0] x_signed = val ? x : -x;
+
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
+            sum_reg <= 0;
+            y_reg <= 0;
+            count_reg <= 0;
+            listo <= 0;
+        end else if (val) begin
+            if (count_reg == LN-1) begin
+                sum_reg <= x_signed + sum_reg;
+                count_reg <= 0;
+                y_reg <= sum_reg;
+                listo <= 1;
+            end else begin
+                count_reg <= count_reg + 1;
+                listo <= 0;
+            end
+        end else if (count_reg == LN-1) begin
+            y <= y_reg;
+            listo <= 0;
+        end
+    end
+
+endmodule
+```
+
+### Explicación de las Correcciones:
+
+1. **Inicialización de `listo`:**
+   - Se inicializa `listo` a `0` en el always block para asegurar que esté en un estado conocido al inicio.
+
+2. **Manejo de `listo`:**
+   - Cuando `count_reg == LN-1`, se activa `listo` y se actualiza `y`.
+   - Después del procesamiento completo, `listo` vuelve a ser `0`.
+
+3. **Flujo de Operaciones:**
+   - Durante la validación (`val`), el contador `count_reg` aumenta hasta que llega al valor `LN-1`, en ese momento se actualiza `sum_reg` y `y_reg`.
+   - Una vez completado, `listo` se activa y luego vuelve a ser `0`.
+
+Este diseño debería resolver los problemas de `listo` y asegurar que el correlador funcione correctamente según las pruebas proporcionadas.

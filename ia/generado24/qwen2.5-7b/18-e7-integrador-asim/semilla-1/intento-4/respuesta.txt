@@ -1,0 +1,83 @@
+He revisado la implementación más de cerca y he identificado que el problema podría estar en cómo se maneja la saturación asimétrica. Asegurémonos de que el valor `y` sea claramente asignado dentro del rango `[−2^(A-1), 2^(A-1) − 1]`.
+
+Aquí está el código corregido:
+
+```verilog
+module integrador_asim #(parameter W=16, A=20) (
+    input  wire clk,
+    input  wire rst,
+    input  wire x_val,
+    input  wire resta,
+    input  wire [W-1:0] x,
+    output reg [A-1:0] y,
+    output reg sat
+);
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
+            y <= 0;
+            sat <= 0;
+        end else if (x_val) begin
+            if (resta) begin
+                y <= y - x;
+            end else begin
+                y <= y + x;
+            end
+
+            // Saturación asimétrica
+            if (y > (1 << A) - 1) begin
+                sat <= 1;
+                y <= (1 << A) - 1; // Máximo valor
+            end else if (y < -(1 << (A-1))) begin
+                sat <= 1;
+                y <= -(1 << (A-1)); // Mínimo valor
+            end else begin
+                sat <= 0;
+            end
+        end
+    end
+endmodule
+```
+
+Este código asegura que:
+1. `y` se actualice correctamente en cada ciclo donde `x_val` es alto.
+2. La saturación asimétrica se aplica correctamente tanto para valores positivos como negativos.
+
+Asegúrate de que este diseño cumpla con todas las pruebas y condiciones especificadas. Aquí está el código completo:
+
+```verilog
+module integrador_asim #(parameter W=16, A=20) (
+    input  wire clk,
+    input  wire rst,
+    input  wire x_val,
+    input  wire resta,
+    input  wire [W-1:0] x,
+    output reg [A-1:0] y,
+    output reg sat
+);
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
+            y <= 0;
+            sat <= 0;
+        end else if (x_val) begin
+            if (resta) begin
+                y <= y - x;
+            end else begin
+                y <= y + x;
+            end
+
+            // Saturación asimétrica
+            if (y > (1 << A) - 1) begin
+                sat <= 1;
+                y <= (1 << A) - 1; // Máximo valor
+            end else if (y < -(1 << (A-1))) begin
+                sat <= 1;
+                y <= -(1 << (A-1)); // Mínimo valor
+            end else begin
+                sat <= 0;
+            end
+        end
+    end
+endmodule
+```
+
+Este código debería resolver los problemas identificados y cumplir con las especificaciones proporcionadas.

@@ -1,0 +1,88 @@
+nombre: horner
+titulo: Polinomio de Horner de 15 coeficientes y 16 bits
+version: "1.0"
+modelo: modelo.py
+
+nucleo:
+  modulo: horner
+  ficheros: [rtl/horner.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+
+parametros:
+  W:     {valor: 16, descripcion: anchos de los puertos}
+  F:     {valor: 15, descripcion: desplazamiento de los productos en la suma}
+  ETAPAS: {valor: 4, descripcion: número de segmentos}
+
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en}
+      - {nombre: IRQ_EN, bits: "1", acceso: w1c, reset: 0, puerto: irq_en}
+
+  - nombre: FORMA
+    desp: 0x08
+    descripcion: Forma del polinomio
+    campos:
+      - {nombre: ETAPAS, bits: "4[3:0]", acceso: ro}
+      - {nombre: F, bits: "5[4:0]", acceso: ro}
+
+  - nombre: C0...C4
+    desp: 0x10
+    descripcion: Coeficientes del polinomio
+    campos:
+      - {nombre: C4, bits: "15[14:0]", acceso: rw}
+      - {nombre: C3, bits: "15[14:0]", acceso: rw}
+      - {nombre: C2, bits: "15[14:0]", acceso: rw}
+      - {nombre: C1, bits: "15[14:0]", acceso: rw}
+      - {nombre: C0, bits: "15[14:0]", acceso: rw}
+
+  - nombre: ESTADO
+    desp: 0x20
+    descripcion: Estado del polinomio
+    campos:
+      - {nombre: OCUPACION, bits: "1", acceso: ro}
+
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: val_ent
+      listo: "~llena"
+      signo: true
+
+  salida:
+    - nombre: y
+      datos: y
+      valido: val_sal
+      pide: lee
+      latencia: 5
+      fifo: 16
+      credito: x
+
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+
+conduits:
+  - {nombre: val_ent, puerto: val_ent, descripcion: Entrada del polinomio}
+  - {nombre: val_sal, puerto: val_sal, descripcion: Salida del polinomio}
+
+prueba:
+  parametros: {F_CLK: 10000000}
+  bucle: {}
+  flujo:
+    - nombre: coseno
+      programa: {CTRL.EN: 1}
+      entradas: {x: "math.cos(2*math.pi*32767/65536)"}
+      salidas: {y: "horner(x, [0, 0, 0, 0, 0.70710678118])"}
+
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}

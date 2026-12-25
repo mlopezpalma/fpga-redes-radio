@@ -1,0 +1,83 @@
+{
+ "id": "17-e8-media-exp-k",
+ "capitulo": 17,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_media_exp_k.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 4.0,
+   "tokens": 214,
+   "tokens_prompt": 1015,
+   "lineas": 29,
+   "objetivo": "media_exp_k",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:15: error: Cannot assign to array y. Did you forget a word index?\ngenerado.v:19: error: Array cannot be indexed by a range.\ngenerado.v:23: error: Cannot assign to array y. Did you forget a word index?\n3 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 3.8,
+   "tokens": 218,
+   "tokens_prompt": 1343,
+   "lineas": 31,
+   "objetivo": "media_exp_k",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:28: warning: implicit definition of wire 'y'.\ngenerado.v:28: error: Array y_reg needs an array index here.\ngenerado.v:28: error: Unable to elaborate r-value: y_reg\ngenerado.v:15: error: Cannot assign to array y_reg. Did you forget a word index?\ngenerado.v:19: error: Array cannot be indexed by a range.\ngenerado.v:23: error: Cannot assign to array y_reg. Did you forget a word index?\n5 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 5.1,
+   "tokens": 291,
+   "tokens_prompt": 1730,
+   "lineas": 31,
+   "objetivo": "media_exp_k",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:28: warning: implicit definition of wire 'y'.\ngenerado.v:19: error: Array cannot be indexed by a range.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 4.9,
+   "tokens": 282,
+   "tokens_prompt": 2108,
+   "lineas": 29,
+   "objetivo": "media_exp_k",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:19: error: Array cannot be indexed by a range.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

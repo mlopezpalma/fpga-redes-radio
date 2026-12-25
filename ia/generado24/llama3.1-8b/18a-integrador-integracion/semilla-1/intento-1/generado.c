@@ -1,0 +1,28 @@
+#include "integrador.h"
+#include <stdint.h>
+
+int integ_inicia(uintptr_t base, int restar) {
+    uint32_t id = INTEGRADOR_REG(base, INTEGRADOR_ID_OFS);
+    if (id != INTEGRADOR_ID_RESET) {
+        return -1;
+    }
+    
+    INTEGRADOR_REG(base, INTEGRADOR_CTRL_OFS) &= ~INTEGRADOR_PON(INTEGRADOR_CTRL_EN_POS, 1u);
+    INTEGRADOR_REG(base, INTEGRADOR_CTRL_OFS) |= INTEGRADOR_PON(INTEGRADOR_CTRL_RESTA_POS, restar);
+    INTEGRADOR_REG(base, INTEGRADOR_CTRL_OFS) |= INTEGRADOR_PON(INTEGRADOR_CTRL_IRQ_EN_POS, 1u);
+    
+    INTEGRADOR_borra_estado_saturo(base);
+    
+    return 0;
+}
+
+int32_t integ_lee(uintptr_t base) {
+    uint32_t acum = INTEGRADOR_REG(base, INTEGRADOR_ACUM_OFS);
+    return (acum >> (INTEGRADOR_ACUM_VALOR_POS + 20)) ^ ((1u << 31) - 1);
+}
+
+int integ_saturo(uintptr_t base) {
+    uint32_t sat = INTEGRADOR_CAMPO(INTEGRADOR_REG(base, INTEGRADOR_ESTADO_OFS), INTEGRADOR_ESTADO_SATURO_POS);
+    INTEGRADOR_borra_estado_saturo(base);
+    return sat;
+}

@@ -1,0 +1,59 @@
+Lo siento, parece que faltaba la ruta correcta para el archivo de Verilog del núcleo. Aquí te dejo el `ip.yaml` corregido:
+```yaml
+nombre: cnn_extractor
+titulo: Extractor CNN
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: cnn_extractor_ts
+  ficheros: [hdl/55a-conv2d/rtl/cnn_extractor_ts.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {}
+parametros:
+  N: {valor: 28, descripcion: ancho de la imagen}
+  F_CLK: {valor: 100000000, expone: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita}
+      - {nombre: SOF, bits: "0", acceso: ro, puerto: sof, descripcion: señal de inicio de píxel}
+      - {nombre: VAL_S, bits: "0", acceso: w1c, puerto: val_s, descripcion: salida de valor del píxel}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: conteo de píxeles procesados}
+flujos:
+  entrada:
+    - nombre: x
+      datos: pix_e[7:0]
+      valido: val_e
+      listo: "~llena"
+      ultimo: "@cada 16"
+      signo: false
+  salida:
+    - nombre: y
+      datos: pix_s[63:0]
+      valido: val_s
+      listo: "sin_listo"
+      pide: "leer"
+      latencia: 1
+      fifo: 32
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: sof_o, puerto: sof_o, descripcion: señal de inicio de píxel, reposo: 0}
+prueba:
+  parametros: {}
+  bucle: {}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.cnn_extractor(x)"}
+interrupcion:
+  - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```
+En este caso, la ruta del archivo de Verilog del núcleo es `hdl/55a-conv2d/rtl/cnn_extractor_ts.v`. Esto debería funcionar correctamente.

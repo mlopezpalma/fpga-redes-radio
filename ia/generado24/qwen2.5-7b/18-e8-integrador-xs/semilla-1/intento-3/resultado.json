@@ -1,0 +1,32 @@
+{
+ "intento": 3,
+ "segundos_generacion": 11.4,
+ "tokens": 621,
+ "tokens_prompt": 3518,
+ "lineas": 32,
+ "objetivo": "integrador_xs",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_integrador_xs/icarus": {
+   "pasan": 0,
+   "fallan": 5,
+   "segundos": 0.6
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 3,
+  "senales": [
+   "y"
+  ],
+  "lsb1": 0.0,
+  "prueba": "test_integrador_xs"
+ },
+ "errores_sim": "                                                       AssertionError: 144 ciclos distintos; el primero, el 1: esperaba (-32768, 0), entrada (0, 1, 0, -32768)\nINFO     cocotb.regression                  running test_integrador_xs.huecos_y_reset (3/5)\nWARNING  cocotb.regression                  test_integrador_xs.huecos_y_reset failed\n                                                          File \"test_integrador_xs.py\", line 66, in huecos_y_reset\n                                                        AssertionError: 297 ciclos distintos; el primero, el 1: esperaba (-11083, 0), entrada (0, 1, 1, 31986)\nINFO     cocotb.regression                  running test_integrador_xs.aleatoria (4/5)\nWARNING  cocotb.regression                  test_integrador_xs.aleatoria failed\n                                                          File \"test_integrador_xs.py\", line 75, in aleatoria\n                                                        AssertionError: 4999 ciclos distintos; el primero, el 1: esperaba (29805, 0), entrada (0, 1, 0, 13877)\nINFO     cocotb.regression                  running test_integrador_xs.frontera (5/5)\nWARNING  cocotb.regression                  test_integrador_xs.frontera failed\n                                                          File \"test_integrador_xs.py\", line 86, in frontera\n                                                        AssertionError: 39 ciclos distintos; el primero, el 1: esperaba (32767, 0), entrada (0, 1, 0, 32767)\nINFO     cocotb.regression                  *******************************************************************************************\n                                                        ** test_integrador_xs.saturacion       FAIL         751.00           0.01     134797.60  **\n                                                        ** test_integrador_xs.extremos         FAIL        1531.00           0.01     148717.49  **\n                                                        ** test_integrador_xs.huecos_y_reset   FAIL        3021.00           0.02     143009.10  **\n                                                        ** test_integrador_xs.aleatoria        FAIL       50021.00           0.35     141236.24  **\n                                                        ** test_integrador_xs.frontera         FAIL         451.00           0.00     143707.87  **\n                                                        *******************************************************************************************",
+ "segundos_banco": 1.0,
+ "tipo_fallo": "otro"
+}

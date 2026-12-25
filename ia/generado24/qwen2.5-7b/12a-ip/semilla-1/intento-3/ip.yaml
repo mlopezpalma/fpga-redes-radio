@@ -1,0 +1,47 @@
+nombre: carga
+titulo: Carga 41 tomas con interrupción
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: carga_ts
+  ficheros: [rtl/carga.v]
+parametros:
+  K: {valor: 4, descripcion: tomas}
+  W: {valor: 16, expone: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita el núcleo}
+  - nombre: ESTADO
+    acceso: ro
+    puerto: estado
+    campos:
+      - {nombre: FIN, bits: "1", acceso: w1c, pone: fin, reset: 0, descripcion: Parada con la firma final}
+      - {nombre: PARADA, bits: "32", acceso: ro, reset: 0, valor: 0, descripcion: Último estado del contador}
+  - nombre: FIRMA
+    acceso: ro
+    puerto: firma
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: fin, puerto: fin, descripcion: Salida de parada con la firma final, reposo: 0}
+prueba:
+  parametros: {K: 4, W: 16, CICLOS: 300}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.carga(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista}"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}

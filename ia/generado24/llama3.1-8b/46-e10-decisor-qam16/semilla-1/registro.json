@@ -1,0 +1,94 @@
+{
+ "id": "46-e10-decisor-qam16",
+ "capitulo": 46,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 14.9,
+   "tokens": 865,
+   "tokens_prompt": 467,
+   "lineas": 85,
+   "objetivo": "decisor_qam16",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:45: syntax error\ngenerado.v:45: error: Malformed conditional expression.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 16.0,
+   "tokens": 919,
+   "tokens_prompt": 1400,
+   "lineas": 85,
+   "objetivo": "decisor_qam16",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:79: error: All but the final index in a chain of indices must be a single value, not a range.\ngenerado.v:79: error: Unable to elaborate r-value: d['sd3:'sd0]['sd1]\ngenerado.v:67: error: the number of indices (2) is greater than the number of dimensions (1).\n3 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 17.4,
+   "tokens": 975,
+   "tokens_prompt": 2451,
+   "lineas": 84,
+   "objetivo": "decisor_qam16",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_decisor_qam16/icarus": {
+     "pasan": 0,
+     "fallan": 3,
+     "segundos": 0.3
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_decisor_qam16.bordes failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_decisor_qam16.py\", line 66, in bordes\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: decisor_qam16 contains no child object named z_val. Did you mean: 'd_val'?\nINFO     cocotb.regression                  running test_decisor_qam16.aleatoria (2/3)\nWARNING  cocotb.regression                  test_decisor_qam16.aleatoria failed\n                                                          File \"test_decisor_qam16.py\", line 75, in aleatoria\nINFO     cocotb.regression                  running test_decisor_qam16.cadena (3/3)\n                                                            16-QAM de extremo a extremo: sin ruido no hay errores; con Eb/N0 = 10 dB, BER cerca de la teoría.\nWARNING  cocotb.regression                  test_decisor_qam16.cadena failed\n                                                          File \"test_decisor_qam16.py\", line 86, in cadena\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_decisor_qam16.bordes      FAIL           0.00           0.00          0.00  **\n                                                        ** test_decisor_qam16.aleatoria   FAIL           0.00           0.01          0.00  **\n                                                        ** test_decisor_qam16.cadena      FAIL           0.00           0.00          0.00  **\n                                                        **************************************************************************************",
+   "segundos_banco": 2.2,
+   "tipo_fallo": "no sintetizable",
+   "segundos_juez": 2.2
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 15.9,
+   "tokens": 862,
+   "tokens_prompt": 3817,
+   "lineas": 77,
+   "objetivo": "decisor_qam16",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:71: error: All but the final index in a chain of indices must be a single value, not a range.\ngenerado.v:71: error: Unable to elaborate r-value: d['sd3:'sd0]['sd1]\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

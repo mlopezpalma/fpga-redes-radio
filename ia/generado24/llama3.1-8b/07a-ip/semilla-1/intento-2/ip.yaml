@@ -1,0 +1,61 @@
+nombre: suma_ventana_sv
+titulo: Suma de ventana
+version: "1.0"
+
+nucleo:
+  modulo: suma_ventana_sv
+  ficheros: [rtl/suma_ventana.sv]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+
+parametros:
+  W:     {valor: 12, descripcion: anchura de x}
+  N:     {valor: 8, descripcion: tamaño de la ventana}
+  ARQ:   {valor: 2, descripcion: registros de arquitectura}
+
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita}
+      - {nombre: IRQ_EN, bits: "1", acceso: w1c, reset: 0, puerto: irq_en, descripcion: interrupción}
+
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: ent_val
+      listo: "~llena"
+      signo: true
+
+  salida:
+    - nombre: y
+      datos: y
+      valido: sal_val
+      listo: ~llena
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+
+conduits:
+  - {nombre: suma_o, puerto: suma_o, descripcion: ..., reposo: 0}
+  - {nombre: x_o, puerto: x, descripcion: ..., reposo: 32767}
+
+prueba:
+  parametros: {}
+  bucle: {}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.suma_ventana(x)"}
+
+conduits:
+  - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}

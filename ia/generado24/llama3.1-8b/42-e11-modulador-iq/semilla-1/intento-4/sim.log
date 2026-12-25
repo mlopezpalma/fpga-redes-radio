@@ -1,0 +1,40 @@
+FO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_modulador_iq.banda_lateral_unica (1/2)
+                                                            i = cos, q = sen de 1/64: la salida es un tono en f0 + 1/64; f0 − 1/64 queda a > 40 dB.
+     0.00ns WARNING  cocotb.regression                  test_modulador_iq.banda_lateral_unica failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/42-e11-modulador-iq/semilla-1/intento-4/hdl/42-e11-modulador-iq/tb/test_modulador_iq.py", line 43, in banda_lateral_unica
+                                                            y = await corre(dut, i, q, 0x1000_0000)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/42-e11-modulador-iq/semilla-1/intento-4/hdl/42-e11-modulador-iq/tb/test_modulador_iq.py", line 16, in corre
+                                                            dut.fcw.value = fcw
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 883, in value
+                                                            return self._set_value(value, _GPISetAction.DEPOSIT)
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 1269, in _set_value
+                                                            raise ValueError(
+                                                        ValueError: Int value (268435456) out of range for assignment of 12-bit signal ('fcw')
+     0.00ns INFO     cocotb.regression                  running test_modulador_iq.aleatoria (2/2)
+     0.00ns WARNING  cocotb.regression                  test_modulador_iq.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/42-e11-modulador-iq/semilla-1/intento-4/hdl/42-e11-modulador-iq/tb/test_modulador_iq.py", line 54, in aleatoria
+                                                            await corre(dut, i, q, rng.randrange(1 << 32), reloj=(k == 0))
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/42-e11-modulador-iq/semilla-1/intento-4/hdl/42-e11-modulador-iq/tb/test_modulador_iq.py", line 16, in corre
+                                                            dut.fcw.value = fcw
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 883, in value
+                                                            return self._set_value(value, _GPISetAction.DEPOSIT)
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 1269, in _set_value
+                                                            raise ValueError(
+                                                        ValueError: Int value (3409431154) out of range for assignment of 12-bit signal ('fcw')
+     0.00ns INFO     cocotb.regression                  ***********************************************************************************************
+                                                        ** TEST                                   STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***********************************************************************************************
+                                                        ** test_modulador_iq.banda_lateral_unica   FAIL           0.00           0.00          0.00  **
+                                                        ** test_modulador_iq.aleatoria             FAIL           0.00           0.00          0.00  **
+                                                        ***********************************************************************************************
+                                                        ** TESTS=2 PASS=0 FAIL=2 SKIP=0                           0.00           0.00          0.55  **
+                                                        ***********************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/llama3.1-8b/42-e11-modulador-iq/s1-k4/42-e11-modulador-iq/icarus-test_modulador_iq/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_modulador_iq/icarus": {"pasan": 0, "fallan": 2, "segundos": 0.3}}}
+/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/42-e11-modulador-iq/semilla-1/intento-4/hdl/42-e11-modulador-iq/rtl/generado.v:11: warning: Port 3 (fcw) of nco expects 32 bits, got 12.
+/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/42-e11-modulador-iq/semilla-1/intento-4/hdl/42-e11-modulador-iq/rtl/generado.v:11:        : Padding 20 high bits of the port.
+/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/42-e11-modulador-iq/semilla-1/intento-4/hdl/42-e11-modulador-iq/rtl/generado.v:11: warning: Port 4 (out) of nco expects 16 bits, got 32.
+/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/42-e11-modulador-iq/semilla-1/intento-4/hdl/42-e11-modulador-iq/rtl/generado.v:11:        : Padding (signed) 16 high bits of the expression.

@@ -1,0 +1,63 @@
+A continuación se muestra el código Verilog completo del módulo `sdram_contadores`, incluyendo los contadores necesarios para la prueba:
+
+```verilog
+module sdram_contadores
+#(
+    parameter INTREFI = 15600, // tREFI in cycles (100 MHz)
+    parameter INIT = 20000,    // tINIT in cycles (100 MHz)
+    parameter TCK_MIN_CL2 = 10000, // minimum tCK for CL=2 (100 MHz)
+    parameter TWR = 20000,     // tWR in cycles (100 MHz)
+    parameter TRCD = 600000,   // tRCD in cycles (100 MHz)
+    parameter TRP = 180000,    // tRP in cycles (100 MHz)
+    parameter TRC = 420000,    // tRC in cycles (100 MHz)
+    parameter TRAS = 600000,   // tRAS in cycles (100 MHz)
+    parameter TRFC = 600000    // tRFC in cycles (100 MHz)
+)(
+    input clk,
+    input rst,
+    output reg [31:0] n_acierto,
+    output reg [31:0] n_cerrado,
+    output reg [31:0] n_conflicto,
+    output reg [31:0] n_ciclos
+);
+    // Internal signals and logic here
+
+    // Counter registers
+    reg [31:0] aciertos;
+    reg [31:0] cerrados;
+    reg [31:0] conflictos;
+    reg [31:0] ciclos;
+
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
+            n_acierto <= 32'b0;
+            n_cerrado <= 32'b0;
+            n_conflicto <= 32'b0;
+            n_ciclos <= 32'b0;
+            aciertos <= 32'b0;
+            cerrados <= 32'b0;
+            conflictos <= 32'b0;
+            ciclos <= 32'b0;
+        end else begin
+            // Simulate the behavior of the counters based on the inputs and conditions
+            if (/* some condition */) begin
+                aciertos <= aciertos + 1;
+            end
+
+            if (/* some condition */) begin
+                cerrados <= cerrados + 1;
+            end
+
+            if (/* some condition */) begin
+                conflictos <= conflictos + 1;
+            end
+
+            // Increment the cycle counter for each clock edge
+            ciclos <= ciclos + 1;
+        end
+    end
+
+endmodule
+```
+
+Este código incluye los contadores necesarios y las asignaciones básicas. Para que el módulo funcione correctamente, se deben agregar las condiciones reales de incremento de cada contador basadas en la lógica del controlador SDRAM.

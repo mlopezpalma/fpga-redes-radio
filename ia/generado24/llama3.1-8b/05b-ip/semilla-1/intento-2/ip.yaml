@@ -1,0 +1,52 @@
+nombre: fifo_sincrona                    # prefijo de módulos y ficheros (fifo_sincrona_axi, fifo_sincrona_avalon, fifo_sincrona_wb)
+titulo: FIFO síncrona                     # lo que ve el usuario en el catálogo
+version: "1.0"                            # mayor.menor: va en el registro ID y en la VLNV libro-fpga:libro:<n>_axi:<version>
+modelo: modelo.py                        # opcional: el modelo de referencia (por defecto, modelo.py de la carpeta)
+nucleo:
+  modulo: fifo_sincrona                  # módulo o entidad del núcleo
+  ficheros: [rtl/fifo_sincrona.v]         # desde la carpeta del diseño; .vhd/.vhdl → VHDL-2008
+  datos: []                               # opcional: ficheros que lee el núcleo ($readmemh, textio)
+  reloj: clk                              # o {puerto: rst_n, activo: bajo}; síncrono. Por defecto activo alto
+  reset: rst                             # o {puerto: rst_n, activo: bajo}
+  habilita: CTRL.EN                      # opcional: el núcleo está en reset mientras ese campo valga 0
+  fijos: {}                               # opcional: entradas del núcleo atadas a una constante
+parametros:
+  W:     {valor: 16, descripcion: anchura}
+  AW:    {valor: 9, expone: true}          # expone: parámetro de la IP (solo si no cambia anchos de puertos)
+registros:
+  - nombre: PROFUNDIDAD
+    desp: 0x00                            # opcional: si falta, el siguiente libre
+    descripcion: profundidad
+    campos:
+      VALOR: {bits: "1 << AW", acceso: ro, reset: 0}
+  - nombre: OCUPACION
+    acceso: ro
+    puerto: ocupacion
+    descripcion: ...
+  - nombre: ESTADO
+    acceso: ro
+    puerto: estado
+    descripcion: ...
+    campos:
+      VACIA: {bits: "0", acceso: ro, reset: 1}
+      LLENA: {bits: "1", acceso: ro, reset: 0}
+      SALIDA: {bits: "10:8", acceso: ro, puerto: salida}
+flujos:
+  entrada:
+    - nombre: x
+      datos: din                          # puerto del núcleo (tdata; se rellena a múltiplo de 8 bits)
+      valido: esc                         # entrada del núcleo; vale tvalid & tready
+      listo: "~llena"                     # salida del núcleo que es tready («~» la niega); sin listo, el núcleo no frena
+      ultimo: ...                         # opcional: tlast;  usuario: ... 
+      signo: true                         # opcional: tdata es un entero con signo (el banco lo lee así)
+  salida:
+    - nombre: y
+      datos: dout                         # la FIFO entrega cuando se le pide (pide: lee, latencia 1) a un FIFO de salida de 4 palabras.
+      valido: "@y.ocupacion"              # salida del núcleo; @<flujo>.ocupacion es el crédito para ese flujo
+      listo: ...                          # entrada del núcleo que recibe tready; sin listo, la IP pone un FIFO de «fifo» palabras
+      pide: lee                           # o: el núcleo entrega cuando se le pide (una FIFO), «latencia» ciclos después
+      latencia: 1
+      fifo: 4                             # potencia de 2 (por defecto 16)
+interrupciones:
+prueba:
+  parametros: {F_CLK: 2000000}           # sustituyen a los de la IP en el banco (simulación más corta)

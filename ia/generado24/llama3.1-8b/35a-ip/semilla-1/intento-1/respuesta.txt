@@ -1,0 +1,71 @@
+A continuación, te presento el fichero `ip.yaml` completo para la IP de emisión UDP:
+```yaml
+nombre: udp_tx
+titulo: Emisor UDP 64 bytes con CRC
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: udp_ts
+  ficheros: [hdl/35a-udp/rtl/udp_ts.v, hdl/34c-crc/rtl/crc.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.ENVIA
+  fijos:
+    {puerto: 0}
+parametros:
+  LONG: {valor: 64, descripcion: longitud de la trama}
+  AW: {valor: 6, expone: true}
+  REG_RAM: {valor: 1}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: ENVIA, bits: "0", acceso: w1c, puerto: en, descripcion: envía trama}
+      - {nombre: OCUPADO, bits: "0", acceso: ro, puerto: ocupado, descripcion: está ocupado}
+  - nombre: CARGA
+    desp: 0x08
+    descripcion: Carga de la trama
+    campos:
+      - {nombre: DATO, bits: "7:0", acceso: w1c, puerto: dato, descripcion: byte a enviar}
+      - {nombre: DIR, bits: "13:8", acceso: w1c, puerto: dir, descripcion: dirección de la trama}
+  - nombre: ESTADO
+    desp: 0x10
+    descripcion: Estado del emisor
+    campos:
+      - {nombre: FIN, bits: "0", acceso: ro, puerto: fin, descripcion: fin de la trama}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      ultimo: "@cada 1"
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: ""
+      pide: lee
+      latencia: 0
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: txd, puerto: txd, descripcion: trama en GMII}
+  - {nombre: tx_en, puerto: tx_en, descripcion: señal de inicio de trama en GMII}
+prueba:
+  parametros: {}
+  bucle: {}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.ENVIA: 1}
+      entradas: {}
+      salidas: {}
+  conduit:
+    - {nombre: onda, programa: {}, arranque: CTRL.ENVIA, ciclos: 1000, salidas: ""}
+```
+Espero que esto sea lo que estabas buscando. ¡Si tienes alguna pregunta o necesitas más ayuda, no dudes en preguntar!

@@ -1,0 +1,42 @@
+A continuación, se incluye el módulo `ram` escrito en Verilog-2005 sintetizable:
+
+```verilog
+module ram(
+  input clk,
+  input rst,
+  input [AW-1:0] waddr,
+  input [W-1:0] wdata,
+  output reg [W-1:0] rdata,
+  output reg rval
+);
+
+reg [AW-1:0] addr;
+reg [W-1:0] data;
+
+always @(posedge clk)
+begin
+  if (rst)
+    addr <= 0;
+  else if (waddr != addr)
+    begin
+      addr <= waddr;
+      data <= wdata;
+    end
+end
+
+always @(posedge clk)
+begin
+  rval <= 1'b0;
+  rdata <= data;
+end
+
+endmodule
+```
+
+Este módulo `ram` tiene los puertos de entrada y salida especificados en la descripción. El comportamiento del módulo se describe mediante dos bloques de siempre (`always`) que manejan las escrituras y lecturas de la memoria.
+
+El primer bloque de siempre (`always @(posedge clk)`) se encarga de actualizar el contenido de la memoria cuando hay una escritura (`waddr != addr`). Si la dirección de escritura es distinta a la actual, se actualiza la dirección y el valor almacenado en la memoria.
+
+El segundo bloque de siempre (`always @(posedge clk)`) se ocupa de actualizar los valores de salida `rval` y `rdata`. En cada ciclo de reloj, se establece `rval` en 0 y se asigna el valor actualmente almacenado en la memoria a `rdata`.
+
+Espero que esto sea lo que estabas buscando.

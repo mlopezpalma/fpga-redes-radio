@@ -1,0 +1,75 @@
+```yaml
+nombre: 20b-conmutador-axis
+titulo: Modelo de conmutador para datos de 20 bits en bus AXI-Stream
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: conmutador
+  ficheros: [rtl/conmutador.v]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  M:     {valor: 4, descripcion: maestros}
+  S:     {valor: 2, descripcion: esclavos}
+  DW:    {valor: 16, descripcion: anchura de datos en bits}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el conmutador}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: contador de paquetes}
+flujos:
+  entrada: 
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      ultimo: ...  
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: ...
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}  
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.fir(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+relojes:
+  - {nombre: wclk, puerto: wclk, reset: wrst, mhz: 150}
+nucleo.reloj: null
+flujos.salida[].relacion: "1:4"
+flujos.salida[].ultimo: "@cada 4"
+nativo: {bus: avalon, prefijo: avs_, latencia_lectura: 1, error: false, fuera_lee_cero: true}
+compuesta:
+  celdas: [{nombre: fir, diseno: 26a-fir}, {nombre: cic, diseno: 29a-cic}]
+  conexiones: [[fir/m_axis_y, cic/s_axis_x]]
+hls:
+  fuentes: [hls/conmutador.cpp]
+  incluye: [hls/conmutador.h]
+  funcion: conmutador
+  argumentos: [{nombre: x, tipo: "hls::stream<dato_t> &", interfaz: axis, sentido: entrada, signo: true}]
+nucleo.anchos: {sal_k: "$clog2(M)"} 
+flujos[].datos: [sal_re, sal_im]
+prueba.secuencia:
+  - {nombre: div, pasos: [{escribe: {DIVIDENDO: 1000}}, {espera: 10}, {lee: {COCIENTE: "1000 // 7"}}]}
+```

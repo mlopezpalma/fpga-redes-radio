@@ -1,0 +1,53 @@
+```yaml
+nombre: suma_ventana
+titulo: Suma Ventana con ARQ = 2
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: suma_ventana_ts
+  ficheros: [rtl/suma_ventana.sv]
+  reloj: clk
+  reset: {puerto: rst_n, activo: bajo}
+parametros:
+  W:     {valor: 12, descripcion: bits de x}
+  N:     {valor: 8,  descripcion: muestras de la ventana}
+  ARQ:   {valor: 2, descripcion: arquitectura}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita la operación}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: posición actual en la ventana}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: ...
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.suma_ventana(x, N=8)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista}"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

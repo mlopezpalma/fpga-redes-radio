@@ -1,0 +1,78 @@
+{
+ "id": "21a-pwm-axil-integracion",
+ "capitulo": 21,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "pwm.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 9.1,
+   "tokens": 505,
+   "tokens_prompt": 1273,
+   "espera_cerrojo": 0.0,
+   "lineas": 63,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "rror=implicit-function-declaration]\n    7 |     if (pwm_comprueba(base) != -1) {\n      |         ^~~~~~~~~~~~~\npwm_driver.c:10:9: error: implicit declaration of function ‘pwm_pon_ctrl_presc’ [-Werror=implicit-function-declaration]\n   10 |         pwm_pon_ctrl_presc(base, presc);\n      |         ^~~~~~~~~~~~~~~~~~\npwm_driver.c:13:9: error: implicit declaration of function ‘pwm_pon_periodo_valor’ [-Werror=implicit-function-declaration]\n   13 |         pwm_pon_periodo_valor(base, 0xFFFF);\n      |         ^~~~~~~~~~~~~~~~~~~~~\npwm_driver.c:16:9: error: implicit declaration of function ‘pwm_borra_estado_fin’ [-Werror=implicit-function-declaration]\n   16 |         pwm_borra_estado_fin(base);\n      |         ^~~~~~~~~~~~~~~~~~~~\npwm_driver.c:19:25: error: implicit declaration of function ‘pwm_ctrl_en’ [-Werror=implicit-function-declaration]\n   19 |         uint32_t ctrl = pwm_ctrl_en(base);\n      |                         ^~~~~~~~~~~\npwm_driver.c:21:13: error: implicit declaration of function ‘pwm_pon_ctrl_en’ [-Werror=implicit-function-declaration]\n   21 |             pwm_pon_ctrl_en(base, 1);\n      |             ^~~~~~~~~~~~~~~\npwm_driver.c:25:9: error: implicit declaration of function ‘pwm_pon_cmp0_valor’ [-Werror=implicit-function-declaration]\n   25 |         pwm_pon_cmp0_valor(base, 0);\n      |         ^~~~~~~~~~~~~~~~~~\npwm_driver.c:26:9: error: implicit declaration of function ‘pwm_pon_cmp1_valor’ [-Werror=implicit-function-declaration]\n   26 |         pwm_pon_cmp1_valor(base, 0);\n      |         ^~~~~~~~~~~~~~~~~~\npwm_driver.c:27:9: error: implicit declaration of function ‘pwm_pon_cmp2_valor’ [-Werror=implicit-function-declaration]\n   27 |         pwm_pon_cmp2_valor(base, 0);\n      |         ^~~~~~~~~~~~~~~~~~\npwm_driver.c:28:9: error: implicit declaration of function ‘pwm_pon_cmp3_valor’ [-Werror=implicit-function-declaration]\n   28 |         pwm_pon_cmp3_valor(base, 0);\n      |         ^~~~~~~~~~~~~~~~~~\npwm_driver.c: In function ‘pwm_ciclo’:\npwm_driver.c:37:28: error: implicit declaration of function ‘pwm_periodo_valor’ [-Werror=implicit-function-declaration]\n   37 |         uint32_t periodo = pwm_periodo_valor(base);\n      |                            ^~~~~~~~~~~~~~~~~\npwm_driver.c: In function ‘pwm_fin’:\npwm_driver.c:57:20: error: implicit declaration of function ‘pwm_estado_fin’ [-Werror=implicit-function-declaration]\n   57 |     uint32_t fin = pwm_estado_fin(base);\n      |                    ^~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 10.1,
+   "tokens": 561,
+   "tokens_prompt": 2511,
+   "espera_cerrojo": 0.0,
+   "lineas": 63,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": ":21: error: ‘PWM_CTRL_EN_MSK’ undeclared (first use in this function)\n   20 |         if ((ctrl & PWM_CTRL_EN_MSK) == 0) {\n      |                     ^~~~~~~~~~~~~~~\npwm_driver.c:21:44: error: implicit declaration of function ‘PWM_PON’ [-Werror=implicit-function-declaration]\n   21 |             PWM_REG(base, PWM_CTRL_OFS) |= PWM_PON(PWM_CTRL_EN_POS, 1);\n      |                                            ^~~~~~~\npwm_driver.c:21:52: error: ‘PWM_CTRL_EN_POS’ undeclared (first use in this function)\n   21 |             PWM_REG(base, PWM_CTRL_OFS) |= PWM_PON(PWM_CTRL_EN_POS, 1);\n      |                                                    ^~~~~~~~~~~~~~~\npwm_driver.c:25:9: error: implicit declaration of function ‘pwm_pon_cmp0_valor’ [-Werror=implicit-function-declaration]\n   25 |         pwm_pon_cmp0_valor(base, 0);\n      |         ^~~~~~~~~~~~~~~~~~\npwm_driver.c:26:9: error: implicit declaration of function ‘pwm_pon_cmp1_valor’ [-Werror=implicit-function-declaration]\n   26 |         pwm_pon_cmp1_valor(base, 0);\n      |         ^~~~~~~~~~~~~~~~~~\npwm_driver.c:27:9: error: implicit declaration of function ‘pwm_pon_cmp2_valor’ [-Werror=implicit-function-declaration]\n   27 |         pwm_pon_cmp2_valor(base, 0);\n      |         ^~~~~~~~~~~~~~~~~~\npwm_driver.c:28:9: error: implicit declaration of function ‘pwm_pon_cmp3_valor’ [-Werror=implicit-function-declaration]\n   28 |         pwm_pon_cmp3_valor(base, 0);\n      |         ^~~~~~~~~~~~~~~~~~\npwm_driver.c: In function ‘pwm_ciclo’:\npwm_driver.c:37:42: error: ‘PWM_PERIODO_OFS’ undeclared (first use in this function)\n   37 |         uint32_t periodo = PWM_REG(base, PWM_PERIODO_OFS);\n      |                                          ^~~~~~~~~~~~~~~\npwm_driver.c: In function ‘pwm_fin’:\npwm_driver.c:57:34: error: ‘PWM_ESTADO_OFS’ undeclared (first use in this function)\n   57 |     uint32_t fin = PWM_REG(base, PWM_ESTADO_OFS) & PWM_ESTADO_FIN_MSK;\n      |                                  ^~~~~~~~~~~~~~\npwm_driver.c:57:52: error: ‘PWM_ESTADO_FIN_MSK’ undeclared (first use in this function)\n   57 |     uint32_t fin = PWM_REG(base, PWM_ESTADO_OFS) & PWM_ESTADO_FIN_MSK;\n      |                                                    ^~~~~~~~~~~~~~~~~~\npwm_driver.c:59:50: error: ‘PWM_ESTADO_FIN_POS’ undeclared (first use in this function)\n   59 |         PWM_REG(base, PWM_ESTADO_OFS) |= PWM_PON(PWM_ESTADO_FIN_POS, 1);\n      |                                                  ^~~~~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 12.0,
+   "tokens": 643,
+   "tokens_prompt": 3810,
+   "espera_cerrojo": 0.0,
+   "lineas": 63,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "c:16:50: error: ‘PWM_ESTADO_FIN_POS’ undeclared (first use in this function)\n   16 |         PWM_REG(base, PWM_ESTADO_OFS) |= PWM_PON(PWM_ESTADO_FIN_POS, 1);\n      |                                                  ^~~~~~~~~~~~~~~~~~\npwm_driver.c:20:21: error: ‘PWM_CTRL_EN_MSK’ undeclared (first use in this function)\n   20 |         if ((ctrl & PWM_CTRL_EN_MSK) == 0) {\n      |                     ^~~~~~~~~~~~~~~\npwm_driver.c:21:52: error: ‘PWM_CTRL_EN_POS’ undeclared (first use in this function)\n   21 |             PWM_REG(base, PWM_CTRL_OFS) |= PWM_PON(PWM_CTRL_EN_POS, 1);\n      |                                                    ^~~~~~~~~~~~~~~\npwm_driver.c:25:9: error: implicit declaration of function ‘pwm_pon_cmp0_valor’ [-Werror=implicit-function-declaration]\n   25 |         pwm_pon_cmp0_valor(base, 0);\n      |         ^~~~~~~~~~~~~~~~~~\npwm_driver.c:26:9: error: implicit declaration of function ‘pwm_pon_cmp1_valor’ [-Werror=implicit-function-declaration]\n   26 |         pwm_pon_cmp1_valor(base, 0);\n      |         ^~~~~~~~~~~~~~~~~~\npwm_driver.c:27:9: error: implicit declaration of function ‘pwm_pon_cmp2_valor’ [-Werror=implicit-function-declaration]\n   27 |         pwm_pon_cmp2_valor(base, 0);\n      |         ^~~~~~~~~~~~~~~~~~\npwm_driver.c:28:9: error: implicit declaration of function ‘pwm_pon_cmp3_valor’ [-Werror=implicit-function-declaration]\n   28 |         pwm_pon_cmp3_valor(base, 0);\n      |         ^~~~~~~~~~~~~~~~~~\npwm_driver.c: In function ‘pwm_ciclo’:\npwm_driver.c:37:42: error: ‘PWM_PERIODO_OFS’ undeclared (first use in this function)\n   37 |         uint32_t periodo = PWM_REG(base, PWM_PERIODO_OFS);\n      |                                          ^~~~~~~~~~~~~~~\npwm_driver.c: In function ‘pwm_fin’:\npwm_driver.c:57:34: error: ‘PWM_ESTADO_OFS’ undeclared (first use in this function)\n   57 |     uint32_t fin = PWM_REG(base, PWM_ESTADO_OFS) & PWM_ESTADO_FIN_MSK;\n      |                                  ^~~~~~~~~~~~~~\npwm_driver.c:57:52: error: ‘PWM_ESTADO_FIN_MSK’ undeclared (first use in this function)\n   57 |     uint32_t fin = PWM_REG(base, PWM_ESTADO_OFS) & PWM_ESTADO_FIN_MSK;\n      |                                                    ^~~~~~~~~~~~~~~~~~\npwm_driver.c:59:50: error: ‘PWM_ESTADO_FIN_POS’ undeclared (first use in this function)\n   59 |         PWM_REG(base, PWM_ESTADO_OFS) |= PWM_PON(PWM_ESTADO_FIN_POS, 1);\n      |                                                  ^~~~~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 14.0,
+   "tokens": 721,
+   "tokens_prompt": 5194,
+   "espera_cerrojo": 0.0,
+   "lineas": 68,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "volatile uint32_t *)((uintptr_t)(base) + (ofs)))\n      |                                                  ^~~\npwm_driver.c: In function ‘pwm_fin’:\npwm_driver.c:62:34: error: ‘PWM_ESTADO_OFS’ undeclared (first use in this function)\n   62 |     uint32_t fin = PWM_REG(base, PWM_ESTADO_OFS) & PWM_CAMPO(PWM_REG(base, PWM_ESTADO_OFS), PWM_ESTADO_FIN_MSK);\n      |                                  ^~~~~~~~~~~~~~\npwm_driver.c:7:50: note: in definition of macro ‘PWM_REG’\n    7 |     (*(volatile uint32_t *)((uintptr_t)(base) + (ofs)))\n      |                                                  ^~~\npwm_driver.c:62:93: error: ‘PWM_ESTADO_FIN_MSK_MSK’ undeclared (first use in this function)\n   62 |     uint32_t fin = PWM_REG(base, PWM_ESTADO_OFS) & PWM_CAMPO(PWM_REG(base, PWM_ESTADO_OFS), PWM_ESTADO_FIN_MSK);\n      |                                                                                             ^~~~~~~~~~~~~~~~~~\npwm_driver.c:8:33: note: in definition of macro ‘PWM_CAMPO’\n    8 | #define PWM_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                 ^\npwm_driver.c:62:93: error: ‘PWM_ESTADO_FIN_MSK_POS’ undeclared (first use in this function)\n   62 |     uint32_t fin = PWM_REG(base, PWM_ESTADO_OFS) & PWM_CAMPO(PWM_REG(base, PWM_ESTADO_OFS), PWM_ESTADO_FIN_MSK);\n      |                                                                                             ^~~~~~~~~~~~~~~~~~\npwm_driver.c:8:45: note: in definition of macro ‘PWM_CAMPO’\n    8 | #define PWM_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                             ^\npwm_driver.c:64:50: error: ‘PWM_ESTADO_FIN_POS_POS’ undeclared (first use in this function)\n   64 |         PWM_REG(base, PWM_ESTADO_OFS) |= PWM_PON(PWM_ESTADO_FIN_POS, 1);\n      |                                                  ^~~~~~~~~~~~~~~~~~\npwm_driver.c:9:42: note: in definition of macro ‘PWM_PON’\n    9 | #define PWM_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                          ^\npwm_driver.c:64:50: error: ‘PWM_ESTADO_FIN_POS_MSK’ undeclared (first use in this function)\n   64 |         PWM_REG(base, PWM_ESTADO_OFS) |= PWM_PON(PWM_ESTADO_FIN_POS, 1);\n      |                                                  ^~~~~~~~~~~~~~~~~~\npwm_driver.c:9:53: note: in definition of macro ‘PWM_PON’\n    9 | #define PWM_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                     ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true
+}

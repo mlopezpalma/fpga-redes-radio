@@ -1,0 +1,45 @@
+```c
+#include "div.h"
+#include <stdint.h>
+#include <stdbool.h>
+
+int div_divide(uintptr_t base, uint32_t a, uint32_t b, uint32_t *q, uint32_t *r) {
+    // Comprueba el ID
+    if (DIV_REG(base, DIV_ID_OFS) != DIV_ID_RESET) {
+        return -1;
+    }
+
+    // Escribe dividendo
+    DIV_REG(base, DIV_DIVIDENDO_OFS) = a;
+
+    // Escribe divisor y lanza la división
+    DIV_REG(base, DIV_DIVISOR_OFS) = b;
+
+    int iteraciones = 0;
+    while (true) {
+        uint32_t estado = DIV_CAMPO(DIV_REG(base, DIV_ESTADO_OFS), DIV_ESTADO_OCUPADO_POS);
+
+        if (iteraciones > 100000) { // Límite de iteraciones
+            return -1;
+        }
+
+        if (estado == 0u) {
+            break; // La división está completa
+        }
+
+        iteraciones++;
+    }
+
+    // Lee cociente y resto
+    *q = DIV_CAMPO(DIV_REG(base, DIV_COCIENTE_OFS), DIV_ESTADO_OCUPADO_POS);
+    *r = DIV_CAMPO(DIV_REG(base, DIV_RESTO_OFS), DIV_ESTADO_OCUPADO_POS);
+
+    return (*b == 0u) ? 1 : 0;
+}
+```
+
+Este código implementa la función `div_divide` que realiza una división entre dos números enteros. Primero comprueba el ID del divisor para asegurarse de que es un divisor compatible. Luego, escribe el dividendo y el divisor en los registros correspondientes y lanza la división.
+
+Mientras la división está en curso, se espera a que el registro `OCUPADO` baje. Si se supera el límite de iteraciones, se devuelve -1 indicando que la división no pudo completarse.
+
+Finalmente, se lee el cociente y el resto del divisor y se devuelven los resultados. Si el divisor es cero, se devuelve 1; en otro caso, se devuelve 0.

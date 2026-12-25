@@ -1,0 +1,83 @@
+{
+ "id": "18-e8-integrador-xs",
+ "capitulo": 18,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_integrador_xs.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 10.9,
+   "tokens": 584,
+   "tokens_prompt": 1689,
+   "lineas": 40,
+   "objetivo": "integrador_xs",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:30: syntax error\ngenerado.v:30: error: malformed statement\ngenerado.v:37: syntax error\ngenerado.v:37: error: syntax error in continuous assignment\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 8.5,
+   "tokens": 477,
+   "tokens_prompt": 2362,
+   "lineas": 40,
+   "objetivo": "integrador_xs",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "le to bind parameter `A' in `integrador_xs'\ngenerado.v:13: error: Dimensions must be constant.\ngenerado.v:13       : This MSB expression violates the rule: (A)-('sd1)\ngenerado.v:12: error: Unable to bind parameter `W' in `integrador_xs'\ngenerado.v:12: error: Dimensions must be constant.\ngenerado.v:12       : This MSB expression violates the rule: (W)-('sd1)\ngenerado.v:4: error: Unable to bind parameter `W' in `integrador_xs'\ngenerado.v:4: error: Dimensions must be constant.\ngenerado.v:4       : This MSB expression violates the rule: (W)-('sd1)\ngenerado.v:11: error: Unable to bind parameter `W' in `integrador_xs'\ngenerado.v:11: error: Dimensions must be constant.\ngenerado.v:11       : This MSB expression violates the rule: (W)+('sd1)\ngenerado.v:7: error: Unable to bind parameter `A' in `integrador_xs'\ngenerado.v:7: error: Dimensions must be constant.\ngenerado.v:7       : This MSB expression violates the rule: (A)-('sd1)\ngenerado.v:37: error: No function named `abs' found in this context (integrador_xs).\ngenerado.v:37: error: Unable to bind wire/reg/memory `LIM' in `integrador_xs'\ngenerado.v:37: error: Unable to elaborate r-value: 12atom2_type_t\n'((abs(y))>(LIM))\ngenerado.v:19: error: y is not a valid l-value in integrador_xs.\ngenerado.v:7:      : y is declared here as wire.\ngenerado.v:20: error: sat is not a valid l-value in integrador_xs.\ngenerado.v:8:      : sat is declared here as wire.\ngenerado.v:29: error: y is not a valid l-value in integrador_xs.\ngenerado.v:7:      : y is declared here as wire.\ngenerado.v:30: error: sat is not a valid l-value in integrador_xs.\ngenerado.v:8:      : sat is declared here as wire.\ngenerado.v:33: error: Unable to bind parameter `W' in `integrador_xs'\ngenerado.v:33: error: Part select expressions must be constant.\ngenerado.v:33:      : This msb expression violates the rule: (W)+('sd1)\ngenerado.v:33: error: Unable to bind parameter `W' in `integrador_xs'\ngenerado.v:33: error: Part select expressions must be constant.\ngenerado.v:33:      : This msb expression violates the rule: (W)+('sd1)\ngenerado.v:33: error: Unable to bind parameter `W' in `integrador_xs'\ngenerado.v:33: error: Part select expressions must be constant.\ngenerado.v:33:      : This msb expression violates the rule: (W)+('sd1)\ngenerado.v:33: error: Unable to bind parameter `W' in `integrador_xs'\ngenerado.v:33: error: Part select expressions must be constant.\ngenerado.v:33:      : This msb expression violates the rule: (W)+('sd1)\n25 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 8.7,
+   "tokens": 455,
+   "tokens_prompt": 3626,
+   "lineas": 44,
+   "objetivo": "integrador_xs",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:32: error: Could not find variable ``s'' in ``integrador_xs''\ngenerado.v:33: error: No function named `min' found in this context (integrador_xs).\ngenerado.v:34: error: No function named `abs' found in this context (integrador_xs).\ngenerado.v:34: error: Unable to bind wire/reg/memory `LIM' in `integrador_xs'\n4 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 8.2,
+   "tokens": 438,
+   "tokens_prompt": 4226,
+   "lineas": 44,
+   "objetivo": "integrador_xs",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:32: error: Could not find variable ``s'' in ``integrador_xs''\ngenerado.v:33: error: Unable to bind wire/reg/memory `s' in `integrador_xs'\ngenerado.v:34: error: No function named `abs' found in this context (integrador_xs).\n3 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

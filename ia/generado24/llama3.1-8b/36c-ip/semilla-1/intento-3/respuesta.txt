@@ -1,0 +1,60 @@
+El problema es que el directorio `hdl/36c-prbs` contiene varios ficheros de Verilog, pero no hay un archivo llamado `prbs.v`. En su lugar, el núcleo se encuentra en `hdl/36c-prbs/prbs.v`.
+
+Aquí te muestro el archivo `ip.yaml` corregido:
+
+```yaml
+nombre: prbs7
+titulo: Generador PRBS7
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: prbs
+  ficheros: [hdl/36c-prbs/prbs.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  N:     {valor: 7, descripcion: grado del polinomio}
+  T:     {valor: 6, descripcion: término de la secuencia}
+  W:     {valor: 10, descripcion: anchura en bits por ciclo}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita el generador}
+      - {nombre: IRYECTA, bits: "1", acceso: w1c, puerto: inyecta, descripcion: Invierte el primer bit de la palabra}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      ultimo: "@cada 10"
+      signo: true
+  salida:
+    - nombre: y
+      datos: gen[9:0]
+      valido: chk_val
+      listo: chk_valid
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+conduits:
+  - {nombre: gen, puerto: gen[9:0], descripcion: Generador PRBS7}
+interrupciones:
+  - {nombre: irq, fuente: [chk_val], habilita: CTRL.IRQ_EN}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.fir(x)"}
+```
+
+He cambiado la ruta del fichero `prbs.v` a `hdl/36c-prbs/prbs.v`.

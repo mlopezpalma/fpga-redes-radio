@@ -1,0 +1,78 @@
+{
+ "id": "56a-bnn-integracion",
+ "capitulo": 56,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "ip/sw/bnn.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 11.2,
+   "tokens": 628,
+   "tokens_prompt": 1059,
+   "espera_cerrojo": 0.0,
+   "lineas": 56,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "bnn.c: In function ‘bnn_espera’:\nbnn.c:10:9: error: implicit declaration of function ‘usleep’; did you mean ‘sleep’? [-Werror=implicit-function-declaration]\n   10 |         usleep(1000);\n      |         ^~~~~~\n      |         sleep\nbnn.c:11:31: error: implicit declaration of function ‘bnn_estado_res’ [-Werror=implicit-function-declaration]\n   11 |         uint32_t estado_res = bnn_estado_res(base);\n      |                               ^~~~~~~~~~~~~~\nbnn.c:15:20: error: implicit declaration of function ‘bnn_estado_desb’ [-Werror=implicit-function-declaration]\n   15 |         } else if (bnn_estado_desb(base)) {\n      |                    ^~~~~~~~~~~~~~~\nbnn.c:17:13: error: implicit declaration of function ‘bnn_borra_estado_desb’ [-Werror=implicit-function-declaration]\n   17 |             bnn_borra_estado_desb(base);\n      |             ^~~~~~~~~~~~~~~~~~~~~\nbnn.c:18:25: error: implicit declaration of function ‘bnn_ocupacion_valor’ [-Werror=implicit-function-declaration]\n   18 |             resultado = bnn_ocupacion_valor(base);\n      |                         ^~~~~~~~~~~~~~~~~~~\nbnn.c: In function ‘imprime_forma’:\nbnn.c:26:25: error: implicit declaration of function ‘bnn_forma_n0’ [-Werror=implicit-function-declaration]\n   26 |     uint32_t forma_n0 = bnn_forma_n0(base);\n      |                         ^~~~~~~~~~~~\nbnn.c:27:25: error: implicit declaration of function ‘bnn_forma_n1’ [-Werror=implicit-function-declaration]\n   27 |     uint32_t forma_n1 = bnn_forma_n1(base);\n      |                         ^~~~~~~~~~~~\nbnn.c:28:25: error: implicit declaration of function ‘bnn_forma_n2’ [-Werror=implicit-function-declaration]\n   28 |     uint32_t forma_n2 = bnn_forma_n2(base);\n      |                         ^~~~~~~~~~~~\nbnn.c: In function ‘main’:\nbnn.c:39:21: error: implicit declaration of function ‘bnn_comprueba’ [-Werror=implicit-function-declaration]\n   39 |     int resultado = bnn_comprueba(base);\n      |                     ^~~~~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 17.2,
+   "tokens": 960,
+   "tokens_prompt": 2268,
+   "espera_cerrojo": 0.0,
+   "lineas": 97,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "id(long unsigned int)’}\n   17 |             bnn_borra_estado_desb(base);\n      |             ^~~~~~~~~~~~~~~~~~~~~\nbnn.c: In function ‘bnn_borra_estado_desb’:\nbnn.c:66:31: error: ‘BNN_ESTADO_DESB’ undeclared (first use in this function)\n   66 |     uint32_t estado = BNN_PON(BNN_ESTADO_DESB, 0);\n      |                               ^~~~~~~~~~~~~~~\nbnn.c:67:19: error: ‘BNN_ESTADO_OFS’ undeclared (first use in this function)\n   67 |     BNN_REG(base, BNN_ESTADO_OFS) = estado;\n      |                   ^~~~~~~~~~~~~~\nbnn.c: At top level:\nbnn.c:70:10: error: conflicting types for ‘bnn_ocupacion_valor’; have ‘uint32_t(uintptr_t)’ {aka ‘unsigned int(long unsigned int)’}\n   70 | uint32_t bnn_ocupacion_valor(uintptr_t base) {\n      |          ^~~~~~~~~~~~~~~~~~~\nbnn.c:18:25: note: previous implicit declaration of ‘bnn_ocupacion_valor’ with type ‘int()’\n   18 |             resultado = bnn_ocupacion_valor(base);\n      |                         ^~~~~~~~~~~~~~~~~~~\nbnn.c: In function ‘bnn_ocupacion_valor’:\nbnn.c:71:36: error: ‘BNN_OCUPACION_OFS’ undeclared (first use in this function)\n   71 |     return BNN_CAMPO(BNN_REG(base, BNN_OCUPACION_OFS), BNN_OCUPACION_VALOR);\n      |                                    ^~~~~~~~~~~~~~~~~\nbnn.c:71:56: error: ‘BNN_OCUPACION_VALOR’ undeclared (first use in this function)\n   71 |     return BNN_CAMPO(BNN_REG(base, BNN_OCUPACION_OFS), BNN_OCUPACION_VALOR);\n      |                                                        ^~~~~~~~~~~~~~~~~~~\nbnn.c: In function ‘bnn_comprueba’:\nbnn.c:36:1: error: control reaches end of non-void function [-Werror=return-type]\n   36 | }\n      | ^\nbnn.c: In function ‘bnn_forma_n0’:\nbnn.c:41:1: error: control reaches end of non-void function [-Werror=return-type]\n   41 | }\n      | ^\nbnn.c: In function ‘bnn_forma_n1’:\nbnn.c:45:1: error: control reaches end of non-void function [-Werror=return-type]\n   45 | }\n      | ^\nbnn.c: In function ‘bnn_forma_n2’:\nbnn.c:49:1: error: control reaches end of non-void function [-Werror=return-type]\n   49 | }\n      | ^\nbnn.c: In function ‘bnn_estado_res’:\nbnn.c:54:1: error: control reaches end of non-void function [-Werror=return-type]\n   54 | }\n      | ^\nbnn.c: In function ‘bnn_estado_desb’:\nbnn.c:63:1: error: control reaches end of non-void function [-Werror=return-type]\n   63 | }\n      | ^\nbnn.c: In function ‘bnn_ocupacion_valor’:\nbnn.c:72:1: error: control reaches end of non-void function [-Werror=return-type]\n   72 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 20.8,
+   "tokens": 1114,
+   "tokens_prompt": 4038,
+   "espera_cerrojo": 0.0,
+   "lineas": 107,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "ESB_POS) & BNN_ESTADO_DESB_MSK;\n      |                                                              ^~~~~~~~~~~~~~~~~~~\nbnn.c:70:85: error: ‘BNN_ESTADO_DESB_MSK’ undeclared (first use in this function)\n   70 |     uint32_t estado_desb = (BNN_REG(base, BNN_ESTADO_OFS) >> BNN_ESTADO_DESB_POS) & BNN_ESTADO_DESB_MSK;\n      |                                                                                     ^~~~~~~~~~~~~~~~~~~\nbnn.c: At top level:\nbnn.c:74:6: error: conflicting types for ‘bnn_borra_estado_desb’; have ‘void(uintptr_t)’ {aka ‘void(long unsigned int)’} [-Werror]\n   74 | void bnn_borra_estado_desb(uintptr_t base) {\n      |      ^~~~~~~~~~~~~~~~~~~~~\nbnn.c:17:13: note: previous implicit declaration of ‘bnn_borra_estado_desb’ with type ‘void(uintptr_t)’ {aka ‘void(long unsigned int)’}\n   17 |             bnn_borra_estado_desb(base);\n      |             ^~~~~~~~~~~~~~~~~~~~~\nbnn.c: In function ‘bnn_borra_estado_desb’:\nbnn.c:75:38: error: ‘BNN_ESTADO_OFS’ undeclared (first use in this function)\n   75 |     uint32_t estado = (BNN_REG(base, BNN_ESTADO_OFS)) | BNN_PON(BNN_ESTADO_DESB, 1);\n      |                                      ^~~~~~~~~~~~~~\nbnn.c:75:65: error: ‘BNN_ESTADO_DESB’ undeclared (first use in this function)\n   75 |     uint32_t estado = (BNN_REG(base, BNN_ESTADO_OFS)) | BNN_PON(BNN_ESTADO_DESB, 1);\n      |                                                                 ^~~~~~~~~~~~~~~\nbnn.c: At top level:\nbnn.c:79:10: error: conflicting types for ‘bnn_ocupacion_valor’; have ‘uint32_t(uintptr_t)’ {aka ‘unsigned int(long unsigned int)’}\n   79 | uint32_t bnn_ocupacion_valor(uintptr_t base) {\n      |          ^~~~~~~~~~~~~~~~~~~\nbnn.c:18:25: note: previous implicit declaration of ‘bnn_ocupacion_valor’ with type ‘int()’\n   18 |             resultado = bnn_ocupacion_valor(base);\n      |                         ^~~~~~~~~~~~~~~~~~~\nbnn.c: In function ‘bnn_ocupacion_valor’:\nbnn.c:80:47: error: ‘BNN_OCUPACION_OFS’ undeclared (first use in this function)\n   80 |     uint32_t ocupacion_valor = (BNN_REG(base, BNN_OCUPACION_OFS)) & BNN_OCUPACION_VALOR_MSK;\n      |                                               ^~~~~~~~~~~~~~~~~\nbnn.c:80:69: error: ‘BNN_OCUPACION_VALOR_MSK’ undeclared (first use in this function)\n   80 |     uint32_t ocupacion_valor = (BNN_REG(base, BNN_OCUPACION_OFS)) & BNN_OCUPACION_VALOR_MSK;\n      |                                                                     ^~~~~~~~~~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 23.2,
+   "tokens": 1190,
+   "tokens_prompt": 5886,
+   "espera_cerrojo": 0.0,
+   "lineas": 107,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "ESB_POS) & BNN_ESTADO_DESB_MSK;\n      |                                                              ^~~~~~~~~~~~~~~~~~~\nbnn.c:70:85: error: ‘BNN_ESTADO_DESB_MSK’ undeclared (first use in this function)\n   70 |     uint32_t estado_desb = (BNN_REG(base, BNN_ESTADO_OFS) >> BNN_ESTADO_DESB_POS) & BNN_ESTADO_DESB_MSK;\n      |                                                                                     ^~~~~~~~~~~~~~~~~~~\nbnn.c: At top level:\nbnn.c:74:6: error: conflicting types for ‘bnn_borra_estado_desb’; have ‘void(uintptr_t)’ {aka ‘void(long unsigned int)’} [-Werror]\n   74 | void bnn_borra_estado_desb(uintptr_t base) {\n      |      ^~~~~~~~~~~~~~~~~~~~~\nbnn.c:17:13: note: previous implicit declaration of ‘bnn_borra_estado_desb’ with type ‘void(uintptr_t)’ {aka ‘void(long unsigned int)’}\n   17 |             bnn_borra_estado_desb(base);\n      |             ^~~~~~~~~~~~~~~~~~~~~\nbnn.c: In function ‘bnn_borra_estado_desb’:\nbnn.c:75:38: error: ‘BNN_ESTADO_OFS’ undeclared (first use in this function)\n   75 |     uint32_t estado = (BNN_REG(base, BNN_ESTADO_OFS)) | BNN_PON(BNN_ESTADO_DESB, 1);\n      |                                      ^~~~~~~~~~~~~~\nbnn.c:75:65: error: ‘BNN_ESTADO_DESB’ undeclared (first use in this function)\n   75 |     uint32_t estado = (BNN_REG(base, BNN_ESTADO_OFS)) | BNN_PON(BNN_ESTADO_DESB, 1);\n      |                                                                 ^~~~~~~~~~~~~~~\nbnn.c: At top level:\nbnn.c:79:10: error: conflicting types for ‘bnn_ocupacion_valor’; have ‘uint32_t(uintptr_t)’ {aka ‘unsigned int(long unsigned int)’}\n   79 | uint32_t bnn_ocupacion_valor(uintptr_t base) {\n      |          ^~~~~~~~~~~~~~~~~~~\nbnn.c:18:25: note: previous implicit declaration of ‘bnn_ocupacion_valor’ with type ‘int()’\n   18 |             resultado = bnn_ocupacion_valor(base);\n      |                         ^~~~~~~~~~~~~~~~~~~\nbnn.c: In function ‘bnn_ocupacion_valor’:\nbnn.c:80:47: error: ‘BNN_OCUPACION_OFS’ undeclared (first use in this function)\n   80 |     uint32_t ocupacion_valor = (BNN_REG(base, BNN_OCUPACION_OFS)) & BNN_OCUPACION_VALOR_MSK;\n      |                                               ^~~~~~~~~~~~~~~~~\nbnn.c:80:69: error: ‘BNN_OCUPACION_VALOR_MSK’ undeclared (first use in this function)\n   80 |     uint32_t ocupacion_valor = (BNN_REG(base, BNN_OCUPACION_OFS)) & BNN_OCUPACION_VALOR_MSK;\n      |                                                                     ^~~~~~~~~~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true
+}

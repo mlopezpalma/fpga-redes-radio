@@ -1,0 +1,43 @@
+nombre: producto_q
+titulo: Núcleo Producto Q (bit a bit igual que rtl/producto_q.v)
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: producto_q_ts
+  ficheros: [rtl/producto_q.v]
+parametros:
+  W: {valor: 16, descripcion: anchos de entrada y salida}
+  F: {valor: 15, descripcion: exponente del factor de escala}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el núcleo mientras valga 1}
+  - {nombre: Y, acceso: ro, puerto: y, descripcion: salida registrada del producto}
+flujos:
+  entrada:
+    - nombre: A
+      datos: a
+      valido: a_val
+      listo: "@cada 2"
+  salida:
+    - nombre: E
+      datos: e
+      valido: e_val
+interrupciones:
+  - {nombre: irq, fuente: [CTRL.EN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: rst_nucleo, puerto: rst_nucleo, descripcion: reset del núcleo, reposo: 1}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {a: "[32767] + [0]*45"}
+      salidas: {e: "modelo.producto(a, b)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {a: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}

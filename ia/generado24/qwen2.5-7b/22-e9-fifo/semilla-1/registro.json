@@ -1,0 +1,107 @@
+{
+ "id": "22-e9-fifo",
+ "capitulo": 22,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_captura.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 23.9,
+   "tokens": 1140,
+   "tokens_prompt": 5133,
+   "lineas": 118,
+   "objetivo": "captura_adc",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:93: sorry: break statements not supported.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 23.2,
+   "tokens": 1198,
+   "tokens_prompt": 6333,
+   "lineas": 122,
+   "objetivo": "captura_adc",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:93: sorry: break statements not supported.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 24.5,
+   "tokens": 1225,
+   "tokens_prompt": 7591,
+   "lineas": 120,
+   "objetivo": "captura_adc",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_captura/icarus": {
+     "pasan": 0,
+     "fallan": 5,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "nt call last):\n                                                          File \"test_captura.py\", line 116, in reset_e_id\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: captura_adc contains no child object named s_axi_lite_awvalid. Did you mean: 's_axi_lite_wvalid'?\nINFO     cocotb.regression                  running test_captura.adc_y_tramas (2/5)\nWARNING  cocotb.regression                  test_captura.adc_y_tramas failed\n                                                          File \"test_captura.py\", line 132, in adc_y_tramas\nINFO     cocotb.regression                  running test_captura.fifo_7_periodos (3/5)\nWARNING  cocotb.regression                  test_captura.fifo_7_periodos failed\n                                                          File \"test_captura.py\", line 170, in fifo_7_periodos\nINFO     cocotb.regression                  running test_captura.fifo_9_periodos (4/5)\nWARNING  cocotb.regression                  test_captura.fifo_9_periodos failed\n                                                          File \"test_captura.py\", line 177, in fifo_9_periodos\nINFO     cocotb.regression                  running test_captura.aleatoria (5/5)\nWARNING  cocotb.regression                  test_captura.aleatoria failed\n                                                          File \"test_captura.py\", line 186, in aleatoria\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_captura.reset_e_id        FAIL           0.00           0.00          0.00  **\n                                                        ** test_captura.adc_y_tramas      FAIL           0.00           0.00          0.00  **\n                                                        ** test_captura.fifo_7_periodos   FAIL           0.00           0.00          0.00  **\n                                                        ** test_captura.fifo_9_periodos   FAIL           0.00           0.00          0.00  **\n                                                        ** test_captura.aleatoria         FAIL           0.00           0.00          0.00  **\n                                                        **************************************************************************************",
+   "segundos_banco": 1.7,
+   "tipo_fallo": "otro",
+   "segundos_juez": 1.7
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 26.5,
+   "tokens": 1254,
+   "tokens_prompt": 9364,
+   "lineas": 120,
+   "objetivo": "captura_adc",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_captura/icarus": {
+     "pasan": 0,
+     "fallan": 5,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "nt call last):\n                                                          File \"test_captura.py\", line 116, in reset_e_id\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: captura_adc contains no child object named s_axi_lite_awvalid. Did you mean: 's_axi_lite_wvalid'?\nINFO     cocotb.regression                  running test_captura.adc_y_tramas (2/5)\nWARNING  cocotb.regression                  test_captura.adc_y_tramas failed\n                                                          File \"test_captura.py\", line 132, in adc_y_tramas\nINFO     cocotb.regression                  running test_captura.fifo_7_periodos (3/5)\nWARNING  cocotb.regression                  test_captura.fifo_7_periodos failed\n                                                          File \"test_captura.py\", line 170, in fifo_7_periodos\nINFO     cocotb.regression                  running test_captura.fifo_9_periodos (4/5)\nWARNING  cocotb.regression                  test_captura.fifo_9_periodos failed\n                                                          File \"test_captura.py\", line 177, in fifo_9_periodos\nINFO     cocotb.regression                  running test_captura.aleatoria (5/5)\nWARNING  cocotb.regression                  test_captura.aleatoria failed\n                                                          File \"test_captura.py\", line 186, in aleatoria\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_captura.reset_e_id        FAIL           0.00           0.00          0.00  **\n                                                        ** test_captura.adc_y_tramas      FAIL           0.00           0.00          0.00  **\n                                                        ** test_captura.fifo_7_periodos   FAIL           0.00           0.00          0.00  **\n                                                        ** test_captura.fifo_9_periodos   FAIL           0.00           0.00          0.00  **\n                                                        ** test_captura.aleatoria         FAIL           0.00           0.00          0.00  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.6
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

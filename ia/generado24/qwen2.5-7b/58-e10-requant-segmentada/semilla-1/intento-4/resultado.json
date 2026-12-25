@@ -1,0 +1,34 @@
+{
+ "intento": 4,
+ "segundos_generacion": 9.1,
+ "tokens": 503,
+ "tokens_prompt": 3373,
+ "lineas": 54,
+ "objetivo": "mac_seg",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_mac_seg/icarus": {
+   "pasan": 0,
+   "fallan": 4,
+   "segundos": 0.2
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 9,
+  "senales": [
+   "acc1",
+   "acc2",
+   "y1"
+  ],
+  "tipo": "reset",
+  "prueba": "test_mac_seg"
+ },
+ "errores_sim": "                                                            Del último trío a val_sal deben pasar modelo.LATENCIA ciclos.\nWARNING  gpi                                VPI: Not able to map type vpiNamedBegin(33) to object.\nWARNING  cocotb.regression                  test_mac_seg.latencia failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_mac_seg.py\", line 74, in latencia\n                                                            if dut.val_sal.value == 1:\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: mac_seg contains no child object named val_sal\nINFO     cocotb.regression                  running test_mac_seg.extremos (2/4)\nWARNING  cocotb.regression                  test_mac_seg.extremos failed\n                                                          File \"test_mac_seg.py\", line 25, in recoge\nINFO     cocotb.regression                  running test_mac_seg.requantizacion (3/4)\nWARNING  cocotb.regression                  test_mac_seg.requantizacion failed\nINFO     cocotb.regression                  running test_mac_seg.aleatoria (4/4)\nWARNING  cocotb.regression                  test_mac_seg.aleatoria failed\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_mac_seg.latencia          FAIL          50.00           0.00      70640.53  **\n                                                        ** test_mac_seg.extremos          FAIL          40.00           0.00     118195.27  **\n                                                        ** test_mac_seg.requantizacion    FAIL          50.00           0.00     101756.93  **\n                                                        ** test_mac_seg.aleatoria         FAIL          50.00           0.00      12223.90  **\n                                                        **************************************************************************************",
+ "segundos_banco": 3.4,
+ "tipo_fallo": "reset"
+}

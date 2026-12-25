@@ -1,0 +1,63 @@
+Lo siento, parece que el problema persiste. Después de revisar nuevamente, creo que el problema es que el flujo `x` no tiene la propiedad `reloj` configurada.
+
+Aquí te dejo el archivo `ip.yaml` corregido:
+
+```yaml
+nombre: producto_q
+titulo: Producto Q (16, 15)
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: producto_q
+  ficheros: [rtl/producto_q.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  W:     {valor: 16, descripcion: anchos de a y b}
+  F:     {valor: 15, descripcion: exponente de la potencia de 2 que divide el producto}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el núcleo}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: }
+flujos:
+  entrada:
+    - nombre: x
+      datos: a
+      valido: x_val
+      listo: "~llena"
+      ultimo: ""
+      signo: true
+      reloj: clk
+  salida:
+    - nombre: y
+      datos: e
+      valido: y_val
+      listo: ""
+      pide: lee
+      latencia: 2
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: a, puerto: a, descripcion: , reposo: 0}
+  - {nombre: b, puerto: b, descripcion: , reposo: 0}
+prueba:
+  parametros: {}
+  bucle: {}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*15"}
+      salidas: {y: "modelo.producto(x)"}
+conduit:
+  - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+interrupcion:
+  - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

@@ -1,0 +1,38 @@
+{
+ "intento": 4,
+ "segundos_generacion": 8.1,
+ "tokens": 447,
+ "tokens_prompt": 2900,
+ "lineas": 34,
+ "objetivo": "suma_recursiva",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_suma_recursiva/icarus": {
+   "pasan": 0,
+   "fallan": 4,
+   "segundos": 0.4
+  },
+  "test_n5/icarus": {
+   "pasan": 0,
+   "fallan": 3,
+   "segundos": 0.4
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 1,
+  "senales": [
+   "sal_val"
+  ],
+  "tipo": "latencia",
+  "desfase": -1,
+  "prueba": "test_suma_recursiva"
+ },
+ "errores_sim": "                    AssertionError: 32 sumas distintas del modelo\n                                                        assert 32 == 0\nINFO     cocotb.regression                  running test_suma_recursiva.aleatoria (3/4)\nWARNING  cocotb.regression                  test_suma_recursiva.aleatoria failed\n                                                          File \"test_suma_recursiva.py\", line 87, in aleatoria\n                                                        AssertionError: 2122 sumas distintas del modelo\n                                                        assert 2122 == 0\nINFO     cocotb.regression                  running test_suma_recursiva.arranque (4/4)\nWARNING  cocotb.regression                  test_suma_recursiva.arranque failed\n                                                          File \"test_suma_recursiva.py\", line 96, in arranque\n                                                        AssertionError: 11 sumas distintas del modelo\n                                                        assert 11 == 0\nINFO     cocotb.regression                  ***************************************************************************************\n                                                        ** test_suma_recursiva.escalon     FAIL         241.00           0.00     117162.91  **\n                                                        ** test_suma_recursiva.extremos    FAIL         371.00           0.00     150897.47  **\n                                                        ** test_suma_recursiva.aleatoria   FAIL       30051.00           0.19     154876.60  **\n                                                        ** test_suma_recursiva.arranque    FAIL         201.00           0.00     109913.31  **\n                                                        ***************************************************************************************\nINFO     cocotb.regression                  running test_suma_recursiva.escalon (2/3)\nINFO     cocotb.regression                  running test_suma_recursiva.extremos (3/3)\n                                                        ** test_suma_recursiva.aleatoria   FAIL       30041.00           0.20     150469.90  **\n                                                        ** test_suma_recursiva.escalon     FAIL         251.00           0.00     149697.03  **\n                                                        ** test_suma_recursiva.extremos    FAIL         251.00           0.00     152274.32  **",
+ "segundos_banco": 1.1,
+ "tipo_fallo": "latencia"
+}

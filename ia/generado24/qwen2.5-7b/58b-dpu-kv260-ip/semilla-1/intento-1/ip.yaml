@@ -1,0 +1,61 @@
+nombre: dpuczdx8g_41a
+titulo: DPUCZDX8G 4.1 B4096
+version: "1.0"
+modelo: modelo.py
+
+nucleo:
+  modulo: dpu_b4096
+  ficheros: [rtl/dpu_b4096.v]
+  reloj: aclk
+  reset: s_axi_aresetn
+  habilita: CTRL.EN
+
+parametros:
+  N:     {valor: 41, descripcion: tomas}
+  F_CLK: {valor: 299997000, expone: true}
+
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: "Habilita el DPU"}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: "Contador de operaciones"}
+
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: ""
+      pide: lee
+      latencia: 1
+      fifo: 16
+
+relojes:
+  - {nombre: aclk, puerto: dpu/s_axi_aclk, reset: s_axi_aresetn, mhz: 300}
+  - {nombre: aclk_dsp, puerto: dpu_2x_clk, reset: aclk_dsp_resetn, mhz: 600}
+
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: "Salida PWM", reposo: 1}
+
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.fir(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}

@@ -1,0 +1,14 @@
+{
+ "intento": 1,
+ "segundos_generacion": 4.7,
+ "tokens": 261,
+ "tokens_prompt": 827,
+ "espera_cerrojo": 0.0,
+ "lineas": 27,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": "In file included from lora_trama.c:1:\nlora_trama.c: In function ‘lora_inicia’:\nlora_trama.c:4:79: error: ‘LORA_RX_SF_VALOR_MSK_MSK’ undeclared (first use in this function); did you mean ‘LORA_RX_SF_VALOR_MSK’?\n    4 |     if (lora_rx_comprueba(base) != 0 || LORA_RX_CAMPO(lora_rx_sf_valor(base), LORA_RX_SF_VALOR_MSK) != sf) {\n      |                                                                               ^~~~~~~~~~~~~~~~~~~~\nlora_rx.h:30:37: note: in definition of macro ‘LORA_RX_CAMPO’\n   30 | #define LORA_RX_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                     ^\nlora_trama.c:4:79: note: each undeclared identifier is reported only once for each function it appears in\n    4 |     if (lora_rx_comprueba(base) != 0 || LORA_RX_CAMPO(lora_rx_sf_valor(base), LORA_RX_SF_VALOR_MSK) != sf) {\n      |                                                                               ^~~~~~~~~~~~~~~~~~~~\nlora_rx.h:30:37: note: in definition of macro ‘LORA_RX_CAMPO’\n   30 | #define LORA_RX_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                     ^\nlora_trama.c:4:79: error: ‘LORA_RX_SF_VALOR_MSK_POS’ undeclared (first use in this function); did you mean ‘LORA_RX_SF_VALOR_MSK’?\n    4 |     if (lora_rx_comprueba(base) != 0 || LORA_RX_CAMPO(lora_rx_sf_valor(base), LORA_RX_SF_VALOR_MSK) != sf) {\n      |                                                                               ^~~~~~~~~~~~~~~~~~~~\nlora_rx.h:30:49: note: in definition of macro ‘LORA_RX_CAMPO’\n   30 | #define LORA_RX_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                                 ^\n",
+ "segundos_juez": 0.0
+}

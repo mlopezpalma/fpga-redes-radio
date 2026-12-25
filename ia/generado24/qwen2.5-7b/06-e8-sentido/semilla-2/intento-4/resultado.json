@@ -1,0 +1,32 @@
+{
+ "intento": 4,
+ "segundos_generacion": 14.6,
+ "tokens": 765,
+ "tokens_prompt": 4991,
+ "lineas": 68,
+ "objetivo": "barrido_sentido",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_sentido/icarus": {
+   "pasan": 0,
+   "fallan": 3,
+   "segundos": 0.5
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 0,
+  "senales": [
+   "led"
+  ],
+  "lsb1": 0.188,
+  "prueba": "test_sentido"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_sentido.barrido_libre failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_sentido.py\", line 48, in barrido_libre\n                                                            assert e == 0, f\"{e} discrepancias con el modelo\"\n                                                        AssertionError: 146 discrepancias con el modelo\n                                                        assert 146 == 0\nINFO     cocotb.regression                  running test_sentido.rebote_corto_no_cuenta (2/3)\nWARNING  cocotb.regression                  test_sentido.rebote_corto_no_cuenta failed\n                                                          File \"test_sentido.py\", line 62, in rebote_corto_no_cuenta\n                                                        AssertionError: 124 discrepancias con el modelo\n                                                        assert 124 == 0\nINFO     cocotb.regression                  running test_sentido.aleatoria (3/3)\nWARNING  cocotb.regression                  test_sentido.aleatoria failed\n                                                          File \"test_sentido.py\", line 76, in aleatoria\n                                                        AssertionError: 7506 discrepancias con el modelo\n                                                        assert 7506 == 0\nINFO     cocotb.regression                  *********************************************************************************************\n                                                        ** test_sentido.barrido_libre            FAIL        1060.00           0.01     138131.45  **\n                                                        ** test_sentido.rebote_corto_no_cuenta   FAIL         860.00           0.01     141808.40  **\n                                                        ** test_sentido.aleatoria                FAIL       50040.00           0.32     154832.40  **\n                                                        *********************************************************************************************",
+ "segundos_banco": 1.0,
+ "tipo_fallo": "otro"
+}

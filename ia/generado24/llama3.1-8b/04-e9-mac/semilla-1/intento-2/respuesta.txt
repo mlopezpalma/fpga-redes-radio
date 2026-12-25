@@ -1,0 +1,101 @@
+Algo que veo es que la salida `val_sal` se está actualizando de manera asincrónica, lo que puede causar problemas en la simulación. Además, la lógica del redondeo y la saturación no parece estar implementada correctamente.
+
+Aquí te muestro el código corregido:
+
+```verilog
+module mac #
+(
+    parameter W = 16,
+    parameter G = 8,
+    parameter FO = 15
+)
+(
+    input  wire clk,
+    input  wire rst,
+    output reg val,
+    output reg ult,
+    input  signed [2 * W + G - 1 : 0] a,
+    input  signed [2 * W + G - 1 : 0] b,
+    output reg signed [W - 1 : 0] y,
+    output reg val_sal,
+    output reg desb
+);
+
+reg signed [W - 1 : 0] acumulado;
+reg signed [W - 1 : 0] producto;
+
+always @ (posedge clk)
+begin
+    if (rst)
+        begin
+            acumulado <= 0;
+            val <= 0;
+            ult <= 0;
+        end
+    else
+        begin
+            if (val)
+                begin
+                    producto = a * b;
+                    if ((producto >> (2 * W - FO)) != 0)
+                        producto = (1 << (W + G - 1)) - 1;
+                    acumulado <= acumulado + producto;
+                    val <= 0;
+                    ult <= 0;
+                end
+            else if (ult)
+                begin
+                    if ((acumulado >> (2 * W - FO)) != 0)
+                        begin
+                            y <= (1 << (W - 1)) - 1;
+                            desb <= 1;
+                            val_sal <= 1;
+                        end
+                    else
+                        begin
+                            y <= acumulado;
+                            desb <= 0;
+                            val_sal <= 0;
+                        end
+                end
+        end
+end
+
+always @ (posedge clk)
+begin
+    if (!rst && !val && ult)
+        val <= 1;
+end
+
+always @ (posedge clk)
+begin
+    if (rst || !val)
+        ult <= 0;
+    else if (val)
+        ult <= 1;
+end
+
+reg signed [W - 1 : 0] redondeado;
+
+always @(a, b)
+begin
+    producto = a * b;
+    if ((producto >> (2 * W - FO)) != 0)
+        producto = (1 << (W + G - 1)) - 1;
+    redondeado = producto;
+end
+
+always @ (posedge clk)
+begin
+    if (!rst && !val && ult)
+        begin
+            acumulado <= redondeado;
+            val <= 0;
+            ult <= 0;
+        end
+end
+
+endmodule
+```
+
+Espero que esto resuelva el problema. Si tienes alguna pregunta o necesitas más ayuda, no dudes en preguntar.

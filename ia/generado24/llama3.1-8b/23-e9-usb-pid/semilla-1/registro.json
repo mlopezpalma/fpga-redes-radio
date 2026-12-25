@@ -1,0 +1,100 @@
+{
+ "id": "23-e9-usb-pid",
+ "capitulo": 23,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_usb_pid.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 9.5,
+   "tokens": 527,
+   "tokens_prompt": 901,
+   "lineas": 45,
+   "objetivo": "usb_pid",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_usb_pid/icarus": {
+     "pasan": 0,
+     "fallan": 1,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 376,
+    "senales": [
+     "rx_pid_ok"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_usb_pid"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_usb_pid.pid failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_usb_pid.py\", line 59, in pid\n                                                            assert int(dut.rx_pid_ok.value) == int(pid_bueno(p[0])), (hex(p[0]), fin)\n                                                        AssertionError: ('0xc2', [(None, 1)])\n                                                        assert 1 == 0\n                                                         +  where 1 = int(Logic('1'))\n                                                        ** test_usb_pid.pid               FAIL        8396.10           0.02     518973.39  **\n                                                        **************************************************************************************",
+   "segundos_banco": 3.4,
+   "tipo_fallo": "no sintetizable",
+   "segundos_juez": 3.4
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 12.7,
+   "tokens": 731,
+   "tokens_prompt": 1606,
+   "lineas": 85,
+   "objetivo": "usb_pid",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:80: warning: implicit definition of wire 'rx_crc16_ok'.\ngenerado.v:81: warning: implicit definition of wire 'rx_crc5_ok'.\ngenerado.v:82: warning: implicit definition of wire 'rx_err'.\ngenerado.v:20: warning: parameter CLK_PER not found in usb_pid.inst_usb_linea.\ngenerado.v:20: warning: parameter NIVELES not found in usb_pid.inst_usb_linea.\ngenerado.v:75: error: rx_dato is not a valid l-value in usb_pid.inst_usb_linea.\ngenerado.v:49:      : rx_dato is declared here as wire.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 13.0,
+   "tokens": 727,
+   "tokens_prompt": 2528,
+   "lineas": 83,
+   "objetivo": "usb_pid",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:78: warning: implicit definition of wire 'rx_crc16_ok'.\ngenerado.v:79: warning: implicit definition of wire 'rx_crc5_ok'.\ngenerado.v:80: warning: implicit definition of wire 'rx_err'.\ngenerado.v:20: warning: parameter CLK_PER not found in usb_pid.inst_usb_linea.\ngenerado.v:20: warning: parameter NIVELES not found in usb_pid.inst_usb_linea.\ngenerado.v:73: error: rx_dato is not a valid l-value in usb_pid.inst_usb_linea.\ngenerado.v:47:      : rx_dato is declared here as wire.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 13.5,
+   "tokens": 743,
+   "tokens_prompt": 3446,
+   "lineas": 78,
+   "objetivo": "usb_pid",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:20: warning: parameter CLK_PER not found in usb_pid.inst_usb_linea.\ngenerado.v:20: warning: parameter NIVELES not found in usb_pid.inst_usb_linea.\ngenerado.v:73: error: rx_dato is not a valid l-value in usb_pid.inst_usb_linea.\ngenerado.v:47:      : rx_dato is declared here as wire.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

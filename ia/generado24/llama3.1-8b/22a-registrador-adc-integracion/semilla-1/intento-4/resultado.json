@@ -1,0 +1,14 @@
+{
+ "intento": 4,
+ "segundos_generacion": 8.3,
+ "tokens": 429,
+ "tokens_prompt": 3856,
+ "espera_cerrojo": 0.0,
+ "lineas": 39,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": "In file included from registrador_driver.c:2:\nregistrador_driver.c: In function ‘reg_arranca’:\nregistrador_driver.c:21:70: error: ‘REGISTRADOR_CTRL_IRQ_EN_MSK_MSK’ undeclared (first use in this function); did you mean ‘REGISTRADOR_CTRL_IRQ_EN_MSK’?\n   21 |     uint32_t ctrl = REGISTRADOR_CAMPO(registrador_ctrl_irq_en(base), REGISTRADOR_CTRL_IRQ_EN_MSK) | (1 << REGISTRADOR_CTRL_IRQ_EN_POS);\n      |                                                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~\nregistrador.h:55:41: note: in definition of macro ‘REGISTRADOR_CAMPO’\n   55 | #define REGISTRADOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                         ^\nregistrador_driver.c:21:70: note: each undeclared identifier is reported only once for each function it appears in\n   21 |     uint32_t ctrl = REGISTRADOR_CAMPO(registrador_ctrl_irq_en(base), REGISTRADOR_CTRL_IRQ_EN_MSK) | (1 << REGISTRADOR_CTRL_IRQ_EN_POS);\n      |                                                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~\nregistrador.h:55:41: note: in definition of macro ‘REGISTRADOR_CAMPO’\n   55 | #define REGISTRADOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                         ^\nregistrador_driver.c:21:70: error: ‘REGISTRADOR_CTRL_IRQ_EN_MSK_POS’ undeclared (first use in this function); did you mean ‘REGISTRADOR_CTRL_IRQ_EN_MSK’?\n   21 |     uint32_t ctrl = REGISTRADOR_CAMPO(registrador_ctrl_irq_en(base), REGISTRADOR_CTRL_IRQ_EN_MSK) | (1 << REGISTRADOR_CTRL_IRQ_EN_POS);\n      |                                                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~\nregistrador.h:55:53: note: in definition of macro ‘REGISTRADOR_CAMPO’\n   55 | #define REGISTRADOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                                     ^\n",
+ "segundos_juez": 0.0
+}

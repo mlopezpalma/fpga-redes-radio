@@ -1,0 +1,100 @@
+{
+ "id": "30-e9-i2s-ranura",
+ "capitulo": 30,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 7.5,
+   "tokens": 434,
+   "tokens_prompt": 719,
+   "lineas": 57,
+   "objetivo": "i2s_s",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_i2s_s/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "lrck"
+    ],
+    "tipo": "reset",
+    "prueba": "test_i2s_s"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_i2s_s.tx_dirigida failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_i2s_s.py\", line 73, in tx_dirigida\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: i2s_s contains no child object named pide\nINFO     cocotb.regression                  running test_i2s_s.rx_aleatoria (2/4)\nWARNING  cocotb.regression                  test_i2s_s.rx_aleatoria failed\n                                                          File \"test_i2s_s.py\", line 86, in rx_aleatoria\nINFO     cocotb.regression                  running test_i2s_s.lazo_aleatorio (3/4)\nWARNING  cocotb.regression                  test_i2s_s.lazo_aleatorio failed\n                                                          File \"test_i2s_s.py\", line 98, in lazo_aleatorio\nINFO     cocotb.regression                  running test_i2s_s.arranque (4/4)\nWARNING  cocotb.regression                  test_i2s_s.arranque failed\n                                                          File \"traza.py\", line 39, in captura\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_i2s_s.tx_dirigida         FAIL          30.00           0.00      56054.44  **\n                                                        ** test_i2s_s.rx_aleatoria        FAIL          40.00           0.00      99928.06  **\n                                                        ** test_i2s_s.lazo_aleatorio      FAIL          40.00           0.00     151873.53  **\n                                                        ** test_i2s_s.arranque            FAIL          10.00           0.00      41329.32  **\n                                                        **************************************************************************************",
+   "segundos_banco": 1.5,
+   "tipo_fallo": "reset",
+   "segundos_juez": 1.5
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 12.0,
+   "tokens": 700,
+   "tokens_prompt": 1633,
+   "lineas": 71,
+   "objetivo": "i2s_s",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:43: warning: Part select shift_reg[31:16] is out of range.\ngenerado.v:63: error: Unable to bind wire/reg/memory `pide' in `i2s_s'\ngenerado.v:63: error: Unable to elaborate condition expression.\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 12.6,
+   "tokens": 724,
+   "tokens_prompt": 2453,
+   "lineas": 74,
+   "objetivo": "i2s_s",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:45: warning: Part select shift_reg[31:16] is out of range.\ngenerado.v:66: error: Unable to bind wire/reg/memory `pide' in `i2s_s'\ngenerado.v:66: error: Unable to elaborate condition expression.\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 13.0,
+   "tokens": 729,
+   "tokens_prompt": 3297,
+   "lineas": 74,
+   "objetivo": "i2s_s",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:45: warning: Part select shift_reg[31:16] is out of range.\ngenerado.v:66: error: Unable to bind wire/reg/memory `pide' in `i2s_s'\ngenerado.v:66: error: Unable to elaborate condition expression.\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

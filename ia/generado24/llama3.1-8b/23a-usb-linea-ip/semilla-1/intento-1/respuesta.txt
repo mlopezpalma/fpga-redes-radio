@@ -1,0 +1,59 @@
+nombre: usb_linea
+titulo: Línea de comunicación USB completa a 48 MHz
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: usb_linea
+  ficheros: [rtl/usb_linea.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  N:     {valor: 8, descripcion: tomas}
+  F_CLK: {valor: 48000000, expone: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: Cuenta de errores}
+flujos:
+  entrada:
+    - nombre: x
+      datos: tx_dato[7:0]
+      valido: tx_val
+      listo: ~tx_ultimo
+      ultimo: tx_ultimo
+      signo: true
+  salida:
+    - nombre: y
+      datos: rx_dato[7:0]
+      valido: rx_val
+      listo: ~rx_fin
+      pide: lee
+      latencia: 1
+      fifo: 64
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: dp_o, puerto: dp_o, descripcion: D+ salida, reposo: 1}
+  - {nombre: dn_o, puerto: dn_o, descripcion: D- salida, reposo: 0}
+  - {nombre: oe, puerto: oe, descripcion: OE salida, reposo: 1}
+  - {nombre: dp_i, puerto: dp_i, descripcion: D+ entrada, reposo: 1}
+  - {nombre: dn_i, puerto: dn_i, descripcion: D- entrada, reposo: 0}
+prueba:
+  parametros: {F_CLK: 48000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.recibe(modelo.paquete([PID['ACK']]))"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}

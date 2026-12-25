@@ -1,0 +1,14 @@
+{
+ "intento": 3,
+ "segundos_generacion": 7.8,
+ "tokens": 427,
+ "tokens_prompt": 3534,
+ "espera_cerrojo": 0.0,
+ "lineas": 28,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "sin la cabecera",
+ "errores": "T); // B0 es siempre 1, no se pone\n      |     ^~~~~~~~~~~~~~~~~~~\nbiquad_driver.c:10:31: error: ‘BIQUAD_B0_RESET’ undeclared (first use in this function)\n   10 |     biquad_pon_b0_valor(base, BIQUAD_B0_RESET); // B0 es siempre 1, no se pone\n      |                               ^~~~~~~~~~~~~~~\nbiquad_driver.c:10:31: note: each undeclared identifier is reported only once for each function it appears in\nbiquad_driver.c:11:5: error: implicit declaration of function ‘biquad_pon_b1_valor’ [-Werror=implicit-function-declaration]\n   11 |     biquad_pon_b1_valor(base, (uint32_t)(coef << 16));\n      |     ^~~~~~~~~~~~~~~~~~~\nbiquad_driver.c: In function ‘bq_pon’:\nbiquad_driver.c:16:31: error: ‘BIQUAD_B0_RESET’ undeclared (first use in this function)\n   16 |     biquad_pon_b0_valor(base, BIQUAD_B0_RESET);   // B0 es siempre 1\n      |                               ^~~~~~~~~~~~~~~\nbiquad_driver.c:18:5: error: implicit declaration of function ‘biquad_pon_b2_valor’ [-Werror=implicit-function-declaration]\n   18 |     biquad_pon_b2_valor(base, (uint32_t)(b[2] * 32768.0 + 0.5));\n      |     ^~~~~~~~~~~~~~~~~~~\nbiquad_driver.c:19:5: error: implicit declaration of function ‘biquad_pon_a1_valor’ [-Werror=implicit-function-declaration]\n   19 |     biquad_pon_a1_valor(base, (uint32_t)(a[1] * 32768.0 + 0.5));\n      |     ^~~~~~~~~~~~~~~~~~~\nbiquad_driver.c:20:5: error: implicit declaration of function ‘biquad_pon_a2_valor’ [-Werror=implicit-function-declaration]\n   20 |     biquad_pon_a2_valor(base, (uint32_t)(a[2] * 32768.0 + 0.5));\n      |     ^~~~~~~~~~~~~~~~~~~\nbiquad_driver.c: In function ‘bq_desbordado’:\nbiquad_driver.c:24:12: error: implicit declaration of function ‘BIQUAD_CAMPO’ [-Werror=implicit-function-declaration]\n   24 |     return BIQUAD_CAMPO(biquad_estado_desb(base), BIQUAD_ESTADO_DESB);\n      |            ^~~~~~~~~~~~\nbiquad_driver.c:24:25: error: implicit declaration of function ‘biquad_estado_desb’ [-Werror=implicit-function-declaration]\n   24 |     return BIQUAD_CAMPO(biquad_estado_desb(base), BIQUAD_ESTADO_DESB);\n      |                         ^~~~~~~~~~~~~~~~~~\nbiquad_driver.c:24:51: error: ‘BIQUAD_ESTADO_DESB’ undeclared (first use in this function)\n   24 |     return BIQUAD_CAMPO(biquad_estado_desb(base), BIQUAD_ESTADO_DESB);\n      |                                                   ^~~~~~~~~~~~~~~~~~\nbiquad_driver.c:25:1: error: control reaches end of non-void function [-Werror=return-type]\n   25 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

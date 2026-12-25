@@ -1,0 +1,123 @@
+{
+ "id": "04-e10-booth",
+ "capitulo": 4,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_booth.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 9.3,
+   "tokens": 524,
+   "tokens_prompt": 997,
+   "lineas": 66,
+   "objetivo": "booth",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:37: syntax error\ngenerado.v:38: error: Incomprehensible case expression.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 8.8,
+   "tokens": 509,
+   "tokens_prompt": 1593,
+   "lineas": 57,
+   "objetivo": "booth",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:37: syntax error\ngenerado.v:38: error: Incomprehensible case expression.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 9.5,
+   "tokens": 548,
+   "tokens_prompt": 2174,
+   "lineas": 57,
+   "objetivo": "booth",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_booth/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 10,
+    "senales": [
+     "listo",
+     "p"
+    ],
+    "tipo": "latencia",
+    "desfase": -1,
+    "prueba": "test_booth"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_booth.esquinas failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_booth.py\", line 40, in esquinas\n                                                            raise AssertionError(\"no llega listo\")\n                                                        AssertionError: no llega listo\nINFO     cocotb.regression                  running test_booth.aleatoria (2/2)\nWARNING  cocotb.regression                  test_booth.aleatoria failed\n                                                          File \"test_booth.py\", line 50, in aleatoria\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_booth.esquinas            FAIL         490.00           0.00     208159.25  **\n                                                        ** test_booth.aleatoria           FAIL         500.00           0.00     230419.84  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "latencia",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 12.5,
+   "tokens": 699,
+   "tokens_prompt": 2972,
+   "lineas": 59,
+   "objetivo": "booth",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_booth/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 10,
+    "senales": [
+     "listo",
+     "p"
+    ],
+    "tipo": "latencia",
+    "desfase": -1,
+    "prueba": "test_booth"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_booth.esquinas failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_booth.py\", line 40, in esquinas\n                                                            raise AssertionError(\"no llega listo\")\n                                                        AssertionError: no llega listo\nINFO     cocotb.regression                  running test_booth.aleatoria (2/2)\nWARNING  cocotb.regression                  test_booth.aleatoria failed\n                                                          File \"test_booth.py\", line 50, in aleatoria\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_booth.esquinas            FAIL         490.00           0.00     210749.34  **\n                                                        ** test_booth.aleatoria           FAIL         500.00           0.00     254789.41  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "latencia",
+   "segundos_juez": 0.6
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

@@ -1,0 +1,14 @@
+{
+ "intento": 4,
+ "segundos_generacion": 16.2,
+ "tokens": 847,
+ "tokens_prompt": 5029,
+ "espera_cerrojo": 0.0,
+ "lineas": 79,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "sin la cabecera",
+ "errores": "ganancia.c: In function ‘main’:\nganancia.c:30:22: error: implicit declaration of function ‘strtoul’ [-Werror=implicit-function-declaration]\n   30 |     uintptr_t base = strtoul(argv[1], NULL, 16);\n      |                      ^~~~~~~\nganancia.c:31:34: error: ‘GANANCIA_Q_ID_OFS’ undeclared (first use in this function)\n   31 |     uint32_t id = ganancia_q_reg(GANANCIA_Q_ID_OFS);\n      |                                  ^~~~~~~~~~~~~~~~~\nganancia.c:31:34: note: each undeclared identifier is reported only once for each function it appears in\nganancia.c:33:15: error: ‘GANANCIA_Q_ID_RESET’ undeclared (first use in this function)\n   33 |     if (id != GANANCIA_Q_ID_RESET) {\n      |               ^~~~~~~~~~~~~~~~~~~\nganancia.c:47:26: error: implicit declaration of function ‘ganancia_q_ctrl_modo’; did you mean ‘ganancia_q_ctrl_sat’? [-Werror=implicit-function-declaration]\n   47 |     uint32_t ctrl_modo = ganancia_q_ctrl_modo(base);\n      |                          ^~~~~~~~~~~~~~~~~~~~\n      |                          ganancia_q_ctrl_sat\nganancia.c:66:5: error: implicit declaration of function ‘usleep’ [-Werror=implicit-function-declaration]\n   66 |     usleep(100000); // tiempo suficiente para que se completen las operaciones\n      |     ^~~~~~\nganancia.c:72:25: error: ‘GANANCIA_Q_ESTADO_DESB_POS’ undeclared (first use in this function)\n   72 |     if (estado & (1u << GANANCIA_Q_ESTADO_DESB_POS)) {\n      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

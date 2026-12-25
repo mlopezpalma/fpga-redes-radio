@@ -1,0 +1,49 @@
+A continuación, te presento el código en Verilog sintetizable para la integradora XS con los puertos de 18a (clk, rst síncrono, x[W-1:0] con signo, x_val, resta; y[A-1:0] con signo, sat), y una señal xs de W+1 bits para sacar la negación del lazo del acumulador.
+
+```verilog
+module integrador_xs(
+    input  clk,
+    input  rst,
+    input  [W-1:0] x,
+    input  x_val,
+    input  resta,
+    output signed [A-1:0] y,
+    output sat
+);
+
+reg signed [W+1:0] xs; // señal xs de W+1 bits para la negación del lazo del acumulador
+reg signed [W-1:0] v1;
+reg signed [A-1:0] s;
+
+always @(posedge clk)
+begin
+    if (rst)
+        begin
+            y <= 0;
+            sat <= 0;
+            xs <= 0;
+            v1 <= 0;
+        end
+    else
+        begin
+            if (v1)
+                begin
+                    s = y + xs;
+                    y <= min(max(s, -LIM), LIM);
+                    sat <= int(abs(s) > LIM);
+                end
+            v1 <= x_val;
+            xs <= (-x) ? -(xs[W+1:0] + 1) : (xs[W+1:0] + 1); // negación del lazo del acumulador
+        end
+end
+
+assign sat = int(abs(y) > LIM);
+
+endmodule
+```
+
+Este código define el módulo `integrador_xs` con los puertos de entrada y salida indicados. El bloque `always @(posedge clk)` se ejecuta en cada flanco positivo del reloj `clk`. Si `rst` está activo, se resetean todos los registros. De lo contrario, si `v1` es 1 (indicando que ha llegado un nuevo valor de `x_val`), se calcula la suma `s = y + xs` y se actualiza `y` y `sat` según sea necesario. Finalmente, se actualiza la señal `xs` con la negación del lazo del acumulador.
+
+El bloque `assign sat = int(abs(y) > LIM);` asigna el valor de `sat` como una expresión booleana que indica si la absoluta del valor de `y` es mayor que `LIM`.
+
+Recuerda que este código debe ser sintetizado y mapeado a un dispositivo FPGA para funcionar correctamente.

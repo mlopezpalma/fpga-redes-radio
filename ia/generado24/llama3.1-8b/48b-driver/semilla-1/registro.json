@@ -1,0 +1,79 @@
+{
+ "id": "48b-driver",
+ "capitulo": 48,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "hdl/48b-lora/ip/sw/lora_rx.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 5.9,
+   "tokens": 323,
+   "tokens_prompt": 780,
+   "espera_cerrojo": 0.0,
+   "lineas": 21,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "lora_trama.c: In function ‘lora_desempaqueta’:\nlora_trama.c:13:28: error: implicit declaration of function ‘lora_rx_CAMPO’; did you mean ‘LORA_RX_CAMPO’? [-Werror=implicit-function-declaration]\n   13 |         uint16_t simbolo = lora_rx_CAMPO(palabra, LORA_RX_SF_VALOR_MSK);\n      |                            ^~~~~~~~~~~~~\n      |                            LORA_RX_CAMPO\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 5.8,
+   "tokens": 332,
+   "tokens_prompt": 1257,
+   "espera_cerrojo": 0.0,
+   "lineas": 21,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "In file included from lora_trama.c:1:\nlora_trama.c: In function ‘lora_desempaqueta’:\nlora_trama.c:13:51: error: ‘LORA_RX_SF_VALOR_MSK_MSK’ undeclared (first use in this function); did you mean ‘LORA_RX_SF_VALOR_MSK’?\n   13 |         uint16_t simbolo = LORA_RX_CAMPO(palabra, LORA_RX_SF_VALOR_MSK);\n      |                                                   ^~~~~~~~~~~~~~~~~~~~\nlora_rx.h:30:37: note: in definition of macro ‘LORA_RX_CAMPO’\n   30 | #define LORA_RX_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                     ^\nlora_trama.c:13:51: note: each undeclared identifier is reported only once for each function it appears in\n   13 |         uint16_t simbolo = LORA_RX_CAMPO(palabra, LORA_RX_SF_VALOR_MSK);\n      |                                                   ^~~~~~~~~~~~~~~~~~~~\nlora_rx.h:30:37: note: in definition of macro ‘LORA_RX_CAMPO’\n   30 | #define LORA_RX_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                     ^\nlora_trama.c:13:51: error: ‘LORA_RX_SF_VALOR_MSK_POS’ undeclared (first use in this function); did you mean ‘LORA_RX_SF_VALOR_MSK’?\n   13 |         uint16_t simbolo = LORA_RX_CAMPO(palabra, LORA_RX_SF_VALOR_MSK);\n      |                                                   ^~~~~~~~~~~~~~~~~~~~\nlora_rx.h:30:49: note: in definition of macro ‘LORA_RX_CAMPO’\n   30 | #define LORA_RX_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                                 ^\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 7.2,
+   "tokens": 397,
+   "tokens_prompt": 2044,
+   "espera_cerrojo": 0.0,
+   "lineas": 21,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "In file included from lora_trama.c:1:\nlora_trama.c: In function ‘lora_desempaqueta’:\nlora_trama.c:13:51: error: ‘LORA_RX_SF_VALOR_MSK_MSK’ undeclared (first use in this function); did you mean ‘LORA_RX_SF_VALOR_MSK’?\n   13 |         uint16_t simbolo = LORA_RX_CAMPO(palabra, LORA_RX_SF_VALOR_MSK);\n      |                                                   ^~~~~~~~~~~~~~~~~~~~\nlora_rx.h:30:37: note: in definition of macro ‘LORA_RX_CAMPO’\n   30 | #define LORA_RX_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                     ^\nlora_trama.c:13:51: note: each undeclared identifier is reported only once for each function it appears in\n   13 |         uint16_t simbolo = LORA_RX_CAMPO(palabra, LORA_RX_SF_VALOR_MSK);\n      |                                                   ^~~~~~~~~~~~~~~~~~~~\nlora_rx.h:30:37: note: in definition of macro ‘LORA_RX_CAMPO’\n   30 | #define LORA_RX_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                     ^\nlora_trama.c:13:51: error: ‘LORA_RX_SF_VALOR_MSK_POS’ undeclared (first use in this function); did you mean ‘LORA_RX_SF_VALOR_MSK’?\n   13 |         uint16_t simbolo = LORA_RX_CAMPO(palabra, LORA_RX_SF_VALOR_MSK);\n      |                                                   ^~~~~~~~~~~~~~~~~~~~\nlora_rx.h:30:49: note: in definition of macro ‘LORA_RX_CAMPO’\n   30 | #define LORA_RX_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                                 ^\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 7.7,
+   "tokens": 419,
+   "tokens_prompt": 2896,
+   "espera_cerrojo": 0.0,
+   "lineas": 22,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": true,
+   "a_mano": [],
+   "pasa": true,
+   "tipo_fallo": null,
+   "errores": "",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true
+}

@@ -1,0 +1,14 @@
+{
+ "intento": 1,
+ "segundos_generacion": 5.9,
+ "tokens": 310,
+ "tokens_prompt": 1527,
+ "espera_cerrojo": 0.0,
+ "lineas": 26,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "sin la cabecera",
+ "errores": "licit declaration of function ‘can_pon_tx_id_valor’ [-Werror=implicit-function-declaration]\n    5 |     can_pon_tx_id_valor(base, id);\n      |     ^~~~~~~~~~~~~~~~~~~\ncan_driver.c:6:5: error: implicit declaration of function ‘can_pon_tx_dlc_valor’ [-Werror=implicit-function-declaration]\n    6 |     can_pon_tx_dlc_valor(base, n);\n      |     ^~~~~~~~~~~~~~~~~~~~\ncan_driver.c:8:20: error: implicit declaration of function ‘can_pon_tx_datos_alto_valor’ [-Werror=implicit-function-declaration]\n    8 |         if (i < 4) can_pon_tx_datos_alto_valor(base, datos[i] << 24);\n      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~\ncan_driver.c:9:20: error: implicit declaration of function ‘can_pon_tx_datos_bajo_valor’ [-Werror=implicit-function-declaration]\n    9 |         else       can_pon_tx_datos_bajo_valor(base, datos[i]);\n      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~\ncan_driver.c:11:5: error: implicit declaration of function ‘can_dispara_ctrl_envia’ [-Werror=implicit-function-declaration]\n   11 |     can_dispara_ctrl_envia(base);\n      |     ^~~~~~~~~~~~~~~~~~~~~~\ncan_driver.c: In function ‘can_recibe’:\ncan_driver.c:16:10: error: implicit declaration of function ‘can_estado_rx’ [-Werror=implicit-function-declaration]\n   16 |     if (!can_estado_rx(base)) return -1;\n      |          ^~~~~~~~~~~~~\ncan_driver.c:17:11: error: implicit declaration of function ‘can_rx_id_valor’ [-Werror=implicit-function-declaration]\n   17 |     *id = can_rx_id_valor(base);\n      |           ^~~~~~~~~~~~~~~\ncan_driver.c:18:14: error: implicit declaration of function ‘can_rx_dlc_valor’ [-Werror=implicit-function-declaration]\n   18 |     *datos = can_rx_dlc_valor(base);\n      |              ^~~~~~~~~~~~~~~~\ncan_driver.c:20:32: error: implicit declaration of function ‘can_rx_datos_alto_valor’ [-Werror=implicit-function-declaration]\n   20 |         if (i < 4) datos[i] = (can_rx_datos_alto_valor(base) >> (24 - i*8)) & 0xFF;\n      |                                ^~~~~~~~~~~~~~~~~~~~~~~\ncan_driver.c:21:31: error: implicit declaration of function ‘can_rx_datos_bajo_valor’ [-Werror=implicit-function-declaration]\n   21 |         else       datos[i] = can_rx_datos_bajo_valor(base) >> (24 - i*8);\n      |                               ^~~~~~~~~~~~~~~~~~~~~~~\ncan_driver.c:23:5: error: implicit declaration of function ‘can_borra_estado_rx’ [-Werror=implicit-function-declaration]\n   23 |     can_borra_estado_rx(base);\n      |     ^~~~~~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

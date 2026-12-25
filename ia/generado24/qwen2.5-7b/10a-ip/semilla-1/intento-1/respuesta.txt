@@ -1,0 +1,44 @@
+```yaml
+nombre: ordenacion
+titulo: Red de Ordenación de 8 Bits
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: ordenacion_ts
+  ficheros: [rtl/ordenacion.v]
+  reloj: clk
+  reset: rst
+parametros:
+  N:     {valor: 8, descripcion: números a ordenar}
+  W:     {valor: 8, descripcion: ancho de bits de los números}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: ent_val, descripcion: Inicio de ordenación}
+flujos:
+  entrada:
+    - nombre: x
+      datos: ent[63:0]
+      valido: ent_val
+      listo: "~llena"
+  salida:
+    - nombre: y
+      datos: sal[63:0]
+      valido: sal_val
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.EN}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: vectores
+      programa: |
+        if (ciclos % 10 == 0) {
+          x = [0]*256 + [1]*256;
+        } else if (ciclos < 3000) {
+          x = [random.randint(MINIMO, MAXIMO) for _ in range(N)];
+        }
+      entradas: {x: "sorted(x)"}
+      salidas: {y: "ordena(x)"}
+```

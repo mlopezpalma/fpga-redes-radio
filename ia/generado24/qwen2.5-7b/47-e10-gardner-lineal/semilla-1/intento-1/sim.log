@@ -1,0 +1,43 @@
+10-gardner-lineal/tb/test_gardner_lineal.py", line 31, in compara
+                                                            dut.paso.value.to_unsigned())
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 792, in to_unsigned
+                                                            return self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+    70.00ns INFO     cocotb.regression                  running test_gardner_lineal.reloj_lento_con_ruido (2/3)
+   140.00ns WARNING  cocotb.regression                  test_gardner_lineal.reloj_lento_con_ruido failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/47-e10-gardner-lineal/semilla-1/intento-1/hdl/47-e10-gardner-lineal/tb/test_gardner_lineal.py", line 63, in reloj_lento_con_ruido
+                                                            ojo_abierto(*await compara(dut, x), -800)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/47-e10-gardner-lineal/semilla-1/intento-1/hdl/47-e10-gardner-lineal/tb/test_gardner_lineal.py", line 31, in compara
+                                                            dut.paso.value.to_unsigned())
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 792, in to_unsigned
+                                                            return self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+   140.00ns INFO     cocotb.regression                  running test_gardner_lineal.aleatoria (3/3)
+                                                            Tres casos al azar (semilla 42): desvío de ±1000 ppm, retardo y ruido.
+   210.00ns WARNING  cocotb.regression                  test_gardner_lineal.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/47-e10-gardner-lineal/semilla-1/intento-1/hdl/47-e10-gardner-lineal/tb/test_gardner_lineal.py", line 75, in aleatoria
+                                                            ojo_abierto(*await compara(dut, x), ppm)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/47-e10-gardner-lineal/semilla-1/intento-1/hdl/47-e10-gardner-lineal/tb/test_gardner_lineal.py", line 31, in compara
+                                                            dut.paso.value.to_unsigned())
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 792, in to_unsigned
+                                                            return self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+   210.00ns INFO     cocotb.regression                  ***************************************************************************************************
+                                                        ** TEST                                       STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***************************************************************************************************
+                                                        ** test_gardner_lineal.enganche_300ppm         FAIL          70.00           0.38        184.26  **
+                                                        ** test_gardner_lineal.reloj_lento_con_ruido   FAIL          70.00           0.36        194.38  **
+                                                        ** test_gardner_lineal.aleatoria               FAIL          70.00           0.27        263.83  **
+                                                        ***************************************************************************************************
+                                                        ** TESTS=3 PASS=0 FAIL=3 SKIP=0                             210.00           1.01        208.56  **
+                                                        ***************************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/qwen2.5-7b/47-e10-gardner-lineal/s1-k1/47-e10-gardner-lineal/icarus-test_gardner_lineal/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_gardner_lineal/icarus": {"pasan": 0, "fallan": 3, "segundos": 1.3}}}

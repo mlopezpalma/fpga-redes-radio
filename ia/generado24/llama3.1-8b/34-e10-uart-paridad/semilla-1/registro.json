@@ -1,0 +1,80 @@
+{
+ "id": "34-e10-uart-paridad",
+ "capitulo": 34,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 20.5,
+   "tokens": 1207,
+   "tokens_prompt": 279,
+   "lineas": 144,
+   "objetivo": "uart_par",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:40: warning: task definition for \"recibir\" has an empty port declaration list!\ngenerado.v:50: warning: task definition for \"procesar\" has an empty port declaration list!\ngenerado.v:71: error: Array rx_dato needs an array index here.\ngenerado.v:71: error: Unable to elaborate condition expression.\ngenerado.v:42: error: Cannot assign to array rx_dato. Did you forget a word index?\ngenerado.v:116: error: tx_dato is not a valid l-value in uart_par.\ngenerado.v:4:      : tx_dato is declared here as wire.\ngenerado.v:127: error: Cannot assign to array rx_dato. Did you forget a word index?\ngenerado.v:137: error: Cannot assign to array rx_dato. Did you forget a word index?\n6 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 18.8,
+   "tokens": 1076,
+   "tokens_prompt": 1724,
+   "lineas": 140,
+   "objetivo": "uart_par",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:40: warning: task definition for \"recibir\" has an empty port declaration list!\ngenerado.v:49: warning: task definition for \"procesar\" has an empty port declaration list!\ngenerado.v:70: error: Array rx_dato needs an array index here.\ngenerado.v:70: error: Unable to elaborate condition expression.\ngenerado.v:41: error: Cannot assign to array rx_dato. Did you forget a word index?\n3 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 19.5,
+   "tokens": 1081,
+   "tokens_prompt": 2954,
+   "lineas": 140,
+   "objetivo": "uart_par",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:40: warning: task definition for \"recibir\" has an empty port declaration list!\ngenerado.v:49: warning: task definition for \"procesar\" has an empty port declaration list!\ngenerado.v:70: error: Array rx_dato needs an array index here.\ngenerado.v:70: error: Unable to elaborate condition expression.\ngenerado.v:41: error: Cannot assign to array rx_dato. Did you forget a word index?\n3 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 21.1,
+   "tokens": 1144,
+   "tokens_prompt": 4189,
+   "lineas": 147,
+   "objetivo": "uart_par",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:40: warning: task definition for \"recibir\" has an empty port declaration list!\ngenerado.v:49: warning: task definition for \"procesar\" has an empty port declaration list!\ngenerado.v:70: error: Array rx_dato needs an array index here.\ngenerado.v:70: error: Unable to elaborate condition expression.\ngenerado.v:41: error: Cannot assign to array rx_dato. Did you forget a word index?\n3 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

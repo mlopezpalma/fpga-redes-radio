@@ -1,0 +1,32 @@
+{
+ "intento": 4,
+ "segundos_generacion": 11.5,
+ "tokens": 625,
+ "tokens_prompt": 3278,
+ "lineas": 47,
+ "objetivo": "ultrasonidos",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_ultrasonidos/icarus": {
+   "pasan": 0,
+   "fallan": 3,
+   "segundos": 11.9
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 13,
+  "senales": [
+   "disparo"
+  ],
+  "lsb1": 1.0,
+  "prueba": "test_ultrasonidos"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_ultrasonidos.distancias failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_ultrasonidos.py\", line 42, in distancias\n                                                            assert d == modelo.distancia(n), f\"{n} ciclos: {d} frente a {modelo.distancia(n)}\"\n                                                        AssertionError: 3150 ciclos: 0 frente a 20\n                                                        assert 0 == 20\n                                                         +  where 20 = <function distancia at 0x7e928db51510>(3150)\nWARNING  cocotb.regression                  test_ultrasonidos.aleatoria failed\n                                                          File \"test_ultrasonidos.py\", line 54, in aleatoria\n                                                            assert await eco(dut, n) == modelo.distancia(n)\n                                                        AssertionError: assert 0 == 3654\n                                                         +  where 3654 = <function distancia at 0x7e928db51510>(575348)\nWARNING  cocotb.regression                  test_ultrasonidos.disparo failed\n                                                          File \"test_ultrasonidos.py\", line 68, in disparo\n                                                            assert t1 - t0 == 10 * modelo.T_DISP and t2 - t0 == 10 * modelo.PERIODO\n                                                        AssertionError: assert ((5785210.002 - 5785110.002) == (10 * 270))\n                                                         +  where 270 = modelo.T_DISP\n                                                        ** test_ultrasonidos.distancias   FAIL       31540.00           0.07     466581.16  **\n                                                        ** test_ultrasonidos.aleatoria    FAIL     5753530.00          11.61     495391.71  **\n                                                        ** test_ultrasonidos.disparo      FAIL         150.00           0.00     273849.05  **\n                                                        **************************************************************************************",
+ "segundos_banco": 55.2,
+ "tipo_fallo": "otro"
+}

@@ -1,0 +1,40 @@
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.10.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/simulator.cpython-310-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.10.19 interpreter at /home/manuel/.venvs/fpga/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798145712
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_divisor.periodo (1/2)
+                                                            El LED cambia exactamente cada M ciclos: periodo 2·M.
+    80.00ns WARNING  cocotb.regression                  test_divisor.periodo failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/01-e10-divisor-exacto/semilla-1/intento-4/hdl/01-e10-divisor-exacto/tb/test_divisor.py", line 28, in periodo
+                                                            assert int(dut.led.value) == ref[k], f"ciclo {k}"
+                                                        AssertionError: ciclo 5
+                                                        assert 0 == 1
+                                                         +  where 0 = int(Logic('0'))
+                                                         +    where Logic('0') = LogicObject(divisor.led).value
+                                                         +      where LogicObject(divisor.led) = HierarchyObject(divisor with definition divisor (at /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/01-e10-divisor-exacto/semilla-1/intento-4/hdl/01-e10-divisor-exacto/rtl/generado.v)).led
+    80.00ns INFO     cocotb.regression                  running test_divisor.aleatoria (2/2)
+                                                            Resets en instantes al azar con semilla 10.
+   150.00ns WARNING  cocotb.regression                  test_divisor.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/01-e10-divisor-exacto/semilla-1/intento-4/hdl/01-e10-divisor-exacto/tb/test_divisor.py", line 44, in aleatoria
+                                                            assert int(dut.led.value) == ref[k]
+                                                        AssertionError: assert 0 == 1
+                                                         +  where 0 = int(Logic('0'))
+                                                         +    where Logic('0') = LogicObject(divisor.led).value
+                                                         +      where LogicObject(divisor.led) = HierarchyObject(divisor with definition divisor (at /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/01-e10-divisor-exacto/semilla-1/intento-4/hdl/01-e10-divisor-exacto/rtl/generado.v)).led
+   150.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_divisor.periodo           FAIL          80.00           0.00     113544.75  **
+                                                        ** test_divisor.aleatoria         FAIL          70.00           0.00     180862.68  **
+                                                        **************************************************************************************
+                                                        ** TESTS=2 PASS=0 FAIL=2 SKIP=0                150.00           0.00      87392.24  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/llama3.1-8b/01-e10-divisor-exacto/s1-k4/01-e10-divisor-exacto/icarus-test_divisor/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_divisor/icarus": {"pasan": 0, "fallan": 2, "segundos": 0.2}}}

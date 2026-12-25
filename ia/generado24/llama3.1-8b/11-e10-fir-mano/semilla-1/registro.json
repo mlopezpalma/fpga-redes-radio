@@ -1,0 +1,83 @@
+{
+ "id": "11-e10-fir-mano",
+ "capitulo": 11,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_fir.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 115.1,
+   "tokens": 6144,
+   "tokens_prompt": 2301,
+   "lineas": 72,
+   "objetivo": "fir_hls",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:34: error: Unable to bind wire/reg/memory `y_valido' in `fir_hls'\ngenerado.v:34: error: Unable to elaborate condition expression.\ngenerado.v:48: error: Unable to bind wire/reg/memory `y_valido' in `fir_hls'\ngenerado.v:48: error: Unable to elaborate condition expression.\ngenerado.v:58: error: Unable to bind wire/reg/memory `y_valido' in `fir_hls'\ngenerado.v:58: error: Unable to elaborate condition expression.\n6 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 18.2,
+   "tokens": 897,
+   "tokens_prompt": 8617,
+   "lineas": 73,
+   "objetivo": "fir_hls",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:60: error: y_valido is not a valid l-value in fir_hls.\ngenerado.v:10:      : y_valido is declared here as wire.\ngenerado.v:62: error: y_valido is not a valid l-value in fir_hls.\ngenerado.v:10:      : y_valido is declared here as wire.\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 19.3,
+   "tokens": 932,
+   "tokens_prompt": 9646,
+   "lineas": 74,
+   "objetivo": "fir_hls",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:16: error: 'y_listo' has already been declared in this scope.\ngenerado.v:6:      : It was declared here as a variable.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 15.6,
+   "tokens": 741,
+   "tokens_prompt": 10661,
+   "lineas": 73,
+   "objetivo": "fir_hls",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:60: error: y_valido is not a valid l-value in fir_hls.\ngenerado.v:15:      : y_valido is declared here as wire.\ngenerado.v:62: error: y_valido is not a valid l-value in fir_hls.\ngenerado.v:15:      : y_valido is declared here as wire.\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

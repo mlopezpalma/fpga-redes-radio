@@ -1,0 +1,14 @@
+{
+ "intento": 2,
+ "segundos_generacion": 9.8,
+ "tokens": 554,
+ "tokens_prompt": 2034,
+ "espera_cerrojo": 0.0,
+ "lineas": 56,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "sin la cabecera",
+ "errores": "grama_pon_dir_valor’; have ‘void(uintptr_t,  uint32_t)’ {aka ‘void(long unsigned int,  unsigned int)’} [-Werror]\n   49 | void histograma_pon_dir_valor(uintptr_t base, uint32_t v) {\n      |      ^~~~~~~~~~~~~~~~~~~~~~~~\nhistograma_driver.c:22:9: note: previous implicit declaration of ‘histograma_pon_dir_valor’ with type ‘void(uintptr_t,  uint32_t)’ {aka ‘void(long unsigned int,  unsigned int)’}\n   22 |         histograma_pon_dir_valor(base, HISTOGRAMA_PON(HISTOGRAMA_DIR_VALOR_POS, i));\n      |         ^~~~~~~~~~~~~~~~~~~~~~~~\nhistograma_driver.c: In function ‘histograma_pon_dir_valor’:\nhistograma_driver.c:50:26: error: ‘HISTOGRAMA_DIR_OFS’ undeclared (first use in this function)\n   50 |     HISTOGRAMA_REG(base, HISTOGRAMA_DIR_OFS) = v;\n      |                          ^~~~~~~~~~~~~~~~~~\nhistograma_driver.c: At top level:\nhistograma_driver.c:53:10: error: conflicting types for ‘histograma_cuenta_valor’; have ‘uint32_t(uintptr_t)’ {aka ‘unsigned int(long unsigned int)’}\n   53 | uint32_t histograma_cuenta_valor(uintptr_t base) {\n      |          ^~~~~~~~~~~~~~~~~~~~~~~\nhistograma_driver.c:23:22: note: previous implicit declaration of ‘histograma_cuenta_valor’ with type ‘int()’\n   23 |         cuentas[i] = histograma_cuenta_valor(base);\n      |                      ^~~~~~~~~~~~~~~~~~~~~~~\nhistograma_driver.c: In function ‘histograma_cuenta_valor’:\nhistograma_driver.c:54:33: error: ‘HISTOGRAMA_CUENTA_OFS’ undeclared (first use in this function)\n   54 |     return HISTOGRAMA_REG(base, HISTOGRAMA_CUENTA_OFS);\n      |                                 ^~~~~~~~~~~~~~~~~~~~~\nhistograma_driver.c: In function ‘histograma_estado_listo’:\nhistograma_driver.c:31:1: error: control reaches end of non-void function [-Werror=return-type]\n   31 | }\n      | ^\nhistograma_driver.c: In function ‘histograma_id’:\nhistograma_driver.c:35:1: error: control reaches end of non-void function [-Werror=return-type]\n   35 | }\n      | ^\nhistograma_driver.c: In function ‘histograma_casillas_valor’:\nhistograma_driver.c:43:1: error: control reaches end of non-void function [-Werror=return-type]\n   43 | }\n      | ^\nhistograma_driver.c: In function ‘histograma_dir_valor’:\nhistograma_driver.c:47:1: error: control reaches end of non-void function [-Werror=return-type]\n   47 | }\n      | ^\nhistograma_driver.c: In function ‘histograma_cuenta_valor’:\nhistograma_driver.c:55:1: error: control reaches end of non-void function [-Werror=return-type]\n   55 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

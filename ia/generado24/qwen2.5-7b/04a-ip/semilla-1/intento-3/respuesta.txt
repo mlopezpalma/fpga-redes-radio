@@ -1,0 +1,56 @@
+```yaml
+nombre: coma_fija
+titulo: Coma Fija con Ganancia de Configuración
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: coma_fija
+  ficheros: [rtl/coma_fija.v]
+  reloj: clk
+parametros:
+  WA: {valor: 16, descripcion: Ancho del multiplicando A}
+  WB: {valor: 16, descripcion: Ancho del multiplicador B}
+  WO: {valor: 16,descripcion: Ancho de la salida y}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 2, puerto: val_ent, descripcion: Activa el procesamiento}
+      - {nombre: SAT, bits: "1", acceso: rw, reset: 1, puerto: sat, descripcion: Habilita la saturación}
+      - {nombre: IRQ_EN, bits: "2", acceso: rw, reset: 0, puerto: val_ent, descripcion: Habilita la interrupción}
+  - nombre: ESTADO
+    campos:
+      - {nombre: DESB, bits: "31", acceso: w1c, puerto: desb, descripcion: Se pone a 1 en caso de desbordamiento}
+      - {nombre: OCUPACION, bits: "24:8", acceso: ro, puerto: val_sal, descripcion: Número de palabras ocupadas en el FIFO de salida}
+flujos:
+  entrada:
+    - nombre: a
+      datos: a
+      valido: val_ent
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      pide: lee
+      latencia: 1
+      fifo: 16
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.DESB], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: a, puerto: a, descripcion: Entrada de la ganancia configurada, reposo: 0x7FFF}
+prueba:
+  parametros: {WA: 16, WB: 16, WO: 16, FA: 15, FB: 15, FO: 15}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {a: "[32767] + [0]*45"}
+      salidas: {y: "modelo.multiplica(a, b, CTRL.MODO[1:0], CTRL.SAT, WA=16, FA=15, WB=16, FB=15, WO=16, FO=15)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {a: [32768]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

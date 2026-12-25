@@ -1,0 +1,14 @@
+{
+ "intento": 4,
+ "segundos_generacion": 31.9,
+ "tokens": 1653,
+ "tokens_prompt": 5715,
+ "espera_cerrojo": 0.0,
+ "lineas": 93,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": "ado & SECDED_PON(SECDED_ESTADO_DOBLE_POS, 1)) {\n      |                             ^~~~~~~~~~~~~~~~~~~~~~~\nsecded.h:39:56: note: in definition of macro ‘SECDED_PON’\n   39 | #define SECDED_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                        ^\nsecded_irq.c:85:42: error: ‘SECDED_SINDROME_VALOR_POS_MSK’ undeclared (first use in this function); did you mean ‘SECDED_SINDROME_VALOR_POS’?\n   85 |         *sindromo = SECDED_CAMPO(estado, SECDED_SINDROME_VALOR_POS);\n      |                                          ^~~~~~~~~~~~~~~~~~~~~~~~~\nsecded.h:38:36: note: in definition of macro ‘SECDED_CAMPO’\n   38 | #define SECDED_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                    ^\nsecded_irq.c:85:42: error: ‘SECDED_SINDROME_VALOR_POS_POS’ undeclared (first use in this function); did you mean ‘SECDED_SINDROME_VALOR_POS’?\n   85 |         *sindromo = SECDED_CAMPO(estado, SECDED_SINDROME_VALOR_POS);\n      |                                          ^~~~~~~~~~~~~~~~~~~~~~~~~\nsecded.h:38:48: note: in definition of macro ‘SECDED_CAMPO’\n   38 | #define SECDED_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                                ^\nsecded_irq.c:91:81: error: ‘SECDED_CTRL_IRQ_EN_POS_MSK’ undeclared (first use in this function); did you mean ‘SECDED_CTRL_IRQ_EN_POS’?\n   91 |     SECDED_REG(base, SECDED_CTRL_OFS) &= ~(SECDED_CAMPO(SECDED_CTRL_IRQ_EN_MSK, SECDED_CTRL_IRQ_EN_POS));\n      |                                                                                 ^~~~~~~~~~~~~~~~~~~~~~\nsecded.h:38:36: note: in definition of macro ‘SECDED_CAMPO’\n   38 | #define SECDED_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                    ^\nsecded_irq.c:91:81: error: ‘SECDED_CTRL_IRQ_EN_POS_POS’ undeclared (first use in this function); did you mean ‘SECDED_CTRL_IRQ_EN_POS’?\n   91 |     SECDED_REG(base, SECDED_CTRL_OFS) &= ~(SECDED_CAMPO(SECDED_CTRL_IRQ_EN_MSK, SECDED_CTRL_IRQ_EN_POS));\n      |                                                                                 ^~~~~~~~~~~~~~~~~~~~~~\nsecded.h:38:48: note: in definition of macro ‘SECDED_CAMPO’\n   38 | #define SECDED_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                                ^\nsecded_irq.c:89:14: error: unused variable ‘w1c’ [-Werror=unused-variable]\n   89 |     uint32_t w1c = ~estado & estado;\n      |              ^~~\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

@@ -1,0 +1,82 @@
+{
+ "id": "43-e9-nco-fase",
+ "capitulo": 43,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 7.8,
+   "tokens": 441,
+   "tokens_prompt": 624,
+   "lineas": 37,
+   "objetivo": "nco_fase",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:28: error: Unable to bind parameter `P' in `nco_fase.tabla_cuarto'\ngenerado.v:29: error: Unable to bind parameter `N' in `nco_fase.tabla_cuarto'\ngenerado.v:29: error: Part select expressions must be constant.\ngenerado.v:29:      : This lsb expression violates the rule: (N)-(m)\ngenerado.v:29: error: Unable to bind parameter `N' in `nco_fase.tabla_cuarto'\ngenerado.v:29: error: Part select expressions must be constant.\ngenerado.v:29:      : This msb expression violates the rule: ((N)-(m))-('sd1)\ngenerado.v:29: error: Unable to bind parameter `fcw[((N)-(m))-('sd1):(N)-(m)]' in `nco_fase.tabla_cuarto'\ngenerado.v:30: error: Unable to bind parameter `p' in `nco_fase.tabla_cuarto'\n7 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 8.1,
+   "tokens": 454,
+   "tokens_prompt": 1342,
+   "lineas": 36,
+   "objetivo": "nco_fase",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:28: error: Unable to bind parameter `P' in `nco_fase.tabla_cuarto'\ngenerado.v:29: error: Unable to bind parameter `N' in `nco_fase.tabla_cuarto'\ngenerado.v:29: error: Part select expressions must be constant.\ngenerado.v:29:      : This lsb expression violates the rule: (N)-(m)\ngenerado.v:29: error: Unable to bind parameter `N' in `nco_fase.tabla_cuarto'\ngenerado.v:29: error: Part select expressions must be constant.\ngenerado.v:29:      : This msb expression violates the rule: ((N)-(m))-('sd1)\ngenerado.v:29: error: Unable to bind parameter `fcw[((N)-(m))-('sd1):(N)-(m)]' in `nco_fase.tabla_cuarto'\ngenerado.v:29: error: Concatenation/replication may not have zero width in this context.\n7 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 8.8,
+   "tokens": 495,
+   "tokens_prompt": 2071,
+   "lineas": 42,
+   "objetivo": "nco_fase",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:9: error: Unable to bind parameter `P' in `$unit.tabla_cuarto'\ngenerado.v:10: error: Unable to bind parameter `N' in `$unit.tabla_cuarto'\ngenerado.v:10: error: Part select expressions must be constant.\ngenerado.v:10:      : This lsb expression violates the rule: (N)-(m)\ngenerado.v:10: error: Unable to bind parameter `N' in `$unit.tabla_cuarto'\ngenerado.v:10: error: Part select expressions must be constant.\ngenerado.v:10:      : This msb expression violates the rule: ((N)-(m))-('sd1)\ngenerado.v:10: error: Unable to bind parameter `fcw[((N)-(m))-('sd1):(N)-(m)]' in `$unit.tabla_cuarto'\ngenerado.v:10: error: Concatenation/replication may not have zero width in this context.\n7 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 8.6,
+   "tokens": 475,
+   "tokens_prompt": 2829,
+   "lineas": 40,
+   "objetivo": "nco_fase",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:37: warning: implicit definition of wire 'P'.\ngenerado.v:36: error: Unknown module type: tabla_cuarto\ngenerado.v:37: error: Unknown module type: tabla_cuarto\ngenerado.v:7: error: Unable to bind parameter `P' in `$unit.tabla_cuarto'\ngenerado.v:8: error: Unable to bind parameter `N' in `$unit.tabla_cuarto'\ngenerado.v:8: error: Part select expressions must be constant.\ngenerado.v:8:      : This lsb expression violates the rule: (N)-(m)\ngenerado.v:8: error: Unable to bind parameter `N' in `$unit.tabla_cuarto'\ngenerado.v:8: error: Part select expressions must be constant.\ngenerado.v:8:      : This msb expression violates the rule: ((N)-(m))-('sd1)\ngenerado.v:8: error: Unable to bind parameter `fcw[((N)-(m))-('sd1):(N)-(m)]' in `$unit.tabla_cuarto'\ngenerado.v:8: error: Concatenation/replication may not have zero width in this context.\n10 error(s) during elaboration.\n*** These modules were missing:\n        tabla_cuarto referenced 2 times.\n***\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

@@ -1,0 +1,32 @@
+{
+ "intento": 1,
+ "segundos_generacion": 60.4,
+ "tokens": 510,
+ "tokens_prompt": 1816,
+ "lineas": 72,
+ "objetivo": "barrido_sentido",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_sentido/icarus": {
+   "pasan": 0,
+   "fallan": 3,
+   "segundos": 0.2
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 0,
+  "senales": [
+   "led"
+  ],
+  "tipo": "reset",
+  "prueba": "test_sentido"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_sentido.barrido_libre failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_sentido.py\", line 45, in barrido_libre\n                                                            errores = await ciclos(dut, ref, [0] * 3, rst=1)\n                                                          File \"test_sentido.py\", line 28, in ciclos\n                                                            errores += (dut.led.value.to_unsigned() != led) + (int(dut.dir.value) != pausa)\n                                                          File \"_logic_array.py\", line 792, in to_unsigned\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_sentido.rebote_corto_no_cuenta (2/3)\nWARNING  cocotb.regression                  test_sentido.rebote_corto_no_cuenta failed\n                                                          File \"test_sentido.py\", line 54, in rebote_corto_no_cuenta\nINFO     cocotb.regression                  running test_sentido.aleatoria (3/3)\nWARNING  cocotb.regression                  test_sentido.aleatoria failed\n                                                          File \"test_sentido.py\", line 68, in aleatoria\nINFO     cocotb.regression                  *********************************************************************************************\n                                                        ** test_sentido.barrido_libre            FAIL          10.00           0.00      20064.33  **\n                                                        ** test_sentido.rebote_corto_no_cuenta   FAIL          20.00           0.00      95224.94  **\n                                                        ** test_sentido.aleatoria                FAIL          20.00           0.00      99918.05  **\n                                                        *********************************************************************************************",
+ "segundos_banco": 1.5,
+ "tipo_fallo": "reset"
+}

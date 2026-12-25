@@ -1,0 +1,39 @@
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.10.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/simulator.cpython-310-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.10.19 interpreter at /home/manuel/.venvs/fpga/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798131394
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_uart_par.bucle (1/2)
+                                                            Cuatro bytes por txd → rxd: vuelven iguales, en los ciclos del modelo.
+    74.00ns WARNING  py.warnings                        /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/34-e10-uart-paridad/semilla-1/intento-1/hdl/34-e10-uart-paridad/tb/test_uart_par.py:63: DeprecationWarning: Use `signal.value_change` instead.
+                                                          await Edge(dut.txd)
+412994.00ns WARNING  cocotb.regression                  test_uart_par.bucle failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/34-e10-uart-paridad/semilla-1/intento-1/hdl/34-e10-uart-paridad/tb/test_uart_par.py", line 74, in bucle
+                                                            assert b.rx == rec and [x for _, x in rec] == datos, f"{b.rx} frente a {rec}"
+                                                        AssertionError: [] frente a [(2491, 0), (5083, 1), (7676, 254), (10269, 150)]
+                                                        assert ([] == [(2491, 0), (5083, 1), (7676, 254), (10269, 150)])
+                                                         +  where [] = <test_uart_par.Banco object at 0x7f244f9ffa00>.rx
+412994.00ns INFO     cocotb.regression                  running test_uart_par.paridad (2/2)
+                                                            30 bytes al azar (semilla 2910), un tercio con la paridad invertida: rx_err_par en esos y solo en esos.
+1381543.00ns WARNING  cocotb.regression                  test_uart_par.paridad failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/34-e10-uart-paridad/semilla-1/intento-1/hdl/34-e10-uart-paridad/tb/test_uart_par.py", line 91, in paridad
+                                                            assert b.rx == rec, f"{b.rx} frente a {rec}"
+                                                        AssertionError: [] frente a [(2491, 'par'), (5054, 'par'), (7618, 190), (10196, 'par'), (12759, 141), (15323, 157), (17901, 181), (20464, 234), (23042, 94), (25606, 86)]
+                                                        assert [] == [(2491, 'par'), (5054, 'par'), (7618, 190), (10196, 'par'), (12759, 141), (15323, 157), ...]
+                                                         +  where [] = <test_uart_par.Banco object at 0x7f244f966ec0>.rx
+1381543.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_uart_par.bucle            FAIL      412994.00           0.29    1410236.83  **
+                                                        ** test_uart_par.paridad          FAIL      968549.00           0.68    1430313.21  **
+                                                        **************************************************************************************
+                                                        ** TESTS=2 PASS=0 FAIL=2 SKIP=0            1381543.00           0.97    1423059.24  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/qwen2.5-7b/34-e10-uart-paridad/s1-k1/34-e10-uart-paridad/icarus-test_uart_par/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_uart_par/icarus": {"pasan": 0, "fallan": 2, "segundos": 1.1}}}

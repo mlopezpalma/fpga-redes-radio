@@ -1,0 +1,155 @@
+{
+ "id": "18-e8-integrador-xs",
+ "capitulo": 18,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_integrador_xs.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 4.4,
+   "tokens": 210,
+   "tokens_prompt": 1729,
+   "lineas": 28,
+   "objetivo": "integrador_xs",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_integrador_xs/icarus": {
+     "pasan": 0,
+     "fallan": 5,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "y"
+    ],
+    "lsb1": 0.0,
+    "prueba": "test_integrador_xs"
+   },
+   "errores_sim": "   running test_integrador_xs.extremos (2/5)\nWARNING  cocotb.regression                  test_integrador_xs.extremos failed\n                                                          File \"test_integrador_xs.py\", line 57, in extremos\n                                                            assert not malas, (f\"{len(malas)} ciclos distintos; el primero, el {malas[0]}: esperaba \"\n                                                        AssertionError: 144 ciclos distintos; el primero, el 1: esperaba (-32768, 0), entrada (0, 1, 0, -32768)\n                                                        assert not [1, 2, 3, 4, 5, 6, ...]\nINFO     cocotb.regression                  running test_integrador_xs.huecos_y_reset (3/5)\nWARNING  cocotb.regression                  test_integrador_xs.huecos_y_reset failed\n                                                          File \"test_integrador_xs.py\", line 66, in huecos_y_reset\nINFO     cocotb.regression                  running test_integrador_xs.aleatoria (4/5)\nWARNING  cocotb.regression                  test_integrador_xs.aleatoria failed\n                                                          File \"test_integrador_xs.py\", line 75, in aleatoria\nINFO     cocotb.regression                  running test_integrador_xs.frontera (5/5)\nWARNING  cocotb.regression                  test_integrador_xs.frontera failed\n                                                          File \"test_integrador_xs.py\", line 86, in frontera\nINFO     cocotb.regression                  *******************************************************************************************\n                                                        ** test_integrador_xs.saturacion       FAIL         240.00           0.00     116118.96  **\n                                                        ** test_integrador_xs.extremos         FAIL        1531.00           0.01     145601.04  **\n                                                        ** test_integrador_xs.huecos_y_reset   FAIL          60.00           0.00      57980.15  **\n                                                        ** test_integrador_xs.aleatoria        FAIL          60.00           0.01       6803.37  **\n                                                        ** test_integrador_xs.frontera         FAIL         230.00           0.00     140563.69  **\n                                                        *******************************************************************************************",
+   "segundos_banco": 1.5,
+   "tipo_fallo": "otro",
+   "segundos_juez": 1.5
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 7.2,
+   "tokens": 395,
+   "tokens_prompt": 2531,
+   "lineas": 28,
+   "objetivo": "integrador_xs",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_integrador_xs/icarus": {
+     "pasan": 0,
+     "fallan": 5,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "y"
+    ],
+    "lsb1": 0.0,
+    "prueba": "test_integrador_xs"
+   },
+   "errores_sim": "   running test_integrador_xs.extremos (2/5)\nWARNING  cocotb.regression                  test_integrador_xs.extremos failed\n                                                          File \"test_integrador_xs.py\", line 57, in extremos\n                                                            assert not malas, (f\"{len(malas)} ciclos distintos; el primero, el {malas[0]}: esperaba \"\n                                                        AssertionError: 144 ciclos distintos; el primero, el 1: esperaba (-32768, 0), entrada (0, 1, 0, -32768)\n                                                        assert not [1, 2, 3, 4, 5, 6, ...]\nINFO     cocotb.regression                  running test_integrador_xs.huecos_y_reset (3/5)\nWARNING  cocotb.regression                  test_integrador_xs.huecos_y_reset failed\n                                                          File \"test_integrador_xs.py\", line 66, in huecos_y_reset\nINFO     cocotb.regression                  running test_integrador_xs.aleatoria (4/5)\nWARNING  cocotb.regression                  test_integrador_xs.aleatoria failed\n                                                          File \"test_integrador_xs.py\", line 75, in aleatoria\nINFO     cocotb.regression                  running test_integrador_xs.frontera (5/5)\nWARNING  cocotb.regression                  test_integrador_xs.frontera failed\n                                                          File \"test_integrador_xs.py\", line 86, in frontera\nINFO     cocotb.regression                  *******************************************************************************************\n                                                        ** test_integrador_xs.saturacion       FAIL         240.00           0.00     113102.66  **\n                                                        ** test_integrador_xs.extremos         FAIL        1531.00           0.01     145343.30  **\n                                                        ** test_integrador_xs.huecos_y_reset   FAIL          60.00           0.00      61575.85  **\n                                                        ** test_integrador_xs.aleatoria        FAIL          60.00           0.01       7164.35  **\n                                                        ** test_integrador_xs.frontera         FAIL         230.00           0.00     145134.77  **\n                                                        *******************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 11.4,
+   "tokens": 621,
+   "tokens_prompt": 3518,
+   "lineas": 32,
+   "objetivo": "integrador_xs",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_integrador_xs/icarus": {
+     "pasan": 0,
+     "fallan": 5,
+     "segundos": 0.6
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "y"
+    ],
+    "lsb1": 0.0,
+    "prueba": "test_integrador_xs"
+   },
+   "errores_sim": "                                                       AssertionError: 144 ciclos distintos; el primero, el 1: esperaba (-32768, 0), entrada (0, 1, 0, -32768)\nINFO     cocotb.regression                  running test_integrador_xs.huecos_y_reset (3/5)\nWARNING  cocotb.regression                  test_integrador_xs.huecos_y_reset failed\n                                                          File \"test_integrador_xs.py\", line 66, in huecos_y_reset\n                                                        AssertionError: 297 ciclos distintos; el primero, el 1: esperaba (-11083, 0), entrada (0, 1, 1, 31986)\nINFO     cocotb.regression                  running test_integrador_xs.aleatoria (4/5)\nWARNING  cocotb.regression                  test_integrador_xs.aleatoria failed\n                                                          File \"test_integrador_xs.py\", line 75, in aleatoria\n                                                        AssertionError: 4999 ciclos distintos; el primero, el 1: esperaba (29805, 0), entrada (0, 1, 0, 13877)\nINFO     cocotb.regression                  running test_integrador_xs.frontera (5/5)\nWARNING  cocotb.regression                  test_integrador_xs.frontera failed\n                                                          File \"test_integrador_xs.py\", line 86, in frontera\n                                                        AssertionError: 39 ciclos distintos; el primero, el 1: esperaba (32767, 0), entrada (0, 1, 0, 32767)\nINFO     cocotb.regression                  *******************************************************************************************\n                                                        ** test_integrador_xs.saturacion       FAIL         751.00           0.01     134797.60  **\n                                                        ** test_integrador_xs.extremos         FAIL        1531.00           0.01     148717.49  **\n                                                        ** test_integrador_xs.huecos_y_reset   FAIL        3021.00           0.02     143009.10  **\n                                                        ** test_integrador_xs.aleatoria        FAIL       50021.00           0.35     141236.24  **\n                                                        ** test_integrador_xs.frontera         FAIL         451.00           0.00     143707.87  **\n                                                        *******************************************************************************************",
+   "segundos_banco": 1.0,
+   "tipo_fallo": "otro",
+   "segundos_juez": 1.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 13.3,
+   "tokens": 699,
+   "tokens_prompt": 4776,
+   "lineas": 37,
+   "objetivo": "integrador_xs",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_integrador_xs/icarus": {
+     "pasan": 0,
+     "fallan": 5,
+     "segundos": 0.6
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "y"
+    ],
+    "lsb1": 0.0,
+    "prueba": "test_integrador_xs"
+   },
+   "errores_sim": "                                                       AssertionError: 144 ciclos distintos; el primero, el 1: esperaba (-32768, 0), entrada (0, 1, 0, -32768)\nINFO     cocotb.regression                  running test_integrador_xs.huecos_y_reset (3/5)\nWARNING  cocotb.regression                  test_integrador_xs.huecos_y_reset failed\n                                                          File \"test_integrador_xs.py\", line 66, in huecos_y_reset\n                                                        AssertionError: 297 ciclos distintos; el primero, el 1: esperaba (-11083, 0), entrada (0, 1, 1, 31986)\nINFO     cocotb.regression                  running test_integrador_xs.aleatoria (4/5)\nWARNING  cocotb.regression                  test_integrador_xs.aleatoria failed\n                                                          File \"test_integrador_xs.py\", line 75, in aleatoria\n                                                        AssertionError: 4999 ciclos distintos; el primero, el 1: esperaba (29805, 0), entrada (0, 1, 0, 13877)\nINFO     cocotb.regression                  running test_integrador_xs.frontera (5/5)\nWARNING  cocotb.regression                  test_integrador_xs.frontera failed\n                                                          File \"test_integrador_xs.py\", line 86, in frontera\n                                                        AssertionError: 39 ciclos distintos; el primero, el 1: esperaba (32767, 0), entrada (0, 1, 0, 32767)\nINFO     cocotb.regression                  *******************************************************************************************\n                                                        ** test_integrador_xs.saturacion       FAIL         751.00           0.01     123730.87  **\n                                                        ** test_integrador_xs.extremos         FAIL        1531.00           0.01     143666.98  **\n                                                        ** test_integrador_xs.huecos_y_reset   FAIL        3021.00           0.02     139250.31  **\n                                                        ** test_integrador_xs.aleatoria        FAIL       50021.00           0.35     141310.73  **\n                                                        ** test_integrador_xs.frontera         FAIL         451.00           0.00     142677.86  **\n                                                        *******************************************************************************************",
+   "segundos_banco": 1.0,
+   "tipo_fallo": "otro",
+   "segundos_juez": 1.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

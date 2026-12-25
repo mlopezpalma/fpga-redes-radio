@@ -1,0 +1,73 @@
+```yaml
+nombre: coma-fija
+titulo: Composición de dos números en coma fija
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: coma_fija
+  ficheros: [rtl/coma_fija.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  WA:     {valor: 16, descripcion: ancho de a}
+  FA:     {valor: 15, descripcion: fraccionarios de a}
+  WB:     {valor: 16, descripcion: ancho de b}
+  FB:     {valor: 15, descripcion: fraccionarios de b}
+  WO:     {valor: 16, descripcion: anchos de y}
+  FO:     {valor: 15,.descripcion: fraccionarios de y}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita}
+      - {nombre: SAT, bits: "1", acceso: rw, reset: 1, puerto: sat, descripcion: saturación}
+      - {nombre: IRQ_EN, bits: "2", acceso: rw, reset: 0, puerto: irq_en, descripcion: interrupción}
+  - nombre: B
+    desp: 0x08
+    descripcion: Ganancia de configuración
+    campos:
+      - {nombre: VAL, bits: "16", acceso: rw, reset: 32768, puerto: val, descripcion: valor}
+  - nombre: ESTADO
+    desp: 0x10
+    descripcion: Estado del procesador
+    campos:
+      - {nombre: DESB, bits: "17", acceso: w1c, reset: 0, puerto: desb, descripcion: desborde}
+      - {nombre: OCUPACION, bits: "12:8", acceso: ro, reset: 0, puerto: ocupacion, descripcion: ocupación}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      ultimo: "@cada 4"
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: "~llena"
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.DESB], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}
+prueba:
+  parametros: {}
+  bucle: {}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.multiplica(x, B.VAL, TRUNCAR, True)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

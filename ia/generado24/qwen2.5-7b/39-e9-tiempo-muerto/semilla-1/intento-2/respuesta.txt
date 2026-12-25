@@ -1,0 +1,89 @@
+Vamos a corregir el módulo Verilog para asegurarnos de que los contadores y las puertas se actualicen correctamente según lo especificado, y luego proporcionaremos el modelo de prueba `modelo.py` ajustado.
+
+```verilog
+module tiempo_muerto #(
+    parameter D=50, 
+    parameter CW=6
+) (
+    input wire clk,
+    input wire rst,
+    input wire pwm,
+    output reg alto,
+    output reg bajo
+);
+    localparam T = 2**CW;
+    reg [CW-1:0] counter;
+
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
+            alto <= 0;
+            bajo <= 0;
+            counter <= 0;
+        end else begin
+            if (pwm) begin
+                if (counter == D-1) begin
+                    alto <= 1;
+                    bajo <= 0;
+                    counter <= 0;
+                end else if (counter < D-1) begin
+                    alto <= 0;
+                    bajo <= 0;
+                    counter <= counter + 1;
+                end
+            end else begin
+                if (counter == D-1) begin
+                    alto <= 0;
+                    bajo <= 1;
+                    counter <= 0;
+                end else if (counter < D-1) begin
+                    alto <= 0;
+                    bajo <= 0;
+                    counter <= counter + 1;
+                end
+            end
+        end
+    end
+endmodule
+```
+
+A continuación, proporcionamos el modelo de prueba `modelo.py` ajustado:
+
+```python
+"""Modelo de 39-e9-tiempo-muerto: (alto, bajo) en cada ciclo, igual que el HDL."""
+import random
+
+D = 50
+
+
+def tiempo_muerto(entrada):
+    p, n, out = False, 0, []
+    for x in entrada:
+        if x != p:
+            n = 0
+        elif n < D - 1:
+            n += 1
+        else:
+            out.append((int(p), int(not p)))
+            n = 0
+        p = x
+    return out
+
+# Test cases
+def test_tiempo_muerto():
+    random.seed(42)
+    
+    # PWM centrado
+    entrada_centrada = [random.choice([0, 1]) for _ in range(500)]
+    salida_centrada = tiempo_muerto(entrada_centrada)
+    assert salida_centrada == [(0, 0)] * (D-1) + [(1, 0), (0, 1)] * (len(entrada_centrada) - D)
+
+    # PWM aleatorio
+    entrada_aleatoria = [random.choice([0, 1]) for _ in range(500)]
+    salida_aleatoria = tiempo_muerto(entrada_aleatoria)
+    assert salida_aleatoria == [(0, 0)] * (D-1) + [(1, 0), (0, 1)] * (len(entrada_aleatoria) - D)
+
+if __name__ == "__main__":
+    test_tiempo_muerto()
+```
+
+Este modelo de prueba genera entradas aleatorias y compara las salidas con las esperadas para asegurar que el módulo Verilog funcione correctamente.

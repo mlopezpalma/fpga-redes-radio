@@ -1,0 +1,51 @@
+nombre: 17a_media_exp
+titulo: Núcleo Media Exp
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: media_exp
+  ficheros: [rtl/media_exp.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  W: {valor: 16, descripcion: anchos de entrada y salida}
+  K: {valor: 4, descripcion: constante del filtro}
+  G: {valor: 4,descripcion: desplazamiento}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el núcleo}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: posición del acumulador}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits: []
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.media_exp(x, W=16, K=4, G=4)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}

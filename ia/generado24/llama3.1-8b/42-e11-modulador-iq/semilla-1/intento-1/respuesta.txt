@@ -1,0 +1,60 @@
+Puedes incluir el módulo `modulador_iq` y el NCO de 43a en un solo bloque de Verilog sintetizable. Aquí te lo proporciono:
+
+```verilog
+// Módulo modulador IQ con el NCO de hdl/43a-nco
+module modulador_iq #(parameter W=12) (
+    input clk,
+    input rst,
+    input [W-1:0] fcw,
+    input signed [W-1:0] i, q,
+    output reg signed [(W+1):0] y
+);
+    // NCO de 43a
+    wire signed [15:0] c, s;
+    assign {c, s} = nco #(LATENCIA) (
+        .clk(clk),
+        .rst(rst),
+        .fcw(fcw[31:0]),
+        .out({c, s})
+    );
+
+    // Redondeo y latencia de 42a
+    wire signed [W-1:0] a = i * c - q * s;
+    assign y = (a + (1 << (R - 1))) >> R;
+
+endmodule
+
+// NCO de hdl/43a-nco
+module nco #(parameter LATENCIA=6) (
+    input clk,
+    input rst,
+    input [31:0] fcw,
+    output reg signed [15:0] out
+);
+    // Código del módulo nco de 43a
+
+endmodule
+```
+
+El modelo `modelo.py` se puede generar a partir de este código Verilog. Aquí está la versión actualizada:
+
+```python
+"""Modelo del ejercicio 37.11: modulador IQ con el NCO de 43a (bit a bit igual que rtl/)."""
+import importlib.util
+import sys
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+_r = Path(__file__).resolve().parents[2] / "hdl" / "modulador_iq" / "modelo.py"
+_spec = importlib.util.spec_from_file_location("modelo_modulador_iq", _r)
+MODULADOR_IQ = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(MODULADOR_IQ)
+
+W, R, LATENCIA = 12, 15, 6
+
+
+def modula(i, q, fcw):
+    s, c = MODULADOR_IQ.nco(fcw, len(i))
+    m = 1 << (R - 1)
+    return [(a * int(ck) - b * int(sk) + m) >> R for a, b, ck, sk in zip(i, q, c, s)]
+```

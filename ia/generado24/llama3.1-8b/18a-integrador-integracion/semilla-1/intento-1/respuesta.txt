@@ -1,0 +1,33 @@
+```c
+#include "integrador.h"
+#include <stdint.h>
+
+int integ_inicia(uintptr_t base, int restar) {
+    uint32_t id = INTEGRADOR_REG(base, INTEGRADOR_ID_OFS);
+    if (id != INTEGRADOR_ID_RESET) {
+        return -1;
+    }
+    
+    INTEGRADOR_REG(base, INTEGRADOR_CTRL_OFS) &= ~INTEGRADOR_PON(INTEGRADOR_CTRL_EN_POS, 1u);
+    INTEGRADOR_REG(base, INTEGRADOR_CTRL_OFS) |= INTEGRADOR_PON(INTEGRADOR_CTRL_RESTA_POS, restar);
+    INTEGRADOR_REG(base, INTEGRADOR_CTRL_OFS) |= INTEGRADOR_PON(INTEGRADOR_CTRL_IRQ_EN_POS, 1u);
+    
+    INTEGRADOR_borra_estado_saturo(base);
+    
+    return 0;
+}
+
+int32_t integ_lee(uintptr_t base) {
+    uint32_t acum = INTEGRADOR_REG(base, INTEGRADOR_ACUM_OFS);
+    return (acum >> (INTEGRADOR_ACUM_VALOR_POS + 20)) ^ ((1u << 31) - 1);
+}
+
+int integ_saturo(uintptr_t base) {
+    uint32_t sat = INTEGRADOR_CAMPO(INTEGRADOR_REG(base, INTEGRADOR_ESTADO_OFS), INTEGRADOR_ESTADO_SATURO_POS);
+    INTEGRADOR_borra_estado_saturo(base);
+    return sat;
+}
+```
+Este código utiliza las definiciones de la cabecera generada para interactuar con el integrador. La función `integ_inicia` comprueba el ID, borra el acumulador, fija RESTA y habilita la interrupción. La función `integ_lee` devuelve el valor del acumulador extendido a 32 bits con signo de sus 20 bits. La función `integ_saturo` devuelve el estado de SATURO y lo borra.
+
+Recuerda que debes compilarlo contra la cabecera generada `integrador.h` con gcc -std=c99 -Wall -Werror -c para obtener un objeto compilado que puede ser utilizado en tu proyecto.

@@ -1,0 +1,54 @@
+nombre: dvi_patron
+titulo: Núcleo DVI Patrón
+version: "1.0"
+nucleo:
+  modulo: dvi_patron
+  ficheros: [rtl/dvi_patron.v]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  H_ACT: {valor: 640, descripcion: Ancho de activación horizontal}
+  H_FP: {valor: 88, descripcion: Ancho de front porch horizontal}
+  H_SYNC: {valor: 120,descripcion: Ancho de sincronización horizontal}
+  H_BP: {valor: 156,descripcion: Ancho de back porch horizontal}
+  V_ACT: {valor: 480,descripcion: Alto de activación vertical}
+  V_FP: {valor: 32,descripcion: Alto de front porch vertical}
+  V_SYNC: {valor: 12,descripcion: Alto de sincronización vertical}
+  V_BP: {valor: 36,descripcion: Alto de back porch vertical}
+  H_POL: {valor: 0,descripcion: Polos horizontales (0 para alto, 1 para bajo)}
+  V_POL: {valor: 0,descripcion: Polos verticales (0 para alto, 1 para bajo)}
+registros:
+  - nombre: CTRL
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Control del reset}
+  - {nombre: PATRON, acceso: rw, puerto: sel[1:0],descripcion: Elegir patrón de salida}
+flujos:
+  entrada: 
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+  salida: 
+    - nombre: tmds0
+      datos: tmds0[9:0]
+      valido: tmds0_val
+      listo: tmds0_listo
+    - nombre: tmds1
+      datos: tmds1[9:0]
+      valido: tmds1_val
+      listo: tmds1_listo
+    - nombre: tmds2
+      datos: tmds2[9:0]
+      valido: tmds2_val
+      listo: tmds2_listo
+prueba:
+  parametros: {H_ACT: 640, H_FP: 88, H_SYNC: 120, H_BP: 156, V_ACT: 480, V_FP: 32, V_SYNC: 12, V_BP: 36, H_POL: 0, V_POL: 0}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "salidas(16, sel[1:0], H_ACT=640, V_ACT=480, H_FP=88, H_SYNC=120, H_BP=156, V_FP=32, V_SYNC=12, V_BP=36, H_POL=0, V_POL=0)"}
+conduits:
+  - {nombre: sel, puerto: sel[1:0], descripcion: Elegir patrón de salida, reposo: 0}

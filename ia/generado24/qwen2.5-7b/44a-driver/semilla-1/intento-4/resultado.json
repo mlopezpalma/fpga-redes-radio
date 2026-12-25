@@ -1,0 +1,14 @@
+{
+ "intento": 4,
+ "segundos_generacion": 8.2,
+ "tokens": 450,
+ "tokens_prompt": 3417,
+ "espera_cerrojo": 0.0,
+ "lineas": 20,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": "ddc_canal.c: In function ‘ddc_perdidas’:\nddc_canal.c:14:87: error: macro \"DDC_CAMPO\" passed 3 arguments, but takes just 2\n   14 |     if (DDC_CAMPO(ddc_estado_ocupacion(base), DDC_ESTADO_DESB_POS, DDC_ESTADO_DESB_MSK)) {\n      |                                                                                       ^\nIn file included from ddc_canal.c:1:\nddc.h:28: note: macro \"DDC_CAMPO\" defined here\n   28 | #define DDC_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      | \nddc_canal.c:14:9: error: ‘DDC_CAMPO’ undeclared (first use in this function)\n   14 |     if (DDC_CAMPO(ddc_estado_ocupacion(base), DDC_ESTADO_DESB_POS, DDC_ESTADO_DESB_MSK)) {\n      |         ^~~~~~~~~\nddc_canal.c:14:9: note: each undeclared identifier is reported only once for each function it appears in\n",
+ "segundos_juez": 0.0
+}

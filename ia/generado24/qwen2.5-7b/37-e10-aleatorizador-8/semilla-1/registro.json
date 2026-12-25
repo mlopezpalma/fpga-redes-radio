@@ -1,0 +1,136 @@
+{
+ "id": "37-e10-aleatorizador-8",
+ "capitulo": 37,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "hdl/37c-aleatorizador/modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 7.8,
+   "tokens": 456,
+   "tokens_prompt": 702,
+   "lineas": 50,
+   "objetivo": "aleatorizador8",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:23: error: x_val is not a valid l-value in aleatorizador8.\ngenerado.v:11:      : x_val is declared here as wire.\ngenerado.v:28: error: x_val is not a valid l-value in aleatorizador8.\ngenerado.v:11:      : x_val is declared here as wire.\ngenerado.v:34: error: x_val is not a valid l-value in aleatorizador8.$unm_blk_4.\ngenerado.v:11:      : x_val is declared here as wire.\ngenerado.v:37: error: x_val is not a valid l-value in aleatorizador8.$unm_blk_4.\ngenerado.v:11:      : x_val is declared here as wire.\ngenerado.v:40: error: x_val is not a valid l-value in aleatorizador8.$unm_blk_4.\ngenerado.v:11:      : x_val is declared here as wire.\ngenerado.v:43: error: x_val is not a valid l-value in aleatorizador8.$unm_blk_4.\ngenerado.v:11:      : x_val is declared here as wire.\n6 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 9.1,
+   "tokens": 533,
+   "tokens_prompt": 1476,
+   "lineas": 50,
+   "objetivo": "aleatorizador8",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_aleatorizador8/icarus": {
+     "pasan": 0,
+     "fallan": 1,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 1,
+    "senales": [
+     "y"
+    ],
+    "lsb1": 0.0,
+    "prueba": "test_aleatorizador8"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_aleatorizador8.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_aleatorizador8.py\", line 36, in aleatoria\n                                                            assert M.a_bits(sal)[:127] == M.A.secuencia_80211()\n                                                        AssertionError: assert [0, 0, 0, 0, 0, 0, ...] == [0, 0, 0, 0, 1, 1, ...]\n                                                         +  where [0, 0, 0, 0, 1, 1, ...] = <function secuencia_80211 at 0x76596c9f15a0>()\n                                                        ** test_aleatorizador8.aleatoria   FAIL         171.00           0.00     103517.85  **\n                                                        ***************************************************************************************",
+   "segundos_banco": 1.1,
+   "tipo_fallo": "otro",
+   "segundos_juez": 1.1
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 22.4,
+   "tokens": 1283,
+   "tokens_prompt": 2268,
+   "lineas": 50,
+   "objetivo": "aleatorizador8",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_aleatorizador8/icarus": {
+     "pasan": 0,
+     "fallan": 1,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 1,
+    "senales": [
+     "y"
+    ],
+    "lsb1": 0.0,
+    "prueba": "test_aleatorizador8"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_aleatorizador8.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_aleatorizador8.py\", line 36, in aleatoria\n                                                            assert M.a_bits(sal)[:127] == M.A.secuencia_80211()\n                                                        AssertionError: assert [0, 0, 0, 0, 0, 0, ...] == [0, 0, 0, 0, 1, 1, ...]\n                                                         +  where [0, 0, 0, 0, 1, 1, ...] = <function secuencia_80211 at 0x708cee9e15a0>()\n                                                        ** test_aleatorizador8.aleatoria   FAIL         171.00           0.00     105877.89  **\n                                                        ***************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 23.0,
+   "tokens": 1259,
+   "tokens_prompt": 3808,
+   "lineas": 50,
+   "objetivo": "aleatorizador8",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_aleatorizador8/icarus": {
+     "pasan": 0,
+     "fallan": 1,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 1,
+    "senales": [
+     "y"
+    ],
+    "lsb1": 0.0,
+    "prueba": "test_aleatorizador8"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_aleatorizador8.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_aleatorizador8.py\", line 36, in aleatoria\n                                                            assert M.a_bits(sal)[:127] == M.A.secuencia_80211()\n                                                        AssertionError: assert [0, 0, 0, 0, 0, 0, ...] == [0, 0, 0, 0, 1, 1, ...]\n                                                         +  where [0, 0, 0, 0, 1, 1, ...] = <function secuencia_80211 at 0x7a75126255a0>()\n                                                        ** test_aleatorizador8.aleatoria   FAIL         171.00           0.00     105274.56  **\n                                                        ***************************************************************************************",
+   "segundos_banco": 0.5,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.5
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

@@ -1,0 +1,47 @@
+gic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+    30.00ns INFO     cocotb.regression                  running test_horner8.extremos (2/4)
+                                                            Valores extremos: −1, casi 1 y cero, con coeficientes extremos (desbordan y envuelven).
+    70.00ns WARNING  cocotb.regression                  test_horner8.extremos failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/03-e10-horner-8/semilla-1/intento-4/hdl/03-e10-horner-8/tb/test_horner8.py", line 46, in recoge
+                                                            salidas.append(dut.y.value.to_signed())
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 806, in to_signed
+                                                            value = self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+    70.00ns INFO     cocotb.regression                  running test_horner8.aleatoria (3/4)
+                                                            3000 muestras al azar (semilla 3) con un 30 % de ciclos sin dato, en cinco juegos de coeficientes.
+   110.00ns WARNING  cocotb.regression                  test_horner8.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/03-e10-horner-8/semilla-1/intento-4/hdl/03-e10-horner-8/tb/test_horner8.py", line 46, in recoge
+                                                            salidas.append(dut.y.value.to_signed())
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 806, in to_signed
+                                                            value = self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+   110.00ns INFO     cocotb.regression                  running test_horner8.latencia (4/4)
+                                                            Mide los ciclos de val_ent a val_sal y deja la traza del diagrama de tiempos.
+   380.00ns WARNING  cocotb.regression                  test_horner8.latencia failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/03-e10-horner-8/semilla-1/intento-4/hdl/03-e10-horner-8/tb/test_horner8.py", line 118, in latencia
+                                                            assert lat == modelo.latencia(e), f"latencia {lat}, se esperaba {modelo.latencia(e)}"
+                                                        AssertionError: latencia 1, se esperaba 9
+                                                        assert 1 == 9
+                                                         +  where 9 = <function latencia at 0x70a69c025480>(8)
+                                                         +    where <function latencia at 0x70a69c025480> = modelo.latencia
+   380.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_horner8.coseno            FAIL          30.00           0.00      32184.66  **
+                                                        ** test_horner8.extremos          FAIL          40.00           0.00     118527.65  **
+                                                        ** test_horner8.aleatoria         FAIL          40.00           0.00      66232.73  **
+                                                        ** test_horner8.latencia          FAIL         270.00           0.00     132660.60  **
+                                                        **************************************************************************************
+                                                        ** TESTS=4 PASS=0 FAIL=4 SKIP=0                380.00           0.01      72248.04  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/qwen2.5-7b/03-e10-horner-8/s1-k4/03-e10-horner-8/icarus-test_horner8/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_horner8/icarus": {"pasan": 0, "fallan": 4, "segundos": 0.2}}}

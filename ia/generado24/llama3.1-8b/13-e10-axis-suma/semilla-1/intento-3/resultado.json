@@ -1,0 +1,33 @@
+{
+ "intento": 3,
+ "segundos_generacion": 8.3,
+ "tokens": 471,
+ "tokens_prompt": 2211,
+ "lineas": 49,
+ "objetivo": "axis_suma",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_suma/icarus": {
+   "pasan": 0,
+   "fallan": 1,
+   "segundos": 0.2
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 0,
+  "senales": [
+   "m_axis_tvalid",
+   "s_axis_tready"
+  ],
+  "tipo": "reset",
+  "prueba": "test_suma"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_suma.paquetes failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_suma.py\", line 49, in paquetes\n                                                            assert await flujo(dut, xs, us, p, q, rng) == modelo.sumas(xs, us)\n                                                          File \"test_suma.py\", line 23, in flujo\n                                                            raise ValueError(f\"Cannot convert {self!r} to int\")\n                                                        ValueError: Cannot convert Logic('X') to int\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_suma.paquetes             FAIL          20.00           0.00       7733.56  **\n                                                        **************************************************************************************",
+ "segundos_banco": 2.2,
+ "tipo_fallo": "reset"
+}

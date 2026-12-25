@@ -1,0 +1,158 @@
+{
+ "id": "49-e10-corrige-iq",
+ "capitulo": 49,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 5.4,
+   "tokens": 324,
+   "tokens_prompt": 423,
+   "lineas": 47,
+   "objetivo": "corrige_iq",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_corrige/icarus": {
+     "pasan": 1,
+     "fallan": 1,
+     "segundos": 0.3
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 479,
+    "senales": [
+     "i_o",
+     "q_o",
+     "val_o"
+    ],
+    "lsb1": 0.143,
+    "prueba": "test_corrige"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_corrige.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_corrige.py\", line 41, in aleatoria\n                                                            assert await ejecuta(dut, ms, cambia, retrasa, rng) == modelo.corrige(ms, cambia, retrasa)\n                                                        AssertionError: assert [(-465, -890), (760, -1655), (985, -1886), (104, -24), (1693, -772), (1195, 705), ...] == [(-890, -465), (-1655, 760), (-1886, 985), (-24, 104), (-772, 1693), (705, 1195), ...]\n                                                         +  where [(-890, -465), (-1655, 760), (-1886, 985), (-24, 104), (-772, 1693), (705, 1195), ...] = <function corrige at 0x787fc5ee13f0>([(-465, -890), (760, -1655), (985, -1886), (104, -24), (1693, -772), (1195, 705), ...], 1, 0)\n                                                        ** test_corrige.aleatoria         FAIL        5921.00           0.12      48769.74  **\n                                                        ** test_corrige.desfase           PASS        2809.00           0.04      62741.89  **",
+   "segundos_banco": 1.5,
+   "tipo_fallo": "signo",
+   "segundos_juez": 1.5
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 5.6,
+   "tokens": 324,
+   "tokens_prompt": 1241,
+   "lineas": 50,
+   "objetivo": "corrige_iq",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_corrige/icarus": {
+     "pasan": 1,
+     "fallan": 1,
+     "segundos": 0.3
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 479,
+    "senales": [
+     "i_o",
+     "q_o",
+     "val_o"
+    ],
+    "lsb1": 0.143,
+    "prueba": "test_corrige"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_corrige.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_corrige.py\", line 41, in aleatoria\n                                                            assert await ejecuta(dut, ms, cambia, retrasa, rng) == modelo.corrige(ms, cambia, retrasa)\n                                                        AssertionError: assert [(-465, -890), (760, -1655), (985, -1886), (104, -24), (1693, -772), (1195, 705), ...] == [(-890, -465), (-1655, 760), (-1886, 985), (-24, 104), (-772, 1693), (705, 1195), ...]\n                                                         +  where [(-890, -465), (-1655, 760), (-1886, 985), (-24, 104), (-772, 1693), (705, 1195), ...] = <function corrige at 0x707ea67393f0>([(-465, -890), (760, -1655), (985, -1886), (104, -24), (1693, -772), (1195, 705), ...], 1, 0)\n                                                        ** test_corrige.aleatoria         FAIL        5921.00           0.12      48850.39  **\n                                                        ** test_corrige.desfase           PASS        2809.00           0.05      62273.97  **",
+   "segundos_banco": 0.7,
+   "tipo_fallo": "signo",
+   "segundos_juez": 0.7
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 10.6,
+   "tokens": 595,
+   "tokens_prompt": 2060,
+   "lineas": 61,
+   "objetivo": "corrige_iq",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_corrige/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.3
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 7,
+    "senales": [
+     "val_o"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_corrige"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_corrige.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_corrige.py\", line 41, in aleatoria\n                                                            assert await ejecuta(dut, ms, cambia, retrasa, rng) == modelo.corrige(ms, cambia, retrasa)\n                                                        AssertionError: assert [(1298, -1093), (-601, 1061), (-204, 324), (-204, 324), (-1810, -208), (-1093, -1976), ...] == [(1298, -1093), (-601, 1061), (-204, 324), (-1810, -208), (-1093, -1976), (-1228, -765), ...]\n                                                         +  where [(1298, -1093), (-601, 1061), (-204, 324), (-1810, -208), (-1093, -1976), (-1228, -765), ...] = <function corrige at 0x76c35b5653f0>([(1298, -1093), (-601, 1061), (-204, 324), (-1810, -208), (-1093, -1976), (-1228, -765), ...], 0, 0)\nWARNING  cocotb.regression                  test_corrige.desfase failed\n                                                          File \"test_corrige.py\", line 53, in desfase\n                                                            assert sal[1:] == list(zip(i[1:-1], q[1:-1]))\n                                                        AssertionError: assert [(1810, 852), (1275, 1541), (497, 1937), (-375, 1965), (-1176, 1618), (-1176, 1618), ...] == [(1810, 852), (1275, 1541), (497, 1937), (-375, 1965), (-1176, 1618), (-1753, 964), ...]\n                                                         +  where [(1810, 852), (1275, 1541), (497, 1937), (-375, 1965), (-1176, 1618), (-1753, 964), ...] = list(<zip object at 0x76c35c868880>)\n                                                        ** test_corrige.aleatoria         FAIL        1917.00           0.03      56012.02  **\n                                                        ** test_corrige.desfase           FAIL        2809.00           0.05      57386.94  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "signo",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 12.0,
+   "tokens": 641,
+   "tokens_prompt": 3463,
+   "lineas": 61,
+   "objetivo": "corrige_iq",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_corrige/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.3
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 7,
+    "senales": [
+     "val_o"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_corrige"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_corrige.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_corrige.py\", line 41, in aleatoria\n                                                            assert await ejecuta(dut, ms, cambia, retrasa, rng) == modelo.corrige(ms, cambia, retrasa)\n                                                        AssertionError: assert [(1298, -1093), (-601, 1061), (-204, 324), (-204, 324), (-1810, -208), (-1093, -1976), ...] == [(1298, -1093), (-601, 1061), (-204, 324), (-1810, -208), (-1093, -1976), (-1228, -765), ...]\n                                                         +  where [(1298, -1093), (-601, 1061), (-204, 324), (-1810, -208), (-1093, -1976), (-1228, -765), ...] = <function corrige at 0x73cb855f53f0>([(1298, -1093), (-601, 1061), (-204, 324), (-1810, -208), (-1093, -1976), (-1228, -765), ...], 0, 0)\nWARNING  cocotb.regression                  test_corrige.desfase failed\n                                                          File \"test_corrige.py\", line 53, in desfase\n                                                            assert sal[1:] == list(zip(i[1:-1], q[1:-1]))\n                                                        AssertionError: assert [(1810, 852), (1275, 1541), (497, 1937), (-375, 1965), (-1176, 1618), (-1176, 1618), ...] == [(1810, 852), (1275, 1541), (497, 1937), (-375, 1965), (-1176, 1618), (-1753, 964), ...]\n                                                         +  where [(1810, 852), (1275, 1541), (497, 1937), (-375, 1965), (-1176, 1618), (-1753, 964), ...] = list(<zip object at 0x73cb85605180>)\n                                                        ** test_corrige.aleatoria         FAIL        1917.00           0.03      55872.98  **\n                                                        ** test_corrige.desfase           FAIL        2809.00           0.05      57855.30  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "signo",
+   "segundos_juez": 0.6
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

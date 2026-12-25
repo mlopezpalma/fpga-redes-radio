@@ -1,0 +1,40 @@
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.10.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/simulator.cpython-310-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.10.19 interpreter at /home/manuel/.venvs/fpga/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798130587
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_sd_dither.sin_tono (1/2)
+                                                            x = FS/4: sin dither el bit se repite cada 8 ciclos y su raya más alta (3fs/8) queda a unos −4 dB;
+    35.00ns WARNING  cocotb.regression                  test_sd_dither.sin_tono failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/25-e10-sd-dither/semilla-1/intento-4/hdl/25-e10-sd-dither/tb/test_sd_dither.py", line 35, in sin_tono
+                                                            y = await compara(dut, [FS // 4] * 8192)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/25-e10-sd-dither/semilla-1/intento-4/hdl/25-e10-sd-dither/tb/test_sd_dither.py", line 25, in compara
+                                                            y.append(int(dut.y.value))
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic.py", line 255, in __int__
+                                                            raise ValueError(f"Cannot convert {self!r} to int")
+                                                        ValueError: Cannot convert Logic('X') to int
+    35.00ns INFO     cocotb.regression                  running test_sd_dither.aleatoria (2/2)
+    70.00ns WARNING  cocotb.regression                  test_sd_dither.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/25-e10-sd-dither/semilla-1/intento-4/hdl/25-e10-sd-dither/tb/test_sd_dither.py", line 45, in aleatoria
+                                                            await compara(dut, [rng.randint(-FS // 2, FS // 2) for _ in range(5000)])
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/25-e10-sd-dither/semilla-1/intento-4/hdl/25-e10-sd-dither/tb/test_sd_dither.py", line 25, in compara
+                                                            y.append(int(dut.y.value))
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic.py", line 255, in __int__
+                                                            raise ValueError(f"Cannot convert {self!r} to int")
+                                                        ValueError: Cannot convert Logic('X') to int
+    70.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_sd_dither.sin_tono        FAIL          35.00           0.00      61356.04  **
+                                                        ** test_sd_dither.aleatoria       FAIL          35.00           0.00      11527.97  **
+                                                        **************************************************************************************
+                                                        ** TESTS=2 PASS=0 FAIL=2 SKIP=0                 70.00           0.00      16136.24  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/qwen2.5-7b/25-e10-sd-dither/s1-k4/25-e10-sd-dither/icarus-test_sd_dither/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_sd_dither/icarus": {"pasan": 0, "fallan": 2, "segundos": 0.3}}}

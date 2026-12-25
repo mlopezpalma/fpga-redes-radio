@@ -1,0 +1,46 @@
+310-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.10.19 interpreter at /home/manuel/.venvs/fpga/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798136167
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_ocupacion.aleatoria (1/2)
+                                                            Tres grupos de 256 máscaras aleatorias (semilla 54), cada canal con su probabilidad.
+138455.00ns WARNING  cocotb.regression                  test_ocupacion.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/60-e10-ocupacion/semilla-1/intento-3/hdl/60-e10-ocupacion/tb/test_ocupacion.py", line 47, in aleatoria
+                                                            await pasa(dut, ms, modelo.C + 2)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/60-e10-ocupacion/semilla-1/intento-3/hdl/60-e10-ocupacion/tb/test_ocupacion.py", line 37, in pasa
+                                                            assert [c for c, _ in sal] == list(range(1, modelo.C + 1)) * len(esperado), "orden de los canales"
+                                                        AssertionError: orden de los canales
+                                                        assert [] == ([1, 2, 3, 4, 5, 6, ...] * 3)
+                                                         +  where [1, 2, 3, 4, 5, 6, ...] = list(range(1, 16))
+                                                         +    where range(1, 16) = range(1, (15 + 1))
+                                                         +      where 15 = modelo.C
+                                                         +  and   3 = len([[240, 33, 137, 129, 244, 102, ...], [227, 33, 149, 123, 240, 101, ...], [232, 37, 147, 121, 244, 109, ...]])
+138455.00ns INFO     cocotb.regression                  running test_ocupacion.extremos (2/2)
+                                                            Canales siempre libres y siempre ocupados: 0 y 2^K, el contador lleno.
+184750.00ns WARNING  cocotb.regression                  test_ocupacion.extremos failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/60-e10-ocupacion/semilla-1/intento-3/hdl/60-e10-ocupacion/tb/test_ocupacion.py", line 53, in extremos
+                                                            await pasa(dut, [0x5555] * (1 << modelo.K), modelo.C + 2)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/60-e10-ocupacion/semilla-1/intento-3/hdl/60-e10-ocupacion/tb/test_ocupacion.py", line 37, in pasa
+                                                            assert [c for c, _ in sal] == list(range(1, modelo.C + 1)) * len(esperado), "orden de los canales"
+                                                        AssertionError: orden de los canales
+                                                        assert [] == ([1, 2, 3, 4, 5, 6, ...] * 1)
+                                                         +  where [1, 2, 3, 4, 5, 6, ...] = list(range(1, 16))
+                                                         +    where range(1, 16) = range(1, (15 + 1))
+                                                         +      where 15 = modelo.C
+                                                         +  and   1 = len([[256, 0, 256, 0, 256, 0, ...]])
+184750.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_ocupacion.aleatoria       FAIL      138455.00          24.10       5745.23  **
+                                                        ** test_ocupacion.extremos        FAIL       46295.00           8.09       5725.79  **
+                                                        **************************************************************************************
+                                                        ** TESTS=2 PASS=0 FAIL=2 SKIP=0             184750.00          32.19       5740.18  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/qwen2.5-7b/60-e10-ocupacion/s1-k3/60-e10-ocupacion/icarus-test_ocupacion/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_ocupacion/icarus": {"pasan": 0, "fallan": 2, "segundos": 32.4}}}

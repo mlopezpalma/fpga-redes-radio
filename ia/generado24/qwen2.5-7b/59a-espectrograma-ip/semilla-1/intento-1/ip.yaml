@@ -1,0 +1,45 @@
+nombre: espectrograma
+titulo: Espectrograma mel logarítmico
+version: "1.0"
+nucleo:
+  modulo: espectrograma_ip
+  ficheros: [rtl/espectrograma.v, rtl/fft.v]
+  datos: [hann.hex, bandas.hex, w8.hex, w9.hex, w10.hex, w11.hex, w12.hex, w13.hex, w14.hex, w15.hex, w16.hex, w17.hex, w18.hex, w19.hex, w20.hex, w21.hex, w22.hex, w23.hex, w24.hex, w25.hex, w26.hex, w27.hex, w28.hex, w29.hex, w30.hex, w31.hex, w32.hex, w33.hex, w34.hex, w35.hex, w36.hex, w37.hex, w38.hex, w39.hex, w40.hex, w41.hex, w42.hex, w43.hex, w44.hex, w45.hex, w46.hex, w47.hex, w48.hex, w49.hex, w50.hex, w51.hex, w52.hex, w53.hex, w54.hex, w55.hex, w56.hex, w57.hex, w58.hex, w59.hex, w60.hex, w61.hex, w62.hex, w63.hex, w64.hex, w65.hex, w66.hex, w67.hex, w68.hex, w69.hex, w70.hex, w71.hex, w72.hex, w73.hex, w74.hex, w75.hex, w76.hex, w77.hex, w78.hex, w79.hex, w80.hex, w81.hex, w82.hex, w83.hex, w84.hex, w85.hex, w86.hex, w87.hex, w88.hex, w89.hex, w90.hex, w91.hex, w92.hex, w93.hex, w94.hex, w95.hex, w96.hex, w97.hex, w98.hex, w99.hex, w100.hex, w101.hex, w102.hex, w103.hex, w104.hex, w105.hex, w106.hex, w107.hex, w108.hex, w109.hex, w110.hex, w111.hex, w112.hex, w113.hex, w114.hex, w115.hex, w116.hex, w117.hex, w118.hex, w119.hex, w120.hex, w121.hex, w122.hex, w123.hex, w124.hex, w125.hex, w126.hex, w127.hex, w128.hex, w129.hex, w130.hex, w131.hex, w132.hex, w133.hex, w134.hex, w135.hex, w136.hex, w137.hex, w138.hex, w139.hex, w140.hex, w141.hex, w142.hex, w143.hex, w144.hex, w145.hex, w146.hex, w147.hex, w148.hex, w149.hex, w150.hex, w151.hex, w152.hex, w153.hex, w154.hex, w155.hex, w156.hex, w157.hex, w158.hex, w159.hex, w160.hex, w161.hex, w162.hex, w163.hex, w164.hex, w165.hex, w166.hex, w167.hex, w168.hex, w169.hex, w170.hex, w171.hex, w172.hex, w173.hex, w174.hex, w175.hex, w176.hex, w177.hex, w178.hex, w179.hex, w180.hex, w181.hex, w182.hex, w183.hex, w184.hex, w185.hex, w186.hex, w187.hex, w188.hex, w189.hex, w190.hex, w191.hex, w192.hex, w193.hex, w194.hex, w195.hex, w196.hex, w197.hex, w198.hex, w199.hex, w200.hex, w201.hex, w202.hex, w203.hex, w204.hex, w205.hex, w206.hex, w207.hex, w208.hex, w209.hex, w210.hex, w211.hex, w212.hex, w213.hex, w214.hex, w215.hex, w216.hex, w217.hex, w218.hex, w219.hex, w220.hex, w221.hex, w222.hex, w223.hex, w224.hex, w225.hex, w226.hex, w227.hex, w228.hex, w229.hex, w230.hex, w231.hex, w232.hex, w233.hex, w234.hex, w235.hex, w236.hex, w237.hex, w238.hex, w239.hex, w240.hex, w241.hex, w242.hex, w243.hex, w244.hex, w245.hex, w246.hex, w247.hex, w248.hex, w249.hex, w250.hex, w251.hex, w252.hex, w253.hex, w254.hex, w255.hex]
+  reloj: clk
+  reset: rst
+parametros:
+  N:     {valor: 256, descripcion: Puntos de la FFT y muestras por trama}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita el procesamiento}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: Contador de tramas}
+flujos:
+  entrada:
+    - nombre: x
+      datos: ent_x
+      valido: ent_val
+      signo: true
+  salida:
+    - nombre: l
+      datos: sal_l
+      valido: sal_val
+      listo: "~llena"
+      fifo: 32
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.EN}
+conduits:
+  - {nombre: fin_banda, puerto: fin_banda, descripcion: Indicador de final de banda en la trama actual}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1, ent_val: [1], ent_x: [32767] + [0]*45}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {l: "modelo.espectrograma(x)"}
+  conduit:
+    - {nombre: fin_banda, programa: {CTRL.EN: 1}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}

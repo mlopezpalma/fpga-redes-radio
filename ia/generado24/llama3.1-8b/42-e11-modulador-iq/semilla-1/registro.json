@@ -1,0 +1,106 @@
+{
+ "id": "42-e11-modulador-iq",
+ "capitulo": 42,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 10.0,
+   "tokens": 581,
+   "tokens_prompt": 452,
+   "lineas": 34,
+   "objetivo": "modulador_iq",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:11: syntax error\ngenerado.v:11: error: syntax error in continuous assignment\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 6.6,
+   "tokens": 372,
+   "tokens_prompt": 1102,
+   "lineas": 40,
+   "objetivo": "modulador_iq",
+   "compila": false,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/42-e11-modulador-iq/semilla-1/intento-2/hdl/42-e11-modulador-iq/rtl/generado.v:11: warning: Port 4 (out) of nco expects 16 bits, got 32.",
+   "pasa": false,
+   "errores_sim": "generado.v:14: warning: Part select [31:0] is selecting after the vector fcw[11:0].\ngenerado.v:14:        : Replacing the out of bound bits with 'bx.\ngenerado.v:11: warning: Port 4 (out) of nco expects 16 bits, got 32.\ngenerado.v:11:        : Padding (signed) 16 high bits of the expression.\ngenerado.v:24: error: Unable to bind wire/reg/memory `R' in `modulador_iq'\ngenerado.v:24: error: Unable to bind wire/reg/memory `R' in `modulador_iq'\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 6.7,
+   "tokens": 379,
+   "tokens_prompt": 1670,
+   "lineas": 40,
+   "objetivo": "modulador_iq",
+   "compila": true,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/42-e11-modulador-iq/semilla-1/intento-3/hdl/42-e11-modulador-iq/rtl/generado.v:11: warning: Port 4 (out) of nco expects 16 bits, got 32.",
+   "sintetizable": true,
+   "simulacion": {
+    "test_modulador_iq/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.3
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_modulador_iq.banda_lateral_unica failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_modulador_iq.py\", line 43, in banda_lateral_unica\n                                                            raise ValueError(\n                                                        ValueError: Int value (268435456) out of range for assignment of 12-bit signal ('fcw')\nINFO     cocotb.regression                  running test_modulador_iq.aleatoria (2/2)\nWARNING  cocotb.regression                  test_modulador_iq.aleatoria failed\n                                                          File \"test_modulador_iq.py\", line 54, in aleatoria\n                                                        ValueError: Int value (3409431154) out of range for assignment of 12-bit signal ('fcw')\nINFO     cocotb.regression                  ***********************************************************************************************\n                                                        ** test_modulador_iq.banda_lateral_unica   FAIL           0.00           0.00          0.00  **\n                                                        ** test_modulador_iq.aleatoria             FAIL           0.00           0.00          0.00  **\n                                                        ***********************************************************************************************",
+   "segundos_banco": 1.5,
+   "tipo_fallo": "otro",
+   "segundos_juez": 1.5
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 7.4,
+   "tokens": 411,
+   "tokens_prompt": 2340,
+   "lineas": 40,
+   "objetivo": "modulador_iq",
+   "compila": true,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/42-e11-modulador-iq/semilla-1/intento-4/hdl/42-e11-modulador-iq/rtl/generado.v:11: warning: Port 3 (fcw) of nco expects 32 bits, got 12.\n/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/42-e11-modulador-iq/semilla-1/intento-4/hdl/42-e11-modulador-iq/rtl/generado.v:11: warning: Port 4 (out) of nco expects 16 bits, got 32.",
+   "sintetizable": true,
+   "simulacion": {
+    "test_modulador_iq/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.3
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_modulador_iq.banda_lateral_unica failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_modulador_iq.py\", line 43, in banda_lateral_unica\n                                                            raise ValueError(\n                                                        ValueError: Int value (268435456) out of range for assignment of 12-bit signal ('fcw')\nINFO     cocotb.regression                  running test_modulador_iq.aleatoria (2/2)\nWARNING  cocotb.regression                  test_modulador_iq.aleatoria failed\n                                                          File \"test_modulador_iq.py\", line 54, in aleatoria\n                                                        ValueError: Int value (3409431154) out of range for assignment of 12-bit signal ('fcw')\nINFO     cocotb.regression                  ***********************************************************************************************\n                                                        ** test_modulador_iq.banda_lateral_unica   FAIL           0.00           0.00          0.00  **\n                                                        ** test_modulador_iq.aleatoria             FAIL           0.00           0.00          0.00  **\n                                                        ***********************************************************************************************",
+   "segundos_banco": 0.7,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.7
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

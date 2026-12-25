@@ -1,0 +1,48 @@
+```yaml
+nombre: media_exp             # prefijo de módulos y ficheros (media_exp_axi, media_exp_avalon, media_exp_wb)
+titulo: Media exponencial con signo  # lo que ve el usuario en el catálogo
+version: "1.0"                 # mayor.menor: va en el registro ID y en la VLNV libro-fpga:libro:<n>_axi:<version>
+modelo: modelo.py              # opcional: el modelo de referencia (por defecto, modelo.py de la carpeta)
+nucleo:
+  modulo: media_exp            # módulo o entidad del núcleo
+  ficheros: [rtl/media_exp.v]     # desde la carpeta del diseño; .vhd/.vhdl → VHDL-2008
+  datos: []                     # opcional: ficheros que lee el núcleo ($readmemh, textio)
+  reloj: clk
+  reset: rst                   # o {puerto: rst_n, activo: bajo}; síncrono. Por defecto activo alto
+  habilita: CTRL.EN            # opcional: el núcleo está en reset mientras ese campo valga 0
+parametros:
+  G:     {valor: 4, descripcion: grados}
+  K:     {valor: 4, descripcion: bits de desplazamiento}
+  W:     {valor: 16, descripcion: anchos de datos}
+registros:
+  - nombre: CTRL
+    desp: 0x04                 # opcional: si falta, el siguiente libre
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: acumulador}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x                 # puerto del núcleo (tdata; se rellena a múltiplo de 8 bits)
+      valido: x_val            # entrada del núcleo; vale tvalid & tready
+      listo: "~llena"          # salida del núcleo que es tready («~» la niega); sin listo, el núcleo no frena
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val            # salida del núcleo
+interrupciones:                # nivel alto: OR de (fuente AND habilita)
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}   # reposo: valor de una entrada en el banco
+prueba:
+  parametros: {}
+  bucle: {}
+  flujo:
+    - nombre: escalon
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.media_exp([1, [32767]])[0]"}
+```
+
+Este `ip.yaml` describe la IP `media_exp` con su núcleo, registros y flujos. El núcleo es el módulo `media_exp` en el fichero `rtl/media_exp.v`. Los registros son el control y el acumulador. Los flujos de entrada y salida son `x` y `y`, respectivamente. La prueba utiliza un escalón como estímulo y compara la salida con el modelo.

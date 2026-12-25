@@ -1,0 +1,155 @@
+{
+ "id": "16-e9-correlador-binario",
+ "capitulo": 16,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py",
+  "tb/test_binario.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 6.6,
+   "tokens": 369,
+   "tokens_prompt": 1130,
+   "lineas": 47,
+   "objetivo": "correlador_binario",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_binario/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 5,
+    "senales": [
+     "y"
+    ],
+    "lsb1": 0.0,
+    "prueba": "test_binario"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_binario.extremos failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_binario.py\", line 39, in extremos\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: correlador_binario contains no child object named listo\nINFO     cocotb.regression                  running test_binario.aleatoria (2/2)\nWARNING  cocotb.regression                  test_binario.aleatoria failed\n                                                          File \"test_binario.py\", line 49, in aleatoria\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_binario.extremos          FAIL          30.00           0.00      55770.79  **\n                                                        ** test_binario.aleatoria         FAIL          40.00           0.00      37119.42  **\n                                                        **************************************************************************************",
+   "segundos_banco": 1.3,
+   "tipo_fallo": "otro",
+   "segundos_juez": 1.3
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 6.3,
+   "tokens": 363,
+   "tokens_prompt": 1757,
+   "lineas": 46,
+   "objetivo": "correlador_binario",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_binario/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 5,
+    "senales": [
+     "y"
+    ],
+    "lsb1": 0.0,
+    "prueba": "test_binario"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_binario.extremos failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_binario.py\", line 39, in extremos\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: correlador_binario contains no child object named listo\nINFO     cocotb.regression                  running test_binario.aleatoria (2/2)\nWARNING  cocotb.regression                  test_binario.aleatoria failed\n                                                          File \"test_binario.py\", line 49, in aleatoria\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_binario.extremos          FAIL          30.00           0.00      59405.70  **\n                                                        ** test_binario.aleatoria         FAIL          40.00           0.00      37481.12  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 8.5,
+   "tokens": 482,
+   "tokens_prompt": 2378,
+   "lineas": 45,
+   "objetivo": "correlador_binario",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_binario/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "y"
+    ],
+    "tipo": "reset",
+    "prueba": "test_binario"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_binario.extremos failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_binario.py\", line 39, in extremos\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_binario.aleatoria (2/2)\nWARNING  cocotb.regression                  test_binario.aleatoria failed\n                                                          File \"test_binario.py\", line 49, in aleatoria\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_binario.extremos          FAIL          80.00           0.00      91153.55  **\n                                                        ** test_binario.aleatoria         FAIL         110.00           0.00      76172.22  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "reset",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 11.6,
+   "tokens": 647,
+   "tokens_prompt": 3111,
+   "lineas": 45,
+   "objetivo": "correlador_binario",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_binario/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "y"
+    ],
+    "tipo": "reset",
+    "prueba": "test_binario"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_binario.extremos failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_binario.py\", line 39, in extremos\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_binario.aleatoria (2/2)\nWARNING  cocotb.regression                  test_binario.aleatoria failed\n                                                          File \"test_binario.py\", line 49, in aleatoria\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_binario.extremos          FAIL          80.00           0.00      89343.35  **\n                                                        ** test_binario.aleatoria         FAIL         110.00           0.00      75452.65  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "reset",
+   "segundos_juez": 0.6
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

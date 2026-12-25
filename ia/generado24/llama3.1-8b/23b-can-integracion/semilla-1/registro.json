@@ -1,0 +1,82 @@
+{
+ "id": "23b-can-integracion",
+ "capitulo": 23,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "can.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 11.0,
+   "tokens": 599,
+   "tokens_prompt": 1428,
+   "espera_cerrojo": 0.0,
+   "lineas": 47,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "can_driver.c: In function ‘can_envia’:\ncan_driver.c:5:16: error: ‘return’ with a value, in function returning void [-Werror=return-type]\n    5 |         return -1;\n      |                ^\ncan_driver.c:3:6: note: declared here\n    3 | void can_envia(uintptr_t base, uint16_t id, const uint8_t *datos, int n) {\n      |      ^~~~~~~~~\nIn file included from can_driver.c:1:\ncan_driver.c:9:44: error: ‘CAN_TX_ID_VALOR_POS_POS’ undeclared (first use in this function); did you mean ‘CAN_TX_ID_VALOR_POS’?\n    9 |     CAN_REG(base, CAN_TX_ID_OFS) = CAN_PON(CAN_TX_ID_VALOR_POS, id);\n      |                                            ^~~~~~~~~~~~~~~~~~~\ncan.h:70:42: note: in definition of macro ‘CAN_PON’\n   70 | #define CAN_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                          ^\ncan_driver.c:9:44: note: each undeclared identifier is reported only once for each function it appears in\n    9 |     CAN_REG(base, CAN_TX_ID_OFS) = CAN_PON(CAN_TX_ID_VALOR_POS, id);\n      |                                            ^~~~~~~~~~~~~~~~~~~\ncan.h:70:42: note: in definition of macro ‘CAN_PON’\n   70 | #define CAN_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                          ^\ncan_driver.c:9:44: error: ‘CAN_TX_ID_VALOR_POS_MSK’ undeclared (first use in this function); did you mean ‘CAN_TX_ID_VALOR_POS’?\n    9 |     CAN_REG(base, CAN_TX_ID_OFS) = CAN_PON(CAN_TX_ID_VALOR_POS, id);\n      |                                            ^~~~~~~~~~~~~~~~~~~\ncan.h:70:53: note: in definition of macro ‘CAN_PON’\n   70 | #define CAN_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                     ^\ncan_driver.c: In function ‘can_recibe’:\ncan_driver.c:32:18: error: unused variable ‘datos_alto’ [-Werror=unused-variable]\n   32 |         uint32_t datos_alto = can_rx_datos_alto_valor(base);\n      |                  ^~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 8.1,
+   "tokens": 438,
+   "tokens_prompt": 2620,
+   "espera_cerrojo": 0.0,
+   "lineas": 46,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "In file included from can_driver.c:1:\ncan_driver.c: In function ‘can_envia’:\ncan_driver.c:9:44: error: ‘CAN_TX_ID_VALOR_MSK_POS’ undeclared (first use in this function); did you mean ‘CAN_TX_ID_VALOR_POS’?\n    9 |     CAN_REG(base, CAN_TX_ID_OFS) = CAN_PON(CAN_TX_ID_VALOR_MSK, id);\n      |                                            ^~~~~~~~~~~~~~~~~~~\ncan.h:70:42: note: in definition of macro ‘CAN_PON’\n   70 | #define CAN_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                          ^\ncan_driver.c:9:44: note: each undeclared identifier is reported only once for each function it appears in\n    9 |     CAN_REG(base, CAN_TX_ID_OFS) = CAN_PON(CAN_TX_ID_VALOR_MSK, id);\n      |                                            ^~~~~~~~~~~~~~~~~~~\ncan.h:70:42: note: in definition of macro ‘CAN_PON’\n   70 | #define CAN_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                          ^\ncan_driver.c:9:44: error: ‘CAN_TX_ID_VALOR_MSK_MSK’ undeclared (first use in this function); did you mean ‘CAN_TX_ID_VALOR_MSK’?\n    9 |     CAN_REG(base, CAN_TX_ID_OFS) = CAN_PON(CAN_TX_ID_VALOR_MSK, id);\n      |                                            ^~~~~~~~~~~~~~~~~~~\ncan.h:70:53: note: in definition of macro ‘CAN_PON’\n   70 | #define CAN_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                     ^\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 8.1,
+   "tokens": 435,
+   "tokens_prompt": 3490,
+   "espera_cerrojo": 0.0,
+   "lineas": 46,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": true,
+   "a_mano": [
+    "0x7FF"
+   ],
+   "pasa": false,
+   "tipo_fallo": "máscara o dirección a mano",
+   "errores": "Escribe a mano desplazamientos o máscaras que la cabecera ya define (0x7FF): usa sus macros y funciones.",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 7.9,
+   "tokens": 432,
+   "tokens_prompt": 3993,
+   "espera_cerrojo": 0.0,
+   "lineas": 46,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": true,
+   "a_mano": [],
+   "pasa": true,
+   "tipo_fallo": null,
+   "errores": "",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true
+}

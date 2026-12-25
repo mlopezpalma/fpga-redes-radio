@@ -1,0 +1,42 @@
+.lectura_y_muestra_a_la_vez failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/15-e10-borrar-al-leer/semilla-1/intento-2/hdl/15-e10-borrar-al-leer/tb/test_histograma.py", line 84, in lectura_y_muestra_a_la_vez
+                                                            await ejecuta(dut, ent + lectura([9, 4]), est)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/15-e10-borrar-al-leer/semilla-1/intento-2/hdl/15-e10-borrar-al-leer/tb/test_histograma.py", line 37, in ejecuta
+                                                            assert errores == 0, f"{errores} ciclos distintos del modelo"
+                                                        AssertionError: 1034 ciclos distintos del modelo
+                                                        assert 1034 == 0
+ 34823.00ns INFO     cocotb.regression                  running test_histograma.satura (5/6)
+                                                            2^W + 10 muestras en la misma casilla: la cuenta se queda en 2^W − 1.
+ 45099.00ns WARNING  cocotb.regression                  test_histograma.satura failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/15-e10-borrar-al-leer/semilla-1/intento-2/hdl/15-e10-borrar-al-leer/tb/test_histograma.py", line 92, in satura
+                                                            await ejecuta(dut, borrado(), est)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/15-e10-borrar-al-leer/semilla-1/intento-2/hdl/15-e10-borrar-al-leer/tb/test_histograma.py", line 37, in ejecuta
+                                                            assert errores == 0, f"{errores} ciclos distintos del modelo"
+                                                        AssertionError: 1025 ciclos distintos del modelo
+                                                        assert 1025 == 0
+ 45099.00ns INFO     cocotb.regression                  running test_histograma.aleatoria (6/6)
+                                                            6000 ciclos al azar (semilla 15): muestras de una gaussiana estrecha (muchos choques), consultas y huecos.
+115615.01ns WARNING  cocotb.regression                  test_histograma.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/15-e10-borrar-al-leer/semilla-1/intento-2/hdl/15-e10-borrar-al-leer/tb/test_histograma.py", line 115, in aleatoria
+                                                            await ejecuta(dut, ent, est)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/15-e10-borrar-al-leer/semilla-1/intento-2/hdl/15-e10-borrar-al-leer/tb/test_histograma.py", line 37, in ejecuta
+                                                            assert errores == 0, f"{errores} ciclos distintos del modelo"
+                                                        AssertionError: 1564 ciclos distintos del modelo
+                                                        assert 1564 == 0
+115615.01ns INFO     cocotb.regression                  ****************************************************************************************************
+                                                        ** TEST                                        STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ****************************************************************************************************
+                                                        ** test_histograma.borra_al_arrancar            FAIL           5.00           0.01        646.07  **
+                                                        ** test_histograma.lee_y_borra                  FAIL       10696.00           0.08     137045.54  **
+                                                        ** test_histograma.muestra_constante            FAIL       13736.00           0.10     143888.16  **
+                                                        ** test_histograma.lectura_y_muestra_a_la_vez   FAIL       10386.00           0.07     142713.76  **
+                                                        ** test_histograma.satura                       FAIL       10276.00           0.07     141957.01  **
+                                                        ** test_histograma.aleatoria                    FAIL       70516.00           0.53     132648.38  **
+                                                        ****************************************************************************************************
+                                                        ** TESTS=6 PASS=0 FAIL=6 SKIP=0                           115615.01           0.86     134375.48  **
+                                                        ****************************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/llama3.1-8b/15-e10-borrar-al-leer/s1-k2/15-e10-borrar-al-leer/icarus-test_histograma/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_histograma/icarus": {"pasan": 0, "fallan": 6, "segundos": 1.0}}}

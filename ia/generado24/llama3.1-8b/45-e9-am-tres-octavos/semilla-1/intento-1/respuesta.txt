@@ -1,0 +1,90 @@
+El código en Verilog que describe el módulo `am_tres_octavos` es el siguiente:
+
+```verilog
+module am_tres_octavos #(parameter W=16, K=10, F=8) (
+  input wire clk,
+  input wire rst,
+  input signed [W-1:0] i_ent,
+  input signed [W-1:0] q_ent,
+  output reg signed [W+1:0] val_sal,
+  output reg signed [W+1:0] env_sal,
+  output reg signed [W+3:0] audio
+);
+
+reg signed [F-1:0] e1, v;
+reg signed [W-1:0] i_almacenado;
+
+always @(posedge clk)
+begin
+  if (rst)
+    begin
+      val_sal <= 0;
+      env_sal <= 0;
+      audio <= 0;
+      e1 <= 0;
+      v <= 0;
+      i_almacenado <= 0;
+    end
+  else
+    begin
+      i_almacenado <= i_ent;
+      val_sal <= val_sal - (val_sal >> K) + ((envolvente(i_almacenado, q_ent) - e1) << F);
+      env_sal <= envolvente(i_almacenado, q_ent);
+      audio <= (val_sal + (1 << (F-1))) >> F;
+      e1 <= envolvente(i_almacenado, q_ent);
+    end
+end
+
+function signed [W+1:0] envolvente(input signed [W-1:0] i, input signed [W-1:0] q);
+  localparam W = $bits(i);
+  localparam K = 10;
+  localparam F = 8;
+
+  reg signed [W-1:0] ai, aq, mx, mn;
+
+  begin
+    ai = abs(i);
+    aq = abs(q);
+
+    mx = (ai > aq) ? ai : aq;
+    mn = (ai < aq) ? ai : aq;
+
+    envolvente = mx + ((3 * mn) >> 3);
+  end
+endfunction
+
+endmodule
+```
+
+Y el modelo `modelo.py` es el siguiente:
+
+```python
+"""Modelo del ejercicio 40.9: envolvente max + 3·min/8 y el mismo bloqueador de 45a.
+
+Bit a bit igual que rtl/am_tres_octavos.v. Solo cambia la envolvente; el
+bloqueador de continua es el de hdl/45a-am/modelo.py, escrito igual.
+"""
+
+W, K, F = 16, 10, 8
+COTA = (1 + (3 / 8) ** 2) ** 0.5       # máximo de la razón: en tan θ = 3/8
+COTA_INF = (1 + 3 / 8) / 2 ** 0.5      # mínimo: en θ = 45°
+
+def latencia():
+    return 4
+
+def envolvente(i, q):
+    ai, aq = abs(i), abs(q)
+    mx, mn = max(ai, aq), min(ai, aq)
+    return mx + ((3 * mn) >> 3)
+
+def am(muestras, k=K, f=F):
+    v, e1, sal = 0, 0, []
+    for i, q in muestras:
+        e = envolvente(i, q)
+        v = v - (v >> k) + ((e - e1) << f)
+        e1 = e
+        sal.append((e, (v + (1 << (f - 1))) >> f))
+    return sal
+```
+
+El código anterior define el módulo `am_tres_octavos` en Verilog y el modelo `modelo.py` en Python. Ambos describen un detector de envolvente con la función de envolvente definida como `envolvente(i, q) = max(|i|, |q|) + 3·min(|i|, |q|)/8`. El modelo también incluye el bloqueador de continua y la latencia del detector.

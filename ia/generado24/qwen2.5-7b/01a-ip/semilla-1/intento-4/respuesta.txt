@@ -1,0 +1,36 @@
+```yaml
+nombre: led_respira
+titulo: Generador de Parpadeo y Respiración Led
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: led_respira
+  ficheros: [rtl/led_respira.v]
+  reloj: clk
+  reset: rst
+parametros:
+  N: {valor: 25, descripcion: tomas}
+  W: {valor: 8, expone: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Control del Reset}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: Conteo de Ciclos}
+flujos:
+  entrada: 
+    - nombre: clk
+      datos: clk
+interrupciones: []
+conduits:
+  - {nombre: led_parpadeo, puerto: led_parpadeo, descripcion: Salida Parpadeo}
+  - {nombre: led_respira, puerto: led_respira, descripcion: Salida Respiración}
+prueba:
+  parametros: {N: 12, W: 4}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: estímulo
+      programa: {CTRL.EN: 1}
+      entradas: {clk: "[8192] + [0]*45"}
+      salidas: {led_respira: "salidas(8192, N=12, W=4)[ciclo][1]"}
+```

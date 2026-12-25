@@ -1,0 +1,79 @@
+{
+ "id": "54a-motor-red-integracion",
+ "capitulo": 54,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "ip/sw/motor.h",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 9.4,
+   "tokens": 395,
+   "tokens_prompt": 4422,
+   "espera_cerrojo": 0.0,
+   "lineas": 50,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "                 ^~~~~~~~~~~~~~~~~~\nmotor.c: In function ‘motor_pon_cfg_dato_valor’:\nmotor.c:22:21: error: ‘MOTOR_CFG_DATO_OFS’ undeclared (first use in this function)\n   22 |     MOTOR_REG(base, MOTOR_CFG_DATO_OFS) = v;\n      |                     ^~~~~~~~~~~~~~~~~~\nmotor.c: In function ‘motor_dispara_ctrl_we’:\nmotor.c:26:38: error: ‘MOTOR_CTRL_OFS’ undeclared (first use in this function)\n   26 |     uint32_t valor = MOTOR_REG(base, MOTOR_CTRL_OFS);\n      |                                      ^~~~~~~~~~~~~~\nmotor.c:27:48: error: ‘MOTOR_CTRL_WE_MSK’ undeclared (first use in this function)\n   27 |     MOTOR_REG(base, MOTOR_CTRL_OFS) = (valor | MOTOR_CTRL_WE_MSK);\n      |                                                ^~~~~~~~~~~~~~~~~\nmotor.c: In function ‘motor_espera’:\nmotor.c:33:34: error: ‘MOTOR_ESTADO_OFS’ undeclared (first use in this function)\n   33 |         estado = MOTOR_REG(base, MOTOR_ESTADO_OFS);\n      |                                  ^~~~~~~~~~~~~~~~\nmotor.c:34:24: error: ‘MOTOR_ESTADO_RES_MSK’ undeclared (first use in this function)\n   34 |     } while ((estado & MOTOR_ESTADO_RES_MSK) == 0);\n      |                        ^~~~~~~~~~~~~~~~~~~~\nmotor.c:35:18: error: ‘MOTOR_ESTADO_DESB_MSK’ undeclared (first use in this function)\n   35 |     if (estado & MOTOR_ESTADO_DESB_MSK)\n      |                  ^~~~~~~~~~~~~~~~~~~~~\nmotor.c: In function ‘motor_carga’:\nmotor.c:45:39: error: implicit declaration of function ‘MOTOR_CAMPO’; did you mean ‘MOTOR_TAMANO’? [-Werror=implicit-function-declaration]\n   45 |         motor_pon_cfg_dir_valor(base, MOTOR_CAMPO(dato[i], MOTOR_CFG_DIR_VALOR_MSK));\n      |                                       ^~~~~~~~~~~\n      |                                       MOTOR_TAMANO\nmotor.c:45:60: error: ‘MOTOR_CFG_DIR_VALOR_MSK’ undeclared (first use in this function)\n   45 |         motor_pon_cfg_dir_valor(base, MOTOR_CAMPO(dato[i], MOTOR_CFG_DIR_VALOR_MSK));\n      |                                                            ^~~~~~~~~~~~~~~~~~~~~~~\nmotor.c: In function ‘motor_comprueba’:\nmotor.c:7:1: error: control reaches end of non-void function [-Werror=return-type]\n    7 | }\n      | ^\nmotor.c: In function ‘motor_cfg_dir_valor’:\nmotor.c:11:1: error: control reaches end of non-void function [-Werror=return-type]\n   11 | }\n      | ^\nmotor.c: In function ‘motor_cfg_dato_valor’:\nmotor.c:19:1: error: control reaches end of non-void function [-Werror=return-type]\n   19 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 13.5,
+   "tokens": 694,
+   "tokens_prompt": 5536,
+   "espera_cerrojo": 0.0,
+   "lineas": 78,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "motor.c: In function ‘motor_carga’:\nmotor.c:73:60: error: ‘MOTOR_CFG_DIR_VALOR_MSK_MSK’ undeclared (first use in this function); did you mean ‘MOTOR_CFG_DIR_VALOR_MSK’?\n   73 |         motor_pon_cfg_dir_valor(base, MOTOR_CAMPO(dato[i], MOTOR_CFG_DIR_VALOR_MSK));\n      |                                                            ^~~~~~~~~~~~~~~~~~~~~~~\nmotor.c:30:35: note: in definition of macro ‘MOTOR_CAMPO’\n   30 | #define MOTOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                   ^\nmotor.c:73:60: note: each undeclared identifier is reported only once for each function it appears in\n   73 |         motor_pon_cfg_dir_valor(base, MOTOR_CAMPO(dato[i], MOTOR_CFG_DIR_VALOR_MSK));\n      |                                                            ^~~~~~~~~~~~~~~~~~~~~~~\nmotor.c:30:35: note: in definition of macro ‘MOTOR_CAMPO’\n   30 | #define MOTOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                   ^\nmotor.c:73:60: error: ‘MOTOR_CFG_DIR_VALOR_MSK_POS’ undeclared (first use in this function); did you mean ‘MOTOR_CFG_DIR_VALOR_POS’?\n   73 |         motor_pon_cfg_dir_valor(base, MOTOR_CAMPO(dato[i], MOTOR_CFG_DIR_VALOR_MSK));\n      |                                                            ^~~~~~~~~~~~~~~~~~~~~~~\nmotor.c:30:47: note: in definition of macro ‘MOTOR_CAMPO’\n   30 | #define MOTOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                               ^\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 13.3,
+   "tokens": 667,
+   "tokens_prompt": 6661,
+   "espera_cerrojo": 0.0,
+   "lineas": 77,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "motor.c: In function ‘motor_carga’:\nmotor.c:72:60: error: ‘MOTOR_CFG_DIR_VALOR_MSK_MSK’ undeclared (first use in this function); did you mean ‘MOTOR_CFG_DIR_VALOR_MSK’?\n   72 |         motor_pon_cfg_dir_valor(base, MOTOR_CAMPO(dato[i], MOTOR_CFG_DIR_VALOR_MSK));\n      |                                                            ^~~~~~~~~~~~~~~~~~~~~~~\nmotor.c:30:35: note: in definition of macro ‘MOTOR_CAMPO’\n   30 | #define MOTOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                   ^\nmotor.c:72:60: note: each undeclared identifier is reported only once for each function it appears in\n   72 |         motor_pon_cfg_dir_valor(base, MOTOR_CAMPO(dato[i], MOTOR_CFG_DIR_VALOR_MSK));\n      |                                                            ^~~~~~~~~~~~~~~~~~~~~~~\nmotor.c:30:35: note: in definition of macro ‘MOTOR_CAMPO’\n   30 | #define MOTOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                   ^\nmotor.c:72:60: error: ‘MOTOR_CFG_DIR_VALOR_MSK_POS’ undeclared (first use in this function); did you mean ‘MOTOR_CFG_DIR_VALOR_POS’?\n   72 |         motor_pon_cfg_dir_valor(base, MOTOR_CAMPO(dato[i], MOTOR_CFG_DIR_VALOR_MSK));\n      |                                                            ^~~~~~~~~~~~~~~~~~~~~~~\nmotor.c:30:47: note: in definition of macro ‘MOTOR_CAMPO’\n   30 | #define MOTOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                               ^\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 16.8,
+   "tokens": 827,
+   "tokens_prompt": 7759,
+   "espera_cerrojo": 0.0,
+   "lineas": 78,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "motor.c: In function ‘motor_carga’:\nmotor.c:73:60: error: ‘MOTOR_CFG_DIR_VALOR_MSK_MSK’ undeclared (first use in this function); did you mean ‘MOTOR_CFG_DIR_VALOR_MSK’?\n   73 |         motor_pon_cfg_dir_valor(base, MOTOR_CAMPO(dato[i], MOTOR_CFG_DIR_VALOR_MSK));\n      |                                                            ^~~~~~~~~~~~~~~~~~~~~~~\nmotor.c:30:35: note: in definition of macro ‘MOTOR_CAMPO’\n   30 | #define MOTOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                   ^\nmotor.c:73:60: note: each undeclared identifier is reported only once for each function it appears in\n   73 |         motor_pon_cfg_dir_valor(base, MOTOR_CAMPO(dato[i], MOTOR_CFG_DIR_VALOR_MSK));\n      |                                                            ^~~~~~~~~~~~~~~~~~~~~~~\nmotor.c:30:35: note: in definition of macro ‘MOTOR_CAMPO’\n   30 | #define MOTOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                   ^\nmotor.c:73:60: error: ‘MOTOR_CFG_DIR_VALOR_MSK_POS’ undeclared (first use in this function); did you mean ‘MOTOR_CFG_DIR_VALOR_POS’?\n   73 |         motor_pon_cfg_dir_valor(base, MOTOR_CAMPO(dato[i], MOTOR_CFG_DIR_VALOR_MSK));\n      |                                                            ^~~~~~~~~~~~~~~~~~~~~~~\nmotor.c:30:47: note: in definition of macro ‘MOTOR_CAMPO’\n   30 | #define MOTOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                               ^\n",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true
+}

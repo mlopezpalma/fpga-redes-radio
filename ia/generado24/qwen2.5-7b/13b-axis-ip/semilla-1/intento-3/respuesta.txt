@@ -1,0 +1,50 @@
+```yaml
+nombre: axis_ganancia
+titulo: Núcleo de Axis Ganancia
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: axis_ganancia
+  ficheros: [rtl/axis_ganancia.v]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  W: {valor: 16, descripcion: Anchura de los datos}
+  SH: {valor: 8, descripcion: Desplazamiento aritmético}
+  MODO: {valor: 2,descripcion: Modo operativo (0: saturación, 1: caudal esperado, 2: caudal ideal)}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita el proceso}
+      - {nombre: GANANCIA, bits: "15:8", acceso: ro, puerto: ganancia, descripcion: Ganancia configurada (Q7.8)}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: ...
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: ganancia, puerto: ganancia, descripcion: Ganancia configurada, reposo: 256}
+prueba:
+  parametros: {F_CLK: 100000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.ganancia(x, g)"}
+  conduit:
+    - {nombre: ganancia, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista}"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

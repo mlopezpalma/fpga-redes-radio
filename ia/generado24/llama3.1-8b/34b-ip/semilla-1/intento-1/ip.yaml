@@ -1,0 +1,62 @@
+nombre: spi_maestro
+titulo: Maestro SPI con FIFO de recepción
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: 34b_spi
+  ficheros: [hdl/34b-spi/34b_spi.v]
+  datos: []
+  reloj: clk
+  reset: rst_n
+  habilita: CTRL.EN
+  fijos: {}
+parametros:
+  CPOL: {valor: 1, descripcion: Polarity de clock}
+  CPHA: {valor: 0, descripcion: Phase de clock}
+  DIV: {valor: 50, expone: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control del maestro SPI
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 1, puerto: en, descripcion: Habilita el maestro SPI}
+      - {nombre: CPOL, bits: "1", acceso: w1c, puerto: cpol, descripcion: Configura la polaridad del reloj}
+      - {nombre: CPHA, bits: "0", acceso: w1c, puerto: cpha, descripcion: Configura la fase del reloj}
+      - {nombre: DIV, bits: "50", acceso: rw, reset: 50, puerto: div, descripcion: Configura el divisor de frecuencia}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: Cuenta de palabras recibidas}
+flujos:
+  entrada:
+    - nombre: x
+      datos: tx_dato[7:0]
+      valido: inicio & listo
+      listo: "~llena"
+      ultimo: cs_n
+      signo: false
+  salida:
+    - nombre: y
+      datos: rx_dato[7:0]
+      valido: y_val
+      listo: ~rx_val
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.LISTO], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: sck, puerto: sck, descripcion: Reloj del maestro SPI}
+  - {nombre: mosi, puerto: mosi, descripcion: Datos de salida del maestro SPI}
+  - {nombre: miso, puerto: miso, descripcion: Datos de entrada del maestro SPI}
+  - {nombre: cs_n, puerto: cs_n, descripcion: Control de selección del maestro SPI}
+prueba:
+  parametros: {F_CLK: 20000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.spi(x)"}
+conduit:
+  - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+interrupcion:
+  - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}

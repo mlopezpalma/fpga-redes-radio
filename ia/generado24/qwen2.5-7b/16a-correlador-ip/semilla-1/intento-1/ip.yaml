@@ -1,0 +1,65 @@
+nombre: 16a-correlador
+titulo: Correlador en bloques de 64 muestras
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: correlador_ts
+  ficheros: [rtl/correlador.v]
+  datos: [rtl/coef.hex]
+  reloj: clk
+  reset: rst
+parametros:
+  N:     {valor: 64, descripcion: muestras por bloque}
+  F_CLK: {valor: 100000000, expone: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita el proceso principal}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: Contador de bloques procesados}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: ...
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+conduits:
+  - {nombre: en, puerto: en, descripcion: Habilita el proceso principal, reposo: 0}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: patrones
+      programa: 
+        CTRL.EN: 1
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.bloques(x)"}
+    - nombre: extremos
+      programa: 
+        CTRL.EN: 1
+      entradas: {x: "[32767, -32768] * 20 + [0]*44"}
+      salidas: {y: "modelo.bloques(x)"}
+    - nombre: ruido
+      programa: 
+        CTRL.EN: 1
+      entradas: {x: "modelo.lfsr8(40)"}
+      salidas: {y: "modelo.bloques(x)"}
+    - nombre: interrupcion
+      provoca:
+        registros: {CTRL.EN: 1}
+        flujo: {tx: [90]}
+      ciclos: 300
+      para: {CTRL.EN: 0}

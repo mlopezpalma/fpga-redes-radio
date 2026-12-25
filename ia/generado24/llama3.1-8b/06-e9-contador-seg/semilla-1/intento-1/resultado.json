@@ -1,0 +1,32 @@
+{
+ "intento": 1,
+ "segundos_generacion": 4.4,
+ "tokens": 241,
+ "tokens_prompt": 651,
+ "lineas": 30,
+ "objetivo": "contador_seg",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_contador_seg/icarus": {
+   "pasan": 0,
+   "fallan": 2,
+   "segundos": 0.2
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 0,
+  "senales": [
+   "alto"
+  ],
+  "tipo": "reset",
+  "prueba": "test_contador_seg"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_contador_seg.cuenta failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_contador_seg.py\", line 30, in cuenta\n                                                            assert await compara(dut, 520) == 0\n                                                        AssertionError: assert 258 == 0\nINFO     cocotb.regression                  running test_contador_seg.aleatoria (2/2)\nWARNING  cocotb.regression                  test_contador_seg.aleatoria failed\n                                                          File \"test_contador_seg.py\", line 38, in aleatoria\n                                                            assert await compara(dut, rng.randint(1, 600), reloj=(k == 0)) == 0\n                                                        AssertionError: assert 326 == 0\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_contador_seg.cuenta       FAIL        5220.00           0.02     256718.97  **\n                                                        ** test_contador_seg.aleatoria    FAIL        5910.00           0.02     267941.88  **\n                                                        **************************************************************************************",
+ "segundos_banco": 1.2,
+ "tipo_fallo": "reset"
+}

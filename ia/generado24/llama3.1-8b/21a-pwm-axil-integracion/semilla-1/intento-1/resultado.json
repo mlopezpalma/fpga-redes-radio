@@ -1,0 +1,14 @@
+{
+ "intento": 1,
+ "segundos_generacion": 8.7,
+ "tokens": 474,
+ "tokens_prompt": 1197,
+ "espera_cerrojo": 0.0,
+ "lineas": 38,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": "pwm_driver.c: In function ‘pwm_arranca’:\npwm_driver.c:4:9: error: implicit declaration of function ‘PWM_comprueba’; did you mean ‘pwm_comprueba’? [-Werror=implicit-function-declaration]\n    4 |     if (PWM_comprueba(base) == -1) {\n      |         ^~~~~~~~~~~~~\n      |         pwm_comprueba\npwm_driver.c:15:9: error: implicit declaration of function ‘pwm_pon_cmp’ [-Werror=implicit-function-declaration]\n   15 |         pwm_pon_cmp(i, 0);\n      |         ^~~~~~~~~~~\npwm_driver.c: In function ‘pwm_ciclo’:\npwm_driver.c:29:32: error: ‘f_pwm’ undeclared (first use in this function)\n   29 |     uint32_t cmp = (uint32_t)((f_pwm * milesimas / 1000.0) + 0.5);\n      |                                ^~~~~\npwm_driver.c:29:32: note: each undeclared identifier is reported only once for each function it appears in\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

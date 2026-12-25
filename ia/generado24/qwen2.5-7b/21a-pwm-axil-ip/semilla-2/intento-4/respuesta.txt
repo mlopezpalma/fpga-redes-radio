@@ -1,0 +1,91 @@
+```yaml
+nombre: pwm
+titulo: Cuatro salidas PWM con preescalado e interrupción de fin de periodo
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: pwm_nucleo
+  ficheros: [rtl/pwm_nucleo.v]
+  reloj: clk
+  reset: rst
+parametros:
+  W: {valor: 16, descripcion: Ancho de los comparadores en bits}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: "1 cuenta; 0 para y pone la cuenta a 0"}
+      - {nombre: IRQ_EN, bits: "1", acceso: rw, reset: 0, puerto: irq_en, descripcion: "1 deja salir FIN por irq"}
+      - {nombre: PRESC, bits: "15:8", acceso: rw, reset: 2, puerto: presc, descripcion: "La cuenta avanza cada PRESC+1 ciclos"}
+  - nombre: ESTADO
+    desp: 0x08
+    campos:
+      - {nombre: FIN, bits: "0", acceso: w1c, reset: 0, puerto: fin_set, descripcion: "Fin de periodo; se borra escribiendo 1"}
+  - nombre: PERIODO
+    desp: 0x0C
+    campos:
+      - {nombre: VALOR, bits: "15:0", acceso: rw, reset: 65535, puerto: periodo, descripcion: "La cuenta va de 0 a PERIODO"}
+  - nombre: CUENTA
+    desp: 0x10
+    campos:
+      - {nombre: VALOR, bits: "15:0", acceso: ro, puerto: cuenta, descripcion: "Valor del contador del núcleo"}
+  - nombre: CMP0
+    desp: 0x14
+    campos:
+      - {nombre: VALOR, bits: "15:0", acceso: rw, reset: 65535, puerto: cmp0, descripcion: "pwm_o[0] = 1 mientras CUENTA < VALOR"}
+  - nombre: CMP1
+    desp: 0x18
+    campos:
+      - {nombre: VALOR, bits: "15:0", acceso: rw, reset: 65535, puerto: cmp1, descripcion: "pwm_o[1] = 1 mientras CUENTA < VALOR"}
+  - nombre: CMP2
+    desp: 0x1C
+    campos:
+      - {nombre: VALOR, bits: "15:0", acceso: rw, reset: 65535, puerto: cmp2, descripcion: "pwm_o[2] = 1 mientras CUENTA < VALOR"}
+  - nombre: CMP3
+    desp: 0x20
+    campos:
+      - {nombre: VALOR, bits: "15:0", acceso: rw, reset: 65535, puerto: cmp3, descripcion: "pwm_o[3] = 1 mientras CUENTA < VALOR"}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - nombre: pwm_o
+    puerto: pwm_o[3:0]
+    descripcion: "Salidas PWM"
+    reposo: 1
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1, PERIODO: 9, CMP0: 0, CMP1: 3, CMP2: 10, CMP3: 12}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.pwm(x)"}
+  conduit:
+    - nombre: onda
+      programa: {PERIODO: 9, CMP0: 0, CMP1: 3, CMP2: 10, CMP3: 12}
+      arranque: CTRL.EN
+      ciclos: 200
+      salidas: "<dict puerto: lista>"
+  interrupcion:
+    - nombre: irq
+      provoca: 
+        registros: {CTRL.EN: 1, PERIODO: 9, CMP0: 0, CMP1: 3, CMP2: 10, CMP3: 12}
+        flujo: {x: [90]}
+      ciclos: 300
+      para: {CTRL.EN: 0}
+```

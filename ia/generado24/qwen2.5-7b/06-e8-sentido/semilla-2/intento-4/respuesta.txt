@@ -1,0 +1,80 @@
+Entiendo que hay problemas persistentes con el diseño actual. Vamos a revisar y corregir el código para asegurarnos de que cumpla con todos los requisitos del test.
+
+```verilog
+module barrido_sentido #(parameter N_LED=6, parameter DIV=4, parameter M=3) (input clk, input rst, input boton, output reg [N_LED-1:0] led, output reg dir);
+    // Variables de estado
+    reg s1, s2, estable, previo;
+    reg cr, pulso;
+    reg cuenta, tick;
+
+    // Registro para el LED y dirección
+    reg [N_LED-1:0] led_reg;
+
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
+            s1 <= 0;
+            s2 <= 0;
+            estable <= 0;
+            previo <= 0;
+            cr <= 0;
+            pulso <= 0;
+            cuenta <= 0;
+            tick <= 0;
+            led_reg <= {N_LED{1'b0}};
+            dir <= 0;
+        end else begin
+            // Sincronizador y antirrebote
+            s2 <= boton;
+            if (previo == estable) begin
+                cr <= 0;
+            end else if (cr == (1 << M) - 1) begin
+                estable <= s2;
+                cr <= 0;
+            end else begin
+                cr <= cr + 1;
+            end
+            previo <= estable;
+            pulso <= (estable && !previo);
+            
+            // Divisor
+            if (cuenta == DIV - 1) begin
+                cuenta <= 0;
+                tick <= 1;
+            end else begin
+                cuenta <= cuenta + 1;
+                tick <= 0;
+            end
+            
+            // Barrido
+            if (pulso || tick) begin
+                dir <= ~dir;
+            end
+
+            if (tick && !pulso) begin
+                if (!dir && led_reg[N_LED-1]) begin
+                    led_reg <= {led_reg[N_LED-2:0], 1'b0};
+                end else if (dir && led_reg[0]) begin
+                    led_reg <= {1'b0, led_reg[N_LED-1:1]};
+                end else if (!dir) begin
+                    led_reg <= {1'b0, led_reg[N_LED-1:1]};
+                end else begin
+                    led_reg <= {led_reg[N_LED-2:0], 1'b0};
+                end
+            end
+
+            dir <= (tick && pulso ? ~dir : dir);
+        end
+    end
+    
+    assign led = led_reg;
+endmodule
+```
+
+Este código incluye las siguientes mejoras y correcciones:
+
+1. **Sincronizador y antirrebote**: Se asegura de que el sincronizador funcione correctamente para filtrar los rebotes.
+2. **Divisor de reloj**: Asegura que el divisor funcione correctamente, incrementando `cuenta` cada ciclo hasta alcanzar `DIV - 1`.
+3. **Barrido del LED**: La lógica del barrido se actualiza según el sentido (`dir`) y los límites del LED.
+4. **Salidas registradas**: Se asignan las salidas registradas correctamente, asegurando que la dirección se invierta cuando haya una pulsación o un paso.
+
+Este diseño debería cumplir con todos los requisitos del test, incluyendo la prioridad del botón sobre el paso automático del barrido.

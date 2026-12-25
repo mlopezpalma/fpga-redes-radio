@@ -1,0 +1,119 @@
+{
+ "id": "14-e9-contador-64",
+ "capitulo": 14,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_contador64.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 11.9,
+   "tokens": 651,
+   "tokens_prompt": 1408,
+   "lineas": 69,
+   "objetivo": "contador64_avalon",
+   "compila": false,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/14-e9-contador-64/semilla-1/intento-1/hdl/14-e9-contador-64/rtl/generado.v:27: warning: Numeric constant truncated to 16 bits.",
+   "pasa": false,
+   "errores_sim": "generado.v:27: warning: extra digits given for sized hex constant.\ngenerado.v:27: warning: Numeric constant truncated to 16 bits.\ngenerado.v:66: warning: implicit definition of wire 'avs_waitrequest'.\ngenerado.v:67: warning: implicit definition of wire 'avs_readdata'.\ngenerado.v:1: error: Port avs_address (1) of module contador64_avalon is not declared within module.\ngenerado.v:1: error: Port avs_read (2) of module contador64_avalon is not declared within module.\ngenerado.v:1: error: Port avs_write (3) of module contador64_avalon is not declared within module.\ngenerado.v:1: error: Port avs_writedata (4) of module contador64_avalon is not declared within module.\ngenerado.v:1: error: Port avs_waitrequest (5) of module contador64_avalon has no direction declaration.\ngenerado.v:1: error: Port avs_readdata (6) of module contador64_avalon has no direction declaration.\ngenerado.v:1: error: Port clk (7) of module contador64_avalon is not declared within module.\ngenerado.v:1: error: Port rst (8) of module contador64_avalon is not declared within module.\ngenerado.v:3: error: no wire/reg avs_address in module contador64_avalon.\ngenerado.v:4: error: no wire/reg avs_read in module contador64_avalon.\ngenerado.v:5: error: no wire/reg avs_write in module contador64_avalon.\ngenerado.v:6: error: no wire/reg avs_writedata in module contador64_avalon.\ngenerado.v:7: error: signal avs_waitrequest in module contador64_avalon is not a port.\ngenerado.v:7:      : Are you missing an input/output/inout declaration?\ngenerado.v:8: error: signal avs_readdata in module contador64_avalon is not a port.\ngenerado.v:8:      : Are you missing an input/output/inout declaration?\ngenerado.v:11: error: no wire/reg clk in module contador64_avalon.\ngenerado.v:12: error: no wire/reg rst in module contador64_avalon.\ngenerado.v:67: error: Unable to bind wire/reg/memory `avs_read' in `contador64_avalon'\ngenerado.v:67: error: Unable to elaborate r-value: (avs_read)?(avs_readdata):(32'b00000000000000000000000000000000)\ngenerado.v:34: error: Unable to bind wire/reg/memory `rst' in `contador64_avalon'\ngenerado.v:34: error: Unable to elaborate condition expression.\ngenerado.v:32: error: Unable to bind wire/reg/memory `clk' in `contador64_avalon'\ngenerado.v:32: error: Failed to evaluate event expression 'posedge clk'.\n22 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 9.8,
+   "tokens": 531,
+   "tokens_prompt": 2762,
+   "lineas": 64,
+   "objetivo": "contador64_avalon",
+   "compila": false,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/14-e9-contador-64/semilla-1/intento-2/hdl/14-e9-contador-64/rtl/generado.v:23: warning: Numeric constant truncated to 16 bits.",
+   "pasa": false,
+   "errores_sim": "generado.v:23: warning: extra digits given for sized hex constant.\ngenerado.v:23: warning: Numeric constant truncated to 16 bits.\ngenerado.v:62: warning: implicit definition of wire 'avs_waitrequest'.\ngenerado.v:39: error: Unable to bind wire/reg/memory `avs_write' in `contador64_avalon'\ngenerado.v:39: error: Unable to elaborate condition expression.\ngenerado.v:43: error: Unable to bind wire/reg/memory `avs_write' in `contador64_avalon'\ngenerado.v:43: error: Unable to elaborate condition expression.\ngenerado.v:49: error: Unable to bind wire/reg/memory `avs_write' in `contador64_avalon'\ngenerado.v:49: error: Unable to elaborate condition expression.\n6 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 11.9,
+   "tokens": 652,
+   "tokens_prompt": 3516,
+   "lineas": 74,
+   "objetivo": "contador64_avalon",
+   "compila": true,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/14-e9-contador-64/semilla-1/intento-3/hdl/14-e9-contador-64/rtl/generado.v:31: warning: Numeric constant truncated to 16 bits.",
+   "sintetizable": true,
+   "simulacion": {
+    "test_contador64/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 1,
+    "senales": [
+     "avs_readdata"
+    ],
+    "tipo": "reset",
+    "prueba": "test_contador64"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_contador64.atomica failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_contador64.py\", line 40, in atomica\n                                                            self.errores += d.avs_readdata.value.to_unsigned() != self.mod.readdata\n                                                          File \"_logic_array.py\", line 792, in to_unsigned\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_contador64.aleatoria (2/2)\nWARNING  cocotb.regression                  test_contador64.aleatoria failed\n                                                          File \"test_contador64.py\", line 70, in aleatoria\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_contador64.atomica        FAIL          35.00           0.00      49529.82  **\n                                                        ** test_contador64.aleatoria      FAIL          35.00           0.00     102662.17  **\n                                                        **************************************************************************************",
+   "segundos_banco": 1.5,
+   "tipo_fallo": "reset",
+   "segundos_juez": 1.5
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 11.9,
+   "tokens": 635,
+   "tokens_prompt": 4443,
+   "lineas": 74,
+   "objetivo": "contador64_avalon",
+   "compila": true,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/14-e9-contador-64/semilla-1/intento-4/hdl/14-e9-contador-64/rtl/generado.v:31: warning: Numeric constant truncated to 16 bits.",
+   "sintetizable": true,
+   "simulacion": {
+    "test_contador64/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 1,
+    "senales": [
+     "avs_readdata"
+    ],
+    "tipo": "reset",
+    "prueba": "test_contador64"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_contador64.atomica failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_contador64.py\", line 40, in atomica\n                                                            self.errores += d.avs_readdata.value.to_unsigned() != self.mod.readdata\n                                                          File \"_logic_array.py\", line 792, in to_unsigned\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_contador64.aleatoria (2/2)\nWARNING  cocotb.regression                  test_contador64.aleatoria failed\n                                                          File \"test_contador64.py\", line 70, in aleatoria\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_contador64.atomica        FAIL          35.00           0.00      57115.91  **\n                                                        ** test_contador64.aleatoria      FAIL          35.00           0.00     105439.78  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "reset",
+   "segundos_juez": 0.6
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

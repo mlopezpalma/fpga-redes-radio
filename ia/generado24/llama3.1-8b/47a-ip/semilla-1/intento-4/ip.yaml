@@ -1,0 +1,50 @@
+nombre: costas
+titulo: Lazo de Costas
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: costas_ts
+  ficheros: [hdl/47a-costas/costas.v]
+  datos: [hdl/43a-nco/rtl/nco.v, rtl/tabla_cuarto.hex]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos:
+    puerto: fcw0[31:0]
+    valor: 0x00200000
+parametros:
+  N:     {valor: 32, descripcion: tomas}
+  F_CLK: {valor: 100000000, expone: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita}
+      - {nombre: QPSK, bits: "1", acceso: rw, reset: 0, puerto: qpsk, descripcion: modo QPSK}
+registros:
+  - nombre: FCW0
+    desp: 0x08
+    descripcion: Frecuencia de trabajo
+    campos:
+      - {nombre: fcw0[31:0], bits: "31:0", acceso: rw, reset: 0x00200000, puerto: fcw0[31:0], descripcion: frecuencia de trabajo}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: ent_i, puerto: ent_i, descripcion: entrada I, reposo: 700}
+  - {nombre: ent_q, puerto: ent_q, descripcion: entrada Q, reposo: 0}
+  - {nombre: sal_i, puerto: sal_i, descripcion: salida I}
+  - {nombre: sal_q, puerto: sal_q, descripcion: salida Q}
+  - {nombre: err, puerto: err, descripcion: error de detección de fase}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.fir(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}

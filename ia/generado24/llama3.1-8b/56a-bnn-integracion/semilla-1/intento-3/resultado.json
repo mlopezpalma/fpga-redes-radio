@@ -1,0 +1,14 @@
+{
+ "intento": 3,
+ "segundos_generacion": 20.8,
+ "tokens": 1114,
+ "tokens_prompt": 4038,
+ "espera_cerrojo": 0.0,
+ "lineas": 107,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "sin la cabecera",
+ "errores": "ESB_POS) & BNN_ESTADO_DESB_MSK;\n      |                                                              ^~~~~~~~~~~~~~~~~~~\nbnn.c:70:85: error: ‘BNN_ESTADO_DESB_MSK’ undeclared (first use in this function)\n   70 |     uint32_t estado_desb = (BNN_REG(base, BNN_ESTADO_OFS) >> BNN_ESTADO_DESB_POS) & BNN_ESTADO_DESB_MSK;\n      |                                                                                     ^~~~~~~~~~~~~~~~~~~\nbnn.c: At top level:\nbnn.c:74:6: error: conflicting types for ‘bnn_borra_estado_desb’; have ‘void(uintptr_t)’ {aka ‘void(long unsigned int)’} [-Werror]\n   74 | void bnn_borra_estado_desb(uintptr_t base) {\n      |      ^~~~~~~~~~~~~~~~~~~~~\nbnn.c:17:13: note: previous implicit declaration of ‘bnn_borra_estado_desb’ with type ‘void(uintptr_t)’ {aka ‘void(long unsigned int)’}\n   17 |             bnn_borra_estado_desb(base);\n      |             ^~~~~~~~~~~~~~~~~~~~~\nbnn.c: In function ‘bnn_borra_estado_desb’:\nbnn.c:75:38: error: ‘BNN_ESTADO_OFS’ undeclared (first use in this function)\n   75 |     uint32_t estado = (BNN_REG(base, BNN_ESTADO_OFS)) | BNN_PON(BNN_ESTADO_DESB, 1);\n      |                                      ^~~~~~~~~~~~~~\nbnn.c:75:65: error: ‘BNN_ESTADO_DESB’ undeclared (first use in this function)\n   75 |     uint32_t estado = (BNN_REG(base, BNN_ESTADO_OFS)) | BNN_PON(BNN_ESTADO_DESB, 1);\n      |                                                                 ^~~~~~~~~~~~~~~\nbnn.c: At top level:\nbnn.c:79:10: error: conflicting types for ‘bnn_ocupacion_valor’; have ‘uint32_t(uintptr_t)’ {aka ‘unsigned int(long unsigned int)’}\n   79 | uint32_t bnn_ocupacion_valor(uintptr_t base) {\n      |          ^~~~~~~~~~~~~~~~~~~\nbnn.c:18:25: note: previous implicit declaration of ‘bnn_ocupacion_valor’ with type ‘int()’\n   18 |             resultado = bnn_ocupacion_valor(base);\n      |                         ^~~~~~~~~~~~~~~~~~~\nbnn.c: In function ‘bnn_ocupacion_valor’:\nbnn.c:80:47: error: ‘BNN_OCUPACION_OFS’ undeclared (first use in this function)\n   80 |     uint32_t ocupacion_valor = (BNN_REG(base, BNN_OCUPACION_OFS)) & BNN_OCUPACION_VALOR_MSK;\n      |                                               ^~~~~~~~~~~~~~~~~\nbnn.c:80:69: error: ‘BNN_OCUPACION_VALOR_MSK’ undeclared (first use in this function)\n   80 |     uint32_t ocupacion_valor = (BNN_REG(base, BNN_OCUPACION_OFS)) & BNN_OCUPACION_VALOR_MSK;\n      |                                                                     ^~~~~~~~~~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

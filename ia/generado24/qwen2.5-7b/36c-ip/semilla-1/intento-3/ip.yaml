@@ -1,0 +1,49 @@
+nombre: prbs36c
+titulo: Generador y comprobador PRBS7
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: prbs_ts
+  ficheros: [rtl/prbs_ts.v]
+parametros:
+  N:     {valor: 7, descripcion: polinomio}
+  T:     {valor: 6, descripcion: polinomio}
+  W:     {valor: 10, descripcion: bits por ciclo}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: gen_en, descripcion: habilita el generador}
+      - {nombre: INYECTA, bits: "15:8", acceso: w1c, reset: 0, puerto: inyecta, descripcion: índice de palabra para inyección}
+  - nombre: ESTADO
+    campos:
+      - {nombre: VALOR, bits: "9:0", acceso: ro, puerto: chk_val, descripcion: valor del comprobador}
+flujos:
+  entrada:
+    - nombre: gen
+      datos: gen[9:0]
+      valido: gen_val
+      listo: "~llena"
+  salida:
+    - nombre: chk
+      datos: chk[9:0]
+      valido: chk_val
+      listo: "1'b1"
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: gen_en, puerto: gen_en, descripcion: pulso para inyectar, reposo: 0}
+prueba:
+  parametros: {N: 7, T: 6, W: 10}
+  bucle: {gen: chk}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {gen: "[255] + [0]*45"}
+      salidas: {chk: "comprueba(genera(50, N=7, T=6, W=10), N=7, T=6, W=10)"}
+  conduit:
+    - nombre: onda
+      programa: {CTRL.EN: 1}
+      arranque: CTRL.EN
+      ciclos: 300
+      salidas: "{'gen': [255]*10 + [0]*290, 'chk_val': [255]*10 + [0]*290}"

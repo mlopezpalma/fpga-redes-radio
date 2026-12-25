@@ -1,0 +1,107 @@
+Lo siento, pero parece ser un problema con la sintaxis del código C++ generado por Vitis HLS. El mensaje de error indica que el identificador `fir_hls` no está declarado en el archivo `fir_hls_hls.cpp`.
+
+Aquí te dejo el código completo y corregido:
+
+```cpp
+#include "hls/fir.h"
+
+void fir_hls(hls::stream<dato_t> &x, hls::stream<dato_t> &y) {
+#pragma HLS INTERFACE mode=axis port=x
+#pragma HLS INTERFACE mode=axis port=y
+#pragma HLS INTERFACE mode=s_axilite port=return bundle=control
+
+    dato_t m;
+    acc_t acc = 0;
+
+    fir(x, y);
+}
+```
+
+```yaml
+nombre: fir_hls
+titulo: FIR de 41 tomas en Vitis HLS
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: fir_ts
+  ficheros: [hls/fir.cpp]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  N: {valor: 41, descripcion: tomas}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, puerto: en, descripcion: habilita}
+      - {nombre: IRQ_EN, bits: "1", acceso: w1c, puerto: irq_en, descripcion: habilita interrupción}
+      - {nombre: AP_START, bits: "2", acceso: w1c, puerto: ap_start, descripcion: arranca}
+      - {nombre: AP_DONE, bits: "3", acceso: ro, puerto: ap_done, descripcion: fin}
+      - {nombre: AP_IDLE, bits: "4", acceso: ro, puerto: ap_idle, descripcion: parado}
+      - {nombre: AP_READY, bits: "5", acceso: ro, puerto: ap_ready, descripcion: listo}
+      - {nombre: AUTO_RESTART, bits: "6", acceso: w1c, puerto: auto_restart, descripcion: reinicia automáticamente}
+      - {nombre: GIE, bits: "7", acceso: rw, puerto: gie, descripcion: habilita interrupción global}
+      - {nombre: IER, bits: "8", acceso: w1c, puerto: ier, descripcion: habilita interrupción}
+      - {nombre: ISR, bits: "9", acceso: ro, puerto: isr, descripcion: registro de interrupción}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      ultimo: tlast
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: "~llena"
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.fir(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+hls:
+  fuentes: [hls/fir.cpp]
+  incluye: [hls/fir.h]
+  funcion: fir_hls
+  argumentos:
+    - {nombre: x, tipo: "hls::stream<dato_t> &", interfaz: axis, sentido: entrada, signo: true}
+```
+
+Lo que parece ser el problema es la falta de un fichero `fir_hls.cpp` en la carpeta `hls/`. Vitis HLS necesita este fichero para compilar correctamente. Por lo tanto, debes crear un fichero llamado `fir_hls.cpp` en la carpeta `hls/` con el siguiente código:
+
+```cpp
+#include "hls/fir.h"
+
+void fir_hls(hls::stream<dato_t> &x, hls::stream<dato_t> &y) {
+#pragma HLS INTERFACE mode=axis port=x
+#pragma HLS INTERFACE mode=axis port=y
+#pragma HLS INTERFACE mode=s_axilite port=return bundle=control
+
+    dato_t m;
+    acc_t acc = 0;
+
+    fir(x, y);
+}
+```
+
+Espero que esto resuelva el problema.

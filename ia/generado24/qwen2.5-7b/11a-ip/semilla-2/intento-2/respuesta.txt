@@ -1,0 +1,88 @@
+```yaml
+nombre: fir_hls
+titulo: FIR de 41 tomas
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: fir_ts
+  ficheros: [rtl/fir_ts.v]
+  datos: [rtl/fir_coef.hex]
+  reloj: clk
+  reset: rst
+parametros:
+  N:     {valor: 41, descripcion: tomas}
+  F_CLK: {valor: 20000000, expone: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Inicio de la convolución}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: Contador de muestras procesadas}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: fir_o, puerto: fir_o, descripcion: Salida de la convolución en cada ciclo, reposo: 0}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.fir(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+hls:
+  fuentes: [hls/fir.cpp]
+  incluye: [hls/fir.h]
+  funcion: fir
+  argumentos:
+    - {nombre: x, tipo: "hls::stream<dato_t> &", interfaz: axis, sentido: entrada, signo: true}
+nucleo.anchos: {sal_k: "$clog2(N)"}
+```
+
+```cpp
+#include "fir.h"
+#include "fir_coef.h"
+
+void fir_hls_hls(hls::stream<dato_t> &x, hls::stream<dato_t> &y) {
+#pragma HLS INTERFACE mode=axis port=x
+#pragma HLS INTERFACE mode=axis port=y
+#pragma HLS INTERFACE mode=ap_ctrl_hs port=return bundle=s_axilite
+
+    static dato_t redondea(acc_t acc) {
+        acc_t r = (acc + (1 << 14)) >> 15;
+        if (r > 32767) return 32767;
+        if (r < -32768) return -32768;
+        return r;
+    }
+
+    static dato_t linea[N];
+#pragma HLS ARRAY_PARTITION variable=linea complete
+
+    dato_t m = x.read();
+    acc_t acc = 0;
+
+desplaza:
+    for (int k = N - 1; k > 0; k--)
+        linea[k] = linea[k - 1];
+    linea[0] = m;
+suma:
+    for (int k = 0; k < N; k++)
+        acc += linea[k] * COEF[k];
+    y.write(redondea(acc));
+}
+```

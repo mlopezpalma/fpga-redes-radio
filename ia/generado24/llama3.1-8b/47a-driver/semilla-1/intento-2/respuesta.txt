@@ -1,0 +1,29 @@
+El error se debe a que `1 << 32` es mayor que la cantidad máxima de bits que puede representar una variable de tipo `int`, lo que provoca una sobrecarga en el operador de desplazamiento.
+
+Para solucionarlo, podemos utilizar la constante `UINT32_C(1) << 32` para evitar esta sobrecarga. Además, debemos verificar que `fs_hz` no sea cero antes de realizar la división.
+
+Aquí te muestro el código corregido:
+
+```c
+#include "costas.h"
+
+int costas_arranca(uintptr_t base, int qpsk, uint32_t fcw0) {
+    if (costas_comprueba(base) == -1) return -1;
+    
+    costas_pon_ctrl_en(base, 0);
+    costas_pon_ctrl_qpsk(base, COSTAS_PON(COSTAS_CTRL_QPSK, qpsk));
+    costas_pon_fcw0_valor(base, fcw0);
+    costas_pon_ctrl_en(base, 1);
+    
+    return 0;
+}
+
+double costas_desvio_hz(uintptr_t base, double fs_hz) {
+    if (fs_hz == 0.0) return 0.0; // evitar división por cero
+    
+    int32_t frec = costas_frec_valor(base);
+    return ((double)frec * fs_hz) / UINT32_C(1 << 32);
+}
+```
+
+Este código debería pasar el juez sin errores.

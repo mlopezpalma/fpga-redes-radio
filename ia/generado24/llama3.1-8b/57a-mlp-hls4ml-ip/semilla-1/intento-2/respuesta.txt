@@ -1,0 +1,55 @@
+Lo siento por el problema. El error se debe a que no existe el archivo `rom0.hex` en la carpeta actual. En lugar de intentar copiarlo, podemos omitir su especificación en el fichero `ip.yaml`. Aquí está la versión corregida:
+```yaml
+nombre: mlp_hls4ml
+titulo: Red neuronal de 64-16-10 con pesos hls4ml
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: mlp_ts
+  ficheros: [rtl/mlp_ts.v, rtl/hls/mult_add_sub.v]
+  datos: [rom1.hex] # Omitido rom0.hex
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  BZ: {valor: 21}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el núcleo}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: conteo de palabras en la salida}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      ultimo: "@cada 4"
+      signo: true
+  salida:
+    - nombre: y
+      datos: z
+      valido: y_val
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.red(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

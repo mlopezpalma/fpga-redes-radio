@@ -1,0 +1,32 @@
+{
+ "intento": 4,
+ "segundos_generacion": 23.0,
+ "tokens": 1259,
+ "tokens_prompt": 3808,
+ "lineas": 50,
+ "objetivo": "aleatorizador8",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_aleatorizador8/icarus": {
+   "pasan": 0,
+   "fallan": 1,
+   "segundos": 0.2
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 1,
+  "senales": [
+   "y"
+  ],
+  "lsb1": 0.0,
+  "prueba": "test_aleatorizador8"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_aleatorizador8.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_aleatorizador8.py\", line 36, in aleatoria\n                                                            assert M.a_bits(sal)[:127] == M.A.secuencia_80211()\n                                                        AssertionError: assert [0, 0, 0, 0, 0, 0, ...] == [0, 0, 0, 0, 1, 1, ...]\n                                                         +  where [0, 0, 0, 0, 1, 1, ...] = <function secuencia_80211 at 0x7a75126255a0>()\n                                                        ** test_aleatorizador8.aleatoria   FAIL         171.00           0.00     105274.56  **\n                                                        ***************************************************************************************",
+ "segundos_banco": 0.5,
+ "tipo_fallo": "otro"
+}

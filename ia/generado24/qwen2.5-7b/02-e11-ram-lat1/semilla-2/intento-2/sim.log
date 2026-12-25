@@ -1,0 +1,44 @@
+                   Leer y escribir la misma dirección en el mismo ciclo da el dato anterior.
+    50.00ns WARNING  cocotb.regression                  test_ram.lee_mientras_escribe failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/02-e11-ram-lat1/semilla-2/intento-2/hdl/02-e11-ram-lat1/tb/test_ram.py", line 65, in lee_mientras_escribe
+                                                            await ejecuta(dut, ent)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/02-e11-ram-lat1/semilla-2/intento-2/hdl/02-e11-ram-lat1/tb/test_ram.py", line 40, in ejecuta
+                                                            errores += int(dut.rval.value) != val
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic.py", line 255, in __int__
+                                                            raise ValueError(f"Cannot convert {self!r} to int")
+                                                        ValueError: Cannot convert Logic('X') to int
+    50.00ns INFO     cocotb.regression                  running test_ram.aleatoria (3/4)
+                                                            6000 ciclos al azar (semilla 2) sobre 64 direcciones, para que haya muchas coincidencias.
+    80.00ns WARNING  cocotb.regression                  test_ram.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/02-e11-ram-lat1/semilla-2/intento-2/hdl/02-e11-ram-lat1/tb/test_ram.py", line 74, in aleatoria
+                                                            hecho = await ejecuta(dut, base)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/02-e11-ram-lat1/semilla-2/intento-2/hdl/02-e11-ram-lat1/tb/test_ram.py", line 40, in ejecuta
+                                                            errores += int(dut.rval.value) != val
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic.py", line 255, in __int__
+                                                            raise ValueError(f"Cannot convert {self!r} to int")
+                                                        ValueError: Cannot convert Logic('X') to int
+    80.00ns INFO     cocotb.regression                  running test_ram.arranque (4/4)
+                                                            Traza del diagrama de tiempos: tres escrituras y su lectura.
+   110.00ns WARNING  cocotb.regression                  test_ram.arranque failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/02-e11-ram-lat1/semilla-2/intento-2/hdl/02-e11-ram-lat1/tb/test_ram.py", line 89, in arranque
+                                                            await ejecuta(dut, ent)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/02-e11-ram-lat1/semilla-2/intento-2/hdl/02-e11-ram-lat1/tb/test_ram.py", line 40, in ejecuta
+                                                            errores += int(dut.rval.value) != val
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic.py", line 255, in __int__
+                                                            raise ValueError(f"Cannot convert {self!r} to int")
+                                                        ValueError: Cannot convert Logic('X') to int
+   110.00ns INFO     cocotb.regression                  ***************************************************************************************
+                                                        ** TEST                           STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***************************************************************************************
+                                                        ** test_ram.llena_y_lee            FAIL          20.00           0.00      10494.14  **
+                                                        ** test_ram.lee_mientras_escribe   FAIL          30.00           0.00     108055.93  **
+                                                        ** test_ram.aleatoria              FAIL          30.00           0.00      88691.27  **
+                                                        ** test_ram.arranque               FAIL          30.00           0.00      60207.23  **
+                                                        ***************************************************************************************
+                                                        ** TESTS=4 PASS=0 FAIL=4 SKIP=0                 110.00           0.00      25029.65  **
+                                                        ***************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/qwen2.5-7b/02-e11-ram-lat1/s2-k2/02-e11-ram-lat1/icarus-test_ram/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_ram/icarus": {"pasan": 0, "fallan": 4, "segundos": 0.2}}}

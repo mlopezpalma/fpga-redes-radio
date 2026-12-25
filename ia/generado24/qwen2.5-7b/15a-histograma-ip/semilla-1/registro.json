@@ -1,0 +1,79 @@
+{
+ "id": "15a-histograma-ip",
+ "capitulo": 15,
+ "tipo": "ip",
+ "juez": "ip-yaml",
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "yaml",
+ "adjuntos": [
+  "herramientas/ip.py (cabecera: el formato de ip.yaml)",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 11.3,
+   "tokens": 489,
+   "tokens_prompt": 4604,
+   "espera_cerrojo": 0.0,
+   "lineas": 42,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "15a-histograma: ERROR yosys no lee el núcleo: Warning: Selection \"histograma_ts\" did not match any module.\nERROR: Module `histograma_ts' not found!",
+   "segundos_juez": 0.3
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 9.4,
+   "tokens": 498,
+   "tokens_prompt": 5176,
+   "espera_cerrojo": 0.0,
+   "lineas": 42,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "15a-histograma: ERROR yosys no lee el núcleo: Warning: Selection \"histograma_ts\" did not match any module.\nERROR: Module `histograma_ts' not found!",
+   "segundos_juez": 0.3
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 9.5,
+   "tokens": 497,
+   "tokens_prompt": 5757,
+   "espera_cerrojo": 0.0,
+   "lineas": 42,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml ilegible",
+   "errores": "  File \"parser.py\", line 549, in parse_flow_mapping_key\n    raise ParserError(\"while parsing a flow mapping\", self.marks[-1],\nyaml.parser.ParserError: while parsing a flow mapping\n  in \"<unicode string>\", line 29, column 5:\n      - {nombre: dir, puerto: dir[9:0],  ... \n        ^\nexpected ',' or '}', but got '['\n  in \"<unicode string>\", line 29, column 30:\n      - {nombre: dir, puerto: dir[9:0], descripcion: dirección de ... \n                                 ^",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 9.9,
+   "tokens": 503,
+   "tokens_prompt": 6420,
+   "espera_cerrojo": 0.0,
+   "lineas": 54,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "15a-histograma: ERROR yosys no lee el núcleo: Warning: Selection \"histograma_ts\" did not match any module.\nERROR: Module `histograma_ts' not found!",
+   "segundos_juez": 0.3
+  }
+ ],
+ "fin": true
+}

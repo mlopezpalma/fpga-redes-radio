@@ -1,0 +1,44 @@
+Tienes razón, es que la salida del flujo de entrada debe ser `~boton` (la negación de `boton`) para indicar que el flujo está lleno cuando el botón no está pulsado.
+
+Aquí te dejo la configuración corregida:
+
+```yaml
+nombre: barrido                        # prefijo de módulos y ficheros (barrido_axi, barrido_avalon, barrido_wb); minúsculas
+titulo: Barrido de LED                  # lo que ve el usuario en el catálogo
+version: "1.0"                          # mayor.menor: va en el registro ID y en la VLNV libro-fpga:libro:<n>_axi:<version>
+modelo: modelo.py                      # opcional: el modelo de referencia (por defecto, modelo.py de la carpeta)
+nucleo:
+  modulo: barrido                       # módulo o entidad del núcleo
+  ficheros: [rtl/barrido.v]             # desde la carpeta del diseño; .vhd/.vhdl → VHDL-2008
+  datos: []                             # opcional: ficheros que lee el núcleo ($readmemh, textio)
+  reloj: clk                            # o {puerto: wclk, mhz: 150} (relojes); síncrono. Por defecto activo alto
+  reset: rst                           # o {puerto: wrst_n, activo: bajo}; síncrono.
+  habilita: CTRL.EN                    # opcional: el núcleo está en reset mientras ese campo valga 0
+parametros:
+  DIV:     {valor: 4, expone: true}   # expone: parámetro de la IP (solo si no cambia anchos de puertos)
+  M:       {valor: 3}
+registros:
+  - nombre: CTRL
+    desp: 0x04                         # opcional: si falta, el siguiente libre
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita}
+      - {nombre: PAUSA, bits: "8", acceso: ro, puerto: pausa, descripcion: pausa}
+      - {nombre: ESTADO, bits: $clog2(6), acceso: ro, puerto: led, descripcion: estado de los LEDs}
+flujos:
+  entrada:
+    - nombre: x
+      datos: boton                     # puerto del núcleo (tdata; se rellena a múltiplo de 8 bits)
+      valido: ~boton                    # entrada del núcleo; vale tvalid & tready
+      listo: "~boton"                  # salida del núcleo que es tready («~» la niega); sin listo, el núcleo no frena
+  salida:
+    - nombre: y
+      datos: led                       # puerto del núcleo (tdata; se rellena a múltiplo de 8 bits)
+      valido: y_val                    # salida del núcleo
+      listo: "~llena"                  # entrada del núcleo que recibe tready; sin listo, la IP pone un FIFO de «fifo» palabras
+conduits:
+  - {nombre: led, puerto: led, descripcion: ..., reposo: 0}
+prueba:
+  parametros: {DIV: 4, M: 3}           # sustituyen a los de la IP en el banco (simulación más corta)
+  bucle: {rxd: txd}                    # conduits unidos en el banco (entrada: salida)
+```

@@ -1,0 +1,14 @@
+{
+ "intento": 1,
+ "segundos_generacion": 7.9,
+ "tokens": 440,
+ "tokens_prompt": 941,
+ "espera_cerrojo": 0.0,
+ "lineas": 28,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": "                    UART_ESTADO_OFS\nIn file included from uart_driver.c:1:\nuart_driver.c:15:28: error: ‘ESTADO_DESB_MSK_MSK’ undeclared (first use in this function)\n   15 |     if (UART_CAMPO(estado, ESTADO_DESB_MSK)) {\n      |                            ^~~~~~~~~~~~~~~\nsw/uart.h:38:34: note: in definition of macro ‘UART_CAMPO’\n   38 | #define UART_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                  ^\nuart_driver.c:15:28: note: each undeclared identifier is reported only once for each function it appears in\n   15 |     if (UART_CAMPO(estado, ESTADO_DESB_MSK)) {\n      |                            ^~~~~~~~~~~~~~~\nsw/uart.h:38:34: note: in definition of macro ‘UART_CAMPO’\n   38 | #define UART_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                  ^\nuart_driver.c:15:28: error: ‘ESTADO_DESB_MSK_POS’ undeclared (first use in this function)\n   15 |     if (UART_CAMPO(estado, ESTADO_DESB_MSK)) {\n      |                            ^~~~~~~~~~~~~~~\nsw/uart.h:38:46: note: in definition of macro ‘UART_CAMPO’\n   38 | #define UART_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                              ^\nuart_driver.c:18:28: error: ‘ESTADO_ERR_MSK_MSK’ undeclared (first use in this function)\n   18 |     if (UART_CAMPO(estado, ESTADO_ERR_MSK)) {\n      |                            ^~~~~~~~~~~~~~\nsw/uart.h:38:34: note: in definition of macro ‘UART_CAMPO’\n   38 | #define UART_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                  ^\nuart_driver.c:18:28: error: ‘ESTADO_ERR_MSK_POS’ undeclared (first use in this function)\n   18 |     if (UART_CAMPO(estado, ESTADO_ERR_MSK)) {\n      |                            ^~~~~~~~~~~~~~\nsw/uart.h:38:46: note: in definition of macro ‘UART_CAMPO’\n   38 | #define UART_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                              ^\nuart_driver.c:21:5: error: implicit declaration of function ‘UART_BORRA_ESTADO’ [-Werror=implicit-function-declaration]\n   21 |     UART_BORRA_ESTADO(base); // Borrar el estado actual\n      |     ^~~~~~~~~~~~~~~~~\nuart_driver.c: In function ‘uart_pendientes’:\nuart_driver.c:26:12: error: implicit declaration of function ‘UART_OCUP_RX_VALOR’; did you mean ‘UART_OCUP_RX_VALOR_POS’? [-Werror=implicit-function-declaration]\n   26 |     return UART_OCUP_RX_VALOR(base);\n      |            ^~~~~~~~~~~~~~~~~~\n      |            UART_OCUP_RX_VALOR_POS\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

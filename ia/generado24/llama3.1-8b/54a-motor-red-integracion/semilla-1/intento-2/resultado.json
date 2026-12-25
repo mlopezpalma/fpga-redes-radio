@@ -1,0 +1,14 @@
+{
+ "intento": 2,
+ "segundos_generacion": 16.0,
+ "tokens": 854,
+ "tokens_prompt": 5005,
+ "espera_cerrojo": 0.0,
+ "lineas": 76,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "sin la cabecera",
+ "errores": "motor.c: In function ‘motor_carga’:\nmotor.c:62:9: error: implicit declaration of function ‘motor_pon_ctrl_we’; did you mean ‘motor_pon_ctrl_irq_en’? [-Werror=implicit-function-declaration]\n   62 |         motor_pon_ctrl_we(base);\n      |         ^~~~~~~~~~~~~~~~~\n      |         motor_pon_ctrl_irq_en\nmotor.c: In function ‘motor_espera’:\nmotor.c:71:25: error: implicit declaration of function ‘MOTOR_ESTADO_RES’; did you mean ‘MOTOR_ESTADO_OFS’? [-Werror=implicit-function-declaration]\n   71 |         if (MOTOR_CAMPO(MOTOR_ESTADO_RES(base), MOTOR_ESTADO_DESB_POS)) break;\n      |                         ^~~~~~~~~~~~~~~~\nmotor.c:38:30: note: in definition of macro ‘MOTOR_CAMPO’\n   38 | #define MOTOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                              ^\nmotor.c:71:49: error: ‘MOTOR_ESTADO_DESB_POS_MSK’ undeclared (first use in this function); did you mean ‘MOTOR_ESTADO_DESB_POS’?\n   71 |         if (MOTOR_CAMPO(MOTOR_ESTADO_RES(base), MOTOR_ESTADO_DESB_POS)) break;\n      |                                                 ^~~~~~~~~~~~~~~~~~~~~\nmotor.c:38:35: note: in definition of macro ‘MOTOR_CAMPO’\n   38 | #define MOTOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                   ^\nmotor.c:71:49: note: each undeclared identifier is reported only once for each function it appears in\n   71 |         if (MOTOR_CAMPO(MOTOR_ESTADO_RES(base), MOTOR_ESTADO_DESB_POS)) break;\n      |                                                 ^~~~~~~~~~~~~~~~~~~~~\nmotor.c:38:35: note: in definition of macro ‘MOTOR_CAMPO’\n   38 | #define MOTOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                   ^\nmotor.c:71:49: error: ‘MOTOR_ESTADO_DESB_POS_POS’ undeclared (first use in this function); did you mean ‘MOTOR_ESTADO_DESB_POS’?\n   71 |         if (MOTOR_CAMPO(MOTOR_ESTADO_RES(base), MOTOR_ESTADO_DESB_POS)) break;\n      |                                                 ^~~~~~~~~~~~~~~~~~~~~\nmotor.c:38:47: note: in definition of macro ‘MOTOR_CAMPO’\n   38 | #define MOTOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                               ^\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

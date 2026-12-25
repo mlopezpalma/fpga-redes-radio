@@ -1,0 +1,50 @@
+```yaml
+nombre: adsb_rx
+titulo: Receptor ADS-B
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: adsb_rx
+  ficheros: [rtl/adsb_rx.v]
+  datos: []
+  reloj: clk
+  reset: rst
+parametros:
+  W: {valor: 12, descripcion: bits con signo de I y Q}
+  K: {valor: 4, descripcion: razón mínima entre la media de los pulsos y el silencio}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Activación del receptor}
+  - nombre: ESTADO
+    acceso: ro
+    puerto: estado, descripcion: Estado del receptor
+registros:
+  - nombre: UMBRAL
+    acceso: rw
+    ligadura: umbral, reset: 120, descripcion: Umbral de detección
+flujos:
+  entrada:
+    - nombre: x
+      datos: {i_in: "q", q_in: "w"}
+      valido: val_in
+      listo: "~llena"
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: msg_out, puerto: msg_out, descripcion: Mensajes recibidos, reposo: 0x00000000}
+prueba:
+  parametros: {W: 12, K: 4}
+  bucle: {}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {i_in: "[32767] + [0]*45", q_in: "[-32768] + [-32768]*45", val_in: "[1]*45"}
+      salidas: {msg_out: "modelo.adsb_rx(i_in, q_in, val_in)"}
+  conduit:
+    - {nombre: msg_out, programa: {}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {msg_out: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

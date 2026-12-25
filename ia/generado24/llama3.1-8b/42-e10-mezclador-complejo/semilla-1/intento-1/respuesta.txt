@@ -1,0 +1,103 @@
+El módulo mezclador-complejo en Verilog-2005 es el siguiente:
+```verilog
+// Mezclador complejo con NCO de 43a
+module mezclador_complejo #(parameter W=12) (
+    input wire clk,
+    input wire rst,
+    input wire [31:0] fcw,
+    input wire signed [(W-1):0] xi, xq,
+    output reg signed [(W+1):0] yi, yq
+);
+
+// NCO de 43a
+module nco #(parameter W=12) (
+    input wire clk,
+    input wire rst,
+    input wire [31:0] fcw,
+    output wire signed [(W-1):0] xi, xq
+);
+    // Código del módulo nco de 43a
+endmodule
+
+// Redondeo y latencia
+module redondeo_y_latencia #(parameter W=12) (
+    input wire clk,
+    input wire rst,
+    input wire signed [(W-1):0] xi, xq,
+    output reg signed [(W+1):0] yi, yq
+);
+    always @(posedge clk)
+        if (rst)
+            yi <= 0;
+        else
+            yi <= {xi[W], xi};
+    always @(posedge clk)
+        if (rst)
+            yq <= 0;
+        else
+            yq <= {xq[W], xq};
+endmodule
+
+// Mezclador complejo
+module mezclador_complejo #(parameter W=12) (
+    input wire clk,
+    input wire rst,
+    input wire [31:0] fcw,
+    input wire signed [(W-1):0] xi, xq,
+    output reg signed [(W+1):0] yi, yq
+);
+    // Instanciar módulos
+    nco #(W) nco_inst (
+        .clk(clk),
+        .rst(rst),
+        .fcw(fcw),
+        .xi(xi),
+        .xq(xq)
+    );
+    redondeo_y_latencia #(W) redondeo_inst (
+        .clk(clk),
+        .rst(rst),
+        .xi(nco_inst.xi),
+        .xq(nco_inst.xq),
+        .yi(yi),
+        .yq(yq)
+    );
+
+    // Calcula (xi + j·xq)·e^(−jθ): yi = xi·cos θ + xq·sen θ, yq = xq·cos θ − xi·sen θ
+    always @(posedge clk)
+        if (rst)
+            yi <= 0;
+        else
+            yi <= {xi[W], xi} * nco_inst.cos - {xq[W], xq} * nco_inst.sen;
+    always @(posedge clk)
+        if (rst)
+            yq <= 0;
+        else
+            yq <= {xq[W], xq} * nco_inst.cos + {xi[W], xi} * nco_inst.sen;
+
+endmodule
+```
+Y el modelo.py es el siguiente:
+```python
+"""Modelo del ejercicio 37.10: mezclador complejo con el NCO de 43a (bit a bit igual que rtl/)."""
+import importlib.util
+import sys
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+_r = Path(__file__).resolve().parents[2] / "hdl" / "43a-nco" / "modelo.py"
+_spec = importlib.util.spec_from_file_location("modelo_43a_nco", _r)
+NCO = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(NCO)
+
+W, R, LATENCIA = 12, 15, 6
+
+
+def mezcla(xi, xq, fcw):
+    s, c = NCO.nco(fcw, len(xi))
+    m = 1 << (R - 1)
+    yi = [(a * int(ck) + b * int(sk) + m) >> R for a, b, ck, sk in zip(xi, xq, c, s)]
+    yq = [(b * int(ck) - a * int(sk) + m) >> R for a, b, ck, sk in zip(xi, xq, c, s)]
+    return yi, yq
+```
+El modelo.py es el mismo que el proporcionado en la pregunta.

@@ -1,0 +1,55 @@
+A continuación, te presento el módulo `vad` en Verilog-2005:
+```verilog
+module vad(
+  input clk,
+  input rst,
+  input val,
+  input [3:0] b[15:0],
+  input [7:0] l[15:0],
+  output reg val_sal,
+  output reg voz,
+  output [11:0] s
+);
+
+parameter UMBRAL = 550;
+parameter H = 4;
+
+reg [3:0] cnt;
+
+always @(posedge clk) begin
+  if (rst) begin
+    val_sal <= 1'b0;
+    voz <= 1'b0;
+    cnt <= 4'h0;
+  end else begin
+    s <= {l[15], l[14], l[13], l[12],
+          l[11], l[10], l[9], l[8],
+          l[7], l[6], l[5], l[4],
+          l[3], l[2], l[1], l[0]};
+    if (val) begin
+      voz <= 1'b1;
+      cnt <= H;
+    end else begin
+      s <= {s[11:8], s[7:4], s[3:0]};
+      voz <= voz & (cnt != 1);
+      cnt <= cnt - 1;
+    end
+    if (cnt == 1) val_sal <= voz;
+  end
+end
+
+always @(posedge clk) begin
+  if (rst) voz <= 1'b0;
+end
+
+assign voz = voz | (s > UMBRAL);
+
+endmodule
+```
+Este módulo `vad` tiene las entradas y salidas descritas en el problema. El parámetro `UMBRAL` se define como 550 y el parámetro `H` se define como 4.
+
+La primera siempre bloque calcula la suma de las energías de cada trama (`s`) y actualiza el valor de `voz` y `cnt` según sea necesario. La segunda siempre bloque es un reset síncrono que reinicia `voz` a cero cuando se activa el reset.
+
+La asignación final calcula el valor de `voz` en función del valor de `s` y `UMBRAL`.
+
+Espero que esto te ayude. ¡Si tienes alguna pregunta o necesitas más ayuda, no dudes en preguntar!

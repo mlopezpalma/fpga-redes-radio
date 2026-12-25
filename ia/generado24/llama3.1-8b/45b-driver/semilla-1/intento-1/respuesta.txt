@@ -1,0 +1,23 @@
+A continuación te muestro el archivo `fm_vigila.c` que cumple con los requisitos establecidos:
+```c
+#include "hdl/45b-fm/ip/sw/fm_discriminador.h"
+
+int fm_inicia(uintptr_t base) {
+    if (fm_discriminador_comprueba(base) == -1) {
+        return -1;
+    }
+    FM_DISCRIMINADOR_REG(base, FM_DISCRIMINADOR_ESTADO_OFS) &= ~FM_DISCRIMINADOR_PON(FM_DISCRIMINADOR_ESTADO_DESB_POS, 0);
+    return 0;
+}
+
+int fm_perdidas(uintptr_t base) {
+    if (FM_DISCRIMINATOR_REG(base, FM_DISCRIMINADOR_ESTADO_OFS) & FM_DISCRIMINATOR_PON(FM_DISCRIMINATOR_ESTADO_DESB_POS, 1)) {
+        FM_DISCRIMINATOR_Borra_estado_desb(base);
+        return 1;
+    }
+    return 0;
+}
+```
+Este archivo incluye la cabecera `fm_discriminador.h` y define las funciones `fm_inicia` y `fm_perdidas` según lo especificado en el enunciado del problema. Las macros definidas en `fm_discriminador.h` se utilizan para acceder a los registros del periférico FM discriminador.
+
+Es importante tener en cuenta que, como indica la cabecera del archivo `fm_vigila.c`, se asume que las funciones y macros de `fm_discriminador.h` están definidas correctamente.

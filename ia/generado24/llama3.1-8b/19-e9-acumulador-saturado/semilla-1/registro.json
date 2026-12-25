@@ -1,0 +1,83 @@
+{
+ "id": "19-e9-acumulador-saturado",
+ "capitulo": 19,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_sat.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 113.9,
+   "tokens": 6144,
+   "tokens_prompt": 1806,
+   "lineas": 910,
+   "objetivo": "acelerador_sat",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:1: warning: macro verilog undefined (and assumed null) at this point.\ngenerado.v:1: syntax error\nI give up.\n",
+   "segundos_banco": 0.1,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 128.2,
+   "tokens": 6144,
+   "tokens_prompt": 8031,
+   "lineas": 913,
+   "objetivo": "acelerador_sat",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:1: warning: macro verilog undefined (and assumed null) at this point.\ngenerado.v:1: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 32.2,
+   "tokens": 1434,
+   "tokens_prompt": 14256,
+   "lineas": 206,
+   "objetivo": "acelerador_sat",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:206: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 36.8,
+   "tokens": 1604,
+   "tokens_prompt": 15749,
+   "lineas": 222,
+   "objetivo": "acelerador_sat",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:37: syntax error\ngenerado.v:38: internal error: How can there be an unpacked range here?\n\ngenerado.v:38: error: Syntax error in task/function port declaration.\ngenerado.v:38: internal error: How can there be an unpacked range here?\n\ngenerado.v:38: error: Port ``sel'' has already been declared a port.\ngenerado.v:38: error: Array ``sel'' has already been declared.\ngenerado.v:38: internal error: How can there be an unpacked range here?\n\ngenerado.v:38: error: Port ``sel'' has already been declared a port.\ngenerado.v:38: error: Array ``sel'' has already been declared.\ngenerado.v:38: syntax error\ngenerado.v:37: error: Syntax error defining function.\ngenerado.v:42: syntax error\ngenerado.v:70: internal error: How can there be an unpacked range here?\n\ngenerado.v:70: error: Syntax error in task/function port declaration.\ngenerado.v:71: syntax error\ngenerado.v:73: Syntax in assignment statement l-value.\ngenerado.v:77: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

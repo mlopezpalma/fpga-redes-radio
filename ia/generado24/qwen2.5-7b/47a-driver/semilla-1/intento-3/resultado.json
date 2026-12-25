@@ -1,0 +1,14 @@
+{
+ "intento": 3,
+ "segundos_generacion": 8.1,
+ "tokens": 439,
+ "tokens_prompt": 2702,
+ "espera_cerrojo": 0.0,
+ "lineas": 38,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": "In file included from costas_mide.c:2:\ncostas_mide.c: In function ‘costas_arranca’:\ncostas_mide.c:8:29: error: ‘COSTAS_CTRL_EN_MSK_MSK’ undeclared (first use in this function); did you mean ‘COSTAS_CTRL_QPSK_MSK’?\n    8 |     if (!COSTAS_CAMPO(ctrl, COSTAS_CTRL_EN_MSK)) {\n      |                             ^~~~~~~~~~~~~~~~~~\ncostas.h:30:36: note: in definition of macro ‘COSTAS_CAMPO’\n   30 | #define COSTAS_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                    ^\ncostas_mide.c:8:29: note: each undeclared identifier is reported only once for each function it appears in\n    8 |     if (!COSTAS_CAMPO(ctrl, COSTAS_CTRL_EN_MSK)) {\n      |                             ^~~~~~~~~~~~~~~~~~\ncostas.h:30:36: note: in definition of macro ‘COSTAS_CAMPO’\n   30 | #define COSTAS_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                    ^\ncostas_mide.c:8:29: error: ‘COSTAS_CTRL_EN_MSK_POS’ undeclared (first use in this function); did you mean ‘COSTAS_CTRL_QPSK_POS’?\n    8 |     if (!COSTAS_CAMPO(ctrl, COSTAS_CTRL_EN_MSK)) {\n      |                             ^~~~~~~~~~~~~~~~~~\ncostas.h:30:48: note: in definition of macro ‘COSTAS_CAMPO’\n   30 | #define COSTAS_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                                ^\ncostas_mide.c:14:40: error: ‘COSTAS_CTRL_QPSK_MSK_MSK’ undeclared (first use in this function); did you mean ‘COSTAS_CTRL_QPSK_MSK’?\n   14 |         if (!(COSTAS_CAMPO(qpsk_field, COSTAS_CTRL_QPSK_MSK))) {\n      |                                        ^~~~~~~~~~~~~~~~~~~~\ncostas.h:30:36: note: in definition of macro ‘COSTAS_CAMPO’\n   30 | #define COSTAS_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                    ^\ncostas_mide.c:14:40: error: ‘COSTAS_CTRL_QPSK_MSK_POS’ undeclared (first use in this function); did you mean ‘COSTAS_CTRL_QPSK_POS’?\n   14 |         if (!(COSTAS_CAMPO(qpsk_field, COSTAS_CTRL_QPSK_MSK))) {\n      |                                        ^~~~~~~~~~~~~~~~~~~~\ncostas.h:30:48: note: in definition of macro ‘COSTAS_CAMPO’\n   30 | #define COSTAS_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                                ^\n",
+ "segundos_juez": 0.0
+}

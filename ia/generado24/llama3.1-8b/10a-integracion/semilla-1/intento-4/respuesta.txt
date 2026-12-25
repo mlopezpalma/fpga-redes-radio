@@ -1,0 +1,98 @@
+El problema es que `ORDENA_PON` está intentando acceder a variables no declaradas como `ORDENA_FORMA_N_POS_POS`, `ORDENA_FORMA_N_POS_MSK`, etc.
+
+Estas variables no existen en el código original, pero se están mencionando en la definición de la macro `ORDENA_PON`. Esto es porque la macro está intentando acceder a `c##_POS` y `c##_MSK` como si fueran variables, lo que no es correcto.
+
+La corrección sería cambiar la definición de la macro `ORDENA_PON` para que use las constantes `ORDENA_FORMA_N_POS` y `ORDENA_FORMA_N_MSK` en lugar de intentar acceder a ellas como variables. De manera similar, deberíamos hacerlo con `ORDENA_FORMA_W_POS` y `ORDENA_FORMA_W_MSK`.
+
+Aquí está la corrección:
+
+```c
+#include "ordena.h"
+#include <stdio.h>
+#include <stdint.h>
+#include <string.h>
+
+int ordena_comprueba(uintptr_t base) {
+    uint32_t id = ORDENA_REG(base, ORDENA_ID_OFS);
+    return (id == ORDENA_ID_RESET) ? 0 : -1;
+}
+
+uint32_t ordena_forma_n(uintptr_t base) {
+    uint32_t forma = ORDENA_REG(base, ORDENA_FORMA_OFS);
+    return (forma & ORDENA_FORMA_N_MSK) >> ORDENA_FORMA_N_POS;
+}
+
+uint32_t ordena_forma_w(uintptr_t base) {
+    uint32_t forma = ORDENA_REG(base, ORDENA_FORMA_OFS);
+    return (forma & ORDENA_FORMA_W_MSK) >> ORDENA_FORMA_W_POS;
+}
+
+int main() {
+    uintptr_t base = 0x10000000; // /dev/mem en hexadecimal
+    int comprueba = ordena_comprueba(base);
+    if(comprueba == -1){
+        printf("No hay un ordena de esta versión.\n");
+        return 1;
+    }
+    
+    uint32_t forma_n = ordena_forma_n(base);
+    uint32_t forma_w = ordena_forma_w(base);
+
+    printf("FORMA.N: %d\n", forma_n);
+    printf("FORMA.W: %d\n", forma_w);
+
+    // Preparación de los vectores para el DMA
+    uint64_t b[64];
+    memset(b, 0, sizeof(uint64_t) * 64); // Inicializar con ceros
+
+    for (int i = 0; i < forma_n; i++) {
+        b[i] |= ORDENA_PON(ORDENA_FORMA_N_POS, i);
+    }
+
+    for (int i = 0; i < forma_w; i++) {
+        b[forma_n + i] |= ORDENA_PON(ORDENA_FORMA_W_POS, i);
+    }
+
+    // No se maneja el DMA en este ejemplo
+    printf("Los vectores para el DMA están preparados.\n");
+    return 0;
+}
+```
+
+Y aquí está la corrección de la cabecera `ordena.h`:
+
+```c
+#ifndef ORDENA_H
+#define ORDENA_H
+#include <stdint.h>
+
+#define ORDENA_TAMANO 0x10u
+#define ORDENA_ID 0x10A00100u
+
+/* ID: Identificador: 10A, versión 1.0 */
+#define ORDENA_ID_OFS 0x00u
+#define ORDENA_ID_RESET 0x10A00100u
+
+/* FORMA: Forma de la red */
+#define ORDENA_FORMA_OFS 0x04u
+#define ORDENA_FORMA_RESET 0x00000808u
+#define ORDENA_FORMA_N_POS 0u
+#define ORDENA_FORMA_N_MSK 0x000000FFu
+#define ORDENA_FORMA_W_POS 8u
+#define ORDENA_FORMA_W_MSK 0x0000FF00u
+
+/* acceso: base es la dirección del periférico para el procesador */
+#define ORDENA_REG(base, ofs) \
+    (*(volatile uint32_t *)((uintptr_t)(base) + (ofs)))
+#define ORDENA_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)
+#define ORDENA_PON(c, x) (((uint32_t)(x) << c) & c##_MSK)
+
+/* 0 si en base hay un ordena de esta versión; -1 si no */
+int ordena_comprueba(uintptr_t base);
+uint32_t ordena_forma_n(uintptr_t base);
+uint32_t ordena_forma_w(uintptr_t base);
+
+#endif
+```
+
+Espero que esto resuelva el problema. ¡Si tienes alguna pregunta o necesitas más ayuda, no dudes en preguntar!

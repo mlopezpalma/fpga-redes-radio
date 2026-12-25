@@ -1,0 +1,94 @@
+{
+ "id": "48-e9-quita-cp",
+ "capitulo": 48,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 12.9,
+   "tokens": 769,
+   "tokens_prompt": 652,
+   "lineas": 65,
+   "objetivo": "quita_cp",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:24: sorry: break statements not supported.\ngenerado.v:59: sorry: break statements not supported.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 13.9,
+   "tokens": 822,
+   "tokens_prompt": 1495,
+   "lineas": 60,
+   "objetivo": "quita_cp",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:54: sorry: break statements not supported.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 15.0,
+   "tokens": 862,
+   "tokens_prompt": 2377,
+   "lineas": 61,
+   "objetivo": "quita_cp",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:11: error: sal_k is not a valid l-value in quita_cp.\ngenerado.v:1:      : sal_k is declared here as wire.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.1,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 16.9,
+   "tokens": 945,
+   "tokens_prompt": 3331,
+   "lineas": 65,
+   "objetivo": "quita_cp",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_quita_cp/icarus": {
+     "pasan": 0,
+     "fallan": 1,
+     "segundos": 0.3
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_quita_cp.desde_48a failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_quita_cp.py\", line 46, in desde_48a\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: quita_cp contains no child object named ent_val\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_quita_cp.desde_48a        FAIL           0.00           0.00          0.00  **\n                                                        **************************************************************************************",
+   "segundos_banco": 1.6,
+   "tipo_fallo": "no sintetizable",
+   "segundos_juez": 1.6
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

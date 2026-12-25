@@ -1,0 +1,32 @@
+{
+ "intento": 4,
+ "segundos_generacion": 42.9,
+ "tokens": 363,
+ "tokens_prompt": 2554,
+ "lineas": 29,
+ "objetivo": "respira_cuadratica",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_respira_cuadratica/icarus": {
+   "pasan": 0,
+   "fallan": 2,
+   "segundos": 0.8
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 515,
+  "senales": [
+   "led_respira"
+  ],
+  "lsb1": 1.0,
+  "prueba": "test_respira_cuadratica"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_respira_cuadratica.dos_vueltas failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_respira_cuadratica.py\", line 32, in dos_vueltas\n                                                            assert await compara(dut, 2 << 12) == 0\n                                                        AssertionError: assert 2368 == 0\nINFO     cocotb.regression                  running test_respira_cuadratica.aleatoria (2/2)\nWARNING  cocotb.regression                  test_respira_cuadratica.aleatoria failed\n                                                          File \"test_respira_cuadratica.py\", line 42, in aleatoria\n                                                            assert await compara(dut, rng.randrange(1, 6000)) == 0\n                                                        AssertionError: assert 1222 == 0\nINFO     cocotb.regression                  *********************************************************************************************\n                                                        ** test_respira_cuadratica.dos_vueltas   FAIL       81950.00           0.34     239391.61  **\n                                                        ** test_respira_cuadratica.aleatoria     FAIL       50290.00           0.20     257078.70  **\n                                                        *********************************************************************************************",
+ "segundos_banco": 1.3,
+ "tipo_fallo": "otro"
+}

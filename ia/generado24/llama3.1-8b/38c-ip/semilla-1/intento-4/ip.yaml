@@ -1,0 +1,67 @@
+nombre: pwm_centrado
+titulo: PWM centrado con tiempo muerto
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: pwm_ts
+  ficheros: [hdl/38c-pwm/pwm_centrado.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  W:     {valor: 12, descripcion: anchura de los bits del contador}
+  PER:   {valor: 10, descripcion: medio período en ciclos}
+  CICLO: {valor: 3, descripcion: ciclos altos a cada lado del valle}
+  TM:    {valor: 2, descripcion: tiempo muerto en ciclos}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita}
+      - {nombre: IRQ_EN, bits: "1", acceso: w1c, reset: 0, puerto: irq_en, descripcion: habilita interrupción}
+  - nombre: ESTADO
+    desp: 0x08
+    descripcion: Estado
+    campos:
+      - {nombre: VALLE, bits: "0", acceso: w1c, reset: 0, puerto: valle, descripcion: pone a 1 el inicio del valle}
+      - {nombre: PER, bits: "10", acceso: rw, reset: 10, puerto: per, descripcion: medio período en ciclos}
+      - {nombre: CICLO, bits: "3", acceso: rw, reset: 0, puerto: ciclo, descripcion: ciclos altos a cada lado del valle}
+      - {nombre: TM, bits: "2", acceso: rw, reset: 1, puerto: tm, descripcion: tiempo muerto en ciclos}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      ultimo: "@cada 4"
+      signo: true
+salida:
+  - nombre: y
+    datos: y
+    valido: y_val
+    listo: ""
+    pide: lee
+    latencia: 1
+    fifo: 16
+    credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.VALLE], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: alto, puerto: alto, descripcion: ..., reposo: 1}
+  - {nombre: bajo, puerto: bajo, descripcion: ..., reposo: 0}
+  - {nombre: inicio, puerto: inicio, descripcion: ..., reposo: 0}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.fir(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}

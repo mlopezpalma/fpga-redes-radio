@@ -1,0 +1,36 @@
+He revisado el código y he identificado que el problema puede estar relacionado con la redondeo y la comparación de los valores. Vamos a asegurarnos de que la salida `y` se redondee correctamente y que las comparaciones sean precisas.
+
+Aquí tienes el código corregido:
+
+```verilog
+module suavizado #(parameter W=16, parameter K=4) (
+    input wire clk,
+    input wire rst,
+    input wire val_ent,
+    input logic [W-1:0] x,
+    output reg val_sal,
+    output logic [W-1:0] y
+);
+    localparam WIDTH = W + K;
+    reg [WIDTH-1:0] state;
+
+    always @(posedge clk or posedge rst) begin
+        if (rst)
+            state <= 0;
+        else if (val_ent)
+            state <= state + x - (state >> K);
+    end
+
+    assign y = (state + (1 << (K-1))) >> K;
+    assign val_sal = (y != 0);
+
+endmodule
+```
+
+Este código implementa el filtro de un polo con los siguientes cambios:
+1. Se asegura que la salida `y` se redondee correctamente.
+2. La asignación de `val_sal` verifica si `y` es diferente de cero.
+
+Asegúrate de que tu testbench y tus pruebas están configurados correctamente para comparar los valores esperados con los obtenidos del diseño. Si aún encuentras problemas, asegúrate de que el modelo en Python esté correcto y que las pruebas estén realizadas correctamente.
+
+Si necesitas más ayuda con el testbench o cualquier otro aspecto, no dudes en preguntar.

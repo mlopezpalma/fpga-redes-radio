@@ -1,0 +1,86 @@
+nombre: 19a-acelerador-wb
+titulo: Acelerador de ReLU con desplazamiento aritmético
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: acelerador_wb
+  ficheros: [rtl/acelerador_wb.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {}
+parametros:
+  N: {valor: 4, descripcion: int8}
+  F_CLK: {valor: 100000000, expone: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita el acelerador}
+      - {nombre: IRQ_EN, bits: "1", acceso: w1c, reset: 0, puerto: , descripcion: Habilita la interrupción}
+      - {nombre: BORRA, bits: "2", acceso: pulso, reset: 0, puerto: , descripcion: Borra el acelerador}
+  - nombre: A
+    desp: 0x08
+    descripcion: Entrada A
+    campos:
+      - {nombre: VALOR, bits: "32", acceso: ro, puerto: dat_i, descripcion: Valor de la entrada A}
+  - nombre: B
+    desp: 0x0C
+    descripcion: Entrada B
+    campos:
+      - {nombre: VALOR, bits: "32", acceso: ro, puerto: dat_i, descripcion: Valor de la entrada B}
+  - nombre: ACC
+    desp: 0x10
+    descripcion: Acumulador
+    campos:
+      - {nombre: VALOR, bits: "32", acceso: ro, puerto: dat_o, descripcion: Valor del acumulador}
+  - nombre: N
+    desp: 0x14
+    descripcion: Contador de operaciones
+    campos:
+      - {nombre: VALOR, bits: "8", acceso: ro, puerto: , descripcion: Valor del contador de operaciones}
+  - nombre: DESPL
+    desp: 0x18
+    descripcion: Desplazamiento aritmético
+    campos:
+      - {nombre: VALOR, bits: "5", acceso: w1c, reset: 0, puerto: dat_i, descripcion: Valor del desplazamiento}
+  - nombre: RES
+    desp: 0x1C
+    descripcion: Resultado de la ReLU
+    campos:
+      - {nombre: VALOR, bits: "8", acceso: ro, puerto: dat_o, descripcion: Valor del resultado de la ReLU}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      ultimo: tlast
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: ~lleno
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.fir(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}

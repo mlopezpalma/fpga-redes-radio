@@ -1,0 +1,55 @@
+Lo siento, parece que la carpeta `hdl/25a-sigma-delta` no tiene dentro el fichero `sigma_delta.v`. El juez está buscando este fichero para leer el núcleo del diseño.
+
+Parece que el fichero se llama `sigma_delta.vhd`, no `.v`. Aquí está el ip.yaml con la corrección:
+
+```yaml
+nombre: sigma_delta
+titulo: sigma delta de 16 bits con orden 2
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: sigma_delta
+  ficheros: [hdl/25a-sigma-delta/sigma_delta.vhd]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {}
+parametros:
+  W: {valor: 16, descripcion: anchos de los integradores}
+  ORDEN: {valor: 2, expone: true}
+  G: {valor: 5, descripcion: bits del integrador de la salida}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el núcleo}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: conteo de muestras}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      signo: true
+salida:
+  - nombre: y
+    datos: y
+    valido: y_val
+    pide: lee
+    latencia: 1
+    fifo: 16
+conduits:
+  - {nombre: y, puerto: y, descripcion: salida}
+prueba:
+  parametros: {}
+  bucle: {}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.sigma_delta(x, W=16, ORDEN=2, G=5)"}
+interrupcion:
+  - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

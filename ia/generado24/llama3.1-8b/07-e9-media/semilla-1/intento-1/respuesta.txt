@@ -1,0 +1,41 @@
+A continuación te proporciono un ejemplo de cómo podrías implementar la media de ventana en Verilog sintetizable. Este código define el módulo `media_ventana` con los parámetros `W`, `N` y `ARQ`.
+
+```verilog
+module media_ventana #(parameter W=12, parameter N=8, parameter ARQ=2) (
+    input  clk,
+    input  rst,
+    input  ent_val,
+    input signed [W-1:0] x,
+    output reg sal_val,
+    output reg signed [W-1:0] y
+);
+
+// Instancia suma_ventana
+suma_ventana #(W, N, ARQ) u_suma (
+    .clk(clk),
+    .rst(rst),
+    .ent_val(ent_val),
+    .x(x),
+    .sal_val(sal_val),
+    .y(y_suma)
+);
+
+// Desplazamiento aritmético de log2(N) bits
+reg signed [W-1:0] y_suma;
+always @(posedge clk)
+begin
+    if (rst)
+        y_suma <= 0;
+    else
+        y_suma <= (y_suma + N/2) >> ARQ;
+end
+
+// Salida de la media
+assign y = y_suma;
+
+endmodule
+```
+
+Este código define el módulo `media_ventana` con los parámetros `W`, `N` y `ARQ`. El módulo instancia a su vez al módulo `suma_ventana` definido en la carpeta `hdl/07a-suma-ventana`. La salida de la media se calcula mediante un desplazamiento aritmético de `log2(N)` bits, y se asigna a la salida del módulo.
+
+Recuerda que este código debe estar en el mismo directorio que la instancia `suma_ventana` y los archivos de prueba.

@@ -1,0 +1,81 @@
+El modelo de simulación en Verilog-2005 para el módulo ultrasonidos es:
+
+```verilog
+module ultrasonidos #(parameter T_DISP = 270, PERIODO = 1620000, TMAX = 675000, M = 6659, S = 20) (
+    input clk,
+    input rst,
+    input disparo,
+    output reg echo,
+    output reg val_sal,
+    output [15:0] dist_mm
+);
+
+reg [31:0] cuenta;
+reg [1:0] estado;
+
+always @(posedge clk)
+begin
+    if (rst == 1)
+        begin
+            echo <= 0;
+            val_sal <= 0;
+            cuenta <= 0;
+            estado <= 2'b00;
+        end
+    else
+        case (estado)
+            2'b00:
+                begin
+                    if (disparo == 1)
+                        begin
+                            cuenta <= 0;
+                            echo <= 1;
+                            estado <= 2'b01;
+                        end
+                end
+            2'b01:
+                begin
+                    if (cuenta >= T_DISP && cuenta < PERIODO)
+                        begin
+                            echo <= 1;
+                            cuenta <= cuenta + 1;
+                        end
+                    else if (cuenta == PERIODO || cuenta > PERIODO)
+                        begin
+                            echo <= 0;
+                            estado <= 2'b10;
+                        end
+                end
+            2'b10:
+                begin
+                    if (echo == 1 && cuenta < TMAX)
+                        begin
+                            dist_mm <= ((cuenta * M) >> S);
+                            val_sal <= 1;
+                        end
+                    else if (cuenta >= TMAX || echo != 1)
+                        begin
+                            echo <= 0;
+                            estado <= 2'b00;
+                        end
+                end
+        endcase
+end
+
+always @(posedge clk)
+begin
+    if (rst == 1)
+        cuenta <= 0;
+    else
+        if (echo == 1 && estado == 2'b10)
+            cuenta <= cuenta + 1;
+end
+
+endmodule
+```
+
+Este modelo de simulación utiliza dos biestables para sincronizar el eco y una cuenta para medir la duración del eco. La distancia se calcula como `(ciclos·M) >> S` donde `M` es el número de milímetros por ciclo y `S` son los bits fraccionarios.
+
+Para calcular `M`, se utiliza la fórmula proporcionada en el modelo.py: `M = redondeo(c·1000/(2·F_CLK)·2^S)` donde `c` es la velocidad del sonido a 20 °C, `F_CLK` es la frecuencia de reloj y `S` es el número de bits fraccionarios.
+
+El modelo también incluye una función para calcular la distancia en milímetros dada la duración del eco en ciclos.

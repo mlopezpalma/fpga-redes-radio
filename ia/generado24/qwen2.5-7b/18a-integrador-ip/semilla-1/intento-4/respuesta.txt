@@ -1,0 +1,43 @@
+```yaml
+nombre: 18a_integrador
+titulo: Integrador con suma y resta y saturaciòn simétrica
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: integrador_ts
+  ficheros: [rtl/integrador.v]
+parametros:
+  W: {valor: 16, descripcion: bits de x}
+  A: {valor: 20, expone: true, descripcion: bits del acumulador}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 1, puerto: en, descripcion: Habilita el núcleo}
+      - {nombre: RESTA, bits: "1", acceso: w1c, reset: 0, puerto: resta, descripcion: Señala la operaciòn de resta}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.SAT], habilita: CTRL.EN}
+conduits:
+  - {nombre: sat_o, puerto: sat, descripcion: Salida de saturaciòn}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.integrador(x)"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

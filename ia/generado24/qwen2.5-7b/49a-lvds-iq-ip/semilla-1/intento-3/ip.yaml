@@ -1,0 +1,55 @@
+nombre: lvds_iq
+titulo: Desentramador LVDS I/Q con AXI4-Stream
+version: "1.0"
+nucleo:
+  modulo: lvds_iq_ts
+  ficheros: [rtl/lvds_iq_ts.v]
+  datos: []
+  reloj: clk
+  reset: rst
+parametros:
+  modo2r: 
+    valor: 1
+    descripcion: Modo 2R2T (0: 1R1T)
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: MODEO2R, bits: "7-6", acceso: rw, reset: 1, puerto: modo2r, descripcion: Modo 2R2T}
+  - nombre: ESTADO
+    descr: Estado
+    campos:
+      - {nombre: ENG, bits: "0", acceso: ro, puerto: eng, descripcion: Enganchado}
+      - {nombre: ERR, bits: "1", acceso: w1c, reset: 0, puerto: err, descripcion: Error}
+  - nombre: DESB
+    descr: Desbordamiento FIFO
+    campos:
+      - {nombre: DESBORE, bits: "0", acceso: w1c, reset: 0, puerto: desborde, descripcion: Desbordamiento}
+flujos:
+  entrada:
+    - nombre: d_in
+      datos: d_r
+      valido: d_valid
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: i_q_out
+      datos: {q1, i1, q0, i0}
+      valido: val
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.ERR], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: d_r, puerto: d_r, descripcion: Palabra de subida}
+  - {nombre: d_f, puerto: d_f, descripcion: Palabra de bajada}
+  - {nombre: fr_r, puerto: fr_r, descripcion: RX_FRAME en flanco de subida}
+  - {nombre: fr_f, puerto: fr_f, descripcion: RX_FRAME en flanco de bajada}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: estímulo
+      programa: 
+        - {CTRL.MODEO2R: 1}
+        - {d_valid: [1], d_r: [63, 63, 63, 63], d_f: [0, 0, 0, 0]}
+      entradas: {d_valid: "1", d_r: "[63]*4", d_f: "[0]*4"}
+      salidas: {i_q_out: "modelos.lvds_iq(d_in[0], CTRL.MODEO2R)"}

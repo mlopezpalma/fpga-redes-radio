@@ -1,0 +1,14 @@
+{
+ "intento": 3,
+ "segundos_generacion": 20.5,
+ "tokens": 1039,
+ "tokens_prompt": 6485,
+ "espera_cerrojo": 0.0,
+ "lineas": 77,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "sin la cabecera",
+ "errores": "motor.c: In function ‘motor_espera’:\nmotor.c:72:49: error: ‘MOTOR_ESTADO_DESB_POS_MSK’ undeclared (first use in this function); did you mean ‘MOTOR_ESTADO_DESB_POS’?\n   72 |         if (MOTOR_CAMPO(motor_estado_res(base), MOTOR_ESTADO_DESB_POS)) break;\n      |                                                 ^~~~~~~~~~~~~~~~~~~~~\nmotor.c:38:35: note: in definition of macro ‘MOTOR_CAMPO’\n   38 | #define MOTOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                   ^\nmotor.c:72:49: note: each undeclared identifier is reported only once for each function it appears in\n   72 |         if (MOTOR_CAMPO(motor_estado_res(base), MOTOR_ESTADO_DESB_POS)) break;\n      |                                                 ^~~~~~~~~~~~~~~~~~~~~\nmotor.c:38:35: note: in definition of macro ‘MOTOR_CAMPO’\n   38 | #define MOTOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                   ^\nmotor.c:72:49: error: ‘MOTOR_ESTADO_DESB_POS_POS’ undeclared (first use in this function); did you mean ‘MOTOR_ESTADO_DESB_POS’?\n   72 |         if (MOTOR_CAMPO(motor_estado_res(base), MOTOR_ESTADO_DESB_POS)) break;\n      |                                                 ^~~~~~~~~~~~~~~~~~~~~\nmotor.c:38:47: note: in definition of macro ‘MOTOR_CAMPO’\n   38 | #define MOTOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                               ^\n",
+ "segundos_juez": 0.0
+}

@@ -1,0 +1,95 @@
+Vamos a corregir el formato del archivo `ip.yaml` para que no tenga errores de sintaxis:
+
+```yaml
+nombre: acelerador_wb
+titulo: Acelerador Wishbone B4 → AXI4-Lite y Avalon-MM
+version: "1.0"
+modelo: modelo.py
+
+nucleo:
+  modulo: acelerador_wb
+  ficheros: [rtl/acelerador_wb.v]
+  datos: []
+  reloj: clk
+  reset: rst_n
+  habilita: wb_CTRL.EN
+
+parametros:
+  N: {valor: 41, descripcion: tomas}
+  F_CLK: {valor: 100000000, expone: true}
+
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: wb_CTRL.EN, descripcion: Habilita el acelerador}
+  - nombre: A
+    desp: 0x08
+    campos:
+      - {nombre: A0, bits: "7-4", acceso: w1c, reset: 0, puerto: wb_A[3], descripcion: Byte 0 de A}
+      - {nombre: A1, bits: "3-0", acceso: w1c, reset: 0, puerto: wb_A[0], descripcion: Byte 1 de A}
+  - nombre: B
+    desp: 0x0C
+    campos:
+      - {nombre: B0, bits: "7-4", acceso: w1c, reset: 0, puerto: wb_B[3], descripcion: Byte 0 de B}
+      - {nombre: B1, bits: "3-0", acceso: w1c, reset: 0, puerto: wb_B[0], descripcion: Byte 1 de B}
+  - nombre: ACC
+    desp: 0x10
+    campos:
+      - {nombre: ACC, bits: "31-0", acceso: ro, puerto: wb_ACC, descripcion: Acumulador}
+  - nombre: N
+    desp: 0x14
+    campos:
+      - {nombre: COUNT, bits: "31-0", acceso: ro, puerto: wb_N, descripcion: Contador de operaciones}
+  - nombre: DESPL
+    desp: 0x18
+    campos:
+      - {nombre: DESPL, bits: "4-0", acceso: rw, reset: 0, puerto: wb_DESPL, descripcion: Desplazamiento para la ReLU}
+  - nombre: RES
+    desp: 0x1C
+    campos:
+      - {nombre: RESULTADO, bits: "7-0", acceso: ro, puerto: wb_RES, descripcion: Resultado de la ReLU}
+
+flujos:
+  entrada:
+    - nombre: x
+      datos: wb_x
+      valido: wb_x_val
+      listo: "~wb_llena"
+      signo: true
+
+  salida:
+    - nombre: y
+      datos: wb_y
+      valido: wb_y_val
+      listo: "wb_vacia"
+
+interrupciones:
+  - {nombre: irq, fuente: [wb_ESTADO.FIN], habilita: wb_CTRL.IRQ_EN}
+
+conduits:
+  - {nombre: pwm_o, puerto: wb_pwm_o, descripcion: Salida PWM, reposo: 1}
+
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {wb_CTRL.EN: 1}
+      entradas: {wb_x: "[32767] + [0]*45"}
+      salidas: {wb_y: "modelo.producto_escalar(wb_x, modelo.w)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: wb_CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {wb_CTRL.EN: 1}, flujo: {wb_x: [90]}}, ciclos: 300, para: {wb_CTRL.EN: 0}}
+
+nativo:
+  bus: wishbone
+  prefijo: wb_
+  latencia_lectura: 1
+  error: false
+  fuera_lee_cero: true
+
+```
+
+Este archivo debería pasar la validación del juez. Si aún encuentras problemas, asegúrate de que todos los campos estén correctamente formateados y que no haya errores de sintaxis.

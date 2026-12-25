@@ -1,0 +1,33 @@
+```yaml
+nombre: esclavo_axi
+titulo: Esclavo AXI de Memoria
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: axi_mem
+  ficheros: [rtl/axi_mem.v]
+  reloj: clk
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: "Habilita la lectura/escribir"}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+interrupciones:
+  - {nombre: irq, fuente: [CTRL.EN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: dato_entrada, puerto: dato_entrada, descripcion: "Dato de entrada", reposo: 0}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: escritura
+      programa: {CTRL.EN: 1, en: 1}
+      entradas: {x: "32'hC0FFEE"}
+      salidas: {y: "modelo.memoria(x)"}
+```

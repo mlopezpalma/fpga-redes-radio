@@ -1,0 +1,66 @@
+nombre: biquad
+titulo: Núcleo Biquadático
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: biquad_ts
+  ficheros: [rtl/biquad_ts.v]
+  datos: []
+  reloj: clk
+  reset: rst
+parametros:
+  W: {valor: 16, descripcion: "Ancho en bits de la entrada y salida"}
+  C: {valor: 18, descripcion: "Ancho en bits de los coeficientes"}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: "Habilita el filtro"}
+      - {nombre: MODO, bits: "1", acceso: rw, reset: 0, puerto: modo, descripcion: "Modo de cuantificación (0: redondeo, 1: truncado)"}
+      - {nombre: RE, bits: "2", acceso: rw, reset: 0, puerto: re, descripcion: "Realimentación del error"}
+      - {nombre: SAT, bits: "3", acceso: w1c, reset: 0, puerto: sat, reset_val: 1, reset_mask: 1, descripcion: "Saturación de la salida"}
+  - nombre: ESTADO
+    campos:
+      - {nombre: DESB, bits: "4", acceso: ro, puerto: desb, reset: 0, reset_val: 0, reset_mask: 1, descripcion: "Desbordamiento de la salida"}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: ""
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: IRQ, fuente: [ESTADO.DESB], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: en, puerto: en, descripcion: "Habilita el filtro", reposo: 0}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: paso
+      programa: {CTRL.EN: 1, CTRL.MODO: 0, CTRL.RE: 0, CTRL.SAT: 0}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.biquad(x, (65536, -1280, -1280, 1280, 65536), modo=CTRL.MODO, sat=CTRL.SAT)"}
+    - nombre: resonador
+      programa: {CTRL.EN: 1, CTRL.MODO: 0, CTRL.RE: 0, CTRL.SAT: 0}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.biquad(x, (65536, -1280, -1280, 1280, 65536), modo=CTRL.MODO, sat=CTRL.SAT)"}
+    - nombre: truncando
+      programa: {CTRL.EN: 1, CTRL.MODO: 1, CTRL.RE: 0, CTRL.SAT: 0}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.biquad(x, (65536, -1280, -1280, 1280, 65536), modo=CTRL.MODO, sat=CTRL.SAT)"}
+    - nombre: vuelta
+      programa: {CTRL.EN: 1, CTRL.MODO: 0, CTRL.RE: 1, CTRL.SAT: 0}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.biquad(x, (65536, -1280, -1280, 1280, 65536), modo=CTRL.MODO, sat=CTRL.SAT)"}
+    - nombre: interrupcion
+      provoca: {registros: {CTRL.EN: 1}, flujo: {x: [90]}, ciclos: 300, para: {CTRL.EN: 0}}

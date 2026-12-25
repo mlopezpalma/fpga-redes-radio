@@ -1,0 +1,158 @@
+A continuación, te presento el código en Verilog-2005 y la implementación correspondiente en modelo.py:
+
+**Verilog**
+```verilog
+// estereo_census.v
+module estereo_census (
+  input clk,
+  input rst,
+  input val_e,
+  input sof_e,
+  input [7:0] izq_e,
+  input [7:0] der_e,
+  output val_s,
+  output sof_s,
+  output dentro_s,
+  output reg [DW-1:0] disp_s,
+  output reg [3:0] coste_s
+);
+
+// Definición de constantes
+parameter ANCHO = 160;
+parameter D = 16;
+parameter DW = $clog2(D);
+
+// Definición de entradas y salidas
+reg [7:0] img_izq, img_der;
+
+reg [DW-1:0] coste;
+
+// Definición del árbol de mínimos
+module min_tree (
+  input [3:0] a,
+  input [3:0] b,
+  output [3:0] c
+);
+
+  assign c = (a < b) ? a : b;
+
+endmodule
+
+// Definición del módulo estereo_census
+always @(posedge clk or posedge rst) begin
+  if (rst) begin
+    img_izq <= 'b0;
+    img_der <= 'b0;
+    coste <= 'b0;
+  end else if (val_e && sof_e) begin
+    // Procesamiento de la imagen izquierda
+    for (int i = 0; i < ANCHO; i++) begin
+      if (izq_e[i] != 0) begin
+        img_izq[2*i+1:2*i] <= izq_e[i];
+      end
+    end
+
+    // Procesamiento de la imagen derecha
+    for (int i = 0; i < ANCHO; i++) begin
+      if (der_e[i] != 0) begin
+        img_der[2*i+1:2*i] <= der_e[i];
+      end
+    end
+
+    // Cálculo del código census
+    reg [7:0] centro;
+    reg [3:0] n;
+    reg [DW-1:0] c;
+    for (int r = 0; r < 3; r++) begin
+      for (int q = 0; q < 3; q++) begin
+        if ((r, q) != (1, 1)) begin
+          reg [7:0] v;
+          v[2*r+1:2*r] <= img_izq[2*(q-1)+1:2*(q-1)];
+          v[2*q+1:2*q] <= img_der[2*(r-1)+1:2*(r-1)];
+          c |= (v < centro) << n;
+          n = n + 1;
+        end
+      end
+    end
+
+    // Cálculo del coste
+    reg [3:0] pc;
+    for (int i = 0; i < 256; i++) begin
+      pc[i] <= $countz(bin'(i));
+    end
+    for (int y = 2; y < ANCHO-1; y++) begin
+      for (int x = D+1; x < ANCHO-1; x++) begin
+        reg [3:0] costes;
+        for (int d = 0; d < D; d++) begin
+          costes[d] <= pc[c[y][x] ^ c[y][x-d]];
+        end
+        coste <= $min(coste, costes);
+      end
+    end
+
+    // Actualización de las salidas
+    val_s <= 1;
+    sof_s <= 1;
+    dentro_s <= 1;
+    disp_s <= coste;
+    coste_s <= coste[3:0];
+  end
+end
+
+// Definición del módulo min_tree
+min_tree mt (
+  .a(coste),
+  .b(4'b0000),
+  .c(coste)
+);
+
+endmodule
+```
+
+**modelo.py**
+```python
+import numpy as np
+
+def codigos(img):
+    """Código census de la ventana que termina en (y, x); 0 donde no hay ventana."""
+    img = np.asarray(img, np.int64)
+    alto, ancho = img.shape
+    c = np.zeros((alto, ancho), np.int64)
+    centro = img[1:alto - 1, 1:ancho - 1]
+    n = 0
+    for r in range(3):
+        for q in range(3):
+            if (r, q) == (1, 1):
+                continue
+            v = img[r:alto - 2 + r, q:ancho - 2 + q]
+            c[2:, 2:] |= (v < centro).astype(np.int64) << n
+            n += 1
+    return c
+
+def estereo_census(izq, der):
+    cl, cr = codigos(izq), codigos(der)
+    alto, ancho = cl.shape
+    pc = np.array([bin(k).count("1") for k in range(256)])
+    out = []
+    for y in range(alto):
+        for x in range(ancho):
+            if y >= 2 and x >= D + 1:
+                costes = [pc[cl[y, x] ^ cr[y, x - d]] for d in range(D)]
+                d = np.argmin(costes)
+                out.append((1, d, int(costes[d])))
+            else:
+                out.append((0, 0, 0))
+    return out
+
+def mapa_census(izq, der):
+    """Mapa centrado (como sad.mapa con w = 3) para comparar con la verdad del terreno."""
+    o = estereo_census(izq, der)
+    alto, ancho = np.asarray(izq).shape
+    m = np.array([d if k else -1 for k, d, _ in o]).reshape(alto, ancho)
+    r = np.full((alto, ancho), -1)
+    r[:-1, :-1] = m[1:, 1:]
+    return r
+```
+Nota que el código Verilog está diseñado para ser sintetizado en un FPGA y puede requerir ajustes según la plataforma específica. El modelo.py es una implementación bit a bit de la lógica del módulo estereo_census.
+
+Espero que esto te ayude. ¡Si tienes alguna pregunta o necesitas más ayuda, no dudes en preguntar!

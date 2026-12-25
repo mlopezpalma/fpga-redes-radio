@@ -1,0 +1,162 @@
+{
+ "id": "60-e10-ocupacion",
+ "capitulo": 60,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 8.5,
+   "tokens": 513,
+   "tokens_prompt": 416,
+   "lineas": 58,
+   "objetivo": "ocupacion",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_ocupacion/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 32.4
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 4594,
+    "senales": [
+     "sal_c",
+     "sal_n",
+     "sal_val"
+    ],
+    "lsb1": 0.462,
+    "prueba": "test_ocupacion"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_ocupacion.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_ocupacion.py\", line 47, in aleatoria\n                                                            assert [c for c, _ in sal] == list(range(1, modelo.C + 1)) * len(esperado), \"orden de los canales\"\n                                                        AssertionError: orden de los canales\n                                                        assert [] == ([1, 2, 3, 4, 5, 6, ...] * 3)\n                                                         +  where [1, 2, 3, 4, 5, 6, ...] = list(range(1, 16))\nWARNING  cocotb.regression                  test_ocupacion.extremos failed\n                                                          File \"test_ocupacion.py\", line 53, in extremos\n                                                        assert [] == ([1, 2, 3, 4, 5, 6, ...] * 1)\n                                                        ** test_ocupacion.aleatoria       FAIL      138455.00          24.20       5720.47  **\n                                                        ** test_ocupacion.extremos        FAIL       46295.00           8.06       5746.69  **\n                                                        **************************************************************************************",
+   "segundos_banco": 34.1,
+   "tipo_fallo": "no sintetizable",
+   "segundos_juez": 34.1
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 9.9,
+   "tokens": 578,
+   "tokens_prompt": 1271,
+   "lineas": 58,
+   "objetivo": "ocupacion",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_ocupacion/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 32.3
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 4594,
+    "senales": [
+     "sal_c",
+     "sal_n",
+     "sal_val"
+    ],
+    "lsb1": 0.462,
+    "prueba": "test_ocupacion"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_ocupacion.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_ocupacion.py\", line 47, in aleatoria\n                                                            assert [c for c, _ in sal] == list(range(1, modelo.C + 1)) * len(esperado), \"orden de los canales\"\n                                                        AssertionError: orden de los canales\n                                                        assert [] == ([1, 2, 3, 4, 5, 6, ...] * 3)\n                                                         +  where [1, 2, 3, 4, 5, 6, ...] = list(range(1, 16))\nWARNING  cocotb.regression                  test_ocupacion.extremos failed\n                                                          File \"test_ocupacion.py\", line 53, in extremos\n                                                        assert [] == ([1, 2, 3, 4, 5, 6, ...] * 1)\n                                                        ** test_ocupacion.aleatoria       FAIL      138455.00          24.10       5744.05  **\n                                                        ** test_ocupacion.extremos        FAIL       46295.00           8.06       5743.20  **\n                                                        **************************************************************************************",
+   "segundos_banco": 32.8,
+   "tipo_fallo": "no sintetizable",
+   "segundos_juez": 32.8
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 12.4,
+   "tokens": 716,
+   "tokens_prompt": 2191,
+   "lineas": 62,
+   "objetivo": "ocupacion",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_ocupacion/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 32.4
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 4594,
+    "senales": [
+     "sal_c",
+     "sal_n",
+     "sal_val"
+    ],
+    "lsb1": 0.462,
+    "prueba": "test_ocupacion"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_ocupacion.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_ocupacion.py\", line 47, in aleatoria\n                                                            assert [c for c, _ in sal] == list(range(1, modelo.C + 1)) * len(esperado), \"orden de los canales\"\n                                                        AssertionError: orden de los canales\n                                                        assert [] == ([1, 2, 3, 4, 5, 6, ...] * 3)\n                                                         +  where [1, 2, 3, 4, 5, 6, ...] = list(range(1, 16))\nWARNING  cocotb.regression                  test_ocupacion.extremos failed\n                                                          File \"test_ocupacion.py\", line 53, in extremos\n                                                        assert [] == ([1, 2, 3, 4, 5, 6, ...] * 1)\n                                                        ** test_ocupacion.aleatoria       FAIL      138455.00          24.10       5745.23  **\n                                                        ** test_ocupacion.extremos        FAIL       46295.00           8.09       5725.79  **\n                                                        **************************************************************************************",
+   "segundos_banco": 32.8,
+   "tipo_fallo": "no sintetizable",
+   "segundos_juez": 32.8
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 13.3,
+   "tokens": 738,
+   "tokens_prompt": 3249,
+   "lineas": 62,
+   "objetivo": "ocupacion",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_ocupacion/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 32.5
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 4594,
+    "senales": [
+     "sal_c",
+     "sal_n",
+     "sal_val"
+    ],
+    "lsb1": 0.462,
+    "prueba": "test_ocupacion"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_ocupacion.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_ocupacion.py\", line 47, in aleatoria\n                                                            assert [c for c, _ in sal] == list(range(1, modelo.C + 1)) * len(esperado), \"orden de los canales\"\n                                                        AssertionError: orden de los canales\n                                                        assert [] == ([1, 2, 3, 4, 5, 6, ...] * 3)\n                                                         +  where [1, 2, 3, 4, 5, 6, ...] = list(range(1, 16))\nWARNING  cocotb.regression                  test_ocupacion.extremos failed\n                                                          File \"test_ocupacion.py\", line 53, in extremos\n                                                        assert [] == ([1, 2, 3, 4, 5, 6, ...] * 1)\n                                                        ** test_ocupacion.aleatoria       FAIL      138455.00          24.27       5703.86  **\n                                                        ** test_ocupacion.extremos        FAIL       46295.00           8.08       5731.40  **\n                                                        **************************************************************************************",
+   "segundos_banco": 33.0,
+   "tipo_fallo": "no sintetizable",
+   "segundos_juez": 33.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

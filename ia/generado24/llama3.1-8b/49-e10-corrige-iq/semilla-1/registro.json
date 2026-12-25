@@ -1,0 +1,112 @@
+{
+ "id": "49-e10-corrige-iq",
+ "capitulo": 49,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 9.3,
+   "tokens": 539,
+   "tokens_prompt": 416,
+   "lineas": 45,
+   "objetivo": "corrige_iq",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:8: error: Port val of module corrige_iq is declared as input and as a reg type.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 7.7,
+   "tokens": 445,
+   "tokens_prompt": 1035,
+   "lineas": 48,
+   "objetivo": "corrige_iq",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:8: error: Port val of module corrige_iq is declared as input and as a reg type.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 8.2,
+   "tokens": 468,
+   "tokens_prompt": 1560,
+   "lineas": 47,
+   "objetivo": "corrige_iq",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_corrige/icarus": {
+     "pasan": 1,
+     "fallan": 1,
+     "segundos": 0.3
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 4,
+    "senales": [
+     "i_o"
+    ],
+    "lsb1": 0.0,
+    "prueba": "test_corrige"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_corrige.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_corrige.py\", line 41, in aleatoria\n                                                            assert await ejecuta(dut, ms, cambia, retrasa, rng) == modelo.corrige(ms, cambia, retrasa)\n                                                        AssertionError: assert [(0, -1093), (0, 1061), (0, 324), (0, -208), (0, -1976), (0, -765), ...] == [(1298, -1093), (-601, 1061), (-204, 324), (-1810, -208), (-1093, -1976), (-1228, -765), ...]\n                                                         +  where [(1298, -1093), (-601, 1061), (-204, 324), (-1810, -208), (-1093, -1976), (-1228, -765), ...] = <function corrige at 0x78b3145393f0>([(1298, -1093), (-601, 1061), (-204, 324), (-1810, -208), (-1093, -1976), (-1228, -765), ...], 0, 0)\n                                                        ** test_corrige.aleatoria         FAIL        1917.00           0.03      59481.96  **\n                                                        ** test_corrige.desfase           PASS        2809.00           0.05      60737.98  **",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 9.2,
+   "tokens": 507,
+   "tokens_prompt": 2414,
+   "lineas": 41,
+   "objetivo": "corrige_iq",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_corrige/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_corrige.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_corrige.py\", line 41, in aleatoria\n                                                            assert await ejecuta(dut, ms, cambia, retrasa, rng) == modelo.corrige(ms, cambia, retrasa)\n                                                          File \"test_corrige.py\", line 15, in ejecuta\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: corrige_iq contains no child object named val\nINFO     cocotb.regression                  running test_corrige.desfase (2/2)\nWARNING  cocotb.regression                  test_corrige.desfase failed\n                                                          File \"test_corrige.py\", line 52, in desfase\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_corrige.aleatoria         FAIL           0.00           0.00          0.00  **\n                                                        ** test_corrige.desfase           FAIL           0.00           0.00          0.00  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.6
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

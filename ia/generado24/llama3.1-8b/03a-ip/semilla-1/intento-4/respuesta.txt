@@ -1,0 +1,75 @@
+Me parece que el error es debido a que el registro `ESTADO` no existe en la configuración del núcleo. En su lugar, debería haber un campo llamado `FIN` en el registro `CTRL`.
+
+Aquí te dejo la configuración corregida:
+
+```yaml
+nombre: horner
+titulo: Polinomio de Horner de 15 coeficientes y 16 bits
+version: "1.0"
+modelo: modelo.py
+
+nucleo:
+  modulo: horner
+  ficheros: [rtl/horner.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+
+parametros:
+  W:     {valor: 16, descripcion: anchos de los puertos}
+  F:     {valor: 15, descripcion: desplazamiento de los productos en la suma}
+  ETAPAS: {valor: 4, descripcion: número de segmentos}
+
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en}
+      - {nombre: IRQ_EN, bits: "1", acceso: w1c, reset: 0, puerto: irq_en}
+      - {nombre: FIN, bits: "1", acceso: ro}  # Agregado el campo FIN
+
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: val_ent
+      listo: CTRL.FIN  # Referencia al campo FIN en el registro CTRL
+      ultimo: "@cada 4"  # Genera tlast cada 4 palabras
+      signo: true
+
+  salida:
+    - nombre: y
+      datos: y
+      valido: val_sal
+      pide: lee
+      latencia: 5
+      fifo: 16
+      credito: x
+
+interrupciones:
+  - {nombre: irq, fuente: [CTRL.FIN], habilita: CTRL.IRQ_EN}
+
+conduits:
+  - {nombre: val_ent, puerto: val_ent, descripcion: Entrada del polinomio}
+  - {nombre: val_sal, puerto: val_sal, descripcion: Salida del polinomio}
+
+prueba:
+  parametros: {F_CLK: 10000000}
+  bucle: {}
+  flujo:
+    - nombre: coseno
+      programa: {CTRL.EN: 1}
+      entradas: {x: "math.cos(2*math.pi*32767/65536)"}
+      salidas: {y: "horner(x, [0, 0, 0, 0, 0.70710678118])"}
+
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```
+
+Espero que esto resuelva el problema. ¡Si tienes alguna pregunta o necesitas más ayuda no dudes en preguntar!

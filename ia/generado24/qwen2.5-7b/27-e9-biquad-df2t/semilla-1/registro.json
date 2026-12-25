@@ -1,0 +1,82 @@
+{
+ "id": "27-e9-biquad-df2t",
+ "capitulo": 27,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 7.5,
+   "tokens": 448,
+   "tokens_prompt": 491,
+   "lineas": 55,
+   "objetivo": "biquad_df2t",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:36: error: acc is not a valid l-value in biquad_df2t.\ngenerado.v:19:      : acc is declared here as wire.\ngenerado.v:43: error: No function named `round' found in this context (biquad_df2t).\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 9.2,
+   "tokens": 554,
+   "tokens_prompt": 1060,
+   "lineas": 55,
+   "objetivo": "biquad_df2t",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:28: error: prod1 is not a valid l-value in biquad_df2t.\ngenerado.v:18:      : prod1 is declared here as wire.\ngenerado.v:29: error: prod2 is not a valid l-value in biquad_df2t.\ngenerado.v:18:      : prod2 is declared here as wire.\ngenerado.v:30: error: prod3 is not a valid l-value in biquad_df2t.\ngenerado.v:18:      : prod3 is declared here as wire.\ngenerado.v:31: error: prod4 is not a valid l-value in biquad_df2t.\ngenerado.v:18:      : prod4 is declared here as wire.\ngenerado.v:36: error: acc is not a valid l-value in biquad_df2t.\ngenerado.v:19:      : acc is declared here as wire.\ngenerado.v:43: warning: Part select [15:-2] is selecting before the vector acc[15:0].\ngenerado.v:43:        : Replacing the out of bound bits with 'bx.\ngenerado.v:43: warning: Part select [15:-2] is selecting before the vector acc[15:0].\ngenerado.v:43:        : Replacing the out of bound bits with 'bx.\n5 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 11.0,
+   "tokens": 637,
+   "tokens_prompt": 1974,
+   "lineas": 55,
+   "objetivo": "biquad_df2t",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:28: error: prod1 is not a valid l-value in biquad_df2t.\ngenerado.v:18:      : prod1 is declared here as wire.\ngenerado.v:29: error: prod2 is not a valid l-value in biquad_df2t.\ngenerado.v:18:      : prod2 is declared here as wire.\ngenerado.v:30: error: prod3 is not a valid l-value in biquad_df2t.\ngenerado.v:18:      : prod3 is declared here as wire.\ngenerado.v:31: error: prod4 is not a valid l-value in biquad_df2t.\ngenerado.v:18:      : prod4 is declared here as wire.\ngenerado.v:36: error: acc is not a valid l-value in biquad_df2t.\ngenerado.v:19:      : acc is declared here as wire.\ngenerado.v:43: error: part select acc[14:18] is out of order.\ngenerado.v:43: error: part select acc[14:18] is out of order.\ngenerado.v:44: error: part select acc[15:18] is out of order.\n8 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 10.8,
+   "tokens": 605,
+   "tokens_prompt": 2945,
+   "lineas": 56,
+   "objetivo": "biquad_df2t",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:29: error: prod1 is not a valid l-value in biquad_df2t.\ngenerado.v:18:      : prod1 is declared here as wire.\ngenerado.v:30: error: prod2 is not a valid l-value in biquad_df2t.\ngenerado.v:18:      : prod2 is declared here as wire.\ngenerado.v:31: error: prod3 is not a valid l-value in biquad_df2t.\ngenerado.v:18:      : prod3 is declared here as wire.\ngenerado.v:32: error: prod4 is not a valid l-value in biquad_df2t.\ngenerado.v:18:      : prod4 is declared here as wire.\ngenerado.v:44: error: part select acc[14:18] is out of order.\ngenerado.v:44: error: part select acc[14:18] is out of order.\ngenerado.v:45: error: part select acc[15:18] is out of order.\n7 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

@@ -1,0 +1,51 @@
+A continuación, te dejo el código en Verilog sintetizable que implementa la integradora con saturación asimétrica:
+```verilog
+module integrador_asim #(
+  parameter W = 16,
+  parameter A = 20
+) (
+  input clk,
+  input rst_sync,
+  input [W-1:0] x_signed, // signo
+  input x_val,
+  input resta,
+  output reg signed [A-1:0] y_signed, // signo
+  output sat
+);
+
+reg [W-1:0] x;
+reg [A-1:0] s;
+reg [A-1:0] y;
+
+always @ (posedge clk) begin
+  if (rst_sync == 1'b1) begin
+    y <= 'b0;
+    sat <= 'b0;
+  end else begin
+    if (x_val == 1'b1) begin
+      s <= y - x_signed; // resta
+      if (s > [(A-1){1'b1}]) begin
+        y <= [(A-1){1'b1}];
+        sat <= 1'b1;
+      end else if (s < [-(A-1){1'b1}]) begin
+        y <= [-(A-1){1'b1}];
+        sat <= 1'b1;
+      end else begin
+        y <= s;
+        sat <= 1'b0;
+      end
+    end
+  end
+end
+
+always @ (posedge clk) begin
+  x <= x_signed;
+end
+
+endmodule
+```
+Este módulo implementa la lógica de la integradora con saturación asimétrica. El puerto `sat` indica si se ha producido una saturación en el resultado `y`. Los puertos `x_val`, `resta` y `rst_sync` son usados para controlar el comportamiento del módulo.
+
+El bloque de código utiliza un estilo de diseño que sigue las convenciones de Verilog-2005. El módulo tiene una entrada `clk` para el reloj, una entrada `rst_sync` para el reset sincrono y varios puertos de datos para la señal de entrada `x`, la señal de validación `x_val` y la señal de resta `resta`. Los puertos de salida son `y_signed` (resultado con signo) y `sat` (indicador de saturación).
+
+El bloque de código utiliza una combinación de siempre @ (posedge clk) para implementar la lógica del módulo. El primer bloque es el que se encarga de actualizar los puertos de salida, mientras que el segundo bloque actualiza el valor de `x`.

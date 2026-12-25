@@ -1,0 +1,129 @@
+¡Claro! A continuación, te proporciono el código en Verilog-2005 y el modelo en Python para el discriminador de FM por producto cruzado.
+
+```verilog
+// fm_producto.v
+module fm_producto(
+  input  wire clk,
+  input  wire rst,
+  input  wire [W-1:0] i_ent, q_ent, val_ent,
+  output reg signed [W+1:0] val_sal,
+  output reg signed [W+1:0] frec
+);
+
+// Multiplicador de 16 bits con 2 ciclos de reloj
+module multiplicador(
+  input  wire clk,
+  input  wire rst,
+  input  wire signed [15:0] a, b,
+  output reg signed [31:0] producto
+);
+  always @(posedge clk)
+    if (rst) producto <= 0;
+    else begin
+      if (producto[31])
+        producto[30:16] <= {a[15], b[15]};
+      else
+        producto[30:16] <= {a[14:0], b[14:0]};
+      producto[15:0] <= a * b;
+    end
+endmodule
+
+// Etapa 1: I[n-1]·Q[n]
+multiplicador multiplicador_1(
+  .clk(clk),
+  .rst(rst),
+  .a(i_ent),
+  .b(q_ent),
+  .producto(producto_1)
+);
+
+// Etapa 2: Q[n-1]·I[n]
+multiplicador multiplicador_2(
+  .clk(clk),
+  .rst(rst),
+  .a(q_ent),
+  .b(i_ent),
+  .producto(producto_2)
+);
+
+// Etapa 3: I[n-1]·Q[n] - Q[n-1]·I[n]
+reg signed [31:0] producto_1, producto_2;
+reg signed [W+1:0] val_sal_reg;
+
+always @(posedge clk)
+  if (rst) begin
+    producto_1 <= 0;
+    producto_2 <= 0;
+    val_sal_reg <= 0;
+    frec <= 0;
+  end else begin
+    producto_1 <= producto_1 + producto_1[31:16];
+    producto_2 <= producto_2 + producto_2[31:16];
+    val_sal_reg <= (producto_1 - producto_2) >> (W-1);
+    frec <= (val_ent * val_sal_reg) >> ((W+1)-1);
+  end
+
+assign val_sal = val_sal_reg;
+
+endmodule
+```
+
+```python
+# modelo.py
+import random
+
+"""Modelo del ejercicio 40.10: discriminador de FM por producto cruzado.
+
+c[n] = I[n-1]·Q[n] - Q[n-1]·I[n] = |z|²·sen Δφ: la versión discreta de la
+derivada de la fase, sin arcotangente ni división (pide amplitud constante).
+Bit a bit igual que rtl/fm_producto.v; la salida es c >> (W-1).
+"""
+W = 16
+
+
+def latencia():
+    return 3
+
+
+def producto(muestras, w=W):
+    i1 = q1 = 0
+    sal = []
+    for i, q in muestras:
+        sal.append((i1 * q - q1 * i) >> (w - 1))
+        i1, q1 = i, q
+    return sal
+
+
+def generar_muestras(frec_portadora=10000, amplitud=2**15):
+    muestras = []
+    delta_frecuencia = random.uniform(-1, 1)
+    for n in range(256):  # Generamos 256 muestras
+        fase = (delta_frecuencia * n) / frec_portadora + random.uniform(-0.01, 0.01)
+        i = amplitud * math.cos(fase)
+        q = amplitud * math.sin(fase)
+        muestras.append((int(i), int(q)))
+    return muestras
+
+
+def test():
+    # Generamos muestras con delta_frecuencia aleatorio
+    muestras = generar_muestras()
+    
+    # Simulación del circuito en Verilog
+    producto_verilog = producto(muestras, W)
+    
+    # Comprobación de la salida
+    for n in range(len(producto_verilog)):
+        assert abs(producto_verilog[n] - (amplitud**2 * math.sin(delta_frecuencia) >> (W-1))) < 1e-6
+
+if __name__ == "__main__":
+    test()
+```
+
+Recuerda que esta es una implementación simplificada y básica. Puedes mejorarla según tus necesidades específicas.
+
+Para probar el código, asegúrate de tener un compilador de Verilog como ISE o Vivado instalado en tu sistema. Luego, puedes simular el circuito utilizando herramientas como ModelSim o Vivado Simulator.
+
+En cuanto al modelo en Python, puedes ejecutarlo directamente con la función `test()` para comprobar que la salida del producto cruzado esté dentro de los límites esperados. Recuerda importar las bibliotecas necesarias (`math`) y configurar el entorno de trabajo adecuadamente.
+
+Espero que esto te ayude a resolver tu tarea. ¡Buena suerte!

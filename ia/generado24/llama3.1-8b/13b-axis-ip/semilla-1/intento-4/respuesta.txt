@@ -1,0 +1,62 @@
+El problema es que la sintaxis del condicional `@` no se aplica a los puertos de entrada.
+
+En su lugar, debemos usar la sintaxis correcta para referirnos a los puertos de entrada en el flujo de entrada. Aquí te dejo el fichero ip.yaml corregido:
+```yaml
+nombre: ganancia
+titulo: Ganancia con saturación y contrapresión en los dos lados
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: axis_ganancia
+  ficheros: [rtl/axis_ganancia.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  W:     {valor: 16, descripcion: anchos de los puertos}
+  SH:    {valor: 8, descripcion: desplazamiento en la ganancia}
+  MODO:  {valor: 2, descripcion: modo de operación}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 1, puerto: en, descripcion: habilita el núcleo}
+  - {nombre: GANANCIA, acceso: ro, puerto: ganancia, descripcion: valor de la ganancia}
+flujos:
+  entrada:
+    - nombre: x
+      datos: s_axis_tdata[15:0]
+      valido: "@s_axis_valid && @s_axis_ready"
+      listo: "~llena"
+      ultimo: "@cada 4"
+      signo: true
+  salida:
+    - nombre: y
+      datos: m_axis_tdata[15:0]
+      valido: m_axis_tvalid
+      listo: "m_axis_tready"
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: clk_o, puerto: clk, descripcion: reloj del núcleo}
+prueba:
+  parametros: {F_CLK: 100000000}
+  bucle: {}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "ganancia(x, 256)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```
+He cambiado la línea `valido: "@s_axis_tvalid && s_axis_tready"` en el flujo de entrada a `valido: "@s_axis_valid && @s_axis_ready"`. Esto debería solucionar el problema. ¡Espero que esto funcione ahora!

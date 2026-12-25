@@ -1,0 +1,83 @@
+{
+ "id": "02-e10-mac48",
+ "capitulo": 2,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_mac.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 36.2,
+   "tokens": 306,
+   "tokens_prompt": 2096,
+   "lineas": 35,
+   "objetivo": "mac",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:7: error: val is not a valid l-value in mac.\ngenerado.v:1:      : val is declared here as wire.\ngenerado.v:14: warning: Part select [47:36] is selecting after the vector prod[35:0].\ngenerado.v:14:        : Replacing the out of bound bits with 'bx.\ngenerado.v:15: error: Too many arguments (2, expecting 1) in call to function.\ngenerado.v:17: error: val is not a valid l-value in mac.\ngenerado.v:1:      : val is declared here as wire.\ngenerado.v:20: error: val is not a valid l-value in mac.\ngenerado.v:1:      : val is declared here as wire.\ngenerado.v:22: error: val is not a valid l-value in mac.\ngenerado.v:1:      : val is declared here as wire.\n5 error(s) during elaboration.\n",
+   "segundos_banco": 0.4,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.4
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 50.4,
+   "tokens": 439,
+   "tokens_prompt": 2665,
+   "lineas": 35,
+   "objetivo": "mac",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:14: warning: Part select [47:36] is selecting after the vector prod[35:0].\ngenerado.v:14:        : Replacing the out of bound bits with 'bx.\ngenerado.v:15: error: Too many arguments (2, expecting 1) in call to function.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 58.7,
+   "tokens": 487,
+   "tokens_prompt": 3232,
+   "lineas": 35,
+   "objetivo": "mac",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:12: warning: Part select [47:0] is selecting after the vector prod[35:0].\ngenerado.v:12:        : Replacing the out of bound bits with 'bx.\ngenerado.v:14: warning: Part select [47:36] is selecting after the vector prod[35:0].\ngenerado.v:14:        : Replacing the out of bound bits with 'bx.\ngenerado.v:15: error: Too many arguments (2, expecting 1) in call to function.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 60.6,
+   "tokens": 496,
+   "tokens_prompt": 3896,
+   "lineas": 35,
+   "objetivo": "mac",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:12: warning: Part select [47:0] is selecting after the vector prod[35:0].\ngenerado.v:12:        : Replacing the out of bound bits with 'bx.\ngenerado.v:14: warning: Part select [47:36] is selecting after the vector prod[35:0].\ngenerado.v:14:        : Replacing the out of bound bits with 'bx.\ngenerado.v:15: error: Too many arguments (2, expecting 1) in call to function.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

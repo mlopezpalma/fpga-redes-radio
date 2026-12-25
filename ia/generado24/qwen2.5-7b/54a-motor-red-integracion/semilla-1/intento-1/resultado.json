@@ -1,0 +1,14 @@
+{
+ "intento": 1,
+ "segundos_generacion": 9.4,
+ "tokens": 395,
+ "tokens_prompt": 4422,
+ "espera_cerrojo": 0.0,
+ "lineas": 50,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "sin la cabecera",
+ "errores": "                 ^~~~~~~~~~~~~~~~~~\nmotor.c: In function ‘motor_pon_cfg_dato_valor’:\nmotor.c:22:21: error: ‘MOTOR_CFG_DATO_OFS’ undeclared (first use in this function)\n   22 |     MOTOR_REG(base, MOTOR_CFG_DATO_OFS) = v;\n      |                     ^~~~~~~~~~~~~~~~~~\nmotor.c: In function ‘motor_dispara_ctrl_we’:\nmotor.c:26:38: error: ‘MOTOR_CTRL_OFS’ undeclared (first use in this function)\n   26 |     uint32_t valor = MOTOR_REG(base, MOTOR_CTRL_OFS);\n      |                                      ^~~~~~~~~~~~~~\nmotor.c:27:48: error: ‘MOTOR_CTRL_WE_MSK’ undeclared (first use in this function)\n   27 |     MOTOR_REG(base, MOTOR_CTRL_OFS) = (valor | MOTOR_CTRL_WE_MSK);\n      |                                                ^~~~~~~~~~~~~~~~~\nmotor.c: In function ‘motor_espera’:\nmotor.c:33:34: error: ‘MOTOR_ESTADO_OFS’ undeclared (first use in this function)\n   33 |         estado = MOTOR_REG(base, MOTOR_ESTADO_OFS);\n      |                                  ^~~~~~~~~~~~~~~~\nmotor.c:34:24: error: ‘MOTOR_ESTADO_RES_MSK’ undeclared (first use in this function)\n   34 |     } while ((estado & MOTOR_ESTADO_RES_MSK) == 0);\n      |                        ^~~~~~~~~~~~~~~~~~~~\nmotor.c:35:18: error: ‘MOTOR_ESTADO_DESB_MSK’ undeclared (first use in this function)\n   35 |     if (estado & MOTOR_ESTADO_DESB_MSK)\n      |                  ^~~~~~~~~~~~~~~~~~~~~\nmotor.c: In function ‘motor_carga’:\nmotor.c:45:39: error: implicit declaration of function ‘MOTOR_CAMPO’; did you mean ‘MOTOR_TAMANO’? [-Werror=implicit-function-declaration]\n   45 |         motor_pon_cfg_dir_valor(base, MOTOR_CAMPO(dato[i], MOTOR_CFG_DIR_VALOR_MSK));\n      |                                       ^~~~~~~~~~~\n      |                                       MOTOR_TAMANO\nmotor.c:45:60: error: ‘MOTOR_CFG_DIR_VALOR_MSK’ undeclared (first use in this function)\n   45 |         motor_pon_cfg_dir_valor(base, MOTOR_CAMPO(dato[i], MOTOR_CFG_DIR_VALOR_MSK));\n      |                                                            ^~~~~~~~~~~~~~~~~~~~~~~\nmotor.c: In function ‘motor_comprueba’:\nmotor.c:7:1: error: control reaches end of non-void function [-Werror=return-type]\n    7 | }\n      | ^\nmotor.c: In function ‘motor_cfg_dir_valor’:\nmotor.c:11:1: error: control reaches end of non-void function [-Werror=return-type]\n   11 | }\n      | ^\nmotor.c: In function ‘motor_cfg_dato_valor’:\nmotor.c:19:1: error: control reaches end of non-void function [-Werror=return-type]\n   19 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

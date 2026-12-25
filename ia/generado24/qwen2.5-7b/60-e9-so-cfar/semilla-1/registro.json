@@ -1,0 +1,82 @@
+{
+ "id": "60-e9-so-cfar",
+ "capitulo": 60,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 8.8,
+   "tokens": 527,
+   "tokens_prompt": 671,
+   "lineas": 40,
+   "objetivo": "cfar_so",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "r ent_pot[34:0].\ngenerado.v:6:        : Replacing select with a constant 1'bx.\ngenerado.v:6: warning: Constant bit select [126] is after vector ent_pot[34:0].\ngenerado.v:6:        : Replacing select with a constant 1'bx.\ngenerado.v:6: warning: Constant bit select [127] is after vector ent_pot[34:0].\ngenerado.v:6:        : Replacing select with a constant 1'bx.\ngenerado.v:23: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:23: error: Part select expressions must be constant.\ngenerado.v:23:      : This lsb expression violates the rule: (i)*('sd2)\ngenerado.v:23: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:23: error: Part select expressions must be constant.\ngenerado.v:23:      : This msb expression violates the rule: (((i)*('sd2))+(G))-('sd1)\ngenerado.v:23: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:23: error: Part select expressions must be constant.\ngenerado.v:23:      : This lsb expression violates the rule: (i)*('sd2)\ngenerado.v:23: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:23: error: Part select expressions must be constant.\ngenerado.v:23:      : This msb expression violates the rule: (((i)*('sd2))+(G))-('sd1)\ngenerado.v:24: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:24: error: Part select expressions must be constant.\ngenerado.v:24:      : This lsb expression violates the rule: ((i)+('sd1))*('sd2)\ngenerado.v:24: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:24: error: Part select expressions must be constant.\ngenerado.v:24:      : This msb expression violates the rule: ((((i)+('sd1))*('sd2))+(G))-('sd1)\ngenerado.v:24: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:24: error: Part select expressions must be constant.\ngenerado.v:24:      : This lsb expression violates the rule: ((i)+('sd1))*('sd2)\ngenerado.v:24: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:24: error: Part select expressions must be constant.\ngenerado.v:24:      : This msb expression violates the rule: ((((i)+('sd1))*('sd2))+(G))-('sd1)\ngenerado.v:36: error: Concatenation operand \"((zi['sd31:'sd24])>((TQ)*((zd['sd31:'sd24])>>('sd7))))?('sd1):('sd0)\" has indefinite width.\n17 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 14.4,
+   "tokens": 629,
+   "tokens_prompt": 6103,
+   "lineas": 40,
+   "objetivo": "cfar_so",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "r ent_pot[34:0].\ngenerado.v:6:        : Replacing select with a constant 1'bx.\ngenerado.v:6: warning: Constant bit select [126] is after vector ent_pot[34:0].\ngenerado.v:6:        : Replacing select with a constant 1'bx.\ngenerado.v:6: warning: Constant bit select [127] is after vector ent_pot[34:0].\ngenerado.v:6:        : Replacing select with a constant 1'bx.\ngenerado.v:23: error: A reference to a wire or reg (`k') is not allowed in a constant expression.\ngenerado.v:23: error: Part select expressions must be constant.\ngenerado.v:23:      : This lsb expression violates the rule: (k)*('sd2)\ngenerado.v:23: error: A reference to a wire or reg (`k') is not allowed in a constant expression.\ngenerado.v:23: error: Part select expressions must be constant.\ngenerado.v:23:      : This msb expression violates the rule: (((k)*('sd2))+(G))-('sd1)\ngenerado.v:23: error: A reference to a wire or reg (`k') is not allowed in a constant expression.\ngenerado.v:23: error: Part select expressions must be constant.\ngenerado.v:23:      : This lsb expression violates the rule: (k)*('sd2)\ngenerado.v:23: error: A reference to a wire or reg (`k') is not allowed in a constant expression.\ngenerado.v:23: error: Part select expressions must be constant.\ngenerado.v:23:      : This msb expression violates the rule: (((k)*('sd2))+(G))-('sd1)\ngenerado.v:24: error: A reference to a wire or reg (`k') is not allowed in a constant expression.\ngenerado.v:24: error: Part select expressions must be constant.\ngenerado.v:24:      : This lsb expression violates the rule: ((k)+('sd1))*('sd2)\ngenerado.v:24: error: A reference to a wire or reg (`k') is not allowed in a constant expression.\ngenerado.v:24: error: Part select expressions must be constant.\ngenerado.v:24:      : This msb expression violates the rule: ((((k)+('sd1))*('sd2))+(G))-('sd1)\ngenerado.v:24: error: A reference to a wire or reg (`k') is not allowed in a constant expression.\ngenerado.v:24: error: Part select expressions must be constant.\ngenerado.v:24:      : This lsb expression violates the rule: ((k)+('sd1))*('sd2)\ngenerado.v:24: error: A reference to a wire or reg (`k') is not allowed in a constant expression.\ngenerado.v:24: error: Part select expressions must be constant.\ngenerado.v:24:      : This msb expression violates the rule: ((((k)+('sd1))*('sd2))+(G))-('sd1)\ngenerado.v:36: error: Concatenation operand \"((zi['sd31:'sd24])>(((TQ)*(zd['sd31:'sd24]))>>('sd7)))?('sd1):('sd0)\" has indefinite width.\n17 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 18.5,
+   "tokens": 709,
+   "tokens_prompt": 11637,
+   "lineas": 40,
+   "objetivo": "cfar_so",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "r ent_pot[34:0].\ngenerado.v:6:        : Replacing select with a constant 1'bx.\ngenerado.v:6: warning: Constant bit select [126] is after vector ent_pot[34:0].\ngenerado.v:6:        : Replacing select with a constant 1'bx.\ngenerado.v:6: warning: Constant bit select [127] is after vector ent_pot[34:0].\ngenerado.v:6:        : Replacing select with a constant 1'bx.\ngenerado.v:23: error: A reference to a wire or reg (`k') is not allowed in a constant expression.\ngenerado.v:23: error: Part select expressions must be constant.\ngenerado.v:23:      : This lsb expression violates the rule: (k)*('sd2)\ngenerado.v:23: error: A reference to a wire or reg (`k') is not allowed in a constant expression.\ngenerado.v:23: error: Part select expressions must be constant.\ngenerado.v:23:      : This msb expression violates the rule: (((k)*('sd2))+(G))-('sd1)\ngenerado.v:23: error: A reference to a wire or reg (`k') is not allowed in a constant expression.\ngenerado.v:23: error: Part select expressions must be constant.\ngenerado.v:23:      : This lsb expression violates the rule: (k)*('sd2)\ngenerado.v:23: error: A reference to a wire or reg (`k') is not allowed in a constant expression.\ngenerado.v:23: error: Part select expressions must be constant.\ngenerado.v:23:      : This msb expression violates the rule: (((k)*('sd2))+(G))-('sd1)\ngenerado.v:24: error: A reference to a wire or reg (`k') is not allowed in a constant expression.\ngenerado.v:24: error: Part select expressions must be constant.\ngenerado.v:24:      : This lsb expression violates the rule: ((k)+('sd1))*('sd2)\ngenerado.v:24: error: A reference to a wire or reg (`k') is not allowed in a constant expression.\ngenerado.v:24: error: Part select expressions must be constant.\ngenerado.v:24:      : This msb expression violates the rule: ((((k)+('sd1))*('sd2))+(G))-('sd1)\ngenerado.v:24: error: A reference to a wire or reg (`k') is not allowed in a constant expression.\ngenerado.v:24: error: Part select expressions must be constant.\ngenerado.v:24:      : This lsb expression violates the rule: ((k)+('sd1))*('sd2)\ngenerado.v:24: error: A reference to a wire or reg (`k') is not allowed in a constant expression.\ngenerado.v:24: error: Part select expressions must be constant.\ngenerado.v:24:      : This msb expression violates the rule: ((((k)+('sd1))*('sd2))+(G))-('sd1)\ngenerado.v:36: error: Concatenation operand \"((zi['sd31:'sd24])>(((TQ)*(zd['sd31:'sd24]))>>('sd7)))?('sd1):('sd0)\" has indefinite width.\n17 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 29.9,
+   "tokens": 852,
+   "tokens_prompt": 16106,
+   "lineas": 50,
+   "objetivo": "cfar_so",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "r ent_pot[34:0].\ngenerado.v:6:        : Replacing select with a constant 1'bx.\ngenerado.v:6: warning: Constant bit select [126] is after vector ent_pot[34:0].\ngenerado.v:6:        : Replacing select with a constant 1'bx.\ngenerado.v:6: warning: Constant bit select [127] is after vector ent_pot[34:0].\ngenerado.v:6:        : Replacing select with a constant 1'bx.\ngenerado.v:25: error: A reference to a wire or reg (`k') is not allowed in a constant expression.\ngenerado.v:25: error: Part select expressions must be constant.\ngenerado.v:25:      : This lsb expression violates the rule: (k)*('sd2)\ngenerado.v:25: error: A reference to a wire or reg (`k') is not allowed in a constant expression.\ngenerado.v:25: error: Part select expressions must be constant.\ngenerado.v:25:      : This msb expression violates the rule: (((k)*('sd2))+(G))-('sd1)\ngenerado.v:25: error: A reference to a wire or reg (`k') is not allowed in a constant expression.\ngenerado.v:25: error: Part select expressions must be constant.\ngenerado.v:25:      : This lsb expression violates the rule: (k)*('sd2)\ngenerado.v:25: error: A reference to a wire or reg (`k') is not allowed in a constant expression.\ngenerado.v:25: error: Part select expressions must be constant.\ngenerado.v:25:      : This msb expression violates the rule: (((k)*('sd2))+(G))-('sd1)\ngenerado.v:26: error: A reference to a wire or reg (`k') is not allowed in a constant expression.\ngenerado.v:26: error: Part select expressions must be constant.\ngenerado.v:26:      : This lsb expression violates the rule: ((k)+('sd1))*('sd2)\ngenerado.v:26: error: A reference to a wire or reg (`k') is not allowed in a constant expression.\ngenerado.v:26: error: Part select expressions must be constant.\ngenerado.v:26:      : This msb expression violates the rule: ((((k)+('sd1))*('sd2))+(G))-('sd1)\ngenerado.v:26: error: A reference to a wire or reg (`k') is not allowed in a constant expression.\ngenerado.v:26: error: Part select expressions must be constant.\ngenerado.v:26:      : This lsb expression violates the rule: ((k)+('sd1))*('sd2)\ngenerado.v:26: error: A reference to a wire or reg (`k') is not allowed in a constant expression.\ngenerado.v:26: error: Part select expressions must be constant.\ngenerado.v:26:      : This msb expression violates the rule: ((((k)+('sd1))*('sd2))+(G))-('sd1)\ngenerado.v:46: error: Concatenation operand \"((zi['sd31:'sd24])>(((TQ)*(zd['sd31:'sd24]))>>('sd7)))?('sd1):('sd0)\" has indefinite width.\n17 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

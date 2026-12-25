@@ -1,0 +1,44 @@
+```yaml
+nombre: 57a-mlp-hls4ml
+titulo: MLP de HLS4ML con BZ=21
+version: "1.0"
+nucleo:
+  modulo: mlp_hls4ml
+  ficheros: [rtl/mlp_hls4ml.v, rtl/rtl/*.v]
+  datos: [rtl/pesos.json]
+  reloj: clk
+  reset: rst
+parametros:
+  BZ: {valor: 21, descripcion: "Número de logits por transacción"}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: "Habilita la red"}
+  - nombre: ESTADO
+    campos:
+      - {nombre: FIN, bits: "1", acceso: w1c, reset: 0, puerto: fin, descripcion: "Fin de transacción"}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_valido
+      listo: x_listo
+      signo: true
+  salida:
+    - nombre: z
+      datos: z
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: x_valido, puerto: ap_start, reposo: 1}
+prueba:
+  parametros: {BZ: 21}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {z: "modelo.red(x, pesos)[1]"}
+```

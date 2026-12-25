@@ -1,0 +1,106 @@
+{
+ "id": "48-e9-quita-cp",
+ "capitulo": 48,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 11.9,
+   "tokens": 688,
+   "tokens_prompt": 630,
+   "lineas": 51,
+   "objetivo": "quita_cp",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_quita_cp/icarus": {
+     "pasan": 0,
+     "fallan": 1,
+     "segundos": 0.3
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_quita_cp.desde_48a failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_quita_cp.py\", line 46, in desde_48a\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_quita_cp.desde_48a        FAIL          35.00           0.00       9582.12  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.7,
+   "tipo_fallo": "no sintetizable",
+   "segundos_juez": 0.7
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 14.5,
+   "tokens": 833,
+   "tokens_prompt": 1481,
+   "lineas": 54,
+   "objetivo": "quita_cp",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:44: error: Concatenation operand \"((re[((CP)+((i)*('sd8)))+('sd7)])G('sd0))?('sd1):('sd0)\" has indefinite width.\ngenerado.v:44: error: Concatenation operand \"((im[((CP)+((i)*('sd8)))+('sd7)])G('sd0))?('sd1):('sd0)\" has indefinite width.\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 12.9,
+   "tokens": 726,
+   "tokens_prompt": 2462,
+   "lineas": 51,
+   "objetivo": "quita_cp",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:44: syntax error\ngenerado.v:44: error: malformed statement\ngenerado.v:45: syntax error\ngenerado.v:45: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 12.8,
+   "tokens": 709,
+   "tokens_prompt": 3274,
+   "lineas": 57,
+   "objetivo": "quita_cp",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_quita_cp/icarus": {
+     "pasan": 0,
+     "fallan": 1,
+     "segundos": 0.3
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_quita_cp.desde_48a failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_quita_cp.py\", line 46, in desde_48a\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_quita_cp.desde_48a        FAIL          35.00           0.00       9083.91  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.7,
+   "tipo_fallo": "no sintetizable",
+   "segundos_juez": 0.7
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

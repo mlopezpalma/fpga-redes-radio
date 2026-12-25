@@ -1,0 +1,68 @@
+```yaml
+nombre: fft28a
+titulo: FFT de 256 puntos con W = 16 y escala -1
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: fft28a_ts
+  ficheros: [rtl/fft28a_ts.v]
+  datos: [rtl/w256.hex]
+  reloj: clk
+  reset: rst
+parametros:
+  N:     {valor: 256, descripcion: puntos}
+  W:     {valor: 16, const: true, expone: true}
+  ESCALA:{valor: -1, const: true}
+  INVERSA:{valor: 0, const: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita todo el cauce}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: ocupación del FIFO de salida}
+flujos:
+  entrada:
+    - nombre: x
+      datos: [ent_re[15:0], ent_im[31:16]]
+      valido: ent_val
+      listo: ~llena
+      signo: true
+  salida:
+    - nombre: y
+      datos: [sal_re, sal_im]
+      usuario: sal_k
+      valido: sal_val
+      listo: sal_ini
+      pide: lee
+      latencia: "2*N + 3*($clog2(N)) + 1"
+      fifo: 2048
+      credito: ent_val
+interrupciones:
+  - {nombre: irq, fuente: [CUENTA], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: clk, puerto: clk, descripcion: reloj del diseño, reposo: 0}
+prueba:
+  parametros: {F_CLK: 100000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: tonos
+      programa:
+        ent_val: 1
+        ent_re: [32767] + [0]*45
+        ent_im: [0]
+      sal_val: 1
+      sal_re: modelo.fft([ent_re, ent_im], N=256, W=16)[0]
+      sal_im: modelo.fft([ent_re, ent_im], N=256, W=16)[1]
+    - nombre: ruido
+      programa:
+        ent_val: 1
+        ent_re: [np.random.randint(-32768, 32767) for _ in range(50)]
+        ent_im: [np.random.randint(-32768, 32767) for _ in range(50)]
+      sal_val: 1
+      sal_re: modelo.fft([ent_re, ent_im], N=256, W=16)[0]
+      sal_im: modelo.fft([ent_re, ent_im], N=256, W=16)[1]
+    - nombre: ceros
+      programa:
+        ent_val: 0
+        sal_val: 0
+```

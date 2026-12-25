@@ -1,0 +1,14 @@
+{
+ "intento": 1,
+ "segundos_generacion": 6.3,
+ "tokens": 357,
+ "tokens_prompt": 961,
+ "espera_cerrojo": 0.0,
+ "lineas": 39,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "sin la cabecera",
+ "errores": "in this function)\n    5 |     if (INTEGRADOR_REG(base, INTEGRADOR_ID_OFS) != INTEGRADOR_ID_RESET)\n      |                                                    ^~~~~~~~~~~~~~~~~~~\nintegrador_driver.c:9:44: error: ‘INTEGRADOR_ESTADO_OFS’ undeclared (first use in this function)\n    9 |     uint32_t estado = INTEGRADOR_REG(base, INTEGRADOR_ESTADO_OFS);\n      |                                            ^~~~~~~~~~~~~~~~~~~~~\nintegrador_driver.c:10:22: error: ‘INTEGRADOR_ESTADO_SAT_POS’ undeclared (first use in this function)\n   10 |     while ((estado & INTEGRADOR_ESTADO_SAT_POS) == 0)\n      |                      ^~~~~~~~~~~~~~~~~~~~~~~~~\nintegrador_driver.c:15:9: error: implicit declaration of function ‘integrador_pon_ctrl_resta’ [-Werror=implicit-function-declaration]\n   15 |         integrador_pon_ctrl_resta(base, 1);\n      |         ^~~~~~~~~~~~~~~~~~~~~~~~~\nintegrador_driver.c:18:5: error: implicit declaration of function ‘integrador_borra_estado_saturo’ [-Werror=implicit-function-declaration]\n   18 |     integrador_borra_estado_saturo(base);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nintegrador_driver.c:21:5: error: implicit declaration of function ‘integrador_pon_ctrl_irq_en’ [-Werror=implicit-function-declaration]\n   21 |     integrador_pon_ctrl_irq_en(base, 1);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~\nintegrador_driver.c: In function ‘integ_lee’:\nintegrador_driver.c:27:42: error: ‘INTEGRADOR_ACUM_OFS’ undeclared (first use in this function)\n   27 |     int32_t valor = INTEGRADOR_REG(base, INTEGRADOR_ACUM_OFS);\n      |                                          ^~~~~~~~~~~~~~~~~~~\nintegrador_driver.c: In function ‘integ_saturo’:\nintegrador_driver.c:34:44: error: ‘INTEGRADOR_ESTADO_OFS’ undeclared (first use in this function)\n   34 |     uint32_t saturo = INTEGRADOR_REG(base, INTEGRADOR_ESTADO_OFS);\n      |                                            ^~~~~~~~~~~~~~~~~~~~~\nintegrador_driver.c:35:19: error: ‘INTEGRADOR_ESTADO_SATURO_MSK’ undeclared (first use in this function)\n   35 |     if ((saturo & INTEGRADOR_ESTADO_SATURO_MSK) != 0)\n      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\nintegrador_driver.c:37:22: error: ‘INTEGRADOR_ESTADO_SAT_POS’ undeclared (first use in this function)\n   37 |     return (saturo & INTEGRADOR_ESTADO_SAT_POS) != 0;\n      |                      ^~~~~~~~~~~~~~~~~~~~~~~~~\nintegrador_driver.c:38:1: error: control reaches end of non-void function [-Werror=return-type]\n   38 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

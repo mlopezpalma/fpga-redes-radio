@@ -1,0 +1,32 @@
+{
+ "intento": 4,
+ "segundos_generacion": 21.6,
+ "tokens": 1061,
+ "tokens_prompt": 8057,
+ "lineas": 80,
+ "objetivo": "conmutador_sb",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": false,
+ "simulacion": {
+  "test_conmutador_sb/icarus": {
+   "pasan": 0,
+   "fallan": 3,
+   "segundos": 0.2
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 4,
+  "senales": [
+   "m_tvalid"
+  ],
+  "lsb1": 0.833,
+  "prueba": "test_conmutador_sb"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_conmutador_sb.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_conmutador_sb.py\", line 163, in aleatoria\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: conmutador_sb contains no child object named s_tready. Did you mean: 'm_tready'?\nINFO     cocotb.regression                  running test_conmutador_sb.crossbar_y_bus (2/3)\nWARNING  cocotb.regression                  test_conmutador_sb.crossbar_y_bus failed\n                                                          File \"test_conmutador_sb.py\", line 179, in crossbar_y_bus\nINFO     cocotb.regression                  running test_conmutador_sb.arbitraje (3/3)\nWARNING  cocotb.regression                  test_conmutador_sb.arbitraje failed\n                                                          File \"test_conmutador_sb.py\", line 193, in arbitraje\nINFO     cocotb.regression                  *******************************************************************************************\n                                                        ** test_conmutador_sb.aleatoria        FAIL          30.00           0.00      42683.00  **\n                                                        ** test_conmutador_sb.crossbar_y_bus   FAIL          40.00           0.00     113146.81  **\n                                                        ** test_conmutador_sb.arbitraje        FAIL          40.00           0.00     115905.09  **\n                                                        *******************************************************************************************",
+ "segundos_banco": 0.8,
+ "tipo_fallo": "no sintetizable"
+}

@@ -1,0 +1,14 @@
+{
+ "intento": 1,
+ "segundos_generacion": 16.6,
+ "tokens": 944,
+ "tokens_prompt": 971,
+ "espera_cerrojo": 0.0,
+ "lineas": 80,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "sin la cabecera",
+ "errores": "  if (CORRELADOR_CAMPO(ctrl, CORRELADOR_CTRL_EN_MSK)) {\n      |                                ^~~~~~~~~~~~~~~~~~~~~~\ncorrelador_driver.c:35:40: note: in definition of macro ‘CORRELADOR_CAMPO’\n   35 | #define CORRELADOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                        ^\ncorrelador_driver.c:67:32: note: each undeclared identifier is reported only once for each function it appears in\n   67 |     if (CORRELADOR_CAMPO(ctrl, CORRELADOR_CTRL_EN_MSK)) {\n      |                                ^~~~~~~~~~~~~~~~~~~~~~\ncorrelador_driver.c:35:40: note: in definition of macro ‘CORRELADOR_CAMPO’\n   35 | #define CORRELADOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                        ^\ncorrelador_driver.c:67:32: error: ‘CORRELADOR_CTRL_EN_MSK_POS’ undeclared (first use in this function); did you mean ‘CORRELADOR_CTRL_EN_POS’?\n   67 |     if (CORRELADOR_CAMPO(ctrl, CORRELADOR_CTRL_EN_MSK)) {\n      |                                ^~~~~~~~~~~~~~~~~~~~~~\ncorrelador_driver.c:35:52: note: in definition of macro ‘CORRELADOR_CAMPO’\n   35 | #define CORRELADOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                                    ^\ncorrelador_driver.c: In function ‘corr_borra_estado_desb’:\ncorrelador_driver.c:78:35: error: ‘CORRELADOR_ESTADO_DESB_MSK_POS’ undeclared (first use in this function); did you mean ‘CORRELADOR_ESTADO_DESB_POS’?\n   78 |         (estado & ~CORRELADOR_PON(CORRELADOR_ESTADO_DESB_MSK, 1));\n      |                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~\ncorrelador_driver.c:36:49: note: in definition of macro ‘CORRELADOR_PON’\n   36 | #define CORRELADOR_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                 ^\ncorrelador_driver.c:78:35: error: ‘CORRELADOR_ESTADO_DESB_MSK_MSK’ undeclared (first use in this function); did you mean ‘CORRELADOR_ESTADO_DESB_MSK’?\n   78 |         (estado & ~CORRELADOR_PON(CORRELADOR_ESTADO_DESB_MSK, 1));\n      |                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~\ncorrelador_driver.c:36:60: note: in definition of macro ‘CORRELADOR_PON’\n   36 | #define CORRELADOR_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                            ^\ncorrelador_driver.c: In function ‘corr_atiende’:\ncorrelador_driver.c:73:1: error: control reaches end of non-void function [-Werror=return-type]\n   73 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

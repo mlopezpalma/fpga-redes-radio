@@ -1,0 +1,32 @@
+{
+ "intento": 4,
+ "segundos_generacion": 12.9,
+ "tokens": 681,
+ "tokens_prompt": 3775,
+ "lineas": 58,
+ "objetivo": "carga_misr",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": false,
+ "simulacion": {
+  "test_carga_misr/icarus": {
+   "pasan": 0,
+   "fallan": 3,
+   "segundos": 0.2
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 0,
+  "senales": [
+   "firma"
+  ],
+  "tipo": "reset",
+  "prueba": "test_carga_misr"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_carga_misr.hasta_parar failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_carga_misr.py\", line 42, in hasta_parar\n                                                            errores += (dut.firma.value.to_unsigned() != firma) + (int(dut.fin.value) != fin)\n                                                          File \"_logic_array.py\", line 792, in to_unsigned\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_carga_misr.reset_en_marcha (2/3)\nWARNING  cocotb.regression                  test_carga_misr.reset_en_marcha failed\n                                                          File \"test_carga_misr.py\", line 52, in reset_en_marcha\nINFO     cocotb.regression                  running test_carga_misr.aleatoria (3/3)\nWARNING  cocotb.regression                  test_carga_misr.aleatoria failed\n                                                          File \"test_carga_misr.py\", line 60, in aleatoria\nINFO     cocotb.regression                  *****************************************************************************************\n                                                        ** test_carga_misr.hasta_parar       FAIL          10.00           0.00      15798.19  **\n                                                        ** test_carga_misr.reset_en_marcha   FAIL          20.00           0.00      74723.06  **\n                                                        ** test_carga_misr.aleatoria         FAIL          20.00           0.00      73543.19  **\n                                                        *****************************************************************************************",
+ "segundos_banco": 1.9,
+ "tipo_fallo": "no sintetizable"
+}

@@ -1,0 +1,14 @@
+{
+ "intento": 4,
+ "segundos_generacion": 7.3,
+ "tokens": 375,
+ "tokens_prompt": 4296,
+ "espera_cerrojo": 0.0,
+ "lineas": 40,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "C que no compila",
+ "errores": "ed from correlador_driver.c:1:\ncorrelador_driver.c: In function ‘corr_atiende’:\ncorrelador_driver.c:26:44: error: ‘CORRELATOR_ESTADO_OFS’ undeclared (first use in this function); did you mean ‘CORRELADOR_ESTADO_OFS’?\n   26 |     uint32_t estado = CORRELADOR_REG(base, CORRELATOR_ESTADO_OFS);\n      |                                            ^~~~~~~~~~~~~~~~~~~~~\ncorrelador.h:39:50: note: in definition of macro ‘CORRELADOR_REG’\n   39 |     (*(volatile uint32_t *)((uintptr_t)(base) + (ofs)))\n      |                                                  ^~~\ncorrelador_driver.c:28:34: error: ‘CORRELATOR_ESTADO_BLOQUE_MSK_MSK’ undeclared (first use in this function); did you mean ‘CORRELADOR_ESTADO_BLOQUE_MSK’?\n   28 |     if (CORRELADOR_CAMPO(estado, CORRELATOR_ESTADO_BLOQUE_MSK)) {\n      |                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncorrelador.h:40:40: note: in definition of macro ‘CORRELADOR_CAMPO’\n   40 | #define CORRELADOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                        ^\ncorrelador_driver.c:28:34: error: ‘CORRELATOR_ESTADO_BLOQUE_MSK_POS’ undeclared (first use in this function); did you mean ‘CORRELADOR_ESTADO_BLOQUE_POS’?\n   28 |     if (CORRELADOR_CAMPO(estado, CORRELATOR_ESTADO_BLOQUE_MSK)) {\n      |                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncorrelador.h:40:52: note: in definition of macro ‘CORRELADOR_CAMPO’\n   40 | #define CORRELADOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                                    ^\ncorrelador_driver.c:33:34: error: ‘CORRELATOR_ESTADO_DESB_MSK_MSK’ undeclared (first use in this function); did you mean ‘CORRELADOR_ESTADO_DESB_MSK’?\n   33 |     if (CORRELADOR_CAMPO(estado, CORRELATOR_ESTADO_DESB_MSK)) {\n      |                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~\ncorrelador.h:40:40: note: in definition of macro ‘CORRELADOR_CAMPO’\n   40 | #define CORRELADOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                        ^\ncorrelador_driver.c:33:34: error: ‘CORRELATOR_ESTADO_DESB_MSK_POS’ undeclared (first use in this function); did you mean ‘CORRELADOR_ESTADO_DESB_POS’?\n   33 |     if (CORRELADOR_CAMPO(estado, CORRELATOR_ESTADO_DESB_MSK)) {\n      |                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~\ncorrelador.h:40:52: note: in definition of macro ‘CORRELADOR_CAMPO’\n   40 | #define CORRELADOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                                    ^\n",
+ "segundos_juez": 0.0
+}

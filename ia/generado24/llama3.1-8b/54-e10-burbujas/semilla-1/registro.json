@@ -1,0 +1,94 @@
+{
+ "id": "54-e10-burbujas",
+ "capitulo": 54,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 12.3,
+   "tokens": 710,
+   "tokens_prompt": 534,
+   "lineas": 43,
+   "objetivo": "motor_burbujas",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:43: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 10.2,
+   "tokens": 590,
+   "tokens_prompt": 1303,
+   "lineas": 49,
+   "objetivo": "motor_burbujas",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:42: error: ciclos_sal is not a valid l-value in motor_burbujas.\ngenerado.v:18:      : ciclos_sal is declared here as wire.\ngenerado.v:44: error: ciclos_sal is not a valid l-value in motor_burbujas.\ngenerado.v:18:      : ciclos_sal is declared here as wire.\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 10.4,
+   "tokens": 587,
+   "tokens_prompt": 2029,
+   "lineas": 49,
+   "objetivo": "motor_burbujas",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_burbujas/icarus": {
+     "pasan": 0,
+     "fallan": 1,
+     "segundos": 0.4
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_burbujas.burbujas failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_burbujas.py\", line 17, in burbujas\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: motor_burbujas contains no child object named cfg_we\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_burbujas.burbujas         FAIL           0.00           0.03          0.00  **\n                                                        **************************************************************************************",
+   "segundos_banco": 3.8,
+   "tipo_fallo": "otro",
+   "segundos_juez": 3.8
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 11.8,
+   "tokens": 659,
+   "tokens_prompt": 2788,
+   "lineas": 51,
+   "objetivo": "motor_burbujas",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:18: syntax error\ngenerado.v:1: Errors in port declarations.\ngenerado.v:38: warning: implicit definition of wire 'burbujas'.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

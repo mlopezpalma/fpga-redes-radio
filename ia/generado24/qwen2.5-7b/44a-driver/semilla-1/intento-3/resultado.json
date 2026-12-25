@@ -1,0 +1,14 @@
+{
+ "intento": 3,
+ "segundos_generacion": 8.2,
+ "tokens": 461,
+ "tokens_prompt": 2457,
+ "espera_cerrojo": 0.0,
+ "lineas": 21,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": "ddc_canal.c: In function ‘ddc_sintoniza’:\nddc_canal.c:8:26: error: ‘f’ undeclared (first use in this function)\n    8 |     uint32_t fcw = round(f Hz / fs Hz * 4294967296.0); // 2^32\n      |                          ^\nddc_canal.c:8:26: note: each undeclared identifier is reported only once for each function it appears in\nddc_canal.c:8:27: error: expected ‘)’ before ‘Hz’\n    8 |     uint32_t fcw = round(f Hz / fs Hz * 4294967296.0); // 2^32\n      |                         ~ ^~~\n      |                           )\nddc_canal.c: In function ‘ddc_perdidas’:\nddc_canal.c:15:67: error: macro \"DDC_CAMPO\" passed 3 arguments, but takes just 2\n   15 |     if (DDC_CAMPO(estado, DDC_ESTADO_DESB_POS, DDC_ESTADO_DESB_MSK)) {\n      |                                                                   ^\nIn file included from ddc_canal.c:1:\nddc.h:28: note: macro \"DDC_CAMPO\" defined here\n   28 | #define DDC_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      | \nddc_canal.c:15:9: error: ‘DDC_CAMPO’ undeclared (first use in this function)\n   15 |     if (DDC_CAMPO(estado, DDC_ESTADO_DESB_POS, DDC_ESTADO_DESB_MSK)) {\n      |         ^~~~~~~~~\nddc_canal.c:14:14: error: unused variable ‘estado’ [-Werror=unused-variable]\n   14 |     uint32_t estado = ddc_estado_ocupacion(base);\n      |              ^~~~~~\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

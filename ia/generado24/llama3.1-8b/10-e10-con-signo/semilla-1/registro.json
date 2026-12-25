@@ -1,0 +1,83 @@
+{
+ "id": "10-e10-con-signo",
+ "capitulo": 10,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "amaranth",
+ "adjuntos": [
+  "tb/test_ordenacion.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 9.4,
+   "tokens": 487,
+   "tokens_prompt": 1740,
+   "lineas": 55,
+   "objetivo": "ordenacion",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "Traceback (most recent call last):\n  File \"generado_amaranth.py\", line 3, in <module>\n    from amaranth.synthesis import verilog\nModuleNotFoundError: No module named 'amaranth.synthesis'\n",
+   "segundos_banco": 0.2,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.2
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 12.8,
+   "tokens": 722,
+   "tokens_prompt": 2322,
+   "lineas": 91,
+   "objetivo": "ordenacion",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "  File \"generado_amaranth.py\", line 22\n    self.sal.eq((self.comparador ~ self.b) & (1 << W - 1))\n                 ^^^^^^^^^^^^^^^^^^^^^^^^\nSyntaxError: invalid syntax. Perhaps you forgot a comma?\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 14.4,
+   "tokens": 797,
+   "tokens_prompt": 3147,
+   "lineas": 92,
+   "objetivo": "ordenacion",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "  File \"generado_amaranth.py\", line 17\n    from amaranth.hdl.bits import ~\n                                  ^\nSyntaxError: invalid syntax\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 14.0,
+   "tokens": 763,
+   "tokens_prompt": 4022,
+   "lineas": 91,
+   "objetivo": "ordenacion",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "Traceback (most recent call last):\n  File \"generado_amaranth.py\", line 6, in <module>\n    from amaranth.assertions import *\nModuleNotFoundError: No module named 'amaranth.assertions'\n",
+   "segundos_banco": 0.2,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.2
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

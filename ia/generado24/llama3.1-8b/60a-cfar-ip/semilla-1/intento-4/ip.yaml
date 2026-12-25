@@ -1,0 +1,67 @@
+nombre: cfar
+titulo: Detector de ocupación CA-CFAR
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: hdl/60a-cfar/rtl/cfar_ts.v
+  ficheros: [hdl/60a-cfar/rtl/cfar_ts.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  N:     {valor: 128, descripcion: tomas}
+  WP:    {valor: 35, descripcion: bits de la potencia acumulada}
+  H:     {valor: 4, descripcion: celdas de referencia a cada lado}
+  G:     {valor: 2, descripcion: celdas de guarda a cada lado}
+  FT:    {valor: 8, descripcion: bits fraccionarios del umbral}
+  TQ:    {valor: 87, descripcion: umbral}
+  KMIN:  {valor: 1, descripcion: bin inicial}
+  KMAX:  {valor: 63, descripcion: bin final}
+  CB:    {valor: 4, descripcion: bins por canal}
+  C:     {valor: 15, descripcion: canales}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita}
+      - {nombre: IRQ_EN, bits: "1", acceso: w1c, reset: 0, puerto: irq_en, descripcion: habilita interrupción}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: contador de ciclos}
+flujos:
+  entrada:
+    - nombre: x
+      datos: [ent_k[6:0], ent_pot[WP-1:0]]
+      valido: ent_val
+      listo: ~ocupado
+      ultimo: "@cada 4"
+      signo: true
+  salida:
+    - nombre: y
+      datos: [det_k[6:0], det]
+      valido: y_val
+      listo: CTRL.EN
+      pide: lee
+      latencia: 1
+      fifo: 64
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: "modelo.cfar(x)"
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+relojes:
+  - {nombre: wclk, puerto: wclk, reset: wrst, mhz: 150}
+nativo: {bus: avalon, prefijo: avs_, latencia_lectura: 1, error: false, fuera_lee_cero: true}

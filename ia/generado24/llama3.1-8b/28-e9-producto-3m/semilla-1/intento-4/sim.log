@@ -1,0 +1,43 @@
+0.19 interpreter at /home/manuel/.venvs/fpga/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798151699
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_fft3m.aleatoria (1/2)
+                                                            Doce tramas aleatorias (semilla 239) con un 25 % de huecos.
+     0.00ns WARNING  cocotb.regression                  test_fft3m.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/28-e9-producto-3m/semilla-1/intento-4/hdl/28-e9-producto-3m/tb/test_fft3m.py", line 13, in aleatoria
+                                                            await ejecuta(dut, tramas_aleatorias(N, 12, 239), N, huecos=0.25, semilla=239)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/28-e9-producto-3m/semilla-1/intento-4/hdl/28-e9-producto-3m/tb/comun_fft.py", line 50, in ejecuta
+                                                            await reinicia(dut)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/28-e9-producto-3m/semilla-1/intento-4/hdl/28-e9-producto-3m/tb/comun_fft.py", line 34, in reinicia
+                                                            cocotb_clock = Clock(dut.clk, 10, unit="ns")
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: fft64 contains no child object named clk
+     0.00ns INFO     cocotb.regression                  running test_fft3m.extremos (2/2)
+                                                            Componentes en todo el rango (saturación) y un tono: la latencia no cambia.
+     0.00ns WARNING  cocotb.regression                  test_fft3m.extremos failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/28-e9-producto-3m/semilla-1/intento-4/hdl/28-e9-producto-3m/tb/test_fft3m.py", line 19, in extremos
+                                                            lat = await ejecuta(dut, tramas_aleatorias(N, 4, 2390, circulo=False) + [tono(N, 7, 32000)], N)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/28-e9-producto-3m/semilla-1/intento-4/hdl/28-e9-producto-3m/tb/comun_fft.py", line 50, in ejecuta
+                                                            await reinicia(dut)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/28-e9-producto-3m/semilla-1/intento-4/hdl/28-e9-producto-3m/tb/comun_fft.py", line 34, in reinicia
+                                                            cocotb_clock = Clock(dut.clk, 10, unit="ns")
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: fft64 contains no child object named clk
+     0.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_fft3m.aleatoria           FAIL           0.00           0.01          0.00  **
+                                                        ** test_fft3m.extremos            FAIL           0.00           0.00          0.00  **
+                                                        **************************************************************************************
+                                                        ** TESTS=2 PASS=0 FAIL=2 SKIP=0                  0.00           0.01          0.14  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/llama3.1-8b/28-e9-producto-3m/s1-k4/28-e9-producto-3m/icarus-test_fft3m/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_fft3m/icarus": {"pasan": 0, "fallan": 2, "segundos": 0.3}}}

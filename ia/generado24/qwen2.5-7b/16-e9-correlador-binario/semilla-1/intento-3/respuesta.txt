@@ -1,0 +1,50 @@
+He identificado que se necesita una señal `listo` para indicar cuándo está listo el resultado, y asegurarse de que esta señal sea generada correctamente. Vamos a añadir la lógica necesaria para generar la señal `listo`.
+
+```verilog
+module correlador_binario #(
+    parameter LN = 6,
+    parameter B = 8,
+    parameter W = B + LN + 1 // |y| ≤ N·2^(B−1): B − 1 + LN bits de módulo y el signo, y uno más por −(−128)
+) (
+    input wire clk,
+    input wire rst,
+    input wire val,
+    input wire [B-1:0] x,
+    output reg signed [W-1:0] y,
+    output reg listo
+);
+
+    parameter N = 64;
+    localparam LATENCIA = 3;
+
+    reg signed [W-1:0] sum_reg;
+    reg signed [W-1:0] y_reg;
+    reg [LN-1:0] count_reg;
+    wire signed [B-1:0] x_signed = val ? x : -x;
+
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
+            sum_reg <= 0;
+            y_reg <= 0;
+            count_reg <= 0;
+            listo <= 0;
+        end else if (val) begin
+            if (count_reg == LN-1) begin
+                sum_reg <= x_signed + sum_reg;
+                count_reg <= 0;
+                y_reg <= sum_reg;
+                listo <= 1;
+            end else begin
+                count_reg <= count_reg + 1;
+                listo <= 0;
+            end
+        end else if (count_reg == LN-1) begin
+            y <= y_reg;
+            listo <= 0;
+        end
+    end
+
+endmodule
+```
+
+Este código incluye una señal `listo` que se activa cuando el procesamiento de un bloque está completo. La lógica en el always block asegura que `listo` se active correctamente después del último flanco ascendente y se desactive nuevamente hasta la siguiente operación.

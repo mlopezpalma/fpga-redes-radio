@@ -1,0 +1,42 @@
+an't convert LogicArray to int: it contains non-0/1 values
+    10.00ns INFO     cocotb.regression                  running test_sentido.rebote_corto_no_cuenta (2/3)
+                                                            Pulsos más cortos que 2^M ciclos no cambian el sentido; uno largo sí.
+    30.00ns WARNING  cocotb.regression                  test_sentido.rebote_corto_no_cuenta failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/06-e8-sentido/semilla-1/intento-4/hdl/06-e8-sentido/tb/test_sentido.py", line 54, in rebote_corto_no_cuenta
+                                                            ref, e = await arranca(dut)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/06-e8-sentido/semilla-1/intento-4/hdl/06-e8-sentido/tb/test_sentido.py", line 38, in arranca
+                                                            errores = await ciclos(dut, ref, [0] * 3, rst=1)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/06-e8-sentido/semilla-1/intento-4/hdl/06-e8-sentido/tb/test_sentido.py", line 28, in ciclos
+                                                            errores += (dut.led.value.to_unsigned() != led) + (int(dut.dir.value) != pausa)
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 792, in to_unsigned
+                                                            return self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+    30.00ns INFO     cocotb.regression                  running test_sentido.aleatoria (3/3)
+                                                            5000 ciclos con un botón que rebota al azar (semilla 6): ráfagas de 1 a 3·2^M ciclos.
+    50.00ns WARNING  cocotb.regression                  test_sentido.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/06-e8-sentido/semilla-1/intento-4/hdl/06-e8-sentido/tb/test_sentido.py", line 68, in aleatoria
+                                                            ref, e = await arranca(dut)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/06-e8-sentido/semilla-1/intento-4/hdl/06-e8-sentido/tb/test_sentido.py", line 38, in arranca
+                                                            errores = await ciclos(dut, ref, [0] * 3, rst=1)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/06-e8-sentido/semilla-1/intento-4/hdl/06-e8-sentido/tb/test_sentido.py", line 28, in ciclos
+                                                            errores += (dut.led.value.to_unsigned() != led) + (int(dut.dir.value) != pausa)
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 792, in to_unsigned
+                                                            return self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+    50.00ns INFO     cocotb.regression                  *********************************************************************************************
+                                                        ** TEST                                 STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *********************************************************************************************
+                                                        ** test_sentido.barrido_libre            FAIL          10.00           0.00      20143.67  **
+                                                        ** test_sentido.rebote_corto_no_cuenta   FAIL          20.00           0.00     101665.81  **
+                                                        ** test_sentido.aleatoria                FAIL          20.00           0.00     108346.46  **
+                                                        *********************************************************************************************
+                                                        ** TESTS=3 PASS=0 FAIL=3 SKIP=0                        50.00           0.00      25826.15  **
+                                                        *********************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/qwen2.5-7b/06-e8-sentido/s1-k4/06-e8-sentido/icarus-test_sentido/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_sentido/icarus": {"pasan": 0, "fallan": 3, "segundos": 0.2}}}

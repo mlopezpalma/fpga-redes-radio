@@ -1,0 +1,76 @@
+```yaml
+nombre: reg_adc
+titulo: Controlador de ADC AD7476A
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: captura_regs
+  ficheros: [rtl/captura_regs.v, rtl/captura_spi.v, rtl/captura_adc.v]
+  datos: []
+  reloj: clk
+  reset: rst_n
+  habilita: s_axi_lite_CTRL.EN
+registros:
+  - nombre: ID
+    desp: 0x00
+    descripcion: Identificación
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: "Habilita la operación"}
+      - {nombre: PATRON, bits: "1", acceso: rw, reset: 0, puerto: patron, descripcion: "Patrón de muestreo"}
+      - {nombre: IRQ_EN, bits: "2", acceso: rw, reset: 0, puerto: irq_en, descripcion: "Habilita la interrupción"}
+  - nombre: DIVISOR
+    desp: 0x08
+    campos:
+      - {nombre: DIV, bits: "7:0", acceso: rw, reset: 4, puerto: divisor, descripcion: "Divisor de temporización"}
+  - nombre: PERIODO
+    desp: 0x0C
+    campos:
+      - {nombre: PER, bits: "23:0", acceso: rw, reset: 1000, puerto: periodo, descripcion: "Período de muestreo (ns)"}
+  - nombre: LONGITUD
+    desp: 0x10
+    campos:
+      - {nombre: LEN, bits: "15:0", acceso: rw, reset: 256, puerto: longitud, descripcion: "Longitud del patrón"}
+  - nombre: ESTADO.PERDIDA
+    desp: 0x14
+    campos:
+      - {nombre: PERDIDA, bits: "0", acceso: w1c, reset: 0, puerto: perdida, descripcion: "Perdida de muestra"}
+  - nombre: MUESTRAS
+    desp: 0x18
+    acceso: ro
+    puerto: muestras, descripcion: "Número total de muestras"
+  - nombre: PERDIDAS
+    desp: 0x1C
+    acceso: ro
+    puerto: perdidas, descripcion: "Número total de pérdidas"
+flujos:
+  entrada:
+    - nombre: x
+      datos: adc_sdo
+      valido: s_axis_x_val
+      listo: tready
+      signo: true
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.PERDIDA], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: adc_cs_n, puerto: adc_cs_n, descripcion: "Control del ADC", reposo: 1}
+  - {nombre: adc_sclk, puerto: adc_sclk, descripcion: "Reloj del ADC", reposo: 1}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1, CTRL.PATRON: 1, DIVISOR.DIV: 1, PERIODO.PER: 80, LONGITUD.LEN: 8}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.adc_serie(x)"}
+  conduit:
+    - {nombre: onda, programa: {PERIODO.PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1, DIVISOR.DIV: 1, PERIODO.PER: 80, LONGITUD.LEN: 8}, flujo: {x: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+nativo:
+  bus: axi4lite
+  prefijo: s_axi_lite_
+  latencia_lectura: 1
+  error: true
+```

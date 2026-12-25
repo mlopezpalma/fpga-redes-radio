@@ -1,0 +1,33 @@
+{
+ "intento": 2,
+ "segundos_generacion": 54.7,
+ "tokens": 581,
+ "tokens_prompt": 2853,
+ "lineas": 48,
+ "objetivo": "ordenacion",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_ordenacion/icarus": {
+   "pasan": 0,
+   "fallan": 4,
+   "segundos": 0.2
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 0,
+  "senales": [
+   "sal",
+   "sal_val"
+  ],
+  "tipo": "reset",
+  "prueba": "test_ordenacion"
+ },
+ "errores_sim": "remos y un solo distinto.\nWARNING  cocotb.regression                  test_ordenacion.dirigida failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_ordenacion.py\", line 71, in dirigida\n                                                            assert int(dut.sal_val.value) == esperado, f\"sal_val mal en {ciclo}\"\n                                                          File \"_logic.py\", line 255, in __int__\n                                                            raise ValueError(f\"Cannot convert {self!r} to int\")\n                                                        ValueError: Cannot convert Logic('X') to int\nINFO     cocotb.regression                  running test_ordenacion.cero_uno (2/4)\nWARNING  cocotb.regression                  test_ordenacion.cero_uno failed\n                                                          File \"test_ordenacion.py\", line 81, in cero_uno\nINFO     cocotb.regression                  running test_ordenacion.aleatoria (3/4)\nWARNING  cocotb.regression                  test_ordenacion.aleatoria failed\n                                                          File \"test_ordenacion.py\", line 92, in aleatoria\nINFO     cocotb.regression                  running test_ordenacion.arranque (4/4)\nWARNING  cocotb.regression                  test_ordenacion.arranque failed\n                                                          File \"test_ordenacion.py\", line 105, in arranque\n                                                        AssertionError: sal_val mal en 1\n                                                        assert 1 == False\n                                                         +  where 1 = int(Logic('1'))\n                                                        ** test_ordenacion.dirigida       FAIL          30.00           0.00      53885.31  **\n                                                        ** test_ordenacion.cero_uno       FAIL          40.00           0.00      81532.16  **\n                                                        ** test_ordenacion.aleatoria      FAIL          40.00           0.01       2928.36  **\n                                                        ** test_ordenacion.arranque       FAIL          50.00           0.00      81496.40  **\n                                                        **************************************************************************************",
+ "segundos_banco": 1.7,
+ "tipo_fallo": "reset"
+}

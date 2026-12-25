@@ -1,0 +1,33 @@
+{
+ "intento": 2,
+ "segundos_generacion": 10.8,
+ "tokens": 577,
+ "tokens_prompt": 4106,
+ "lineas": 71,
+ "objetivo": "histograma",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_histograma/icarus": {
+   "pasan": 0,
+   "fallan": 6,
+   "segundos": 1.0
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 0,
+  "senales": [
+   "listo",
+   "val_cuenta"
+  ],
+  "tipo": "reset",
+  "prueba": "test_histograma"
+ },
+ "errores_sim": "ion                  test_histograma.lectura_y_muestra_a_la_vez failed\n                                                          File \"test_histograma.py\", line 84, in lectura_y_muestra_a_la_vez\n                                                        AssertionError: 1034 ciclos distintos del modelo\n                                                        assert 1034 == 0\nINFO     cocotb.regression                  running test_histograma.satura (5/6)\nWARNING  cocotb.regression                  test_histograma.satura failed\n                                                          File \"test_histograma.py\", line 92, in satura\n                                                        AssertionError: 1025 ciclos distintos del modelo\n                                                        assert 1025 == 0\nINFO     cocotb.regression                  running test_histograma.aleatoria (6/6)\nWARNING  cocotb.regression                  test_histograma.aleatoria failed\n                                                          File \"test_histograma.py\", line 115, in aleatoria\n                                                        AssertionError: 1564 ciclos distintos del modelo\n                                                        assert 1564 == 0\nINFO     cocotb.regression                  ****************************************************************************************************\n                                                        ** test_histograma.borra_al_arrancar            FAIL           5.00           0.01        646.07  **\n                                                        ** test_histograma.lee_y_borra                  FAIL       10696.00           0.08     137045.54  **\n                                                        ** test_histograma.muestra_constante            FAIL       13736.00           0.10     143888.16  **\n                                                        ** test_histograma.lectura_y_muestra_a_la_vez   FAIL       10386.00           0.07     142713.76  **\n                                                        ** test_histograma.satura                       FAIL       10276.00           0.07     141957.01  **\n                                                        ** test_histograma.aleatoria                    FAIL       70516.00           0.53     132648.38  **\n                                                        ****************************************************************************************************",
+ "segundos_banco": 11.4,
+ "tipo_fallo": "reset"
+}

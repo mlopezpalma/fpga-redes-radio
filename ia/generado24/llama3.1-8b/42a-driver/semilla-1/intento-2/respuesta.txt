@@ -1,0 +1,25 @@
+El problema es que `mezclador_iq_ctrl_en(base)` devuelve el valor del registro CTRL.EN, pero no permite asignarle un nuevo valor.
+
+Para corregir esto, debemos utilizar la macro `MEZCLADOR_IQ_REG` para acceder al registro CTRL y cambiar su valor. Aquí está el código completo:
+
+```c
+#include "mezclador_iq.h"
+
+int mezclador_sintoniza(uintptr_t base, double f_hz, double fs_hz) {
+    if (f_hz < -fs_hz/2 || f_hz > fs_hz/2) {
+        return -1;
+    }
+    
+    uint32_t fcw = (uint32_t)((f_hz / fs_hz) * 0x100000000);
+    if (f_hz < 0) {
+        fcw |= 0x80000000; // Complemento a dos de 32 bits
+    }
+    
+    mezclador_iq_pon_fcw_valor(base, fcw);
+    MEZCLADOR_IQ_REG(base, MEZCLADOR_IQ_CTRL_OFS) = MEZCLADOR_IQ_PON(MEZCLADOR_IQ_CTRL_EN_POS, 1);
+    
+    return 0;
+}
+```
+
+En este código, utilizamos la macro `MEZCLADOR_IQ_REG` para acceder al registro CTRL y cambiar su valor. La expresión `MEZCLADOR_IQ_PON(MEZCLADOR_IQ_CTRL_EN_POS, 1)` crea un nuevo valor para el registro CTRL con el bit de control EN activado.

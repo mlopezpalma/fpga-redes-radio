@@ -1,0 +1,14 @@
+{
+ "intento": 4,
+ "segundos_generacion": 10.7,
+ "tokens": 560,
+ "tokens_prompt": 4495,
+ "espera_cerrojo": 0.0,
+ "lineas": 50,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": "error: ‘SIGMA_DELTA_ORDEN_VALOR_MSK_MSK’ undeclared (first use in this function); did you mean ‘SIGMA_DELTA_ORDEN_VALOR_MSK’?\n   30 |     return (SIGMA_DELTA_PON(SIGMA_DELTA_ORDEN_VALOR_MSK, 1)) & SIGMA_DELTA_CAMPO(SIGMA_DELTA_REG(base, SIGMA_DELTA_ORDEN_OFS), SIGMA_DELTA_ORDEN_VALOR_POS);\n      |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~\nsigma_delta.h:34:61: note: in definition of macro ‘SIGMA_DELTA_PON’\n   34 | #define SIGMA_DELTA_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                             ^\nsigma_delta_driver.c:30:128: error: ‘SIGMA_DELTA_ORDEN_VALOR_POS_MSK’ undeclared (first use in this function); did you mean ‘SIGMA_DELTA_ORDEN_VALOR_MSK’?\n   30 |     return (SIGMA_DELTA_PON(SIGMA_DELTA_ORDEN_VALOR_MSK, 1)) & SIGMA_DELTA_CAMPO(SIGMA_DELTA_REG(base, SIGMA_DELTA_ORDEN_OFS), SIGMA_DELTA_ORDEN_VALOR_POS);\n      |                                                                                                                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~\nsigma_delta.h:33:41: note: in definition of macro ‘SIGMA_DELTA_CAMPO’\n   33 | #define SIGMA_DELTA_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                         ^\nsigma_delta_driver.c:30:128: error: ‘SIGMA_DELTA_ORDEN_VALOR_POS_POS’ undeclared (first use in this function); did you mean ‘SIGMA_DELTA_ORDEN_VALOR_POS’?\n   30 |     return (SIGMA_DELTA_PON(SIGMA_DELTA_ORDEN_VALOR_MSK, 1)) & SIGMA_DELTA_CAMPO(SIGMA_DELTA_REG(base, SIGMA_DELTA_ORDEN_OFS), SIGMA_DELTA_ORDEN_VALOR_POS);\n      |                                                                                                                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~\nsigma_delta.h:33:53: note: in definition of macro ‘SIGMA_DELTA_CAMPO’\n   33 | #define SIGMA_DELTA_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                                     ^\nsigma_delta_driver.c: In function ‘sigma_delta_ctrl_en’:\nsigma_delta_driver.c:10:1: error: control reaches end of non-void function [-Werror=return-type]\n   10 | }\n      | ^\nsigma_delta_driver.c: In function ‘sigma_delta_muestra_valor’:\nsigma_delta_driver.c:23:1: error: control reaches end of non-void function [-Werror=return-type]\n   23 | }\n      | ^\nsigma_delta_driver.c: In function ‘sigma_delta_orden_valor’:\nsigma_delta_driver.c:31:1: error: control reaches end of non-void function [-Werror=return-type]\n   31 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

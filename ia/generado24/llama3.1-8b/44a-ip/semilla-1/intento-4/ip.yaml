@@ -1,0 +1,73 @@
+nombre: ddc                    # prefijo de módulos y ficheros (ddc_axi, ddc_avalon, ddc_wb)
+titulo: DDC de 44a             # lo que ve el usuario en el catálogo
+version: "1.0"                 # mayor.menor: va en el registro ID y en la VLNV libro-fpga:libro:<n>_axi:<version>
+modelo: modelo.py              # opcional: el modelo de referencia (por defecto, modelo.py de la carpeta)
+nucleo:
+  modulo: ddc                  # módulo o entidad del núcleo
+  ficheros: [hdl/44a-ddc/hdl/44a_ddc.v]       # desde la carpeta del diseño; .vhd/.vhdl → VHDL-2008
+  datos: [rtl/ddc_comp.hex, rtl/tabla_cuarto.hex]
+  reloj: clk
+  reset: rst                   # o {puerto: rst_n, activo: bajo}; síncrono. Por defecto activo alto
+  habilita: CTRL.EN            # opcional: el núcleo está en reset mientras ese campo valga 0
+  fijos: {FCW: 0x40000000}     # entradas del núcleo atadas a una constante
+parametros:
+  WX: {valor: 12, descripcion: bits del ADC}
+  WM: {valor: 18, descripcion: bits de I/Q en la cadena}
+  R: {valor: 16, descripcion: CIC}
+  NC: {valor: 4, descripcion: CIC}
+  NF: {valor: 21, descripcion: tomas del compensador}
+  WA: {valor: 36, descripcion: bits de las sumas del FIR}
+  fcw: {valor: "31", expone: true}   # expone: parámetro de la IP (solo si no cambia anchos de puertos)
+registros:
+  - nombre: CTRL
+    desp: 0x04                 # opcional: si falta, el siguiente libre
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: ...}   # sin campos: un campo VALOR
+  - {nombre: FCW, acceso: w1c, puerto: fcw, descripcion: palabra de sintonía}
+  - {nombre: ESTADO, acceso: ro, puerto: estado, descripcion: ocupación y desborde}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x                 # puerto del núcleo (tdata; se rellena a múltiplo de 8 bits)
+      valido: x_val            # entrada del núcleo; vale tvalid & tready
+      listo: "~llena"          # salida del núcleo que es tready («~» la niega); sin listo, el núcleo no frena
+      ultimo: "@cada 32"       # opcional: tlast;  usuario: ... opcional: tuser
+      signo: true              # opcional: tdata es un entero con signo (el banco lo lee así)
+  salida:
+    - nombre: y
+      datos: [y_i, y_q]
+      valido: y_val            # salidas del núcleo
+      listo: "~llena"          # entrada del núcleo que recibe tready; sin listo, la IP pone un FIFO de «fifo» palabras
+      pide: lee                # o: el núcleo entrega cuando se le pide (una FIFO), «latencia» ciclos después
+      latencia: 1
+      fifo: 16                 # potencia de 2 (por defecto 16)
+      credito: x               # una salida por cada entrada de x: x se frena para que el FIFO no desborde
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: x_o, puerto: x, descripcion: ..., reposo: 0}   # reposo: valor de una entrada en el banco
+prueba:
+  parametros: {F_CLK: 20000000}   # sustituyen a los de la IP en el banco (simulación más corta)
+  bucle: {rxd: txd}              # conduits unidos en el banco (entrada: salida)
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas:
+        y_i: "modelo.ddc([32767, -2048], fcw_de(0.26*10000000), 12, 18)"
+        y_q: "modelo.ddc([32767, 2047], fcw_de(0.26*10000000), 12, 18)"
+    - nombre: azar
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[3072] + [random.randint(-2048, 2047)]*45"}
+      salidas:
+        y_i: "modelo.ddc([3072] + [random.randint(-2048, 2047)]*45, fcw_de(0.26*10000000), 12, 18)"
+    - nombre: modelo
+      programa: {CTRL.EN: 1}
+      entradas: {x: "modelo.ddc([32767, -2048], fcw_de(0.26*10000000), 12, 18)"}
+      salidas:
+        y_i: "modelo.ddc([32767, -2048], fcw_de(0.26*10000000), 12, 18)"
+        y_q: "modelo.ddc([32767, 2047], fcw_de(0.26*10000000), 12, 18)"
+conduits:
+  - {nombre: x_o, puerto: x, descripcion: ..., reposo: 0}   # reposo: valor de una entrada en el banco

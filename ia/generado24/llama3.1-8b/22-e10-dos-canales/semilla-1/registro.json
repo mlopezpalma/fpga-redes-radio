@@ -1,0 +1,83 @@
+{
+ "id": "22-e10-dos-canales",
+ "capitulo": 22,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_captura.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 33.1,
+   "tokens": 1588,
+   "tokens_prompt": 5565,
+   "lineas": 164,
+   "objetivo": "captura_adc",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:8: syntax error\ngenerado.v:1: Errors in port declarations.\ngenerado.v:38: syntax error\ngenerado.v:38: error: Invalid module instantiation\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 29.0,
+   "tokens": 1469,
+   "tokens_prompt": 7240,
+   "lineas": 165,
+   "objetivo": "captura_adc",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:8: syntax error\ngenerado.v:1: Errors in port declarations.\ngenerado.v:39: syntax error\ngenerado.v:39: error: Invalid module instantiation\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 37.3,
+   "tokens": 1833,
+   "tokens_prompt": 8796,
+   "lineas": 232,
+   "objetivo": "captura_adc",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:64: syntax error\ngenerado.v:66: error: invalid module item.\ngenerado.v:76: syntax error\ngenerado.v:1: Errors in port declarations.\ngenerado.v:106: syntax error\ngenerado.v:106: error: Invalid module instantiation\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 37.5,
+   "tokens": 1775,
+   "tokens_prompt": 10737,
+   "lineas": 223,
+   "objetivo": "captura_adc",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:67: syntax error\ngenerado.v:1: Errors in port declarations.\ngenerado.v:97: syntax error\ngenerado.v:97: error: Invalid module instantiation\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

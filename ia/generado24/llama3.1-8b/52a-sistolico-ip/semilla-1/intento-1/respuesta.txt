@@ -1,0 +1,62 @@
+Aquí está el fichero ip.yaml completo para la IP de FPGA que describe el array sistolico:
+
+```yaml
+nombre: sistolico
+titulo: Array Sistólico
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: systolic_array
+  ficheros: [rtl/systolic_array.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  N: {valor: 4, descripcion: Tamaño del array}
+  W: {valor: 8, descripcion: Ancho de los elementos del array}
+  ACC: {valor: 24, descripcion: Anchos de los productos}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita el array}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: Contador de ciclos}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      ultimo: ent_ult
+      usuario: ent_pri
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: sal_val
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.fir(x)"}
+interrupcion:
+  - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```
+
+Este fichero describe la IP de FPGA que implementa el array sistólico. La IP tiene un controlador (CTRL) que permite habilitar o deshabilitar el array y un contador de ciclos (CUENTA). Los flujos de entrada y salida son los mismos que en el modelo de referencia. La prueba se ejecuta con la misma configuración que en el modelo de referencia.
+
+Es importante destacar que este fichero es solo una representación del diseño en formato YAML, y no es un código realizable directamente en FPGA. Para crear el diseño real, sería necesario traducir este fichero a Verilog o VHDL utilizando herramientas como Vivado o GHDL.

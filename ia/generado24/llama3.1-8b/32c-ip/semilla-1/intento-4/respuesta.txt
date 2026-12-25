@@ -1,0 +1,72 @@
+El problema es que el archivo `vga_timing.v` se encuentra en la carpeta `../32a-vga-timing/rtl`, pero en el fichero `ip.yaml` no se está especificando la ruta completa para los ficheros del núcleo.
+
+Aquí te dejo la versión corregida del fichero `ip.yaml`:
+
+```yaml
+nombre: dvi_patron_32c
+titulo: Patrón DVI (32c)
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: dvi_patron
+  ficheros: [../32a-vga-timing/rtl/vga_timing.v, ../32b-tmds/rtl/tmds.v, rtl/patron.v, rtl/dvi_patron.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  H_ACT:     {valor: 640, descripcion: ancho de línea activo}
+  V_ACT:     {valor: 480, descripcion: altura de línea activa}
+  H_FP:      {valor: 16, expone: true}
+  H_SYNC:    {valor: 48, expone: true}
+  H_BP:      {valor: 96, expone: true}
+  V_FP:      {valor: 10, expone: true}
+  V_SYNC:    {valor: 2, expone: true}
+  V_BP:      {valor: 31, expone: true}
+  H_POL:     {valor: 1, descripcion: sentido de la línea horizontal}
+  V_POL:     {valor: 0, descripcion: sentido de la línea vertical}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el núcleo}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: contador de líneas}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      ultimo: "@cada 4"
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: ""
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: tmds0, puerto: tmds0, descripcion: canal azul}
+  - {nombre: tmds1, puerto: tmds1, descripcion: canal verde}
+  - {nombre: tmds2, puerto: tmds2, descripcion: canal rojo}
+prueba:
+  parametros: {F_CLK: 10000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.salidas(100, sel, H_ACT=640, V_ACT=480)"}
+nativo:
+  bus: axi4lite
+```
+
+Sin embargo, parece que el problema no se resuelve con esta modificación. Es posible que el error esté en la forma en que se está configurando el proyecto en `ip.py`. Si sigues teniendo problemas, te recomiendo verificar la documentación de `ip.py` para asegurarte de que estás utilizando la versión correcta y que no hay ninguna otra configuración que debas realizar.
+
+Si aún así tienes problemas, te sugiero intentar con una IP más sencilla para ver si el problema está relacionado con esta específica o si es un problema general.

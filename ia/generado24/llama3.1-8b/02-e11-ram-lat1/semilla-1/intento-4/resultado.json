@@ -1,0 +1,33 @@
+{
+ "intento": 4,
+ "segundos_generacion": 7.6,
+ "tokens": 403,
+ "tokens_prompt": 3752,
+ "lineas": 38,
+ "objetivo": "ram",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_ram/icarus": {
+   "pasan": 0,
+   "fallan": 4,
+   "segundos": 0.3
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 1026,
+  "senales": [
+   "rdata",
+   "rval"
+  ],
+  "tipo": "reset",
+  "prueba": "test_ram"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_ram.llena_y_lee failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_ram.py\", line 56, in llena_y_lee\n                                                            errores += dut.rdata.value.to_unsigned() != dato\n                                                          File \"_logic_array.py\", line 792, in to_unsigned\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_ram.lee_mientras_escribe (2/4)\nWARNING  cocotb.regression                  test_ram.lee_mientras_escribe failed\n                                                          File \"test_ram.py\", line 65, in lee_mientras_escribe\nINFO     cocotb.regression                  running test_ram.aleatoria (3/4)\nWARNING  cocotb.regression                  test_ram.aleatoria failed\n                                                          File \"test_ram.py\", line 77, in aleatoria\nINFO     cocotb.regression                  running test_ram.arranque (4/4)\nWARNING  cocotb.regression                  test_ram.arranque failed\n                                                          File \"test_ram.py\", line 89, in arranque\nINFO     cocotb.regression                  ***************************************************************************************\n                                                        ** test_ram.llena_y_lee            FAIL       10260.00           0.07     143824.45  **\n                                                        ** test_ram.lee_mientras_escribe   FAIL          40.00           0.00      39123.86  **\n                                                        ** test_ram.aleatoria              FAIL         680.00           0.01      47381.33  **\n                                                        ** test_ram.arranque               FAIL          50.00           0.00      38328.10  **\n                                                        ***************************************************************************************",
+ "segundos_banco": 2.5,
+ "tipo_fallo": "reset"
+}

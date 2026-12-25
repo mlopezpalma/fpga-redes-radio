@@ -1,0 +1,65 @@
+nombre: 20b-conmutador-axis
+titulo: Núcleo conmutador de AXI4-Stream (M=4, S=2, DW=16)
+version: "1.0"
+modelo: modelo.py
+
+nucleo:
+  modulo: conmutador
+  ficheros: [rtl/conmutador.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+
+parametros:
+  M:     {valor: 4, descripcion: flujos de entrada}
+  S:     {valor: 2,descripcion: flujos de salida}
+  DW:    {valor: 16, expone: true}
+
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita el conmutador}
+      - {nombre: COMPARTIDO, bits: "1", acceso: rw, reset: 0, puerto: compartido, descripcion: Modo de conmutación compartida}
+      - {nombre: FIJA, bits: "2", acceso: rw, reset: 0, puerto: fija, descripcion: Habilita el modo de conmutación fija}
+
+flujos:
+  entrada:
+    - nombre: x
+      datos: s_tdata[63:0]
+      valido: s_tvalid[3:0]
+      listo: ~s_tready[3:0]
+      ultimo: s_tlast[3:0]
+      signo: true
+
+  salida:
+    - nombre: y
+      datos: m_tdata[31:0]
+      valido: m_tvalid[1:0]
+      listo: m_tready[1:0]
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+
+conduits:
+  - {nombre: s_tready, puerto: ~s_tvalid[3:0], descripcion: Sincroniza el s_tready con el s_tvalid}
+  - {nombre: m_tready, puerto: m_tvalid[1:0], descripcion: Sincroniza el m_tready con el m_tvalid}
+
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.conmutador(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}

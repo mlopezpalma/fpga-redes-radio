@@ -1,0 +1,54 @@
+A continuación, te presento el módulo `corrige_iq` en Verilog-2005:
+```verilog
+module corrige_iq (
+  input  wire clk,
+  input  wire rst,
+  input  wire cambia,
+  input  wire retrasa,
+  input  signed [11:0] i,
+  input  signed [11:0] q,
+  input  reg val,
+
+  output reg signed [11:0] i_o,
+  output reg signed [11:0] q_o,
+  output reg val_o
+);
+
+reg signed [11:0] i_ant;
+
+always @(posedge clk or posedge rst) begin
+  if (rst) begin
+    i_ant <= 'd0;
+  end else begin
+    if (retrasa && val) begin
+      i_ant <= i;
+    end
+  end
+end
+
+always @(posedge clk or posedge rst) begin
+  if (rst) begin
+    i_o <= 'd0;
+    q_o <= 'd0;
+    val_o <= 'd0;
+  end else begin
+    if (cambia) begin
+      i_o <= q;
+      q_o <= i_ant;
+    end else begin
+      i_o <= i_ant;
+      q_o <= q;
+    end
+    val_o <= val;
+  end
+end
+
+endmodule
+```
+Este módulo utiliza dos bloques de siempre (`always`) para manejar los registros `i_ant`, `i_o`, `q_o` y `val_o`. El primer bloque se ejecuta en cada reloj o reset, mientras que el segundo bloque se ejecuta solo cuando cambia la señal `cambia`.
+
+En el primer bloque, si se produce un reset, se inicializa `i_ant` a 0. Si se activa la señal `retrasa` y `val` es verdadera, se actualiza `i_ant` con el valor de entrada `i`. De lo contrario, no se hace nada.
+
+En el segundo bloque, si se produce un reset, se inicializan los registros de salida a 0. Si se activa la señal `cambia`, se intercambian los valores de `q` y `i_ant` en las salidas `i_o` y `q_o`. De lo contrario, se mantienen los valores actuales.
+
+Espero que esto te ayude. Recuerda que debes probar este módulo con el banco de pruebas proporcionado para verificar su funcionalidad.

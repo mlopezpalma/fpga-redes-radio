@@ -1,0 +1,81 @@
+Vamos a corregir el diseño para asegurarnos de que `listo` se establezca correctamente después de completar la división. Además, añadiremos una condición adicional para manejar el caso donde `n` es cero.
+
+```verilog
+module divisor #(parameter WX=24, parameter WN=15)(
+    input wire clk, rst,
+    input wire inicio,
+    input wire [WX-1:0] x,
+    input wire [WN-1:0] n,
+    output reg listo,
+    output reg [WX-1:0] q
+);
+    localparam WQ = WX + 1;
+    reg [WQ-1:0] s;
+    reg [WN-1:0] n_reg;
+
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
+            s <= 0;
+            q <= 0;
+            listo <= 0;
+        end else if (inicio) begin
+            s <= x;
+            n_reg <= n;
+            q <= 0;
+            listo <= 0;
+        end else if (~listo & ~n_reg[WN-1]) begin
+            if (s[n_reg] == 1'b1) begin
+                s <= {1'b0, s[WQ-2:1]};
+            end else begin
+                s <= s - n_reg;
+            end
+            q <= {q[WX-1:1], 1'b0};
+        end else if (n_reg[WN-1]) begin
+            listo <= 1;
+        end
+    end
+
+endmodule
+```
+
+Asegurémonos de que el módulo `divisor` se compila y simula correctamente. El banco de pruebas debería verificar los casos especiales y los valores al azar para asegurar la correctitud del diseño.
+
+Aquí está el código completo en un solo bloque:
+
+```verilog
+module divisor #(parameter WX=24, parameter WN=15)(
+    input wire clk, rst,
+    input wire inicio,
+    input wire [WX-1:0] x,
+    input wire [WN-1:0] n,
+    output reg listo,
+    output reg [WX-1:0] q
+);
+    localparam WQ = WX + 1;
+    reg [WQ-1:0] s;
+    reg [WN-1:0] n_reg;
+
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
+            s <= 0;
+            q <= 0;
+            listo <= 0;
+        end else if (inicio) begin
+            s <= x;
+            n_reg <= n;
+            q <= 0;
+            listo <= 0;
+        end else if (~listo & ~n_reg[WN-1]) begin
+            if (s[n_reg] == 1'b1) begin
+                s <= {1'b0, s[WQ-2:1]};
+            end else begin
+                s <= s - n_reg;
+            end
+            q <= {q[WX-1:1], 1'b0};
+        end else if (n_reg[WN-1]) begin
+            listo <= 1;
+        end
+    end
+
+endmodule
+```

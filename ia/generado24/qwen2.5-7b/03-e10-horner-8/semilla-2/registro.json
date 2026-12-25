@@ -1,0 +1,119 @@
+{
+ "id": "03-e10-horner-8",
+ "capitulo": 3,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_horner8.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 8.2,
+   "tokens": 429,
+   "tokens_prompt": 1994,
+   "lineas": 47,
+   "objetivo": "horner8",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_horner8/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 11,
+    "senales": [
+     "val_sal"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_horner8"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_horner8.coseno failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_horner8.py\", line 46, in recoge\n                                                        AttributeError: 'Logic' object has no attribute 'to_signed'\nINFO     cocotb.regression                  running test_horner8.extremos (2/4)\nWARNING  cocotb.regression                  test_horner8.extremos failed\nINFO     cocotb.regression                  running test_horner8.aleatoria (3/4)\nWARNING  cocotb.regression                  test_horner8.aleatoria failed\nINFO     cocotb.regression                  running test_horner8.latencia (4/4)\nWARNING  cocotb.regression                  test_horner8.latencia failed\n                                                          File \"test_horner8.py\", line 118, in latencia\n                                                            assert lat == modelo.latencia(e), f\"latencia {lat}, se esperaba {modelo.latencia(e)}\"\n                                                        AssertionError: latencia 1, se esperaba 9\n                                                        assert 1 == 9\n                                                         +  where 9 = <function latencia at 0x79b6a70f1480>(8)\n                                                         +    where <function latencia at 0x79b6a70f1480> = modelo.latencia\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_horner8.coseno            FAIL          30.00           0.00      31359.14  **\n                                                        ** test_horner8.extremos          FAIL          40.00           0.00     111299.69  **\n                                                        ** test_horner8.aleatoria         FAIL          40.00           0.00      67797.65  **\n                                                        ** test_horner8.latencia          FAIL         270.00           0.00     140861.46  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "latencia",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 9.6,
+   "tokens": 531,
+   "tokens_prompt": 2926,
+   "lineas": 47,
+   "objetivo": "horner8",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_horner8/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 11,
+    "senales": [
+     "val_sal"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_horner8"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_horner8.coseno failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_horner8.py\", line 46, in recoge\n                                                        AttributeError: 'Logic' object has no attribute 'to_signed'\nINFO     cocotb.regression                  running test_horner8.extremos (2/4)\nWARNING  cocotb.regression                  test_horner8.extremos failed\nINFO     cocotb.regression                  running test_horner8.aleatoria (3/4)\nWARNING  cocotb.regression                  test_horner8.aleatoria failed\nINFO     cocotb.regression                  running test_horner8.latencia (4/4)\nWARNING  cocotb.regression                  test_horner8.latencia failed\n                                                          File \"test_horner8.py\", line 118, in latencia\n                                                            assert lat == modelo.latencia(e), f\"latencia {lat}, se esperaba {modelo.latencia(e)}\"\n                                                        AssertionError: latencia 1, se esperaba 9\n                                                        assert 1 == 9\n                                                         +  where 9 = <function latencia at 0x7e7c283e5480>(8)\n                                                         +    where <function latencia at 0x7e7c283e5480> = modelo.latencia\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_horner8.coseno            FAIL          30.00           0.00      35915.97  **\n                                                        ** test_horner8.extremos          FAIL          40.00           0.00     135595.53  **\n                                                        ** test_horner8.aleatoria         FAIL          40.00           0.00      70615.11  **\n                                                        ** test_horner8.latencia          FAIL         270.00           0.00     146630.35  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "latencia",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 13.7,
+   "tokens": 728,
+   "tokens_prompt": 3960,
+   "lineas": 53,
+   "objetivo": "horner8",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:34: syntax error\ngenerado.v:34: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 13.6,
+   "tokens": 722,
+   "tokens_prompt": 4756,
+   "lineas": 53,
+   "objetivo": "horner8",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:34: syntax error\ngenerado.v:34: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

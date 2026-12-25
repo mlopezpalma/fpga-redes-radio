@@ -1,0 +1,35 @@
+module media_exp_carga #(parameter W = 16, K = 4, G = 4) (
+    input clk,
+    input rst,
+    input signed [W-1:0] x,
+    input x_val,
+    input carga,
+    output reg signed [W-1:0] acc,
+    output reg signed [W-1:0] y
+);
+
+reg signed [W-1:0] y_val;
+
+always @(posedge clk) begin
+    if (rst) begin
+        acc <= 0;
+        y <= 0;
+        y_val <= 0;
+    end else if (x_val && carga) begin
+        acc <= x << G;
+    end else begin
+        acc <= acc + ((x << G) - acc) >> K;
+    end
+end
+
+always @(posedge clk) begin
+    if (rst || !x_val) begin
+        y <= 0;
+        y_val <= 0;
+    end else begin
+        y <= (acc + (1 << (G-1))) >> G;
+        y_val <= x_val;
+    end
+end
+
+endmodule

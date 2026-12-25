@@ -1,0 +1,41 @@
+```yaml
+nombre: arbitro
+titulo: Arbitro de turno rotatorio
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: arbitro
+  ficheros: [rtl/arbitro.v]
+  datos: []
+  reloj: clk
+  reset: rst_n
+  habilita: CTRL.EN
+parametros:
+  N: {valor: 4, descripcion: peticiones}
+registros:
+  - nombre: CTRL
+    desp: 0x00
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "1", acceso: rw, reset: 1, puerto: en, descripcion: habilita}
+      - {nombre: GNT, bits: "$clog2(N)", acceso: ro, puerto: gnt, descripcion: turno rotatorio}
+  - {nombre: ESTADO, acceso: ro, puerto: estado, descripcion: estado del núcleo}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      ultimo: "@cada 1"
+      signo: true
+conduits:
+  - {nombre: req, puerto: req, descripcion: peticiones}
+prueba:
+  parametros: {}
+  bucle: {gnt: gnt}
+  flujo:
+    - nombre: paso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[15] + [0]*3"}
+      salidas: {y: "modelo.Arbitro(N).paso(x)"}
+```

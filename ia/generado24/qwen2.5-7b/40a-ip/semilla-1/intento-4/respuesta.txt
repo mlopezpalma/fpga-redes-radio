@@ -1,0 +1,48 @@
+Entendido. El problema es que `prueba` debe ser un diccionario, no una lista. Aquí tienes la corrección completa:
+
+```yaml
+nombre: complementario
+titulo: Complementario de giroscopio y acelerómetro
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: hdl/40a-complementario/complementario_ts
+  ficheros: [hdl/40a-complementario/complementario_ts.v]
+parametros:
+  - {nombre: K, valor: 8, descripcion: "Número de bits para el sesgo"}
+registros:
+  - {nombre: CTRL, desp: 0x04, campos: 
+    [{nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, 
+      descripcion: "Habilita la entrada"}]}
+  - {nombre: B0, acceso: rw, puerto: b0, 
+      descripcion: "Sesgo del giroscopio"}
+flujos:
+  entrada:
+    - nombre: wz
+      datos: [w, z]
+      valido: en
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: theta
+      datos: theta
+      valido: val_sal
+      listo: "1"
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.EN}
+conduits:
+  - {nombre: b0, puerto: b0, 
+      descripcion: "Sesgo del giroscopio", reposo: 0}
+prueba:
+  parametros: {F_CLK: 100000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: entrada
+      programa: 
+        en: 1
+        w: "[32767] + [0]*45"
+        z: "[-32768] + [-1]*45"
+      salidas: {theta: "modelo.complementario.paso(w, z, b0)"}
+```
+
+Este bloque de `ip.yaml` debería resolver el problema y pasar la comprobación.

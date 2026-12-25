@@ -1,0 +1,27 @@
+```yaml
+nombre: barrido
+titulo: Núcleo Barrido
+version: "1.0"
+nucleo:
+  modulo: barrido_ts
+  ficheros: [rtl/barrido.v]
+parametros:
+  - {nombre: DIV, valor: 2700000}
+  - {nombre: M, valor: 20}
+registros:
+  - {nombre: CTRL, desp: 0x04, campos: [{nombre: EN, bits: "0", acceso: rw, reset: 0}]}
+  - {nombre: ESTADO, acceso: ro, campos: [{nombre: LED, bits: "6-0"}, {nombre: PAUSA, bits: "8"}]}
+flujos:
+  entrada: [x]
+  salida: [y]
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, reposo: 1}
+prueba:
+  parametros: [{F_CLK: 40000000}]
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.barrido(x)"}
+```

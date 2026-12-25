@@ -1,0 +1,84 @@
+El error es claro: el nombre del archivo debe ser una cadena de caracteres con minúsculas, dígitos y guiones. Aquí te dejo el archivo `ip.yaml` corregido:
+
+```yaml
+nombre: 30c-sonometro
+titulo: Sonómetro de 16 bits con tabla log2 y nivel en dBFS
+version: "1.0"
+modelo: modelo.py
+
+nucleo:
+  modulo: sonometro
+  ficheros: [rtl/sonometro.v]
+  datos: [rtl/log2_tabla.hex]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.IRQ_EN
+  fijos: {puerto: 0}
+
+parametros:
+  N:     {valor: 16, descripcion: muestras por ventana}
+  K:     {valor: 12, descripcion: tamaño de la ventana en muestras}
+  W:     {valor: 16, descripcion: anchura del número}
+  T:     {valor: 6, descripcion: bits fraccionarios de la constante C}
+  F:     {valor: 8, descripcion: bits fraccionarios de la tabla log2}
+
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita}
+      - {nombre: IRQ_EN, bits: "1", acceso: w1c, reset: 0, puerto: none, descripcion: habilita interrupción}
+
+  - nombre: ESTADO
+    desp: 0x08
+    descripcion: Estado
+    campos:
+      - {nombre: FIN, bits: "0", acceso: w1c, reset: 0, puerto: none, descripcion: fin de ventana}
+      - {nombre: DESB, bits: "1", acceso: w1c, reset: 0, puerto: none, descripcion: desborde del FIFO}
+
+  - nombre: NIVEL
+    desp: 0x10
+    descripcion: Nivel en dBFS
+    campos:
+      - {nombre: VALOR, bits: "16-31", acceso: ro, puerto: none, descripcion: nivel actual}
+
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      ultimo: "@cada 4"
+      signo: true
+
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}
+
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.fir(x)"}
+
+conduits:
+  - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+
+interrupcion:
+  - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

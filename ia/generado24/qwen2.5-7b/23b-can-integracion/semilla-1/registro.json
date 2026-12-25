@@ -1,0 +1,78 @@
+{
+ "id": "23b-can-integracion",
+ "capitulo": 23,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "can.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 5.9,
+   "tokens": 310,
+   "tokens_prompt": 1527,
+   "espera_cerrojo": 0.0,
+   "lineas": 26,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "licit declaration of function ‘can_pon_tx_id_valor’ [-Werror=implicit-function-declaration]\n    5 |     can_pon_tx_id_valor(base, id);\n      |     ^~~~~~~~~~~~~~~~~~~\ncan_driver.c:6:5: error: implicit declaration of function ‘can_pon_tx_dlc_valor’ [-Werror=implicit-function-declaration]\n    6 |     can_pon_tx_dlc_valor(base, n);\n      |     ^~~~~~~~~~~~~~~~~~~~\ncan_driver.c:8:20: error: implicit declaration of function ‘can_pon_tx_datos_alto_valor’ [-Werror=implicit-function-declaration]\n    8 |         if (i < 4) can_pon_tx_datos_alto_valor(base, datos[i] << 24);\n      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~\ncan_driver.c:9:20: error: implicit declaration of function ‘can_pon_tx_datos_bajo_valor’ [-Werror=implicit-function-declaration]\n    9 |         else       can_pon_tx_datos_bajo_valor(base, datos[i]);\n      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~\ncan_driver.c:11:5: error: implicit declaration of function ‘can_dispara_ctrl_envia’ [-Werror=implicit-function-declaration]\n   11 |     can_dispara_ctrl_envia(base);\n      |     ^~~~~~~~~~~~~~~~~~~~~~\ncan_driver.c: In function ‘can_recibe’:\ncan_driver.c:16:10: error: implicit declaration of function ‘can_estado_rx’ [-Werror=implicit-function-declaration]\n   16 |     if (!can_estado_rx(base)) return -1;\n      |          ^~~~~~~~~~~~~\ncan_driver.c:17:11: error: implicit declaration of function ‘can_rx_id_valor’ [-Werror=implicit-function-declaration]\n   17 |     *id = can_rx_id_valor(base);\n      |           ^~~~~~~~~~~~~~~\ncan_driver.c:18:14: error: implicit declaration of function ‘can_rx_dlc_valor’ [-Werror=implicit-function-declaration]\n   18 |     *datos = can_rx_dlc_valor(base);\n      |              ^~~~~~~~~~~~~~~~\ncan_driver.c:20:32: error: implicit declaration of function ‘can_rx_datos_alto_valor’ [-Werror=implicit-function-declaration]\n   20 |         if (i < 4) datos[i] = (can_rx_datos_alto_valor(base) >> (24 - i*8)) & 0xFF;\n      |                                ^~~~~~~~~~~~~~~~~~~~~~~\ncan_driver.c:21:31: error: implicit declaration of function ‘can_rx_datos_bajo_valor’ [-Werror=implicit-function-declaration]\n   21 |         else       datos[i] = can_rx_datos_bajo_valor(base) >> (24 - i*8);\n      |                               ^~~~~~~~~~~~~~~~~~~~~~~\ncan_driver.c:23:5: error: implicit declaration of function ‘can_borra_estado_rx’ [-Werror=implicit-function-declaration]\n   23 |     can_borra_estado_rx(base);\n      |     ^~~~~~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 7.8,
+   "tokens": 431,
+   "tokens_prompt": 2548,
+   "espera_cerrojo": 0.0,
+   "lineas": 38,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "  ^~~~~~~~~~~~~~~~~~~\ncan_driver.c: At top level:\ncan_driver.c:31:6: error: conflicting types for ‘can_pon’; have ‘void(uint32_t,  uintptr_t,  uint32_t)’ {aka ‘void(unsigned int,  long unsigned int,  unsigned int)’} [-Werror]\n   31 | void can_pon(uint32_t ofs, uintptr_t base, uint32_t v) {\n      |      ^~~~~~~\ncan_driver.c:5:5: note: previous implicit declaration of ‘can_pon’ with type ‘void(uint32_t,  uintptr_t,  uint32_t)’ {aka ‘void(unsigned int,  long unsigned int,  unsigned int)’}\n    5 |     can_pon(CAN_TX_ID_VALOR_OFS + CAN_TAMANO, base, id);\n      |     ^~~~~~~\ncan_driver.c: In function ‘can_pon’:\ncan_driver.c:32:5: error: implicit declaration of function ‘CAN_REG’ [-Werror=implicit-function-declaration]\n   32 |     CAN_REG(base, ofs) |= v;\n      |     ^~~~~~~\ncan_driver.c:32:24: error: lvalue required as left operand of assignment\n   32 |     CAN_REG(base, ofs) |= v;\n      |                        ^~\ncan_driver.c: At top level:\ncan_driver.c:35:10: error: conflicting types for ‘can_rx_id_valor’; have ‘uint32_t(uintptr_t)’ {aka ‘unsigned int(long unsigned int)’}\n   35 | uint32_t can_rx_id_valor(uintptr_t base) {\n      |          ^~~~~~~~~~~~~~~\ncan_driver.c:19:11: note: previous implicit declaration of ‘can_rx_id_valor’ with type ‘int()’\n   19 |     *id = can_rx_id_valor(base);\n      |           ^~~~~~~~~~~~~~~\ncan_driver.c: In function ‘can_rx_id_valor’:\ncan_driver.c:36:12: error: implicit declaration of function ‘CAN_CAMPO’ [-Werror=implicit-function-declaration]\n   36 |     return CAN_CAMPO(CAN_REG(base, CAN_RX_ID_OFS + CAN_TAMANO), CAN_RX_ID_VALOR);\n      |            ^~~~~~~~~\ncan_driver.c:36:36: error: ‘CAN_RX_ID_OFS’ undeclared (first use in this function)\n   36 |     return CAN_CAMPO(CAN_REG(base, CAN_RX_ID_OFS + CAN_TAMANO), CAN_RX_ID_VALOR);\n      |                                    ^~~~~~~~~~~~~\ncan_driver.c:36:52: error: ‘CAN_TAMANO’ undeclared (first use in this function)\n   36 |     return CAN_CAMPO(CAN_REG(base, CAN_RX_ID_OFS + CAN_TAMANO), CAN_RX_ID_VALOR);\n      |                                                    ^~~~~~~~~~\ncan_driver.c:36:65: error: ‘CAN_RX_ID_VALOR’ undeclared (first use in this function)\n   36 |     return CAN_CAMPO(CAN_REG(base, CAN_RX_ID_OFS + CAN_TAMANO), CAN_RX_ID_VALOR);\n      |                                                                 ^~~~~~~~~~~~~~~\ncan_driver.c:37:1: error: control reaches end of non-void function [-Werror=return-type]\n   37 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 26.8,
+   "tokens": 1459,
+   "tokens_prompt": 3773,
+   "espera_cerrojo": 0.0,
+   "lineas": 132,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": " ofs) {\n      |      ^~~~~~~\ncan_driver.c:7:5: note: previous implicit declaration of ‘CAN_REG’ with type ‘void(uintptr_t,  uint32_t)’ {aka ‘void(long unsigned int,  unsigned int)’}\n    7 |     CAN_REG(base, CAN_TX_ID_OFS + CAN_TAMANO) = id;\n      |     ^~~~~~~\ncan_driver.c: In function ‘can_ctrl_irq_en’:\ncan_driver.c:39:1: error: control reaches end of non-void function [-Werror=return-type]\n   39 | }\n      | ^\ncan_driver.c: In function ‘can_estado_pend’:\ncan_driver.c:47:1: error: control reaches end of non-void function [-Werror=return-type]\n   47 | }\n      | ^\ncan_driver.c: In function ‘can_estado_hecho’:\ncan_driver.c:51:1: error: control reaches end of non-void function [-Werror=return-type]\n   51 | }\n      | ^\ncan_driver.c: In function ‘can_estado_perdido’:\ncan_driver.c:59:1: error: control reaches end of non-void function [-Werror=return-type]\n   59 | }\n      | ^\ncan_driver.c: In function ‘can_estado_rx’:\ncan_driver.c:67:1: error: control reaches end of non-void function [-Werror=return-type]\n   67 | }\n      | ^\ncan_driver.c: In function ‘can_estado_err’:\ncan_driver.c:75:1: error: control reaches end of non-void function [-Werror=return-type]\n   75 | }\n      | ^\ncan_driver.c: In function ‘can_tx_id_valor’:\ncan_driver.c:83:1: error: control reaches end of non-void function [-Werror=return-type]\n   83 | }\n      | ^\ncan_driver.c: In function ‘can_tx_dlc_valor’:\ncan_driver.c:91:1: error: control reaches end of non-void function [-Werror=return-type]\n   91 | }\n      | ^\ncan_driver.c: In function ‘can_tx_datos_alto_valor’:\ncan_driver.c:99:1: error: control reaches end of non-void function [-Werror=return-type]\n   99 | }\n      | ^\ncan_driver.c: In function ‘can_tx_datos_bajo_valor’:\ncan_driver.c:107:1: error: control reaches end of non-void function [-Werror=return-type]\n  107 | }\n      | ^\ncan_driver.c: In function ‘can_rx_id_valor’:\ncan_driver.c:115:1: error: control reaches end of non-void function [-Werror=return-type]\n  115 | }\n      | ^\ncan_driver.c: In function ‘can_rx_dlc_valor’:\ncan_driver.c:119:1: error: control reaches end of non-void function [-Werror=return-type]\n  119 | }\n      | ^\ncan_driver.c: In function ‘can_rx_datos_alto_valor’:\ncan_driver.c:123:1: error: control reaches end of non-void function [-Werror=return-type]\n  123 | }\n      | ^\ncan_driver.c: In function ‘can_rx_datos_bajo_valor’:\ncan_driver.c:127:1: error: control reaches end of non-void function [-Werror=return-type]\n  127 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 31.4,
+   "tokens": 1606,
+   "tokens_prompt": 6058,
+   "espera_cerrojo": 0.0,
+   "lineas": 128,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "pes for ‘CAN_REG’; have ‘void(uintptr_t,  uint32_t)’ {aka ‘void(long unsigned int,  unsigned int)’} [-Werror]\n  125 | void CAN_REG(uintptr_t base, uint32_t ofs) {\n      |      ^~~~~~~\ncan_driver.c:7:5: note: previous implicit declaration of ‘CAN_REG’ with type ‘void(uintptr_t,  uint32_t)’ {aka ‘void(long unsigned int,  unsigned int)’}\n    7 |     CAN_REG(base, CAN_TX_ID_OFS + CAN_TAMANO) = id;\n      |     ^~~~~~~\ncan_driver.c: In function ‘can_ctrl_irq_en’:\ncan_driver.c:39:1: error: control reaches end of non-void function [-Werror=return-type]\n   39 | }\n      | ^\ncan_driver.c: In function ‘can_estado_pend’:\ncan_driver.c:47:1: error: control reaches end of non-void function [-Werror=return-type]\n   47 | }\n      | ^\ncan_driver.c: In function ‘can_estado_perdido’:\ncan_driver.c:55:1: error: control reaches end of non-void function [-Werror=return-type]\n   55 | }\n      | ^\ncan_driver.c: In function ‘can_estado_rx’:\ncan_driver.c:63:1: error: control reaches end of non-void function [-Werror=return-type]\n   63 | }\n      | ^\ncan_driver.c: In function ‘can_estado_err’:\ncan_driver.c:71:1: error: control reaches end of non-void function [-Werror=return-type]\n   71 | }\n      | ^\ncan_driver.c: In function ‘can_tx_id_valor’:\ncan_driver.c:79:1: error: control reaches end of non-void function [-Werror=return-type]\n   79 | }\n      | ^\ncan_driver.c: In function ‘can_tx_dlc_valor’:\ncan_driver.c:87:1: error: control reaches end of non-void function [-Werror=return-type]\n   87 | }\n      | ^\ncan_driver.c: In function ‘can_tx_datos_alto_valor’:\ncan_driver.c:95:1: error: control reaches end of non-void function [-Werror=return-type]\n   95 | }\n      | ^\ncan_driver.c: In function ‘can_tx_datos_bajo_valor’:\ncan_driver.c:103:1: error: control reaches end of non-void function [-Werror=return-type]\n  103 | }\n      | ^\ncan_driver.c: In function ‘can_rx_id_valor’:\ncan_driver.c:111:1: error: control reaches end of non-void function [-Werror=return-type]\n  111 | }\n      | ^\ncan_driver.c: In function ‘can_rx_dlc_valor’:\ncan_driver.c:115:1: error: control reaches end of non-void function [-Werror=return-type]\n  115 | }\n      | ^\ncan_driver.c: In function ‘can_rx_datos_alto_valor’:\ncan_driver.c:119:1: error: control reaches end of non-void function [-Werror=return-type]\n  119 | }\n      | ^\ncan_driver.c: In function ‘can_rx_datos_bajo_valor’:\ncan_driver.c:123:1: error: control reaches end of non-void function [-Werror=return-type]\n  123 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.1
+  }
+ ],
+ "fin": true
+}

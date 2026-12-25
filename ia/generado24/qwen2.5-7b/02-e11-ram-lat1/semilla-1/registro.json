@@ -1,0 +1,155 @@
+{
+ "id": "02-e11-ram-lat1",
+ "capitulo": 2,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_ram.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 37.4,
+   "tokens": 298,
+   "tokens_prompt": 1697,
+   "lineas": 42,
+   "objetivo": "ram",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_ram/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 1.1
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 2050,
+    "senales": [
+     "rdata"
+    ],
+    "lsb1": 0.0,
+    "prueba": "test_ram"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_ram.llena_y_lee failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_ram.py\", line 56, in llena_y_lee\n                                                            assert errores == 0, f\"{errores} ciclos distintos del modelo\"\n                                                        AssertionError: 1 ciclos distintos del modelo\n                                                        assert 1 == 0\nINFO     cocotb.regression                  running test_ram.lee_mientras_escribe (2/4)\nWARNING  cocotb.regression                  test_ram.lee_mientras_escribe failed\n                                                          File \"test_ram.py\", line 65, in lee_mientras_escribe\nINFO     cocotb.regression                  running test_ram.aleatoria (3/4)\nWARNING  cocotb.regression                  test_ram.aleatoria failed\n                                                          File \"test_ram.py\", line 77, in aleatoria\n                                                        AssertionError: 1811 ciclos distintos del modelo\n                                                        assert 1811 == 0\nINFO     cocotb.regression                  running test_ram.arranque (4/4)\nWARNING  cocotb.regression                  test_ram.arranque failed\n                                                          File \"test_ram.py\", line 89, in arranque\nINFO     cocotb.regression                  ***************************************************************************************\n                                                        ** test_ram.llena_y_lee            FAIL       20501.00           0.16     128643.39  **\n                                                        ** test_ram.lee_mientras_escribe   FAIL          81.00           0.00      48546.42  **\n                                                        ** test_ram.aleatoria              FAIL       60661.00           0.48     125595.34  **\n                                                        ** test_ram.arranque               FAIL          91.00           0.00      44068.71  **\n                                                        ***************************************************************************************",
+   "segundos_banco": 7.7,
+   "tipo_fallo": "otro",
+   "segundos_juez": 7.7
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 44.5,
+   "tokens": 386,
+   "tokens_prompt": 2473,
+   "lineas": 42,
+   "objetivo": "ram",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_ram/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.9
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 2050,
+    "senales": [
+     "rdata"
+    ],
+    "lsb1": 0.0,
+    "prueba": "test_ram"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_ram.llena_y_lee failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_ram.py\", line 56, in llena_y_lee\n                                                            assert errores == 0, f\"{errores} ciclos distintos del modelo\"\n                                                        AssertionError: 1 ciclos distintos del modelo\n                                                        assert 1 == 0\nINFO     cocotb.regression                  running test_ram.lee_mientras_escribe (2/4)\nWARNING  cocotb.regression                  test_ram.lee_mientras_escribe failed\n                                                          File \"test_ram.py\", line 65, in lee_mientras_escribe\nINFO     cocotb.regression                  running test_ram.aleatoria (3/4)\nWARNING  cocotb.regression                  test_ram.aleatoria failed\n                                                          File \"test_ram.py\", line 77, in aleatoria\n                                                        AssertionError: 1811 ciclos distintos del modelo\n                                                        assert 1811 == 0\nINFO     cocotb.regression                  running test_ram.arranque (4/4)\nWARNING  cocotb.regression                  test_ram.arranque failed\n                                                          File \"test_ram.py\", line 89, in arranque\nINFO     cocotb.regression                  ***************************************************************************************\n                                                        ** test_ram.llena_y_lee            FAIL       20501.00           0.16     127749.76  **\n                                                        ** test_ram.lee_mientras_escribe   FAIL          81.00           0.00      49091.42  **\n                                                        ** test_ram.aleatoria              FAIL       60661.00           0.51     118715.80  **\n                                                        ** test_ram.arranque               FAIL          91.00           0.00      41537.76  **\n                                                        ***************************************************************************************",
+   "segundos_banco": 5.5,
+   "tipo_fallo": "otro",
+   "segundos_juez": 5.5
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 47.8,
+   "tokens": 407,
+   "tokens_prompt": 3337,
+   "lineas": 45,
+   "objetivo": "ram",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_ram/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 1.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 2050,
+    "senales": [
+     "rdata"
+    ],
+    "lsb1": 0.0,
+    "prueba": "test_ram"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_ram.llena_y_lee failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_ram.py\", line 56, in llena_y_lee\n                                                            assert errores == 0, f\"{errores} ciclos distintos del modelo\"\n                                                        AssertionError: 1 ciclos distintos del modelo\n                                                        assert 1 == 0\nINFO     cocotb.regression                  running test_ram.lee_mientras_escribe (2/4)\nWARNING  cocotb.regression                  test_ram.lee_mientras_escribe failed\n                                                          File \"test_ram.py\", line 65, in lee_mientras_escribe\nINFO     cocotb.regression                  running test_ram.aleatoria (3/4)\nWARNING  cocotb.regression                  test_ram.aleatoria failed\n                                                          File \"test_ram.py\", line 77, in aleatoria\n                                                        AssertionError: 1811 ciclos distintos del modelo\n                                                        assert 1811 == 0\nINFO     cocotb.regression                  running test_ram.arranque (4/4)\nWARNING  cocotb.regression                  test_ram.arranque failed\n                                                          File \"test_ram.py\", line 89, in arranque\nINFO     cocotb.regression                  ***************************************************************************************\n                                                        ** test_ram.llena_y_lee            FAIL       20501.00           0.16     129826.32  **\n                                                        ** test_ram.lee_mientras_escribe   FAIL          81.00           0.00      47473.56  **\n                                                        ** test_ram.aleatoria              FAIL       60661.00           0.49     123678.24  **\n                                                        ** test_ram.arranque               FAIL          91.00           0.00      41525.21  **\n                                                        ***************************************************************************************",
+   "segundos_banco": 5.8,
+   "tipo_fallo": "otro",
+   "segundos_juez": 5.8
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 52.7,
+   "tokens": 415,
+   "tokens_prompt": 4222,
+   "lineas": 45,
+   "objetivo": "ram",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_ram/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 1.0
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 2050,
+    "senales": [
+     "rdata"
+    ],
+    "lsb1": 0.0,
+    "prueba": "test_ram"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_ram.llena_y_lee failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_ram.py\", line 56, in llena_y_lee\n                                                            assert errores == 0, f\"{errores} ciclos distintos del modelo\"\n                                                        AssertionError: 1 ciclos distintos del modelo\n                                                        assert 1 == 0\nINFO     cocotb.regression                  running test_ram.lee_mientras_escribe (2/4)\nWARNING  cocotb.regression                  test_ram.lee_mientras_escribe failed\n                                                          File \"test_ram.py\", line 65, in lee_mientras_escribe\nINFO     cocotb.regression                  running test_ram.aleatoria (3/4)\nWARNING  cocotb.regression                  test_ram.aleatoria failed\n                                                          File \"test_ram.py\", line 77, in aleatoria\n                                                        AssertionError: 1811 ciclos distintos del modelo\n                                                        assert 1811 == 0\nINFO     cocotb.regression                  running test_ram.arranque (4/4)\nWARNING  cocotb.regression                  test_ram.arranque failed\n                                                          File \"test_ram.py\", line 89, in arranque\nINFO     cocotb.regression                  ***************************************************************************************\n                                                        ** test_ram.llena_y_lee            FAIL       20501.00           0.15     132977.28  **\n                                                        ** test_ram.lee_mientras_escribe   FAIL          81.00           0.00      50608.17  **\n                                                        ** test_ram.aleatoria              FAIL       60661.00           0.50     121593.58  **\n                                                        ** test_ram.arranque               FAIL          91.00           0.00      45687.57  **\n                                                        ***************************************************************************************",
+   "segundos_banco": 5.7,
+   "tipo_fallo": "otro",
+   "segundos_juez": 5.7
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

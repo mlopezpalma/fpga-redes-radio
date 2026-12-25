@@ -1,0 +1,53 @@
+nombre: demod_qpsk
+titulo: Demodulador QPSK 46b
+version: "1.0"
+modelo: modelo.py
+
+nucleo:
+  modulo: demod_qpsk
+  ficheros: [rtl/46b-demod-qpsk.v]
+  datos: [rtl/rrc_rx.hex]
+  reloj: clk
+  reset: rst
+  fijos: {FASE: 0, MUESTRAS: 4}
+parametros:
+  L:     {valor: 4, descripcion: "Número de muestras por símbolo"}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 1, puerto: en,descripcion: "Habilita el demodulador"}
+  - {nombre: ESTADO, acceso: ro, puerto: estado, descripcion: "Estado del demodulador"}
+flujos:
+  entrada:
+    - nombre: i
+      datos: i
+      valido: i_val
+      listo: "~llena"
+      signo: true
+    - nombre: q
+      datos: q
+      valido: q_val
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: z
+      datos: [zi, zq]
+      valido: z_val
+      listo: ""
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: en, puerto: en, descripcion: "Habilita el demodulador", reposo: 1}
+prueba:
+  parametros: {L: 4, F_CLK: 20000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: sin_ruido
+      programa: {CTRL.EN: 1}
+      entradas: {i: "[32767] * [600]", q: "[-32768] * [600]"}
+      salidas: {z: "modelo.demod(i, q)"}
+    - nombre: con_ruido
+      programa: {CTRL.EN: 1}
+      entradas: {i: "[32767] * [1000]", q: "[-32768] * [1000]"}
+      salidas: {z: "modelo.demod(i, q, ebn0_db=4)"}

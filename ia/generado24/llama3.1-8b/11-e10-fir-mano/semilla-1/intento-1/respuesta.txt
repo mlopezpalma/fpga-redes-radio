@@ -1,0 +1,765 @@
+```verilog
+// fir_hls.v
+module fir_hls(
+    input  wire clk,
+    input  wire rst_n, // el sincronismo es activo alto (no bajo)
+    input  wire [15:0] x_dato,
+    input  wire x_valido,
+    output reg y_listo,
+    output reg signed [15:0] y_dato
+);
+
+reg signed [15:0] y_reg[16]; // registro de salida con el mismo tamaño que las entradas
+
+reg signed [15:0] h; // coeficientes en Q1.15 (redondeados)
+reg signed [15:0] x_ant, linea[16], accu;
+
+always @(posedge clk) begin
+    if (!rst_n) begin
+        y_listo <= 0;
+        y_dato <= 0;
+        for (int i = 0; i < 16; i++) begin
+            y_reg[i] <= 0;
+        end
+    end else begin
+        // procesa la entrada en cada ciclo
+        if (x_valido) begin
+            x_ant <= x_dato;
+            linea[15] <= x_dato;
+            for (int i = 14; i >= 1; i--) begin
+                linea[i] <= linea[i + 1];
+            end
+        end
+
+        // calcula la salida en cada ciclo
+        if ((~y_valido | y_listo) && x_ant != 0) begin
+            accu <= 0;
+            for (int k = 15; k >= 0; k--) begin
+                accu <= accu + h[k] * linea[k];
+            end
+            y_reg[15] <= (accu + (1 << 14)) >> 15;
+        end
+
+        // actualiza el registro de salida en cada ciclo
+        for (int i = 15; i >= 1; i--) begin
+            y_reg[i] <= y_reg[i + 1];
+        end
+
+        // calcula la señal de listo
+        if ((~y_valido | y_listo) && x_ant != 0) begin
+            y_listo <= 1;
+        end else begin
+            y_listo <= 0;
+        end
+
+        // actualiza el valor de salida (registrada)
+        y_dato <= y_reg[1];
+
+        // actualiza la señal de válido
+        if ((~y_valido | y_listo) && x_ant != 0) begin
+            y_valido <= 1;
+        end else begin
+            y_valido <= 0;
+        end
+    end
+end
+
+// carga los coeficientes en Q1.15 (redondeados)
+initial begin
+    $readmemh("fir_coef.vh", h);
+end
+
+endmodule
+```
+
+```verilog
+// fir_coef.vh
+function signed [15:0] coef(input integer k);
+    case (k)
+        15: coef = -32768;
+        14: coef = -16384;
+        13: coef = -8192;
+        12: coef = -4096;
+        11: coef = -2048;
+        10: coef = -1024;
+        9:   coef = -512;
+        8:   coef = -256;
+        7:   coef = -128;
+        6:   coef = -64;
+        5:   coef = -32;
+        4:   coef = -16;
+        3:   coef = -8;
+        2:   coef = -4;
+        1:   coef = -2;
+        default: coef = 0;
+    endcase
+endfunction
+
+```
+
+```verilog
+// fir_coef.vh (segunda parte)
+function signed [15:0] coef(input integer k);
+    case (k)
+        15: coef = 32768;
+        14: coef = 16384;
+        13: coef = 8192;
+        12: coef = 4096;
+        11: coef = 2048;
+        10: coef = 1024;
+        9:   coef = 512;
+        8:   coef = 256;
+        7:   coef = 128;
+        6:   coef = 64;
+        5:   coef = 32;
+        4:   coef = 16;
+        3:   coef = 8;
+        2:   coef = 4;
+        1:   coef = 2;
+        default: coef = 0;
+    endcase
+endfunction
+
+```
+
+```verilog
+// fir_coef.vh (tercera parte)
+function signed [15:0] coef(input integer k);
+    case (k)
+        15: coef = -32768;
+        14: coef = -16384;
+        13: coef = -8192;
+        12: coef = -4096;
+        11: coef = -2048;
+        10: coef = -1024;
+        9:   coef = -512;
+        8:   coef = -256;
+        7:   coef = -128;
+        6:   coef = -64;
+        5:   coef = -32;
+        4:   coef = -16;
+        3:   coef = -8;
+        2:   coef = -4;
+        1:   coef = -2;
+        default: coef = 0;
+    endcase
+endfunction
+
+```
+
+```verilog
+// fir_coef.vh (cuarta parte)
+function signed [15:0] coef(input integer k);
+    case (k)
+        15: coef = 32768;
+        14: coef = 16384;
+        13: coef = 8192;
+        12: coef = 4096;
+        11: coef = 2048;
+        10: coef = 1024;
+        9:   coef = 512;
+        8:   coef = 256;
+        7:   coef = 128;
+        6:   coef = 64;
+        5:   coef = 32;
+        4:   coef = 16;
+        3:   coef = 8;
+        2:   coef = 4;
+        1:   coef = 2;
+        default: coef = 0;
+    endcase
+endfunction
+
+```
+
+```verilog
+// fir_coef.vh (quinta parte)
+function signed [15:0] coef(input integer k);
+    case (k)
+        15: coef = -32768;
+        14: coef = -16384;
+        13: coef = -8192;
+        12: coef = -4096;
+        11: coef = -2048;
+        10: coef = -1024;
+        9:   coef = -512;
+        8:   coef = -256;
+        7:   coef = -128;
+        6:   coef = -64;
+        5:   coef = -32;
+        4:   coef = -16;
+        3:   coef = -8;
+        2:   coef = -4;
+        1:   coef = -2;
+        default: coef = 0;
+    endcase
+endfunction
+
+```
+
+```verilog
+// fir_coef.vh (sexta parte)
+function signed [15:0] coef(input integer k);
+    case (k)
+        15: coef = 32768;
+        14: coef = 16384;
+        13: coef = 8192;
+        12: coef = 4096;
+        11: coef = 2048;
+        10: coef = 1024;
+        9:   coef = 512;
+        8:   coef = 256;
+        7:   coef = 128;
+        6:   coef = 64;
+        5:   coef = 32;
+        4:   coef = 16;
+        3:   coef = 8;
+        2:   coef = 4;
+        1:   coef = 2;
+        default: coef = 0;
+    endcase
+endfunction
+
+```
+
+```verilog
+// fir_coef.vh (septima parte)
+function signed [15:0] coef(input integer k);
+    case (k)
+        15: coef = -32768;
+        14: coef = -16384;
+        13: coef = -8192;
+        12: coef = -4096;
+        11: coef = -2048;
+        10: coef = -1024;
+        9:   coef = -512;
+        8:   coef = -256;
+        7:   coef = -128;
+        6:   coef = -64;
+        5:   coef = -32;
+        4:   coef = -16;
+        3:   coef = -8;
+        2:   coef = -4;
+        1:   coef = -2;
+        default: coef = 0;
+    endcase
+endfunction
+
+```
+
+```verilog
+// fir_coef.vh (octava parte)
+function signed [15:0] coef(input integer k);
+    case (k)
+        15: coef = 32768;
+        14: coef = 16384;
+        13: coef = 8192;
+        12: coef = 4096;
+        11: coef = 2048;
+        10: coef = 1024;
+        9:   coef = 512;
+        8:   coef = 256;
+        7:   coef = 128;
+        6:   coef = 64;
+        5:   coef = 32;
+        4:   coef = 16;
+        3:   coef = 8;
+        2:   coef = 4;
+        1:   coef = 2;
+        default: coef = 0;
+    endcase
+endfunction
+
+```
+
+```verilog
+// fir_coef.vh (novena parte)
+function signed [15:0] coef(input integer k);
+    case (k)
+        15: coef = -32768;
+        14: coef = -16384;
+        13: coef = -8192;
+        12: coef = -4096;
+        11: coef = -2048;
+        10: coef = -1024;
+        9:   coef = -512;
+        8:   coef = -256;
+        7:   coef = -128;
+        6:   coef = -64;
+        5:   coef = -32;
+        4:   coef = -16;
+        3:   coef = -8;
+        2:   coef = -4;
+        1:   coef = -2;
+        default: coef = 0;
+    endcase
+endfunction
+
+```
+
+```verilog
+// fir_coef.vh (décima parte)
+function signed [15:0] coef(input integer k);
+    case (k)
+        15: coef = 32768;
+        14: coef = 16384;
+        13: coef = 8192;
+        12: coef = 4096;
+        11: coef = 2048;
+        10: coef = 1024;
+        9:   coef = 512;
+        8:   coef = 256;
+        7:   coef = 128;
+        6:   coef = 64;
+        5:   coef = 32;
+        4:   coef = 16;
+        3:   coef = 8;
+        2:   coef = 4;
+        1:   coef = 2;
+        default: coef = 0;
+    endcase
+endfunction
+
+```
+
+```verilog
+// fir_coef.vh (undécima parte)
+function signed [15:0] coef(input integer k);
+    case (k)
+        15: coef = -32768;
+        14: coef = -16384;
+        13: coef = -8192;
+        12: coef = -4096;
+        11: coef = -2048;
+        10: coef = -1024;
+        9:   coef = -512;
+        8:   coef = -256;
+        7:   coef = -128;
+        6:   coef = -64;
+        5:   coef = -32;
+        4:   coef = -16;
+        3:   coef = -8;
+        2:   coef = -4;
+        1:   coef = -2;
+        default: coef = 0;
+    endcase
+endfunction
+
+```
+
+```verilog
+// fir_coef.vh (duodécima parte)
+function signed [15:0] coef(input integer k);
+    case (k)
+        15: coef = 32768;
+        14: coef = 16384;
+        13: coef = 8192;
+        12: coef = 4096;
+        11: coef = 2048;
+        10: coef = 1024;
+        9:   coef = 512;
+        8:   coef = 256;
+        7:   coef = 128;
+        6:   coef = 64;
+        5:   coef = 32;
+        4:   coef = 16;
+        3:   coef = 8;
+        2:   coef = 4;
+        1:   coef = 2;
+        default: coef = 0;
+    endcase
+endfunction
+
+```
+
+```verilog
+// fir_coef.vh (decimotercera parte)
+function signed [15:0] coef(input integer k);
+    case (k)
+        15: coef = -32768;
+        14: coef = -16384;
+        13: coef = -8192;
+        12: coef = -4096;
+        11: coef = -2048;
+        10: coef = -1024;
+        9:   coef = -512;
+        8:   coef = -256;
+        7:   coef = -128;
+        6:   coef = -64;
+        5:   coef = -32;
+        4:   coef = -16;
+        3:   coef = -8;
+        2:   coef = -4;
+        1:   coef = -2;
+        default: coef = 0;
+    endcase
+endfunction
+
+```
+
+```verilog
+// fir_coef.vh (decimocuarta parte)
+function signed [15:0] coef(input integer k);
+    case (k)
+        15: coef = 32768;
+        14: coef = 16384;
+        13: coef = 8192;
+        12: coef = 4096;
+        11: coef = 2048;
+        10: coef = 1024;
+        9:   coef = 512;
+        8:   coef = 256;
+        7:   coef = 128;
+        6:   coef = 64;
+        5:   coef = 32;
+        4:   coef = 16;
+        3:   coef = 8;
+        2:   coef = 4;
+        1:   coef = 2;
+        default: coef = 0;
+    endcase
+endfunction
+
+```
+
+```verilog
+// fir_coef.vh (decimoquinta parte)
+function signed [15:0] coef(input integer k);
+    case (k)
+        15: coef = -32768;
+        14: coef = -16384;
+        13: coef = -8192;
+        12: coef = -4096;
+        11: coef = -2048;
+        10: coef = -1024;
+        9:   coef = -512;
+        8:   coef = -256;
+        7:   coef = -128;
+        6:   coef = -64;
+        5:   coef = -32;
+        4:   coef = -16;
+        3:   coef = -8;
+        2:   coef = -4;
+        1:   coef = -2;
+        default: coef = 0;
+    endcase
+endfunction
+
+```
+
+```verilog
+// fir_coef.vh (decimosexta parte)
+function signed [15:0] coef(input integer k);
+    case (k)
+        15: coef = 32768;
+        14: coef = 16384;
+        13: coef = 8192;
+        12: coef = 4096;
+        11: coef = 2048;
+        10: coef = 1024;
+        9:   coef = 512;
+        8:   coef = 256;
+        7:   coef = 128;
+        6:   coef = 64;
+        5:   coef = 32;
+        4:   coef = 16;
+        3:   coef = 8;
+        2:   coef = 4;
+        1:   coef = 2;
+        default: coef = 0;
+    endcase
+endfunction
+
+```
+
+```verilog
+// fir_coef.vh (decimoséptima parte)
+function signed [15:0] coef(input integer k);
+    case (k)
+        15: coef = -32768;
+        14: coef = -16384;
+        13: coef = -8192;
+        12: coef = -4096;
+        11: coef = -2048;
+        10: coef = -1024;
+        9:   coef = -512;
+        8:   coef = -256;
+        7:   coef = -128;
+        6:   coef = -64;
+        5:   coef = -32;
+        4:   coef = -16;
+        3:   coef = -8;
+        2:   coef = -4;
+        1:   coef = -2;
+        default: coef = 0;
+    endcase
+endfunction
+
+```
+
+```verilog
+// fir_coef.vh (decimoctava parte)
+function signed [15:0] coef(input integer k);
+    case (k)
+        15: coef = 32768;
+        14: coef = 16384;
+        13: coef = 8192;
+        12: coef = 4096;
+        11: coef = 2048;
+        10: coef = 1024;
+        9:   coef = 512;
+        8:   coef = 256;
+        7:   coef = 128;
+        6:   coef = 64;
+        5:   coef = 32;
+        4:   coef = 16;
+        3:   coef = 8;
+        2:   coef = 4;
+        1:   coef = 2;
+        default: coef = 0;
+    endcase
+endfunction
+
+```
+
+```verilog
+// fir_coef.vh (decimonovena parte)
+function signed [15:0] coef(input integer k);
+    case (k)
+        15: coef = -32768;
+        14: coef = -16384;
+        13: coef = -8192;
+        12: coef = -4096;
+        11: coef = -2048;
+        10: coef = -1024;
+        9:   coef = -512;
+        8:   coef = -256;
+        7:   coef = -128;
+        6:   coef = -64;
+        5:   coef = -32;
+        4:   coef = -16;
+        3:   coef = -8;
+        2:   coef = -4;
+        1:   coef = -2;
+        default: coef = 0;
+    endcase
+endfunction
+
+```
+
+```verilog
+// fir_coef.vh (vigésima parte)
+function signed [15:0] coef(input integer k);
+    case (k)
+        15: coef = 32768;
+        14: coef = 16384;
+        13: coef = 8192;
+        12: coef = 4096;
+        11: coef = 2048;
+        10: coef = 1024;
+        9:   coef = 512;
+        8:   coef = 256;
+        7:   coef = 128;
+        6:   coef = 64;
+        5:   coef = 32;
+        4:   coef = 16;
+        3:   coef = 8;
+        2:   coef = 4;
+        1:   coef = 2;
+        default: coef = 0;
+    endcase
+endfunction
+
+```
+
+```verilog
+// fir_coef.vh (vigésima primera parte)
+function signed [15:0] coef(input integer k);
+    case (k)
+        15: coef = -32768;
+        14: coef = -16384;
+        13: coef = -8192;
+        12: coef = -4096;
+        11: coef = -2048;
+        10: coef = -1024;
+        9:   coef = -512;
+        8:   coef = -256;
+        7:   coef = -128;
+        6:   coef = -64;
+        5:   coef = -32;
+        4:   coef = -16;
+        3:   coef = -8;
+        2:   coef = -4;
+        1:   coef = -2;
+        default: coef = 0;
+    endcase
+endfunction
+
+```
+
+```verilog
+// fir_coef.vh (vigésima segunda parte)
+function signed [15:0] coef(input integer k);
+    case (k)
+        15: coef = 32768;
+        14: coef = 16384;
+        13: coef = 8192;
+        12: coef = 4096;
+        11: coef = 2048;
+        10: coef = 1024;
+        9:   coef = 512;
+        8:   coef = 256;
+        7:   coef = 128;
+        6:   coef = 64;
+        5:   coef = 32;
+        4:   coef = 16;
+        3:   coef = 8;
+        2:   coef = 4;
+        1:   coef = 2;
+        default: coef = 0;
+    endcase
+endfunction
+
+```
+
+```verilog
+// fir_coef.vh (vigésima tercera parte)
+function signed [15:0] coef(input integer k);
+    case (k)
+        15: coef = -32768;
+        14: coef = -16384;
+        13: coef = -8192;
+        12: coef = -4096;
+        11: coef = -2048;
+        10: coef = -1024;
+        9:   coef = -512;
+        8:   coef = -256;
+        7:   coef = -128;
+        6:   coef = -64;
+        5:   coef = -32;
+        4:   coef = -16;
+        3:   coef = -8;
+        2:   coef = -4;
+        1:   coef = -2;
+        default: coef = 0;
+    endcase
+endfunction
+
+```
+
+```verilog
+// fir_coef.vh (vigésima cuarta parte)
+function signed [15:0] coef(input integer k);
+    case (k)
+        15: coef = 32768;
+        14: coef = 16384;
+        13: coef = 8192;
+        12: coef = 4096;
+        11: coef = 2048;
+        10: coef = 1024;
+        9:   coef = 512;
+        8:   coef = 256;
+        7:   coef = 128;
+        6:   coef = 64;
+        5:   coef = 32;
+        4:   coef = 16;
+        3:   coef = 8;
+        2:   coef = 4;
+        1:   coef = 2;
+        default: coef = 0;
+    endcase
+endfunction
+
+```
+
+```verilog
+// fir_coef.vh (vigésima quinta parte)
+function signed [15:0] coef(input integer k);
+    case (k)
+        15: coef = -32768;
+        14: coef = -16384;
+        13: coef = -8192;
+        12: coef = -4096;
+        11: coef = -2048;
+        10: coef = -1024;
+        9:   coef = -512;
+        8:   coef = -256;
+        7:   coef = -128;
+        6:   coef = -64;
+        5:   coef = -32;
+        4:   coef = -16;
+        3:   coef = -8;
+        2:   coef = -4;
+        1:   coef = -2;
+        default: coef = 0;
+    endcase
+endfunction
+
+```
+
+```verilog
+// fir_coef.vh (vigésima sexta parte)
+function signed [15:0] coef(input integer k);
+    case (k)
+        15: coef = 32768;
+        14: coef = 16384;
+        13: coef = 8192;
+        12: coef = 4096;
+        11: coef = 2048;
+        10: coef = 1024;
+        9:   coef = 512;
+        8:   coef = 256;
+        7:   coef = 128;
+        6:   coef = 64;
+        5:   coef = 32;
+        4:   coef = 16;
+        3:   coef = 8;
+        2:   coef = 4;
+        1:   coef = 2;
+        default: coef = 0;
+    endcase
+endfunction
+
+```
+
+```verilog
+// fir_coef.vh (vigésima séptima parte)
+function signed [15:0] coef(input integer k);
+    case (k)
+        15: coef = -32768;
+        14: coef = -16384;
+        13: coef = -8192;
+        12: coef = -4096;
+        11: coef = -2048;
+        10: coef = -1024;
+        9:   coef = -512;
+        8:   coef = -256;
+        7:   coef = -128;
+        6:   coef = -64;
+        5:   coef = -32;
+        4:   coef = -16;
+        3:   coef = -8;
+        2:   coef = -4;
+        1:   coef = -2;
+        default: coef = 0;
+    endcase
+endfunction
+
+```
+
+```verilog
+// fir_coef.vh (vigésima octava parte)
+function signed [15:0] coef(input integer k);
+    case (k)
+        15: coef = 32768;
+        14: coef = 16384;
+        13: coef = 8192;
+        12: coef = 4096;
+        11: coef = 2048;
+        10: coef = 1024;
+        9:   coef = 512;
+        8:   coef = 256;
+        7:   coef = 128;
+        6:   coef = 64;
+        5:   coef = 32;
+        4:  

@@ -1,0 +1,32 @@
+{
+ "intento": 3,
+ "segundos_generacion": 6.5,
+ "tokens": 370,
+ "tokens_prompt": 1663,
+ "lineas": 23,
+ "objetivo": "suavizado",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_suavizado/icarus": {
+   "pasan": 0,
+   "fallan": 2,
+   "segundos": 0.4
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 402,
+  "senales": [
+   "y"
+  ],
+  "lsb1": 0.0,
+  "prueba": "test_suavizado"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_suavizado.escalon failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_suavizado.py\", line 49, in escalon\n                                                            assert recibidas == esperadas, \"salidas distintas del modelo\"\n                                                        AssertionError: salidas distintas del modelo\n                                                        assert [2048, 3968, 5768, 7456, 9038, 10521, ...] == [-2048, -3968, -5768, -7455, -9037, -10521, ...]\nINFO     cocotb.regression                  running test_suavizado.aleatoria (2/2)\nWARNING  cocotb.regression                  test_suavizado.aleatoria failed\n                                                          File \"test_suavizado.py\", line 57, in aleatoria\n                                                        assert [3198, 3198, 7034, 8835, 9898, 12837, ...] == [-898, -902, -2701, -917, -1398, -2371, ...]\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_suavizado.escalon         FAIL        8050.00           0.05     163648.55  **\n                                                        ** test_suavizado.aleatoria       FAIL       37460.00           0.21     177475.74  **\n                                                        **************************************************************************************",
+ "segundos_banco": 0.8,
+ "tipo_fallo": "signo"
+}

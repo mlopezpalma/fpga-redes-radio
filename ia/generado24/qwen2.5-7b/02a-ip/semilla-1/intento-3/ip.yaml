@@ -1,0 +1,44 @@
+nombre: mac
+titulo: Multiplicador Acumulador de 40 bits
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: mac_ts
+  ficheros: [rtl/mac.v]
+  reloj: clk
+  reset: rst
+parametros:
+  WA: {valor: 16, descripcion: ancho de a}
+  WB: {valor: 16, descripcion: ancho de b}
+  WACC: {valor: 40, descripcion: ancho del acumulador}
+registros:
+  - nombre: FORMA
+    campos:
+      - {nombre: WA, bits: "8", acceso: ro, reset: 0x0F, puerto: wa, descripcion: ancho de a (16)}
+      - {nombre: WB, bits: "8", acceso: ro, reset: 0x0F, puerto: wb, descripcion: ancho de b (16)}
+      - {nombre: WACC, bits: "8", acceso: ro, reset: 0xFF, puerto: wacc, descripcion: ancho del acumulador (40)}
+  - nombre: ESTADO
+    campos:
+      - {nombre: OCUPACION, bits: "5", acceso: ro, reset: 0x1F, puerto: ocupacion, descripcion: ocupación del FIFO de salida}
+flujos:
+  entrada:
+    - nombre: ab
+      datos: b, a
+      valido: clr
+      listo: ""
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.OCCUPACION], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: val, puerto: val, descripcion: validación del flujo de salida, reposo: 0}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.mac(x, WA=16, WB=16, WACC=40)[LATENCIA-1][0]"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}

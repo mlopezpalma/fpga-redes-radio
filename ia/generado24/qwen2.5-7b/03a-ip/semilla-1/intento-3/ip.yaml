@@ -1,0 +1,69 @@
+nombre: horner
+titulo: Horner de 4 etapas
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: horner_ts
+  ficheros: [rtl/horner.v]
+  reloj: clk
+  reset: rst
+parametros:
+  W:     {valor: 16, descripcion: bits}
+  F:     {valor: 15, expone: true,descripcion: desplazamiento}
+  ETAPAS: {valor: 4, expone: true, descripcion: etapas}
+registros:
+  - nombre: FORMA
+    desp: 0x04
+    campos:
+      - {nombre: ETAPAS, bits: "3", acceso: ro, reset: 15, puerto: etapas, descripcion: número de etapas}
+      - {nombre: F, bits: "4", acceso: ro, reset: 15, puerto: f, descripcion: desplazamiento}
+  - nombre: C0
+    campos:
+      - {nombre: valor, bits: "W", acceso: rw, reset: 0, puerto: c0, descripcion: coeficiente 0}
+  - nombre: C1
+    campos:
+      - {nombre: valor, bits: "W", acceso: rw, reset: 0, puerto: c1, descripcion: coeficiente 1}
+  - nombre: C2
+    campos:
+      - {nombre: valor, bits: "W", acceso: rw, reset: 0, puerto: c2,descripcion: coeficiente 2}
+  - nombre: C3
+    campos:
+      - {nombre: valor, bits: "W", acceso: rw, reset: 0, puerto: c3, descripcion: coeficiente 3}
+  - nombre: C4
+    campos:
+      - {nombre: valor, bits: "W", acceso: rw, reset: 0, puerto: c4,descripcion: coeficiente 4}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: c0, puerto: c0, descripcion: coeficiente 0, reposo: 0}
+  - {nombre: c1, puerto: c1, descripcion: coeficiente 1, reposo: 0}
+  - {nombre: c2, puerto: c2,descripcion: coeficiente 2, reposo: 0}
+  - {nombre: c3, puerto: c3, descripcion: coeficiente 3, reposo: 0}
+  - {nombre: c4, puerto: c4,descripcion: coeficiente 4, reposo: 0}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.horner(x, (c0, c1, c2, c3, c4))"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista}"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}

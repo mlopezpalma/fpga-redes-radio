@@ -1,0 +1,52 @@
+{
+ "id": "01-e10-divisor-exacto",
+ "capitulo": 1,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_divisor.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 2.7,
+   "tokens": 140,
+   "tokens_prompt": 691,
+   "lineas": 18,
+   "objetivo": "divisor",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_divisor/icarus": {
+     "pasan": 2,
+     "fallan": 0,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": true,
+   "errores_sim": "",
+   "segundos_banco": 0.6,
+   "tipo_fallo": null,
+   "ecp5": {
+    "recursos": null,
+    "fmax_mhz": null,
+    "error": "omitida en el experimento de ia24"
+   },
+   "segundos_juez": 0.6
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

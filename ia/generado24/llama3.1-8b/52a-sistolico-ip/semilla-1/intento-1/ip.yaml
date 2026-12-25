@@ -1,0 +1,54 @@
+nombre: sistolico
+titulo: Array Sistólico
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: systolic_array
+  ficheros: [rtl/systolic_array.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  N: {valor: 4, descripcion: Tamaño del array}
+  W: {valor: 8, descripcion: Ancho de los elementos del array}
+  ACC: {valor: 24, descripcion: Anchos de los productos}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita el array}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: Contador de ciclos}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      ultimo: ent_ult
+      usuario: ent_pri
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: sal_val
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.fir(x)"}
+interrupcion:
+  - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}

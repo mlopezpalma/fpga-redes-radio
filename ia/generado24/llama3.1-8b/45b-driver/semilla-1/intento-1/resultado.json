@@ -1,0 +1,14 @@
+{
+ "intento": 1,
+ "segundos_generacion": 6.2,
+ "tokens": 343,
+ "tokens_prompt": 710,
+ "espera_cerrojo": 0.0,
+ "lineas": 18,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": "                            ^\nfm_vigila.c:7:86: error: ‘FM_DISCRIMINADOR_ESTADO_DESB_POS_MSK’ undeclared (first use in this function); did you mean ‘FM_DISCRIMINADOR_ESTADO_DESB_MSK’?\n    7 |     FM_DISCRIMINADOR_REG(base, FM_DISCRIMINADOR_ESTADO_OFS) &= ~FM_DISCRIMINADOR_PON(FM_DISCRIMINADOR_ESTADO_DESB_POS, 0);\n      |                                                                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nfm_discriminador.h:25:66: note: in definition of macro ‘FM_DISCRIMINADOR_PON’\n   25 | #define FM_DISCRIMINADOR_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                                  ^\nfm_vigila.c: In function ‘fm_perdidas’:\nfm_vigila.c:12:9: error: implicit declaration of function ‘FM_DISCRIMINATOR_REG’; did you mean ‘FM_DISCRIMINADOR_REG’? [-Werror=implicit-function-declaration]\n   12 |     if (FM_DISCRIMINATOR_REG(base, FM_DISCRIMINADOR_ESTADO_OFS) & FM_DISCRIMINATOR_PON(FM_DISCRIMINATOR_ESTADO_DESB_POS, 1)) {\n      |         ^~~~~~~~~~~~~~~~~~~~\n      |         FM_DISCRIMINADOR_REG\nfm_vigila.c:12:67: error: implicit declaration of function ‘FM_DISCRIMINATOR_PON’; did you mean ‘FM_DISCRIMINADOR_PON’? [-Werror=implicit-function-declaration]\n   12 |     if (FM_DISCRIMINATOR_REG(base, FM_DISCRIMINADOR_ESTADO_OFS) & FM_DISCRIMINATOR_PON(FM_DISCRIMINATOR_ESTADO_DESB_POS, 1)) {\n      |                                                                   ^~~~~~~~~~~~~~~~~~~~\n      |                                                                   FM_DISCRIMINADOR_PON\nfm_vigila.c:12:88: error: ‘FM_DISCRIMINATOR_ESTADO_DESB_POS’ undeclared (first use in this function); did you mean ‘FM_DISCRIMINADOR_ESTADO_DESB_POS’?\n   12 |     if (FM_DISCRIMINATOR_REG(base, FM_DISCRIMINADOR_ESTADO_OFS) & FM_DISCRIMINATOR_PON(FM_DISCRIMINATOR_ESTADO_DESB_POS, 1)) {\n      |                                                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n      |                                                                                        FM_DISCRIMINADOR_ESTADO_DESB_POS\nfm_vigila.c:13:9: error: implicit declaration of function ‘FM_DISCRIMINATOR_Borra_estado_desb’; did you mean ‘fm_discriminador_borra_estado_desb’? [-Werror=implicit-function-declaration]\n   13 |         FM_DISCRIMINATOR_Borra_estado_desb(base);\n      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n      |         fm_discriminador_borra_estado_desb\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

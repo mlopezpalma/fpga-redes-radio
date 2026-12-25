@@ -1,0 +1,107 @@
+Para resolver los problemas encontrados, necesitamos asegurarnos de que la lógica del módulo `sigmoide` esté correctamente implementada con una latencia de 3 etapas. Además, vamos a corregir cualquier error relacionado con las señales `val_sal` y `y`.
+
+Aquí está el código completo en Verilog:
+
+```verilog
+module sigmoide(
+    input wire clk, rst,
+    input wire [11:0] a,
+    output reg [7:0] y,
+    output reg val_sal
+);
+    parameter LATENCIA = 3;
+    reg [15:0] c [0:15], d [0:15];
+    integer k, f;
+
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
+            y <= 8'b0;
+            val_sal <= 0;
+        end else begin
+            case ({val_sal, {LATENCIA{1'b0}}})
+                4'b00zz: begin
+                    k = (a + 2048) >> 8;
+                    f = a & 255;
+                    c[k] <= $signed(c[k] + d[k] * f / 256);
+                end
+                4'b10zz: begin
+                    y <= c[(a + 2048) >> 8];
+                    val_sal <= 1;
+                end
+                4'bz0z: begin
+                    y <= (y + 128) / 256;
+                    if (y > 255) y <= 255;
+                end
+            endcase
+        end
+    end
+
+    initial begin
+        $readmemh("base.hex", c);
+        $readmemh("pendiente.hex", d);
+    end
+endmodule
+```
+
+Este código asegura que:
+1. La latencia sea de 3 etapas.
+2. Las señales `y` y `val_sal` se manejen correctamente.
+
+Asegúrate de que los archivos `base.hex` y `pendiente.hex` estén en el directorio correcto y contengan los datos necesarios para las tablas `c` y `d`.
+
+Si sigues teniendo problemas, asegúrate de que tu archivo `test_sigmoide.py` esté configurado correctamente para verificar la implementación. Aquí te muestro un ejemplo básico de cómo podría verse el archivo `test_sigmoide.py`:
+
+```python
+import cocotb
+from cocotb.triggers import RisingEdge, ClockCycles
+
+@cocotb.test()
+async def test_sigmoide(dut):
+    # Read the ROM files into the module's memory variables
+    with open("base.hex", "r") as f:
+        base_data = [int(line.strip(), 16) for line in f]
+    with open("pendiente.hex", "r") as f:
+        pendiente_data = [int(line.strip(), 16) for line in f]
+
+    # Initialize the memory variables
+    for i, val in enumerate(base_data):
+        dut.c[i] <= val
+    for i, val in enumerate(pendiente_data):
+        dut.d[i] <= val
+
+    # Clock signal
+    clk = dut.clk
+    rst = dut.rst
+
+    # Apply reset
+    await RisingEdge(clk)
+    dut.rst <= 1
+    await ClockCycles(clk, 2)
+    dut.rst <= 0
+
+    # Test all inputs (4096 values)
+    for a in range(-8 * 256, 8 * 256 + 1):
+        dut.a <= a
+        await RisingEdge(clk)
+
+    # Check the outputs against the model and real sigmoide
+    for a in range(-8 * 256, 8 * 256 + 1):
+        expected_y = round(1 / (1 + math.exp(-(a / 256 - 0.5))))
+        y_value = int(dut.y)
+        assert y_value == expected_y, f"Error at input {a}: Expected {expected_y}, got {y_value}"
+
+    print("All tests passed!")
+
+if __name__ == "__main__":
+    import sys
+    cocotb.test().run(args=sys.argv[1:])
+```
+
+Este script de prueba:
+1. Lee los datos desde `base.hex` y `pendiente.hex`.
+2. Inicializa las variables de memoria con estos datos.
+3. Aplica un reset al sistema.
+4. Prueba todos los valores posibles de entrada (4096).
+5. Compara los resultados con el modelo esperado.
+
+Asegúrate de que los archivos `base.hex` y `pendiente.hex` estén en el directorio correcto y contengan los datos necesarios para las tablas `c` y `d`.

@@ -1,0 +1,14 @@
+{
+ "intento": 2,
+ "segundos_generacion": 12.0,
+ "tokens": 675,
+ "tokens_prompt": 2085,
+ "espera_cerrojo": 0.0,
+ "lineas": 66,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "sin la cabecera",
+ "errores": "                    ^~~~~~~~~~~~~~~~~~~~~~~~~~\nganancia.c:45:5: error: implicit declaration of function ‘ganancia_q_pon_ctrl_irq_en’ [-Werror=implicit-function-declaration]\n   45 |     ganancia_q_pon_ctrl_irq_en(base, ctrl_irq_en);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~\nganancia.c:48:24: error: implicit declaration of function ‘ganancia_q_b_valor’; did you mean ‘ganancia_q_campos’? [-Werror=implicit-function-declaration]\n   48 |     uint32_t b_valor = ganancia_q_b_valor(base);\n      |                        ^~~~~~~~~~~~~~~~~~\n      |                        ganancia_q_campos\nganancia.c:49:29: error: ‘GANANCIA_Q_B_VALOR_POS’ undeclared (first use in this function)\n   49 |     b_valor = ((0x7FFFu) << GANANCIA_Q_B_VALOR_POS);\n      |                             ^~~~~~~~~~~~~~~~~~~~~~\nganancia.c:50:5: error: implicit declaration of function ‘ganancia_q_pon_b_valor’ [-Werror=implicit-function-declaration]\n   50 |     ganancia_q_pon_b_valor(base, b_valor);\n      |     ^~~~~~~~~~~~~~~~~~~~~~\nganancia.c:53:5: error: implicit declaration of function ‘sleep’ [-Werror=implicit-function-declaration]\n   53 |     sleep(1); // tiempo suficiente para que se completen las operaciones\n      |     ^~~~~\nganancia.c:56:23: error: implicit declaration of function ‘ganancia_q_estado’ [-Werror=implicit-function-declaration]\n   56 |     uint32_t estado = ganancia_q_estado(GANANCIA_Q_ESTADO_OFS);\n      |                       ^~~~~~~~~~~~~~~~~\nganancia.c:56:41: error: ‘GANANCIA_Q_ESTADO_OFS’ undeclared (first use in this function)\n   56 |     uint32_t estado = ganancia_q_estado(GANANCIA_Q_ESTADO_OFS);\n      |                                         ^~~~~~~~~~~~~~~~~~~~~\nganancia.c:59:35: error: ‘GANANCIA_Q_ESTADO_DESB_POS’ undeclared (first use in this function)\n   59 |     if (ganancia_q_campos(estado, GANANCIA_Q_ESTADO_DESB_POS) == 1u) {\n      |                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~\nganancia.c:60:61: error: ‘GANANCIA_Q_ESTADO_OCUPACION_POS’ undeclared (first use in this function)\n   60 |         printf(\"DESBOURDE: %d\\n\", ganancia_q_campos(estado, GANANCIA_Q_ESTADO_OCUPACION_POS));\n      |                                                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nganancia.c:61:9: error: implicit declaration of function ‘ganancia_q_borra_estado_desb’ [-Werror=implicit-function-declaration]\n   61 |         ganancia_q_borra_estado_desb(GANANCIA_Q_ESTADO_OFS);\n      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

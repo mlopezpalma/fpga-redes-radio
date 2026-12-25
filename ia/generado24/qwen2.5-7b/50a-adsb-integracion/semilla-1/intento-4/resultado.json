@@ -1,0 +1,14 @@
+{
+ "intento": 4,
+ "segundos_generacion": 14.3,
+ "tokens": 733,
+ "tokens_prompt": 5547,
+ "espera_cerrojo": 0.0,
+ "lineas": 65,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "sin la cabecera",
+ "errores": "ong unsigned int)’}\n    9 |         adsb_borra_estado_desb(base); // Borra DESB\n      |         ^~~~~~~~~~~~~~~~~~~~~~\nadsb.c: In function ‘adsb_borra_estado_desb’:\nadsb.c:59:20: error: ‘ADSB_ESTADO_OFS’ undeclared (first use in this function)\n   59 |     ADSB_REG(base, ADSB_ESTADO_OFS) = ADSB_PON(ADSB_REG(base, ADSB_ESTADO_OFS), 1 << ADSB_ESTADO_DESB_POS);\n      |                    ^~~~~~~~~~~~~~~\nadsb.c:59:86: error: ‘ADSB_ESTADO_DESB_POS’ undeclared (first use in this function)\n   59 |     ADSB_REG(base, ADSB_ESTADO_OFS) = ADSB_PON(ADSB_REG(base, ADSB_ESTADO_OFS), 1 << ADSB_ESTADO_DESB_POS);\n      |                                                                                      ^~~~~~~~~~~~~~~~~~~~\nadsb.c: At top level:\nadsb.c:62:10: error: conflicting types for ‘adsb_ocupacion_valor’; have ‘uint32_t(uintptr_t)’ {aka ‘unsigned int(long unsigned int)’}\n   62 | uint32_t adsb_ocupacion_valor(uintptr_t base) {\n      |          ^~~~~~~~~~~~~~~~~~~~\nadsb.c:23:30: note: previous implicit declaration of ‘adsb_ocupacion_valor’ with type ‘int()’\n   23 |         uint32_t ocupacion = adsb_ocupacion_valor(base);\n      |                              ^~~~~~~~~~~~~~~~~~~~\nadsb.c: In function ‘adsb_ocupacion_valor’:\nadsb.c:63:38: error: ‘ADSB_OCUPACION_OFS’ undeclared (first use in this function)\n   63 |     return ADSB_CAMPO(ADSB_REG(base, ADSB_OCUPACION_OFS), ADSB_OCUPACION_VALOR_MSK);\n      |                                      ^~~~~~~~~~~~~~~~~~\nadsb.c:63:59: error: ‘ADSB_OCUPACION_VALOR_MSK’ undeclared (first use in this function)\n   63 |     return ADSB_CAMPO(ADSB_REG(base, ADSB_OCUPACION_OFS), ADSB_OCUPACION_VALOR_MSK);\n      |                                                           ^~~~~~~~~~~~~~~~~~~~~~~~\nadsb.c: In function ‘adsb_umbral_valor’:\nadsb.c:32:1: error: control reaches end of non-void function [-Werror=return-type]\n   32 | }\n      | ^\nadsb.c: In function ‘adsb_ctrl_irq_en’:\nadsb.c:40:1: error: control reaches end of non-void function [-Werror=return-type]\n   40 | }\n      | ^\nadsb.c: In function ‘adsb_estado_msg’:\nadsb.c:48:1: error: control reaches end of non-void function [-Werror=return-type]\n   48 | }\n      | ^\nadsb.c: In function ‘adsb_estado_desb’:\nadsb.c:56:1: error: control reaches end of non-void function [-Werror=return-type]\n   56 | }\n      | ^\nadsb.c: In function ‘adsb_ocupacion_valor’:\nadsb.c:64:1: error: control reaches end of non-void function [-Werror=return-type]\n   64 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

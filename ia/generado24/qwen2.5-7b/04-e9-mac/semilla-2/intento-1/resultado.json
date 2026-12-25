@@ -1,0 +1,32 @@
+{
+ "intento": 1,
+ "segundos_generacion": 5.7,
+ "tokens": 310,
+ "tokens_prompt": 1207,
+ "lineas": 37,
+ "objetivo": "mac",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_mac/icarus": {
+   "pasan": 0,
+   "fallan": 2,
+   "segundos": 1.8
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 157,
+  "senales": [
+   "val_sal"
+  ],
+  "lsb1": 1.0,
+  "prueba": "test_mac"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_mac.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_mac.py\", line 50, in aleatoria\n                                                            assert salidas == esperadas, [(s, e) for s, e in zip(salidas, esperadas) if s != e][:3]\n                                                        AssertionError: [((32767, True), (-52, False)), ((32767, True), (-32768, True)), ((32767, True), (3, False))]\n                                                        assert [(32767, True), (32767, True), (32767, True), (32767, True), (32767, True), (32767, True), ...] == [(-52, False), (-32768, True), (3, False), (11808, False), (1, False), (-1, False), ...]\nINFO     cocotb.regression                  running test_mac.saturacion (2/2)\nWARNING  cocotb.regression                  test_mac.saturacion failed\n                                                          File \"test_mac.py\", line 56, in saturacion\n                                                        AssertionError: [((64, True), (32767, True)), ((64, True), (24576, False))]\n                                                        assert [(64, True), (64, True)] == [(32767, True), (24576, False)]\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_mac.aleatoria             FAIL      329100.00           1.59     207122.34  **\n                                                        ** test_mac.saturacion            FAIL        3320.00           0.02     173911.58  **\n                                                        **************************************************************************************",
+ "segundos_banco": 2.5,
+ "tipo_fallo": "otro"
+}

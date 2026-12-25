@@ -1,0 +1,85 @@
+{
+ "id": "11-e9-fir-ii2",
+ "capitulo": 11,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "hls",
+ "adjuntos": [
+  "fir_coef.h",
+  "fir_tb.cpp",
+  "tb/test_fir.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 10.5,
+   "tokens": 529,
+   "tokens_prompt": 2683,
+   "lineas": 54,
+   "objetivo": "fir",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "ERROR: [HLS 207-11] expected namespace name (fir.cpp:4:17)\nERROR: [HLS 207-2981] no template named 'ap_axis' (fir.cpp:17:5)\nERROR: [HLS 207-2981] no template named 'ap_axis' (fir.cpp:18:5)\nERROR: [HLS 207-3776] use of undeclared identifier 'x' (fir.cpp:22:33)\nERROR: [HLS 207-3776] use of undeclared identifier 'y' (fir.cpp:23:33)\nERROR: [HLS 207-3776] use of undeclared identifier 'ap_axiu' (fir.cpp:28:2)\nERROR: [HLS 207-1198] expected '(' for function-style cast or type construction (fir.cpp:28:17)\nERROR: [HLS 207-3776] use of undeclared identifier 'ap_axiu' (fir.cpp:29:5)\nERROR: [HLS 207-1198] expected '(' for function-style cast or type construction (fir.cpp:29:20)\nERROR: [HLS 207-3776] use of undeclared identifier 'x_data' (fir.cpp:33:22)\nERROR: [HLS 207-3776] use of undeclared identifier 'x_data' (fir.cpp:35:20)\nERROR: [HLS 207-3776] use of undeclared identifier 'y_data' (fir.cpp:50:9)\nERROR: [HLS 207-3776] use of undeclared identifier 'y_data' (fir.cpp:51:27)",
+   "segundos_banco": 18.6,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 18.6
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 8.9,
+   "tokens": 484,
+   "tokens_prompt": 3682,
+   "lineas": 51,
+   "objetivo": "fir",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "ERROR: [HLS 207-11] expected namespace name (fir.cpp:4:17)\nERROR: [HLS 207-3560] template argument for non-type template parameter must be an expression (fir.cpp:17:13)\nERROR: [HLS 207-3560] template argument for non-type template parameter must be an expression (fir.cpp:18:13)\nERROR: [HLS 207-3776] use of undeclared identifier 'x' (fir.cpp:22:33)\nERROR: [HLS 207-3776] use of undeclared identifier 'y' (fir.cpp:23:33)",
+   "segundos_banco": 3.6,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 3.6
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 9.0,
+   "tokens": 484,
+   "tokens_prompt": 4375,
+   "lineas": 51,
+   "objetivo": "fir",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "ERROR: [HLS 207-11] expected namespace name (fir.cpp:4:17)\nERROR: [HLS 207-3560] template argument for non-type template parameter must be an expression (fir.cpp:17:13)\nERROR: [HLS 207-3560] template argument for non-type template parameter must be an expression (fir.cpp:18:13)\nERROR: [HLS 207-3776] use of undeclared identifier 'x' (fir.cpp:22:33)\nERROR: [HLS 207-3776] use of undeclared identifier 'y' (fir.cpp:23:33)",
+   "segundos_banco": 3.6,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 3.6
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 9.4,
+   "tokens": 484,
+   "tokens_prompt": 5068,
+   "lineas": 51,
+   "objetivo": "fir",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "ERROR: [HLS 207-11] expected namespace name (fir.cpp:4:17)\nERROR: [HLS 207-3560] template argument for non-type template parameter must be an expression (fir.cpp:17:13)\nERROR: [HLS 207-3560] template argument for non-type template parameter must be an expression (fir.cpp:18:13)\nERROR: [HLS 207-3776] use of undeclared identifier 'x' (fir.cpp:22:33)\nERROR: [HLS 207-3776] use of undeclared identifier 'y' (fir.cpp:23:33)",
+   "segundos_banco": 4.4,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 4.4
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

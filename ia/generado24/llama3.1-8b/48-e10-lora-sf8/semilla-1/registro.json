@@ -1,0 +1,80 @@
+{
+ "id": "48-e10-lora-sf8",
+ "capitulo": 48,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 12.4,
+   "tokens": 724,
+   "tokens_prompt": 239,
+   "lineas": 70,
+   "objetivo": "lora_rx_sf8",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:30: warning: parameter FFT_SIZE not found in lora_rx_sf8.lora_rx_inst.\ngenerado.v:44: error: Unknown module type: hdl_28a_fft\ngenerado.v:58: error: Unknown module type: hdl_48b_lora\n3 error(s) during elaboration.\n*** These modules were missing:\n        hdl_28a_fft referenced 1 times.\n        hdl_48b_lora referenced 1 times.\n***\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 18.5,
+   "tokens": 1060,
+   "tokens_prompt": 1112,
+   "lineas": 114,
+   "objetivo": "lora_rx_sf8",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:33: syntax error\ngenerado.v:33: error: malformed statement\ngenerado.v:91: syntax error\ngenerado.v:91: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 14.4,
+   "tokens": 814,
+   "tokens_prompt": 2258,
+   "lineas": 93,
+   "objetivo": "lora_rx_sf8",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:82: error: 'lora_rx_inst' has already been declared in this scope.\ngenerado.v:35:      : It was declared here as an instance name.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 11.4,
+   "tokens": 634,
+   "tokens_prompt": 3157,
+   "lineas": 81,
+   "objetivo": "lora_rx_sf8",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:35: error: Unknown module type: lora_rx\ngenerado.v:70: error: You can not instantiate module lora_rx_sf8 within itself.\ngenerado.v:70:      : The offending instance is lora_rx_inst within lora_rx_sf8.\n3 error(s) during elaboration.\n*** These modules were missing:\n        lora_rx referenced 1 times.\n***\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

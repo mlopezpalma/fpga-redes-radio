@@ -1,0 +1,76 @@
+nombre: clasificador
+titulo: 31c-clasificador de audio (4-8-4)
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: 31c_clasificador
+  ficheros: [hdl/31c-clasificador.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.IRQ_EN
+parametros:
+  LN: {valor: 9, descripcion: muestras por trama}
+  W: {valor: 16, descripcion: anchos de los datos}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 1, puerto: en, descripcion: habilita}
+      - {nombre: IRQ_EN, bits: "0", acceso: w1c, reset: 0, puerto: irq_en, descripcion: interrupción}
+  - nombre: ESTADO
+    desp: 0x08
+    descripcion: Estado
+    campos:
+      - {nombre: TRAMA, bits: "0", acceso: w1c, reset: 0, puerto: trama, descripcion: fin de trama}
+      - {nombre: DESB, bits: "0", acceso: w1c, reset: 0, puerto: desb, descripcion: desborde del FIFO}
+  - nombre: CLASE
+    desp: 0x10
+    descripcion: Clase
+    campos:
+      - {nombre: VALOR, bits: "2:0", acceso: ro, puerto: valor, descripcion: clase de la trama}
+  - nombre: PUNT
+    desp: 0x14
+    descripcion: Puntaje
+    campos:
+      - {nombre: VALOR, bits: "23:0", acceso: ro, puerto: valor, descripcion: puntaje de la trama}
+  - nombre: F0 a F3
+    desp: 0x1C
+    descripcion: Rasgos de la trama
+    campos:
+      - {nombre: A, bits: "7:0", acceso: ro, puerto: a, descripcion: suma absoluta de las muestras}
+      - {nombre: D, bits: "7:0", acceso: ro, puerto: d, descripcion: suma de cambios absolutos entre muestras}
+      - {nombre: Z, bits: "1:0", acceso: ro, puerto: z, descripcion: cambios de signo en las muestras}
+      - {nombre: M, bits: "7:0", acceso: ro, puerto: m, descripcion: muestra máxima absoluta}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}
+prueba:
+  parametros:
+    F_CLK: 2000000
+  bucle:
+    rxd: txd
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.Clasificador(x)"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}

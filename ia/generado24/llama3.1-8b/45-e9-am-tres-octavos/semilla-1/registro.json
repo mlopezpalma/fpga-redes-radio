@@ -1,0 +1,118 @@
+{
+ "id": "45-e9-am-tres-octavos",
+ "capitulo": 45,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 15.9,
+   "tokens": 922,
+   "tokens_prompt": 619,
+   "lineas": 54,
+   "objetivo": "am_tres_octavos",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:43: error: No function named `abs' found in this context (am_tres_octavos.envolvente).\ngenerado.v:44: error: No function named `abs' found in this context (am_tres_octavos.envolvente).\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 10.8,
+   "tokens": 621,
+   "tokens_prompt": 1655,
+   "lineas": 55,
+   "objetivo": "am_tres_octavos",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_am_tres_octavos/icarus": {
+     "pasan": 0,
+     "fallan": 3,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_am_tres_octavos.angulos failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_am_tres_octavos.py\", line 52, in angulos\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: am_tres_octavos contains no child object named val_ent\nINFO     cocotb.regression                  running test_am_tres_octavos.tono_am (2/3)\nWARNING  cocotb.regression                  test_am_tres_octavos.tono_am failed\n                                                          File \"test_am_tres_octavos.py\", line 67, in tono_am\nINFO     cocotb.regression                  running test_am_tres_octavos.aleatoria (3/3)\nWARNING  cocotb.regression                  test_am_tres_octavos.aleatoria failed\n                                                          File \"test_am_tres_octavos.py\", line 89, in aleatoria\nINFO     cocotb.regression                  ****************************************************************************************\n                                                        ** test_am_tres_octavos.angulos     FAIL           0.00           0.00          0.00  **\n                                                        ** test_am_tres_octavos.tono_am     FAIL           0.00           0.00          0.00  **\n                                                        ** test_am_tres_octavos.aleatoria   FAIL           0.00           0.00          0.00  **\n                                                        ****************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "no sintetizable",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 16.8,
+   "tokens": 936,
+   "tokens_prompt": 2642,
+   "lineas": 55,
+   "objetivo": "am_tres_octavos",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_am_tres_octavos/icarus": {
+     "pasan": 0,
+     "fallan": 3,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_am_tres_octavos.angulos failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_am_tres_octavos.py\", line 52, in angulos\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: am_tres_octavos contains no child object named val_ent\nINFO     cocotb.regression                  running test_am_tres_octavos.tono_am (2/3)\nWARNING  cocotb.regression                  test_am_tres_octavos.tono_am failed\n                                                          File \"test_am_tres_octavos.py\", line 67, in tono_am\nINFO     cocotb.regression                  running test_am_tres_octavos.aleatoria (3/3)\nWARNING  cocotb.regression                  test_am_tres_octavos.aleatoria failed\n                                                          File \"test_am_tres_octavos.py\", line 89, in aleatoria\nINFO     cocotb.regression                  ****************************************************************************************\n                                                        ** test_am_tres_octavos.angulos     FAIL           0.00           0.00          0.00  **\n                                                        ** test_am_tres_octavos.tono_am     FAIL           0.00           0.00          0.00  **\n                                                        ** test_am_tres_octavos.aleatoria   FAIL           0.00           0.00          0.00  **\n                                                        ****************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "no sintetizable",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 19.7,
+   "tokens": 1064,
+   "tokens_prompt": 3944,
+   "lineas": 55,
+   "objetivo": "am_tres_octavos",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_am_tres_octavos/icarus": {
+     "pasan": 0,
+     "fallan": 3,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_am_tres_octavos.angulos failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_am_tres_octavos.py\", line 52, in angulos\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: am_tres_octavos contains no child object named val_ent\nINFO     cocotb.regression                  running test_am_tres_octavos.tono_am (2/3)\nWARNING  cocotb.regression                  test_am_tres_octavos.tono_am failed\n                                                          File \"test_am_tres_octavos.py\", line 67, in tono_am\nINFO     cocotb.regression                  running test_am_tres_octavos.aleatoria (3/3)\nWARNING  cocotb.regression                  test_am_tres_octavos.aleatoria failed\n                                                          File \"test_am_tres_octavos.py\", line 89, in aleatoria\nINFO     cocotb.regression                  ****************************************************************************************\n                                                        ** test_am_tres_octavos.angulos     FAIL           0.00           0.00          0.00  **\n                                                        ** test_am_tres_octavos.tono_am     FAIL           0.00           0.00          0.00  **\n                                                        ** test_am_tres_octavos.aleatoria   FAIL           0.00           0.00          0.00  **\n                                                        ****************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "no sintetizable",
+   "segundos_juez": 0.6
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

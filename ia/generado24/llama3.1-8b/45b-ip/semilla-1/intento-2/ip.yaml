@@ -1,0 +1,61 @@
+nombre: fm_discriminador
+titulo: Discriminador FM por arcotangente y deénfasis
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: fm_discriminador
+  ficheros: [hdl/45b-fm/fm_discriminador.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  W:     {valor: 16, descripcion: anchura de la diferencia de fases}
+  F:     {valor: 8, descripcion: anchura del ángulo binario}
+  ALFA:  {valor: 5240, descripcion: factor de deénfasis}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita/deshabilita}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: ocupación y desborde del FIFO}
+flujos:
+  entrada:
+    - nombre: iq
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      ultimo: "@cada 4"
+      signo: true
+  salida:
+    - nombre: a
+      datos: y
+      valido: y_val
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: iq
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: modulo, puerto: modulo, descripcion: ángulo binario, reposo: 0}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.fm(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+relojes:
+  - {nombre: wclk, puerto: wclk, reset: wrst, mhz: 150}
+nucleo.reloj: null
+flujos.salida[].relacion: "1:4"
+flujos.salida[].ultimo: "@cada 4"
+nativo: {bus: avalon, prefijo: avs_, latencia_lectura: 1, error: false, fuera_lee_cero: true}

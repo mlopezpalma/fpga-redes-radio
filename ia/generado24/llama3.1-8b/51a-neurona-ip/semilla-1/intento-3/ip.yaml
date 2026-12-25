@@ -1,0 +1,64 @@
+nombre: 51aneuronaaxi     # prefijo de módulos y ficheros (neurona_axi, neurona_avalon, neurona_wb)
+titulo: MAC cuantizado       # lo que ve el usuario en el catálogo
+version: "1.0"               # mayor.menor: va en el registro ID y en la VLNV libro-fpga:libro:<n>_axi:<version>
+modelo: modelo.py            # opcional: el modelo de referencia (por defecto, modelo.py de la carpeta)
+nucleo:
+  modulo: neurona             # módulo o entidad del núcleo
+  ficheros: [rtl/neurona.v]    # desde la carpeta del diseño; .vhd/.vhdl → VHDL-2008
+  datos: [rtl/neurona_coef.hex]   # opcional: ficheros que lee el núcleo ($readmemh, textio)
+  reloj: clk
+  reset: rst                   # o {puerto: rst_n, activo: bajo}; síncrono. Por defecto activo alto
+  habilita: CTRL.EN            # opcional: el núcleo está en reset mientras ese campo valga 0
+  fijos: {puerto: 0}           # opcional: entradas del núcleo atadas a una constante
+parametros:
+  BX:     {valor: 8, descripcion: bits de x}
+  BW:     {valor: 8, descripcion: bits de w}
+  NLOG:   {valor: 8, descripcion: bits de sesgo}
+  BM:     {valor: 16, descripcion: bits de m0}
+registros:
+  - nombre: CTRL
+    desp: 0x04                 # opcional: si falta, el siguiente libre
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: ...}
+      - {nombre: FIN, bits: "1", acceso: w1c, puerto: fin, descripcion: ...}
+      - {nombre: VAL_SAL, bits: "2", acceso: ro, puerto: val_sal, descripcion: ...}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: ...}   # sin campos: un campo VALOR
+flujos:
+  entrada:                     # AXI4-Stream esclavo s_axis_<nombre>
+    - nombre: x
+      datos: [x]                # puerto del núcleo (tdata; se rellena a múltiplo de 8 bits)
+      valido: x_val             # entrada del núcleo; vale tvalid & tready
+      listo: "~llena"           # salida del núcleo que es tready («~» la niega); sin listo, el núcleo no frena
+      ultimo: ...               # opcional: tlast;  usuario: ... opcional: tuser
+      signo: true              # opcional: tdata es un entero con signo (el banco lo lee así)
+    - nombre: w
+      datos: [w]
+      valido: w_val             # entrada del núcleo
+      listo: "~llena"
+      ultimo: ...
+      usuario: sesgo
+  salida:
+    - nombre: y
+      datos: [y]
+      valido: y_val             # salida del núcleo
+      listo: ...                # entrada del núcleo que recibe tready; sin listo, la IP pone un FIFO de «fifo» palabras
+      latencia: 5               # ciclos desde el último par (x, w) hasta y con val_sal
+      fifo: 16                  # potencia de 2 (por defecto 16)
+      credito: x                # una salida por cada entrada de x: x se frena para que el FIFO no desborde
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}   # reposo: valor de una entrada en el banco
+prueba:
+  parametros: {F_CLK: 2000000}   # sustituyen a los de la IP en el banco (simulación más corta)
+  bucle: {rxd: txd}              # conduits unidos en el banco (entrada: salida)
+  flujo:
+    - nombre: impulso            # estímulos por los flujos y referencia del modelo; expresiones de Python con
+      programa: {CTRL.EN: 1}     # modelo, azar(n, lo, hi, semilla), random, math y los parámetros; las entradas
+      entradas: {x: "[32767] + [0]*45"}          # ya enviadas se llaman como su flujo (x). Un texto de varias líneas se ejecuta
+      salidas: {y: "modelo.fir(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}

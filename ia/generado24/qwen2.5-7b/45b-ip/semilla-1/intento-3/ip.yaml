@@ -1,0 +1,60 @@
+nombre: fm_discriminador
+titulo: Discriminador FM con CORDIC deénfasis
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: fm_discriminador
+  ficheros: [hdl/45b-fm/fm_discriminador.v]
+  reloj: clk
+  reset: rst
+parametros:
+  W: {valor: 16, descripcion: ancho de bits de la fase}
+  F: {valor: 8, expone: true, descripcion: ancho de bits del desfase}
+  ALFA: {valor: 5240, descripcion: constante de deénfasis}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el discriminador}
+flujos:
+  entrada:
+    - nombre: x
+      datos: [i_ent, q_ent]
+      valido: i_ent_val | q_ent_val
+      listo: ~llena
+      signo: true
+  salida:
+    - nombre: y
+      datos: [audio, modulo]
+      valido: y_val
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: i_ent | q_ent
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.EN}
+conduits:
+  - {nombre: en, puerto: en, descripcion: entrada de habilitación del discriminador, reposo: 0}
+prueba:
+  parametros: 
+    F_CLK: 240000
+    W: 16
+    F: 8
+    ALFA: 5240
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: tono
+      programa: 
+        en: 1
+        i_ent: [32767]*10 + [-32767]*10 + [32767-1]*10 + [-32767+1]*10
+        q_ent: [0]*40
+      salidas: 
+        audio: "modelo.fm([(i, q) for i, q in zip(i_ent, q_ent)], f=F, alfa=ALFA)"
+  conduit:
+    - nombre: estado
+      programa: 
+        en: 1
+        i_ent: [32767]*10 + [-32767]*10 + [32767-1]*10 + [-32767+1]*10
+        q_ent: [0]*40
+      salidas: 
+        modulo: "envuelve(modulo, 18)"

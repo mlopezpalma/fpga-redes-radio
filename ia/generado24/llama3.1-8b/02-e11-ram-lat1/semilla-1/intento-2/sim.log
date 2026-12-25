@@ -1,0 +1,44 @@
+anterior.
+     0.00ns WARNING  cocotb.regression                  test_ram.lee_mientras_escribe failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/02-e11-ram-lat1/semilla-1/intento-2/hdl/02-e11-ram-lat1/tb/test_ram.py", line 62, in lee_mientras_escribe
+                                                            await reinicia(dut)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/02-e11-ram-lat1/semilla-1/intento-2/hdl/02-e11-ram-lat1/tb/test_ram.py", line 20, in reinicia
+                                                            dut.we.value, dut.re.value = 0, 0
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: ram contains no child object named we
+     0.00ns INFO     cocotb.regression                  running test_ram.aleatoria (3/4)
+                                                            6000 ciclos al azar (semilla 2) sobre 64 direcciones, para que haya muchas coincidencias.
+     0.00ns WARNING  cocotb.regression                  test_ram.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/02-e11-ram-lat1/semilla-1/intento-2/hdl/02-e11-ram-lat1/tb/test_ram.py", line 71, in aleatoria
+                                                            await reinicia(dut)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/02-e11-ram-lat1/semilla-1/intento-2/hdl/02-e11-ram-lat1/tb/test_ram.py", line 20, in reinicia
+                                                            dut.we.value, dut.re.value = 0, 0
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: ram contains no child object named we
+     0.00ns INFO     cocotb.regression                  running test_ram.arranque (4/4)
+                                                            Traza del diagrama de tiempos: tres escrituras y su lectura.
+     0.00ns WARNING  cocotb.regression                  test_ram.arranque failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/02-e11-ram-lat1/semilla-1/intento-2/hdl/02-e11-ram-lat1/tb/test_ram.py", line 86, in arranque
+                                                            await reinicia(dut, reloj=False)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/02-e11-ram-lat1/semilla-1/intento-2/hdl/02-e11-ram-lat1/tb/test_ram.py", line 20, in reinicia
+                                                            dut.we.value, dut.re.value = 0, 0
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: ram contains no child object named we
+     0.00ns INFO     cocotb.regression                  ***************************************************************************************
+                                                        ** TEST                           STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***************************************************************************************
+                                                        ** test_ram.llena_y_lee            FAIL           0.00           0.00          0.00  **
+                                                        ** test_ram.lee_mientras_escribe   FAIL           0.00           0.00          0.00  **
+                                                        ** test_ram.aleatoria              FAIL           0.00           0.00          0.00  **
+                                                        ** test_ram.arranque               FAIL           0.00           0.00          0.00  **
+                                                        ***************************************************************************************
+                                                        ** TESTS=4 PASS=0 FAIL=4 SKIP=0                   0.00           0.00          1.26  **
+                                                        ***************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/llama3.1-8b/02-e11-ram-lat1/s1-k2/02-e11-ram-lat1/icarus-test_ram/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_ram/icarus": {"pasan": 0, "fallan": 4, "segundos": 0.2}}}

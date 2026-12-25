@@ -1,0 +1,102 @@
+{
+ "id": "05-e9-fifo-casi-llena",
+ "capitulo": 5,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_fifo_casi_llena.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 7.1,
+   "tokens": 376,
+   "tokens_prompt": 1620,
+   "lineas": 48,
+   "objetivo": "fifo_casi_llena",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:31: error: Unable to bind wire/reg/memory `lee' in `fifo_casi_llena'\ngenerado.v:38: error: Unable to bind wire/reg/memory `lee' in `fifo_casi_llena'\ngenerado.v:38: error: Unable to elaborate condition expression.\n3 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 7.7,
+   "tokens": 442,
+   "tokens_prompt": 2114,
+   "lineas": 52,
+   "objetivo": "fifo_casi_llena",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:30: error: Unable to bind wire/reg/memory `lee' in `fifo_casi_llena'\ngenerado.v:37: error: Unable to bind wire/reg/memory `lee' in `fifo_casi_llena'\ngenerado.v:37: error: Unable to elaborate condition expression.\n3 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 10.3,
+   "tokens": 586,
+   "tokens_prompt": 2677,
+   "lineas": 57,
+   "objetivo": "fifo_casi_llena",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:30: error: Unable to bind wire/reg/memory `lee' in `fifo_casi_llena'\ngenerado.v:37: error: Unable to bind wire/reg/memory `lee' in `fifo_casi_llena'\ngenerado.v:37: error: Unable to elaborate condition expression.\ngenerado.v:52: error: Could not find variable ``lee'' in ``fifo_casi_llena''\ngenerado.v:53: error: Could not find variable ``lee'' in ``fifo_casi_llena''\n5 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 10.2,
+   "tokens": 563,
+   "tokens_prompt": 3432,
+   "lineas": 59,
+   "objetivo": "fifo_casi_llena",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_fifo_casi_llena/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.7
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 2,
+    "senales": [
+     "vacia"
+    ],
+    "tipo": "latencia",
+    "desfase": 1,
+    "prueba": "test_fifo_casi_llena"
+   },
+   "errores_sim": "rtionError: 50 ciclos distintos del modelo, el primero (0, (0, 1, 0, 1, 0, 0), (None, 0, 0, 0, 1, 0))\n                                                        assert not [(0, (0, 1, 0, 1, 0, 0), (None, 0, 0, 0, 1, 0)), (2, (0, 1, 0, 0, 1, 0), (1, 1, 0, 0, 1, 0)), (3, (0, 1, 0, 0, 1, 0), ..., 1, 0, 0, 1, 0)), (5, (0, 1, 0, 0, 1, 0), (4, 1, 0, 0, 1, 0)), (6, (None, 0, 0, 0, 1, 0), (None, 0, 0, 0, 2, 0)), ...]\nINFO     cocotb.regression                  running test_fifo_casi_llena.aleatoria (3/4)\nWARNING  cocotb.regression                  test_fifo_casi_llena.aleatoria failed\n                                                          File \"test_fifo_casi_llena.py\", line 60, in aleatoria\n                                                        AssertionError: 5898 ciclos distintos del modelo, el primero (0, (None, 0, 0, 1, 0, 0), (None, 0, 0, 0, 1, 0))\n                                                        assert not [(0, (None, 0, 0, 1, 0, 0), (None, 0, 0, 0, 1, 0)), (3, (57, 1, 0, 0, 1, 0), (183, 1, 0, 1, 0, 0)), (4, (None, 0, 0, 0...e, 0, 0, 0, 2, 0)), (8, (227, 1, 0, 0, 3, 0), (6, 1, 0, 0, 2, 0)), (9, (227, 1, 0, 0, 4, 0), (93, 1, 0, 0, 2, 0)), ...]\nINFO     cocotb.regression                  running test_fifo_casi_llena.umbral (4/4)\nWARNING  cocotb.regression                  test_fifo_casi_llena.umbral failed\n                                                          File \"test_fifo_casi_llena.py\", line 68, in umbral\n                                                        AssertionError: 15 ciclos distintos del modelo, el primero (0, (None, 0, 0, 1, 0, 0), (None, 0, 0, 0, 1, 0))\nINFO     cocotb.regression                  **********************************************************************************************\n                                                        ** test_fifo_casi_llena.llenar_y_vaciar   FAIL         415.00           0.00     112830.36  **\n                                                        ** test_fifo_casi_llena.a_la_vez          FAIL         525.00           0.00     113960.88  **\n                                                        ** test_fifo_casi_llena.aleatoria         FAIL       60015.00           0.45     132220.64  **\n                                                        ** test_fifo_casi_llena.umbral            FAIL         165.00           0.00     116154.65  **\n                                                        **********************************************************************************************",
+   "segundos_banco": 2.2,
+   "tipo_fallo": "latencia",
+   "segundos_juez": 2.2
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

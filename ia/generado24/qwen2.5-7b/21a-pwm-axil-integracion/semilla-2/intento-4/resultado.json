@@ -1,0 +1,14 @@
+{
+ "intento": 4,
+ "segundos_generacion": 14.0,
+ "tokens": 721,
+ "tokens_prompt": 5194,
+ "espera_cerrojo": 0.0,
+ "lineas": 68,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "sin la cabecera",
+ "errores": "volatile uint32_t *)((uintptr_t)(base) + (ofs)))\n      |                                                  ^~~\npwm_driver.c: In function ‘pwm_fin’:\npwm_driver.c:62:34: error: ‘PWM_ESTADO_OFS’ undeclared (first use in this function)\n   62 |     uint32_t fin = PWM_REG(base, PWM_ESTADO_OFS) & PWM_CAMPO(PWM_REG(base, PWM_ESTADO_OFS), PWM_ESTADO_FIN_MSK);\n      |                                  ^~~~~~~~~~~~~~\npwm_driver.c:7:50: note: in definition of macro ‘PWM_REG’\n    7 |     (*(volatile uint32_t *)((uintptr_t)(base) + (ofs)))\n      |                                                  ^~~\npwm_driver.c:62:93: error: ‘PWM_ESTADO_FIN_MSK_MSK’ undeclared (first use in this function)\n   62 |     uint32_t fin = PWM_REG(base, PWM_ESTADO_OFS) & PWM_CAMPO(PWM_REG(base, PWM_ESTADO_OFS), PWM_ESTADO_FIN_MSK);\n      |                                                                                             ^~~~~~~~~~~~~~~~~~\npwm_driver.c:8:33: note: in definition of macro ‘PWM_CAMPO’\n    8 | #define PWM_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                 ^\npwm_driver.c:62:93: error: ‘PWM_ESTADO_FIN_MSK_POS’ undeclared (first use in this function)\n   62 |     uint32_t fin = PWM_REG(base, PWM_ESTADO_OFS) & PWM_CAMPO(PWM_REG(base, PWM_ESTADO_OFS), PWM_ESTADO_FIN_MSK);\n      |                                                                                             ^~~~~~~~~~~~~~~~~~\npwm_driver.c:8:45: note: in definition of macro ‘PWM_CAMPO’\n    8 | #define PWM_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                             ^\npwm_driver.c:64:50: error: ‘PWM_ESTADO_FIN_POS_POS’ undeclared (first use in this function)\n   64 |         PWM_REG(base, PWM_ESTADO_OFS) |= PWM_PON(PWM_ESTADO_FIN_POS, 1);\n      |                                                  ^~~~~~~~~~~~~~~~~~\npwm_driver.c:9:42: note: in definition of macro ‘PWM_PON’\n    9 | #define PWM_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                          ^\npwm_driver.c:64:50: error: ‘PWM_ESTADO_FIN_POS_MSK’ undeclared (first use in this function)\n   64 |         PWM_REG(base, PWM_ESTADO_OFS) |= PWM_PON(PWM_ESTADO_FIN_POS, 1);\n      |                                                  ^~~~~~~~~~~~~~~~~~\npwm_driver.c:9:53: note: in definition of macro ‘PWM_PON’\n    9 | #define PWM_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                     ^\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

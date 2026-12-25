@@ -1,0 +1,47 @@
+nombre: espectrograma
+titulo: Espectrográma mel logarítmico con FFT de 28a
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: espectrograma
+  ficheros: [../28a-fft/rtl/fft.v, rtl/espectrograma.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  N: {valor: 256, descripcion: muestras por trama}
+  F_CLK: {valor: 12000000, expone: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: }
+flujos:
+  entrada:
+    - nombre: x
+      datos: ent_x[15:0]
+      valido: ent_val
+      signo: true
+  salida:
+    - nombre: y
+      datos: sal_l[7:0]
+      valido: ~llena
+      listo: ~llena
+      ultimo: ~llena cada 256
+      usuario: sal_ini
+interrupciones:
+  - {nombre: irq, fuente: [TRAMA o DESB], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: espectrograma_o, puerto: espectrograma_o, descripcion: }
+prueba:
+  parametros: {F_CLK: 12000000}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*255"}
+      salidas: {y: "modelo.espectrograma(x)"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}

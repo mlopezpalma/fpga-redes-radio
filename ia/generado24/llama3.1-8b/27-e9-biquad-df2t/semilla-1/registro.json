@@ -1,0 +1,88 @@
+{
+ "id": "27-e9-biquad-df2t",
+ "capitulo": 27,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 109.9,
+   "tokens": 6144,
+   "tokens_prompt": 481,
+   "lineas": 647,
+   "objetivo": "biquad_df2t",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:1: warning: macro verilog undefined (and assumed null) at this point.\ngenerado.v:1: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 18.1,
+   "tokens": 932,
+   "tokens_prompt": 6706,
+   "lineas": 88,
+   "objetivo": "biquad_df2t",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:82: error: Unable to bind wire/reg/memory `a0' in `biquad_df2t'\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 17.6,
+   "tokens": 888,
+   "tokens_prompt": 7719,
+   "lineas": 88,
+   "objetivo": "biquad_df2t",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {},
+   "tiempo_agotado": true,
+   "pasa": false,
+   "errores_sim": "el simulador no termina",
+   "segundos_banco": 240.2,
+   "tipo_fallo": "latencia",
+   "segundos_juez": 240.2
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 20.7,
+   "tokens": 1030,
+   "tokens_prompt": 8660,
+   "lineas": 101,
+   "objetivo": "biquad_df2t",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {},
+   "tiempo_agotado": true,
+   "pasa": false,
+   "errores_sim": "el simulador no termina",
+   "segundos_banco": 240.2,
+   "tipo_fallo": "latencia",
+   "segundos_juez": 240.2
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

@@ -1,0 +1,82 @@
+{
+ "id": "51-e9-sigmoide-tramos",
+ "capitulo": 51,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 15.1,
+   "tokens": 866,
+   "tokens_prompt": 769,
+   "lineas": 126,
+   "objetivo": "sigmoide",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:60: warning: extra digits given for sized hex constant.\ngenerado.v:95: warning: extra digits given for sized hex constant.\ngenerado.v:29: error: Unable to bind wire/reg/memory `base_hex['sd15:'sd0]' in `sigmoide.$unm_blk_4'\ngenerado.v:30: error: Unable to bind wire/reg/memory `pendiente_hex['sd15:'sd0]' in `sigmoide.$unm_blk_4'\ngenerado.v:43: error: No function named `min' found in this context (sigmoide).\n3 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 21.0,
+   "tokens": 1194,
+   "tokens_prompt": 1817,
+   "lineas": 147,
+   "objetivo": "sigmoide",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:59: syntax error\ngenerado.v:59: error: malformed statement\ngenerado.v:94: syntax error\ngenerado.v:94: error: malformed statement\ngenerado.v:126: error: 'sigmoide' has already been declared in this scope.\ngenerado.v:2:      : It was declared here as a module.\ngenerado.v:138: syntax error\ngenerado.v:138: error: malformed statement\ngenerado.v:140: syntax error\ngenerado.v:140: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 21.1,
+   "tokens": 1162,
+   "tokens_prompt": 3174,
+   "lineas": 159,
+   "objetivo": "sigmoide",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:30: syntax error\ngenerado.v:30: error: malformed statement\ngenerado.v:59: syntax error\ngenerado.v:59: error: malformed statement\ngenerado.v:94: syntax error\ngenerado.v:94: error: malformed statement\ngenerado.v:134: syntax error\ngenerado.v:134: error: malformed statement\ngenerado.v:136: syntax error\ngenerado.v:136: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 20.2,
+   "tokens": 1087,
+   "tokens_prompt": 4482,
+   "lineas": 148,
+   "objetivo": "sigmoide",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:30: syntax error\ngenerado.v:30: error: malformed statement\ngenerado.v:59: syntax error\ngenerado.v:59: error: malformed statement\ngenerado.v:94: syntax error\ngenerado.v:94: error: malformed statement\ngenerado.v:123: syntax error\ngenerado.v:123: error: malformed statement\ngenerado.v:125: syntax error\ngenerado.v:125: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

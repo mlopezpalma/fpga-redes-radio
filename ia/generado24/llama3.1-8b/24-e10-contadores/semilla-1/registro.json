@@ -1,0 +1,119 @@
+{
+ "id": "24-e10-contadores",
+ "capitulo": 24,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_e10.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 25.8,
+   "tokens": 1178,
+   "tokens_prompt": 6109,
+   "lineas": 125,
+   "objetivo": "sdram_contadores",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_e10/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_e10.secuencial failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_e10.py\", line 34, in secuencial\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: sdram_contadores contains no child object named rst\nINFO     cocotb.regression                  running test_e10.aleatoria (2/2)\nWARNING  cocotb.regression                  test_e10.aleatoria failed\n                                                          File \"test_e10.py\", line 45, in aleatoria\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_e10.secuencial            FAIL           0.00           0.00          0.00  **\n                                                        ** test_e10.aleatoria             FAIL           0.00           0.00          0.00  **\n                                                        **************************************************************************************",
+   "segundos_banco": 1.1,
+   "tipo_fallo": "otro",
+   "segundos_juez": 1.1
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 14.8,
+   "tokens": 743,
+   "tokens_prompt": 7527,
+   "lineas": 71,
+   "objetivo": "sdram_contadores",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:55: error: n_acierto Unable to assign to unresolved wires.\ngenerado.v:56: error: n_cerrado Unable to assign to unresolved wires.\ngenerado.v:57: error: n_conflicto Unable to assign to unresolved wires.\ngenerado.v:58: error: n_ciclos Unable to assign to unresolved wires.\ngenerado.v:61: error: Unable to bind wire/reg/memory `a['sd21:'sd16]' in `sdram_contadores'\ngenerado.v:61: error: Unable to bind wire/reg/memory `a['sd15:'sd11]' in `sdram_contadores'\n6 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 14.4,
+   "tokens": 712,
+   "tokens_prompt": 8460,
+   "lineas": 67,
+   "objetivo": "sdram_contadores",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_e10/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_e10.secuencial failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_e10.py\", line 34, in secuencial\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: sdram_contadores contains no child object named pet_val\nINFO     cocotb.regression                  running test_e10.aleatoria (2/2)\nWARNING  cocotb.regression                  test_e10.aleatoria failed\n                                                          File \"test_e10.py\", line 45, in aleatoria\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_e10.secuencial            FAIL           0.00           0.00          0.00  **\n                                                        ** test_e10.aleatoria             FAIL           0.00           0.00          0.00  **\n                                                        **************************************************************************************",
+   "segundos_banco": 1.1,
+   "tipo_fallo": "otro",
+   "segundos_juez": 1.1
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 28.1,
+   "tokens": 1365,
+   "tokens_prompt": 9413,
+   "lineas": 67,
+   "objetivo": "sdram_contadores",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_e10/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_e10.secuencial failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_e10.py\", line 34, in secuencial\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: sdram_contadores contains no child object named rst\nINFO     cocotb.regression                  running test_e10.aleatoria (2/2)\nWARNING  cocotb.regression                  test_e10.aleatoria failed\n                                                          File \"test_e10.py\", line 45, in aleatoria\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_e10.secuencial            FAIL           0.00           0.00          0.00  **\n                                                        ** test_e10.aleatoria             FAIL           0.00           0.00          0.00  **\n                                                        **************************************************************************************",
+   "segundos_banco": 1.1,
+   "tipo_fallo": "otro",
+   "segundos_juez": 1.1
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

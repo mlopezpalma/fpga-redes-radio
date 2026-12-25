@@ -1,0 +1,43 @@
+fuera de alcance; 1 m debe dar 1000 ± 1 mm.
+     0.00ns WARNING  cocotb.regression                  test_ultrasonidos.distancias failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/40-e10-ultrasonidos/semilla-1/intento-3/hdl/40-e10-ultrasonidos/tb/test_ultrasonidos.py", line 38, in distancias
+                                                            await arranca(dut)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/40-e10-ultrasonidos/semilla-1/intento-3/hdl/40-e10-ultrasonidos/tb/test_ultrasonidos.py", line 13, in arranca
+                                                            dut.eco.value = 0
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: ultrasonidos contains no child object named eco. Did you mean: 'echo'?
+     0.00ns INFO     cocotb.regression                  running test_ultrasonidos.aleatoria (2/3)
+                                                            40 ecos de longitud al azar (semilla 35).
+     0.00ns WARNING  cocotb.regression                  test_ultrasonidos.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/40-e10-ultrasonidos/semilla-1/intento-3/hdl/40-e10-ultrasonidos/tb/test_ultrasonidos.py", line 50, in aleatoria
+                                                            await arranca(dut)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/40-e10-ultrasonidos/semilla-1/intento-3/hdl/40-e10-ultrasonidos/tb/test_ultrasonidos.py", line 13, in arranca
+                                                            dut.eco.value = 0
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: ultrasonidos contains no child object named eco. Did you mean: 'echo'?
+     0.00ns INFO     cocotb.regression                  running test_ultrasonidos.disparo (3/3)
+                                                            El disparo dura 10 µs y se repite cada 60 ms.
+     0.00ns WARNING  cocotb.regression                  test_ultrasonidos.disparo failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/40-e10-ultrasonidos/semilla-1/intento-3/hdl/40-e10-ultrasonidos/tb/test_ultrasonidos.py", line 61, in disparo
+                                                            await arranca(dut)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/40-e10-ultrasonidos/semilla-1/intento-3/hdl/40-e10-ultrasonidos/tb/test_ultrasonidos.py", line 13, in arranca
+                                                            dut.eco.value = 0
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: ultrasonidos contains no child object named eco. Did you mean: 'echo'?
+     0.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_ultrasonidos.distancias   FAIL           0.00           0.00          0.00  **
+                                                        ** test_ultrasonidos.aleatoria    FAIL           0.00           0.00          0.00  **
+                                                        ** test_ultrasonidos.disparo      FAIL           0.00           0.00          0.00  **
+                                                        **************************************************************************************
+                                                        ** TESTS=3 PASS=0 FAIL=3 SKIP=0                  0.00           0.00          0.94  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/llama3.1-8b/40-e10-ultrasonidos/s1-k3/40-e10-ultrasonidos/icarus-test_ultrasonidos/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_ultrasonidos/icarus": {"pasan": 0, "fallan": 3, "segundos": 0.2}}}

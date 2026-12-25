@@ -1,0 +1,133 @@
+{
+ "id": "02-e11-ram-lat1",
+ "capitulo": 2,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_ram.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 7.3,
+   "tokens": 377,
+   "tokens_prompt": 1664,
+   "lineas": 31,
+   "objetivo": "ram",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:10: error: Unable to bind parameter `AW' in `ram'\ngenerado.v:10: error: Dimensions must be constant.\ngenerado.v:10       : This MSB expression violates the rule: (AW)-('sd1)\ngenerado.v:11: error: Unable to bind parameter `W' in `ram'\ngenerado.v:11: error: Dimensions must be constant.\ngenerado.v:11       : This MSB expression violates the rule: (W)-('sd1)\ngenerado.v:6: error: Unable to bind parameter `W' in `ram'\ngenerado.v:6: error: Dimensions must be constant.\ngenerado.v:6       : This MSB expression violates the rule: (W)-('sd1)\ngenerado.v:4: error: Unable to bind parameter `AW' in `ram'\ngenerado.v:4: error: Dimensions must be constant.\ngenerado.v:4       : This MSB expression violates the rule: (AW)-('sd1)\ngenerado.v:5: error: Unable to bind parameter `W' in `ram'\ngenerado.v:5: error: Dimensions must be constant.\ngenerado.v:5       : This MSB expression violates the rule: (W)-('sd1)\n10 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 4.8,
+   "tokens": 263,
+   "tokens_prompt": 2365,
+   "lineas": 31,
+   "objetivo": "ram",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_ram/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_ram.llena_y_lee failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_ram.py\", line 52, in llena_y_lee\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: ram contains no child object named we\nINFO     cocotb.regression                  running test_ram.lee_mientras_escribe (2/4)\nWARNING  cocotb.regression                  test_ram.lee_mientras_escribe failed\n                                                          File \"test_ram.py\", line 62, in lee_mientras_escribe\nINFO     cocotb.regression                  running test_ram.aleatoria (3/4)\nWARNING  cocotb.regression                  test_ram.aleatoria failed\n                                                          File \"test_ram.py\", line 71, in aleatoria\nINFO     cocotb.regression                  running test_ram.arranque (4/4)\nWARNING  cocotb.regression                  test_ram.arranque failed\n                                                          File \"test_ram.py\", line 86, in arranque\nINFO     cocotb.regression                  ***************************************************************************************\n                                                        ** test_ram.llena_y_lee            FAIL           0.00           0.00          0.00  **\n                                                        ** test_ram.lee_mientras_escribe   FAIL           0.00           0.00          0.00  **\n                                                        ** test_ram.aleatoria              FAIL           0.00           0.00          0.00  **\n                                                        ** test_ram.arranque               FAIL           0.00           0.00          0.00  **\n                                                        ***************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 5.2,
+   "tokens": 276,
+   "tokens_prompt": 3025,
+   "lineas": 34,
+   "objetivo": "ram",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_ram/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.8
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 1026,
+    "senales": [
+     "rdata",
+     "rval"
+    ],
+    "lsb1": 0.5,
+    "prueba": "test_ram"
+   },
+   "errores_sim": "          File \"test_ram.py\", line 56, in llena_y_lee\n                                                            assert errores == 0, f\"{errores} ciclos distintos del modelo\"\n                                                        AssertionError: 2049 ciclos distintos del modelo\n                                                        assert 2049 == 0\nINFO     cocotb.regression                  running test_ram.lee_mientras_escribe (2/4)\nWARNING  cocotb.regression                  test_ram.lee_mientras_escribe failed\n                                                          File \"test_ram.py\", line 65, in lee_mientras_escribe\n                                                        AssertionError: 7 ciclos distintos del modelo\n                                                        assert 7 == 0\nINFO     cocotb.regression                  running test_ram.aleatoria (3/4)\nWARNING  cocotb.regression                  test_ram.aleatoria failed\n                                                          File \"test_ram.py\", line 77, in aleatoria\n                                                        AssertionError: 10156 ciclos distintos del modelo\n                                                        assert 10156 == 0\nINFO     cocotb.regression                  running test_ram.arranque (4/4)\nWARNING  cocotb.regression                  test_ram.arranque failed\n                                                          File \"test_ram.py\", line 89, in arranque\n                                                        AssertionError: 8 ciclos distintos del modelo\n                                                        assert 8 == 0\nINFO     cocotb.regression                  ***************************************************************************************\n                                                        ** test_ram.llena_y_lee            FAIL       20501.00           0.14     142833.12  **\n                                                        ** test_ram.lee_mientras_escribe   FAIL          81.00           0.00     123933.75  **\n                                                        ** test_ram.aleatoria              FAIL       60661.00           0.45     133550.48  **\n                                                        ** test_ram.arranque               FAIL          91.00           0.00      86635.14  **\n                                                        ***************************************************************************************",
+   "segundos_banco": 1.3,
+   "tipo_fallo": "otro",
+   "segundos_juez": 1.3
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 7.6,
+   "tokens": 403,
+   "tokens_prompt": 3752,
+   "lineas": 38,
+   "objetivo": "ram",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_ram/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.3
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 1026,
+    "senales": [
+     "rdata",
+     "rval"
+    ],
+    "tipo": "reset",
+    "prueba": "test_ram"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_ram.llena_y_lee failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_ram.py\", line 56, in llena_y_lee\n                                                            errores += dut.rdata.value.to_unsigned() != dato\n                                                          File \"_logic_array.py\", line 792, in to_unsigned\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_ram.lee_mientras_escribe (2/4)\nWARNING  cocotb.regression                  test_ram.lee_mientras_escribe failed\n                                                          File \"test_ram.py\", line 65, in lee_mientras_escribe\nINFO     cocotb.regression                  running test_ram.aleatoria (3/4)\nWARNING  cocotb.regression                  test_ram.aleatoria failed\n                                                          File \"test_ram.py\", line 77, in aleatoria\nINFO     cocotb.regression                  running test_ram.arranque (4/4)\nWARNING  cocotb.regression                  test_ram.arranque failed\n                                                          File \"test_ram.py\", line 89, in arranque\nINFO     cocotb.regression                  ***************************************************************************************\n                                                        ** test_ram.llena_y_lee            FAIL       10260.00           0.07     143824.45  **\n                                                        ** test_ram.lee_mientras_escribe   FAIL          40.00           0.00      39123.86  **\n                                                        ** test_ram.aleatoria              FAIL         680.00           0.01      47381.33  **\n                                                        ** test_ram.arranque               FAIL          50.00           0.00      38328.10  **\n                                                        ***************************************************************************************",
+   "segundos_banco": 2.5,
+   "tipo_fallo": "reset",
+   "segundos_juez": 2.5
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

@@ -1,0 +1,110 @@
+{
+ "id": "17a-media-exp-integracion",
+ "capitulo": 17,
+ "tipo": "integracion",
+ "juez": "vivado",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "tcl",
+ "adjuntos": [],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 12.0,
+   "tokens": 704,
+   "tokens_prompt": 307,
+   "espera_cerrojo": 0.0,
+   "lineas": 40,
+   "espera_cerrojo_juez": 0.0,
+   "vlnv": "libro-fpga:libro:media_exp_axi:1.0",
+   "errores_vivado": [],
+   "segundos_tcl": 1.276,
+   "celdas_ip": [],
+   "validado": false,
+   "direcciones_ip": [],
+   "error_tcl": "invalid command name \"apply_board_preset\"",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "Tcl con error",
+   "errores": "El script se para con un error: invalid command name \"apply_board_preset\"",
+   "segundos_juez": 13.8
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 12.9,
+   "tokens": 755,
+   "tokens_prompt": 1066,
+   "espera_cerrojo": 0.0,
+   "lineas": 45,
+   "espera_cerrojo_juez": 0.0,
+   "vlnv": "libro-fpga:libro:media_exp_axi:1.0",
+   "errores_vivado": [
+    "ERROR: [BD 5-390] IP definition not found for VLNV: xilinx.com:ip:zynq_ultra_ps_e:3.9.2 "
+   ],
+   "segundos_tcl": 2.216,
+   "celdas_ip": [],
+   "validado": true,
+   "direcciones_ip": [],
+   "error_tcl": "ERROR: [Common 17-39] 'create_bd_cell' failed due to earlier errors. | ",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "IP inexistente",
+   "errores": "El script se para con un error: ERROR: [Common 17-39] 'create_bd_cell' failed due to earlier errors. | \nERROR: [BD 5-390] IP definition not found for VLNV: xilinx.com:ip:zynq_ultra_ps_e:3.9.2 ",
+   "segundos_juez": 14.7
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 12.8,
+   "tokens": 733,
+   "tokens_prompt": 1926,
+   "espera_cerrojo": 0.0,
+   "lineas": 45,
+   "espera_cerrojo_juez": 0.0,
+   "vlnv": "libro-fpga:libro:media_exp_axi:1.0",
+   "errores_vivado": [
+    "ERROR: [BD 5-390] IP definition not found for VLNV: xilinx.com:ip:zynq_ultra_ps_e:2.6 "
+   ],
+   "segundos_tcl": 2.224,
+   "celdas_ip": [],
+   "validado": true,
+   "direcciones_ip": [],
+   "error_tcl": "ERROR: [Common 17-39] 'create_bd_cell' failed due to earlier errors. | ",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "IP inexistente",
+   "errores": "El script se para con un error: ERROR: [Common 17-39] 'create_bd_cell' failed due to earlier errors. | \nERROR: [BD 5-390] IP definition not found for VLNV: xilinx.com:ip:zynq_ultra_ps_e:2.6 ",
+   "segundos_juez": 14.7
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 12.7,
+   "tokens": 714,
+   "tokens_prompt": 2762,
+   "espera_cerrojo": 0.0,
+   "lineas": 45,
+   "espera_cerrojo_juez": 0.0,
+   "vlnv": "libro-fpga:libro:media_exp_axi:1.0",
+   "errores_vivado": [
+    "ERROR: [BD 5-683] VLNV <xilinx.com:ip:processing_system7:5.5> is not supported for the current part."
+   ],
+   "segundos_tcl": 2.327,
+   "celdas_ip": [],
+   "validado": true,
+   "direcciones_ip": [],
+   "error_tcl": "ERROR: [Common 17-39] 'create_bd_cell' failed due to earlier errors. | ",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "IP inexistente",
+   "errores": "El script se para con un error: ERROR: [Common 17-39] 'create_bd_cell' failed due to earlier errors. | \nERROR: [BD 5-683] VLNV <xilinx.com:ip:processing_system7:5.5> is not supported for the current part.",
+   "segundos_juez": 14.8
+  }
+ ],
+ "fin": true
+}

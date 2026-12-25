@@ -1,0 +1,32 @@
+{
+ "intento": 4,
+ "segundos_generacion": 105.4,
+ "tokens": 738,
+ "tokens_prompt": 5053,
+ "lineas": 53,
+ "objetivo": "horner8",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_horner8/icarus": {
+   "pasan": 0,
+   "fallan": 4,
+   "segundos": 0.2
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 11,
+  "senales": [
+   "val_sal"
+  ],
+  "lsb1": 1.0,
+  "prueba": "test_horner8"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_horner8.coseno failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_horner8.py\", line 46, in recoge\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_horner8.extremos (2/4)\nWARNING  cocotb.regression                  test_horner8.extremos failed\nINFO     cocotb.regression                  running test_horner8.aleatoria (3/4)\nWARNING  cocotb.regression                  test_horner8.aleatoria failed\nINFO     cocotb.regression                  running test_horner8.latencia (4/4)\nWARNING  cocotb.regression                  test_horner8.latencia failed\n                                                          File \"test_horner8.py\", line 118, in latencia\n                                                            assert lat == modelo.latencia(e), f\"latencia {lat}, se esperaba {modelo.latencia(e)}\"\n                                                        AssertionError: latencia 1, se esperaba 9\n                                                        assert 1 == 9\n                                                         +  where 9 = <function latencia at 0x70a69c025480>(8)\n                                                         +    where <function latencia at 0x70a69c025480> = modelo.latencia\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_horner8.coseno            FAIL          30.00           0.00      32184.66  **\n                                                        ** test_horner8.extremos          FAIL          40.00           0.00     118527.65  **\n                                                        ** test_horner8.aleatoria         FAIL          40.00           0.00      66232.73  **\n                                                        ** test_horner8.latencia          FAIL         270.00           0.00     132660.60  **\n                                                        **************************************************************************************",
+ "segundos_banco": 0.6,
+ "tipo_fallo": "reset"
+}

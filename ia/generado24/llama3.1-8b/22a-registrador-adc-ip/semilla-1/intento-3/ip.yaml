@@ -1,0 +1,71 @@
+nombre: 22a-registrador-adc
+titulo: Registro de ADC con SPI
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: captura_adc
+  ficheros: [captura_regs.v, captura_spi.v, captura_adc.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: adc_cs_n}
+parametros:
+  F_CLK: {valor: 100000000, expone: true}
+registros:
+- nombre: CTRL
+  desp: 0x04
+  descripcion: Control
+  campos:
+    - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita el registro de ADC}
+    - {nombre: PATRON, bits: "1", acceso: rw, reset: 0, puerto: patron, descripcion: Se lee un patrón de 4096 muestras}
+    - {nombre: IRQ_EN, bits: "2", acceso: w1c, reset: 0, puerto: irq_en, descripcion: Habilita la interrupción por fin de trama}
+registros:
+- {nombre: DIVISOR, acceso: ro, puerto: divisor, descripcion: Divisor del ADC}
+- {nombre: PERIODO, acceso: ro, puerto: periodo, descripcion: Periodo del ADC en ciclos de reloj}
+- {nombre: LONGITUD, acceso: ro, puerto: longitud, descripcion: Longitud de las muestras en bits}
+- {nombre: ESTADO, acceso: ro, puerto: estado, descripcion: Estado actual del registro de ADC}
+  campos:
+    - {nombre: FIN, bits: "0", acceso: w1c, reset: 0, puerto: fin, descripcion: Fin de trama}
+- {nombre: MUESTRAS, acceso: ro, puerto: muestras, descripcion: Número de muestras leídas}
+- {nombre: PERDIDAS, acceso: ro, puerto: perdidas, descripcion: Número de muestras perdidas}
+flujos:
+  entrada:
+    - nombre: x
+      datos: sdo
+      valido: tvalid & tready
+      listo: "~llena"
+      ultimo: "@cada 8"
+      signo: true
+  salida:
+    - nombre: y
+      datos: rdata
+      valido: tvalid
+      listo: "~llena"
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+- {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+- {nombre: adc_cs_n, puerto: adc_cs_n, descripcion: CS_N del ADC, reposo: 1}
+- {nombre: adc_sclk, puerto: adc_sclk, descripcion: SCLK del ADC, reposo: 0}
+- {nombre: adc_sdo, puerto: adc_sdo, descripcion: SDO del ADC, reposo: 0}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: "modelo.fir(x)"
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+nativo: {bus: axi4lite, prefijo: s_axi_lite_, error: true}
+compuesta: []
+hls: {}
+flujos[].ultimo: "@cada 8"
+prueba.secuencia:
+- {nombre: div, pasos: [{escribe: {DIVISOR: 1}}, {espera: 10}, {lee: {PERIODO: "1000 // 7"}}]}
+prueba.flujo[].salidas: ["modelo.fir(x)"]

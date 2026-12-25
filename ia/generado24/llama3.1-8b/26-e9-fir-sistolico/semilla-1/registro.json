@@ -1,0 +1,82 @@
+{
+ "id": "26-e9-fir-sistolico",
+ "capitulo": 26,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 7.8,
+   "tokens": 434,
+   "tokens_prompt": 904,
+   "lineas": 45,
+   "objetivo": "fir_sis",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:31: error: y_val is not a valid l-value in fir_sis.\ngenerado.v:14:      : y_val is declared here as wire.\ngenerado.v:37: warning: Part select [17:-3] is selecting before the vector coef[17:0].\ngenerado.v:37:        : Replacing the out of bound bits with 'bx.\ngenerado.v:37: warning: Constant bit select [-5] is before vector coef[17:0].\ngenerado.v:37:        : Replacing select with a constant 1'bx.\ngenerado.v:38: error: Concatenation operand \"('sd1)<<(FRAC)\" has indefinite width.\ngenerado.v:38: error: Concatenation operand \"'d0\" has indefinite width.\n3 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 8.8,
+   "tokens": 501,
+   "tokens_prompt": 1560,
+   "lineas": 45,
+   "objetivo": "fir_sis",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:31: error: y_val Unable to assign to unresolved wires.\ngenerado.v:37: warning: Constant bit select [20] is after vector coef[17:0].\ngenerado.v:37:        : Replacing select with a constant 1'bx.\ngenerado.v:37: warning: Constant bit select [19] is after vector coef[17:0].\ngenerado.v:37:        : Replacing select with a constant 1'bx.\ngenerado.v:37: warning: Constant bit select [18] is after vector coef[17:0].\ngenerado.v:37:        : Replacing select with a constant 1'bx.\ngenerado.v:38: error: Concatenation operand \"('sd1)<<(FRAC)\" has indefinite width.\ngenerado.v:38: error: Concatenation operand \"'d0\" has indefinite width.\n3 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 8.8,
+   "tokens": 489,
+   "tokens_prompt": 2302,
+   "lineas": 45,
+   "objetivo": "fir_sis",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:31: error: y_valid Unable to assign to unresolved wires.\ngenerado.v:37: warning: Constant bit select [20] is after vector coef[17:0].\ngenerado.v:37:        : Replacing select with a constant 1'bx.\ngenerado.v:37: warning: Constant bit select [19] is after vector coef[17:0].\ngenerado.v:37:        : Replacing select with a constant 1'bx.\ngenerado.v:37: warning: Constant bit select [18] is after vector coef[17:0].\ngenerado.v:37:        : Replacing select with a constant 1'bx.\ngenerado.v:38: error: Concatenation operand \"('sd1)<<(FRAC)\" has indefinite width.\ngenerado.v:38: error: Concatenation operand \"'d0\" has indefinite width.\n3 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 8.5,
+   "tokens": 469,
+   "tokens_prompt": 3032,
+   "lineas": 45,
+   "objetivo": "fir_sis",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:31: error: y_valid Unable to assign to unresolved wires.\ngenerado.v:37: warning: Constant bit select [20] is after vector coef[17:0].\ngenerado.v:37:        : Replacing select with a constant 1'bx.\ngenerado.v:37: warning: Constant bit select [19] is after vector coef[17:0].\ngenerado.v:37:        : Replacing select with a constant 1'bx.\ngenerado.v:37: warning: Constant bit select [18] is after vector coef[17:0].\ngenerado.v:37:        : Replacing select with a constant 1'bx.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

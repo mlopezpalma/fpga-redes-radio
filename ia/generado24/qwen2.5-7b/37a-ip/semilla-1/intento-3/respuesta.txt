@@ -1,0 +1,81 @@
+```yaml
+nombre: hamming
+titulo: Código Hamming SECDED (72,64)
+version: "1.0"
+modelo: modelo.py
+
+nucleo:
+  modulo: secded
+  ficheros: [rtl/37a-hamming.v]
+  reloj: clk
+  reset: rst
+
+parametros:
+  K: {valor: 64, descripcion: tomas}
+
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita la codificación/decodificación}
+  - nombre: ESTADO
+    acceso: ro
+    puerto: estado
+    campos:
+      - {nombre: SIMPLE, bits: "6", acceso: w1c, reset: 0, descripcion: Error simple detectado}
+      - {nombre: DOBLE, bits: "7", acceso: w1c, reset: 0, descripcion: Error doble detectado}
+      - {nombre: DESBORDE_SIMPLE, bits: "8", acceso: w1c, reset: 0,descripcion: Desbordamiento simple}
+      - {nombre: DESBORDE_DOBLE, bits: "9", acceso: w1c, reset: 0, descripcion: Desbordamiento doble}
+
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.DOUBLE], habilita: CTRL.EN}
+
+flujos:
+  entrada:
+    - nombre: dato
+      datos: dato[63:0]
+      valido: cod_val
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: pal
+      datos: pal[71:0]
+      valido: cod_val_sal
+      pide: lee
+      latencia: 2
+      fifo: 16
+
+prueba:
+  parametros: {K: 64}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: sin_errores
+      programa: {CTRL.EN: 1}
+      entradas: {dato: "[0]*72"}
+      salidas: {pal: "modelo.codifica(x)"}
+    - nombre: con_errores
+      programa: {CTRL.EN: 1}
+      entradas: {dato: "[63]*72 + [1]*1 + [0]*(71-1)"}  # Error en la posición 63
+      salidas: {pal: "modelo.codifica(x)"}
+    - nombre: errores_aleatorios
+      programa: {CTRL.EN: 1}
+      entradas: {dato: "[random.randint(0, 2**64-1) for _ in range(600)]"}
+      salidas: {pal: "modelo.codifica(x)"}
+
+conduits:
+  - nombre: estado
+    programa: {CTRL.EN: 1}
+    arranque: CTRL.EN
+    ciclos: 300
+    salidas: "<dict c_ESTADO_SIMPLE: [0]*250, c_ESTADO_DOBLE: [0]*250, c_ESTADO_DESBORDE_SIMPLE: [0]*250, c_ESTADO_DESBORDE_DOBLE: [1]*50>"
+
+juez:
+  - {nombre: hamming_axi, bus: axi}
+  - {nombre: hamming_avalon, bus: avalon, mayusculas: true}
+  - {nombre: hamming_wb, bus: wb}
+
+relojes:
+  - {nombre: wclk, puerto: wclk, reset: wrst, mhz: 150}
+
+nucleo.anchos: {sal_k: "$clog2(K)"}
+```

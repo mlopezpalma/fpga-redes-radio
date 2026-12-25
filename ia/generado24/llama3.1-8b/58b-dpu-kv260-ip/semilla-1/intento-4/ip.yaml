@@ -1,0 +1,58 @@
+nombre: 58b-dpu-kv260
+titulo: DPU KV260
+version: "1.0"
+modelo: modelo.py
+
+nucleo:
+  modulo: dpuczdx8g_4_1
+  ficheros: [hdl/58b-dpu-kv260/dpuczdx8g_4_1.v]
+  datos: []
+  reloj: clk
+  reset: rst_n
+  habilita: CTRL.EN
+  fijos:
+    {puerto: 0}
+
+parametros:
+  N:     {valor: 4096, descripcion: tamaños de la memoria}
+  F_CLK: {valor: 299997000, expone: true}   # expone: parámetro de la IP (solo si no cambia anchos de puertos)
+
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: conteo de accesos}
+
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+
+conduits:
+  - {nombre: dpu_o, puerto: dpu_o, descripcion: ..., reposo: 1}
+
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.fir(x)"}
+
+conduits:
+  - {nombre: dpu_o, puerto: dpu_o, descripcion: ..., reposo: 1}
+
+relojes:
+  - {nombre: aclk_dpu, puerto: dpu/s_axi_aclk, reset: dpu/s_axi_aresetn}
+  - {nombre: m_axi_dpu_aclk, puerto: dpu/m_axi_dpu_aclk, reset: dpu/m_axi_dpu_aresetn}
+  - {nombre: dpu_2x_clk, puerto: dpu/dpu_2x_clk, reset: dpu/dpu_2x_rst_n}
+
+compuesta:
+  celdas:
+    - nombre: dpuczdx8g
+      diseno: DPU_IP + "/xilinx.com/ip/dpuczdx8g:4.1"
+  conexiones:
+    [[m_axis_dpu_o, s_axis_x]]
+
+DPU_IP = "/path/to/DPU/IP/repo"

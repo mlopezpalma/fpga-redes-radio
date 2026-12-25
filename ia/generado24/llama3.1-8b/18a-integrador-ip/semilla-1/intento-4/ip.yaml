@@ -1,0 +1,59 @@
+nombre: 18a-integrador
+titulo: integrador con suma o resta y saturación simétrica
+version: "1.0"
+
+modelo: modelo.py
+
+nucleo:
+  modulo: integrador
+  ficheros: [rtl/integrador.v]
+  datos: [rtl/coef.hex]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+
+parametros:
+  W:     {valor: 16, descripcion: anchos de x}
+  A:     {valor: 20, descripcion: anchos de y}
+  LIM:   {valor: (1 << (A - 1)) - 1, expone: true}
+  LATENCIA: {valor: 1}
+
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita}
+      - {nombre: RESTA, bits: "1", acceso: w1c, puerto: resta, descripcion: suma o resta}
+      - {nombre: IRQ_EN, bits: "2", acceso: w1c, puerto: irq_en, descripcion: interrupción}
+
+  - nombre: CUENTA
+    desp: 0x08
+    descripcion: Acumulador
+    campos:
+      - {nombre: VALOR, bits: "0", acceso: ro, puerto: valor, descripcion: y}
+      - {nombre: SATURO, bits: "1", acceso: w1c, puerto: saturo, descripcion: saturado}
+
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      signo: true
+
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}

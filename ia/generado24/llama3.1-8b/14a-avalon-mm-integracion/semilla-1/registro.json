@@ -1,0 +1,78 @@
+{
+ "id": "14a-avalon-mm-integracion",
+ "capitulo": 14,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "div.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 8.3,
+   "tokens": 466,
+   "tokens_prompt": 776,
+   "espera_cerrojo": 0.0,
+   "lineas": 38,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "In file included from div_driver.c:1:\ndiv_driver.c: In function ‘div_divide’:\ndiv_driver.c:19:68: error: ‘DIV_ESTADO_OCUPADO_POS_MSK’ undeclared (first use in this function); did you mean ‘DIV_ESTADO_OCUPADO_POS’?\n   19 |         uint32_t estado = DIV_CAMPO(DIV_REG(base, DIV_ESTADO_OFS), DIV_ESTADO_OCUPADO_POS);\n      |                                                                    ^~~~~~~~~~~~~~~~~~~~~~\ndiv.h:36:33: note: in definition of macro ‘DIV_CAMPO’\n   36 | #define DIV_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                 ^\ndiv_driver.c:19:68: note: each undeclared identifier is reported only once for each function it appears in\n   19 |         uint32_t estado = DIV_CAMPO(DIV_REG(base, DIV_ESTADO_OFS), DIV_ESTADO_OCUPADO_POS);\n      |                                                                    ^~~~~~~~~~~~~~~~~~~~~~\ndiv.h:36:33: note: in definition of macro ‘DIV_CAMPO’\n   36 | #define DIV_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                 ^\ndiv_driver.c:19:68: error: ‘DIV_ESTADO_OCUPADO_POS_POS’ undeclared (first use in this function); did you mean ‘DIV_ESTADO_OCUPADO_POS’?\n   19 |         uint32_t estado = DIV_CAMPO(DIV_REG(base, DIV_ESTADO_OFS), DIV_ESTADO_OCUPADO_POS);\n      |                                                                    ^~~~~~~~~~~~~~~~~~~~~~\ndiv.h:36:45: note: in definition of macro ‘DIV_CAMPO’\n   36 | #define DIV_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                             ^\ndiv_driver.c:36:13: error: invalid type argument of unary ‘*’ (have ‘uint32_t’ {aka ‘unsigned int’})\n   36 |     return (*b == 0u) ? 1 : 0;\n      |             ^~\ndiv_driver.c:37:1: error: control reaches end of non-void function [-Werror=return-type]\n   37 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 5.5,
+   "tokens": 301,
+   "tokens_prompt": 1775,
+   "espera_cerrojo": 0.0,
+   "lineas": 36,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "div_driver.c: In function ‘div_divide’:\ndiv_driver.c:16:12: error: ‘true’ undeclared (first use in this function)\n   16 |     while (true) {\n      |            ^~~~\ndiv_driver.c:2:1: note: ‘true’ is defined in header ‘<stdbool.h>’; did you forget to ‘#include <stdbool.h>’?\n    1 | #include \"div.h\"\n  +++ |+#include <stdbool.h>\n    2 | \ndiv_driver.c:16:12: note: each undeclared identifier is reported only once for each function it appears in\n   16 |     while (true) {\n      |            ^~~~\ndiv_driver.c:34:13: error: invalid type argument of unary ‘*’ (have ‘uint32_t’ {aka ‘unsigned int’})\n   34 |     return (*b == 0u) ? 1 : 0;\n      |             ^~\ndiv_driver.c:35:1: error: control reaches end of non-void function [-Werror=return-type]\n   35 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 5.6,
+   "tokens": 311,
+   "tokens_prompt": 2366,
+   "espera_cerrojo": 0.0,
+   "lineas": 38,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "div_driver.c: In function ‘div_divide’:\ndiv_driver.c:36:13: error: invalid type argument of unary ‘*’ (have ‘uint32_t’ {aka ‘unsigned int’})\n   36 |     return (*b == 0u) ? 1 : 0;\n      |             ^~\ndiv_driver.c:37:1: error: control reaches end of non-void function [-Werror=return-type]\n   37 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 5.7,
+   "tokens": 312,
+   "tokens_prompt": 2827,
+   "espera_cerrojo": 0.0,
+   "lineas": 38,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "div_driver.c: In function ‘div_divide’:\ndiv_driver.c:36:14: error: invalid type argument of unary ‘*’ (have ‘uint32_t’ {aka ‘unsigned int’})\n   36 |     return ((*b) == 0u) ? 1 : 0;\n      |              ^~\ndiv_driver.c:37:1: error: control reaches end of non-void function [-Werror=return-type]\n   37 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true
+}

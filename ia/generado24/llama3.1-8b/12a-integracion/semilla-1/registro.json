@@ -1,0 +1,65 @@
+{
+ "id": "12a-integracion",
+ "capitulo": 12,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "carga.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 13.3,
+   "tokens": 757,
+   "tokens_prompt": 861,
+   "espera_cerrojo": 0.0,
+   "lineas": 71,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "(\"Carga ya arrancada.\\n\");\n      |         ^~~~~~\nautoprueba.c:36:9: note: include ‘<stdio.h>’ or provide a declaration of ‘printf’\nautoprueba.c:42:14: error: implicit declaration of function ‘open’ [-Werror=implicit-function-declaration]\n   42 |     int fd = open(\"/dev/uio0\", O_RDONLY);\n      |              ^~~~\nautoprueba.c:42:32: error: ‘O_RDONLY’ undeclared (first use in this function)\n   42 |     int fd = open(\"/dev/uio0\", O_RDONLY);\n      |                                ^~~~~~~~\nautoprueba.c:42:32: note: each undeclared identifier is reported only once for each function it appears in\nautoprueba.c:44:9: error: incompatible implicit declaration of built-in function ‘printf’ [-Werror=builtin-declaration-mismatch]\n   44 |         printf(\"Error al abrir /dev/uio0.\\n\");\n      |         ^~~~~~\nautoprueba.c:44:9: note: include ‘<stdio.h>’ or provide a declaration of ‘printf’\nautoprueba.c:48:5: error: unknown type name ‘ssize_t’\n   48 |     ssize_t bytes_leidos = read(fd, buffer, sizeof(buffer));\n      |     ^~~~~~~\nautoprueba.c:48:28: error: implicit declaration of function ‘read’ [-Werror=implicit-function-declaration]\n   48 |     ssize_t bytes_leidos = read(fd, buffer, sizeof(buffer));\n      |                            ^~~~\nautoprueba.c:50:9: error: incompatible implicit declaration of built-in function ‘printf’ [-Werror=builtin-declaration-mismatch]\n   50 |         printf(\"Error al leer de /dev/uio0.\\n\");\n      |         ^~~~~~\nautoprueba.c:50:9: note: include ‘<stdio.h>’ or provide a declaration of ‘printf’\nautoprueba.c:51:9: error: implicit declaration of function ‘close’ [-Werror=implicit-function-declaration]\n   51 |         close(fd);\n      |         ^~~~~\nautoprueba.c:54:5: error: implicit declaration of function ‘write’ [-Werror=implicit-function-declaration]\n   54 |     write(fd, \"1\", 1); // rearmamos la interrupción\n      |     ^~~~~\nautoprueba.c:61:9: error: incompatible implicit declaration of built-in function ‘printf’ [-Werror=builtin-declaration-mismatch]\n   61 |         printf(\"Firma correcta: %x\\n\", firma);\n      |         ^~~~~~\nautoprueba.c:61:9: note: include ‘<stdio.h>’ or provide a declaration of ‘printf’\nautoprueba.c:64:9: error: incompatible implicit declaration of built-in function ‘printf’ [-Werror=builtin-declaration-mismatch]\n   64 |         printf(\"Firma incorrecta: %x\\n\", firma);\n      |         ^~~~~~\nautoprueba.c:64:9: note: include ‘<stdio.h>’ or provide a declaration of ‘printf’\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 10.9,
+   "tokens": 598,
+   "tokens_prompt": 2352,
+   "espera_cerrojo": 0.0,
+   "lineas": 74,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "autoprueba.c: In function ‘main’:\nautoprueba.c:9:21: error: implicit declaration of function ‘strcmp’ [-Werror=implicit-function-declaration]\n    9 |     if (argc > 1 && strcmp(argv[1], \"-s\") == 0) {\n      |                     ^~~~~~\nautoprueba.c:5:1: note: include ‘<string.h>’ or provide a declaration of ‘strcmp’\n    4 | #include <fcntl.h>\n  +++ |+#include <string.h>\n    5 | \nautoprueba.c:51:28: error: implicit declaration of function ‘read’; did you mean ‘fread’? [-Werror=implicit-function-declaration]\n   51 |     ssize_t bytes_leidos = read(fd, buffer, sizeof(buffer));\n      |                            ^~~~\n      |                            fread\nautoprueba.c:54:9: error: implicit declaration of function ‘close’; did you mean ‘fclose’? [-Werror=implicit-function-declaration]\n   54 |         close(fd);\n      |         ^~~~~\n      |         fclose\nautoprueba.c:57:5: error: implicit declaration of function ‘write’; did you mean ‘fwrite’? [-Werror=implicit-function-declaration]\n   57 |     write(fd, \"1\", 1); // rearmamos la interrupción\n      |     ^~~~~\n      |     fwrite\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 11.8,
+   "tokens": 642,
+   "tokens_prompt": 3306,
+   "espera_cerrojo": 0.0,
+   "lineas": 76,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": true,
+   "a_mano": [],
+   "pasa": true,
+   "tipo_fallo": null,
+   "errores": "",
+   "segundos_juez": 0.1
+  }
+ ],
+ "fin": true
+}

@@ -1,0 +1,119 @@
+{
+ "id": "09-e9-prioridad-fija",
+ "capitulo": 9,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_prioridad.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 13.8,
+   "tokens": 152,
+   "tokens_prompt": 757,
+   "lineas": 23,
+   "objetivo": "prioridad",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:16: sorry: break statements not supported.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 40.1,
+   "tokens": 455,
+   "tokens_prompt": 969,
+   "lineas": 23,
+   "objetivo": "prioridad",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_prioridad/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 2,
+    "senales": [
+     "gnt"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_prioridad"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_prioridad.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_prioridad.py\", line 37, in aleatoria\n                                                            assert gnt == ref.paso(req, rst)\n                                                        AssertionError: assert 12 == 1\n                                                         +  where 1 = paso(7, 0)\nWARNING  cocotb.regression                  test_prioridad.inanicion failed\n                                                          File \"test_prioridad.py\", line 46, in inanicion\n                                                        AssertionError: assert 14 == 1\n                                                         +  where 1 = paso(3, 0)\n                                                        ** test_prioridad.aleatoria       FAIL          20.00           0.00      37461.67  **\n                                                        ** test_prioridad.inanicion       FAIL          20.00           0.00      80279.39  **\n                                                        **************************************************************************************",
+   "segundos_banco": 1.3,
+   "tipo_fallo": "otro",
+   "segundos_juez": 1.3
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 48.0,
+   "tokens": 530,
+   "tokens_prompt": 1682,
+   "lineas": 24,
+   "objetivo": "prioridad",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:17: sorry: break statements not supported.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 50.7,
+   "tokens": 548,
+   "tokens_prompt": 2272,
+   "lineas": 26,
+   "objetivo": "prioridad",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_prioridad/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 2,
+    "senales": [
+     "gnt"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_prioridad"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_prioridad.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_prioridad.py\", line 37, in aleatoria\n                                                            assert gnt == ref.paso(req, rst)\n                                                        AssertionError: assert 12 == 1\n                                                         +  where 1 = paso(7, 0)\nWARNING  cocotb.regression                  test_prioridad.inanicion failed\n                                                          File \"test_prioridad.py\", line 46, in inanicion\n                                                        AssertionError: assert 14 == 1\n                                                         +  where 1 = paso(3, 0)\n                                                        ** test_prioridad.aleatoria       FAIL          20.00           0.00      37437.41  **\n                                                        ** test_prioridad.inanicion       FAIL          20.00           0.00      84957.07  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.6
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

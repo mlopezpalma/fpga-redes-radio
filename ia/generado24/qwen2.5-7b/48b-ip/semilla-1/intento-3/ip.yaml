@@ -1,0 +1,62 @@
+nombre: lora_rx
+titulo: Procesador de LORA con FFT
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: lora_rx
+  ficheros: [rtl/lora_rx.v]
+  datos: [rtl/chirp_sf7.hex, rtl/w8.hex, rtl/w128.hex]
+  reloj: clk
+  reset: rst
+parametros:
+  SF: {valor: 7, descripcion: 'Poder de la escaleta'}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: 'Habilita el procesamiento'}
+  - nombre: ESTADO
+    acceso: ro
+    puerto: estado
+    campos:
+      - {nombre: FIN, bits: "0", acceso: ro, puerto: fin, descripcion: 'Indica la finalización de un proceso'}
+flujos:
+  entrada:
+    - nombre: x
+      datos: [ent_re, ent_im]
+      valido: ent_val
+      listo: "~llena"  # Asegurarse de que el núcleo tiene el puerto llena
+      signo: true
+  salida:
+    - nombre: sim
+      datos: [sim, pico]
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: clk, puerto: clk, descripcion: 'Reloj del sistema', reposo: 100000000}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: chirps
+      programa:
+        CTRL.EN: 1
+        ent_re: "[32767] + [0]*45"
+        ent_im: "[-32767] + [-0]*45"
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {sim: "modelo.demodula(x)[0]", pico: "modelo.demodula(x)[1]"}
+    - nombre: random
+      programa:
+        CTRL.EN: 1
+        ent_re: "[random.randint(-32768, 32767)] + [random.randint(-32768, 32767)] * 45"
+        ent_im: "[-random.randint(-32768, 32767)] + [-random.randint(-32768, 32767)] * 45"
+      entradas: {x: "[random.randint(-32768, 32767)] + [random.randint(-32768, 32767)] * 45"}
+      salidas: {sim: "modelo.demodula(x)[0]", pico: "modelo.demodula(x)[1]"}
+    - nombre: ceros
+      programa:
+        CTRL.EN: 1
+        ent_re: "[0]*3"
+        ent_im: "[0]*3"
+      entradas: {x: "[0]*3"}
+      salidas: {sim: "modelo.demodula(x)[0]", pico: "modelo.demodula(x)[1]"}

@@ -1,0 +1,14 @@
+{
+ "intento": 4,
+ "segundos_generacion": 13.2,
+ "tokens": 702,
+ "tokens_prompt": 4724,
+ "espera_cerrojo": 0.0,
+ "lineas": 79,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "C que no compila",
+ "errores": "producto.c:33:6: error: conflicting types for ‘producto_q_comprueba’; have ‘void(uintptr_t)’ {aka ‘void(long unsigned int)’}\n   33 | void producto_q_comprueba(uintptr_t base) {\n      |      ^~~~~~~~~~~~~~~~~~~~\nIn file included from producto.c:11:\nproducto_q.h:49:5: note: previous declaration of ‘producto_q_comprueba’ with type ‘int(uintptr_t)’ {aka ‘int(long unsigned int)’}\n   49 | int producto_q_comprueba(uintptr_t base);\n      |     ^~~~~~~~~~~~~~~~~~~~\nproducto.c: In function ‘producto_q_comprueba’:\nproducto_q.h:8:23: error: called object is not a function or function pointer\n    8 | #define PRODUCTO_Q_ID 0x08B00100u\n      |                       ^~~~~~~~~~~\nproducto.c:34:9: note: in expansion of macro ‘PRODUCTO_Q_ID’\n   34 |     if (PRODUCTO_Q_ID(base) != PRODUCTO_Q_ID_RESET) {\n      |         ^~~~~~~~~~~~~\nproducto.c: In function ‘main’:\nproducto.c:65:21: error: implicit declaration of function ‘rand_r’; did you mean ‘rand’? [-Werror=implicit-function-declaration]\n   65 |         int16_t a = rand_r(&i) % 32768 - 16384;\n      |                     ^~~~~~\n      |                     rand\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

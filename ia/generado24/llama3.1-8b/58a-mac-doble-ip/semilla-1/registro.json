@@ -1,0 +1,79 @@
+{
+ "id": "58a-mac-doble-ip",
+ "capitulo": 58,
+ "tipo": "ip",
+ "juez": "ip-yaml",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "yaml",
+ "adjuntos": [
+  "herramientas/ip.py (cabecera: el formato de ip.yaml)",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 12.3,
+   "tokens": 523,
+   "tokens_prompt": 4936,
+   "espera_cerrojo": 0.0,
+   "lineas": 67,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "  File \"ip.py\", line 497, in <dictcomp>\n    d[\"parametros\"] = {k: {\"valor\": v[\"valor\"], \"expone\": bool(v.get(\"expone\")), \"descripcion\": v.get(\"descripcion\", \"\")}\nTypeError: 'int' object is not subscriptable",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 10.8,
+   "tokens": 568,
+   "tokens_prompt": 5560,
+   "espera_cerrojo": 0.0,
+   "lineas": 68,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "  File \"ip.py\", line 497, in <dictcomp>\n    d[\"parametros\"] = {k: {\"valor\": v[\"valor\"], \"expone\": bool(v.get(\"expone\")), \"descripcion\": v.get(\"descripcion\", \"\")}\nTypeError: 'int' object is not subscriptable",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 10.7,
+   "tokens": 556,
+   "tokens_prompt": 6229,
+   "espera_cerrojo": 0.0,
+   "lineas": 68,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "58a-mac-doble: ERROR yosys no lee el núcleo: ERROR: File `mac_doble_ts.v' not found or is a directory",
+   "segundos_juez": 0.3
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 10.8,
+   "tokens": 556,
+   "tokens_prompt": 6859,
+   "espera_cerrojo": 0.0,
+   "lineas": 68,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "  File \"ip.py\", line 497, in <dictcomp>\n    d[\"parametros\"] = {k: {\"valor\": v[\"valor\"], \"expone\": bool(v.get(\"expone\")), \"descripcion\": v.get(\"descripcion\", \"\")}\nTypeError: 'int' object is not subscriptable",
+   "segundos_juez": 0.1
+  }
+ ],
+ "fin": true
+}

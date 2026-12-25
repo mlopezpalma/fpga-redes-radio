@@ -1,0 +1,78 @@
+{
+ "id": "51a-neurona-integracion",
+ "capitulo": 51,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "ip/sw/neurona.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 21.6,
+   "tokens": 1229,
+   "tokens_prompt": 1110,
+   "espera_cerrojo": 0.0,
+   "lineas": 102,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "neurona.c:6:10: fatal error: ipneurona.h: No existe el archivo o el directorio\n    6 | #include \"ipneurona.h\"\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 20.6,
+   "tokens": 1157,
+   "tokens_prompt": 2427,
+   "espera_cerrojo": 0.0,
+   "lineas": 102,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "neurona.c:6:10: fatal error: ipneurona.h: No existe el archivo o el directorio\n    6 | #include \"ipneurona.h\"\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 20.8,
+   "tokens": 1143,
+   "tokens_prompt": 3672,
+   "espera_cerrojo": 0.0,
+   "lineas": 102,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "neurona.c:6:10: fatal error: ipneurona.h: No existe el archivo o el directorio\n    6 | #include \"ipneurona.h\"\n      |          ^~~~~~~~~~~~~~~~~\ncompilation terminated.\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 35.2,
+   "tokens": 1868,
+   "tokens_prompt": 4903,
+   "espera_cerrojo": 0.0,
+   "lineas": 162,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "                                     ^~~~~~~~~~~~~~~~~~~~\nneurona.c:49:49: note: in definition of macro ‘NEURONA_CAMPO’\n   49 | #define NEURONA_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                                 ^\nneurona.c: In function ‘neurona_estado_desb’:\nneurona.c:108:65: error: ‘NEURONA_ESTADO_DESB_POS_MSK’ undeclared (first use in this function); did you mean ‘NEURONA_ESTADO_DESB_MSK’?\n  108 |     return NEURONA_CAMPO(NEURONA_REG(base, NEURONA_ESTADO_OFS), NEURONA_ESTADO_DESB_POS);\n      |                                                                 ^~~~~~~~~~~~~~~~~~~~~~~\nneurona.c:49:37: note: in definition of macro ‘NEURONA_CAMPO’\n   49 | #define NEURONA_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                     ^\nneurona.c:108:65: error: ‘NEURONA_ESTADO_DESB_POS_POS’ undeclared (first use in this function); did you mean ‘NEURONA_ESTADO_DESB_POS’?\n  108 |     return NEURONA_CAMPO(NEURONA_REG(base, NEURONA_ESTADO_OFS), NEURONA_ESTADO_DESB_POS);\n      |                                                                 ^~~~~~~~~~~~~~~~~~~~~~~\nneurona.c:49:49: note: in definition of macro ‘NEURONA_CAMPO’\n   49 | #define NEURONA_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                                 ^\nneurona.c: In function ‘main’:\nneurona.c:140:30: error: unsigned conversion from ‘int’ to ‘unsigned char’ changes value from ‘1369440512’ to ‘0’ [-Werror=overflow]\n  140 |     uint8_t neurona_map[] = {0x51A00100, 0x00008000, 0x00000010};\n      |                              ^~~~~~~~~~\nneurona.c:140:42: error: unsigned conversion from ‘int’ to ‘unsigned char’ changes value from ‘32768’ to ‘0’ [-Werror=overflow]\n  140 |     uint8_t neurona_map[] = {0x51A00100, 0x00008000, 0x00000010};\n      |                                          ^~~~~~~~~~\nneurona.c: In function ‘neurona_m0_valor’:\nneurona.c:75:1: error: control reaches end of non-void function [-Werror=return-type]\n   75 | }\n      | ^\nneurona.c: In function ‘neurona_desp_valor’:\nneurona.c:83:1: error: control reaches end of non-void function [-Werror=return-type]\n   83 | }\n      | ^\nneurona.c: In function ‘neurona_estado_y’:\nneurona.c:100:1: error: control reaches end of non-void function [-Werror=return-type]\n  100 | }\n      | ^\nneurona.c: In function ‘neurona_estado_desb’:\nneurona.c:109:1: error: control reaches end of non-void function [-Werror=return-type]\n  109 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true
+}

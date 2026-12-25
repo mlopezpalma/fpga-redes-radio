@@ -1,0 +1,81 @@
+Entendido, parece que la ruta al archivo del núcleo es incorrecta o no existe. Asegurémonos de que el archivo `costas_ts.v` está en la ubicación correcta y actualicemos la configuración correspondiente.
+
+Aquí tienes el `ip.yaml` corregido:
+
+```yaml
+nombre: costas
+titulo: Núcleo de Costas para QPSK
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: costas_ts
+  ficheros: [rtl/costas_ts.v]
+  datos: [rtl/tabla_cuarto.hex]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  N: {valor: 12, descripcion: bits de entrada I y Q}
+  P: {valor: 32, expone: true}
+  A: {valor: 16, expone: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita el núcleo}
+      - {nombre: QPSK, bits: "1", acceso: rw, reset: 0, puerto: qpsk, descripcion: Modo QPSK (1) o BPSK (0)}
+  - nombre: FCW0
+    desp: 0x08
+    campos:
+      - {nombre: valor, bits: "31:0", acceso: rw, reset: 0, puerto: fcw0, descripcion: Frecuencia de corte inicial}
+  - nombre: FREC
+    desp: 0x0c
+    campos:
+      - {nombre: valor, bits: "31:0", acceso: ro, reset: 0, puerto: frec, descripcion: Frecuencia actual}
+flujos:
+  entrada:
+    - nombre: ent_i
+      datos: ent_i
+      valido: ent_i_val
+      listo: "~llena"
+      signo: true
+    - nombre: ent_q
+      datos: ent_q
+      valido: ent_q_val
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: sal_i
+      datos: sal_i
+      valido: sal_i_val
+      listo: ...
+      signo: true
+    - nombre: sal_q
+      datos: sal_q
+      valido: sal_q_val
+      listo: ...
+      signo: true
+    - nombre: err
+      datos: err
+      valido: err_val
+      listo: ...
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: en, puerto: ent_i, reposo: 700}
+  - {nombre: qpsk, puerto: ent_q, reposo: 0}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: bpsk
+      programa: {CTRL.EN: 1, QPSK: 0, ent_i: "[32767] + [0]*45", ent_q: "[0]*90"}
+      entradas: {ent_i: "[32767] + [0]*45", ent_q: "[0]*90"}
+      salidas: {sal_i: "modelo.ejecuta(ent_i, ent_q)[0]", sal_q: "modelo.ejecuta(ent_i, ent_q)[1]", err: "modelo.ejecuta(ent_i, ent_q)[2]"}
+    - nombre: qpsk
+      programa: {CTRL.EN: 1, QPSK: 1, ent_i: "[32767] + [0]*45", ent_q: "[0]*90"}
+      entradas: {ent_i: "[32767] + [0]*45", ent_q: "[0]*90"}
+      salidas: {sal_i: "modelo.ejecuta(ent_i, ent_q)[0]", sal_q: "modelo.ejecuta(ent_i, ent_q)[1]", err: "modelo.ejecuta(ent_i, ent_q)[2]"}
+```
+
+Asegúrate de que el archivo `costas_ts.v` se encuentra en la carpeta `rtl/`. Si el problema persiste, verifica la ruta del archivo y asegúrate de que esté correctamente ubicado.

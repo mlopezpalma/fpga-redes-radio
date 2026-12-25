@@ -1,0 +1,78 @@
+{
+ "id": "50a-adsb-integracion",
+ "capitulo": 50,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "ip/sw/adsb.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 24.8,
+   "tokens": 1418,
+   "tokens_prompt": 993,
+   "espera_cerrojo": 0.0,
+   "lineas": 118,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "DESB_POS);\n      |                                                        ^~~~~~~~~~~~~~~~~~~~\nadsb.c:37:34: note: in definition of macro ‘ADSB_CAMPO’\n   37 | #define ADSB_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                  ^\nadsb.c:71:56: error: ‘ADSB_ESTADO_DESB_POS_POS’ undeclared (first use in this function); did you mean ‘ADSB_ESTADO_DESB_POS’?\n   71 |     return ADSB_CAMPO(ADSB_REG(base, ADSB_ESTADO_OFS), ADSB_ESTADO_DESB_POS);\n      |                                                        ^~~~~~~~~~~~~~~~~~~~\nadsb.c:37:46: note: in definition of macro ‘ADSB_CAMPO’\n   37 | #define ADSB_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                              ^\nadsb.c: In function ‘adsb_ocupacion_valor’:\nadsb.c:79:59: error: ‘ADSB_OCUPACION_VALOR_POS_MSK’ undeclared (first use in this function); did you mean ‘ADSB_OCUPACION_VALOR_MSK’?\n   79 |     return ADSB_CAMPO(ADSB_REG(base, ADSB_OCUPACION_OFS), ADSB_OCUPACION_VALOR_POS);\n      |                                                           ^~~~~~~~~~~~~~~~~~~~~~~~\nadsb.c:37:34: note: in definition of macro ‘ADSB_CAMPO’\n   37 | #define ADSB_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                  ^\nadsb.c:79:59: error: ‘ADSB_OCUPACION_VALOR_POS_POS’ undeclared (first use in this function); did you mean ‘ADSB_OCUPACION_VALOR_POS’?\n   79 |     return ADSB_CAMPO(ADSB_REG(base, ADSB_OCUPACION_OFS), ADSB_OCUPACION_VALOR_POS);\n      |                                                           ^~~~~~~~~~~~~~~~~~~~~~~~\nadsb.c:37:46: note: in definition of macro ‘ADSB_CAMPO’\n   37 | #define ADSB_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                              ^\nadsb.c: In function ‘adsb_umbral_valor’:\nadsb.c:48:1: error: control reaches end of non-void function [-Werror=return-type]\n   48 | }\n      | ^\nadsb.c: In function ‘adsb_ctrl_irq_en’:\nadsb.c:56:1: error: control reaches end of non-void function [-Werror=return-type]\n   56 | }\n      | ^\nadsb.c: In function ‘adsb_estado_msg’:\nadsb.c:64:1: error: control reaches end of non-void function [-Werror=return-type]\n   64 | }\n      | ^\nadsb.c: In function ‘adsb_estado_desb’:\nadsb.c:72:1: error: control reaches end of non-void function [-Werror=return-type]\n   72 | }\n      | ^\nadsb.c: In function ‘adsb_ocupacion_valor’:\nadsb.c:80:1: error: control reaches end of non-void function [-Werror=return-type]\n   80 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 25.7,
+   "tokens": 1405,
+   "tokens_prompt": 3178,
+   "espera_cerrojo": 0.0,
+   "lineas": 123,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "adsb.c: In function ‘adsb_pon_umbral_valor’:\nadsb.c:52:49: error: ‘ADSB_UMBRAL_VALOR_POS_POS’ undeclared (first use in this function); did you mean ‘ADSB_UMBRAL_VALOR_POS’?\n   52 |     ADSB_REG(base, ADSB_UMBRAL_OFS) = (ADSB_PON(ADSB_UMBRAL_VALOR_POS, v));\n      |                                                 ^~~~~~~~~~~~~~~~~~~~~\nadsb.c:38:43: note: in definition of macro ‘ADSB_PON’\n   38 | #define ADSB_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                           ^\nadsb.c:52:49: note: each undeclared identifier is reported only once for each function it appears in\n   52 |     ADSB_REG(base, ADSB_UMBRAL_OFS) = (ADSB_PON(ADSB_UMBRAL_VALOR_POS, v));\n      |                                                 ^~~~~~~~~~~~~~~~~~~~~\nadsb.c:38:43: note: in definition of macro ‘ADSB_PON’\n   38 | #define ADSB_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                           ^\nadsb.c:52:49: error: ‘ADSB_UMBRAL_VALOR_POS_MSK’ undeclared (first use in this function); did you mean ‘ADSB_UMBRAL_VALOR_POS’?\n   52 |     ADSB_REG(base, ADSB_UMBRAL_OFS) = (ADSB_PON(ADSB_UMBRAL_VALOR_POS, v));\n      |                                                 ^~~~~~~~~~~~~~~~~~~~~\nadsb.c:38:54: note: in definition of macro ‘ADSB_PON’\n   38 | #define ADSB_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                      ^\nadsb.c: In function ‘adsb_pon_ctrl_irq_en’:\nadsb.c:61:47: error: ‘ADSB_CTRL_IRQ_EN_POS_POS’ undeclared (first use in this function); did you mean ‘ADSB_CTRL_IRQ_EN_POS’?\n   61 |     ADSB_REG(base, ADSB_CTRL_OFS) = (ADSB_PON(ADSB_CTRL_IRQ_EN_POS, v));\n      |                                               ^~~~~~~~~~~~~~~~~~~~\nadsb.c:38:43: note: in definition of macro ‘ADSB_PON’\n   38 | #define ADSB_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                           ^\nadsb.c:61:47: error: ‘ADSB_CTRL_IRQ_EN_POS_MSK’ undeclared (first use in this function); did you mean ‘ADSB_CTRL_IRQ_EN_POS’?\n   61 |     ADSB_REG(base, ADSB_CTRL_OFS) = (ADSB_PON(ADSB_CTRL_IRQ_EN_POS, v));\n      |                                               ^~~~~~~~~~~~~~~~~~~~\nadsb.c:38:54: note: in definition of macro ‘ADSB_PON’\n   38 | #define ADSB_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                      ^\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 27.3,
+   "tokens": 1423,
+   "tokens_prompt": 5343,
+   "espera_cerrojo": 0.0,
+   "lineas": 123,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "adsb.c: In function ‘adsb_pon_umbral_valor’:\nadsb.c:52:49: error: ‘ADSB_UMBRAL_VALOR_POS_POS’ undeclared (first use in this function); did you mean ‘ADSB_UMBRAL_VALOR_POS’?\n   52 |     ADSB_REG(base, ADSB_UMBRAL_OFS) = (ADSB_PON(ADSB_UMBRAL_VALOR_POS, v));\n      |                                                 ^~~~~~~~~~~~~~~~~~~~~\nadsb.c:38:44: note: in definition of macro ‘ADSB_PON’\n   38 | #define ADSB_PON(c, x) ((uint32_t)((x) << (c##_POS)))\n      |                                            ^\nadsb.c:52:49: note: each undeclared identifier is reported only once for each function it appears in\n   52 |     ADSB_REG(base, ADSB_UMBRAL_OFS) = (ADSB_PON(ADSB_UMBRAL_VALOR_POS, v));\n      |                                                 ^~~~~~~~~~~~~~~~~~~~~\nadsb.c:38:44: note: in definition of macro ‘ADSB_PON’\n   38 | #define ADSB_PON(c, x) ((uint32_t)((x) << (c##_POS)))\n      |                                            ^\nadsb.c: In function ‘adsb_pon_ctrl_irq_en’:\nadsb.c:61:47: error: ‘ADSB_CTRL_IRQ_EN_POS_POS’ undeclared (first use in this function); did you mean ‘ADSB_CTRL_IRQ_EN_POS’?\n   61 |     ADSB_REG(base, ADSB_CTRL_OFS) = (ADSB_PON(ADSB_CTRL_IRQ_EN_POS, v));\n      |                                               ^~~~~~~~~~~~~~~~~~~~\nadsb.c:38:44: note: in definition of macro ‘ADSB_PON’\n   38 | #define ADSB_PON(c, x) ((uint32_t)((x) << (c##_POS)))\n      |                                            ^\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 27.3,
+   "tokens": 1378,
+   "tokens_prompt": 7229,
+   "espera_cerrojo": 0.0,
+   "lineas": 123,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "adsb.c: In function ‘adsb_pon_umbral_valor’:\nadsb.c:52:50: error: macro \"ADSB_PON\" requires 2 arguments, but only 1 given\n   52 |     ADSB_REG(base, ADSB_UMBRAL_OFS) = (ADSB_PON(v));\n      |                                                  ^\nadsb.c:38: note: macro \"ADSB_PON\" defined here\n   38 | #define ADSB_PON(c, x) ((uint32_t)((x)))\n      | \nadsb.c:52:40: error: ‘ADSB_PON’ undeclared (first use in this function)\n   52 |     ADSB_REG(base, ADSB_UMBRAL_OFS) = (ADSB_PON(v));\n      |                                        ^~~~~~~~\nadsb.c:52:40: note: each undeclared identifier is reported only once for each function it appears in\nadsb.c: In function ‘adsb_pon_ctrl_irq_en’:\nadsb.c:61:48: error: macro \"ADSB_PON\" requires 2 arguments, but only 1 given\n   61 |     ADSB_REG(base, ADSB_CTRL_OFS) = (ADSB_PON(v));\n      |                                                ^\nadsb.c:38: note: macro \"ADSB_PON\" defined here\n   38 | #define ADSB_PON(c, x) ((uint32_t)((x)))\n      | \nadsb.c:61:38: error: ‘ADSB_PON’ undeclared (first use in this function)\n   61 |     ADSB_REG(base, ADSB_CTRL_OFS) = (ADSB_PON(v));\n      |                                      ^~~~~~~~\n",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true
+}

@@ -1,0 +1,36 @@
+Lo siento por el error anterior. Me doy cuenta de que el problema es que no estamos utilizando la macro `FM_DISCRIMINADOR_PON` correctamente.
+
+La macro `FM_DISCRIMINADOR_PON` está definida en el archivo `fm_discriminador.h` como:
+
+```c
+#define FM_DISCRIMINATOR_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)
+```
+
+Pero cuando la utilizamos en el archivo `fm_vigila.c`, no estamos utilizando los parámetros correctamente.
+
+Aquí te dejo el archivo `fm_vigila.c` corregido:
+
+```c
+#include "hdl/45b-fm/ip/sw/fm_discriminador.h"
+
+int fm_inicia(uintptr_t base) {
+    if (fm_discriminador_comprueba(base) == -1) {
+        return -1;
+    }
+    uint32_t estado = FM_DISCRIMINADOR_REG(base, FM_DISCRIMINADOR_ESTADO_OFS);
+    estado &= ~(FM_DISCRIMINATOR_PON(FM_DISCRIMINATOR_ESTADO_DESB_MSK, 0));
+    FM_DISCRIMINADOR_REG(base, FM_DISCRIMINADOR_ESTADO_OFS) = estado;
+    return 0;
+}
+
+int fm_perdidas(uintptr_t base) {
+    uint32_t estado = FM_DISCRIMINADOR_REG(base, FM_DISCRIMINADOR_ESTADO_OFS);
+    if (estado & FM_DISCRIMINATOR_PON(FM_DISCRIMINATOR_ESTADO_DESB_MSK, 1)) {
+        fm_discriminador_borra_estado_desb(base);
+        return 1;
+    }
+    return 0;
+}
+```
+
+En este archivo, utilizamos la macro `FM_DISCRIMINATOR_PON` correctamente y también cambiamos el nombre de las macros para evitar conflictos con las definidas en el archivo `fm_discriminador.h`.

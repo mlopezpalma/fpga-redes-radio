@@ -1,0 +1,42 @@
+/semilla-1/intento-4/hdl/32b-tmds/tb/test_tmds.py", line 41, in caracteres_de_control
+                                                            await corre(dut, [(0, c, 0x5A) for c in (0, 1, 2, 3, 2, 1, 0) for _ in range(3)])
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/32-e11-cnt4/semilla-1/intento-4/hdl/32b-tmds/tb/test_tmds.py", line 21, in corre
+                                                            dut.rst.value, dut.de.value, dut.c.value, dut.d.value = 1, 0, 0, 0
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: tmds contains no child object named de
+     0.00ns INFO     cocotb.regression                  running test_cnt4.exhaustiva (2/3)
+     0.00ns WARNING  cocotb.regression                  test_cnt4.exhaustiva failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/32-e11-cnt4/semilla-1/intento-4/hdl/32-e11-cnt4/tb/test_cnt4.py", line 20, in exhaustiva
+                                                            await B.exhaustiva.func(dut)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/32-e11-cnt4/semilla-1/intento-4/hdl/32b-tmds/tb/test_tmds.py", line 61, in exhaustiva
+                                                            await corre(dut, ent)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/32-e11-cnt4/semilla-1/intento-4/hdl/32b-tmds/tb/test_tmds.py", line 21, in corre
+                                                            dut.rst.value, dut.de.value, dut.c.value, dut.d.value = 1, 0, 0, 0
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: tmds contains no child object named de
+     0.00ns INFO     cocotb.regression                  running test_cnt4.aleatoria (3/3)
+     0.00ns WARNING  cocotb.regression                  test_cnt4.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/32-e11-cnt4/semilla-1/intento-4/hdl/32-e11-cnt4/tb/test_cnt4.py", line 25, in aleatoria
+                                                            await B.aleatoria.func(dut)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/32-e11-cnt4/semilla-1/intento-4/hdl/32b-tmds/tb/test_tmds.py", line 75, in aleatoria
+                                                            await corre(dut, ent)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/32-e11-cnt4/semilla-1/intento-4/hdl/32b-tmds/tb/test_tmds.py", line 21, in corre
+                                                            dut.rst.value, dut.de.value, dut.c.value, dut.d.value = 1, 0, 0, 0
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: tmds contains no child object named de
+     0.00ns INFO     cocotb.regression                  *****************************************************************************************
+                                                        ** TEST                             STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *****************************************************************************************
+                                                        ** test_cnt4.caracteres_de_control   FAIL           0.00           0.00          0.00  **
+                                                        ** test_cnt4.exhaustiva              FAIL           0.00           0.01          0.00  **
+                                                        ** test_cnt4.aleatoria               FAIL           0.00           0.01          0.00  **
+                                                        *****************************************************************************************
+                                                        ** TESTS=3 PASS=0 FAIL=3 SKIP=0                     0.00           0.03          0.08  **
+                                                        *****************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/llama3.1-8b/32-e11-cnt4/s1-k4/32-e11-cnt4/icarus-test_cnt4/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_cnt4/icarus": {"pasan": 0, "fallan": 3, "segundos": 0.2}}}

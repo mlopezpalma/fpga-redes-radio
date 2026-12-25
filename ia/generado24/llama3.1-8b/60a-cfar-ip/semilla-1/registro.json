@@ -1,0 +1,79 @@
+{
+ "id": "60a-cfar-ip",
+ "capitulo": 60,
+ "tipo": "ip",
+ "juez": "ip-yaml",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "yaml",
+ "adjuntos": [
+  "herramientas/ip.py (cabecera: el formato de ip.yaml)",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 17.1,
+   "tokens": 764,
+   "tokens_prompt": 5255,
+   "espera_cerrojo": 0.0,
+   "lineas": 65,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "60a-cfar: ERROR yosys no lee el núcleo: ERROR: File `cfar_ts.v' not found or is a directory",
+   "segundos_juez": 0.3
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 15.1,
+   "tokens": 788,
+   "tokens_prompt": 6090,
+   "espera_cerrojo": 0.0,
+   "lineas": 65,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "60a-cfar: ERROR yosys no lee el núcleo: ERROR: File `cfar_ts.v' not found or is a directory",
+   "segundos_juez": 0.3
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 15.9,
+   "tokens": 818,
+   "tokens_prompt": 6949,
+   "espera_cerrojo": 0.0,
+   "lineas": 65,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml ilegible",
+   "errores": "  File \"parser.py\", line 483, in parse_flow_sequence_entry\n    raise ParserError(\"while parsing a flow sequence\", self.marks[-1],\nyaml.parser.ParserError: while parsing a flow sequence\n  in \"<unicode string>\", line 35, column 14:\n          datos: [ent_k[6:0], ent_pot[WP-1:0]]\n                 ^\nexpected ',' or ']', but got '['\n  in \"<unicode string>\", line 35, column 20:\n          datos: [ent_k[6:0], ent_pot[WP-1:0]]\n                       ^",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 17.2,
+   "tokens": 860,
+   "tokens_prompt": 7929,
+   "espera_cerrojo": 0.0,
+   "lineas": 68,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml ilegible",
+   "errores": "  File \"parser.py\", line 483, in parse_flow_sequence_entry\n    raise ParserError(\"while parsing a flow sequence\", self.marks[-1],\nyaml.parser.ParserError: while parsing a flow sequence\n  in \"<unicode string>\", line 35, column 14:\n          datos: [ent_k[6:0], ent_pot[WP-1:0]]\n                 ^\nexpected ',' or ']', but got '['\n  in \"<unicode string>\", line 35, column 20:\n          datos: [ent_k[6:0], ent_pot[WP-1:0]]\n                       ^",
+   "segundos_juez": 0.1
+  }
+ ],
+ "fin": true
+}

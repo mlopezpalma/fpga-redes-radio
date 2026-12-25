@@ -1,0 +1,32 @@
+{
+ "intento": 3,
+ "segundos_generacion": 21.4,
+ "tokens": 1218,
+ "tokens_prompt": 2403,
+ "lineas": 65,
+ "objetivo": "media_exp_carga",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_media_exp_carga/icarus": {
+   "pasan": 0,
+   "fallan": 2,
+   "segundos": 0.5
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 4,
+  "senales": [
+   "y"
+  ],
+  "lsb1": 0.0,
+  "prueba": "test_media_exp_carga"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_media_exp_carga.carga_inicial failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_media_exp_carga.py\", line 43, in carga_inicial\n                                                            assert not malas, f\"{len(malas)} ciclos distintos; el primero, el {malas[0]}\"\n                                                        AssertionError: 20 ciclos distintos; el primero, el 1\n                                                        assert not [1, 2, 3, 4, 5, 6, ...]\nINFO     cocotb.regression                  running test_media_exp_carga.aleatoria (2/2)\nWARNING  cocotb.regression                  test_media_exp_carga.aleatoria failed\n                                                          File \"test_media_exp_carga.py\", line 52, in aleatoria\n                                                        AssertionError: 3918 ciclos distintos; el primero, el 1\n                                                        assert not [1, 2, 4, 5, 6, 7, ...]\nINFO     cocotb.regression                  ********************************************************************************************\n                                                        ** test_media_exp_carga.carga_inicial   FAIL         231.00           0.00     106660.66  **\n                                                        ** test_media_exp_carga.aleatoria       FAIL       40031.00           0.29     136663.82  **\n                                                        ********************************************************************************************",
+ "segundos_banco": 0.9,
+ "tipo_fallo": "signo"
+}

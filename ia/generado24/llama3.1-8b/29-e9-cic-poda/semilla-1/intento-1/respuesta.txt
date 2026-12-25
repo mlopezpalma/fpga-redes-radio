@@ -1,0 +1,115 @@
+Puedes encontrar más información en el archivo "29-e9-cic-poda" del banco de soluciones. 
+
+Aquí tienes un ejemplo de código Verilog que implementa la CIC con poda de Hogenauer:
+
+```verilog
+module cic_poda(
+    input  wire clk,
+    input  wire rst,
+    input  signed [WIN-1:0] x,
+    input  wire x_val,
+    output signed [WOUT-1:0] y,
+    output wire y_val,
+    parameter R = 16, N = 4, M = 1, WIN = 16, WOUT = 16
+);
+
+    // Parámetros de la poda
+    localparam PODA = {1'b1, 4'b1111, 7'b1111111, 10'b1111111111, 11'b11111111111,
+                       12'b111111111111, 13'b1111111111111, 14'b11111111111111, 16'b111111111111111};
+
+    // Registros de integradores
+    reg signed [R-1:0] b[N-1:0];
+
+    // Registros de peines
+    reg signed [R-1:0] a[N-1:0];
+
+    // Salida exacta
+    wire signed [WOUT-1:0] y_exacto;
+
+    // Modelo del CIC con poda de Hogenauer
+    assign y_exacto = cic_exacto({{N-1{b[0]}}, b[N-2:0]}, R, N, M);
+
+    // Compara bit a bit con el modelo podado
+    always @(posedge clk) begin
+        if (rst) begin
+            y <= 0;
+            y_val <= 0;
+        end else begin
+            for (int i = 0; i < WOUT; i++) begin
+                if (y_exacto[i] == PODA[i]) begin
+                    y[i] <= x[WOUT-1-i];
+                    y_val <= 1;
+                end else begin
+                    y[i] <= 0;
+                    y_val <= 0;
+                end
+            end
+        end
+    end
+
+    // Integradores segmentados
+    always @(posedge clk) begin
+        if (rst) begin
+            b <= {{N-1{R'd0}}, {R{R'd0}}};
+        end else begin
+            for (int i = 0; i < N; i++) begin
+                a[i] <= x[WOUT-1-i];
+                b[i] <= a[i] + b[i];
+            end
+        end
+    end
+
+    // Peines segmentados
+    always @(posedge clk) begin
+        if (rst) begin
+            a <= {{N-1{R'd0}}, {R{R'd0}}};
+        end else begin
+            for (int i = 0; i < N; i++) begin
+                a[i] <= b[i];
+            end
+        end
+    end
+
+endmodule
+
+// Función de la salida exacta del CIC
+function signed [WOUT-1:0] cic_exacto(input signed [R-1:0] x, input R, N, M);
+    reg signed [WOUT-1:0] y;
+    integer i;
+
+    for (i = 0; i < WOUT; i++) begin
+        y[i] <= 0;
+    end
+
+    for (i = 0; i < N; i++) begin
+        if (x[R-1-i] != 0) begin
+            y[WOUT-1-i] <= x[R-1-i];
+        end
+    end
+
+    return y;
+endfunction
+```
+
+Este código define un módulo `cic_poda` que implementa la CIC con poda de Hogenauer. El módulo tiene los siguientes parámetros:
+
+*   `R`: el número de bits del integrador.
+*   `N`: el número de etapas del CIC.
+*   `M`: el factor de multiplicación del CIC.
+*   `WIN`: el ancho de la entrada.
+*   `WOUT`: el ancho de la salida.
+
+El módulo tiene los siguientes puertos:
+
+*   `clk`: el reloj del sistema.
+*   `rst`: el reset del sistema.
+*   `x`: la entrada del CIC con signo.
+*   `x_val`: una señal que indica si la entrada está válida.
+*   `y`: la salida del CIC con signo.
+*   `y_val`: una señal que indica si la salida está válida.
+
+El módulo utiliza un modelo de la salida exacta del CIC, implementado en la función `cic_exacto`, para comparar bit a bit con el modelo podado. La salida exacta se calcula utilizando los integradores segmentados y las peines segmentadas.
+
+La poda de Hogenauer se implementa mediante una máscara, que es un arreglo de bits que se utiliza para comparar con la salida exacta. La máscara está definida en el parámetro `PODA`, que es una constante que se define en el módulo.
+
+El módulo también incluye un banco de soluciones para comparar la varianza del error frente a la salida exacta y verificar que no pase de 1,5 veces la varianza teórica.

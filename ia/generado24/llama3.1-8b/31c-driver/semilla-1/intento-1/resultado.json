@@ -1,0 +1,14 @@
+{
+ "intento": 1,
+ "segundos_generacion": 6.7,
+ "tokens": 350,
+ "tokens_prompt": 1345,
+ "espera_cerrojo": 0.0,
+ "lineas": 30,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": "_PON’\n   60 | #define CLASIFICADOR_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                   ^\nclasificador_driver.c:5:61: error: ‘CLASIFICADOR_CTRL_MSK’ undeclared (first use in this function); did you mean ‘CLASIFICADOR_CTRL_OFS’?\n    5 |         clasificador_pon_ctrl_irq_en(base, CLASIFICADOR_PON(CLASIFICADOR_CTRL, CLASIFICADOR_CTRL_IRQ_EN_MSK));\n      |                                                             ^~~~~~~~~~~~~~~~~\nclasificador.h:60:62: note: in definition of macro ‘CLASIFICADOR_PON’\n   60 | #define CLASIFICADOR_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                              ^\nclasificador_driver.c: In function ‘cl_irq’:\nclasificador_driver.c:12:23: error: implicit declaration of function ‘clasificador_reg’; did you mean ‘clasificador_rasgos_f2’? [-Werror=implicit-function-declaration]\n   12 |     uint32_t estado = clasificador_reg(base, CLASIFICADOR_ESTADO_OFS);\n      |                       ^~~~~~~~~~~~~~~~\n      |                       clasificador_rasgos_f2\nIn file included from clasificador_driver.c:1:\nclasificador_driver.c:22:72: error: ‘CLASIFICADOR_ESTADO_POS’ undeclared (first use in this function); did you mean ‘CLASIFICADOR_ESTADO_OFS’?\n   22 |     clasificador_reg(base, CLASIFICADOR_ESTADO_OFS) = CLASIFICADOR_PON(CLASIFICADOR_ESTADO, 1);\n      |                                                                        ^~~~~~~~~~~~~~~~~~~\nclasificador.h:60:51: note: in definition of macro ‘CLASIFICADOR_PON’\n   60 | #define CLASIFICADOR_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                   ^\nclasificador_driver.c:22:72: error: ‘CLASIFICADOR_ESTADO_MSK’ undeclared (first use in this function); did you mean ‘CLASIFICADOR_ESTADO_OFS’?\n   22 |     clasificador_reg(base, CLASIFICADOR_ESTADO_OFS) = CLASIFICADOR_PON(CLASIFICADOR_ESTADO, 1);\n      |                                                                        ^~~~~~~~~~~~~~~~~~~\nclasificador.h:60:62: note: in definition of macro ‘CLASIFICADOR_PON’\n   60 | #define CLASIFICADOR_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                              ^\nclasificador_driver.c:12:14: error: unused variable ‘estado’ [-Werror=unused-variable]\n   12 |     uint32_t estado = clasificador_reg(base, CLASIFICADOR_ESTADO_OFS);\n      |              ^~~~~~\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

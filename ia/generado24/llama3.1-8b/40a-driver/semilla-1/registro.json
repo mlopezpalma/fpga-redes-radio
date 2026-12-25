@@ -1,0 +1,51 @@
+{
+ "id": "40a-driver",
+ "capitulo": 40,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "hdl/40a-complementario/ip/sw/complementario.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 5.0,
+   "tokens": 270,
+   "tokens_prompt": 756,
+   "espera_cerrojo": 0.0,
+   "lineas": 23,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "calibra.c: In function ‘complementario_calibra’:\ncalibra.c:15:39: error: division by zero [-Werror=div-by-zero]\n   15 |     media = (media + ACCUMULADOR / 2) / ACCUMULADOR;\n      |                                       ^\ncalibra.c:17:53: error: division by zero [-Werror=div-by-zero]\n   17 |     uint16_t valor = (uint16_t)(media * ACCUMULADOR / ACCUMULADOR);\n      |                                                     ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 5.4,
+   "tokens": 310,
+   "tokens_prompt": 1193,
+   "espera_cerrojo": 0.0,
+   "lineas": 28,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": true,
+   "a_mano": [],
+   "pasa": true,
+   "tipo_fallo": null,
+   "errores": "",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true
+}

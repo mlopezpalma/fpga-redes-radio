@@ -1,0 +1,50 @@
+```yaml
+nombre: bnn
+titulo: Red binaria 784-128-10
+version: "1.0"
+nucleo:
+  modulo: bnn_ts
+  ficheros: [rtl/bnn_ts.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  N0: {valor: 784, const: true}
+  N1: {valor: 128, const: true}
+  N2: {valor: 10, const: true}
+  S: {valor: 16, const: true}
+  P: {valor: 8, const: true}
+  BT: {valor: 10, const: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: ent_val, descripcion: "Entrada de validación"}
+  - {nombre: CUENTA, acceso: ro, puerto: listo, descripcion: Estado de la entrada}
+flujos:
+  entrada:
+    - nombre: img
+      datos: ent_dato
+      valido: ent_val
+      listo: listo
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: val_sal, puerto: val_sal, descripcion: "Salida de validación", reposo: 0}
+  - {nombre: clase, puerto: clase, descripcion: "Clase predicha", reposo: 0}
+  - {nombre: punt, puerto: punt, descripcion: "Puntuación", reposo: 0}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {ent_dato: "[32767] + [0]*45"}
+      salidas: {val_sal: "modelo.inferencia(ent_dato)[0]", clase: "modelo.inferencia(ent_dato)[1]", punt: "modelo.inferencia(ent_dato)[2]"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {ent_dato: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

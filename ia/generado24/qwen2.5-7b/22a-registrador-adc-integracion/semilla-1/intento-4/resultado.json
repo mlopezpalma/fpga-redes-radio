@@ -1,0 +1,14 @@
+{
+ "intento": 4,
+ "segundos_generacion": 9.0,
+ "tokens": 463,
+ "tokens_prompt": 4751,
+ "espera_cerrojo": 0.0,
+ "lineas": 39,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "sin la cabecera",
+ "errores": "R_CTRL_OFS);\n      |                                           ^~~~~~~~~~~~~~~~~~~~\nregistrador_driver.c:21:19: error: ‘REGISTRADOR_CTRL_IRQ_EN_POS’ undeclared (first use in this function)\n   21 |     ctrl |= (1 << REGISTRADOR_CTRL_IRQ_EN_POS); // IRQ_EN\n      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~\nregistrador_driver.c:22:19: error: ‘REGISTRADOR_CTRL_EN_POS’ undeclared (first use in this function)\n   22 |     ctrl |= (1 << REGISTRADOR_CTRL_EN_POS);    // EN\n      |                   ^~~~~~~~~~~~~~~~~~~~~~~\nregistrador_driver.c:25:23: error: ‘REGISTRADOR_PERIODO_VALOR_MSK’ undeclared (first use in this function)\n   25 |     return (periodo & REGISTRADOR_PERIODO_VALOR_MSK) >> REGISTRADOR_PERIODO_VALOR_POS;\n      |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nregistrador_driver.c:25:57: error: ‘REGISTRADOR_PERIODO_VALOR_POS’ undeclared (first use in this function)\n   25 |     return (periodo & REGISTRADOR_PERIODO_VALOR_MSK) >> REGISTRADOR_PERIODO_VALOR_POS;\n      |                                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nregistrador_driver.c: In function ‘reg_para’:\nregistrador_driver.c:30:43: error: ‘REGISTRADOR_CTRL_OFS’ undeclared (first use in this function)\n   30 |     uint32_t ctrl = REGISTRADOR_REG(base, REGISTRADOR_CTRL_OFS);\n      |                                           ^~~~~~~~~~~~~~~~~~~~\nregistrador_driver.c:31:20: error: ‘REGISTRADOR_CTRL_IRQ_EN_POS’ undeclared (first use in this function)\n   31 |     ctrl &= ~(1 << REGISTRADOR_CTRL_IRQ_EN_POS); // IRQ_EN\n      |                    ^~~~~~~~~~~~~~~~~~~~~~~~~~~\nregistrador_driver.c:32:20: error: ‘REGISTRADOR_CTRL_EN_POS’ undeclared (first use in this function)\n   32 |     ctrl &= ~(1 << REGISTRADOR_CTRL_EN_POS);     // EN\n      |                    ^~~~~~~~~~~~~~~~~~~~~~~\nregistrador_driver.c: In function ‘reg_perdidas’:\nregistrador_driver.c:37:35: error: ‘REGISTRADOR_PERDIDAS_OFS’ undeclared (first use in this function)\n   37 |     return (REGISTRADOR_REG(base, REGISTRADOR_PERDIDAS_OFS) & REGISTRADOR_PERDIDAS_OFS);\n      |                                   ^~~~~~~~~~~~~~~~~~~~~~~~\nregistrador_driver.c: In function ‘reg_arranca’:\nregistrador_driver.c:26:1: error: control reaches end of non-void function [-Werror=return-type]\n   26 | }\n      | ^\nregistrador_driver.c: In function ‘reg_perdidas’:\nregistrador_driver.c:38:1: error: control reaches end of non-void function [-Werror=return-type]\n   38 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

@@ -1,0 +1,65 @@
+El problema es que el núcleo `ordenacion.v` utiliza los parámetros `N` y `W`, pero en el fichero `ip.yaml` no se especifican como parámetros del núcleo.
+
+Aquí está el fichero `ip.yaml` corregido:
+
+```yaml
+nombre: ordenacion                # prefijo de módulos y ficheros (ordenacion_axi, ordenacion_avalon, ...)
+titulo: Ordenación por ciclo       # lo que ve el usuario en el catálogo
+version: "1.0"                     # mayor.menor: va en el registro ID y en la VLNV libro-fpga:libro:<n>_axi:<version>
+modelo: modelo.py                 # opcional: el modelo de referencia (por defecto, modelo.py de la carpeta)
+nucleo:
+  modulo: ordenacion              # módulo o entidad del núcleo
+  ficheros: [rtl/ordenacion.v]     # desde la carpeta del diseño; .vhd/.vhdl → VHDL-2008
+  datos: []                        # opcional: ficheros que lee el núcleo ($readmemh, textio)
+  reloj: clk
+  reset: rst                       # o {puerto: rst_n, activo: bajo}; síncrono. Por defecto activo alto
+  habilita: CTRL.EN               # opcional: el núcleo está en reset mientras ese campo valga 0
+  fijos: {}                        # opcional: entradas del núcleo atadas a una constante
+parametros:
+  N:     {valor: 8, descripcion: tomas}
+  W:     {valor: 8, descripcion: bits}
+registros:
+  - nombre: CTRL
+    desp: 0x00
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita}
+flujos:
+  entrada:
+    - nombre: x
+      datos: ent
+      valido: ent_val
+      listo: "~llena"
+      ultimo: "1"
+      signo: true
+  salida:
+    - nombre: y
+      datos: sal
+      valido: sal_val
+      listo: "~llena"
+      pide: lee
+      latencia: 6
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: ent_o, puerto: ent, descripcion: Entrada}
+  - {nombre: sal_i, puerto: sal, descripcion: Salida}
+prueba:
+  parametros: {}
+  bucle: {}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*7"}
+      salidas: {y: "modelo.ordena(x)"}
+  conduit:
+    - {nombre: onda, programa: {}, arranque: CTRL.EN, ciclos: 300, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+nucleo.anchos:
+  sal_k: "$clog2(N)"
+```
+
+Espero que esto resuelva el problema.

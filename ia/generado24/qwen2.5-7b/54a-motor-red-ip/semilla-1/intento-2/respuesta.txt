@@ -1,0 +1,81 @@
+```yaml
+nombre: motor
+titulo: Motor de Red Densa Densamente Programable
+version: "1.0"
+nucleo:
+  modulo: motor_ts
+  ficheros: [rtl/motor_ts.v]
+  datos: []
+  reloj: clk
+  reset: rst
+parametros:
+  P:     {valor: 8, descripcion: Neuronas por palabra}
+  LP:    {valor: 3, descripcion: Bits de descriptor}
+  WA:    {valor: 32, descripcion: Bits de puntero a activación}
+  AA:    {valor: 8,descripcion: Bits de activación}
+  AB:    {valor: 6, descripcion: Bits de sesgo}
+  AD:    {valor: 3, descripcion: Bits de descriptor}
+  AF:    {valor: 6, descripcion: Bits de FIFO de datos}
+  T:     {valor: 16,descripcion: Tamaño de ráfaga}
+  AM:    {valor: 20, descripcion: Bits de dirección de memoria de pesos}
+  NZ:    {valor: 16, descripcion: Bits de logits}
+registros:
+  - nombre: CFG_DIR
+    desp: 0x04
+    acceso: rw
+    campos:
+      - {nombre: DESCRIPTOR, bits: "11", reset: 0, puerto: cfg_dir[11:0],descripcion: Descriptor de capa}
+      - {nombre: SENSO, bits: "0", reset: 0, puerto: cfg_dir[11], acceso: ro, descripcion: Sesgo}
+    reset: 0x0
+  - nombre: CFG_DATO
+    desp: 0x08
+    acceso: rw
+    campos:
+      - {nombre: DATO, bits: "31", reset: 0, puerto: cfg_dato[31:0],descripcion: Dato de configuración}
+    reset: 0x0
+  - nombre: CTRL
+    desp: 0x0C
+    acceso: rw
+    campos:
+      - {nombre: WE, bits: "0", reset: 0, puerto: cfg_we, acceso: pulso, descripcion: Escribir configuración}
+    reset: 0x0
+flujos:
+  entrada:
+    - nombre: s_axis_img
+      datos: ent_dato[71:0]
+      valido: ent_val
+      listo: ent_listo
+interrupciones:
+  - {nombre: IRQ, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - nombre: val_sal
+    puerto: val_sal
+  - nombre: clase
+    puerto: clase[3:0]
+  - nombre: punt
+    puerto: punt[31:0]
+  - nombre: mem_pide
+    puerto: mem_pide
+  - nombre: mem_dir
+    puerto: mem_dir[20:0]
+  - nombre: mem_lon
+    puerto: mem_lon[7:0]
+  - nombre: mem_acepta
+    puerto: mem_acepta
+  - nombre: mem_val
+    puerto: mem_val
+  - nombre: mem_dato
+    puerto: mem_dato[63:0]
+prueba:
+  parametros: {P: 8, LP: 3, WA: 32, AA: 8, AB: 6, AD: 3, AF: 6, T: 16, AM: 20, NZ: 16}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {ent_dato: "[32767] + [0]*45"}
+      salidas: {val_sal: "modelo.ciclos_formula(forma(capas), latencia=1, cada=1, p=P, fifo=1<<AF, rafaga=T) >= 1000 // 7"}
+conduits:
+  - nombre: pwm_o
+    puerto: pwm_o
+    reposo: 1
+```

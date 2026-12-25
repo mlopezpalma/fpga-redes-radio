@@ -253,11 +253,22 @@ def simula_sin_ecp5(copia, dir_c, tiempo, sintesis=False, vcd=False):
     return _simula_original(copia, dir_c, tiempo, vcd=vcd)
 
 
+_lenguaje_original = X.lenguaje
+
+
+def lenguaje(p: str) -> str:
+    """El de experimento.lenguaje, salvo los ejercicios de hls4ml (57-e9, 57-e10): nombran Vitis HLS al principio,
+    pero lo que el modelo escribe es el envoltorio Verilog."""
+    if re.search(r"escribe el envoltorio Verilog", p, re.I):
+        return "verilog"
+    return _lenguaje_original(p)
+
+
 def _engancha_experimento() -> None:
     """experimento.ejecuta, con lo de este experimento: carpetas propias, cerrojo, adjuntos y sin síntesis ECP5."""
     X.GENERADO, X.CONSTR = GENERADO, CONSTR / "ej"
     X.pide, X.hls, X.simula = pide, hls_con_cerrojo, simula_sin_ecp5
-    X.adjuntos, X.mensaje_inicial = adjuntos, mensaje_inicial
+    X.adjuntos, X.mensaje_inicial, X.lenguaje = adjuntos, mensaje_inicial, lenguaje
 
 
 def extrae(texto: str, salida: str) -> str:
@@ -496,7 +507,8 @@ def juez_ip(e: dict, codigo: str, cpp: str, modelo: str, semilla: int, k: int, j
         tb = salida[salida.rfind("Traceback"):] if "Traceback" in salida else ""
         if tb:      # al modelo, la excepción y dónde, no la pila entera
             lt = [l for l in tb.splitlines() if l.strip()]
-            tb = "\n".join(lt[-3:])
+            fin = next((i for i in range(len(lt) - 1, -1, -1) if re.match(r"[\w.]+(Error|Exception)\b", lt[i])), len(lt) - 3)
+            tb = "\n".join(lt[max(0, fin - 2):])     # la excepción (con su línea y columna del YAML) y dónde
         it.update(compila=False, pasa=False, tipo_fallo=tipo,
                   errores=("\n".join(err) or tb or salida)[-X.MAX_ERRORES:])
         return it
@@ -758,9 +770,10 @@ def juez_gcc(e: dict, codigo: str, modelo: str, semilla: int, k: int) -> dict:
     shutil.rmtree(trabajo, ignore_errors=True)
     trabajo.mkdir(parents=True)
     cabeceras = [h for h in (diseno / "ip" / "sw").glob("*.h")] if (diseno / "ip" / "sw").exists() else []
+    (trabajo / "sw").mkdir()                      # #include "sw/<n>.h" también vale: copias, no enlaces
     for h in cabeceras:
         shutil.copy2(h, trabajo / h.name)
-    (trabajo / "sw").symlink_to(trabajo)          # #include "sw/<n>.h" también vale
+        shutil.copy2(h, trabajo / "sw" / h.name)
     m = re.search(r"\b([\w-]+\.c)\b", e["prompt"])
     fuente = trabajo / (m.group(1) if m else f"{nombre}_driver.c")
     fuente.write_text(codigo, encoding="utf-8")

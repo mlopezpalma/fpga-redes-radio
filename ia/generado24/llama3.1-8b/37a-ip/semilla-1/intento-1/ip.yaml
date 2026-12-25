@@ -1,0 +1,76 @@
+nombre: secded                 # prefijo de módulos y ficheros (secded_axi, secded_avalon, secded_wb)
+titulo: SEC-DED 64 bits        # lo que ve el usuario en el catálogo
+version: "1.0"                 # mayor.menor: va en el registro ID y en la VLNV libro-fpga:libro:<n>_axi:<version>
+modelo: modelo.py              # opcional: el modelo de referencia (por defecto, modelo.py de la carpeta)
+nucleo:
+  modulo: secded_ts            # módulo o entidad del núcleo
+  ficheros: [hdl/37a-hamming/secded_ts.v]     # desde la carpeta del diseño; .vhd/.vhdl → VHDL-2008
+  datos: []                    # opcional: ficheros que lee el núcleo ($readmemh, textio)
+  reloj: clk
+  reset: rst                   # o {puerto: rst_n, activo: bajo}; síncrono. Por defecto activo alto
+  habilita: CTRL.IRQ_EN        # opcional: el núcleo está en reset mientras ese campo valga 0
+  fijos: {}                    # opcional: entradas del núcleo atadas a una constante
+parametros:
+  K: {valor: 64, descripcion: bits de datos}
+  R: {valor: 7, expone: true}   # expone: parámetro de la IP (solo si no cambia anchos de puertos)
+registros:
+  - nombre: CTRL
+    desp: 0x04                 # opcional: si falta, el siguiente libre
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita}
+      - {nombre: IRQ_EN, bits: "1", acceso: rw, reset: 0, puerto: irq_en, descripcion: Habilita interrupción}
+  - nombre: ESTADO
+    desp: 0x08                 # opcional: si falta, el siguiente libre
+    descripcion: Estado
+    campos:
+      - {nombre: SIMPLE, bits: "1", acceso: w1c, reset: 0, puerto: simple, descripcion: Error simple}
+      - {nombre: DOBLE, bits: "2", acceso: w1c, reset: 0, puerto: doble, descripcion: Error doble}
+      - {nombre: DESBORDE_0, bits: "3", acceso: w1c, reset: 0, puerto: desborde_0, descripcion: Desborde 0}
+      - {nombre: DESBORDE_1, bits: "4", acceso: w1c, reset: 0, puerto: desborde_1, descripcion: Desborde 1}
+  - nombre: SINDROME
+    desp: 0x10                 # opcional: si falta, el siguiente libre
+    descripcion: Síndrome
+    campos:
+      - {nombre: VALOR, bits: "7:0", acceso: ro, reset: 0, puerto: valor, descripcion: Valor del síndrome}
+flujos:
+  entrada:
+    - nombre: x
+      datos: dato[63:0]
+      valido: cod_val
+      listo: "~llena"
+      ultimo: "@cada 2"        # tlast generado cada palabra (K = 64)
+      signo: true
+  salida:
+    - nombre: y
+      datos: corregido[63:0]
+      valido: dec_val_sal
+      listo: "~llena"
+      pide: lee                # el núcleo entrega cuando se le pide
+      latencia: 2              # ciclos de la entrada a la salida (registro de entrada y de salida)
+      fifo: 16                 # potencia de 2 (por defecto 16)
+      credito: x               # una salida por cada entrada de x: x se frena para que el FIFO no desborde
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.DOBLE], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: rst_nucleo, puerto: rst_nucleo, descripcion: ..., reposo: 1}   # reposo: valor de una entrada en el banco
+prueba:
+  parametros: {F_CLK: 2000000}   # sustituyen a los de la IP en el banco (simulación más corta)
+  bucle: {rxd: txd}              # conduits unidos en el banco (entrada: salida)
+  flujo:
+    - nombre: sin_errores
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[0]*64"}
+      salidas: {y: "modelo.codifica(x)"}
+    - nombre: error_simple
+      programa: {CTRL.EN: 1, CTRL.SIMPLE: 1}
+      entradas: {x: "[32767] + [0]*63"}
+      salidas: {y: "modelo.decodifica(x)[0]"}
+    - nombre: error_doble
+      programa: {CTRL.EN: 1, CTRL.DOBLE: 1}
+      entradas: {x: "[32768] + [0]*63"}
+      salidas: {y: "modelo.decodifica(x)[0]"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.IRQ_EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}

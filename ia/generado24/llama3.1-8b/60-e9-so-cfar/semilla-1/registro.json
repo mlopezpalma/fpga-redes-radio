@@ -1,0 +1,82 @@
+{
+ "id": "60-e9-so-cfar",
+ "capitulo": 60,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 12.9,
+   "tokens": 746,
+   "tokens_prompt": 657,
+   "lineas": 83,
+   "objetivo": "cfar_so",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:73: sorry: part selects straddling the start of signal (ent_pot[((KMAX)-(N))+(KMIN)]) are not currently supported.\ngenerado.v:36: error: det_val Unable to assign to unresolved wires.\ngenerado.v:37: error: det_k Unable to assign to unresolved wires.\ngenerado.v:38: error: ocu_val Unable to assign to unresolved wires.\ngenerado.v:39: error: ocu_mask is not a valid l-value in cfar_so.\ngenerado.v:12:      : ocu_mask is declared here as wire.\ngenerado.v:40: error: ocupado Unable to assign to unresolved wires.\ngenerado.v:57: error: No function named `min' found in this context (cfar_so.$ivl_for_loop1).\ngenerado.v:57: error: Unable to elaborate condition expression.\ngenerado.v:63: error: ocu_mask[(i)-(KMIN)] is not a valid l-value in cfar_so.$ivl_for_loop1.\ngenerado.v:12:      : ocu_mask[(i)-(KMIN)] is declared here as wire.\ngenerado.v:65: error: ocupado Unable to assign to unresolved wires.\ngenerado.v:66: error: ocu_mask[(i)-(KMIN)] is not a valid l-value in cfar_so.$ivl_for_loop1.\ngenerado.v:12:      : ocu_mask[(i)-(KMIN)] is declared here as wire.\n11 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 16.6,
+   "tokens": 943,
+   "tokens_prompt": 1774,
+   "lineas": 90,
+   "objetivo": "cfar_so",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:71: sorry: part selects straddling the start of signal (ent_pot[((KMAX)-(N))+(KMIN)]) are not currently supported.\ngenerado.v:61: error: ocu_mask[(i)-(KMIN)] is not a valid l-value in cfar_so.$ivl_for_loop1.\ngenerado.v:12:      : ocu_mask[(i)-(KMIN)] is declared here as wire.\ngenerado.v:64: error: ocu_mask[(i)-(KMIN)] is not a valid l-value in cfar_so.$ivl_for_loop1.\ngenerado.v:12:      : ocu_mask[(i)-(KMIN)] is declared here as wire.\ngenerado.v:83: error: ocu_mask[(i)-(KMIN)] is not a valid l-value in cfar_so.$ivl_for_loop2.\ngenerado.v:12:      : ocu_mask[(i)-(KMIN)] is declared here as wire.\ngenerado.v:76: warning: A non-blocking assignment should not be used in an always_comb process.\ngenerado.v:78: warning: A non-blocking assignment should not be used in an always_comb process.\ngenerado.v:85: warning: A non-blocking assignment should not be used in an always_comb process.\n4 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 16.2,
+   "tokens": 892,
+   "tokens_prompt": 3043,
+   "lineas": 86,
+   "objetivo": "cfar_so",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:71: sorry: part selects straddling the start of signal (ent_pot[((KMAX)-(N))+(KMIN)]) are not currently supported.\ngenerado.v:61: error: ocu_mask[(i)-(KMIN)] is not a valid l-value in cfar_so.$ivl_for_loop1.\ngenerado.v:12:      : ocu_mask[(i)-(KMIN)] is declared here as wire.\ngenerado.v:64: error: ocu_mask[(i)-(KMIN)] is not a valid l-value in cfar_so.$ivl_for_loop1.\ngenerado.v:12:      : ocu_mask[(i)-(KMIN)] is declared here as wire.\ngenerado.v:79: error: ocu_mask[(i)-(KMIN)] is not a valid l-value in cfar_so.$ivl_for_loop2.\ngenerado.v:12:      : ocu_mask[(i)-(KMIN)] is declared here as wire.\n4 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 16.0,
+   "tokens": 861,
+   "tokens_prompt": 4195,
+   "lineas": 89,
+   "objetivo": "cfar_so",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:86: warning: implicit definition of wire 'ocu_mask'.\ngenerado.v:71: sorry: part selects straddling the start of signal (ent_pot[((KMAX)-(N))+(KMIN)]) are not currently supported.\ngenerado.v:61: error: ocu_mask_reg[(i)-(KMIN)] is not a valid l-value in cfar_so.$ivl_for_loop1.\ngenerado.v:12:      : ocu_mask_reg[(i)-(KMIN)] is declared here as wire.\ngenerado.v:64: error: ocu_mask_reg[(i)-(KMIN)] is not a valid l-value in cfar_so.$ivl_for_loop1.\ngenerado.v:12:      : ocu_mask_reg[(i)-(KMIN)] is declared here as wire.\ngenerado.v:79: error: ocu_mask_reg[(i)-(KMIN)] is not a valid l-value in cfar_so.$ivl_for_loop2.\ngenerado.v:12:      : ocu_mask_reg[(i)-(KMIN)] is declared here as wire.\n4 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

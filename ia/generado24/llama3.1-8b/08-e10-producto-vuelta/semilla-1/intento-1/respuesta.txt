@@ -1,0 +1,82 @@
+**VHDL-2008**
+
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC;
+use IEEE.NUMERIC_STD.ALL;
+
+entity producto_vuelta is
+    Generic (
+        W : positive := 16; -- Ancho de la palabra
+        F : natural := 15   -- Número de bits para redondear
+    );
+    Port ( 
+        clk : in STD_LOGIC; -- Reloj
+        rst : in STD_LOGIC; -- Reset
+        a   : in signed(W-1 downto 0); -- Primer operando
+        b   : in signed(W-1 downto 0); -- Segundo operando
+        y   : out signed(W-1 downto 0) := (others => '0'); -- Resultado
+        desb: out STD_LOGIC := '0'             -- Desborde
+    );
+end producto_vuelta;
+
+architecture Behavioral of producto_vuelta is
+begin
+    process(clk)
+    begin
+        if rising_edge(clk) then
+            if rst = '1' then
+                y <= (others => '0');
+                desb <= '0';
+            else
+                -- Redondeo al par
+                y <= signed((a * b)(W-1 downto W-F)) + 
+                     (signed(a * b)(W-F-1 downto 0) > (1 << (F-1)));
+                -- Desborde si el resultado no cabe en la palabra
+                desb <= '1' when y(W-1) /= signed(a * b)(W-1);
+            end if;
+        end if;
+    end process;
+end Behavioral;
+```
+
+**Verilog-2005**
+
+```verilog
+module producto_vuelta (
+    input  clk,
+    input  rst,
+    input  [W-1:0] a, -- Primer operando
+    input  [W-1:0] b, -- Segundo operando
+    output [W-1:0] y, -- Resultado
+    output desb         -- Desborde
+);
+
+reg [W-1:0] y_reg;
+wire        desb;
+
+always @(posedge clk)
+begin
+    if (rst) begin
+        y <= {W{1'b0}};
+        desb <= 1'b0;
+    end else begin
+        // Redondeo al par
+        y <= {{(W-F){a * b[W-1-F]}} + 
+              {(F'{a * b[W-F-1:0]} > (1 << (F-1)))}};
+        // Desborde si el resultado no cabe en la palabra
+        desb <= a * b[W-1];
+    end
+end
+
+assign y = y_reg;
+
+endmodule
+```
+
+Ambas implementaciones realizan lo siguiente:
+
+*   Redondeo al par: Multiplican los dos operandos `a` y `b`, toman los bits más significativos `W-F` de la multiplicación, y suman el bit menos significativo si es mayor que la mitad.
+*   Desborde: Comprueban si el resultado no cabe en la palabra. Si el bit más significativo (`y(W-1)`) no coincide con el bit más significativo de la multiplicación (`a * b[W-1]`), entonces se produce un desborde y `desb` es igual a 1.
+
+Ambas implementaciones tienen una latencia de 2 ciclos, ya que en el primer ciclo solo se calcula el redondeo al par y en el segundo ciclo se actualiza el resultado final y se calcula el desborde.

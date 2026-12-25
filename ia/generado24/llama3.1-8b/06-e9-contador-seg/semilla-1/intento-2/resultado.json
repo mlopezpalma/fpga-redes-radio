@@ -1,0 +1,32 @@
+{
+ "intento": 2,
+ "segundos_generacion": 5.3,
+ "tokens": 298,
+ "tokens_prompt": 1172,
+ "lineas": 34,
+ "objetivo": "contador_seg",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_contador_seg/icarus": {
+   "pasan": 0,
+   "fallan": 2,
+   "segundos": 0.2
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 4,
+  "senales": [
+   "alto"
+  ],
+  "lsb1": 1.0,
+  "prueba": "test_contador_seg"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_contador_seg.cuenta failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_contador_seg.py\", line 30, in cuenta\n                                                            assert await compara(dut, 520) == 0\n                                                        AssertionError: assert 258 == 0\nINFO     cocotb.regression                  running test_contador_seg.aleatoria (2/2)\nWARNING  cocotb.regression                  test_contador_seg.aleatoria failed\n                                                          File \"test_contador_seg.py\", line 38, in aleatoria\n                                                            assert await compara(dut, rng.randint(1, 600), reloj=(k == 0)) == 0\n                                                        AssertionError: assert 326 == 0\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_contador_seg.cuenta       FAIL        5220.00           0.02     258684.66  **\n                                                        ** test_contador_seg.aleatoria    FAIL        5910.00           0.02     278938.67  **\n                                                        **************************************************************************************",
+ "segundos_banco": 0.6,
+ "tipo_fallo": "otro"
+}

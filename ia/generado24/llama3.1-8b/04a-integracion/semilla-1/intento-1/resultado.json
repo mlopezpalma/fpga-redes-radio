@@ -1,0 +1,14 @@
+{
+ "intento": 1,
+ "segundos_generacion": 11.1,
+ "tokens": 618,
+ "tokens_prompt": 1071,
+ "espera_cerrojo": 0.0,
+ "lineas": 54,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": "ganancia.c: In function ‘main’:\nganancia.c:14:22: error: implicit declaration of function ‘strtoul’ [-Werror=implicit-function-declaration]\n   14 |     uintptr_t base = strtoul(argv[1], NULL, 16);\n      |                      ^~~~~~~\nganancia.c:22:19: error: implicit declaration of function ‘ganancia_q_reg’ [-Werror=implicit-function-declaration]\n   22 |     uint32_t id = ganancia_q_reg(GANANCIA_Q_ID_OFS);\n      |                   ^~~~~~~~~~~~~~\nganancia.c:41:5: error: implicit declaration of function ‘sleep’ [-Werror=implicit-function-declaration]\n   41 |     sleep(1); // tiempo suficiente para que se completen las operaciones\n      |     ^~~~~\nganancia.c:44:23: error: implicit declaration of function ‘ganancia_q_estado’; did you mean ‘ganancia_q_estado_desb’? [-Werror=implicit-function-declaration]\n   44 |     uint32_t estado = ganancia_q_estado(GANANCIA_Q_ESTADO_OFS);\n      |                       ^~~~~~~~~~~~~~~~~\n      |                       ganancia_q_estado_desb\nganancia.c:47:9: error: implicit declaration of function ‘ganancia_q_campos’; did you mean ‘ganancia_q_b_valor’? [-Werror=implicit-function-declaration]\n   47 |     if (ganancia_q_campos(estado, GANANCIA_Q_ESTADO_DESB_POS) == 1u) {\n      |         ^~~~~~~~~~~~~~~~~\n      |         ganancia_q_b_valor\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

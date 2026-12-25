@@ -1,0 +1,55 @@
+A continuación te muestro un ejemplo de código C99 para Linux en la KV260 con la IP mapeada por `/dev/uio0` que utiliza las funciones y macros definidas en `ip/sw/motor.h`. Este driver es muy básico y solo incluye dos funciones: `motor_carga` y `motor_espera`.
+
+```c
+#include <stdint.h>
+#include <stdio.h>
+#include "ip/sw/motor.h"
+
+int motor_carga(uintptr_t base, const uint16_t *dir, const uint32_t *dato, int n) {
+    if (motor_comprueba(base) != 0) return -1;
+
+    for (int i = 0; i < n; i++) {
+        MOTOR_REG(base, MOTOR_CFG_DIR_OFS) = dir[i];
+        MOTOR_REG(base, MOTOR_CFG_DATO_OFS) = dato[i];
+        motor_pon_ctrl_we(base);
+        motor_dispara_ctrl_we(base);
+    }
+
+    return n;
+}
+
+int motor_espera(uintptr_t base) {
+    while (1) {
+        if (MOTOR_CAMPO(MOTOR_ESTADO_RES(base), MOTOR_ESTADO_DESB_POS)) break;
+        motor_borra_estado_desb(base);
+    }
+    return 0;
+}
+```
+
+Para compilar este código, necesitarás agregar la opción `-std=c99` a `gcc`, ya que el código utiliza algunas características del estándar C99. También debes incluir el archivo de cabecera generado por las herramientas `ip.py`.
+
+```bash
+gcc -std=c99 -Wall -Werror motor.c -o motor.o
+```
+
+Finalmente, puedes crear un programa de prueba para simular la carga de configuración en el motor y verificar que la función `motor_carga` funciona correctamente.
+
+```c
+#include "ip/sw/motor.h"
+
+int main() {
+    uintptr_t base = 0x10000000; // Dirección del motor (reemplaza con la dirección real)
+    const uint16_t dir[] = {0x1234, 0x5678};
+    const uint32_t dato[] = {0x90123456, 0x78901234};
+
+    int n = motor_carga(base, dir, dato, 2);
+    printf("Configuración cargada correctamente: %d\n", n);
+
+    return 0;
+}
+```
+
+Recuerda que este es un ejemplo básico y no incluye ninguna función de error o excepción. En un entorno real, debes agregar mecanismos para manejar errores y excepciones en el código del driver.
+
+Espero que esto te ayude a crear tu propio driver para el motor 54a-motor-red. ¡Buena suerte!

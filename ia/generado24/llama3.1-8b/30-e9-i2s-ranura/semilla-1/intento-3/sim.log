@@ -1,0 +1,46 @@
+et_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+    70.00ns INFO     cocotb.regression                  running test_i2s_s.lazo_aleatorio (3/4)
+                                                            sd_out unido a sd_in: lo que sale vuelve igual, una trama después (semilla 25).
+   110.00ns WARNING  cocotb.regression                  test_i2s_s.lazo_aleatorio failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/30-e9-i2s-ranura/semilla-1/intento-3/hdl/30-e9-i2s-ranura/tb/test_i2s_s.py", line 98, in lazo_aleatorio
+                                                            per, rec, _ = await corre(dut, m, lazo=True)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/30-e9-i2s-ranura/semilla-1/intento-3/hdl/30-e9-i2s-ranura/tb/test_i2s_s.py", line 37, in corre
+                                                            if int(dut.val_rx.value):
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 924, in __int__
+                                                            return self.to_unsigned()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 792, in to_unsigned
+                                                            return self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+   110.00ns INFO     cocotb.regression                  running test_i2s_s.arranque (4/4)
+                                                            Traza para el diagrama de tiempos: el cambio de lrck y el MSB un periodo después.
+   150.00ns WARNING  cocotb.regression                  test_i2s_s.arranque failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/30-e9-i2s-ranura/semilla-1/intento-3/hdl/30-e9-i2s-ranura/tb/test_i2s_s.py", line 109, in arranque
+                                                            await corre(dut, [(0x4001, -0x4000), (0, 0)], reloj=False)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/30-e9-i2s-ranura/semilla-1/intento-3/hdl/30-e9-i2s-ranura/tb/test_i2s_s.py", line 37, in corre
+                                                            if int(dut.val_rx.value):
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 924, in __int__
+                                                            return self.to_unsigned()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 792, in to_unsigned
+                                                            return self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+   150.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_i2s_s.tx_dirigida         FAIL          30.00           0.00      52193.97  **
+                                                        ** test_i2s_s.rx_aleatoria        FAIL          40.00           0.00     103038.08  **
+                                                        ** test_i2s_s.lazo_aleatorio      FAIL          40.00           0.00     147799.46  **
+                                                        ** test_i2s_s.arranque            FAIL          40.00           0.00      91664.28  **
+                                                        **************************************************************************************
+                                                        ** TESTS=4 PASS=0 FAIL=4 SKIP=0                150.00           0.00      50631.07  **
+                                                        **************************************************************************************
+Banco de soluciones/30-e9-i2s-ranura
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/llama3.1-8b/30-e9-i2s-ranura/s1-k3/30-e9-i2s-ranura/icarus-test_i2s_s/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_i2s_s/icarus": {"pasan": 0, "fallan": 4, "segundos": 0.2}}}

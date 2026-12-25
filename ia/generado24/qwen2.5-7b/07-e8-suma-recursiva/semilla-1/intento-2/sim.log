@@ -1,0 +1,41 @@
+est_suma_recursiva.escalon (2/3)
+                                                            Un escalón de amplitud 100: la suma sube 100 por muestra hasta N·100.
+    50.00ns WARNING  cocotb.regression                  test_suma_recursiva.escalon failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/07-e8-suma-recursiva/semilla-1/intento-2/hdl/07-e8-suma-recursiva/tb/test_suma_recursiva.py", line 69, in escalon
+                                                            await compara(dut, [(1, 100)] * 20)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/07-e8-suma-recursiva/semilla-1/intento-2/hdl/07-e8-suma-recursiva/tb/test_suma_recursiva.py", line 56, in compara
+                                                            salidas, ciclos = await ejecuta(dut, entradas, reloj)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/07-e8-suma-recursiva/semilla-1/intento-2/hdl/07-e8-suma-recursiva/tb/test_suma_recursiva.py", line 49, in ejecuta
+                                                            salidas.append((ciclo, dut.y.value.to_signed()))
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 806, in to_signed
+                                                            value = self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+    50.00ns INFO     cocotb.regression                  running test_suma_recursiva.extremos (3/3)
+                                                            Todas las muestras al mínimo y luego al máximo: la suma llega a ±N·2^(W-1) sin desbordar.
+    80.00ns WARNING  cocotb.regression                  test_suma_recursiva.extremos failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/07-e8-suma-recursiva/semilla-1/intento-2/hdl/07-e8-suma-recursiva/tb/test_suma_recursiva.py", line 77, in extremos
+                                                            await compara(dut, [(1, lo)] * (2 * N) + [(1, hi)] * (2 * N))
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/07-e8-suma-recursiva/semilla-1/intento-2/hdl/07-e8-suma-recursiva/tb/test_suma_recursiva.py", line 56, in compara
+                                                            salidas, ciclos = await ejecuta(dut, entradas, reloj)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/07-e8-suma-recursiva/semilla-1/intento-2/hdl/07-e8-suma-recursiva/tb/test_suma_recursiva.py", line 49, in ejecuta
+                                                            salidas.append((ciclo, dut.y.value.to_signed()))
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 806, in to_signed
+                                                            value = self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+    80.00ns INFO     cocotb.regression                  ***************************************************************************************
+                                                        ** TEST                           STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***************************************************************************************
+                                                        ** test_suma_recursiva.aleatoria   FAIL          20.00           0.01       2946.77  **
+                                                        ** test_suma_recursiva.escalon     FAIL          30.00           0.00      53582.15  **
+                                                        ** test_suma_recursiva.extremos    FAIL          30.00           0.00      56257.84  **
+                                                        ***************************************************************************************
+                                                        ** TESTS=3 PASS=0 FAIL=3 SKIP=0                  80.00           0.01       7742.74  **
+                                                        ***************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/qwen2.5-7b/07-e8-suma-recursiva/s1-k2/07-e8-suma-recursiva/icarus-test_n5/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_suma_recursiva/icarus": {"pasan": 0, "fallan": 4, "segundos": 0.3}, "test_n5/icarus": {"pasan": 0, "fallan": 3, "segundos": 0.3}}}

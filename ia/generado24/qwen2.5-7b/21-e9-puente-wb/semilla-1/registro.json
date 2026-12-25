@@ -1,0 +1,83 @@
+{
+ "id": "21-e9-puente-wb",
+ "capitulo": 21,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_puente.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 37.9,
+   "tokens": 2200,
+   "tokens_prompt": 1310,
+   "lineas": 251,
+   "objetivo": "puente_wb_axil",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": ".v:98: error: Invalid module instantiation\ngenerado.v:99: error: Invalid module instantiation\ngenerado.v:100: error: Invalid module instantiation\ngenerado.v:101: error: Invalid module instantiation\ngenerado.v:106: error: invalid module item.\ngenerado.v:107: syntax error\ngenerado.v:107: error: Invalid module instantiation\ngenerado.v:108: error: Invalid module instantiation\ngenerado.v:112: error: invalid module item.\ngenerado.v:113: syntax error\ngenerado.v:113: error: Invalid module instantiation\ngenerado.v:117: error: invalid module item.\ngenerado.v:118: syntax error\ngenerado.v:118: error: Invalid module instantiation\ngenerado.v:122: error: invalid module item.\ngenerado.v:205: syntax error\ngenerado.v:205: error: Invalid module instantiation\ngenerado.v:206: error: Invalid module instantiation\ngenerado.v:207: error: Invalid module instantiation\ngenerado.v:208: error: Invalid module instantiation\ngenerado.v:214: error: invalid module item.\ngenerado.v:215: syntax error\ngenerado.v:215: error: invalid module item.\ngenerado.v:216: syntax error\ngenerado.v:216: error: invalid module item.\ngenerado.v:217: syntax error\ngenerado.v:217: error: invalid module item.\ngenerado.v:218: syntax error\ngenerado.v:218: error: invalid module item.\ngenerado.v:219: syntax error\ngenerado.v:222: error: invalid module item.\ngenerado.v:223: syntax error\ngenerado.v:223: error: Invalid module instantiation\ngenerado.v:224: error: Invalid module instantiation\ngenerado.v:225: error: Invalid module instantiation\ngenerado.v:226: error: Invalid module instantiation\ngenerado.v:232: error: invalid module item.\ngenerado.v:233: syntax error\ngenerado.v:233: error: invalid module item.\ngenerado.v:234: syntax error\ngenerado.v:234: error: invalid module item.\ngenerado.v:235: syntax error\ngenerado.v:235: error: invalid module item.\ngenerado.v:236: syntax error\ngenerado.v:236: error: invalid module item.\ngenerado.v:237: syntax error\ngenerado.v:238: error: invalid module item.\ngenerado.v:241: syntax error\ngenerado.v:241: error: Invalid module instantiation\ngenerado.v:242: error: Invalid module instantiation\ngenerado.v:243: error: Invalid module instantiation\ngenerado.v:244: error: Invalid module instantiation\ngenerado.v:245: error: Invalid module instantiation\npwm_regs.v:37: error: invalid module item.\npwm_regs.v:44: warning: implicit definition of wire 's_axi_awready'.\npwm_regs.v:45: warning: implicit definition of wire 's_axi_wready'.\npwm_regs.v:112: warning: implicit definition of wire 's_axi_arready'.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 42.6,
+   "tokens": 2238,
+   "tokens_prompt": 4694,
+   "lineas": 2,
+   "objetivo": "puente_wb_axil",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "pwm_wb.v:24: error: Unknown module type: puente_wb_axil\n2 error(s) during elaboration.\n*** These modules were missing:\n        puente_wb_axil referenced 1 times.\n***\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 46.1,
+   "tokens": 2313,
+   "tokens_prompt": 7027,
+   "lineas": 2,
+   "objetivo": "puente_wb_axil",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "pwm_wb.v:24: error: Unknown module type: puente_wb_axil\n2 error(s) during elaboration.\n*** These modules were missing:\n        puente_wb_axil referenced 1 times.\n***\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 48.7,
+   "tokens": 2304,
+   "tokens_prompt": 9435,
+   "lineas": 2,
+   "objetivo": "puente_wb_axil",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "pwm_wb.v:24: error: Unknown module type: puente_wb_axil\n2 error(s) during elaboration.\n*** These modules were missing:\n        puente_wb_axil referenced 1 times.\n***\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

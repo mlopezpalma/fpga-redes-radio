@@ -1,0 +1,119 @@
+{
+ "id": "06-e9-contador-seg",
+ "capitulo": 6,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_contador_seg.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 4.1,
+   "tokens": 230,
+   "tokens_prompt": 662,
+   "lineas": 29,
+   "objetivo": "contador_seg",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_contador_seg/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_contador_seg.cuenta failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_contador_seg.py\", line 30, in cuenta\n                                                            assert await compara(dut, 520) == 0\n                                                          File \"test_contador_seg.py\", line 22, in compara\n                                                            errores += int(dut.alto.value) != modelo.alto(n, w)\n                                                          File \"_logic_array.py\", line 924, in __int__\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_contador_seg.aleatoria (2/2)\nWARNING  cocotb.regression                  test_contador_seg.aleatoria failed\n                                                          File \"test_contador_seg.py\", line 38, in aleatoria\n                                                            assert await compara(dut, rng.randint(1, 600), reloj=(k == 0)) == 0\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_contador_seg.cuenta       FAIL          20.00           0.00      38398.55  **\n                                                        ** test_contador_seg.aleatoria    FAIL          30.00           0.00     123243.30  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "reset",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 4.1,
+   "tokens": 232,
+   "tokens_prompt": 1248,
+   "lineas": 29,
+   "objetivo": "contador_seg",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_contador_seg/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_contador_seg.cuenta failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_contador_seg.py\", line 30, in cuenta\n                                                            assert await compara(dut, 520) == 0\n                                                          File \"test_contador_seg.py\", line 22, in compara\n                                                            errores += int(dut.alto.value) != modelo.alto(n, w)\n                                                          File \"_logic_array.py\", line 924, in __int__\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_contador_seg.aleatoria (2/2)\nWARNING  cocotb.regression                  test_contador_seg.aleatoria failed\n                                                          File \"test_contador_seg.py\", line 38, in aleatoria\n                                                            assert await compara(dut, rng.randint(1, 600), reloj=(k == 0)) == 0\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_contador_seg.cuenta       FAIL          20.00           0.00      40187.35  **\n                                                        ** test_contador_seg.aleatoria    FAIL          30.00           0.00     122005.26  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "reset",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 8.2,
+   "tokens": 472,
+   "tokens_prompt": 1836,
+   "lineas": 47,
+   "objetivo": "contador_seg",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:34: syntax error\ngenerado.v:34: error: syntax error in parameter value assignment list.\ngenerado.v:34: error: Invalid module instantiation\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 11.4,
+   "tokens": 650,
+   "tokens_prompt": 2394,
+   "lineas": 47,
+   "objetivo": "contador_seg",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_contador_seg/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.6
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_contador_seg.cuenta failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_contador_seg.py\", line 30, in cuenta\n                                                            assert await compara(dut, 520) == 0\n                                                          File \"test_contador_seg.py\", line 22, in compara\n                                                            errores += int(dut.alto.value) != modelo.alto(n, w)\n                                                          File \"_logic_array.py\", line 924, in __int__\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_contador_seg.aleatoria (2/2)\nWARNING  cocotb.regression                  test_contador_seg.aleatoria failed\n                                                          File \"test_contador_seg.py\", line 38, in aleatoria\n                                                            assert await compara(dut, rng.randint(1, 600), reloj=(k == 0)) == 0\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_contador_seg.cuenta       FAIL          20.00           0.00      46517.26  **\n                                                        ** test_contador_seg.aleatoria    FAIL          30.00           0.00     134899.99  **\n                                                        **************************************************************************************",
+   "segundos_banco": 1.0,
+   "tipo_fallo": "no sintetizable",
+   "segundos_juez": 1.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

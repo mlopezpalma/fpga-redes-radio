@@ -1,0 +1,100 @@
+{
+ "id": "30-e9-i2s-ranura",
+ "capitulo": 30,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 14.1,
+   "tokens": 815,
+   "tokens_prompt": 707,
+   "lineas": 86,
+   "objetivo": "i2s_s",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:77: error: can not select part of scalar: val_rx\ngenerado.v:77: error: Unable to elaborate r-value: val_rx[(('sd2)*(S))-('sd1):W]\ngenerado.v:80: error: can not select part of scalar: val_rx\ngenerado.v:80: error: Unable to elaborate r-value: val_rx[(W)-('sd1):'sd0]\ngenerado.v:83: error: can not select part of scalar: val_rx\ngenerado.v:83: error: can not select part of scalar: val_rx\ngenerado.v:83: error: Concatenation/replication may not have zero width in this context.\ngenerado.v:83: error: Unable to elaborate r-value: {val_rx[(('sd2)*(S))-('sd1):W], val_rx[((('sd2)*(S))-(W))-('sd1):'sd0]}\ngenerado.v:61: error: val_rx Unable to assign to unresolved wires.\n9 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 15.5,
+   "tokens": 879,
+   "tokens_prompt": 1794,
+   "lineas": 86,
+   "objetivo": "i2s_s",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:61: error: val_rx Unable to assign to unresolved wires.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 16.6,
+   "tokens": 924,
+   "tokens_prompt": 2744,
+   "lineas": 83,
+   "objetivo": "i2s_s",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_i2s_s/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "lrck"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_i2s_s"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_i2s_s.tx_dirigida failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_i2s_s.py\", line 73, in tx_dirigida\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_i2s_s.rx_aleatoria (2/4)\nWARNING  cocotb.regression                  test_i2s_s.rx_aleatoria failed\n                                                          File \"test_i2s_s.py\", line 86, in rx_aleatoria\nINFO     cocotb.regression                  running test_i2s_s.lazo_aleatorio (3/4)\nWARNING  cocotb.regression                  test_i2s_s.lazo_aleatorio failed\n                                                          File \"test_i2s_s.py\", line 98, in lazo_aleatorio\nINFO     cocotb.regression                  running test_i2s_s.arranque (4/4)\nWARNING  cocotb.regression                  test_i2s_s.arranque failed\n                                                          File \"test_i2s_s.py\", line 109, in arranque\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_i2s_s.tx_dirigida         FAIL          30.00           0.00      52193.97  **\n                                                        ** test_i2s_s.rx_aleatoria        FAIL          40.00           0.00     103038.08  **\n                                                        ** test_i2s_s.lazo_aleatorio      FAIL          40.00           0.00     147799.46  **\n                                                        ** test_i2s_s.arranque            FAIL          40.00           0.00      91664.28  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "reset",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 17.5,
+   "tokens": 938,
+   "tokens_prompt": 4111,
+   "lineas": 85,
+   "objetivo": "i2s_s",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:60: syntax error\ngenerado.v:60: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

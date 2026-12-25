@@ -1,0 +1,79 @@
+El problema surge porque la variable `dist_mm` es declarada como una salida (`output`) pero también se intenta asignarle valor dentro del bloque de siempre (`always`). En Verilog, las variables de salida no pueden ser asignadas directamente dentro de los bloques de siempre.
+
+Aquí te dejo el código corregido:
+
+```verilog
+module ultrasonidos #(parameter T_DISP = 270, PERIODO = 1620000, TMAX = 675000, M = 6659, S = 20) (
+    input clk,
+    input rst,
+    input disparo,
+    output reg echo,
+    output reg val_sal,
+    output [15:0] dist_mm
+);
+
+reg [31:0] cuenta;
+reg [1:0] estado;
+
+always @(posedge clk)
+begin
+    if (rst == 1)
+        begin
+            echo <= 0;
+            val_sal <= 0;
+            cuenta <= 0;
+            estado <= 2'b00;
+        end
+    else
+        case (estado)
+            2'b00:
+                begin
+                    if (disparo == 1)
+                        begin
+                            cuenta <= 0;
+                            echo <= 1;
+                            estado <= 2'b01;
+                        end
+                end
+            2'b01:
+                begin
+                    if (cuenta >= T_DISP && cuenta < PERIODO)
+                        begin
+                            echo <= 1;
+                            cuenta <= cuenta + 1;
+                        end
+                    else if (cuenta == PERIODO || cuenta > PERIODO)
+                        begin
+                            echo <= 0;
+                            estado <= 2'b10;
+                        end
+                end
+            2'b10:
+                begin
+                    if (echo == 1 && cuenta < TMAX)
+                        begin
+                            dist_mm[15:0] <= ((cuenta * M) >> S);
+                            val_sal <= 1;
+                        end
+                    else if (cuenta >= TMAX || echo != 1)
+                        begin
+                            echo <= 0;
+                            estado <= 2'b00;
+                        end
+                end
+        endcase
+end
+
+always @(posedge clk)
+begin
+    if (rst == 1)
+        cuenta <= 0;
+    else
+        if (echo == 1 && estado == 2'b10)
+            cuenta <= cuenta + 1;
+end
+
+endmodule
+```
+
+La única modificación que he hecho es cambiar la línea `dist_mm <= ((cuenta * M) >> S);` por `dist_mm[15:0] <= ((cuenta * M) >> S);`. Esto permite asignar valor a los bits individuales de la variable `dist_mm`, lo cual es necesario porque la variable es una salida y no se puede asignar directamente.

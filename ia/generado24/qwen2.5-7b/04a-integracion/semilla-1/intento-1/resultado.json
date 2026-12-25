@@ -1,0 +1,14 @@
+{
+ "intento": 1,
+ "segundos_generacion": 9.2,
+ "tokens": 521,
+ "tokens_prompt": 1135,
+ "espera_cerrojo": 0.0,
+ "lineas": 61,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": ", x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                 ^\nganancia.c:46:24: error: ‘GANANCIA_Q_B_VALOR_POS_MSK’ undeclared (first use in this function); did you mean ‘GANANCIA_Q_B_VALOR_POS’?\n   46 |     b = GANANCIA_Q_PON(GANANCIA_Q_B_VALOR_POS, 0x7FFF >> 16);\n      |                        ^~~~~~~~~~~~~~~~~~~~~~\nganancia_q.h:41:60: note: in definition of macro ‘GANANCIA_Q_PON’\n   41 | #define GANANCIA_Q_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                            ^\nganancia.c:47:5: error: unknown type name ‘GANANCIA_Q_’; did you mean ‘GANANCIA_Q_H’?\n   47 |     GANANCIA_Q_ Pon_b(mem, b);\n      |     ^~~~~~~~~~~\n      |     GANANCIA_Q_H\nganancia.c:47:5: error: parameter names (without types) in function declaration [-Werror]\nIn file included from ganancia.c:8:\nganancia.c:50:28: error: ‘GANANCIA_Q_CTRL_IRQ_EN_POS_POS’ undeclared (first use in this function); did you mean ‘GANANCIA_Q_CTRL_IRQ_EN_POS’?\n   50 |     ctrl |= GANANCIA_Q_PON(GANANCIA_Q_CTRL_IRQ_EN_POS, 1);\n      |                            ^~~~~~~~~~~~~~~~~~~~~~~~~~\nganancia_q.h:41:49: note: in definition of macro ‘GANANCIA_Q_PON’\n   41 | #define GANANCIA_Q_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                 ^\nganancia.c:50:28: error: ‘GANANCIA_Q_CTRL_IRQ_EN_POS_MSK’ undeclared (first use in this function); did you mean ‘GANANCIA_Q_CTRL_IRQ_EN_POS’?\n   50 |     ctrl |= GANANCIA_Q_PON(GANANCIA_Q_CTRL_IRQ_EN_POS, 1);\n      |                            ^~~~~~~~~~~~~~~~~~~~~~~~~~\nganancia_q.h:41:60: note: in definition of macro ‘GANANCIA_Q_PON’\n   41 | #define GANANCIA_Q_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                            ^\nganancia.c:51:5: error: unknown type name ‘GANANCIA_Q_’; did you mean ‘GANANCIA_Q_H’?\n   51 |     GANANCIA_Q_ Pon_ctrl(mem, ctrl);\n      |     ^~~~~~~~~~~\n      |     GANANCIA_Q_H\nganancia.c:51:5: error: parameter names (without types) in function declaration [-Werror]\nganancia.c:45:14: error: variable ‘b’ set but not used [-Werror=unused-but-set-variable]\n   45 |     uint32_t b = GANANCIA_Q_REG(mem, GANANCIA_Q_B_OFS);\n      |              ^\nganancia.c:40:14: error: variable ‘ctrl’ set but not used [-Werror=unused-but-set-variable]\n   40 |     uint32_t ctrl = GANANCIA_Q_REG(mem, GANANCIA_Q_CTRL_OFS);\n      |              ^~~~\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.1
+}

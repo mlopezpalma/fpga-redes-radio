@@ -1,0 +1,50 @@
+```yaml
+nombre: red_mlp
+titulo: Red MLP para MNIST (784-32-10)
+version: "1.0"
+nucleo:
+  modulo: mlp_ts
+  ficheros: [rtl/mlp_ts.v]
+  datos: []
+  reloj: clk
+  reset: rst
+parametros:
+  N0: {valor: 784, descripcion: Entradas (pixeles)}
+  N1: {valor: 32, descripcion: Neuronas ocultas}
+  N2: {valor: 10, descripcion: Salidas (clases)}
+  P: {valor: 8, descripcion: MAC en paralelo}
+  WA: {valor: 32, descripcion: Ancho de los datos}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: ent_val, descripcion: Inicio de inferencia}
+      - {nombre: FIN, bits: "1", acceso: ro, puerto: listo, descripcion: Listo para la siguiente imagen}
+  - nombre: RO
+    acceso: ro
+    campos:
+      - {nombre: PUNTO, bits: "30-0", reset: 0, acceso: rw, puerto: ent_dato[63:0], descripcion: Valor de entrada}
+      - {nombre: CLASE, bits: "3-0", reset: 0, acceso: ro, puerto: clase, descripcion: Clase predicha}
+flujos:
+  entrada:
+    - nombre: img
+      datos: ent_dato[63:0]
+      valido: ent_val
+      listo: listo
+interrupciones:
+  - {nombre: irq, fuente: [CTRL.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: s_axis_img, puerto: img, descripcion: Flujo de entrada de imágenes}
+prueba:
+  parametros: {N0: 784, N1: 32, N2: 10, P: 8, WA: 32}
+  bucle: {}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {img: "[784] + [0]*45"}
+      salidas: {s_axis_img: "inferencia(img)"}
+  conduit:
+    - {nombre: s_axis_img, programa: {}, arranque: CTRL.EN, ciclos: 200, salidas: {"img": [784]}}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {img: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

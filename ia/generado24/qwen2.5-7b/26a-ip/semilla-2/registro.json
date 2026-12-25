@@ -1,0 +1,120 @@
+{
+ "id": "26a-ip",
+ "capitulo": 26,
+ "tipo": "ip",
+ "juez": "ip-envoltorio",
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "herramientas/ip.py (cabecera: el formato de ip.yaml)"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 9.4,
+   "tokens": 417,
+   "tokens_prompt": 3693,
+   "espera_cerrojo": 0.0,
+   "lineas": 47,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "banco": {
+    "axi": {
+     "pasan": 0,
+     "fallan": 0,
+     "casos": {},
+     "estado": null
+    }
+   },
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sintaxis",
+   "errores": "[axi] fir_axi.v:44: error: Array cannot be indexed by a range.\nfir_axi.v:26: error: s_axis_x_tready is not a valid l-value in fir_axi.\nfir_axi.v:9:      : s_axis_x_tready is declared here as wire.\nfir_axi.v:28: error: s_axis_x_tready is not a valid l-value in fir_axi.\nfir_axi.v:9:      : s_axis_x_tready is declared here as wire.\nfir_axi.v:36: error: Cannot assign to array y_reg. Did you forget a word index?\n4 error(s) during elaboration.\nTraceback (most recent call last):\n  File \"<string>\", line 7, in <module>\n  File \"runner.py\", line 471, in build\n    self._execute(cmds, cwd=self.cwd)\n  File \"runner.py\", line 723, in _execute\n    self._execute_cmds(cmds, cwd)\n  File \"runner.py\", line 744, in _execute_cmds\n    raise RuntimeError(\nRuntimeError: Command failed with return code: 4\n",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 10.3,
+   "tokens": 542,
+   "tokens_prompt": 4400,
+   "espera_cerrojo": 0.0,
+   "lineas": 62,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "banco": {
+    "axi": {
+     "pasan": 0,
+     "fallan": 0,
+     "casos": {},
+     "estado": null
+    }
+   },
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sintaxis",
+   "errores": "[axi] fir_axi.v:28: error: Cannot assign to array x_fifo. Did you forget a word index?\n1 error(s) during elaboration.\nTraceback (most recent call last):\n  File \"<string>\", line 7, in <module>\n  File \"runner.py\", line 471, in build\n    self._execute(cmds, cwd=self.cwd)\n  File \"runner.py\", line 723, in _execute\n    self._execute_cmds(cmds, cwd)\n  File \"runner.py\", line 744, in _execute_cmds\n    raise RuntimeError(\nRuntimeError: Command failed with return code: 1\n",
+   "segundos_juez": 0.5
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 11.4,
+   "tokens": 599,
+   "tokens_prompt": 5122,
+   "espera_cerrojo": 0.0,
+   "lineas": 64,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "banco": {
+    "axi": {
+     "pasan": 0,
+     "fallan": 6,
+     "casos": {
+      "registros_reset": "falla",
+      "registros_escritura": "falla",
+      "flujo_impulso": "falla",
+      "flujo_peor_caso": "falla",
+      "flujo_tonos": "falla",
+      "flujo_aleatoria": "falla"
+     },
+     "estado": null
+    }
+   },
+   "mapa": [],
+   "interfaces": [],
+   "prueba_incompleta": [],
+   "compila": true,
+   "pasa": false,
+   "tipo_fallo": "mapa de registros mal",
+   "errores": "__getattr_\n[axi] flujo_impulso: fir_axi contains no child object named aclk Traceback (most recent call last):\n  File \"/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ip/qwen2.5-7b/26a-ip/s2-k3/herramientas/ip_banco.py\", line 639, in prueba\n    bus, motor = await arranca(dut)\n  File \"/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ip/qwen2.5-7b/26a-ip/s2-k3/herramientas/ip_banco.py\", line 470, in arranca\n    clk = getattr(dut, NOM[\"clk\"])\n  File \"/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py\", line 461, in __getattr__\n    rai\n[axi] flujo_peor_caso: fir_axi contains no child object named aclk Traceback (most recent call last):\n  File \"/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ip/qwen2.5-7b/26a-ip/s2-k3/herramientas/ip_banco.py\", line 639, in prueba\n    bus, motor = await arranca(dut)\n  File \"/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ip/qwen2.5-7b/26a-ip/s2-k3/herramientas/ip_banco.py\", line 470, in arranca\n    clk = getattr(dut, NOM[\"clk\"])\n  File \"/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py\", line 461, in __getattr__\n    rai\n[axi] flujo_tonos: fir_axi contains no child object named aclk Traceback (most recent call last):\n  File \"/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ip/qwen2.5-7b/26a-ip/s2-k3/herramientas/ip_banco.py\", line 639, in prueba\n    bus, motor = await arranca(dut)\n  File \"/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ip/qwen2.5-7b/26a-ip/s2-k3/herramientas/ip_banco.py\", line 470, in arranca\n    clk = getattr(dut, NOM[\"clk\"])\n  File \"/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py\", line 461, in __getattr__\n    rai\n[axi] flujo_aleatoria: fir_axi contains no child object named aclk Traceback (most recent call last):\n  File \"/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ip/qwen2.5-7b/26a-ip/s2-k3/herramientas/ip_banco.py\", line 639, in prueba\n    bus, motor = await arranca(dut)\n  File \"/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ip/qwen2.5-7b/26a-ip/s2-k3/herramientas/ip_banco.py\", line 470, in arranca\n    clk = getattr(dut, NOM[\"clk\"])\n  File \"/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py\", line 461, in __getattr__\n    rai",
+   "segundos_juez": 0.8
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 14.1,
+   "tokens": 686,
+   "tokens_prompt": 6707,
+   "espera_cerrojo": 0.0,
+   "lineas": 62,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "banco": {
+    "axi": {
+     "pasan": 0,
+     "fallan": 0,
+     "casos": {},
+     "estado": null
+    }
+   },
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sintaxis",
+   "errores": "[axi] fir_axi.v:28: error: cannot perform a part select on array x_fifo.\n1 error(s) during elaboration.\nTraceback (most recent call last):\n  File \"<string>\", line 7, in <module>\n  File \"runner.py\", line 471, in build\n    self._execute(cmds, cwd=self.cwd)\n  File \"runner.py\", line 723, in _execute\n    self._execute_cmds(cmds, cwd)\n  File \"runner.py\", line 744, in _execute_cmds\n    raise RuntimeError(\nRuntimeError: Command failed with return code: 1\n",
+   "segundos_juez": 0.5
+  }
+ ],
+ "fin": true
+}

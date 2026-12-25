@@ -1,0 +1,63 @@
+El error se debe a que el nombre del archivo no cumple con la convención de nombres en minúsculas, números y guiones bajos. Aquí te dejo el archivo `ip.yaml` corregido:
+
+```yaml
+nombre: 15a_histograma
+titulo: Histograma en FPGA de 2^B casillas (B=10, W=18)
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: histograma
+  ficheros: [rtl/histograma.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  B:     {valor: 10, descripcion: casillas}
+  W:     {valor: 18, descripcion: anchos de palabra}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 1, puerto: en, descripcion: habilita}
+      - {nombre: LISTO, bits: "1", acceso: ro, puerto: listo, descripcion: tready}
+      - {nombre: BORRADO, bits: "2", acceso: w1c, puerto: borrado, descripcion: set a 1 para borrar una casilla}
+      - {nombre: PTR, bits: "3", acceso: ro, puerto: ptr, descripcion: puntero de la casilla actual}
+      - {nombre: VW, bits: "4", acceso: w1c, puerto: vw, descripcion: valor escrito en la casilla}
+      - {nombre: AW, bits: "5", acceso: w1c, puerto: aw, descripcion: dirección escrita en la casilla}
+      - {nombre: NW, bits: "6", acceso: ro, puerto: nw, descripcion: nuevo valor de la casilla}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: valor de la casilla actual}
+flujos:
+  entrada:
+    - nombre: x
+      datos: dato[9:0]
+      valido: val
+      listo: "~llena"
+      ultimo: tlast
+      signo: true
+  salida:
+    - nombre: y
+      datos: cuenta[17:0]
+      valido: ~listo
+      pide: lee
+      latencia: 2
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [CTRL.LISTO], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}
+prueba:
+  parametros: {}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.cuentas(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

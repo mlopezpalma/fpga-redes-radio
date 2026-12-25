@@ -1,0 +1,62 @@
+```yaml
+nombre: ddc
+titulo: Núcleo DDC
+version: "1.0"
+nucleo:
+  modulo: ddc_comp
+  ficheros: [hdl/44a-ddc/rtl/ddc_comp.v]
+  datos: [rtl/tabla_cuarto.hex, rtl/ddc_comp.hex]
+  reloj: clk
+  reset: rst
+parametros:
+  WX: {valor: 12, descripcion: bits del ADC y de I/Q en la cadena}
+  WM: {valor: 18, descripcion: bits del ADC y de I/Q en la cadena}
+  R: {valor: 16, descripcion: CIC}
+  NC: {valor: 4, descripcion: etapas del CIC}
+  NF: {valor: 21, descripcion: tomas del compensador}
+  WA: {valor: 36, descripcion: bits de las sumas del FIR (wa_minimo de 26a)}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 1, puerto: en, descripcion: habilita el DDC}
+      - {nombre: IRQ_EN, bits: "2", acceso: rw, reset: 0, puerto: irq_en, descripcion: habilita la interrupción}
+  - nombre: ESTADO
+    campos:
+      - {nombre: FIN, bits: "16", acceso: ro, puerto: fin, descripcion: indica el fin de la operación}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: y
+      datos: [y_i, y_q]
+      valido: y_val
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: fcw, puerto: fcw, descripcion: palabra de sintonía (sin signo), reposo: 0x40000000}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: tono
+      programa: {CTRL.EN: 1, fcw: "fcw_de(0.26 * F_CLK / 4, F_CLK)"}
+      entradas: {x: "[2047]*3 + [-2048]*3 + [2047]*3"}
+      salidas: {y: "modelo.ddc(x, fcw_de(0.26 * F_CLK / 4, F_CLK))"}
+    - nombre: limite
+      programa: {CTRL.EN: 1, fcw: "fcw_de(0.26 * F_CLK / 4, F_CLK)"}
+      entradas: {x: "[2047]*3 + [-2048]*3 + [2047]*3"}
+      salidas: {y: "modelo.ddc(x, fcw_de(0.26 * F_CLK / 4, F_CLK))"}
+    - nombre: random
+      programa: {CTRL.EN: 1, fcw: "fcw_de(0.26 * F_CLK / 4, F_CLK)"}
+      entradas: {x: "[random.randint(-2048, 2047) for _ in range(3072)]"}
+      salidas: {y: "modelo.ddc(x, fcw_de(0.26 * F_CLK / 4, F_CLK))"}
+```

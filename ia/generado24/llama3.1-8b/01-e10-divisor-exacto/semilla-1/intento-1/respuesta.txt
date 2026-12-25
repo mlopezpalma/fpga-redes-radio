@@ -1,0 +1,70 @@
+A continuación, te presento el código en Verilog-2005 para la división y el contador con la salida registrada:
+
+```verilog
+// Modulo divisor.mv
+module divisor(
+    input clk,
+    input rst,
+    output reg led
+);
+
+parameter M = 13500000;
+parameter B = $clog2(M);
+
+reg [B-1:0] cuenta;
+
+always @(posedge clk)
+begin
+    if (rst)
+        cuenta <= 0;
+    else
+    begin
+        cuenta <= cuenta + 1;
+        if (cuenta == M - 1)
+            led <= ~led; // Invierte el estado de led cuando cuenta llega a M-1
+        else
+            led <= 0;
+    end
+end
+
+endmodule
+```
+
+Este código define un módulo llamado `divisor` que toma como entradas el reloj `clk`, el reset `rst` y produce la salida registrada `led`. El parámetro `M` es configurado a 13500000, pero puedes cambiarlo según sea necesario. El contador `cuenta` se incrementa en cada ciclo de reloj, y cuando llega a M-1, se invierte el estado de `led`.
+
+Para probar este módulo con la herramienta Cocotb, necesitarás crear un archivo de prueba (testbench) que instancie el módulo y lo conecte a las entradas y salidas. Aquí te presento un ejemplo básico:
+
+```verilog
+// Testbench divisor_tb.v
+module divisor_tb();
+    reg clk;
+    reg rst;
+
+    wire led;
+
+    // Instancia del modulo divisor
+    divisor divisor_inst(
+        .clk(clk),
+        .rst(rst),
+        .led(led)
+    );
+
+    initial begin
+        // Configura el reloj a 27 MHz
+        clk = 0;
+        forever #(10) clk = ~clk; // Periodo de 10 ns
+
+        // Inicializa el reset a alto durante 3 ciclos de reloj
+        rst = 1;
+        #30 rst = 0;
+
+        // Espera un ciclo de reloj para que el contador esté listo
+        @(posedge clk);
+    end
+
+endmodule
+```
+
+Este testbench configura el reloj a 27 MHz y inicializa el reset a alto durante 3 ciclos de reloj. Luego, espera un ciclo de reloj para que el contador esté listo.
+
+Recuerda que debes adaptar este código según sea necesario para tu proyecto específico.

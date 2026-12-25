@@ -1,0 +1,14 @@
+{
+ "intento": 4,
+ "segundos_generacion": 7.9,
+ "tokens": 427,
+ "tokens_prompt": 3419,
+ "espera_cerrojo": 0.0,
+ "lineas": 40,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "sin la cabecera",
+ "errores": "udp_tx_driver.c: In function ‘udp_tx_envia’:\nudp_tx_driver.c:5:9: error: implicit declaration of function ‘udp_tx_comprueba’ [-Werror=implicit-function-declaration]\n    5 |     if (udp_tx_comprueba(base) == -1)\n      |         ^~~~~~~~~~~~~~~~\nudp_tx_driver.c:9:12: error: implicit declaration of function ‘udp_tx_estado_ocupado’ [-Werror=implicit-function-declaration]\n    9 |     while (udp_tx_estado_ocupado(base));\n      |            ^~~~~~~~~~~~~~~~~~~~~\nudp_tx_driver.c:12:25: error: implicit declaration of function ‘udp_tx_longitud_valor’ [-Werror=implicit-function-declaration]\n   12 |     uint32_t longitud = udp_tx_longitud_valor(base);\n      |                         ^~~~~~~~~~~~~~~~~~~~~\nudp_tx_driver.c:19:32: error: ‘UDP_TX_CARGA_DATO_MSK’ undeclared (first use in this function)\n   19 |         uint32_t valor_carga = UDP_TX_CARGA_DATO_MSK * (*carga++) << UDP_TX_CARGA_DATO_POS;\n      |                                ^~~~~~~~~~~~~~~~~~~~~\nudp_tx_driver.c:19:32: note: each undeclared identifier is reported only once for each function it appears in\nudp_tx_driver.c:19:70: error: ‘UDP_TX_CARGA_DATO_POS’ undeclared (first use in this function)\n   19 |         uint32_t valor_carga = UDP_TX_CARGA_DATO_MSK * (*carga++) << UDP_TX_CARGA_DATO_POS;\n      |                                                                      ^~~~~~~~~~~~~~~~~~~~~\nudp_tx_driver.c:20:9: error: implicit declaration of function ‘udp_tx_pon_carga_dato’ [-Werror=implicit-function-declaration]\n   20 |         udp_tx_pon_carga_dato(base, valor_carga);\n      |         ^~~~~~~~~~~~~~~~~~~~~\nudp_tx_driver.c:22:9: error: implicit declaration of function ‘udp_tx_dispara_carga_escribe’ [-Werror=implicit-function-declaration]\n   22 |         udp_tx_dispara_carga_escribe(base);\n      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\nudp_tx_driver.c:36:5: error: implicit declaration of function ‘udp_tx_dispara_ctrl_envia’ [-Werror=implicit-function-declaration]\n   36 |     udp_tx_dispara_ctrl_envia(base);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

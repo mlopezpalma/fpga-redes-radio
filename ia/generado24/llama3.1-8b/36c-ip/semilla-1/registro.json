@@ -1,0 +1,79 @@
+{
+ "id": "36c-ip",
+ "capitulo": 36,
+ "tipo": "ip",
+ "juez": "ip-yaml",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "yaml",
+ "adjuntos": [
+  "herramientas/ip.py (cabecera: el formato de ip.yaml)",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 12.4,
+   "tokens": 563,
+   "tokens_prompt": 4161,
+   "espera_cerrojo": 0.0,
+   "lineas": 54,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml ilegible",
+   "errores": "  File \"parser.py\", line 549, in parse_flow_mapping_key\n    raise ParserError(\"while parsing a flow mapping\", self.marks[-1],\nyaml.parser.ParserError: while parsing a flow mapping\n  in \"<unicode string>\", line 42, column 5:\n      - {nombre: gen, puerto: gen[9:0],  ... \n        ^\nexpected ',' or '}', but got '['\n  in \"<unicode string>\", line 42, column 30:\n      - {nombre: gen, puerto: gen[9:0], descripcion: Generador PRBS7}\n                                 ^",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 10.8,
+   "tokens": 575,
+   "tokens_prompt": 4887,
+   "espera_cerrojo": 0.0,
+   "lineas": 55,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "36c-prbs: ERROR yosys no lee el núcleo: ERROR: File `prbs.v' not found or is a directory",
+   "segundos_juez": 0.3
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 11.2,
+   "tokens": 589,
+   "tokens_prompt": 5532,
+   "espera_cerrojo": 0.0,
+   "lineas": 53,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml ilegible",
+   "errores": "  File \"parser.py\", line 549, in parse_flow_mapping_key\n    raise ParserError(\"while parsing a flow mapping\", self.marks[-1],\nyaml.parser.ParserError: while parsing a flow mapping\n  in \"<unicode string>\", line 42, column 5:\n      - {nombre: gen, puerto: gen[9:0],  ... \n        ^\nexpected ',' or '}', but got '['\n  in \"<unicode string>\", line 42, column 30:\n      - {nombre: gen, puerto: gen[9:0], descripcion: Generador PRBS7}\n                                 ^",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 10.5,
+   "tokens": 539,
+   "tokens_prompt": 6284,
+   "espera_cerrojo": 0.0,
+   "lineas": 53,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "36c-prbs: ERROR yosys no lee el núcleo: ERROR: File `prbs.v' not found or is a directory",
+   "segundos_juez": 0.3
+  }
+ ],
+ "fin": true
+}

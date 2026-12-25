@@ -1,0 +1,79 @@
+{
+ "id": "50a-adsb-ip",
+ "capitulo": 50,
+ "tipo": "ip",
+ "juez": "ip-yaml",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "yaml",
+ "adjuntos": [
+  "herramientas/ip.py (cabecera: el formato de ip.yaml)",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 13.9,
+   "tokens": 537,
+   "tokens_prompt": 6634,
+   "espera_cerrojo": 0.0,
+   "lineas": 54,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "50a-adsb: ERROR yosys no lee el núcleo: Warning: Replacing memory \\v with list of registers. See adsb.v:49\nERROR: Module `adsb_ts' not found!",
+   "segundos_juez": 0.3
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 14.4,
+   "tokens": 735,
+   "tokens_prompt": 7257,
+   "espera_cerrojo": 0.0,
+   "lineas": 55,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "50a-adsb: ERROR flujo x: el núcleo no tiene el puerto x",
+   "segundos_juez": 0.3
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 12.9,
+   "tokens": 647,
+   "tokens_prompt": 8052,
+   "espera_cerrojo": 0.0,
+   "lineas": 55,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "50a-adsb: ERROR flujo x: el núcleo no tiene el puerto llena",
+   "segundos_juez": 0.3
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 12.7,
+   "tokens": 628,
+   "tokens_prompt": 8760,
+   "espera_cerrojo": 0.0,
+   "lineas": 55,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "50a-adsb: ERROR flujo x: el núcleo no tiene el puerto full",
+   "segundos_juez": 0.3
+  }
+ ],
+ "fin": true
+}

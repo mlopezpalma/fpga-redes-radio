@@ -1,0 +1,38 @@
+nombre: udp_tx
+titulo: Emissor UDP sin alterar RTL
+version: "1.0"
+nucleo:
+  modulo: udp_tx
+  ficheros: [rtl/udp_tx.v, ../34c-crc/rtl/crc.v]
+  reloj: clk
+  reset: rst
+parametros:
+  LONGITUD: {valor: 64, descripcion: "Longitud de la trama"}
+  AW: {valor: 6, descripcion: "Ancho del bus DIR"}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: ENVIA, bits: "0", acceso: rw, reset: 0, puerto: envia, descripcion: "Empieza una trama"}
+  - nombre: ESTADO
+    campos:
+      - {nombre: OCUPADO, bits: "15", acceso: ro, puerto: ocupado, descripcion: "Indica si está ocupado"}
+flujos:
+  entrada:
+    - nombre: dato
+      datos: dato[7:0]
+      valido: dato_val
+      listo: "~llena"
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.OCUPADO], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: txd, puerto: txd[7:0], descripcion: "Salida GMII", reposo: 0x00}
+  - {nombre: tx_en, puerto: tx_en, descripcion: "Enlace de control para txd"}
+prueba:
+  parametros: {F_CLK: 125000000}
+  bucle: {txd: txd}
+  flujo:
+    - nombre: envia
+      programa: {CTRL.EN: 1}
+      entradas: {dato: "random(8)"}
+      salidas: {txd: "modelo.udp_tx(dato)"}

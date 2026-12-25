@@ -1,0 +1,40 @@
+    -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/simulator.cpython-310-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.10.19 interpreter at /home/manuel/.venvs/fpga/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798131756
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_alineador_confirma.aleatoria (1/2)
+                                                            3000 caracteres, comas al 3 %, con un deslizamiento de 1 bit en medio (semilla 319).
+    30.00ns WARNING  cocotb.regression                  test_alineador_confirma.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/36-e9-alineador-confirma/semilla-1/intento-4/hdl/36-e9-alineador-confirma/tb/test_alineador_confirma.py", line 52, in aleatoria
+                                                            sal = await corre(dut, pal, True)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/36-e9-alineador-confirma/semilla-1/intento-4/hdl/36-e9-alineador-confirma/tb/test_alineador_confirma.py", line 34, in corre
+                                                            sal.append((dut.sal.value.to_unsigned(), int(dut.coma.value), int(dut.bloqueado.value),
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic.py", line 255, in __int__
+                                                            raise ValueError(f"Cannot convert {self!r} to int")
+                                                        ValueError: Cannot convert Logic('X') to int
+    30.00ns INFO     cocotb.regression                  running test_alineador_confirma.coma_falsa_aislada (2/2)
+                                                            Una sola coma en otro desfase (un error de canal) no mueve el desfase.
+    70.00ns WARNING  cocotb.regression                  test_alineador_confirma.coma_falsa_aislada failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/36-e9-alineador-confirma/semilla-1/intento-4/hdl/36-e9-alineador-confirma/tb/test_alineador_confirma.py", line 65, in coma_falsa_aislada
+                                                            sal = await corre(dut, pal, True)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/36-e9-alineador-confirma/semilla-1/intento-4/hdl/36-e9-alineador-confirma/tb/test_alineador_confirma.py", line 34, in corre
+                                                            sal.append((dut.sal.value.to_unsigned(), int(dut.coma.value), int(dut.bloqueado.value),
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic.py", line 255, in __int__
+                                                            raise ValueError(f"Cannot convert {self!r} to int")
+                                                        ValueError: Cannot convert Logic('X') to int
+    70.00ns INFO     cocotb.regression                  ****************************************************************************************************
+                                                        ** TEST                                        STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ****************************************************************************************************
+                                                        ** test_alineador_confirma.aleatoria            FAIL          30.00           0.01       2522.68  **
+                                                        ** test_alineador_confirma.coma_falsa_aislada   FAIL          40.00           0.00      26266.32  **
+                                                        ****************************************************************************************************
+                                                        ** TESTS=2 PASS=0 FAIL=2 SKIP=0                               70.00           0.01       4928.35  **
+                                                        ****************************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/qwen2.5-7b/36-e9-alineador-confirma/s1-k4/36-e9-alineador-confirma/icarus-test_alineador_confirma/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_alineador_confirma/icarus": {"pasan": 0, "fallan": 2, "segundos": 0.2}}}

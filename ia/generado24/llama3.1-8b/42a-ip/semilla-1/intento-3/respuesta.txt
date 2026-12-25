@@ -1,0 +1,57 @@
+Lo siento por el error. El problema es que la clave "LATENCIA" está definida dentro del bloque "parametros", pero no tiene la estructura correcta. Aquí te dejo el fichero ip.yaml corregido:
+```yaml
+nombre: mezclador_iq
+titulo: Mezclador IQ
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: mezclador_iq
+  ficheros: [hdl/42a-mezclador-iq/mezclador_iq.v]
+  datos: [rtl/tabla_cuarto.hex]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  W: {valor: 12, descripcion: bits de la muestra}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el mezclador}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: cuenta de ciclos}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: y
+      datos: i
+      valido: i_val
+      listo: "~llena"
+      pide: lee
+      latencia: LATENCIA
+      fifo: 16
+      credito: x
+conduits:
+  - {nombre: x, puerto: x, descripcion: entrada en conduite}
+  - {nombre: i, puerto: i, descripcion: salida de conduite}
+  - {nombre: q, puerto: q, descripcion: salida de conduite}
+interrupciones: []
+prueba:
+  parametros:
+    LATENCIA: {valor: 6, descripcion: ciclos de x[k] a (i[k], q[k])}
+  bucle: {}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {i: "modelo.mezcla(x, fcw)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

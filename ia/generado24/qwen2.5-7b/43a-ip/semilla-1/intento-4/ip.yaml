@@ -1,0 +1,48 @@
+nombre: nco
+titulo: NCO de 32 tomas
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: nco_ts
+  ficheros: [rtl/nco_ts.v]
+  datos: [rtl/tabla_cuarto.hex]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  N:     {valor: 32, descripcion: tomas}
+  P:     {valor: 12, expone: true}
+  A:     {valor: 16, expone: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Control del núcleo}
+  - {nombre: FCW, acceso: rw, puerto: fcw, descripcion: Frecuencia de la onda}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: y
+      datos: seno[15:0], coseno[15:0]
+      valido: seno_val, coseno_val
+      listo: "~lllena", "~llllen"
+      pide: lee
+      latencia: 4
+      fifo: 16
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: fcw_o, puerto: fcw, reposo: 0x3F000001}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: onda
+      programa: {CTRL.EN: 1, seno_val: 1, coseno_val: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.nco(x, 600, N=32, P=12, A=16)"}

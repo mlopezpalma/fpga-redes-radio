@@ -1,0 +1,14 @@
+{
+ "intento": 1,
+ "segundos_generacion": 9.4,
+ "tokens": 538,
+ "tokens_prompt": 1133,
+ "espera_cerrojo": 0.0,
+ "lineas": 61,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "C que no compila",
+ "errores": "bnn.c: In function ‘bnn_espera’:\nbnn.c:22:9: error: implicit declaration of function ‘usleep’; did you mean ‘sleep’? [-Werror=implicit-function-declaration]\n   22 |         usleep(1000);\n      |         ^~~~~~\n      |         sleep\nbnn.c: In function ‘main’:\nbnn.c:35:34: error: implicit declaration of function ‘mmap’ [-Werror=implicit-function-declaration]\n   35 |     uintptr_t base = (uintptr_t) mmap(NULL, 4096, PROT_READ | PROT_WRITE, MAP_SHARED, 3, 0);\n      |                                  ^~~~\nbnn.c:35:51: error: ‘PROT_READ’ undeclared (first use in this function)\n   35 |     uintptr_t base = (uintptr_t) mmap(NULL, 4096, PROT_READ | PROT_WRITE, MAP_SHARED, 3, 0);\n      |                                                   ^~~~~~~~~\nbnn.c:35:51: note: each undeclared identifier is reported only once for each function it appears in\nbnn.c:35:63: error: ‘PROT_WRITE’ undeclared (first use in this function)\n   35 |     uintptr_t base = (uintptr_t) mmap(NULL, 4096, PROT_READ | PROT_WRITE, MAP_SHARED, 3, 0);\n      |                                                               ^~~~~~~~~~\nbnn.c:35:75: error: ‘MAP_SHARED’ undeclared (first use in this function)\n   35 |     uintptr_t base = (uintptr_t) mmap(NULL, 4096, PROT_READ | PROT_WRITE, MAP_SHARED, 3, 0);\n      |                                                                           ^~~~~~~~~~\nbnn.c:58:5: error: implicit declaration of function ‘munmap’ [-Werror=implicit-function-declaration]\n   58 |     munmap((void *)base, 4096);\n      |     ^~~~~~\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

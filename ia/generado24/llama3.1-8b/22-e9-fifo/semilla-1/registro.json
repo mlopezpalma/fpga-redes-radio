@@ -1,0 +1,83 @@
+{
+ "id": "22-e9-fifo",
+ "capitulo": 22,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_captura.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 123.5,
+   "tokens": 6144,
+   "tokens_prompt": 5072,
+   "lineas": 823,
+   "objetivo": "captura_adc",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:1: warning: macro fpga undefined (and assumed null) at this point.\ngenerado.v:2: warning: macro verilog undefined (and assumed null) at this point.\ngenerado.v:1: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 135.7,
+   "tokens": 6144,
+   "tokens_prompt": 11318,
+   "lineas": 763,
+   "objetivo": "captura_adc",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:2: warning: macro verilog undefined (and assumed null) at this point.\ngenerado.v:1: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 145.4,
+   "tokens": 6144,
+   "tokens_prompt": 12530,
+   "lineas": 765,
+   "objetivo": "captura_adc",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:2: warning: macro verilog undefined (and assumed null) at this point.\ngenerado.v:1: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 145.5,
+   "tokens": 6144,
+   "tokens_prompt": 12606,
+   "lineas": 759,
+   "objetivo": "captura_adc",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:2: warning: macro verilog undefined (and assumed null) at this point.\ngenerado.v:1: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

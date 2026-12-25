@@ -1,0 +1,32 @@
+{
+ "intento": 3,
+ "segundos_generacion": 11.0,
+ "tokens": 644,
+ "tokens_prompt": 1554,
+ "lineas": 18,
+ "objetivo": "neurona_pot2",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_neurona_pot2/icarus": {
+   "pasan": 0,
+   "fallan": 2,
+   "segundos": 0.5
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 6,
+  "senales": [
+   "val_sal"
+  ],
+  "lsb1": 1.0,
+  "prueba": "test_neurona_pot2"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_neurona_pot2.dirigida failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_neurona_pot2.py\", line 52, in dirigida\n                                                            assert sal == [modelo.neurona(xs, ws, b, desp) for xs, ws, b in neuronas]\n                                                        AssertionError: assert [1, 1, 1, 1, 72, 72, ...] == [28, 0, 255]\nINFO     cocotb.regression                  running test_neurona_pot2.aleatoria (2/2)\nWARNING  cocotb.regression                  test_neurona_pot2.aleatoria failed\n                                                          File \"test_neurona_pot2.py\", line 75, in aleatoria\n                                                        AssertionError: assert [171, 171, 171, 171, 171, 171, ...] == [255, 255, 255, 0, 0, 0, ...]\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_neurona_pot2.dirigida     FAIL        8140.00           0.04     184365.92  **\n                                                        ** test_neurona_pot2.aleatoria    FAIL       51230.00           0.27     188900.11  **\n                                                        **************************************************************************************",
+ "segundos_banco": 0.9,
+ "tipo_fallo": "otro"
+}

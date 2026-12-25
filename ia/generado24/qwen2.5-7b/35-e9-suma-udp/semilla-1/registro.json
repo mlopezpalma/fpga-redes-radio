@@ -1,0 +1,98 @@
+{
+ "id": "35-e9-suma-udp",
+ "capitulo": 35,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 11.5,
+   "tokens": 695,
+   "tokens_prompt": 274,
+   "lineas": 66,
+   "objetivo": "udp_tx_suma",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:25: error: envia is not a valid l-value in udp_tx_suma.\ngenerado.v:7:      : envia is declared here as wire.\ngenerado.v:26: error: ocupado is not a valid l-value in udp_tx_suma.\ngenerado.v:8:      : ocupado is declared here as wire.\ngenerado.v:28: error: tx_en is not a valid l-value in udp_tx_suma.\ngenerado.v:10:      : tx_en is declared here as wire.\ngenerado.v:47: error: envia is not a valid l-value in udp_tx_suma.\ngenerado.v:7:      : envia is declared here as wire.\ngenerado.v:48: error: ocupado is not a valid l-value in udp_tx_suma.\ngenerado.v:8:      : ocupado is declared here as wire.\ngenerado.v:50: error: tx_en is not a valid l-value in udp_tx_suma.\ngenerado.v:10:      : tx_en is declared here as wire.\ngenerado.v:54: error: envia is not a valid l-value in udp_tx_suma.\ngenerado.v:7:      : envia is declared here as wire.\ngenerado.v:55: error: ocupado is not a valid l-value in udp_tx_suma.\ngenerado.v:8:      : ocupado is declared here as wire.\ngenerado.v:56: error: tx_en is not a valid l-value in udp_tx_suma.\ngenerado.v:10:      : tx_en is declared here as wire.\ngenerado.v:59: error: envia is not a valid l-value in udp_tx_suma.\ngenerado.v:7:      : envia is declared here as wire.\ngenerado.v:60: error: ocupado is not a valid l-value in udp_tx_suma.\ngenerado.v:8:      : ocupado is declared here as wire.\ngenerado.v:61: error: tx_en is not a valid l-value in udp_tx_suma.\ngenerado.v:10:      : tx_en is declared here as wire.\n12 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 13.8,
+   "tokens": 801,
+   "tokens_prompt": 1496,
+   "lineas": 66,
+   "objetivo": "udp_tx_suma",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:28: error: tx_en is not a valid l-value in udp_tx_suma.\ngenerado.v:10:      : tx_en is declared here as wire.\ngenerado.v:50: error: tx_en is not a valid l-value in udp_tx_suma.\ngenerado.v:10:      : tx_en is declared here as wire.\ngenerado.v:56: error: tx_en is not a valid l-value in udp_tx_suma.\ngenerado.v:10:      : tx_en is declared here as wire.\ngenerado.v:61: error: tx_en is not a valid l-value in udp_tx_suma.\ngenerado.v:10:      : tx_en is declared here as wire.\n4 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 14.3,
+   "tokens": 795,
+   "tokens_prompt": 2509,
+   "lineas": 66,
+   "objetivo": "udp_tx_suma",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_suma/icarus": {
+     "pasan": 0,
+     "fallan": 3,
+     "segundos": 1.1
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 67,
+    "senales": [
+     "ocupado"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_suma"
+   },
+   "errores_sim": " aleatoria\n                                                        assert b'' == b'UUUUUUU\\xd5\\xff\\xff\\xff\\xff\\xff\\xff\\x02\\x00\\x00\\x00\\x000\\x08\\x00E\\x00\\x00\\\\\\x00\\x00@\\x00@\\x11\\xa5!\\xc0\\xa8\\n\\x1e\\xc0...9eB\\x9e\\x9f\\x81)F|\\xa1<\\x0e\\xd1\\x9a[_\\xf1\\xa9\\xe7\\xaa\\xac\"\\n4\\xf2\\xf8\\x85\\xf5\\x81\\x82W^_\\x91\\xd7sm\\xf4\\xab\\xb8\\xaa\\xa0'\n                                                         +  where b'UUUUUUU\\xd5\\xff\\xff\\xff\\xff\\xff\\xff\\x02\\x00\\x00\\x00\\x000\\x08\\x00E\\x00\\x00\\\\\\x00\\x00@\\x00@\\x11\\xa5!\\xc0\\xa8\\n\\x1e\\xc0...9eB\\x9e\\x9f\\x81)F|\\xa1<\\x0e\\xd1\\x9a[_\\xf1\\xa9\\xe7\\xaa\\xac\"\\n4\\xf2\\xf8\\x85\\xf5\\x81\\x82W^_\\x91\\xd7sm\\xf4\\xab\\xb8\\xaa\\xa0' = <function trama at 0x7948828e1c60>(b'\\x94\\x0fk\\x83\\x18\\xcb\\xc0D)\\xec\\x03|\\r%Q\\xcd\\xb2\"\\xcd\\x0c\\x7f\\x8f\\xdb0\\x8e9\\xfd\\x9eB\\x9e\\x9f\\x81)F|\\xa1<\\x0e\\xd1\\x9a[_\\xf1\\xa9\\xe7\\xaa\\xac\"\\n4\\xf2\\xf8\\x85\\xf5\\x81\\x82W^_\\x91\\xd7sm\\xf4', 0)\nWARNING  cocotb.regression                  test_suma.suma_cero failed\n                                                          File \"test_suma.py\", line 87, in suma_cero\n                                                        assert b'' == b\"UUUUUUU\\xd5\\xff\\xff\\xff\\xff\\xff\\xff\\x02\\x00\\x00\\x00\\x000\\x08\\x00E\\x00\\x00\\\\\\x00\\x00@\\x00@\\x11\\xa5!\\xc0\\xa8\\n\\x1e\\xc0...x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x7f\\x8c'k[\\x03\"\n                                                         +  where b\"UUUUUUU\\xd5\\xff\\xff\\xff\\xff\\xff\\xff\\x02\\x00\\x00\\x00\\x000\\x08\\x00E\\x00\\x00\\\\\\x00\\x00@\\x00@\\x11\\xa5!\\xc0\\xa8\\n\\x1e\\xc0...x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x7f\\x8c'k[\\x03\" = <function trama at 0x7948828e1c60>(b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00...00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x7f\\x8c', 0)\n                                                        ** test_suma.dirigida             FAIL        3736.00           0.02     198090.31  **\n                                                        ** test_suma.aleatoria            FAIL        3744.00           0.02     208590.04  **\n                                                        ** test_suma.suma_cero            FAIL        3744.00           0.02     212666.20  **\n                                                        **************************************************************************************",
+   "segundos_banco": 2.9,
+   "tipo_fallo": "otro",
+   "segundos_juez": 2.9
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 16.7,
+   "tokens": 873,
+   "tokens_prompt": 4496,
+   "lineas": 66,
+   "objetivo": "udp_tx_suma",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:28: error: tx_en is not a valid l-value in udp_tx_suma.\ngenerado.v:10:      : tx_en is declared here as wire.\ngenerado.v:50: error: tx_en is not a valid l-value in udp_tx_suma.\ngenerado.v:10:      : tx_en is declared here as wire.\ngenerado.v:56: error: tx_en is not a valid l-value in udp_tx_suma.\ngenerado.v:10:      : tx_en is declared here as wire.\ngenerado.v:61: error: tx_en is not a valid l-value in udp_tx_suma.\ngenerado.v:10:      : tx_en is declared here as wire.\n4 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

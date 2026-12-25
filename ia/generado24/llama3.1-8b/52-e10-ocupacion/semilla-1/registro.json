@@ -1,0 +1,120 @@
+{
+ "id": "52-e10-ocupacion",
+ "capitulo": 52,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 22.7,
+   "tokens": 1295,
+   "tokens_prompt": 895,
+   "lineas": 154,
+   "objetivo": "sistolico_ocup",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:67: error: Unable to assign words of unresolved wire array.\ngenerado.v:68: error: total Unable to assign to unresolved wires.\ngenerado.v:69: error: utiles Unable to assign to unresolved wires.\ngenerado.v:81: error: Unable to assign words of unresolved wire array.\ngenerado.v:82: error: total Unable to assign to unresolved wires.\ngenerado.v:92: error: Unable to assign words of unresolved wire array.\ngenerado.v:93: error: total Unable to assign to unresolved wires.\ngenerado.v:94: error: utiles Unable to assign to unresolved wires.\ngenerado.v:129: error: Unable to assign words of unresolved wire array.\ngenerado.v:130: error: total Unable to assign to unresolved wires.\ngenerado.v:131: error: utiles Unable to assign to unresolved wires.\n11 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 23.5,
+   "tokens": 1319,
+   "tokens_prompt": 2427,
+   "lineas": 153,
+   "objetivo": "sistolico_ocup",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:66: error: Unable to assign words of unresolved wire array.\ngenerado.v:67: error: total Unable to assign to unresolved wires.\ngenerado.v:68: error: utiles Unable to assign to unresolved wires.\ngenerado.v:80: error: Unable to assign words of unresolved wire array.\ngenerado.v:81: error: total Unable to assign to unresolved wires.\ngenerado.v:91: error: Unable to assign words of unresolved wire array.\ngenerado.v:92: error: total Unable to assign to unresolved wires.\ngenerado.v:93: error: utiles Unable to assign to unresolved wires.\ngenerado.v:128: error: Unable to assign words of unresolved wire array.\ngenerado.v:129: error: total Unable to assign to unresolved wires.\ngenerado.v:130: error: utiles Unable to assign to unresolved wires.\n11 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 17.5,
+   "tokens": 950,
+   "tokens_prompt": 3983,
+   "lineas": 117,
+   "objetivo": "sistolico_ocup",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_ocupacion/icarus": {
+     "pasan": 0,
+     "fallan": 1,
+     "segundos": 0.3
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "total",
+     "utiles"
+    ],
+    "tipo": "reset",
+    "prueba": "test_ocupacion"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_ocupacion.flujo failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_ocupacion.py\", line 46, in flujo\n                                                        AttributeError: 'Array' object has no attribute 'to_unsigned'\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_ocupacion.flujo           FAIL        2860.00           0.02     123722.07  **\n                                                        **************************************************************************************",
+   "segundos_banco": 1.4,
+   "tipo_fallo": "no sintetizable",
+   "segundos_juez": 1.4
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 18.2,
+   "tokens": 965,
+   "tokens_prompt": 5081,
+   "lineas": 117,
+   "objetivo": "sistolico_ocup",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_ocupacion/icarus": {
+     "pasan": 0,
+     "fallan": 1,
+     "segundos": 0.3
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "total",
+     "utiles"
+    ],
+    "tipo": "reset",
+    "prueba": "test_ocupacion"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_ocupacion.flujo failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_ocupacion.py\", line 46, in flujo\n                                                        AttributeError: 'Array' object has no attribute 'to_unsigned'\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_ocupacion.flujo           FAIL        2860.00           0.02     125593.11  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.7,
+   "tipo_fallo": "no sintetizable",
+   "segundos_juez": 0.7
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

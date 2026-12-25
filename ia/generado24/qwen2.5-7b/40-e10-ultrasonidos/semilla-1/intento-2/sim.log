@@ -1,0 +1,45 @@
+y '/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/simulator.cpython-310-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.10.19 interpreter at /home/manuel/.venvs/fpga/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798132145
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_ultrasonidos.distancias (1/3)
+                                                            2 cm, 1 m, 4 m y fuera de alcance; 1 m debe dar 1000 ± 1 mm.
+ 31580.00ns WARNING  cocotb.regression                  test_ultrasonidos.distancias failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/40-e10-ultrasonidos/semilla-1/intento-2/hdl/40-e10-ultrasonidos/tb/test_ultrasonidos.py", line 41, in distancias
+                                                            d = await eco(dut, n)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/40-e10-ultrasonidos/semilla-1/intento-2/hdl/40-e10-ultrasonidos/tb/test_ultrasonidos.py", line 32, in eco
+                                                            raise AssertionError("val_sal no llega")
+                                                        AssertionError: val_sal no llega
+ 31580.00ns INFO     cocotb.regression                  running test_ultrasonidos.aleatoria (2/3)
+                                                            40 ecos de longitud al azar (semilla 35).
+5785150.00ns WARNING  cocotb.regression                  test_ultrasonidos.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/40-e10-ultrasonidos/semilla-1/intento-2/hdl/40-e10-ultrasonidos/tb/test_ultrasonidos.py", line 54, in aleatoria
+                                                            assert await eco(dut, n) == modelo.distancia(n)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/40-e10-ultrasonidos/semilla-1/intento-2/hdl/40-e10-ultrasonidos/tb/test_ultrasonidos.py", line 32, in eco
+                                                            raise AssertionError("val_sal no llega")
+                                                        AssertionError: val_sal no llega
+5785150.00ns INFO     cocotb.regression                  running test_ultrasonidos.disparo (3/3)
+                                                            El disparo dura 10 µs y se repite cada 60 ms.
+5785300.00ns WARNING  cocotb.regression                  test_ultrasonidos.disparo failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/40-e10-ultrasonidos/semilla-1/intento-2/hdl/40-e10-ultrasonidos/tb/test_ultrasonidos.py", line 68, in disparo
+                                                            assert t1 - t0 == 10 * modelo.T_DISP and t2 - t0 == 10 * modelo.PERIODO
+                                                        AssertionError: assert ((5785290.002 - 5785190.002) == (10 * 270))
+                                                         +  where 270 = modelo.T_DISP
+5785300.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_ultrasonidos.distancias   FAIL       31580.00           0.07     473247.21  **
+                                                        ** test_ultrasonidos.aleatoria    FAIL     5753570.00          11.81     487194.18  **
+                                                        ** test_ultrasonidos.disparo      FAIL         150.00           0.00     241498.44  **
+                                                        **************************************************************************************
+                                                        ** TESTS=3 PASS=0 FAIL=3 SKIP=0            5785300.00          11.88     487054.91  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/qwen2.5-7b/40-e10-ultrasonidos/s1-k2/40-e10-ultrasonidos/icarus-test_ultrasonidos/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_ultrasonidos/icarus": {"pasan": 0, "fallan": 3, "segundos": 12.1}}}

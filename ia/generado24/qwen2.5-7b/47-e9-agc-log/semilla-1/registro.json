@@ -1,0 +1,82 @@
+{
+ "id": "47-e9-agc-log",
+ "capitulo": 47,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 7.0,
+   "tokens": 401,
+   "tokens_prompt": 732,
+   "lineas": 48,
+   "objetivo": "agc_log",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:38: error: part select ent[0:1] is out of order.\ngenerado.v:42: error: No function named `abs' found in this context (agc_log.$unm_blk_4).\ngenerado.v:43: error: No function named `max' found in this context (agc_log.$unm_blk_4).\n3 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 8.9,
+   "tokens": 506,
+   "tokens_prompt": 1269,
+   "lineas": 66,
+   "objetivo": "agc_log",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:38: error: part select ent[0:1] is out of order.\ngenerado.v:42: error: No function named `abs' found in this context (agc_log.$unm_blk_4).\ngenerado.v:43: error: No function named `min' found in this context (agc_log.$unm_blk_4).\n3 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 9.6,
+   "tokens": 549,
+   "tokens_prompt": 1911,
+   "lineas": 71,
+   "objetivo": "agc_log",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:38: syntax error\ngenerado.v:38: error: malformed statement\ngenerado.v:42: syntax error\ngenerado.v:44: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 11.5,
+   "tokens": 646,
+   "tokens_prompt": 2550,
+   "lineas": 71,
+   "objetivo": "agc_log",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:38: syntax error\ngenerado.v:38: error: malformed statement\ngenerado.v:42: syntax error\ngenerado.v:44: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

@@ -1,0 +1,14 @@
+{
+ "intento": 3,
+ "segundos_generacion": 17.0,
+ "tokens": 947,
+ "tokens_prompt": 2903,
+ "espera_cerrojo": 0.0,
+ "lineas": 91,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "sin la cabecera",
+ "errores": "barrido.c: In function ‘main’:\nbarrido.c:67:25: error: storage size of ‘ts’ isn’t known\n   67 |         struct timespec ts;\n      |                         ^~\nbarrido.c:80:13: error: implicit declaration of function ‘clock_gettime’ [-Werror=implicit-function-declaration]\n   80 |             clock_gettime(CLOCK_REALTIME, &ts);\n      |             ^~~~~~~~~~~~~\nbarrido.c:80:27: error: ‘CLOCK_REALTIME’ undeclared (first use in this function)\n   80 |             clock_gettime(CLOCK_REALTIME, &ts);\n      |                           ^~~~~~~~~~~~~~\nbarrido.c:80:27: note: each undeclared identifier is reported only once for each function it appears in\nbarrido.c:82:17: error: implicit declaration of function ‘usleep’; did you mean ‘sleep’? [-Werror=implicit-function-declaration]\n   82 |                 usleep(10000); // 10 ms\n      |                 ^~~~~~\n      |                 sleep\nbarrido.c:67:25: error: unused variable ‘ts’ [-Werror=unused-variable]\n   67 |         struct timespec ts;\n      |                         ^~\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

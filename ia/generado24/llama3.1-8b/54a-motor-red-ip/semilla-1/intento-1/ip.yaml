@@ -1,0 +1,62 @@
+nombre: motor-red
+titulo: Motor de Red Densa Programable
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: motor_red
+  ficheros: [rtl/motor_red.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  P: {valor: 8, descripcion: neuronas por palabra}
+  LP: {valor: 3, descripcion: pasadas de la red}
+  WA: {valor: 32, descripcion: anchos de los acumuladores}
+  AA: {valor: 8, descripcion: bits de dirección de las activaciones}
+  AB: {valor: 6, descripcion: bits de dirección de los sesgos}
+  AD: {valor: 3, descripcion: bits de dirección de los descriptores}
+  AF: {valor: 6, descripcion: bits de dirección de los pesos}
+  T: {valor: 16, descripcion: anchos de las ráfagas de entrada y salida}
+  AM: {valor: 20, descripcion: anchos de la memoria externa de pesos}
+  NZ: {valor: 16, descripcion: anchos de los logits en la última capa}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilitado}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: contador de ciclos}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      ultimo: tlast
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: "~llena"
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.fir(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}

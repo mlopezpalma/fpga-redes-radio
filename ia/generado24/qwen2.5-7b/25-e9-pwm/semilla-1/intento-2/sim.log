@@ -1,0 +1,37 @@
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.10.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/simulator.cpython-310-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.10.19 interpreter at /home/manuel/.venvs/fpga/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798130605
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_pwm.niveles (1/2)
+ 10265.00ns WARNING  cocotb.regression                  test_pwm.niveles failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/25-e9-pwm/semilla-1/intento-2/hdl/25-e9-pwm/tb/test_pwm.py", line 35, in niveles
+                                                            y = await compara(dut, [v] * (1 << W) * 4)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/25-e9-pwm/semilla-1/intento-2/hdl/25-e9-pwm/tb/test_pwm.py", line 28, in compara
+                                                            assert y == ref, f"{sum(a != b for a, b in zip(y, ref))} bits distintos"
+                                                        AssertionError: 508 bits distintos
+                                                        assert [1, 1, 1, 1, 1, 1, ...] == [0, 0, 0, 0, 0, 0, ...]
+ 10265.00ns INFO     cocotb.regression                  running test_pwm.aleatoria (2/2)
+ 49450.00ns WARNING  cocotb.regression                  test_pwm.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/25-e9-pwm/semilla-1/intento-2/hdl/25-e9-pwm/tb/test_pwm.py", line 46, in aleatoria
+                                                            await compara(dut, x)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/25-e9-pwm/semilla-1/intento-2/hdl/25-e9-pwm/tb/test_pwm.py", line 28, in compara
+                                                            assert y == ref, f"{sum(a != b for a, b in zip(y, ref))} bits distintos"
+                                                        AssertionError: 1934 bits distintos
+                                                        assert [1, 1, 1, 1, 1, 1, ...] == [0, 1, 1, 1, 1, 1, ...]
+ 49450.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_pwm.niveles               FAIL       10265.00           0.05     207225.82  **
+                                                        ** test_pwm.aleatoria             FAIL       39185.00           0.17     227996.81  **
+                                                        **************************************************************************************
+                                                        ** TESTS=2 PASS=0 FAIL=2 SKIP=0              49450.00           0.22     222468.46  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/qwen2.5-7b/25-e9-pwm/s1-k2/25-e9-pwm/icarus-test_pwm/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_pwm/icarus": {"pasan": 0, "fallan": 2, "segundos": 0.4}}}

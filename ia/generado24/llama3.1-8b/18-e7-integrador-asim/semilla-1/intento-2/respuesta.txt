@@ -1,0 +1,55 @@
+Lamento la dificultad que estás experimentando con mi anterior respuesta. A continuación, te dejo el código corregido completo en un solo bloque:
+```verilog
+module integrador_asim #(
+  parameter W = 16,
+  parameter A = 20
+) (
+  input clk,
+  input rst_sync,
+  input signed [W-1:0] x_signed, // signo
+  input x_val,
+  input resta,
+  output reg signed [A-1:0] y_signed, // signo
+  output sat
+);
+
+reg signed [W-1:0] x;
+reg signed [A-1:0] s;
+reg signed [A-1:0] y;
+
+always @ (posedge clk) begin
+  if (rst_sync == 1'b1) begin
+    y_signed <= 'b0;
+    sat <= 'b0;
+  end else begin
+    if (x_val == 1'b1) begin
+      s <= y_signed - x_signed; // resta
+      if ((s > [(A-1){1'b1}]) || (s < [-(A-1){1'b1}])) begin
+        sat <= 1'b1;
+        if (s > [(A-1){1'b1}]) begin
+          y_signed <= [(A-1){1'b1}];
+        end else begin
+          y_signed <= [-(A-1){1'b1}];
+        end
+      end else begin
+        sat <= 1'b0;
+        y_signed <= s;
+      end
+    end
+  end
+end
+
+always @ (posedge clk) begin
+  x <= x_signed;
+end
+
+endmodule
+```
+He realizado las siguientes correcciones:
+
+*   Cambié el tipo de los puertos `x` y `y` a `signed [W-1:0]` y `signed [A-1:0]`, respectivamente, para reflejar su signo.
+*   Modifiqué la condición del if en el primer bloque siempre @ (posedge clk) para que verifique si se ha producido una saturación. Si es así, actualiza el valor de `sat` y el valor de `y_signed`.
+*   Cambié la sintaxis de los operadores lógicos en las condiciones del if y else if.
+*   Corregí la asignación de valores a los puertos de salida.
+
+Espero que este código se sincronice correctamente con tu simulador.

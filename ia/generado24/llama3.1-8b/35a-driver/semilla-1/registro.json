@@ -1,0 +1,51 @@
+{
+ "id": "35a-driver",
+ "capitulo": 35,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "sw/udp_tx.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 8.5,
+   "tokens": 463,
+   "tokens_prompt": 1062,
+   "espera_cerrojo": 0.0,
+   "lineas": 32,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "udp_tx_driver.c: In function ‘udp_envia’:\nudp_tx_driver.c:10:14: error: unused variable ‘estado’ [-Werror=unused-variable]\n   10 |     uint32_t estado = UDP_TX_REG(base, UDP_TX_ESTADO_OFS);\n      |              ^~~~~~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 5.7,
+   "tokens": 327,
+   "tokens_prompt": 1637,
+   "espera_cerrojo": 0.0,
+   "lineas": 28,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": true,
+   "a_mano": [],
+   "pasa": true,
+   "tipo_fallo": null,
+   "errores": "",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true
+}

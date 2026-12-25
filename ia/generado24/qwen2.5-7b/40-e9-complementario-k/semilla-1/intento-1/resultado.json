@@ -1,0 +1,32 @@
+{
+ "intento": 1,
+ "segundos_generacion": 4.2,
+ "tokens": 242,
+ "tokens_prompt": 579,
+ "lineas": 29,
+ "objetivo": "complementario_k",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_complementario_k/icarus": {
+   "pasan": 0,
+   "fallan": 2,
+   "segundos": 1.0
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 3,
+  "senales": [
+   "theta"
+  ],
+  "lsb1": 0.0,
+  "prueba": "test_complementario_k"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_complementario_k.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_complementario_k.py\", line 32, in aleatoria\n                                                            assert errores == 0, f\"{errores} muestras distintas del modelo\"\n                                                        AssertionError: 4000 muestras distintas del modelo\n                                                        assert 4000 == 0\nINFO     cocotb.regression                  running test_complementario_k.arranque_rapido (2/2)\nWARNING  cocotb.regression                  test_complementario_k.arranque_rapido failed\n                                                          File \"test_complementario_k.py\", line 54, in arranque_rapido\n                                                            assert n <= max_muestras, f\"k = {k}: {n} muestras para llegar al 99 %\"\n                                                        AssertionError: k = 2: 4999 muestras para llegar al 99 %\n                                                        assert 4999 <= 20\nINFO     cocotb.regression                  ***********************************************************************************************\n                                                        ** test_complementario_k.aleatoria         FAIL       80020.00           0.42     191013.91  **\n                                                        ** test_complementario_k.arranque_rapido   FAIL      100020.00           0.42     239371.14  **\n                                                        ***********************************************************************************************",
+ "segundos_banco": 2.6,
+ "tipo_fallo": "otro"
+}

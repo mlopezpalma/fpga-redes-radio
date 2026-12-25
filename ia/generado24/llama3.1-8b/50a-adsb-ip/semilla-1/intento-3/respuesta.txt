@@ -1,0 +1,60 @@
+El problema es que el fichero `ip.yaml` está configurado para buscar un módulo llamado `adsb_ts`, pero el archivo `rtl/adsb.v` tiene un módulo llamado `adsb_rx`. Para solucionar este problema, debemos cambiar el nombre del módulo en el fichero `ip.yaml` a `adsb_rx`.
+
+Aquí te dejo el fichero `ip.yaml` corregido:
+
+```yaml
+nombre: adsb_rx
+titulo: Receptor Mode S / ADS-B
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: adsb_rx
+  ficheros: [rtl/adsb.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  W: {valor: 12, descripcion: anchos de I y Q}
+  K: {valor: 4, descripcion: razón mínima entre la media de los pulsos y la del silencio}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: conteo de mensajes}
+flujos:
+  entrada:
+    - nombre: x
+      datos: [i_in, q_in]
+      valido: val_in
+      listo: "~llena"
+      ultimo: ~tx_last
+      signo: true
+salida:
+  - nombre: y
+    datos: [msg, largo, sindrome]
+    valido: y_val
+    listo: ~y_ready
+    pide: lee
+    latencia: 1
+    fifo: 8
+    credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.MSG], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: umbral, puerto: umbral, descripcion: umbral de detección, reposo: 120}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.fir(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

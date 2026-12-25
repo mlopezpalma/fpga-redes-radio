@@ -1,0 +1,72 @@
+Lo siento por el problema. El error indica que el núcleo `mlp_ts` no se encuentra. Esto sucede porque en el archivo `ip.yaml`, se especifica que el módulo del núcleo es `mlp_ts`, pero en realidad, este módulo no existe.
+
+Para solucionar este problema, debemos asegurarnos de que el módulo `mlp_ts` esté presente en la carpeta `hdl/53a-mlp-mnist`. Si no es así, podemos crearlo manualmente o modificar el archivo `ip.yaml` para que se especifique un módulo existente.
+
+Aquí te dejo el archivo `ip.yaml` modificado:
+```yaml
+nombre: mlp
+titulo: "Red neuronal de 3 capas (784-32-10)"
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: mlp_ts
+  ficheros: [rtl/mlp.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  N0: {valor: 784, descripcion: entradas}
+  N1: {valor: 32, descripcion: neuronas ocultas}
+  N2: {valor: 10, descripcion: salidas}
+  P: {valor: 8, descripcion: MAC en paralelo}
+  WA: {valor: 32, descripcion: anchos de los pesos}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita la red}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: conteo de palabras procesadas}
+flujos:
+  entrada:
+    - nombre: x
+      datos: ent_dato
+      valido: ent_val
+      listo: "~llena"
+      ultimo: tlast
+      signo: true
+  salida:
+    - nombre: y
+      datos: {punt, clase}
+      valido: val_sal
+      listo: "tready"
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: "modelo.red(x)"
+compuesta: false
+hls: false
+nativo:
+  bus: avalon
+  prefijo: avs_
+  latencia_lectura: 1
+  error: false
+  fuera_lee_cero: true
+```
+Sin embargo, parece que el problema se debe a la línea `Warning: Replacing memory \acc with list of registers. See mlp.v:136`, lo que indica que hay un problema con la definición de la memoria en el archivo `mlp.v`. Esto podría ser debido a una falta de sincronización entre la memoria y el reloj.
+
+Para solucionar este problema, debemos revisar el archivo `mlp.v` y asegurarnos de que la memoria esté correctamente definida y sincronizada con el reloj. Una vez resuelto esto, debería ser posible pasar el juez correctamente.

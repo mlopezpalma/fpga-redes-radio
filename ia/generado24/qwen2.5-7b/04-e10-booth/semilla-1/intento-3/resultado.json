@@ -1,0 +1,26 @@
+{
+ "intento": 3,
+ "segundos_generacion": 107.8,
+ "tokens": 940,
+ "tokens_prompt": 2888,
+ "lineas": 59,
+ "objetivo": "booth",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_booth/icarus": {
+   "pasan": 0,
+   "fallan": 2,
+   "segundos": 0.2
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": false
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_booth.esquinas failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_booth.py\", line 40, in esquinas\n                                                            assert ciclo == modelo.CICLOS, f\"latencia {ciclo}\"\n                                                        AssertionError: latencia 1\n                                                        assert 1 == 8\n                                                         +  where 8 = modelo.CICLOS\nWARNING  cocotb.regression                  test_booth.aleatoria failed\n                                                          File \"test_booth.py\", line 50, in aleatoria\n                                                        ** test_booth.esquinas            FAIL          30.00           0.00      46805.23  **\n                                                        ** test_booth.aleatoria           FAIL          40.00           0.00     127572.99  **\n                                                        **************************************************************************************",
+ "segundos_banco": 0.6,
+ "tipo_fallo": "latencia"
+}

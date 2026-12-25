@@ -1,0 +1,140 @@
+{
+ "id": "15-e10-borrar-al-leer",
+ "capitulo": 15,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_histograma.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 14.8,
+   "tokens": 755,
+   "tokens_prompt": 2845,
+   "lineas": 68,
+   "objetivo": "histograma",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:15: error: Unable to bind parameter `B' in `histograma'\ngenerado.v:15: error: Dimensions must be constant.\ngenerado.v:15       : This MSB expression violates the rule: (B)-('sd1)\ngenerado.v:8: error: Unable to bind parameter `W' in `histograma'\ngenerado.v:8: error: Dimensions must be constant.\ngenerado.v:8       : This MSB expression violates the rule: (W)-('sd1)\ngenerado.v:5: error: Unable to bind parameter `B' in `histograma'\ngenerado.v:5: error: Dimensions must be constant.\ngenerado.v:5       : This MSB expression violates the rule: (B)-('sd1)\ngenerado.v:7: error: Unable to bind parameter `B' in `histograma'\ngenerado.v:7: error: Dimensions must be constant.\ngenerado.v:7       : This MSB expression violates the rule: (B)-('sd1)\ngenerado.v:14: error: Unable to bind parameter `B' in `histograma'\ngenerado.v:14: error: Dimensions must be constant.\ngenerado.v:14       : This MSB expression violates the rule: (B)-('sd1)\ngenerado.v:16: error: Unable to bind parameter `B' in `histograma'\ngenerado.v:16: error: Dimensions must be constant.\ngenerado.v:16       : This MSB expression violates the rule: (B)-('sd1)\ngenerado.v:13: error: Unable to bind parameter `W' in `histograma'\ngenerado.v:13: error: Dimensions must be constant.\ngenerado.v:13       : This MSB expression violates the rule: (W)-('sd1)\ngenerado.v:37: error: Unable to bind wire/reg/memory `B' in `histograma'\ngenerado.v:38: error: Unable to bind wire/reg/memory `B' in `histograma'\ngenerado.v:38: error: Unable to elaborate condition expression.\n17 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 10.8,
+   "tokens": 577,
+   "tokens_prompt": 4106,
+   "lineas": 71,
+   "objetivo": "histograma",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_histograma/icarus": {
+     "pasan": 0,
+     "fallan": 6,
+     "segundos": 1.0
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "listo",
+     "val_cuenta"
+    ],
+    "tipo": "reset",
+    "prueba": "test_histograma"
+   },
+   "errores_sim": "ion                  test_histograma.lectura_y_muestra_a_la_vez failed\n                                                          File \"test_histograma.py\", line 84, in lectura_y_muestra_a_la_vez\n                                                        AssertionError: 1034 ciclos distintos del modelo\n                                                        assert 1034 == 0\nINFO     cocotb.regression                  running test_histograma.satura (5/6)\nWARNING  cocotb.regression                  test_histograma.satura failed\n                                                          File \"test_histograma.py\", line 92, in satura\n                                                        AssertionError: 1025 ciclos distintos del modelo\n                                                        assert 1025 == 0\nINFO     cocotb.regression                  running test_histograma.aleatoria (6/6)\nWARNING  cocotb.regression                  test_histograma.aleatoria failed\n                                                          File \"test_histograma.py\", line 115, in aleatoria\n                                                        AssertionError: 1564 ciclos distintos del modelo\n                                                        assert 1564 == 0\nINFO     cocotb.regression                  ****************************************************************************************************\n                                                        ** test_histograma.borra_al_arrancar            FAIL           5.00           0.01        646.07  **\n                                                        ** test_histograma.lee_y_borra                  FAIL       10696.00           0.08     137045.54  **\n                                                        ** test_histograma.muestra_constante            FAIL       13736.00           0.10     143888.16  **\n                                                        ** test_histograma.lectura_y_muestra_a_la_vez   FAIL       10386.00           0.07     142713.76  **\n                                                        ** test_histograma.satura                       FAIL       10276.00           0.07     141957.01  **\n                                                        ** test_histograma.aleatoria                    FAIL       70516.00           0.53     132648.38  **\n                                                        ****************************************************************************************************",
+   "segundos_banco": 11.4,
+   "tipo_fallo": "reset",
+   "segundos_juez": 11.4
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 10.8,
+   "tokens": 562,
+   "tokens_prompt": 5136,
+   "lineas": 76,
+   "objetivo": "histograma",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_histograma/icarus": {
+     "pasan": 0,
+     "fallan": 6,
+     "segundos": 1.0
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "listo",
+     "val_cuenta"
+    ],
+    "tipo": "reset",
+    "prueba": "test_histograma"
+   },
+   "errores_sim": "ion                  test_histograma.lectura_y_muestra_a_la_vez failed\n                                                          File \"test_histograma.py\", line 84, in lectura_y_muestra_a_la_vez\n                                                        AssertionError: 1034 ciclos distintos del modelo\n                                                        assert 1034 == 0\nINFO     cocotb.regression                  running test_histograma.satura (5/6)\nWARNING  cocotb.regression                  test_histograma.satura failed\n                                                          File \"test_histograma.py\", line 92, in satura\n                                                        AssertionError: 1025 ciclos distintos del modelo\n                                                        assert 1025 == 0\nINFO     cocotb.regression                  running test_histograma.aleatoria (6/6)\nWARNING  cocotb.regression                  test_histograma.aleatoria failed\n                                                          File \"test_histograma.py\", line 115, in aleatoria\n                                                        AssertionError: 1564 ciclos distintos del modelo\n                                                        assert 1564 == 0\nINFO     cocotb.regression                  ****************************************************************************************************\n                                                        ** test_histograma.borra_al_arrancar            FAIL           5.00           0.01        649.74  **\n                                                        ** test_histograma.lee_y_borra                  FAIL       10696.00           0.07     143547.28  **\n                                                        ** test_histograma.muestra_constante            FAIL       13736.00           0.10     143938.35  **\n                                                        ** test_histograma.lectura_y_muestra_a_la_vez   FAIL       10386.00           0.07     145504.54  **\n                                                        ** test_histograma.satura                       FAIL       10276.00           0.07     144567.03  **\n                                                        ** test_histograma.aleatoria                    FAIL       70516.00           0.53     133993.52  **\n                                                        ****************************************************************************************************",
+   "segundos_banco": 2.8,
+   "tipo_fallo": "reset",
+   "segundos_juez": 2.8
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 12.5,
+   "tokens": 636,
+   "tokens_prompt": 6151,
+   "lineas": 75,
+   "objetivo": "histograma",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_histograma/icarus": {
+     "pasan": 0,
+     "fallan": 6,
+     "segundos": 1.0
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "listo",
+     "val_cuenta"
+    ],
+    "tipo": "reset",
+    "prueba": "test_histograma"
+   },
+   "errores_sim": "ion                  test_histograma.lectura_y_muestra_a_la_vez failed\n                                                          File \"test_histograma.py\", line 84, in lectura_y_muestra_a_la_vez\n                                                        AssertionError: 1034 ciclos distintos del modelo\n                                                        assert 1034 == 0\nINFO     cocotb.regression                  running test_histograma.satura (5/6)\nWARNING  cocotb.regression                  test_histograma.satura failed\n                                                          File \"test_histograma.py\", line 92, in satura\n                                                        AssertionError: 1025 ciclos distintos del modelo\n                                                        assert 1025 == 0\nINFO     cocotb.regression                  running test_histograma.aleatoria (6/6)\nWARNING  cocotb.regression                  test_histograma.aleatoria failed\n                                                          File \"test_histograma.py\", line 115, in aleatoria\n                                                        AssertionError: 1564 ciclos distintos del modelo\n                                                        assert 1564 == 0\nINFO     cocotb.regression                  ****************************************************************************************************\n                                                        ** test_histograma.borra_al_arrancar            FAIL           5.00           0.01        639.93  **\n                                                        ** test_histograma.lee_y_borra                  FAIL       10696.00           0.07     143751.76  **\n                                                        ** test_histograma.muestra_constante            FAIL       13736.00           0.10     143343.18  **\n                                                        ** test_histograma.lectura_y_muestra_a_la_vez   FAIL       10386.00           0.07     144281.11  **\n                                                        ** test_histograma.satura                       FAIL       10276.00           0.07     142172.42  **\n                                                        ** test_histograma.aleatoria                    FAIL       70516.00           0.53     133820.70  **\n                                                        ****************************************************************************************************",
+   "segundos_banco": 2.8,
+   "tipo_fallo": "reset",
+   "segundos_juez": 2.8
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

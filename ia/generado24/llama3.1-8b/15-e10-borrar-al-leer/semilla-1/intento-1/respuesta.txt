@@ -1,0 +1,87 @@
+El código que resuelve el problema es el siguiente:
+
+```verilog
+module histograma(
+    input clk,
+    input rst,
+    input val,
+    input [B-1:0] dato,
+    input lee,
+    input [B-1:0] dir,
+    output reg [W-1:0] cuenta,
+    output reg val_cuenta,
+    output reg listo
+);
+
+reg [W-1:0] valor;
+reg [B-1:0] ptr;
+reg [B-1:0] borrando;
+reg [B-1:0] q;
+reg v1, r1;
+reg we, wa, wd;
+
+always @(posedge clk) begin
+    if (rst)
+        begin
+            borrando <= 1;
+            ptr <= 0;
+            listo <= 0;
+            valor <= 0;
+            val_cuenta <= 0;
+            q <= 0;
+            v1 <= 0;
+            r1 <= 0;
+            we <= 0;
+            wa <= 0;
+            wd <= 0;
+        end
+    else if (borrando == 1)
+        begin
+            ptr <= (ptr + 1) % ((1 << B) - 1);
+            if (ptr == (1 << B) - 1)
+                borrando <= 0;
+        end
+    else
+        begin
+            valor <= val ? dato : dir;
+            v1 <= val && listo;
+            r1 <= lee && !val && listo;
+            we <= borrando || v1 || r1;
+            wa <= ptr;
+            wd <= (we) ? valor : q;
+        end
+
+    if (we)
+        begin
+            q <= 0;
+            cuenta <= wd;
+            val_cuenta <= r1;
+        end
+    else
+        begin
+            cuenta <= valor;
+            val_cuenta <= v1;
+        end
+
+    listo <= borrando == 1;
+
+end
+
+endmodule
+```
+
+Este código define un módulo llamado `histograma` con los puertos de entrada y salida especificados en la pregunta. El comportamiento del módulo se describe mediante el uso de reglas de combinación lógica y temporales.
+
+En particular, el módulo tiene un registro `cuenta` que almacena la cuenta actual, un registro `val_cuenta` que indica si hay una cuenta válida, y un registro `listo` que indica si se ha completado el proceso de conteo.
+
+El comportamiento del módulo se describe mediante las siguientes reglas:
+
+1. Si se produce un reloj alto (`rst`) o si está en la fase de borrado, se reinician los registros.
+2. Si está en la fase de borrado, se incrementa el puntero `ptr` y se verifica si ha terminado el proceso de borrado.
+3. De lo contrario, se actualizan los valores de los registros según las entradas `val`, `dato`, `lee`, y `dir`.
+4. Si se produce una escritura (`we`), se actualiza la cuenta y la bandera `val_cuenta`.
+5. Si no se produce una escritura, se mantiene la cuenta y la bandera `val_cuenta`.
+
+El módulo también tiene un registro `valor` que almacena el valor actual de la entrada `dato` o `dir`, según sea necesario.
+
+Espero que esto resuelva el problema. ¡Si tienes alguna pregunta o necesitas más ayuda, no dudes en preguntar!

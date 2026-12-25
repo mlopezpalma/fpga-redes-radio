@@ -1,0 +1,94 @@
+¡Claro! Aquí está el código en Verilog-2005 para el módulo `mod_qam16`:
+```verilog
+// Módulo mod_qam16: modulador de 46a para 16-QAM con d[3:0] (dos bits por eje) y el Gray por eje
+module mod_qam16 #(
+    parameter L = 4 // Número de muestras por símbolo
+)(
+    input clk, // Reloj sincrono
+    input rst, // Reset sincrono (alto)
+    input [3:0] d, // Datos de entrada (dos bits por eje)
+    input pide, // Solicitud de datos (1 cuando se lee)
+    output reg signed [15:0] i, q, // Fases con signo de 16 bits
+    output iq_val // Valor de salida del IQ
+);
+
+// Mapeo Gray de 16 puntos
+parameter NIVEL = {
+    0b00: 3,
+    0b01: 1,
+    0b11: -1,
+    0b10: -3
+};
+
+// FIR de hdl/26a-fir como filtro de raíz de coseno alzado (cambiar parámetros sin tocar 26a)
+module fir #(
+    parameter L = 4 // Número de muestras por símbolo
+)(
+    input signed [15:0] x, // Entrada del FIR
+    output signed [15:0] y // Salida del FIR
+);
+
+// Implementación del FIR (no se muestra para brevedad)
+endmodule
+
+// Módulo principal
+initial begin
+    // Inicialización de los registros
+    i = 0;
+    q = 0;
+    iq_val = 0;
+
+    // Sincronización con el reloj
+    always @(posedge clk) begin
+        if (rst == 1) begin
+            // Reset sincrono
+            i <= 0;
+            q <= 0;
+            iq_val <= 0;
+        end else if (pide == 1) begin
+            // Leer datos de entrada
+            ai, aq = mapea(d);
+            i <= fir(rellena(ai), COEF, FRAC);
+            q <= fir(rellena(aq), COEF, FRAC);
+            iq_val <= 0;
+        end else begin
+            // No hacer nada
+        end
+    end
+
+endmodule
+```
+Y aquí está el código en Python para el modelo `modelo.py`:
+```python
+"""Modelo del modulador 16-QAM (solución 41.9): el de hdl/46a-mod-qpsk con el mapeo Gray de 16 puntos."""
+import importlib.util
+from pathlib import Path
+
+import numpy as np
+
+
+def _mod():
+    ruta = Path(__file__).resolve().parents[2] / "hdl" / "46a-mod-qpsk" / "modelo.py"
+    spec = importlib.util.spec_from_file_location("modelo_46a", ruta)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+MOD = _mod()
+L = MOD.L
+NIVEL = {0b00: 3, 0b01: 1, 0b11: -1, 0b10: -3}
+
+
+def mapea(d):
+    d = np.asarray(d, dtype=np.int64)
+    niv = np.array([NIVEL[k] for k in range(4)], dtype=np.int64)
+    return niv[(d >> 2) & 3], niv[d & 3]
+
+
+def modula(d, c=None):
+    c = MOD.COEF if c is None else c
+    ai, aq = mapea(d)
+    return MOD.fir(MOD.rellena(ai), c, MOD.FRAC), MOD.fir(MOD.rellena(aq), c, MOD.FRAC)
+```
+Nota que el código en Verilog-2005 es un poco más complejo debido a la necesidad de implementar el FIR y el mapeo Gray. Sin embargo, el código en Python es similar al original, con algunas modificaciones para adaptarse a las nuevas dependencias.

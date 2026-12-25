@@ -1,0 +1,14 @@
+{
+ "intento": 1,
+ "segundos_generacion": 13.3,
+ "tokens": 757,
+ "tokens_prompt": 861,
+ "espera_cerrojo": 0.0,
+ "lineas": 71,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "C que no compila",
+ "errores": "(\"Carga ya arrancada.\\n\");\n      |         ^~~~~~\nautoprueba.c:36:9: note: include ‘<stdio.h>’ or provide a declaration of ‘printf’\nautoprueba.c:42:14: error: implicit declaration of function ‘open’ [-Werror=implicit-function-declaration]\n   42 |     int fd = open(\"/dev/uio0\", O_RDONLY);\n      |              ^~~~\nautoprueba.c:42:32: error: ‘O_RDONLY’ undeclared (first use in this function)\n   42 |     int fd = open(\"/dev/uio0\", O_RDONLY);\n      |                                ^~~~~~~~\nautoprueba.c:42:32: note: each undeclared identifier is reported only once for each function it appears in\nautoprueba.c:44:9: error: incompatible implicit declaration of built-in function ‘printf’ [-Werror=builtin-declaration-mismatch]\n   44 |         printf(\"Error al abrir /dev/uio0.\\n\");\n      |         ^~~~~~\nautoprueba.c:44:9: note: include ‘<stdio.h>’ or provide a declaration of ‘printf’\nautoprueba.c:48:5: error: unknown type name ‘ssize_t’\n   48 |     ssize_t bytes_leidos = read(fd, buffer, sizeof(buffer));\n      |     ^~~~~~~\nautoprueba.c:48:28: error: implicit declaration of function ‘read’ [-Werror=implicit-function-declaration]\n   48 |     ssize_t bytes_leidos = read(fd, buffer, sizeof(buffer));\n      |                            ^~~~\nautoprueba.c:50:9: error: incompatible implicit declaration of built-in function ‘printf’ [-Werror=builtin-declaration-mismatch]\n   50 |         printf(\"Error al leer de /dev/uio0.\\n\");\n      |         ^~~~~~\nautoprueba.c:50:9: note: include ‘<stdio.h>’ or provide a declaration of ‘printf’\nautoprueba.c:51:9: error: implicit declaration of function ‘close’ [-Werror=implicit-function-declaration]\n   51 |         close(fd);\n      |         ^~~~~\nautoprueba.c:54:5: error: implicit declaration of function ‘write’ [-Werror=implicit-function-declaration]\n   54 |     write(fd, \"1\", 1); // rearmamos la interrupción\n      |     ^~~~~\nautoprueba.c:61:9: error: incompatible implicit declaration of built-in function ‘printf’ [-Werror=builtin-declaration-mismatch]\n   61 |         printf(\"Firma correcta: %x\\n\", firma);\n      |         ^~~~~~\nautoprueba.c:61:9: note: include ‘<stdio.h>’ or provide a declaration of ‘printf’\nautoprueba.c:64:9: error: incompatible implicit declaration of built-in function ‘printf’ [-Werror=builtin-declaration-mismatch]\n   64 |         printf(\"Firma incorrecta: %x\\n\", firma);\n      |         ^~~~~~\nautoprueba.c:64:9: note: include ‘<stdio.h>’ or provide a declaration of ‘printf’\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

@@ -1,0 +1,83 @@
+{
+ "id": "12-e9-carga-dsp",
+ "capitulo": 12,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_carga_dsp.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 69.9,
+   "tokens": 768,
+   "tokens_prompt": 1456,
+   "lineas": 72,
+   "objetivo": "carga_dsp",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "expressions must be constant.\ngenerado.v:27:      : This msb expression violates the rule: ((i)*('sd2))+('sd1)\ngenerado.v:29: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:29: error: Part select expressions must be constant.\ngenerado.v:29:      : This msb expression violates the rule: ((i)*('sd2))+('sd1)\ngenerado.v:37: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:37: error: Part select expressions must be constant.\ngenerado.v:37:      : This lsb expression violates the rule: (i)*(K2)\ngenerado.v:37: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:37: error: Part select expressions must be constant.\ngenerado.v:37:      : This msb expression violates the rule: (((i)*(K2))+(K2))-('sd1)\ngenerado.v:41: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:41: error: Part select expressions must be constant.\ngenerado.v:41:      : This lsb expression violates the rule: (((i)+('sd1))*(K2))-('sd1)\ngenerado.v:41: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:41: error: Part select expressions must be constant.\ngenerado.v:41:      : This msb expression violates the rule: (((i)*(K2))+(K2))-('sd1)\ngenerado.v:43: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:43: error: Part select expressions must be constant.\ngenerado.v:43:      : This lsb expression violates the rule: (i)*(K2)\ngenerado.v:43: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:43: error: Part select expressions must be constant.\ngenerado.v:43:      : This msb expression violates the rule: (((i)*(K2))+(K2))-('sd1)\ngenerado.v:53: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:53: error: Part select expressions must be constant.\ngenerado.v:53:      : This msb expression violates the rule: ((((i)*(K2))+(K2))-('sd1))+(W2)\ngenerado.v:53: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:53: error: Part select expressions must be constant.\ngenerado.v:53:      : This msb expression violates the rule: ((((i)*(K2))+(K2))-('sd1))+(W2)\ngenerado.v:53: warning: Part select [8:8] is selecting after the vector a[7:0].\ngenerado.v:53:        : Replacing the out of bound bits with 'bx.\n22 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 86.6,
+   "tokens": 900,
+   "tokens_prompt": 3123,
+   "lineas": 81,
+   "objetivo": "carga_dsp",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:39: warning: Part select a[15:15] is out of range.\ngenerado.v:44: warning: Part select a[15:8] is out of range.\ngenerado.v:44: warning: Constant bit select [15] is after vector a[7:0].\ngenerado.v:44:        : Replacing select with a constant 1'bx.\ngenerado.v:39: warning: Part select a[23:23] is out of range.\ngenerado.v:44: warning: Part select a[23:16] is out of range.\ngenerado.v:44: warning: Constant bit select [23] is after vector a[7:0].\ngenerado.v:44:        : Replacing select with a constant 1'bx.\ngenerado.v:39: warning: Part select a[31:31] is out of range.\ngenerado.v:42: warning: Part select a[31:31] is out of range.\ngenerado.v:42: warning: Constant bit select [31] is after vector a[7:0].\ngenerado.v:42:        : Replacing select with a constant 1'bx.\ngenerado.v:42: warning: Constant bit select [9] is after vector l_vecina[7:0].\ngenerado.v:42:        : Replacing select with a constant 1'bx.\ngenerado.v:56: warning: Part select [15:8] is selecting after the vector a[7:0].\ngenerado.v:56:        : Replacing the out of bound bits with 'bx.\ngenerado.v:56: warning: Part select [23:8] is selecting after the vector a[7:0].\ngenerado.v:56:        : Replacing the out of bound bits with 'bx.\ngenerado.v:56: warning: Part select [31:8] is selecting after the vector a[7:0].\ngenerado.v:56:        : Replacing the out of bound bits with 'bx.\ngenerado.v:56: warning: Part select [39:8] is selecting after the vector a[7:0].\ngenerado.v:56:        : Replacing the out of bound bits with 'bx.\ngenerado.v:23: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:23: error: Part select expressions must be constant.\ngenerado.v:23:      : This msb expression violates the rule: ((i)*('sd2))+('sd1)\ngenerado.v:27: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:27: error: Part select expressions must be constant.\ngenerado.v:27:      : This msb expression violates the rule: ((i)*('sd2))+('sd1)\ngenerado.v:29: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:29: error: Part select expressions must be constant.\ngenerado.v:29:      : This msb expression violates the rule: ((i)*('sd2))+('sd1)\n6 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 91.3,
+   "tokens": 885,
+   "tokens_prompt": 4806,
+   "lineas": 78,
+   "objetivo": "carga_dsp",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:39: warning: Part select a[15:15] is out of range.\ngenerado.v:44: warning: Part select a[15:8] is out of range.\ngenerado.v:44: warning: Constant bit select [15] is after vector a[7:0].\ngenerado.v:44:        : Replacing select with a constant 1'bx.\ngenerado.v:39: warning: Part select a[23:23] is out of range.\ngenerado.v:44: warning: Part select a[23:16] is out of range.\ngenerado.v:44: warning: Constant bit select [23] is after vector a[7:0].\ngenerado.v:44:        : Replacing select with a constant 1'bx.\ngenerado.v:39: warning: Part select a[31:31] is out of range.\ngenerado.v:42: warning: Part select a[31:31] is out of range.\ngenerado.v:42: warning: Constant bit select [31] is after vector a[7:0].\ngenerado.v:42:        : Replacing select with a constant 1'bx.\ngenerado.v:42: warning: Constant bit select [9] is after vector l_vecina[7:0].\ngenerado.v:42:        : Replacing select with a constant 1'bx.\ngenerado.v:56: warning: Part select [15:8] is selecting after the vector a[7:0].\ngenerado.v:56:        : Replacing the out of bound bits with 'bx.\ngenerado.v:56: warning: Part select [23:8] is selecting after the vector a[7:0].\ngenerado.v:56:        : Replacing the out of bound bits with 'bx.\ngenerado.v:56: warning: Part select [31:8] is selecting after the vector a[7:0].\ngenerado.v:56:        : Replacing the out of bound bits with 'bx.\ngenerado.v:56: warning: Part select [39:8] is selecting after the vector a[7:0].\ngenerado.v:56:        : Replacing the out of bound bits with 'bx.\ngenerado.v:23: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:23: error: Part select expressions must be constant.\ngenerado.v:23:      : This msb expression violates the rule: ((i)*('sd2))+('sd1)\ngenerado.v:27: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:27: error: Part select expressions must be constant.\ngenerado.v:27:      : This msb expression violates the rule: ((i)*('sd2))+('sd1)\ngenerado.v:29: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:29: error: Part select expressions must be constant.\ngenerado.v:29:      : This msb expression violates the rule: ((i)*('sd2))+('sd1)\n6 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 108.2,
+   "tokens": 938,
+   "tokens_prompt": 6474,
+   "lineas": 83,
+   "objetivo": "carga_dsp",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:39: warning: Part select a[15:15] is out of range.\ngenerado.v:44: warning: Part select a[15:8] is out of range.\ngenerado.v:44: warning: Constant bit select [15] is after vector a[7:0].\ngenerado.v:44:        : Replacing select with a constant 1'bx.\ngenerado.v:39: warning: Part select a[23:23] is out of range.\ngenerado.v:44: warning: Part select a[23:16] is out of range.\ngenerado.v:44: warning: Constant bit select [23] is after vector a[7:0].\ngenerado.v:44:        : Replacing select with a constant 1'bx.\ngenerado.v:39: warning: Part select a[31:31] is out of range.\ngenerado.v:42: warning: Part select a[31:31] is out of range.\ngenerado.v:42: warning: Constant bit select [31] is after vector a[7:0].\ngenerado.v:42:        : Replacing select with a constant 1'bx.\ngenerado.v:42: warning: Constant bit select [9] is after vector l_vecina[7:0].\ngenerado.v:42:        : Replacing select with a constant 1'bx.\ngenerado.v:56: warning: Part select [15:8] is selecting after the vector a[7:0].\ngenerado.v:56:        : Replacing the out of bound bits with 'bx.\ngenerado.v:56: warning: Part select [23:8] is selecting after the vector a[7:0].\ngenerado.v:56:        : Replacing the out of bound bits with 'bx.\ngenerado.v:56: warning: Part select [31:8] is selecting after the vector a[7:0].\ngenerado.v:56:        : Replacing the out of bound bits with 'bx.\ngenerado.v:56: warning: Part select [39:8] is selecting after the vector a[7:0].\ngenerado.v:56:        : Replacing the out of bound bits with 'bx.\ngenerado.v:23: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:23: error: Part select expressions must be constant.\ngenerado.v:23:      : This msb expression violates the rule: ((i)*('sd2))+('sd1)\ngenerado.v:27: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:27: error: Part select expressions must be constant.\ngenerado.v:27:      : This msb expression violates the rule: ((i)*('sd2))+('sd1)\ngenerado.v:29: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:29: error: Part select expressions must be constant.\ngenerado.v:29:      : This msb expression violates the rule: ((i)*('sd2))+('sd1)\n6 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

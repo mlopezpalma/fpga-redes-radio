@@ -1,0 +1,57 @@
+nombre: cic_dec
+titulo: CIC Decimador 16:1
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: cic_dec
+  ficheros: [hdl/29a-cic/cic_dec.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  R:     {valor: 16, descripcion: diezmado}
+  N:     {valor: 4, descripcion: etapas}
+  M:     {valor: 1, descripcion: retardo diferencial}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: ocupación del FIFO}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      ultimo: "@cada 16"
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones: []
+conduits: []
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {}
+  flujo:
+    - nombre: escalon
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: "modelo.cic([x], R=16, N=4, M=1)"
+  conduit: []
+  interrupcion: []
+
+relojes:
+  - {nombre: wclk, puerto: wclk, reset: wrst, mhz: 150}
+
+flujos.salida[].relacion: "16:1"
+nucleo.anchos: {sal_k: "$clog2(N)"}

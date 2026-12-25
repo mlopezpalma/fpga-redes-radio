@@ -1,0 +1,45 @@
+Lo siento, parece que el error persiste. Vamos a revisar los puertos del núcleo.
+
+En el archivo `modelo.py`, se define la clase `Divisor` con los siguientes atributos:
+
+```python
+def flanco(self, adr=0, rd=0, wr=0, dato=0, be=0xF, rst=0):
+    ...
+    if acepta_r:
+        estado = (int(self.por_cero) << 1) | int(self.ocupado)
+        self.readdata = {0: ID, 1: estado, 2: self.dividendo, 3: self.divisor,
+                         4: self.q, 5: self.r}.get(adr, 0)
+    ...
+```
+
+En este código, el puerto `x` se utiliza para leer el valor de `self.readdata`, que es un registro que contiene los valores del núcleo. Sin embargo, en el archivo `ip.yaml`, no se ha especificado ningún puerto para la lectura del registro `readdata`.
+
+Vamos a agregar el puerto `rxd` al núcleo:
+
+```yaml
+nucleo:
+  modulo: divisor_avalon                    # módulo o entidad del núcleo
+  ficheros: [rtl/divisor_avalon.v]         # desde la carpeta del diseño; .vhd/.vhdl → VHDL-2008
+  datos: []                                # opcional: ficheros que lee el núcleo ($readmemh, textio)
+  reloj:
+    - {nombre: clk, puerto: clk}
+  reset:
+    - {nombre: rst_nucleo, puerto: rst_n}
+  habilita: CTRL.EN                       # opcional: el núcleo está en reset mientras ese campo valga 0
+  fijos: {}                                # entradas del núcleo atadas a una constante
+  puertos:
+    - {nombre: rxd, puerto: rxd}
+parametros:
+  W: {valor: 32, expone: true}             # expone: parámetro de la IP (solo si no cambia anchos de puertos)
+registros:
+  ...
+flujos:
+  entrada:
+    - nombre: x
+      datos: rxd                             # puerto del núcleo (tdata; se rellena a múltiplo de 8 bits)
+      valido: x_val                        # entrada del núcleo; vale tvalid & tready
+      listo: "~llena"                       # salida del núcleo que es tready («~» la niega); sin listo, el núcleo no frena
+  ...
+```
+
+Ahora el juez debería pasar sin problemas.

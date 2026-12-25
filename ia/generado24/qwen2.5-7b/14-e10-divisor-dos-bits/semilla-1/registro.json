@@ -1,0 +1,83 @@
+{
+ "id": "14-e10-divisor-dos-bits",
+ "capitulo": 14,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_divisor.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 76.2,
+   "tokens": 766,
+   "tokens_prompt": 3323,
+   "lineas": 84,
+   "objetivo": "divisor_dos_bits",
+   "compila": false,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/14-e10-divisor-dos-bits/semilla-1/intento-1/hdl/14-e10-divisor-dos-bits/rtl/generado.v:64: warning: extra digits given for sized hex constant.\n/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/14-e10-divisor-dos-bits/semilla-1/intento-1/hdl/14-e10-divisor-dos-bits/rtl/generado.v:64: warning: Numeric constant truncated to 16 bits.\n/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/14-e10-divisor-dos-bits/semilla-1/intento-1/hdl/14-e10-divisor-dos-bits/rtl/generado.v:73: warning: extra digits given for sized hex constant.\n/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/14-e10-divisor-dos-bits/semilla-1/intento-1/hdl/14-e10-divisor-dos-bits/rtl/generado.v:73: warning: Numeric constant truncated to 16 bits.",
+   "pasa": false,
+   "errores_sim": "generado.v:56: sorry: \"inside\" expressions not supported yet.\ngenerado.v:64: warning: extra digits given for sized hex constant.\ngenerado.v:64: warning: Numeric constant truncated to 16 bits.\ngenerado.v:73: warning: extra digits given for sized hex constant.\ngenerado.v:73: warning: Numeric constant truncated to 16 bits.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 77.2,
+   "tokens": 771,
+   "tokens_prompt": 4222,
+   "lineas": 82,
+   "objetivo": "divisor_dos_bits",
+   "compila": false,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/14-e10-divisor-dos-bits/semilla-1/intento-2/hdl/14-e10-divisor-dos-bits/rtl/generado.v:71: warning: extra digits given for sized hex constant.\n/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/14-e10-divisor-dos-bits/semilla-1/intento-2/hdl/14-e10-divisor-dos-bits/rtl/generado.v:71: warning: Numeric constant truncated to 16 bits.",
+   "pasa": false,
+   "errores_sim": "generado.v:69: syntax error\ngenerado.v:71: warning: extra digits given for sized hex constant.\ngenerado.v:71: warning: Numeric constant truncated to 16 bits.\ngenerado.v:71: Syntax in assignment statement l-value.\ngenerado.v:72: syntax error\ngenerado.v:72: Syntax in assignment statement l-value.\ngenerado.v:73: syntax error\ngenerado.v:73: Syntax in assignment statement l-value.\ngenerado.v:74: syntax error\ngenerado.v:74: Syntax in assignment statement l-value.\ngenerado.v:75: syntax error\ngenerado.v:75: Syntax in assignment statement l-value.\ngenerado.v:76: syntax error\ngenerado.v:76: Syntax in assignment statement l-value.\ngenerado.v:77: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 22.1,
+   "tokens": 932,
+   "tokens_prompt": 5232,
+   "lineas": 82,
+   "objetivo": "divisor_dos_bits",
+   "compila": false,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/14-e10-divisor-dos-bits/semilla-1/intento-3/hdl/14-e10-divisor-dos-bits/rtl/generado.v:71: warning: extra digits given for sized hex constant.\n/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/14-e10-divisor-dos-bits/semilla-1/intento-3/hdl/14-e10-divisor-dos-bits/rtl/generado.v:71: warning: Numeric constant truncated to 16 bits.",
+   "pasa": false,
+   "errores_sim": "generado.v:71: warning: extra digits given for sized hex constant.\ngenerado.v:71: warning: Numeric constant truncated to 16 bits.\ngenerado.v:40: error: Could not find variable ``rest'' in ``divisor_dos_bits''\ngenerado.v:41: error: Could not find variable ``cabe'' in ``divisor_dos_bits''\ngenerado.v:42: error: Unable to bind wire/reg/memory `rest' in `divisor_dos_bits'\ngenerado.v:42: error: Unable to bind wire/reg/memory `cabe' in `divisor_dos_bits'\ngenerado.v:43: error: Unable to bind wire/reg/memory `cabe' in `divisor_dos_bits'\n5 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 17.3,
+   "tokens": 888,
+   "tokens_prompt": 6382,
+   "lineas": 82,
+   "objetivo": "divisor_dos_bits",
+   "compila": false,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/14-e10-divisor-dos-bits/semilla-1/intento-4/hdl/14-e10-divisor-dos-bits/rtl/generado.v:71: warning: extra digits given for sized hex constant.\n/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/14-e10-divisor-dos-bits/semilla-1/intento-4/hdl/14-e10-divisor-dos-bits/rtl/generado.v:71: warning: Numeric constant truncated to 16 bits.",
+   "pasa": false,
+   "errores_sim": "generado.v:71: warning: extra digits given for sized hex constant.\ngenerado.v:71: warning: Numeric constant truncated to 16 bits.\ngenerado.v:40: error: Could not find variable ``rest'' in ``divisor_dos_bits''\ngenerado.v:41: error: Could not find variable ``cabe'' in ``divisor_dos_bits''\ngenerado.v:42: error: Unable to bind wire/reg/memory `rest' in `divisor_dos_bits'\ngenerado.v:42: error: Unable to bind wire/reg/memory `cabe' in `divisor_dos_bits'\ngenerado.v:43: error: Unable to bind wire/reg/memory `cabe' in `divisor_dos_bits'\n5 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

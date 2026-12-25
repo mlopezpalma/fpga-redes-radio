@@ -1,0 +1,32 @@
+{
+ "intento": 3,
+ "segundos_generacion": 12.7,
+ "tokens": 602,
+ "tokens_prompt": 2204,
+ "lineas": 46,
+ "objetivo": "ultrasonidos",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_ultrasonidos/icarus": {
+   "pasan": 0,
+   "fallan": 3,
+   "segundos": 12.1
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 13,
+  "senales": [
+   "disparo"
+  ],
+  "lsb1": 1.0,
+  "prueba": "test_ultrasonidos"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_ultrasonidos.distancias failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_ultrasonidos.py\", line 41, in distancias\n                                                            raise AssertionError(\"val_sal no llega\")\n                                                        AssertionError: val_sal no llega\nINFO     cocotb.regression                  running test_ultrasonidos.aleatoria (2/3)\nWARNING  cocotb.regression                  test_ultrasonidos.aleatoria failed\n                                                          File \"test_ultrasonidos.py\", line 54, in aleatoria\n                                                            assert await eco(dut, n) == modelo.distancia(n)\n                                                          File \"test_ultrasonidos.py\", line 32, in eco\nINFO     cocotb.regression                  running test_ultrasonidos.disparo (3/3)\nWARNING  cocotb.regression                  test_ultrasonidos.disparo failed\n                                                          File \"test_ultrasonidos.py\", line 68, in disparo\n                                                            assert t1 - t0 == 10 * modelo.T_DISP and t2 - t0 == 10 * modelo.PERIODO\n                                                        AssertionError: assert ((5785290.002 - 5785190.002) == (10 * 270))\n                                                         +  where 270 = modelo.T_DISP\n                                                        ** test_ultrasonidos.distancias   FAIL       31580.00           0.07     452026.03  **\n                                                        ** test_ultrasonidos.aleatoria    FAIL     5753570.00          11.90     483672.98  **\n                                                        ** test_ultrasonidos.disparo      FAIL         150.00           0.00     242490.88  **\n                                                        **************************************************************************************",
+ "segundos_banco": 55.5,
+ "tipo_fallo": "otro"
+}

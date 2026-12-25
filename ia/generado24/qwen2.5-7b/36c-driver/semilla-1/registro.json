@@ -1,0 +1,78 @@
+{
+ "id": "36c-driver",
+ "capitulo": 36,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "sw/prbs.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 8.6,
+   "tokens": 499,
+   "tokens_prompt": 731,
+   "espera_cerrojo": 0.0,
+   "lineas": 57,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "prbs_driver.c: In function ‘ber_mide’:\nprbs_driver.c:7:5: error: implicit declaration of function ‘prbs_borra_ctrl_en’; did you mean ‘prbs_pon_ctrl_en’? [-Werror=implicit-function-declaration]\n    7 |     prbs_borra_ctrl_en(b);\n      |     ^~~~~~~~~~~~~~~~~~\n      |     prbs_pon_ctrl_en\nprbs_driver.c:8:5: error: implicit declaration of function ‘prbs_borra_ctrl_inyecta’; did you mean ‘prbs_dispara_ctrl_inyecta’? [-Werror=implicit-function-declaration]\n    8 |     prbs_borra_ctrl_inyecta(b);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~\n      |     prbs_dispara_ctrl_inyecta\nprbs_driver.c: In function ‘ber_prueba’:\nprbs_driver.c:37:5: error: implicit declaration of function ‘espera’ [-Werror=implicit-function-declaration]\n   37 |     espera(1);\n      |     ^~~~~~\nprbs_driver.c:42:9: error: implicit declaration of function ‘printf’ [-Werror=implicit-function-declaration]\n   42 |         printf(\"Error: ERRORES debe ser 4, es %u\\n\", errores);\n      |         ^~~~~~\nprbs_driver.c:2:1: note: include ‘<stdio.h>’ or provide a declaration of ‘printf’\n    1 | #include \"prbs.h\"\n  +++ |+#include <stdio.h>\n    2 | \nprbs_driver.c:42:9: error: incompatible implicit declaration of built-in function ‘printf’ [-Werror=builtin-declaration-mismatch]\n   42 |         printf(\"Error: ERRORES debe ser 4, es %u\\n\", errores);\n      |         ^~~~~~\nprbs_driver.c:42:9: note: include ‘<stdio.h>’ or provide a declaration of ‘printf’\nprbs_driver.c: At top level:\nprbs_driver.c:46:6: error: conflicting types for ‘prbs_borra_ctrl_en’; have ‘void(uintptr_t)’ {aka ‘void(long unsigned int)’} [-Werror]\n   46 | void prbs_borra_ctrl_en(uintptr_t base) {\n      |      ^~~~~~~~~~~~~~~~~~\nprbs_driver.c:7:5: note: previous implicit declaration of ‘prbs_borra_ctrl_en’ with type ‘void(uintptr_t)’ {aka ‘void(long unsigned int)’}\n    7 |     prbs_borra_ctrl_en(b);\n      |     ^~~~~~~~~~~~~~~~~~\nprbs_driver.c: In function ‘prbs_dispara_ctrl_inyecta’:\nprbs_driver.c:51:5: error: implicit declaration of function ‘prbs_pon_prbs_ctrl_inyecta’; did you mean ‘prbs_dispara_ctrl_inyecta’? [-Werror=implicit-function-declaration]\n   51 |     prbs_pon_prbs_ctrl_inyecta(base, 1u);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~\n      |     prbs_dispara_ctrl_inyecta\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 10.2,
+   "tokens": 578,
+   "tokens_prompt": 1960,
+   "espera_cerrojo": 0.0,
+   "lineas": 62,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": ".c:17:5: error: implicit declaration of function ‘prbs_borra_ctrl_inyecta’; did you mean ‘prbs_dispara_ctrl_inyecta’? [-Werror=implicit-function-declaration]\n   17 |     prbs_borra_ctrl_inyecta(b);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~\n      |     prbs_dispara_ctrl_inyecta\nprbs_driver.c:20:5: error: implicit declaration of function ‘prbs_pon_ctrl_en’ [-Werror=implicit-function-declaration]\n   20 |     prbs_pon_ctrl_en(b, 1u);\n      |     ^~~~~~~~~~~~~~~~\nprbs_driver.c:26:24: error: implicit declaration of function ‘prbs_errores_valor’ [-Werror=implicit-function-declaration]\n   26 |     uint32_t errores = prbs_errores_valor(b);\n      |                        ^~~~~~~~~~~~~~~~~~\nprbs_driver.c: In function ‘ber_prueba’:\nprbs_driver.c:46:5: error: implicit declaration of function ‘espera’ [-Werror=implicit-function-declaration]\n   46 |     espera(1);\n      |     ^~~~~~\nprbs_driver.c: At top level:\nprbs_driver.c:55:6: error: conflicting types for ‘prbs_borra_ctrl_en’; have ‘void(uintptr_t)’ {aka ‘void(long unsigned int)’} [-Werror]\n   55 | void prbs_borra_ctrl_en(uintptr_t base) {\n      |      ^~~~~~~~~~~~~~~~~~\nprbs_driver.c:16:5: note: previous implicit declaration of ‘prbs_borra_ctrl_en’ with type ‘void(uintptr_t)’ {aka ‘void(long unsigned int)’}\n   16 |     prbs_borra_ctrl_en(b);\n      |     ^~~~~~~~~~~~~~~~~~\nprbs_driver.c: In function ‘prbs_borra_ctrl_en’:\nprbs_driver.c:56:5: error: implicit declaration of function ‘prbs_pon_prbs_ctrl_en’; did you mean ‘prbs_borra_ctrl_en’? [-Werror=implicit-function-declaration]\n   56 |     prbs_pon_prbs_ctrl_en(base, 0u);\n      |     ^~~~~~~~~~~~~~~~~~~~~\n      |     prbs_borra_ctrl_en\nprbs_driver.c: At top level:\nprbs_driver.c:59:10: error: conflicting types for ‘prbs_errores_valor’; have ‘uint32_t(uintptr_t)’ {aka ‘unsigned int(long unsigned int)’}\n   59 | uint32_t prbs_errores_valor(uintptr_t base) {\n      |          ^~~~~~~~~~~~~~~~~~\nprbs_driver.c:26:24: note: previous implicit declaration of ‘prbs_errores_valor’ with type ‘int()’\n   26 |     uint32_t errores = prbs_errores_valor(b);\n      |                        ^~~~~~~~~~~~~~~~~~\nprbs_driver.c: In function ‘prbs_errores_valor’:\nprbs_driver.c:60:27: error: ‘PRBS_ERRORES_OFS’ undeclared (first use in this function)\n   60 |     return PRBS_REG(base, PRBS_ERRORES_OFS);\n      |                           ^~~~~~~~~~~~~~~~\nprbs_driver.c:61:1: error: control reaches end of non-void function [-Werror=return-type]\n   61 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 10.8,
+   "tokens": 582,
+   "tokens_prompt": 3341,
+   "espera_cerrojo": 0.0,
+   "lineas": 60,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "prbs_driver.c: In function ‘prbs_borra_ctrl_en’:\nprbs_driver.c:7:5: error: implicit declaration of function ‘prbs_pon_prbs_ctrl_en’; did you mean ‘prbs_pon_ctrl_en’? [-Werror=implicit-function-declaration]\n    7 |     prbs_pon_prbs_ctrl_en(base, 0u);\n      |     ^~~~~~~~~~~~~~~~~~~~~\n      |     prbs_pon_ctrl_en\nprbs_driver.c: In function ‘prbs_dispara_ctrl_inyecta’:\nprbs_driver.c:11:5: error: implicit declaration of function ‘prbs_pon_prbs_ctrl_inyecta’; did you mean ‘prbs_dispara_ctrl_inyecta’? [-Werror=implicit-function-declaration]\n   11 |     prbs_pon_prbs_ctrl_inyecta(base, 1u);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~\n      |     prbs_dispara_ctrl_inyecta\nprbs_driver.c: In function ‘ber_prueba’:\nprbs_driver.c:52:5: error: implicit declaration of function ‘espera’ [-Werror=implicit-function-declaration]\n   52 |     espera(1);\n      |     ^~~~~~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 11.8,
+   "tokens": 635,
+   "tokens_prompt": 4239,
+   "espera_cerrojo": 0.0,
+   "lineas": 64,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "             ^~~~~~~~~~~~~\nprbs_driver.c:7:20: note: each undeclared identifier is reported only once for each function it appears in\nprbs_driver.c:7:71: error: ‘PRBS_CTRL_EN_MSK’ undeclared (first use in this function)\n    7 |     PRBS_REG(base, PRBS_CTRL_OFS) = (PRBS_REG(base, PRBS_CTRL_OFS) & ~PRBS_CTRL_EN_MSK) | (v << PRBS_CTRL_EN_POS);\n      |                                                                       ^~~~~~~~~~~~~~~~\nprbs_driver.c:7:97: error: ‘PRBS_CTRL_EN_POS’ undeclared (first use in this function)\n    7 |     PRBS_REG(base, PRBS_CTRL_OFS) = (PRBS_REG(base, PRBS_CTRL_OFS) & ~PRBS_CTRL_EN_MSK) | (v << PRBS_CTRL_EN_POS);\n      |                                                                                                 ^~~~~~~~~~~~~~~~\nprbs_driver.c: In function ‘prbs_dispara_ctrl_inyecta’:\nprbs_driver.c:11:5: error: implicit declaration of function ‘prbs_pon_prbs_ctrl_inyecta’; did you mean ‘prbs_pon_prbs_ctrl_en’? [-Werror=implicit-function-declaration]\n   11 |     prbs_pon_prbs_ctrl_inyecta(base, 1u);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~\n      |     prbs_pon_prbs_ctrl_en\nprbs_driver.c: In function ‘prbs_errores_valor’:\nprbs_driver.c:15:27: error: ‘PRBS_ERRORES_OFS’ undeclared (first use in this function)\n   15 |     return PRBS_REG(base, PRBS_ERRORES_OFS);\n      |                           ^~~~~~~~~~~~~~~~\nprbs_driver.c: In function ‘ber_mide’:\nprbs_driver.c:22:5: error: implicit declaration of function ‘prbs_borra_ctrl_en’; did you mean ‘prbs_pon_prbs_ctrl_en’? [-Werror=implicit-function-declaration]\n   22 |     prbs_borra_ctrl_en(b);\n      |     ^~~~~~~~~~~~~~~~~~\n      |     prbs_pon_prbs_ctrl_en\nprbs_driver.c: In function ‘ber_prueba’:\nprbs_driver.c:52:5: error: implicit declaration of function ‘espera’ [-Werror=implicit-function-declaration]\n   52 |     espera(1);\n      |     ^~~~~~\nprbs_driver.c: At top level:\nprbs_driver.c:61:6: error: conflicting types for ‘prbs_borra_ctrl_en’; have ‘void(uintptr_t)’ {aka ‘void(long unsigned int)’} [-Werror]\n   61 | void prbs_borra_ctrl_en(uintptr_t base) {\n      |      ^~~~~~~~~~~~~~~~~~\nprbs_driver.c:22:5: note: previous implicit declaration of ‘prbs_borra_ctrl_en’ with type ‘void(uintptr_t)’ {aka ‘void(long unsigned int)’}\n   22 |     prbs_borra_ctrl_en(b);\n      |     ^~~~~~~~~~~~~~~~~~\nprbs_driver.c: In function ‘prbs_errores_valor’:\nprbs_driver.c:16:1: error: control reaches end of non-void function [-Werror=return-type]\n   16 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.1
+  }
+ ],
+ "fin": true
+}

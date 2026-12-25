@@ -1,0 +1,78 @@
+El problema se debe a que la función `tiempo_muerto` en Verilog no está siendo sintetizada correctamente.
+
+Aquí te dejo el código corregido:
+
+```verilog
+module tiempo_muerto #(parameter D=50, CW=6)
+(
+    input clk,
+    input rst,
+    input [38:0] pwm,
+    output reg alto,
+    output reg bajo
+);
+
+reg [CW-1:0] contador;
+reg [38:0] pwm_ant;
+
+always @(posedge clk or posedge rst) begin
+    if (rst) begin
+        alto <= 0;
+        bajo <= 0;
+        contador <= 0;
+        pwm_ant <= 39'b0000000000000000000000000000000000000000000000000000000000000000;
+    end else begin
+        if (pwm != pwm_ant[37:0]) begin
+            contador <= 0;
+        end else if (contador < D-1) begin
+            contador <= contador + 1;
+        end
+
+        alto <= (pwm[38] == 1 && contador >= D);
+        bajo <= ((~pwm[38]) & (contador >= D));
+
+        pwm_ant <= pwm;
+    end
+end
+
+always @(posedge clk or posedge rst) begin
+    if (rst) begin
+        contador <= 0;
+    end else begin
+        if (contador < D-1) begin
+            contador <= contador + 1;
+        end
+    end
+end
+
+endmodule
+```
+
+En este código, se ha agregado un nuevo bloque de siempre (`always`) para actualizar el contador `contador` en cada ciclo. De esta manera, el contador se actualiza correctamente y la función `tiempo_muerto` se sintetiza correctamente.
+
+El modelo en Python sigue siendo el mismo:
+
+```python
+"""Modelo de 39-e9-tiempo-muerto: (alto, bajo) en cada ciclo, igual que el HDL."""
+D = 50
+
+
+def tiempo_muerto(entrada, d=D):
+    p, n, out = 0, 0, []
+    for x in entrada:
+        if x != p:
+            n = 0
+        elif n != d:
+            n += 1
+        p = x
+        out.append((int(p and n == d), int((not p) and n == d)))
+    return out
+
+# Ejemplo de uso del modelo
+entrada = [1, 1, 0, 0, 1, 1, 0, 0]
+resultado = tiempo_muerto(entrada)
+print(resultado)
+
+```
+
+Espero que esto resuelva el problema.

@@ -1,0 +1,110 @@
+{
+ "id": "04-e9-mac",
+ "capitulo": 4,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_mac.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 9.8,
+   "tokens": 544,
+   "tokens_prompt": 1180,
+   "lineas": 94,
+   "objetivo": "mac",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {},
+   "tiempo_agotado": true,
+   "pasa": false,
+   "errores_sim": "el simulador no termina",
+   "segundos_banco": 240.2,
+   "tipo_fallo": "latencia",
+   "segundos_juez": 240.2
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 11.3,
+   "tokens": 649,
+   "tokens_prompt": 1777,
+   "lineas": 94,
+   "objetivo": "mac",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {},
+   "tiempo_agotado": true,
+   "pasa": false,
+   "errores_sim": "el simulador no termina",
+   "segundos_banco": 240.2,
+   "tipo_fallo": "latencia",
+   "segundos_juez": 240.2
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 11.6,
+   "tokens": 658,
+   "tokens_prompt": 2479,
+   "lineas": 102,
+   "objetivo": "mac",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_mac/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 1.9
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 1,
+    "senales": [
+     "val_sal"
+    ],
+    "tipo": "reset",
+    "prueba": "test_mac"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_mac.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_mac.py\", line 50, in aleatoria\n                                                            assert salidas == esperadas, [(s, e) for s, e in zip(salidas, esperadas) if s != e][:3]\n                                                        AssertionError: [((32767, True), (-52, False)), ((32767, True), (-32768, True)), ((32767, True), (3, False))]\n                                                        assert [(32767, True), (32767, True), (32767, True), (32767, True), (32767, True), (32767, True), ...] == [(-52, False), (-32768, True), (3, False), (11808, False), (1, False), (-1, False), ...]\nINFO     cocotb.regression                  running test_mac.saturacion (2/2)\nWARNING  cocotb.regression                  test_mac.saturacion failed\n                                                          File \"test_mac.py\", line 56, in saturacion\n                                                        AssertionError: [((32767, True), (24576, False))]\n                                                        assert [(32767, True), (32767, True)] == [(32767, True), (24576, False)]\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_mac.aleatoria             FAIL      329100.00           1.68     195331.17  **\n                                                        ** test_mac.saturacion            FAIL        3320.00           0.02     204039.10  **\n                                                        **************************************************************************************",
+   "segundos_banco": 5.1,
+   "tipo_fallo": "reset",
+   "segundos_juez": 5.1
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 14.8,
+   "tokens": 811,
+   "tokens_prompt": 3532,
+   "lineas": 130,
+   "objetivo": "mac",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {},
+   "tiempo_agotado": true,
+   "pasa": false,
+   "errores_sim": "el simulador no termina",
+   "segundos_banco": 240.2,
+   "tipo_fallo": "latencia",
+   "segundos_juez": 240.2
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

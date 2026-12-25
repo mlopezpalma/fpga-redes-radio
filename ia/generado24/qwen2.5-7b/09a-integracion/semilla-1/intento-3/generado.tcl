@@ -1,0 +1,43 @@
+set_param general.maxThreads 4
+
+set ip_repo_dir [lindex $argv 0]
+set output_dir [lindex $argv 1]
+
+create_project kv260 ${output_dir} -part xck26-sfvc784-2LV-c
+update_ip_catalog
+
+# Zynq Ultra PS E
+create_bd_cell -type ip -vlnv xilinx.com:ip:zynq_ultra_ps_e:3.5 zynq_ultra_ps_e_0
+set_property CONFIG.PRESET kv260 [get_bd_cells zynq_ultra_ps_e_0]
+set_property CONFIG.M_AXI_HPM0_FPD_ADDR_WIDTH.VALUE_SRC USER [get_bd_pins zynq_ultra_ps_e_0/M_AXI_HPM0_FPD_AWADDR]
+set_property CONFIG.ACLK_SRC pl_clk0 [get_bd_cells zynq_ultra_ps_e_0]
+
+# Proc Sys Reset
+create_bd_cell -type ip -vlnv xilinx.com:ip:proc_sys_reset:5.0 proc_sys_reset_0
+
+# SmartConnect
+create_bd_cell -type ip -vlnv xilinx.com:ip:smartconnect:2.1 sc_0
+set_property CONFIG.NUM_SI 1 [get_bd_cells sc_0]
+set_property CONFIG.SI_DATA_WIDTH.VALUE_SRC USER [get_bd_pins sc_0/SI_DATA]
+set_property CONFIG.SI_ADDR_WIDTH.VALUE_SRC USER [get_bd_pins sc_0/SI_ADDR]
+
+# Arbitro AXI
+create_ip -name arbiter -version 1.0 -vendor libro-fpga.libro.vivado-ip -library IP -module_name arbitro_0
+set_property CONFIG.ACLK_SRC pl_clk0 [get_bd_cells arbitro_0]
+set_property CONFIG.ARESETN_SRC peripheral_aresetn [get_bd_cells arbitro_0]
+
+# GPIO
+create_ip -name axi_gpio -version 2.0 -vendor xilinx.com -library ip -module_name gpio_0
+set_property CONFIG.C_GPIO_WIDTH 4 [get_bd_cells gpio_0]
+set_property CONFIG.C_ALL_INPUTS 1 [get_bd_cells gpio_0]
+set_property CONFIG.C_ALL_OUTPUTS 0 [get_bd_cells gpio_0]
+
+connect_bd_net [get_bd_pins arbitro_0/req] [get_bd_pins gpio_0/S_AXI_ARVALID]
+connect_bd_net [get_bd_pins gpio_0/S_AXI_AWREADY] [get_bd_pins arbitro_0/GNT]
+assign_bd_address [get_bd_addr_segs {sc_0/Data/RegSlice_Out/Intellisignal/Write Address Channel/AXI4GenericMem cbd2365d-79f8-431a-bc4b-c25e6d000000}]
+
+# Validate BD Design
+validate_bd_design
+
+# Save the design
+save [current_bd_file]

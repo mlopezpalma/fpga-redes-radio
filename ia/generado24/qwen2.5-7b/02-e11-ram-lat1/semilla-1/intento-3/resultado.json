@@ -1,0 +1,32 @@
+{
+ "intento": 3,
+ "segundos_generacion": 47.8,
+ "tokens": 407,
+ "tokens_prompt": 3337,
+ "lineas": 45,
+ "objetivo": "ram",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_ram/icarus": {
+   "pasan": 0,
+   "fallan": 4,
+   "segundos": 1.2
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 2050,
+  "senales": [
+   "rdata"
+  ],
+  "lsb1": 0.0,
+  "prueba": "test_ram"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_ram.llena_y_lee failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_ram.py\", line 56, in llena_y_lee\n                                                            assert errores == 0, f\"{errores} ciclos distintos del modelo\"\n                                                        AssertionError: 1 ciclos distintos del modelo\n                                                        assert 1 == 0\nINFO     cocotb.regression                  running test_ram.lee_mientras_escribe (2/4)\nWARNING  cocotb.regression                  test_ram.lee_mientras_escribe failed\n                                                          File \"test_ram.py\", line 65, in lee_mientras_escribe\nINFO     cocotb.regression                  running test_ram.aleatoria (3/4)\nWARNING  cocotb.regression                  test_ram.aleatoria failed\n                                                          File \"test_ram.py\", line 77, in aleatoria\n                                                        AssertionError: 1811 ciclos distintos del modelo\n                                                        assert 1811 == 0\nINFO     cocotb.regression                  running test_ram.arranque (4/4)\nWARNING  cocotb.regression                  test_ram.arranque failed\n                                                          File \"test_ram.py\", line 89, in arranque\nINFO     cocotb.regression                  ***************************************************************************************\n                                                        ** test_ram.llena_y_lee            FAIL       20501.00           0.16     129826.32  **\n                                                        ** test_ram.lee_mientras_escribe   FAIL          81.00           0.00      47473.56  **\n                                                        ** test_ram.aleatoria              FAIL       60661.00           0.49     123678.24  **\n                                                        ** test_ram.arranque               FAIL          91.00           0.00      41525.21  **\n                                                        ***************************************************************************************",
+ "segundos_banco": 5.8,
+ "tipo_fallo": "otro"
+}

@@ -1,0 +1,44 @@
+Entendido, los errores indican que `overflow_val` es una variable escalara (no un vector), por lo que no se puede hacer una selección de partes de ella. Vamos a corregir esto asegurándonos de que `overflow_val` sea un vector y ajustar las asignaciones correspondientes.
+
+Aquí tienes el código completo corregido:
+
+```verilog
+module mac #(parameter W=16, parameter G=8, parameter FO=15) (
+    input clk,
+    input rst,
+    input val,
+    input ult,
+    input signed [W-1:0] a,
+    input signed [W-1:0] b,
+    output reg val_sal,
+    output reg signed [W-1:0] y,
+    output reg desb
+);
+    reg signed [2*W+G-1:0] accu;
+    reg [W-1:0] overflow_val;
+
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
+            val_sal <= 0;
+            y <= 0;
+            desb <= 0;
+            accu <= 0;
+        end else if (val && !ult) begin
+            accu <= accu + a * b;
+        end else if (ult) begin
+            overflow_val = (accu >> ((2*W+G)-FO)) - (accu >> (2*W+G));
+            y <= overflow_val[W-1:0];
+            desb <= 1'b1;
+            accu <= {overflow_val[W-1], y};
+            val_sal <= 1;
+        end else if (!val) begin
+            val_sal <= 0;
+            desb <= 0;
+            accu <= 0;
+        end
+    end
+
+endmodule
+```
+
+Este código corrige el problema de selección de partes de un escalar, asegurando que `overflow_val` sea un vector y ajustando las asignaciones correspondientes.

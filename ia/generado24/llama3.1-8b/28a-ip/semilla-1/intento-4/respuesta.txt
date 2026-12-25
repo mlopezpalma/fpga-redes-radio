@@ -1,0 +1,70 @@
+Me parece que el problema es que no se encuentra el archivo `fft_ts.v` en la ruta especificada.
+
+Parece que el modelo `modelo.py` genera los archivos de datos necesarios, pero no se menciona la generación del archivo `fft_ts.v`.
+
+Aquí está el archivo `ip.yaml` completo y corregido:
+
+```yaml
+nombre: fft
+titulo: FFT radix-2 SDF de N = 256 puntos
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: fft_ts
+  ficheros: [hdl/28a-fft/rtl/fft.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos:
+    {puerto: 0}
+parametros:
+  N:     {valor: 256, descripcion: puntos}
+  W:     {valor: 16, descripcion: bits de datos}
+  ESCALA: {valor: -1, expone: true}
+  INVERSA: {valor: 0, descripcion: transformada inversa}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: conteo de muestras}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      ultimo: "@cada N"
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: "~llena"
+      pide: lee
+      latencia: 2*N + 3*W.bit_length() + 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: sal_k, puerto: sal_k, descripcion: ..., reposo: 1}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*255"}
+      salidas: {y: "modelo.fft(x)"}
+```
+
+Y luego debemos ejecutar el modelo `modelo.py` para generar los archivos de datos necesarios y el archivo `fft.v`:
+
+```bash
+python modelo.py
+```
+
+Esto generará los archivos `w256.hex`, `w512.hex`, etc. en la carpeta `hdl/28a-fft/rtl`, así como el archivo `fft.v`. Ahora debería poder crear la IP sin problemas.

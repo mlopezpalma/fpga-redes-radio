@@ -1,0 +1,82 @@
+{
+ "id": "57-e9-rf64",
+ "capitulo": 57,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 21.1,
+   "tokens": 1194,
+   "tokens_prompt": 1204,
+   "lineas": 90,
+   "objetivo": "mlp_hls4ml",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "26: error: Cannot assign to array b1. Did you forget a word index?\ngenerado.v:27: error: Cannot assign to array W2. Did you forget a word index?\ngenerado.v:28: error: Cannot assign to array b2. Did you forget a word index?\ngenerado.v:30: error: peso is not a valid l-value in mlp_hls4ml.\ngenerado.v:20:      : peso is declared here as wire.\ngenerado.v:31: error: cannot perform a part select on array W1.\ngenerado.v:32: error: cannot perform a part select on array b1.\ngenerado.v:33: error: peso is not a valid l-value in mlp_hls4ml.\ngenerado.v:20:      : peso is declared here as wire.\ngenerado.v:34: error: cannot perform a part select on array W2.\ngenerado.v:35: error: cannot perform a part select on array b2.\ngenerado.v:44: error: Cannot assign to array a1. Did you forget a word index?\ngenerado.v:47: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:47: error: Part select expressions must be constant.\ngenerado.v:47:      : This lsb expression violates the rule: (('sd5)*(BZ))+(i)\ngenerado.v:47: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:47: error: Part select expressions must be constant.\ngenerado.v:47:      : This msb expression violates the rule: ((('sd5)*(BZ))+(i))+('sd3)\ngenerado.v:47: error: Array cannot be indexed by a range.\ngenerado.v:47: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:47: error: Part select expressions must be constant.\ngenerado.v:47:      : This lsb expression violates the rule: (('sd5)*(BZ))+(i)\ngenerado.v:47: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:47: error: Part select expressions must be constant.\ngenerado.v:47:      : This msb expression violates the rule: ((('sd5)*(BZ))+(i))+('sd3)\ngenerado.v:67: error: z is not a valid l-value in mlp_hls4ml.\ngenerado.v:7:      : z is declared here as wire.\ngenerado.v:69: error: Unable to bind wire/reg/memory `N1' in `mlp_hls4ml.$ivl_for_loop2'\ngenerado.v:71: error: z[((BZ)*(i))+(j)] is not a valid l-value in mlp_hls4ml.$ivl_for_loop2.$ivl_for_loop3.\ngenerado.v:7:      : z[((BZ)*(i))+(j)] is declared here as wire.\ngenerado.v:76: error: Unable to bind wire/reg/memory `N1' in `mlp_hls4ml.$ivl_for_loop4'\ngenerado.v:78: error: z[((BZ)*(i))+(j)] is not a valid l-value in mlp_hls4ml.$ivl_for_loop4.$ivl_for_loop5.\ngenerado.v:7:      : z[((BZ)*(i))+(j)] is declared here as wire.\n29 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 19.5,
+   "tokens": 1036,
+   "tokens_prompt": 3420,
+   "lineas": 94,
+   "objetivo": "mlp_hls4ml",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "warning: Some design elements have no explicit time unit and/or\n       : time precision. This may cause confusing timing results.\n       : Affected design elements are:\n       :   -- module mlp_hls4ml declared here: generado.v:1\ngenerado.v:30: error: Cannot assign to array w1. Did you forget a word index?\ngenerado.v:31: error: Cannot assign to array b1. Did you forget a word index?\ngenerado.v:32: error: Cannot assign to array w2. Did you forget a word index?\ngenerado.v:33: error: Cannot assign to array b2. Did you forget a word index?\ngenerado.v:35: error: peso is not a valid l-value in mlp_hls4ml.\ngenerado.v:24:      : peso is declared here as wire.\ngenerado.v:36: error: cannot perform a part select on array w1.\ngenerado.v:37: error: cannot perform a part select on array b1.\ngenerado.v:46: error: Cannot assign to array a1. Did you forget a word index?\ngenerado.v:51: error: A reference to a wire or reg (`j') is not allowed in a constant expression.\ngenerado.v:51: error: Part select expressions must be constant.\ngenerado.v:51:      : This lsb expression violates the rule: (('sd5)*(BZ))+(j)\ngenerado.v:51: error: A reference to a wire or reg (`j') is not allowed in a constant expression.\ngenerado.v:51: error: Part select expressions must be constant.\ngenerado.v:51:      : This msb expression violates the rule: ((('sd5)*(BZ))+(j))+('sd3)\ngenerado.v:51: error: Array cannot be indexed by a range.\ngenerado.v:51: error: A reference to a wire or reg (`j') is not allowed in a constant expression.\ngenerado.v:51: error: Part select expressions must be constant.\ngenerado.v:51:      : This lsb expression violates the rule: (('sd5)*(BZ))+(j)\ngenerado.v:51: error: A reference to a wire or reg (`j') is not allowed in a constant expression.\ngenerado.v:51: error: Part select expressions must be constant.\ngenerado.v:51:      : This msb expression violates the rule: ((('sd5)*(BZ))+(j))+('sd3)\ngenerado.v:72: error: z is not a valid l-value in mlp_hls4ml.\ngenerado.v:7:      : z is declared here as wire.\ngenerado.v:77: error: z[((BZ)*(i))+(j)] is not a valid l-value in mlp_hls4ml.$ivl_for_loop2.$unm_blk_15.\ngenerado.v:7:      : z[((BZ)*(i))+(j)] is declared here as wire.\ngenerado.v:82: error: z[((BZ)*(i))+(j)] is not a valid l-value in mlp_hls4ml.$ivl_for_loop2.$unm_blk_15.\ngenerado.v:7:      : z[((BZ)*(i))+(j)] is declared here as wire.\n20 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 20.8,
+   "tokens": 1082,
+   "tokens_prompt": 5214,
+   "lineas": 94,
+   "objetivo": "mlp_hls4ml",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "warning: Some design elements have no explicit time unit and/or\n       : time precision. This may cause confusing timing results.\n       : Affected design elements are:\n       :   -- module mlp_hls4ml declared here: generado.v:1\ngenerado.v:30: error: Cannot assign to array w1. Did you forget a word index?\ngenerado.v:31: error: Cannot assign to array b1. Did you forget a word index?\ngenerado.v:32: error: Cannot assign to array w2. Did you forget a word index?\ngenerado.v:33: error: Cannot assign to array b2. Did you forget a word index?\ngenerado.v:35: error: peso is not a valid l-value in mlp_hls4ml.\ngenerado.v:24:      : peso is declared here as wire.\ngenerado.v:36: error: cannot perform a part select on array w1.\ngenerado.v:37: error: cannot perform a part select on array b1.\ngenerado.v:46: error: Cannot assign to array a1. Did you forget a word index?\ngenerado.v:51: error: A reference to a wire or reg (`j') is not allowed in a constant expression.\ngenerado.v:51: error: Part select expressions must be constant.\ngenerado.v:51:      : This lsb expression violates the rule: (('sd5)*(BZ))+(j)\ngenerado.v:51: error: A reference to a wire or reg (`j') is not allowed in a constant expression.\ngenerado.v:51: error: Part select expressions must be constant.\ngenerado.v:51:      : This msb expression violates the rule: ((('sd5)*(BZ))+(j))+('sd3)\ngenerado.v:51: error: Array cannot be indexed by a range.\ngenerado.v:51: error: A reference to a wire or reg (`j') is not allowed in a constant expression.\ngenerado.v:51: error: Part select expressions must be constant.\ngenerado.v:51:      : This lsb expression violates the rule: (('sd5)*(BZ))+(j)\ngenerado.v:51: error: A reference to a wire or reg (`j') is not allowed in a constant expression.\ngenerado.v:51: error: Part select expressions must be constant.\ngenerado.v:51:      : This msb expression violates the rule: ((('sd5)*(BZ))+(j))+('sd3)\ngenerado.v:72: error: z is not a valid l-value in mlp_hls4ml.\ngenerado.v:7:      : z is declared here as wire.\ngenerado.v:77: error: z[((BZ)*(i))+(j)] is not a valid l-value in mlp_hls4ml.$ivl_for_loop2.$unm_blk_15.\ngenerado.v:7:      : z[((BZ)*(i))+(j)] is declared here as wire.\ngenerado.v:82: error: z[((BZ)*(i))+(j)] is not a valid l-value in mlp_hls4ml.$ivl_for_loop2.$unm_blk_15.\ngenerado.v:7:      : z[((BZ)*(i))+(j)] is declared here as wire.\n20 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 22.1,
+   "tokens": 1102,
+   "tokens_prompt": 7054,
+   "lineas": 94,
+   "objetivo": "mlp_hls4ml",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "warning: Some design elements have no explicit time unit and/or\n       : time precision. This may cause confusing timing results.\n       : Affected design elements are:\n       :   -- module mlp_hls4ml declared here: generado.v:1\ngenerado.v:30: error: Cannot assign to array w1. Did you forget a word index?\ngenerado.v:31: error: Cannot assign to array b1. Did you forget a word index?\ngenerado.v:32: error: Cannot assign to array w2. Did you forget a word index?\ngenerado.v:33: error: Cannot assign to array b2. Did you forget a word index?\ngenerado.v:35: error: peso is not a valid l-value in mlp_hls4ml.\ngenerado.v:24:      : peso is declared here as wire.\ngenerado.v:36: error: cannot perform a part select on array w1.\ngenerado.v:37: error: cannot perform a part select on array b1.\ngenerado.v:46: error: Cannot assign to array a1. Did you forget a word index?\ngenerado.v:51: error: A reference to a wire or reg (`j') is not allowed in a constant expression.\ngenerado.v:51: error: Part select expressions must be constant.\ngenerado.v:51:      : This lsb expression violates the rule: (('sd5)*(BZ))+(j)\ngenerado.v:51: error: A reference to a wire or reg (`j') is not allowed in a constant expression.\ngenerado.v:51: error: Part select expressions must be constant.\ngenerado.v:51:      : This msb expression violates the rule: ((('sd5)*(BZ))+(j))+('sd3)\ngenerado.v:51: error: Array cannot be indexed by a range.\ngenerado.v:51: error: A reference to a wire or reg (`j') is not allowed in a constant expression.\ngenerado.v:51: error: Part select expressions must be constant.\ngenerado.v:51:      : This lsb expression violates the rule: (('sd5)*(BZ))+(j)\ngenerado.v:51: error: A reference to a wire or reg (`j') is not allowed in a constant expression.\ngenerado.v:51: error: Part select expressions must be constant.\ngenerado.v:51:      : This msb expression violates the rule: ((('sd5)*(BZ))+(j))+('sd3)\ngenerado.v:72: error: z is not a valid l-value in mlp_hls4ml.\ngenerado.v:7:      : z is declared here as wire.\ngenerado.v:77: error: z[((BZ)*(i))+(j)] is not a valid l-value in mlp_hls4ml.$ivl_for_loop2.$unm_blk_15.\ngenerado.v:7:      : z[((BZ)*(i))+(j)] is declared here as wire.\ngenerado.v:82: error: z[((BZ)*(i))+(j)] is not a valid l-value in mlp_hls4ml.$ivl_for_loop2.$unm_blk_15.\ngenerado.v:7:      : z[((BZ)*(i))+(j)] is declared here as wire.\n20 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

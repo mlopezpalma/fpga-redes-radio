@@ -1,0 +1,68 @@
+nombre: 58b-dpu-kv260
+titulo: DPU KV260
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: dpuczdx8g_4_1
+  ficheros: [hdl/58b-dpu-kv260/dpuczdx8g_4_1.v]
+  datos: []
+  reloj: clk
+  reset: rst_n
+  habilita: CTRL.EN
+  fijos:
+    {puerto: 0}
+parametros:
+  N:     {valor: 4096, descripcion: tamaños de la memoria}
+  F_CLK: {valor: 299997000, expone: true}   # expone: parámetro de la IP (solo si no cambia anchos de puertos)
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: conteo de accesos}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: dpu_o, puerto: dpu_o, descripcion: ..., reposo: 1}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.fir(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+relojes:
+  - {nombre: aclk_dpu, puerto: dpu/s_axi_aclk, reset: dpu/s_axi_aresetn}
+  - {nombre: m_axi_dpu_aclk, puerto: dpu/m_axi_dpu_aclk, reset: dpu/m_axi_dpu_aresetn}
+  - {nombre: dpu_2x_clk, puerto: dpu/dpu_2x_clk, reset: dpu/dpu_2x_rst_n}
+nucleo.reloj: null
+flujos.salida[].relacion: "1:4"
+flujos.salida[].ultimo: "@cada 16"
+nativo:
+  bus: axi4lite
+  prefijo: dpu_
+  latencia_lectura: 1
+  error: false
+  fuera_lee_cero: true
+compuesta:
+  celdas:
+    - {nombre: dpuczdx8g, diseno: DPU_IP + "/xilinx.com/ip/dpuczdx8g:4.1"}
+  conexiones:
+    [[m_axis_dpu_o, s_axis_x]]
+hls:
+  fuentes: [hdl/58b-dpu-kv260/dpuczdx8g_4_1.cpp]
+  incluye: [hdl/58b-dpu-kv260/dpuczdx8g_4_1.h]
+  funcion: dpuczdx8g
+  argumentos:
+    - {nombre: x, tipo: "hls::stream<dato_t> &", interfaz: axis, sentido: entrada, signo: true}
+nucleo.anchos: {sal_k: "$clog2(N)"}
+flujos[].datos: [sal_re, sal_im]
+flujos[].usuario: sal_k
+prueba.secuencia:
+  - {nombre: div, pasos: [{escribe: {DIVIDENDO: 1000}}, {espera: 10}, {lee: {COCIENTE: "1000 // 7"}}]}

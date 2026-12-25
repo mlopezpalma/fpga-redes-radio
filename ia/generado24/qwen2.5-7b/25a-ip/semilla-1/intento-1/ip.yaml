@@ -1,0 +1,57 @@
+nombre: sigma_delta_ip
+titulo: Sigma-Delta D/A Converter
+version: "1.0"
+modelo: modelo.py
+
+nucleo:
+  modulo: sigma_delta_ts
+  ficheros: [rtl/sigma_delta_ts.v]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+
+parametros:
+  W: {valor: 16, descripcion: Width of the integrator}
+  ORDEN: {valor: 2, expone: true}
+
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Control enable}
+  - nombre: MUESTRA
+    acceso: rw
+    puerto: muestra
+    reset: 0
+    descripcion: Input sample
+
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+
+conduits:
+  - {nombre: muestra, programa: {CTRL.EN: 1}, arranque: 0, ciclos: 300, salidas: "<dict puerto: lista>"}
+    programas:
+      - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}:
+        - {nombre: muestra, programa: "32767", ciclos: 50}
+        - {nombre: muestra, programa: "-32768", ciclos: 100}
+
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.sigma_delta(x, W=16, ORDEN=2, G=5)"}
+

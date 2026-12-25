@@ -1,0 +1,25 @@
+A continuación, te presento el código `costas_mide.c` que cumple con los requisitos:
+
+```c
+#include "costas.h"
+
+int costas_arranca(uintptr_t base, int qpsk, uint32_t fcw0) {
+    if (costas_comprueba(base) == -1) return -1;
+    
+    costas_pon_ctrl_en(base, 0);
+    costas_pon_ctrl_qpsk(base, COSTAS_PON(COSTAS_CTRL_QPSK, qpsk));
+    costas_pon_fcw0_valor(base, fcw0);
+    costas_pon_ctrl_en(base, 1);
+    
+    return 0;
+}
+
+double costas_desvio_hz(uintptr_t base, double fs_hz) {
+    int32_t frec = costas_frec_valor(base);
+    return (frec * fs_hz) / (1 << 32);
+}
+```
+
+Este código utiliza las macros y funciones definidas en `costas.h` para implementar las dos funciones requeridas. La función `costas_arranca` inicializa el controlador Costas con los parámetros proporcionados, mientras que la función `costas_desvio_hz` calcula el desvío de frecuencia corregido por el lazo en Hz.
+
+Recuerda compilar el código con el comando indicado en el mensaje del juez.

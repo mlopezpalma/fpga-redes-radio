@@ -1,0 +1,83 @@
+{
+ "id": "24-e9-dir-bancos",
+ "capitulo": 24,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_e9.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 126.2,
+   "tokens": 6144,
+   "tokens_prompt": 5960,
+   "lineas": 715,
+   "objetivo": "sdram_bancos",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:1: warning: macro verilog undefined (and assumed null) at this point.\ngenerado.v:1: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 94.5,
+   "tokens": 4274,
+   "tokens_prompt": 12185,
+   "lineas": 484,
+   "objetivo": "sdram_bancos",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:72: syntax error\ngenerado.v:72: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 22.8,
+   "tokens": 792,
+   "tokens_prompt": 10624,
+   "lineas": 88,
+   "objetivo": "sdram_bancos",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "error: Unable to find the root module \"sdram_bancos\" in the Verilog source.\n     : Perhaps ``-s sdram_bancos'' is incorrect?\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 16.6,
+   "tokens": 780,
+   "tokens_prompt": 11506,
+   "lineas": 88,
+   "objetivo": "sdram_bancos",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "error: Unable to find the root module \"sdram_bancos\" in the Verilog source.\n     : Perhaps ``-s sdram_bancos'' is incorrect?\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

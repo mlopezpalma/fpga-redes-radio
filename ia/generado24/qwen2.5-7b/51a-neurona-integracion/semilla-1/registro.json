@@ -1,0 +1,78 @@
+{
+ "id": "51a-neurona-integracion",
+ "capitulo": 51,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "ip/sw/neurona.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 6.9,
+   "tokens": 380,
+   "tokens_prompt": 1184,
+   "espera_cerrojo": 0.0,
+   "lineas": 51,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "neurona.c: In function ‘neurona_programa’:\nneurona.c:16:5: error: implicit declaration of function ‘frexp’ [-Werror=implicit-function-declaration]\n   16 |     frexp(M, &desp);\n      |     ^~~~~\nneurona.c:5:1: note: include ‘<math.h>’ or provide a declaration of ‘frexp’\n    4 | #include \"neurona.h\"\n  +++ |+#include <math.h>\n    5 | \nneurona.c:16:5: error: incompatible implicit declaration of built-in function ‘frexp’ [-Werror=builtin-declaration-mismatch]\n   16 |     frexp(M, &desp);\n      |     ^~~~~\nneurona.c:16:5: note: include ‘<math.h>’ or provide a declaration of ‘frexp’\nneurona.c: In function ‘main’:\nneurona.c:39:33: error: implicit declaration of function ‘mmap’ [-Werror=implicit-function-declaration]\n   39 |     uintptr_t base = (uintptr_t)mmap(NULL, NEURONA_TAMANO, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);\n      |                                 ^~~~\nneurona.c:39:60: error: ‘PROT_READ’ undeclared (first use in this function)\n   39 |     uintptr_t base = (uintptr_t)mmap(NULL, NEURONA_TAMANO, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);\n      |                                                            ^~~~~~~~~\nneurona.c:39:60: note: each undeclared identifier is reported only once for each function it appears in\nneurona.c:39:72: error: ‘PROT_WRITE’ undeclared (first use in this function)\n   39 |     uintptr_t base = (uintptr_t)mmap(NULL, NEURONA_TAMANO, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);\n      |                                                                        ^~~~~~~~~~\nneurona.c:39:84: error: ‘MAP_SHARED’ undeclared (first use in this function)\n   39 |     uintptr_t base = (uintptr_t)mmap(NULL, NEURONA_TAMANO, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);\n      |                                                                                    ^~~~~~~~~~\nneurona.c:39:96: error: ‘fd’ undeclared (first use in this function)\n   39 |     uintptr_t base = (uintptr_t)mmap(NULL, NEURONA_TAMANO, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);\n      |                                                                                                ^~\nneurona.c:47:5: error: implicit declaration of function ‘munmap’ [-Werror=implicit-function-declaration]\n   47 |     munmap((void*)base, NEURONA_TAMANO);\n      |     ^~~~~~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 7.8,
+   "tokens": 435,
+   "tokens_prompt": 2260,
+   "espera_cerrojo": 0.0,
+   "lineas": 61,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "neurona.c: In function ‘main’:\nneurona.c:47:33: error: implicit declaration of function ‘mmap’ [-Werror=implicit-function-declaration]\n   47 |     uintptr_t base = (uintptr_t)mmap(NULL, NEURONA_TAMANO, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);\n      |                                 ^~~~\nneurona.c:47:60: error: ‘PROT_READ’ undeclared (first use in this function)\n   47 |     uintptr_t base = (uintptr_t)mmap(NULL, NEURONA_TAMANO, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);\n      |                                                            ^~~~~~~~~\nneurona.c:47:60: note: each undeclared identifier is reported only once for each function it appears in\nneurona.c:47:72: error: ‘PROT_WRITE’ undeclared (first use in this function)\n   47 |     uintptr_t base = (uintptr_t)mmap(NULL, NEURONA_TAMANO, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);\n      |                                                                        ^~~~~~~~~~\nneurona.c:47:84: error: ‘MAP_SHARED’ undeclared (first use in this function)\n   47 |     uintptr_t base = (uintptr_t)mmap(NULL, NEURONA_TAMANO, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);\n      |                                                                                    ^~~~~~~~~~\nneurona.c:50:9: error: implicit declaration of function ‘close’; did you mean ‘fclose’? [-Werror=implicit-function-declaration]\n   50 |         close(fd);\n      |         ^~~~~\n      |         fclose\nneurona.c:56:5: error: implicit declaration of function ‘munmap’ [-Werror=implicit-function-declaration]\n   56 |     munmap((void*)base, NEURONA_TAMANO);\n      |     ^~~~~~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 8.1,
+   "tokens": 442,
+   "tokens_prompt": 3179,
+   "espera_cerrojo": 0.0,
+   "lineas": 62,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "neurona.c: In function ‘main’:\nneurona.c:51:9: error: implicit declaration of function ‘close’; did you mean ‘fclose’? [-Werror=implicit-function-declaration]\n   51 |         close(fd);\n      |         ^~~~~\n      |         fclose\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 8.1,
+   "tokens": 445,
+   "tokens_prompt": 3736,
+   "espera_cerrojo": 0.0,
+   "lineas": 62,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "neurona.c: In function ‘main’:\nneurona.c:51:9: error: implicit declaration of function ‘close’; did you mean ‘fclose’? [-Werror=implicit-function-declaration]\n   51 |         close(fd);\n      |         ^~~~~\n      |         fclose\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true
+}

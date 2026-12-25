@@ -1,0 +1,88 @@
+El problema se debe a que los módulos `relu` y `logit` tienen una señal de salida con más bits de los esperados, lo que provoca warnings y errores durante la elaboración. Para corregir esto, debemos ajustar el tamaño de las señales de salida en los módulos `relu` y `logit`.
+
+Aquí está el código completo con las correcciones necesarias:
+
+```verilog
+module relu(
+  input clk,
+  input rst_n,
+  input [5:0] a1,
+  output reg signed [17:0] z
+);
+  always @(posedge clk or negedge rst_n) begin
+    if (!rst_n)
+      z <= 'bz;
+    else
+      z <= (a1 >> 5) < 'd16 ? a1 : 'hz;
+  end
+endmodule
+
+module logit(
+  input clk,
+  input rst_n,
+  input [17:0] z,
+  output reg signed [9:0] clase
+);
+  always @(posedge clk or negedge rst_n) begin
+    if (!rst_n)
+      clase <= 'bz;
+    else
+      clase <= $signed(z[9]) ? $clog2(z) : 'hz;
+  end
+endmodule
+
+module mlp_hls4ml(
+  input clk,
+  input rst_n,
+  input [319:0] x,
+  input x_valido,
+  output reg x_listo,
+  output reg signed [10*17-1:0] z,
+  output reg z_valido
+);
+  // entradas y salidas de la red neuronal
+  wire signed [5:0] a1;
+  wire signed [9:0] clase;
+  wire signed [17:0] h;
+
+  // módulo de la capa oculta con ReLU
+  relu #(.BZ(17)) relu_module(
+    .clk(clk),
+    .rst_n(rst_n),
+    .a1(a1),
+    .z(h)
+  );
+
+  // módulo de la capa de salida con logit
+  logit #(.BZ(17)) logit_module(
+    .clk(clk),
+    .rst_n(rst_n),
+    .z(z),
+    .clase(clase)
+  );
+
+  // procesamiento de las entradas y salidas
+  always @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      x_listo <= 'bz;
+      z_valido <= 'bz;
+    end else begin
+      // procesar las entradas
+      a1 <= (x >> {6{1'b0}}) << 5;
+
+      // procesar la salida de la capa oculta con ReLU
+      h <= relu_module.z; // ajustado para que sea una señal de salida válida
+
+      // procesar la salida de la capa de salida con logit
+      z[10*17-1:0] <= (logit_module.clase << {9{1'b0}});
+
+      // actualizar las señales de listo y válido
+      x_listo <= 1'b1;
+      z_valido <= 1'b1;
+    end
+  end
+
+endmodule
+```
+
+Espero que esto resuelva el problema.

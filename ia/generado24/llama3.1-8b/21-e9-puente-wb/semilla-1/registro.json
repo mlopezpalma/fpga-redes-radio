@@ -1,0 +1,83 @@
+{
+ "id": "21-e9-puente-wb",
+ "capitulo": 21,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_puente.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 26.0,
+   "tokens": 1471,
+   "tokens_prompt": 1270,
+   "lineas": 147,
+   "objetivo": "puente_wb_axil",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:50: warning: extra digits given for sized hex constant.\ngenerado.v:56: warning: extra digits given for sized hex constant.\ngenerado.v:120: warning: extra digits given for sized hex constant.\npwm_axil.v:62: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 25.5,
+   "tokens": 1422,
+   "tokens_prompt": 2850,
+   "lineas": 147,
+   "objetivo": "puente_wb_axil",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:50: warning: extra digits given for sized hex constant.\ngenerado.v:56: warning: extra digits given for sized hex constant.\ngenerado.v:120: warning: extra digits given for sized hex constant.\npwm_axil.v:62: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 26.0,
+   "tokens": 1406,
+   "tokens_prompt": 4381,
+   "lineas": 147,
+   "objetivo": "puente_wb_axil",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "pwm_axil.v:62: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 29.6,
+   "tokens": 1546,
+   "tokens_prompt": 5848,
+   "lineas": 172,
+   "objetivo": "puente_wb_axil",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "pwm_axil.v:62: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

@@ -1,0 +1,14 @@
+{
+ "intento": 3,
+ "segundos_generacion": 8.2,
+ "tokens": 457,
+ "tokens_prompt": 2595,
+ "espera_cerrojo": 0.0,
+ "lineas": 45,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "C que no compila",
+ "errores": "barrido.c: In function ‘main’:\nbarrido.c:29:21: error: storage size of ‘start_time’ isn’t known\n   29 |     struct timespec start_time, end_time;\n      |                     ^~~~~~~~~~\nbarrido.c:29:33: error: storage size of ‘end_time’ isn’t known\n   29 |     struct timespec start_time, end_time;\n      |                                 ^~~~~~~~\nbarrido.c:30:5: error: implicit declaration of function ‘clock_gettime’ [-Werror=implicit-function-declaration]\n   30 |     clock_gettime(CLOCK_MONOTONIC_RAW, &start_time);\n      |     ^~~~~~~~~~~~~\nbarrido.c:30:19: error: ‘CLOCK_MONOTONIC_RAW’ undeclared (first use in this function)\n   30 |     clock_gettime(CLOCK_MONOTONIC_RAW, &start_time);\n      |                   ^~~~~~~~~~~~~~~~~~~\nbarrido.c:30:19: note: each undeclared identifier is reported only once for each function it appears in\nbarrido.c:34:9: error: implicit declaration of function ‘nanosleep’ [-Werror=implicit-function-declaration]\n   34 |         nanosleep(&((struct timespec){.tv_nsec = 100000000}), NULL); // Espera 100 ms\n      |         ^~~~~~~~~\nbarrido.c:34:40: error: ‘struct timespec’ has no member named ‘tv_nsec’\n   34 |         nanosleep(&((struct timespec){.tv_nsec = 100000000}), NULL); // Espera 100 ms\n      |                                        ^~~~~~~\nbarrido.c:34:50: error: excess elements in struct initializer [-Werror]\n   34 |         nanosleep(&((struct timespec){.tv_nsec = 100000000}), NULL); // Espera 100 ms\n      |                                                  ^~~~~~~~~\nbarrido.c:34:50: note: (near initialization for ‘(anonymous)’)\nbarrido.c:34:38: error: invalid use of undefined type ‘struct timespec’\n   34 |         nanosleep(&((struct timespec){.tv_nsec = 100000000}), NULL); // Espera 100 ms\n      |                                      ^\nbarrido.c:29:33: error: unused variable ‘end_time’ [-Werror=unused-variable]\n   29 |     struct timespec start_time, end_time;\n      |                                 ^~~~~~~~\nbarrido.c:29:21: error: unused variable ‘start_time’ [-Werror=unused-variable]\n   29 |     struct timespec start_time, end_time;\n      |                     ^~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

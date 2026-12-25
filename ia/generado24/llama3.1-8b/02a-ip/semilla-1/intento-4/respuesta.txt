@@ -1,0 +1,61 @@
+El error se debe a que en el flujo de entrada `ab` está configurado para utilizar el campo `~llena`, pero el núcleo `mac` no tiene un puerto llamado `llena`.
+
+En su lugar, podemos utilizar el campo `EN` del registro `CTRL` como señal de habilitación para el flujo de entrada `ab`. Aquí te dejo el archivo `ip.yaml` corregido:
+```yaml
+nombre: mac
+titulo: MAC (16, 16, 40)
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: mac
+  ficheros: [rtl/mac.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  WA:     {valor: 16, descripcion: ancho de entrada a}
+  WB:     {valor: 16, descripcion: ancho de entrada b}
+  WACC:   {valor: 40, descripcion: anchos de salida acc}
+registros:
+  - nombre: FORMA
+    desp: 0x04
+    descripcion: Configuración del núcleo
+    campos:
+      - {nombre: WA, bits: "8", acceso: ro, puerto: , descripcion: ancho de entrada a}
+      - {nombre: WB, bits: "8", acceso: ro, puerto: , descripcion: ancho de entrada b}
+      - {nombre: WACC, bits: "8", acceso: ro, puerto: , descripcion: anchos de salida acc}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: conteo de sumas realizadas}
+flujos:
+  entrada:
+    - nombre: ab
+      datos: [a, b]
+      valido: en
+      listo: CTRL.EN
+      ultimo: clr
+      signo: true
+  salida:
+    - nombre: acc
+      datos: acc
+      valido: val
+      listo: ~llena
+      pide: lee
+      latencia: 3
+      fifo: 16
+      credito: ab
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.OCUPACION], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: a, puerto: a, descripcion: entrada a, reposo: 0}
+  - {nombre: b, puerto: b, descripcion: entrada b, reposo: 0}
+prueba:
+  parametros: {F_CLK: 20000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: producto_escalar
+      programa: {CTRL.EN: 1}
+      entradas: {ab: "[32767] + [0]*8"}
+      salidas: "modelo.mac(entradas)"
+```
+Espero que esto resuelva el problema. ¡Si tienes alguna pregunta o necesitas más ayuda, no dudes en preguntar!

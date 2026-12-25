@@ -1,0 +1,79 @@
+{
+ "id": "12a-ip",
+ "capitulo": 12,
+ "tipo": "ip",
+ "juez": "ip-yaml",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "yaml",
+ "adjuntos": [
+  "herramientas/ip.py (cabecera: el formato de ip.yaml)",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 11.9,
+   "tokens": 523,
+   "tokens_prompt": 4347,
+   "espera_cerrojo": 0.0,
+   "lineas": 42,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml ilegible",
+   "errores": "  File \"parser.py\", line 392, in parse_block_sequence_entry\n    raise ParserError(\"while parsing a block collection\", self.marks[-1],\nyaml.parser.ParserError: while parsing a block collection\n  in \"<unicode string>\", line 18, column 3:\n      - nombre: CTRL\n      ^\nexpected <block end>, but found '<block mapping start>'\n  in \"<unicode string>\", line 25, column 5:\n        campos:\n        ^",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 11.0,
+   "tokens": 579,
+   "tokens_prompt": 5004,
+   "espera_cerrojo": 0.0,
+   "lineas": 48,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "12a-carga: ERROR CTRL.EN: el núcleo no tiene el puerto en",
+   "segundos_juez": 0.3
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 11.1,
+   "tokens": 587,
+   "tokens_prompt": 5641,
+   "espera_cerrojo": 0.0,
+   "lineas": 48,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "12a-carga: ERROR CTRL.EN: el núcleo no tiene el puerto EN",
+   "segundos_juez": 0.3
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 11.2,
+   "tokens": 581,
+   "tokens_prompt": 6286,
+   "espera_cerrojo": 0.0,
+   "lineas": 48,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "12a-carga: ERROR CTRL.EN: el núcleo no tiene el puerto en",
+   "segundos_juez": 0.3
+  }
+ ],
+ "fin": true
+}

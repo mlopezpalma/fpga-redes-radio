@@ -1,0 +1,64 @@
+Lo siento mucho. Parece que el problema es con la forma en que estoy definiendo los campos de salida `sim` y `pico`. En lugar de definirlos como objetos dentro de una lista, puedo definirlos como objetos separados.
+
+Aquí te dejo la corrección:
+```yaml
+nombre: lora_rx
+titulo: Receptor LoRa con FFT 28a y demodulación por bin
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: lora_rx
+  ficheros: [hdl/48b-lora/lora_rx.v]
+  datos: [rtl/chirp_sf7.hex, rtl/w8.hex, rtl/w16.hex, rtl/w32.hex, rtl/w64.hex, rtl/w128.hex]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos:
+    - puerto: SF
+      valor: 7
+parametros:
+  M: {valor: 128, descripcion: muestras por símbolo}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el receptor}
+      - {nombre: SF, bits: "7:0", acceso: ro, puerto: sf, descripcion: frecuencia de muestreo}
+flujos:
+  entrada:
+    - nombre: x
+      datos: [ent_re, ent_im]
+      valido: x_val
+      listo: "~llena"
+      ultimo: "@cada 128"
+      signo: true
+  salida:
+    - nombre: sim
+      datos:
+        {nombre: sim[6:0], bits: "6:0", acceso: ro, puerto: sim[6:0], descripcion: símbolo}
+    - nombre: pico
+      datos:
+        {nombre: pico[32:0], bits: "32:0", acceso: ro, puerto: pico[32:0], descripcion: valor del pico}
+      valido: y_val
+      listo: "~llena"
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: chirp, puerto: chirp_o, descripcion: chirp de salida, reposo: 1}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*127"}
+      salidas: {sim: "modelo.demodula(x)"}
+    - nombre: chirp
+      programa: {CTRL.SF: 7, CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*128"}
+      salidas: {chirp_o: "modelo.chirp([99])"}
+```
+En la corrección, definí cada campo de salida como un objeto separado dentro de las listas `datos` y `salidas`. Esto debería resolver el problema que te estaba dando.

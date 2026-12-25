@@ -1,0 +1,26 @@
+{
+ "intento": 4,
+ "segundos_generacion": 9.2,
+ "tokens": 507,
+ "tokens_prompt": 2414,
+ "lineas": 41,
+ "objetivo": "corrige_iq",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_corrige/icarus": {
+   "pasan": 0,
+   "fallan": 2,
+   "segundos": 0.2
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": false
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_corrige.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_corrige.py\", line 41, in aleatoria\n                                                            assert await ejecuta(dut, ms, cambia, retrasa, rng) == modelo.corrige(ms, cambia, retrasa)\n                                                          File \"test_corrige.py\", line 15, in ejecuta\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: corrige_iq contains no child object named val\nINFO     cocotb.regression                  running test_corrige.desfase (2/2)\nWARNING  cocotb.regression                  test_corrige.desfase failed\n                                                          File \"test_corrige.py\", line 52, in desfase\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_corrige.aleatoria         FAIL           0.00           0.00          0.00  **\n                                                        ** test_corrige.desfase           FAIL           0.00           0.00          0.00  **\n                                                        **************************************************************************************",
+ "segundos_banco": 0.6,
+ "tipo_fallo": "otro"
+}

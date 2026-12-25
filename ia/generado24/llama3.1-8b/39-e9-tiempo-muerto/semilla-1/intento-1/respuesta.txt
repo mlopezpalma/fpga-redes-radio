@@ -1,0 +1,65 @@
+El código en Verilog sintetizable es el siguiente:
+
+```verilog
+module tiempo_muerto #(parameter D=50, CW=6)
+(
+    input clk,
+    input rst,
+    input [38:0] pwm,
+    output reg alto,
+    output reg bajo
+);
+
+reg [CW-1:0] contador;
+reg [CW-1:0] pwm_ant;
+
+always @(posedge clk or posedge rst) begin
+    if (rst) begin
+        alto <= 0;
+        bajo <= 0;
+        contador <= 0;
+    end else begin
+        if (pwm != pwm_ant) begin
+            contador <= 0;
+        end else if (contador < D-1) begin
+            contador <= contador + 1;
+        end
+
+        alto <= (pwm == 1 && contador >= D);
+        bajo <= (pwm == 0 && contador >= D);
+
+        pwm_ant <= pwm;
+    end
+end
+
+endmodule
+```
+
+El modelo.py se puede implementar como sigue:
+
+```python
+"""Modelo de 39-e9-tiempo-muerto: (alto, bajo) en cada ciclo, igual que el HDL."""
+D = 50
+
+
+def tiempo_muerto(entrada, d=D):
+    p, n, out = 0, 0, []
+    for x in entrada:
+        if x != p:
+            n = 0
+        elif n != d:
+            n += 1
+        p = x
+        out.append((int(p and n == d), int((not p) and n == d)))
+    return out
+
+# Ejemplo de uso del modelo
+entrada = [1, 1, 0, 0, 1, 1, 0, 0]
+resultado = tiempo_muerto(entrada)
+print(resultado)
+
+```
+
+Este código define un módulo Verilog llamado `tiempo_muerto` que toma como entrada el reloj (`clk`), la señal de reset (`rst`), y la salida PWM (`pwm`) de una rama 39b-svpwm. La salida del módulo es una pareja de señales lógicas, `alto` y `bajo`, que indican si se deben activar o no las puertas correspondientes.
+
+El modelo en Python implementa el mismo comportamiento que el módulo Verilog. El modelo toma como entrada una lista de valores booleanos (`entrada`) y devuelve una lista de pares de valores booleanos, donde cada par representa la salida del módulo para un ciclo específico.

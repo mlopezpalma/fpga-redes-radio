@@ -1,0 +1,44 @@
+nombre: systolico
+titulo: Array Sistólico para Multiplicación Matricial
+version: "1.0"
+nucleo:
+  modulo: systolico_ts
+  ficheros: [rtl/sistolico_ts.v]
+  datos: []
+  reloj: clk
+  reset: rst
+parametros:
+  N: {valor: 4, descripcion: filas/columnas}
+  W: {valor: 8, descripcion: bits de entrada}
+  ACC: {valor: 24, descripcion: bits del acumulador}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Inicia el proceso}
+      - {nombre: FIN, bits: "1", acceso: ro, puerto: fin, descripcion: Indica finalización del cálculo}
+  - nombre: ESTADO
+    campos:
+      - {nombre: C, bits: "23-0", acceso: rw, reset: 0, puerto: c, descripcion: Estado de la operación}
+      - {nombre: DESB, bits: "24", acceso: rw, reset: 0, puerto: desborde, descripcion: Indica desbordamiento del acumulador}
+flujos:
+  entrada:
+    - nombre: AB
+      datos: ab
+      valido: ab_val
+      listo: "~llena"
+      usuario: ab_user
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: AB, puerto: s_axis_ab.tdata, descripcion: Datos de entrada, reposo: 0x00000000}
+prueba:
+  parametros: {F_CLK: 100000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1, AB_USER[0]: 1}
+      entradas: {AB_TDATA: [empaqueta([[255] * 4], W)]}
+      salidas: {TXD: "desempaqueta(modelo.producto(desempaqueta(AB_TDATA, N, W)), N*N, ACC)"}
+conduits:
+  - {nombre: AB, puerto: s_axis_ab.tdata, descripcion: Datos de entrada, reposo: 0x00000000}

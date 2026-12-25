@@ -1,0 +1,79 @@
+{
+ "id": "44a-ip",
+ "capitulo": 44,
+ "tipo": "ip",
+ "juez": "ip-yaml",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "yaml",
+ "adjuntos": [
+  "herramientas/ip.py (cabecera: el formato de ip.yaml)",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 29.3,
+   "tokens": 1431,
+   "tokens_prompt": 4840,
+   "espera_cerrojo": 0.0,
+   "lineas": 70,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml ilegible",
+   "errores": "  File \"scanner.py\", line 577, in fetch_value\n    raise ScannerError(None, None,\nyaml.scanner.ScannerError: mapping values are not allowed here\n  in \"<unicode string>\", line 69, column 85:\n     ... st); prueba.interrupcion[].borra: escrituras que la bajan\n                                         ^",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 28.0,
+   "tokens": 1446,
+   "tokens_prompt": 6379,
+   "espera_cerrojo": 0.0,
+   "lineas": 74,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "44a-ddc: ERROR yosys no lee el núcleo: ERROR: File `/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ip/llama3.1-8b/44a-ip/s1-k2/hdl/44a-ddc/hdl/44a-ddc' not found or is a directory",
+   "segundos_juez": 0.3
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 28.9,
+   "tokens": 1448,
+   "tokens_prompt": 7952,
+   "espera_cerrojo": 0.0,
+   "lineas": 74,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "44a-ddc: ERROR yosys no lee el núcleo: ERROR: File `/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ip/llama3.1-8b/44a-ip/s1-k3/hdl/44a-ddc/hdl/44a-ddc/hdl/44a-ddc' not found or is a directory",
+   "segundos_juez": 0.3
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 30.0,
+   "tokens": 1453,
+   "tokens_prompt": 9534,
+   "espera_cerrojo": 0.0,
+   "lineas": 74,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "44a-ddc: ERROR yosys no lee el núcleo: ERROR: File `44a_ddc.v' not found or is a directory",
+   "segundos_juez": 0.3
+  }
+ ],
+ "fin": true
+}

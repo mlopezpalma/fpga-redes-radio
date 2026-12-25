@@ -1,0 +1,67 @@
+El error se debe a que la señal `pwm_ant` no está siendo actualizada correctamente. La señal `pwm_ant` debe ser igual a la señal `pwm` cuando cambia de valor, pero en el código anterior estaba siendo actualizada con la misma señal `pwm`.
+
+Aquí te dejo el código corregido:
+
+```verilog
+module tiempo_muerto #(parameter D=50, CW=6)
+(
+    input clk,
+    input rst,
+    input [38:0] pwm,
+    output reg alto,
+    output reg bajo
+);
+
+reg [CW-1:0] contador;
+reg [38:0] pwm_ant;
+
+always @(posedge clk or posedge rst) begin
+    if (rst) begin
+        alto <= 0;
+        bajo <= 0;
+        contador <= 0;
+    end else begin
+        if (pwm != pwm_ant[37:0]) begin
+            contador <= 0;
+        end else if (contador < D-1) begin
+            contador <= contador + 1;
+        end
+
+        alto <= (pwm[38] == 1 && contador >= D);
+        bajo <= ((~pwm[38]) & (contador >= D));
+
+        pwm_ant <= pwm;
+    end
+end
+
+endmodule
+```
+
+En este código, se ha cambiado la condición para actualizar `pwm_ant` a que ahora solo tome en cuenta los 38 bits menos significativos de la señal `pwm`. De esta manera, cuando cambia el valor del bit más significativo de la señal `pwm`, `pwm_ant` se actualiza correctamente.
+
+El modelo en Python sigue siendo el mismo:
+
+```python
+"""Modelo de 39-e9-tiempo-muerto: (alto, bajo) en cada ciclo, igual que el HDL."""
+D = 50
+
+
+def tiempo_muerto(entrada, d=D):
+    p, n, out = 0, 0, []
+    for x in entrada:
+        if x != p:
+            n = 0
+        elif n != d:
+            n += 1
+        p = x
+        out.append((int(p and n == d), int((not p) and n == d)))
+    return out
+
+# Ejemplo de uso del modelo
+entrada = [1, 1, 0, 0, 1, 1, 0, 0]
+resultado = tiempo_muerto(entrada)
+print(resultado)
+
+```
+
+Espero que esto resuelva el problema.

@@ -1,0 +1,63 @@
+nombre: neuronax
+titulo: Neurona Quantizada con MAC (BX=8, BW=8, NLOG=8, BM=16)
+version: "1.0"
+nucleo:
+  modulo: neurona_ts
+  ficheros: [rtl/neurona_ts.v]
+  datos: []
+  reloj: clk
+  reset: rst
+parametros:
+  BX:     {valor: 8, descripcion: Ancho de x sin signo}
+  BW:     {valor: 8, descripcion: Ancho de w con signo}
+  NLOG:   {valor: 8, descripcion: N%C2%BA de entradas lógico}
+  BM:     {valor: 16, descripcion: Ancho del multiplicador m0 sin signo}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    acceso: rw
+    reset: 0
+    puerto: en
+    descripcion: Activa la neurona
+  - nombre: ESTADO
+    acceso: ro
+    puerto: estado_fin, estado_desb
+    descripción: Estado de la neurona
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      signo: false
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: "n_lleno"
+      pide: lee
+      latencia: 5
+      fifo: 16
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN, ESTADO.DESB], habilita: CTRL.IRQ_EN}
+conduits:
+  - nombre: m0
+    puerto: m0
+  - nombre: desp
+    puerto: desp
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.neurona(x, w, b, m0, desp, BX)"}
+    - nombre: desbordamiento
+      programa: {CTRL.EN: 1, m0: 1 << (BM-1), desp: 63}
+      entradas: {x: "[255] + [0]*45"}
+      salidas: {y: "modelo.neurona(x, w, b, m0, desp, BX)"}
+    - nombre: fin
+      programa: {CTRL.EN: 1, desp: 32}
+      entradas: {x: "[255] + [0]*45"}
+      salidas: {y: "modelo.neurona(x, w, b, m0, desp, BX)"}

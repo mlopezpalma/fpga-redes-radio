@@ -1,0 +1,78 @@
+{
+ "id": "29a-driver",
+ "capitulo": 29,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "sw/cic.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 5.8,
+   "tokens": 335,
+   "tokens_prompt": 757,
+   "espera_cerrojo": 0.0,
+   "lineas": 35,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": " mean ‘CIC_FORMA_OFS’?\n   16 |     return CIC_CAMPO(CIC_REG(base, CIC_FORMA_OFS), CIC_FORMA_N_MSK);\n      |                                                    ^~~~~~~~~~~~~~~\n      |                                                    CIC_FORMA_OFS\ncic_driver.c: In function ‘cic_forma_m’:\ncic_driver.c:20:52: error: ‘CIC_FORMA_M_MSK’ undeclared (first use in this function); did you mean ‘CIC_FORMA_OFS’?\n   20 |     return CIC_CAMPO(CIC_REG(base, CIC_FORMA_OFS), CIC_FORMA_M_MSK);\n      |                                                    ^~~~~~~~~~~~~~~\n      |                                                    CIC_FORMA_OFS\ncic_driver.c: In function ‘cic_ganancia’:\ncic_driver.c:28:31: error: implicit declaration of function ‘pow’ [-Werror=implicit-function-declaration]\n   28 |     double result = (r * m) * pow(10, -n); // Suponiendo que n es un exponente de 10\n      |                               ^~~\ncic_driver.c:2:1: note: include ‘<math.h>’ or provide a declaration of ‘pow’\n    1 | #include <stdint.h>\n  +++ |+#include <math.h>\n    2 | \ncic_driver.c:28:31: error: incompatible implicit declaration of built-in function ‘pow’ [-Werror=builtin-declaration-mismatch]\n   28 |     double result = (r * m) * pow(10, -n); // Suponiendo que n es un exponente de 10\n      |                               ^~~\ncic_driver.c:28:31: note: include ‘<math.h>’ or provide a declaration of ‘pow’\ncic_driver.c: In function ‘cic_pendientes’:\ncic_driver.c:33:53: error: ‘CIC_ESTADO_OCUPACION_MSK’ undeclared (first use in this function)\n   33 |     return CIC_CAMPO(CIC_REG(base, CIC_ESTADO_OFS), CIC_ESTADO_OCUPACION_MSK);\n      |                                                     ^~~~~~~~~~~~~~~~~~~~~~~~\ncic_driver.c: In function ‘cic_comprueba’:\ncic_driver.c:9:1: error: control reaches end of non-void function [-Werror=return-type]\n    9 | }\n      | ^\ncic_driver.c: In function ‘cic_forma_r’:\ncic_driver.c:13:1: error: control reaches end of non-void function [-Werror=return-type]\n   13 | }\n      | ^\ncic_driver.c: In function ‘cic_forma_n’:\ncic_driver.c:17:1: error: control reaches end of non-void function [-Werror=return-type]\n   17 | }\n      | ^\ncic_driver.c: In function ‘cic_forma_m’:\ncic_driver.c:21:1: error: control reaches end of non-void function [-Werror=return-type]\n   21 | }\n      | ^\ncic_driver.c: In function ‘cic_pendientes’:\ncic_driver.c:34:1: error: control reaches end of non-void function [-Werror=return-type]\n   34 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 10.6,
+   "tokens": 607,
+   "tokens_prompt": 1888,
+   "espera_cerrojo": 0.0,
+   "lineas": 56,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "SK_MSK’ undeclared (first use in this function); did you mean ‘CIC_FORMA_M_MSK’?\n   41 |     return CIC_CAMPO(CIC_REG(base, CIC_FORMA_OFS), CIC_FORMA_M_MSK);\n      |                                                    ^~~~~~~~~~~~~~~\ncic_driver.c:25:33: note: in definition of macro ‘CIC_CAMPO’\n   25 | #define CIC_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                 ^\ncic_driver.c:41:52: error: ‘CIC_FORMA_M_MSK_POS’ undeclared (first use in this function); did you mean ‘CIC_FORMA_M_MSK’?\n   41 |     return CIC_CAMPO(CIC_REG(base, CIC_FORMA_OFS), CIC_FORMA_M_MSK);\n      |                                                    ^~~~~~~~~~~~~~~\ncic_driver.c:25:45: note: in definition of macro ‘CIC_CAMPO’\n   25 | #define CIC_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                             ^\ncic_driver.c: In function ‘cic_pendientes’:\ncic_driver.c:54:53: error: ‘CIC_ESTADO_OCUPACION_MSK_MSK’ undeclared (first use in this function); did you mean ‘CIC_ESTADO_OCUPACION_MSK’?\n   54 |     return CIC_CAMPO(CIC_REG(base, CIC_ESTADO_OFS), CIC_ESTADO_OCUPACION_MSK);\n      |                                                     ^~~~~~~~~~~~~~~~~~~~~~~~\ncic_driver.c:25:33: note: in definition of macro ‘CIC_CAMPO’\n   25 | #define CIC_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                 ^\ncic_driver.c:54:53: error: ‘CIC_ESTADO_OCUPACION_MSK_POS’ undeclared (first use in this function); did you mean ‘CIC_ESTADO_OCUPACION_POS’?\n   54 |     return CIC_CAMPO(CIC_REG(base, CIC_ESTADO_OFS), CIC_ESTADO_OCUPACION_MSK);\n      |                                                     ^~~~~~~~~~~~~~~~~~~~~~~~\ncic_driver.c:25:45: note: in definition of macro ‘CIC_CAMPO’\n   25 | #define CIC_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                             ^\ncic_driver.c: In function ‘cic_forma_r’:\ncic_driver.c:34:1: error: control reaches end of non-void function [-Werror=return-type]\n   34 | }\n      | ^\ncic_driver.c: In function ‘cic_forma_n’:\ncic_driver.c:38:1: error: control reaches end of non-void function [-Werror=return-type]\n   38 | }\n      | ^\ncic_driver.c: In function ‘cic_forma_m’:\ncic_driver.c:42:1: error: control reaches end of non-void function [-Werror=return-type]\n   42 | }\n      | ^\ncic_driver.c: In function ‘cic_pendientes’:\ncic_driver.c:55:1: error: control reaches end of non-void function [-Werror=return-type]\n   55 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 11.3,
+   "tokens": 614,
+   "tokens_prompt": 3307,
+   "espera_cerrojo": 0.0,
+   "lineas": 57,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "SK_MSK’ undeclared (first use in this function); did you mean ‘CIC_FORMA_M_MSK’?\n   42 |     return CIC_CAMPO(CIC_REG(base, CIC_FORMA_OFS), CIC_FORMA_M_MSK);\n      |                                                    ^~~~~~~~~~~~~~~\ncic_driver.c:26:33: note: in definition of macro ‘CIC_CAMPO’\n   26 | #define CIC_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                 ^\ncic_driver.c:42:52: error: ‘CIC_FORMA_M_MSK_POS’ undeclared (first use in this function); did you mean ‘CIC_FORMA_M_MSK’?\n   42 |     return CIC_CAMPO(CIC_REG(base, CIC_FORMA_OFS), CIC_FORMA_M_MSK);\n      |                                                    ^~~~~~~~~~~~~~~\ncic_driver.c:26:45: note: in definition of macro ‘CIC_CAMPO’\n   26 | #define CIC_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                             ^\ncic_driver.c: In function ‘cic_pendientes’:\ncic_driver.c:55:53: error: ‘CIC_ESTADO_OCUPACION_MSK_MSK’ undeclared (first use in this function); did you mean ‘CIC_ESTADO_OCUPACION_MSK’?\n   55 |     return CIC_CAMPO(CIC_REG(base, CIC_ESTADO_OFS), CIC_ESTADO_OCUPACION_MSK);\n      |                                                     ^~~~~~~~~~~~~~~~~~~~~~~~\ncic_driver.c:26:33: note: in definition of macro ‘CIC_CAMPO’\n   26 | #define CIC_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                 ^\ncic_driver.c:55:53: error: ‘CIC_ESTADO_OCUPACION_MSK_POS’ undeclared (first use in this function); did you mean ‘CIC_ESTADO_OCUPACION_POS’?\n   55 |     return CIC_CAMPO(CIC_REG(base, CIC_ESTADO_OFS), CIC_ESTADO_OCUPACION_MSK);\n      |                                                     ^~~~~~~~~~~~~~~~~~~~~~~~\ncic_driver.c:26:45: note: in definition of macro ‘CIC_CAMPO’\n   26 | #define CIC_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                             ^\ncic_driver.c: In function ‘cic_forma_r’:\ncic_driver.c:35:1: error: control reaches end of non-void function [-Werror=return-type]\n   35 | }\n      | ^\ncic_driver.c: In function ‘cic_forma_n’:\ncic_driver.c:39:1: error: control reaches end of non-void function [-Werror=return-type]\n   39 | }\n      | ^\ncic_driver.c: In function ‘cic_forma_m’:\ncic_driver.c:43:1: error: control reaches end of non-void function [-Werror=return-type]\n   43 | }\n      | ^\ncic_driver.c: In function ‘cic_pendientes’:\ncic_driver.c:56:1: error: control reaches end of non-void function [-Werror=return-type]\n   56 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 12.4,
+   "tokens": 646,
+   "tokens_prompt": 4733,
+   "espera_cerrojo": 0.0,
+   "lineas": 59,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "SK_MSK’ undeclared (first use in this function); did you mean ‘CIC_FORMA_M_MSK’?\n   44 |     return CIC_CAMPO(CIC_REG(base, CIC_FORMA_OFS), CIC_FORMA_M_MSK);\n      |                                                    ^~~~~~~~~~~~~~~\ncic_driver.c:28:33: note: in definition of macro ‘CIC_CAMPO’\n   28 | #define CIC_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                 ^\ncic_driver.c:44:52: error: ‘CIC_FORMA_M_MSK_POS’ undeclared (first use in this function); did you mean ‘CIC_FORMA_M_MSK’?\n   44 |     return CIC_CAMPO(CIC_REG(base, CIC_FORMA_OFS), CIC_FORMA_M_MSK);\n      |                                                    ^~~~~~~~~~~~~~~\ncic_driver.c:28:45: note: in definition of macro ‘CIC_CAMPO’\n   28 | #define CIC_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                             ^\ncic_driver.c: In function ‘cic_pendientes’:\ncic_driver.c:57:53: error: ‘CIC_ESTADO_OCUPACION_MSK_MSK’ undeclared (first use in this function); did you mean ‘CIC_ESTADO_OCUPACION_MSK’?\n   57 |     return CIC_CAMPO(CIC_REG(base, CIC_ESTADO_OFS), CIC_ESTADO_OCUPACION_MSK);\n      |                                                     ^~~~~~~~~~~~~~~~~~~~~~~~\ncic_driver.c:28:33: note: in definition of macro ‘CIC_CAMPO’\n   28 | #define CIC_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                 ^\ncic_driver.c:57:53: error: ‘CIC_ESTADO_OCUPACION_MSK_POS’ undeclared (first use in this function); did you mean ‘CIC_ESTADO_OCUPACION_POS’?\n   57 |     return CIC_CAMPO(CIC_REG(base, CIC_ESTADO_OFS), CIC_ESTADO_OCUPACION_MSK);\n      |                                                     ^~~~~~~~~~~~~~~~~~~~~~~~\ncic_driver.c:28:45: note: in definition of macro ‘CIC_CAMPO’\n   28 | #define CIC_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                             ^\ncic_driver.c: In function ‘cic_forma_r’:\ncic_driver.c:37:1: error: control reaches end of non-void function [-Werror=return-type]\n   37 | }\n      | ^\ncic_driver.c: In function ‘cic_forma_n’:\ncic_driver.c:41:1: error: control reaches end of non-void function [-Werror=return-type]\n   41 | }\n      | ^\ncic_driver.c: In function ‘cic_forma_m’:\ncic_driver.c:45:1: error: control reaches end of non-void function [-Werror=return-type]\n   45 | }\n      | ^\ncic_driver.c: In function ‘cic_pendientes’:\ncic_driver.c:58:1: error: control reaches end of non-void function [-Werror=return-type]\n   58 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true
+}

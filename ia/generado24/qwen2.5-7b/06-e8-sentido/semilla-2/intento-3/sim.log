@@ -1,0 +1,44 @@
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.10.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/simulator.cpython-310-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.10.19 interpreter at /home/manuel/.venvs/fpga/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798165241
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_sentido.barrido_libre (1/3)
+                                                            Sin botón: dos idas y vueltas completas.
+  1060.00ns WARNING  cocotb.regression                  test_sentido.barrido_libre failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/06-e8-sentido/semilla-2/intento-3/hdl/06-e8-sentido/tb/test_sentido.py", line 48, in barrido_libre
+                                                            assert e == 0, f"{e} discrepancias con el modelo"
+                                                        AssertionError: 146 discrepancias con el modelo
+                                                        assert 146 == 0
+  1060.00ns INFO     cocotb.regression                  running test_sentido.rebote_corto_no_cuenta (2/3)
+                                                            Pulsos más cortos que 2^M ciclos no cambian el sentido; uno largo sí.
+  1920.00ns WARNING  cocotb.regression                  test_sentido.rebote_corto_no_cuenta failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/06-e8-sentido/semilla-2/intento-3/hdl/06-e8-sentido/tb/test_sentido.py", line 62, in rebote_corto_no_cuenta
+                                                            assert e == 0, f"{e} discrepancias con el modelo"
+                                                        AssertionError: 124 discrepancias con el modelo
+                                                        assert 124 == 0
+  1920.00ns INFO     cocotb.regression                  running test_sentido.aleatoria (3/3)
+                                                            5000 ciclos con un botón que rebota al azar (semilla 6): ráfagas de 1 a 3·2^M ciclos.
+ 51960.00ns WARNING  cocotb.regression                  test_sentido.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/06-e8-sentido/semilla-2/intento-3/hdl/06-e8-sentido/tb/test_sentido.py", line 76, in aleatoria
+                                                            assert e == 0, f"{e} discrepancias con el modelo"
+                                                        AssertionError: 7506 discrepancias con el modelo
+                                                        assert 7506 == 0
+ 51960.00ns INFO     cocotb.regression                  *********************************************************************************************
+                                                        ** TEST                                 STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *********************************************************************************************
+                                                        ** test_sentido.barrido_libre            FAIL        1060.00           0.01     139742.84  **
+                                                        ** test_sentido.rebote_corto_no_cuenta   FAIL         860.00           0.01     144615.79  **
+                                                        ** test_sentido.aleatoria                FAIL       50040.00           0.34     149263.39  **
+                                                        *********************************************************************************************
+                                                        ** TESTS=3 PASS=0 FAIL=3 SKIP=0                     51960.00           0.35     148536.34  **
+                                                        *********************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/qwen2.5-7b/06-e8-sentido/s2-k3/06-e8-sentido/icarus-test_sentido/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_sentido/icarus": {"pasan": 0, "fallan": 3, "segundos": 0.5}}}

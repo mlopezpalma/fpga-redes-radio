@@ -1,0 +1,43 @@
+kages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_mezclador_complejo.tono_complejo (1/3)
+                                                            e^(j2π(f0+1/64)n) baja a +1/64 de fs: ninguna raya en −1/64.
+ 10321.00ns WARNING  cocotb.regression                  test_mezclador_complejo.tono_complejo failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/42-e10-mezclador-complejo/semilla-1/intento-4/hdl/42-e10-mezclador-complejo/tb/test_mezclador_complejo.py", line 44, in tono_complejo
+                                                            y = await corre(dut, xi, xq, 0x1000_0000)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/42-e10-mezclador-complejo/semilla-1/intento-4/hdl/42-e10-mezclador-complejo/tb/test_mezclador_complejo.py", line 33, in corre
+                                                            assert errores == 0, f"{errores} muestras distintas del modelo"
+                                                        AssertionError: 1024 muestras distintas del modelo
+                                                        assert 1024 == 0
+ 10321.00ns INFO     cocotb.regression                  running test_mezclador_complejo.extremos (2/3)
+                                                            xi = xq = −2048: |y| llega a 2048·√2 = 2896, que cabe en W + 1 bits.
+ 12412.00ns WARNING  cocotb.regression                  test_mezclador_complejo.extremos failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/42-e10-mezclador-complejo/semilla-1/intento-4/hdl/42-e10-mezclador-complejo/tb/test_mezclador_complejo.py", line 52, in extremos
+                                                            await corre(dut, [-2048] * 200, [-2048] * 200, 0x0200_0000)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/42-e10-mezclador-complejo/semilla-1/intento-4/hdl/42-e10-mezclador-complejo/tb/test_mezclador_complejo.py", line 33, in corre
+                                                            assert errores == 0, f"{errores} muestras distintas del modelo"
+                                                        AssertionError: 200 muestras distintas del modelo
+                                                        assert 200 == 0
+ 12412.00ns INFO     cocotb.regression                  running test_mezclador_complejo.aleatoria (3/3)
+ 15503.00ns WARNING  cocotb.regression                  test_mezclador_complejo.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/42-e10-mezclador-complejo/semilla-1/intento-4/hdl/42-e10-mezclador-complejo/tb/test_mezclador_complejo.py", line 61, in aleatoria
+                                                            await corre(dut, xi, xq, rng.randrange(1 << 32), reloj=(k == 0))
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/42-e10-mezclador-complejo/semilla-1/intento-4/hdl/42-e10-mezclador-complejo/tb/test_mezclador_complejo.py", line 33, in corre
+                                                            assert errores == 0, f"{errores} muestras distintas del modelo"
+                                                        AssertionError: 300 muestras distintas del modelo
+                                                        assert 300 == 0
+ 15503.00ns INFO     cocotb.regression                  ***********************************************************************************************
+                                                        ** TEST                                   STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***********************************************************************************************
+                                                        ** test_mezclador_complejo.tono_complejo   FAIL       10321.00           0.08     132703.33  **
+                                                        ** test_mezclador_complejo.extremos        FAIL        2091.00           0.02     135777.25  **
+                                                        ** test_mezclador_complejo.aleatoria       FAIL        3091.00           0.02     131175.55  **
+                                                        ***********************************************************************************************
+                                                        ** TESTS=3 PASS=0 FAIL=3 SKIP=0                       15503.00           0.12     131621.04  **
+                                                        ***********************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/llama3.1-8b/42-e10-mezclador-complejo/s1-k4/42-e10-mezclador-complejo/icarus-test_mezclador_complejo/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_mezclador_complejo/icarus": {"pasan": 0, "fallan": 3, "segundos": 0.4}}}

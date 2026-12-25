@@ -1,0 +1,44 @@
+Entiendo que la latencia de `val` debe ser exactamente tres ciclos después de `en`. Vamos a corregir el módulo para asegurarnos de que esto se cumpla correctamente.
+
+```verilog
+module mac #(parameter WA=18, WB=18, WACC=48) (
+	input  logic clk,
+	input  logic rst,
+	input  logic en,
+	input  logic clr,
+	input  logic signed [WA-1:0] a,
+	input  logic signed [WB-1:0] b,
+	output logic signed [WACC-1:0] acc,
+	output logic val
+);
+
+	localparam WPROD = WA + WB;
+
+	logic signed [WPROD-1:0] prod;
+	always_ff @(posedge clk or posedge rst) begin
+		if (rst) begin
+			acc <= 0;
+			val <= 0;
+		end else if (clr && en) begin
+			prod <= a * b;
+			acc <= prod;
+			val <= 1; // Set val to 1 when clr and en are high
+		end else if (!en) begin
+			val <= val; // Hold the value for 3 cycles
+		end else if (en) begin
+			if (val == 0) begin
+				val <= 1;
+			end else if (val == 1) begin
+				val <= 2;
+			end else if (val == 2) begin
+				val <= 3; // Hold the value for 3 cycles
+			end else if (val == 3) begin
+				val <= 0;
+			end
+		end
+	end
+
+endmodule
+```
+
+Este código asegura que `val` se establezca a `1` en el ciclo inmediatamente después de que `en` cambie a `1`, y luego mantenga ese valor durante los siguientes dos ciclos antes de volver a `0`. Esto cumple con la latencia requerida de tres ciclos.

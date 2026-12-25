@@ -1,0 +1,23 @@
+nucleo:
+  modulo: divisor_avalon                    # módulo o entidad del núcleo
+  ficheros: [rtl/divisor_avalon.v]         # desde la carpeta del diseño; .vhd/.vhdl → VHDL-2008
+  datos: []                                # opcional: ficheros que lee el núcleo ($readmemh, textio)
+  reloj:
+    - {nombre: clk, puerto: clk}
+  reset:
+    - {nombre: rst_nucleo, puerto: rst_n}
+  habilita: CTRL.EN                       # opcional: el núcleo está en reset mientras ese campo valga 0
+  fijos: {}                                # entradas del núcleo atadas a una constante
+  puertos:
+    - {nombre: rxd, puerto: rxd}
+parametros:
+  W: {valor: 32, expone: true}             # expone: parámetro de la IP (solo si no cambia anchos de puertos)
+registros:
+  ...
+flujos:
+  entrada:
+    - nombre: x
+      datos: rxd                             # puerto del núcleo (tdata; se rellena a múltiplo de 8 bits)
+      valido: x_val                        # entrada del núcleo; vale tvalid & tready
+      listo: "~llena"                       # salida del núcleo que es tready («~» la niega); sin listo, el núcleo no frena
+  ...

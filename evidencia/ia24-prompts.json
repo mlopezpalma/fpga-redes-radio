@@ -6,17 +6,18 @@
   "tipo": "ejercicio"
  },
  "07-e9-media": {
-  "fallos": "En 1 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (4).",
-  "pasa": "0 de 1",
+  "fallos": "En 3 ejecuciones (2 modelos, semillas 1, 2 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (12).",
+  "pasa": "0 de 3",
   "pasa_por_modelo": {
-   "qwen2.5-7b": "0 de 1",
-   "llama3.1-8b": "0 de 0"
+   "qwen2.5-7b": "0 de 2",
+   "llama3.1-8b": "0 de 1"
   },
   "tipos": {
-   "sintaxis": 4
+   "sintaxis": 12
   },
   "semillas": [
-   1
+   1,
+   2
   ],
   "tipo": "ejercicio",
   "juez": "banco"
@@ -46,44 +47,2797 @@
   "tipo": "ejercicio"
  },
  "32-e10-svga": {
-  "fallos": "En 1 ejecuciones (2 modelos, semilla 1 de 3), pasó 1. Ningún intento falló.",
-  "pasa": "1 de 1",
+  "fallos": "En 3 ejecuciones (2 modelos, semillas 1, 2 de 3), pasaron 3. Ningún intento falló.",
+  "pasa": "3 de 3",
   "pasa_por_modelo": {
-   "qwen2.5-7b": "1 de 1",
-   "llama3.1-8b": "0 de 0"
+   "qwen2.5-7b": "2 de 2",
+   "llama3.1-8b": "1 de 1"
   },
   "tipos": {},
   "semillas": [
-   1
+   1,
+   2
   ],
   "tipo": "ejercicio",
   "juez": "parametros"
  },
  "11a-ip": {
-  "fallos": "En 1 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (4).",
-  "pasa": "0 de 1",
+  "fallos": "En 3 ejecuciones (2 modelos, semillas 1, 2 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (12).",
+  "pasa": "0 de 3",
   "pasa_por_modelo": {
-   "qwen2.5-7b": "0 de 1",
-   "llama3.1-8b": "0 de 0"
+   "qwen2.5-7b": "0 de 2",
+   "llama3.1-8b": "0 de 1"
   },
   "tipos": {
-   "ip.yaml rechazado": 4
+   "ip.yaml rechazado": 12
   },
   "semillas": [
-   1
+   1,
+   2
   ],
   "tipo": "ip",
   "juez": "ip-hls",
   "juzgado_en_parte": "solo se juzga el ip.yaml: la top C++ la escribe ip.py desde la sección hls"
  },
  "21a-pwm-axil-ip": {
-  "fallos": "En 1 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (4).",
-  "pasa": "0 de 1",
+  "fallos": "En 3 ejecuciones (2 modelos, semillas 1, 2 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (7), ip.yaml ilegible (5).",
+  "pasa": "0 de 3",
   "pasa_por_modelo": {
-   "qwen2.5-7b": "0 de 1",
-   "llama3.1-8b": "0 de 0"
+   "qwen2.5-7b": "0 de 2",
+   "llama3.1-8b": "0 de 1"
   },
   "tipos": {
+   "ip.yaml rechazado": 7,
+   "ip.yaml ilegible": 5
+  },
+  "semillas": [
+   1,
+   2
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "26a-ip": {
+  "fallos": "En 3 ejecuciones (2 modelos, semillas 1, 2 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (11), mapa de registros mal (1).",
+  "pasa": "0 de 3",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 2",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 11,
+   "mapa de registros mal": 1
+  },
+  "semillas": [
+   1,
+   2
+  ],
+  "tipo": "ip",
+  "juez": "ip-envoltorio"
+ },
+ "01a-integracion": {
+  "fallos": "En 3 ejecuciones (2 modelos, semillas 1, 2 de 3), no pasó ninguna. Fallos más frecuentes: Tcl con error (9), puerto inexistente (2), IP inexistente (1).",
+  "pasa": "0 de 3",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 2",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "Tcl con error": 9,
+   "puerto inexistente": 2,
+   "IP inexistente": 1
+  },
+  "semillas": [
+   1,
+   2
+  ],
+  "tipo": "integracion",
+  "juez": "vivado"
+ },
+ "21a-pwm-axil-integracion": {
+  "fallos": "En 3 ejecuciones (2 modelos, semillas 1, 2 de 3), pasó 1. Fallos más frecuentes: nombre que no está en la cabecera (4), sin la cabecera (4), máscara o dirección a mano (1).",
+  "pasa": "1 de 3",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "1 de 2",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "nombre que no está en la cabecera": 4,
+   "sin la cabecera": 4,
+   "máscara o dirección a mano": 1
+  },
+  "semillas": [
+   1,
+   2
+  ],
+  "tipo": "integracion",
+  "juez": "gcc"
+ },
+ "01-e10-divisor-exacto": {
+  "fallos": "En 3 ejecuciones (2 modelos, semillas 1, 2 de 3), pasaron 2. Fallos más frecuentes: otro (3), no sintetizable (1).",
+  "pasa": "2 de 3",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "2 de 2",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "otro": 3,
+   "no sintetizable": 1
+  },
+  "semillas": [
+   1,
+   2
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "01-e9-respira-cuadratica": {
+  "fallos": "En 3 ejecuciones (2 modelos, semillas 1, 2 de 3), no pasó ninguna. Fallos más frecuentes: otro (6), sintaxis (5), reset (1).",
+  "pasa": "0 de 3",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 2",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "otro": 6,
+   "sintaxis": 5,
+   "reset": 1
+  },
+  "semillas": [
+   1,
+   2
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "02-e10-mac48": {
+  "fallos": "En 3 ejecuciones (2 modelos, semillas 1, 2 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (8), reset (4).",
+  "pasa": "0 de 3",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 2",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 8,
+   "reset": 4
+  },
+  "semillas": [
+   1,
+   2
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "02-e11-ram-lat1": {
+  "fallos": "En 3 ejecuciones (2 modelos, semillas 1, 2 de 3), no pasó ninguna. Fallos más frecuentes: otro (6), reset (3), anchura (2).",
+  "pasa": "0 de 3",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 2",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "otro": 6,
+   "reset": 3,
+   "anchura": 2,
+   "sintaxis": 1
+  },
+  "semillas": [
+   1,
+   2
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "03-e10-horner-8": {
+  "fallos": "En 3 ejecuciones (2 modelos, semillas 1, 2 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (5), reset (4), latencia (3).",
+  "pasa": "0 de 3",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 2",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 5,
+   "reset": 4,
+   "latencia": 3
+  },
+  "semillas": [
+   1,
+   2
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "04-e10-booth": {
+  "fallos": "En 3 ejecuciones (2 modelos, semillas 1, 2 de 3), no pasó ninguna. Fallos más frecuentes: latencia (5), sintaxis (4), no sintetizable (3).",
+  "pasa": "0 de 3",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 2",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "latencia": 5,
+   "sintaxis": 4,
+   "no sintetizable": 3
+  },
+  "semillas": [
+   1,
+   2
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "04-e9-mac": {
+  "fallos": "En 3 ejecuciones (2 modelos, semillas 1, 2 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (5), latencia (3), otro (3).",
+  "pasa": "0 de 3",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 2",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 5,
+   "latencia": 3,
+   "otro": 3,
+   "reset": 1
+  },
+  "semillas": [
+   1,
+   2
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "05-e10-fifo-ocupacion": {
+  "fallos": "En 3 ejecuciones (2 modelos, semillas 1, 2 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (12).",
+  "pasa": "0 de 3",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 2",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 12
+  },
+  "semillas": [
+   1,
+   2
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "05-e9-fifo-casi-llena": {
+  "fallos": "En 3 ejecuciones (2 modelos, semillas 1, 2 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (11), latencia (1).",
+  "pasa": "0 de 3",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 2",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 11,
+   "latencia": 1
+  },
+  "semillas": [
+   1,
+   2
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "06-e8-sentido": {
+  "fallos": "En 3 ejecuciones (2 modelos, semillas 1, 2 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (4), reset (4), otro (4).",
+  "pasa": "0 de 3",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 2",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 4,
+   "reset": 4,
+   "otro": 4
+  },
+  "semillas": [
+   1,
+   2
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "06-e9-contador-seg": {
+  "fallos": "En 3 ejecuciones (2 modelos, semillas 1, 2 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (7), reset (3), otro (1).",
+  "pasa": "0 de 3",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 2",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 7,
+   "reset": 3,
+   "otro": 1,
+   "no sintetizable": 1
+  },
+  "semillas": [
+   1,
+   2
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "07-e8-suma-recursiva": {
+  "fallos": "En 3 ejecuciones (2 modelos, semillas 1, 2 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (7), reset (4), latencia (1).",
+  "pasa": "0 de 3",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 2",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 7,
+   "reset": 4,
+   "latencia": 1
+  },
+  "semillas": [
+   1,
+   2
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "08-e10-producto-vuelta": {
+  "fallos": "En 3 ejecuciones (2 modelos, semillas 1, 2 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (12).",
+  "pasa": "0 de 3",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 2",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 12
+  },
+  "semillas": [
+   1,
+   2
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "08-e9-producto-arriba": {
+  "fallos": "En 3 ejecuciones (2 modelos, semillas 1, 2 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (12).",
+  "pasa": "0 de 3",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 2",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 12
+  },
+  "semillas": [
+   1,
+   2
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "09-e9-prioridad-fija": {
+  "fallos": "En 3 ejecuciones (2 modelos, semillas 1, 2 de 3), pasó 1. Fallos más frecuentes: sintaxis (7), otro (2).",
+  "pasa": "1 de 3",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 2",
+   "llama3.1-8b": "1 de 1"
+  },
+  "tipos": {
+   "sintaxis": 7,
+   "otro": 2
+  },
+  "semillas": [
+   1,
+   2
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "10-e10-con-signo": {
+  "fallos": "En 3 ejecuciones (2 modelos, semillas 1, 2 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (12).",
+  "pasa": "0 de 3",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 2",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 12
+  },
+  "semillas": [
+   1,
+   2
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "10-e9-cada-dos-capas": {
+  "fallos": "En 3 ejecuciones (2 modelos, semillas 1, 2 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (9), reset (3).",
+  "pasa": "0 de 3",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 2",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 9,
+   "reset": 3
+  },
+  "semillas": [
+   1,
+   2
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "11-e10-fir-mano": {
+  "fallos": "En 3 ejecuciones (2 modelos, semillas 1, 2 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (12).",
+  "pasa": "0 de 3",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 2",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 12
+  },
+  "semillas": [
+   1,
+   2
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "11-e9-fir-ii2": {
+  "fallos": "En 3 ejecuciones (2 modelos, semillas 1, 2 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (12).",
+  "pasa": "0 de 3",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 2",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 12
+  },
+  "semillas": [
+   1,
+   2
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "12-e10-firma-misr": {
+  "fallos": "En 3 ejecuciones (2 modelos, semillas 1, 2 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (11), no sintetizable (1).",
+  "pasa": "0 de 3",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 2",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 11,
+   "no sintetizable": 1
+  },
+  "semillas": [
+   1,
+   2
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "12-e9-carga-dsp": {
+  "fallos": "En 3 ejecuciones (2 modelos, semillas 1, 2 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (12).",
+  "pasa": "0 de 3",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 2",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 12
+  },
+  "semillas": [
+   1,
+   2
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "13-e10-axis-suma": {
+  "fallos": "En 3 ejecuciones (2 modelos, semillas 1, 2 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (10), reset (1), signo (1).",
+  "pasa": "0 de 3",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 2",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 10,
+   "reset": 1,
+   "signo": 1
+  },
+  "semillas": [
+   1,
+   2
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "13-e9-axi-lite-ciclos": {
+  "fallos": "En 3 ejecuciones (2 modelos, semillas 1, 2 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (12).",
+  "pasa": "0 de 3",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 2",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 12
+  },
+  "semillas": [
+   1,
+   2
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "14-e10-divisor-dos-bits": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "14-e9-contador-64": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (6), reset (2).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 6,
+   "reset": 2
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "15-e10-borrar-al-leer": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (5), reset (3).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 5,
+   "reset": 3
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "15-e9-histograma-segmentado": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "16-e8-correlador-umbral": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (5), no sintetizable (3).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 5,
+   "no sintetizable": 3
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "16-e9-correlador-binario": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (4), otro (2), reset (2).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 4,
+   "otro": 2,
+   "reset": 2
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "17-e8-media-exp-k": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "17-e9-media-exp-carga": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: otro (4), latencia (2), reset (1).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "otro": 4,
+   "latencia": 2,
+   "reset": 1,
+   "signo": 1
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "18-e7-integrador-asim": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (4), signo (4).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 4,
+   "signo": 4
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "18-e8-integrador-xs": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (4), otro (4).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 4,
+   "otro": 4
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "19-e10-wishbone-segmentado": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (6), otro (2).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 6,
+   "otro": 2
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "19-e9-acumulador-saturado": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "20-e10-esclavo-axi-solapado": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "20-e11-conmutador-sin-burbuja": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (4), no sintetizable (2), reset (1).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 4,
+   "no sintetizable": 2,
+   "reset": 1,
+   "otro": 1
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "21-e9-puente-wb": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "22-e10-dos-canales": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "22-e9-fifo": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (6), otro (2).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 6,
+   "otro": 2
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "23-e9-usb-pid": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (7), no sintetizable (1).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 7,
+   "no sintetizable": 1
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "24-e10-contadores": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: otro (4), sintaxis (4).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "otro": 4,
+   "sintaxis": 4
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "24-e9-dir-bancos": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "25-e10-sd-dither": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (5), no sintetizable (3).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 5,
+   "no sintetizable": 3
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "25-e9-pwm": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (5), no sintetizable (3).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 5,
+   "no sintetizable": 3
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "26-e10-fir-hilbert": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "26-e9-fir-sistolico": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "27-e10-suavizado": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: signo (4), otro (3), sintaxis (1).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "signo": 4,
+   "otro": 3,
+   "sintaxis": 1
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "27-e9-biquad-df2t": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (6), latencia (2).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 6,
+   "latencia": 2
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "28-e10-espectrometro": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "28-e9-producto-3m": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: no sintetizable (4), sintaxis (4).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "no sintetizable": 4,
+   "sintaxis": 4
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "29-e10-cic-interp": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "29-e9-cic-poda": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "30-e10-sonometro-pico": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (4), no sintetizable (4).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 4,
+   "no sintetizable": 4
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "30-e9-i2s-ranura": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (6), reset (2).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 6,
+   "reset": 2
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "31-e10-tambor": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "31-e9-pasatodo": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "32-e11-cnt4": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (5), no sintetizable (3).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 5,
+   "no sintetizable": 3
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "32-e9-tmds-decodificador": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (7), otro (1).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 7,
+   "otro": 1
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "33-e10-divisor": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (4), otro (4).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 4,
+   "otro": 4
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "33-e9-gauss": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "34-e10-uart-paridad": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (5), no sintetizable (3).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 5,
+   "no sintetizable": 3
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "34-e9-crc-32bits": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "35-e10-comprobador": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "35-e9-suma-udp": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (7), otro (1).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 7,
+   "otro": 1
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "36-e10-prbs31": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "36-e9-alineador-confirma": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (5), no sintetizable (3).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 5,
+   "no sintetizable": 3
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "37-e10-aleatorizador-8": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (5), otro (3).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 5,
+   "otro": 3
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "37-e9-viterbi-k5": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "38-e10-pid-tustin": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "38-e9-filtro-cuadratura": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (5), signo (3).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 5,
+   "signo": 3
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "39-e10-seis-pasos": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "39-e9-tiempo-muerto": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: otro (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "otro": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "40-e10-ultrasonidos": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (4), otro (4).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 4,
+   "otro": 4
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "40-e9-complementario-k": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: otro (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "otro": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "41-e10-census": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "41-e9-umbral": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "42-e10-mezclador-complejo": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (5), no sintetizable (3).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 5,
+   "no sintetizable": 3
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "42-e11-modulador-iq": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (6), otro (2).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 6,
+   "otro": 2
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "43-e10-cordic-vector": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "43-e9-nco-fase": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "44-e10-sd-r64": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "44-e9-ddc-un-bit": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "45-e10-fm-producto": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (4), latencia (4).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 4,
+   "latencia": 4
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "45-e9-am-tres-octavos": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: no sintetizable (5), sintaxis (3).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "no sintetizable": 5,
+   "sintaxis": 3
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "46-e10-decisor-qam16": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (7), no sintetizable (1).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 7,
+   "no sintetizable": 1
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "46-e9-mod-qam16": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (7), no sintetizable (1).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 7,
+   "no sintetizable": 1
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "47-e10-gardner-lineal": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: reset (4), sintaxis (2), otro (2).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "reset": 4,
+   "sintaxis": 2,
+   "otro": 2
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "47-e9-agc-log": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "48-e10-lora-sf8": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "48-e9-quita-cp": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (5), no sintetizable (3).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 5,
+   "no sintetizable": 3
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "49-e10-corrige-iq": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: signo (4), sintaxis (2), otro (2).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "signo": 4,
+   "sintaxis": 2,
+   "otro": 2
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "49-e9-generador-lvds": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (4), signo (4).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 4,
+   "signo": 4
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "50-e10-avr": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "50-e9-corrector": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "51-e10-requant-potencia": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (5), otro (2), latencia (1).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 5,
+   "otro": 2,
+   "latencia": 1
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "51-e9-sigmoide-tramos": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (4), no sintetizable (4).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 4,
+   "no sintetizable": 4
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "52-e10-ocupacion": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (6), no sintetizable (2).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 6,
+   "no sintetizable": 2
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "52-e9-rectangular": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "53-e10-mlp-margen": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "53-e9-mlp-p4": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (7), latencia (1).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 7,
+   "latencia": 1
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "54-e10-burbujas": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (7), otro (1).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 7,
+   "otro": 1
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "54-e9-relu-techo": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "55-e10-media2": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "55-e9-conv-rapida": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "56-e10-neurona-gamma": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "56-e9-popcount-seg": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (4), latencia (4).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 4,
+   "latencia": 4
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "58-e10-requant-segmentada": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (7), reset (1).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 7,
+   "reset": 1
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "58-e9-mac-sesgo": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "59-e10-persistencia": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (5), reset (3).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 5,
+   "reset": 3
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "59-e9-vad": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (4), no sintetizable (4).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 4,
+   "no sintetizable": 4
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "60-e10-ocupacion": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (4), no sintetizable (4).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 4,
+   "no sintetizable": 4
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "60-e9-so-cfar": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco"
+ },
+ "01a-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "02a-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "03a-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "04a-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "05b-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml ilegible (5), ip.yaml rechazado (3).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml ilegible": 5,
+   "ip.yaml rechazado": 3
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "06a-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "07a-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (7), ip.yaml ilegible (1).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 7,
+   "ip.yaml ilegible": 1
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "08b-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "09a-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "10a-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "12a-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (7), ip.yaml ilegible (1).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 7,
+   "ip.yaml ilegible": 1
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "13b-axis-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (4), ip.yaml ilegible (4).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 4,
+   "ip.yaml ilegible": 4
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "14a-avalon-mm-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (7), ip.yaml ilegible (1).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 7,
+   "ip.yaml ilegible": 1
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "15a-histograma-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (7), ip.yaml ilegible (1).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 7,
+   "ip.yaml ilegible": 1
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "16a-correlador-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "17a-media-exp-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "18a-integrador-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "19a-acelerador-wb-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml ilegible (5), ip.yaml rechazado (3).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml ilegible": 5,
+   "ip.yaml rechazado": 3
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "57-e10-w6": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco",
+  "juzgado_en_parte": "solo se juzga el envoltorio Verilog: la red de hls4ml es la de la solución"
+ },
+ "57-e9-rf64": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ejercicio",
+  "juez": "banco",
+  "juzgado_en_parte": "solo se juzga el envoltorio Verilog: la red de hls4ml es la de la solución"
+ },
+ "20a-esclavo-axi-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "20b-conmutador-axis-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (6), ip.yaml ilegible (2).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 6,
+   "ip.yaml ilegible": 2
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "22a-registrador-adc-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml ilegible (7), ip.yaml rechazado (1).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml ilegible": 7,
+   "ip.yaml rechazado": 1
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "23a-usb-linea-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "24a-sdram-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (4), ip.yaml ilegible (4).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 4,
+   "ip.yaml ilegible": 4
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "25a-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (7), ip.yaml ilegible (1).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 7,
+   "ip.yaml ilegible": 1
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "27a-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "28a-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (4), ip.yaml ilegible (4).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 4,
+   "ip.yaml ilegible": 4
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "29a-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "30c-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "31c-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (4), ip.yaml ilegible (4).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 4,
+   "ip.yaml ilegible": 4
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "32c-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (4), ip.yaml ilegible (4).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 4,
+   "ip.yaml ilegible": 4
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "33a-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sintaxis": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-envoltorio"
+ },
+ "34b-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "35a-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (5), ip.yaml ilegible (3).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 5,
+   "ip.yaml ilegible": 3
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "36c-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (6), ip.yaml ilegible (2).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 6,
+   "ip.yaml ilegible": 2
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "37a-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "38c-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (4), ip.yaml ilegible (4).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 4,
+   "ip.yaml ilegible": 4
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "39b-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (6), ip.yaml ilegible (2).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 6,
+   "ip.yaml ilegible": 2
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "40a-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "41a-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml ilegible (7), ip.yaml rechazado (1).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml ilegible": 7,
+   "ip.yaml rechazado": 1
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "42a-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml ilegible (5), ip.yaml rechazado (3).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml ilegible": 5,
+   "ip.yaml rechazado": 3
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "43a-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (6), ip.yaml ilegible (2).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 6,
+   "ip.yaml ilegible": 2
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "44a-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (7), ip.yaml ilegible (1).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 7,
+   "ip.yaml ilegible": 1
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "45b-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (4), ip.yaml ilegible (4).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 4,
+   "ip.yaml ilegible": 4
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "46b-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "47a-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml ilegible (4), ip.yaml rechazado (4).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml ilegible": 4,
    "ip.yaml rechazado": 4
   },
   "semillas": [
@@ -92,20 +2846,1243 @@
   "tipo": "ip",
   "juez": "ip-yaml"
  },
- "26a-ip": {
-  "fallos": "En 1 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sintaxis (4).",
-  "pasa": "0 de 1",
+ "48b-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml ilegible (4), ip.yaml rechazado (4).",
+  "pasa": "0 de 2",
   "pasa_por_modelo": {
    "qwen2.5-7b": "0 de 1",
-   "llama3.1-8b": "0 de 0"
+   "llama3.1-8b": "0 de 1"
   },
   "tipos": {
-   "sintaxis": 4
+   "ip.yaml ilegible": 4,
+   "ip.yaml rechazado": 4
   },
   "semillas": [
    1
   ],
   "tipo": "ip",
-  "juez": "ip-envoltorio"
+  "juez": "ip-yaml"
+ },
+ "49a-lvds-iq-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml ilegible (7), ip.yaml rechazado (1).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml ilegible": 7,
+   "ip.yaml rechazado": 1
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "50a-adsb-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (5), ip.yaml ilegible (3).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 5,
+   "ip.yaml ilegible": 3
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "51a-neurona-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "52a-sistolico-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (4), ip.yaml ilegible (4).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 4,
+   "ip.yaml ilegible": 4
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "53a-mlp-mnist-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (4), ip.yaml ilegible (4).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 4,
+   "ip.yaml ilegible": 4
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "54a-motor-red-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (4), ip.yaml ilegible (4).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 4,
+   "ip.yaml ilegible": 4
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "55a-conv2d-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "56a-bnn-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (7), ip.yaml ilegible (1).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 7,
+   "ip.yaml ilegible": 1
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "57a-mlp-hls4ml-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "58a-mac-doble-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (4), ip.yaml ilegible (4).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 4,
+   "ip.yaml ilegible": 4
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "58b-dpu-kv260-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml rechazado (6), ip.yaml ilegible (2).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml rechazado": 6,
+   "ip.yaml ilegible": 2
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-compuesta"
+ },
+ "59a-espectrograma-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml ilegible (5), ip.yaml rechazado (3).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml ilegible": 5,
+   "ip.yaml rechazado": 3
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "60a-cfar-ip": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: ip.yaml ilegible (6), ip.yaml rechazado (2).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "ip.yaml ilegible": 6,
+   "ip.yaml rechazado": 2
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "ip",
+  "juez": "ip-yaml"
+ },
+ "02a-integracion": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: Tcl con error (4), puerto inexistente (3), IP inexistente (1).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "Tcl con error": 4,
+   "puerto inexistente": 3,
+   "IP inexistente": 1
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "vivado"
+ },
+ "03a-integracion": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: Tcl con error (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "Tcl con error": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "vivado"
+ },
+ "04a-integracion": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: nombre que no está en la cabecera (5), sin la cabecera (3).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "nombre que no está en la cabecera": 5,
+   "sin la cabecera": 3
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "gcc"
+ },
+ "05b-integracion": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: Tcl con error (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "Tcl con error": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "vivado"
+ },
+ "06a-integracion": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sin la cabecera (4), C que no compila (4).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sin la cabecera": 4,
+   "C que no compila": 4
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "gcc"
+ },
+ "07a-integracion": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: Tcl con error (4), IP inexistente (4).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "Tcl con error": 4,
+   "IP inexistente": 4
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "vivado"
+ },
+ "08b-integracion": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: nombre que no está en la cabecera (5), C que no compila (3).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "nombre que no está en la cabecera": 5,
+   "C que no compila": 3
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "gcc"
+ },
+ "09a-integracion": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: Tcl con error (7), IP inexistente (1).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "Tcl con error": 7,
+   "IP inexistente": 1
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "vivado"
+ },
+ "10a-integracion": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), pasó 1. Fallos más frecuentes: nombre que no está en la cabecera (4), C que no compila (1).",
+  "pasa": "1 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "1 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "nombre que no está en la cabecera": 4,
+   "C que no compila": 1
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "gcc"
+ },
+ "11a-integracion": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: C que no compila (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "C que no compila": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "gcc"
+ },
+ "12a-integracion": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), pasaron 2. Fallos más frecuentes: C que no compila (3).",
+  "pasa": "2 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "1 de 1",
+   "llama3.1-8b": "1 de 1"
+  },
+  "tipos": {
+   "C que no compila": 3
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "gcc"
+ },
+ "13b-axis-integracion": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: Tcl con error (7), IP inexistente (1).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "Tcl con error": 7,
+   "IP inexistente": 1
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "vivado"
+ },
+ "14a-avalon-mm-integracion": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sin la cabecera (4), C que no compila (3), nombre que no está en la cabecera (1).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sin la cabecera": 4,
+   "C que no compila": 3,
+   "nombre que no está en la cabecera": 1
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "gcc"
+ },
+ "15a-histograma-integracion": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), pasó 1. Fallos más frecuentes: sin la cabecera (4), nombre que no está en la cabecera (1).",
+  "pasa": "1 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "1 de 1"
+  },
+  "tipos": {
+   "sin la cabecera": 4,
+   "nombre que no está en la cabecera": 1
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "gcc"
+ },
+ "16a-correlador-integracion": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sin la cabecera (4), nombre que no está en la cabecera (3), C que no compila (1).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sin la cabecera": 4,
+   "nombre que no está en la cabecera": 3,
+   "C que no compila": 1
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "gcc"
+ },
+ "17a-media-exp-integracion": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: Tcl con error (5), IP inexistente (3).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "Tcl con error": 5,
+   "IP inexistente": 3
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "vivado"
+ },
+ "18a-integrador-integracion": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sin la cabecera (6), nombre que no está en la cabecera (2).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sin la cabecera": 6,
+   "nombre que no está en la cabecera": 2
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "gcc"
+ },
+ "19b-soc-picorv32-integracion": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: Tcl con error (7), IP inexistente (1).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "Tcl con error": 7,
+   "IP inexistente": 1
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "vivado"
+ },
+ "20a-esclavo-axi-integracion": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: Tcl con error (6), IP inexistente (2).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "Tcl con error": 6,
+   "IP inexistente": 2
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "vivado"
+ },
+ "20b-conmutador-axis-integracion": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: Tcl con error (7), IP inexistente (1).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "Tcl con error": 7,
+   "IP inexistente": 1
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "vivado"
+ },
+ "22a-registrador-adc-integracion": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sin la cabecera (4), nombre que no está en la cabecera (3), máscara o dirección a mano (1).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sin la cabecera": 4,
+   "nombre que no está en la cabecera": 3,
+   "máscara o dirección a mano": 1
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "gcc"
+ },
+ "23b-can-integracion": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), pasó 1. Fallos más frecuentes: sin la cabecera (4), nombre que no está en la cabecera (2), máscara o dirección a mano (1).",
+  "pasa": "1 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "1 de 1"
+  },
+  "tipos": {
+   "sin la cabecera": 4,
+   "nombre que no está en la cabecera": 2,
+   "máscara o dirección a mano": 1
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "gcc"
+ },
+ "24a-sdram-integracion": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: Tcl con error (6), IP inexistente (2).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "Tcl con error": 6,
+   "IP inexistente": 2
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "vivado"
+ },
+ "25a-driver": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: nombre que no está en la cabecera (5), sin la cabecera (3).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "nombre que no está en la cabecera": 5,
+   "sin la cabecera": 3
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "gcc"
+ },
+ "26a-bd": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: Tcl con error (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "Tcl con error": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "vivado"
+ },
+ "27a-driver": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), pasó 1. Fallos más frecuentes: sin la cabecera (4).",
+  "pasa": "1 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "1 de 1"
+  },
+  "tipos": {
+   "sin la cabecera": 4
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "gcc"
+ },
+ "28a-bd": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: Tcl con error (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "Tcl con error": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "vivado"
+ },
+ "29a-driver": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), pasó 1. Fallos más frecuentes: sin la cabecera (4), C que no compila (1).",
+  "pasa": "1 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "1 de 1"
+  },
+  "tipos": {
+   "sin la cabecera": 4,
+   "C que no compila": 1
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "gcc"
+ },
+ "30a-bd": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: Tcl con error (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "Tcl con error": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "vivado"
+ },
+ "31c-driver": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), pasó 1. Fallos más frecuentes: nombre que no está en la cabecera (4).",
+  "pasa": "1 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "1 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "nombre que no está en la cabecera": 4
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "gcc"
+ },
+ "32c-bd": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: Tcl con error (5), IP inexistente (3).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "Tcl con error": 5,
+   "IP inexistente": 3
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "vivado"
+ },
+ "33a-bd": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: Tcl con error (6), IP inexistente (2).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "Tcl con error": 6,
+   "IP inexistente": 2
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "vivado"
+ },
+ "34a-driver": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), pasó 1. Fallos más frecuentes: nombre que no está en la cabecera (4), sin la cabecera (1).",
+  "pasa": "1 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "1 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "nombre que no está en la cabecera": 4,
+   "sin la cabecera": 1
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "gcc"
+ },
+ "35a-driver": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), pasó 1. Fallos más frecuentes: sin la cabecera (4), C que no compila (1).",
+  "pasa": "1 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "1 de 1"
+  },
+  "tipos": {
+   "sin la cabecera": 4,
+   "C que no compila": 1
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "gcc"
+ },
+ "36c-driver": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: C que no compila (4), nombre que no está en la cabecera (2), sin la cabecera (2).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "C que no compila": 4,
+   "nombre que no está en la cabecera": 2,
+   "sin la cabecera": 2
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "gcc"
+ },
+ "37a-driver": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: nombre que no está en la cabecera (7), sin la cabecera (1).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "nombre que no está en la cabecera": 7,
+   "sin la cabecera": 1
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "gcc"
+ },
+ "38c-driver": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), pasaron 2. Fallos más frecuentes: C que no compila (2).",
+  "pasa": "2 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "1 de 1",
+   "llama3.1-8b": "1 de 1"
+  },
+  "tipos": {
+   "C que no compila": 2
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "gcc"
+ },
+ "39b-bd": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: Tcl con error (7), IP inexistente (1).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "Tcl con error": 7,
+   "IP inexistente": 1
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "vivado"
+ },
+ "40a-driver": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), pasaron 2. Fallos más frecuentes: C que no compila (2).",
+  "pasa": "2 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "1 de 1",
+   "llama3.1-8b": "1 de 1"
+  },
+  "tipos": {
+   "C que no compila": 2
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "gcc"
+ },
+ "41a-bd": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: Tcl con error (6), puerto inexistente (2).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "Tcl con error": 6,
+   "puerto inexistente": 2
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "vivado"
+ },
+ "42a-driver": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: nombre que no está en la cabecera (6), C que no compila (2).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "nombre que no está en la cabecera": 6,
+   "C que no compila": 2
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "gcc"
+ },
+ "43a-bd": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: Tcl con error (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "Tcl con error": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "vivado"
+ },
+ "44a-driver": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), pasó 1. Fallos más frecuentes: nombre que no está en la cabecera (4), C que no compila (2).",
+  "pasa": "1 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "1 de 1"
+  },
+  "tipos": {
+   "nombre que no está en la cabecera": 4,
+   "C que no compila": 2
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "gcc"
+ },
+ "45b-driver": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), pasó 1. Fallos más frecuentes: C que no compila (3), nombre que no está en la cabecera (1).",
+  "pasa": "1 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "1 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "C que no compila": 3,
+   "nombre que no está en la cabecera": 1
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "gcc"
+ },
+ "46b-driver": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), pasó 1. Fallos más frecuentes: C que no compila (4), máscara o dirección a mano (1).",
+  "pasa": "1 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "1 de 1"
+  },
+  "tipos": {
+   "C que no compila": 4,
+   "máscara o dirección a mano": 1
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "gcc"
+ },
+ "47a-driver": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), pasó 1. Fallos más frecuentes: nombre que no está en la cabecera (4), C que no compila (3).",
+  "pasa": "1 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "1 de 1"
+  },
+  "tipos": {
+   "nombre que no está en la cabecera": 4,
+   "C que no compila": 3
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "gcc"
+ },
+ "48b-driver": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), pasaron 2. Fallos más frecuentes: nombre que no está en la cabecera (5).",
+  "pasa": "2 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "1 de 1",
+   "llama3.1-8b": "1 de 1"
+  },
+  "tipos": {
+   "nombre que no está en la cabecera": 5
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "gcc"
+ },
+ "49b-rx-axis-integracion": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: Tcl con error (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "Tcl con error": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "vivado"
+ },
+ "50a-adsb-integracion": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sin la cabecera (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sin la cabecera": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "gcc"
+ },
+ "51a-neurona-integracion": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: C que no compila (7), sin la cabecera (1).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "C que no compila": 7,
+   "sin la cabecera": 1
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "gcc"
+ },
+ "52a-sistolico-integracion": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: Tcl con error (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "Tcl con error": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "vivado"
+ },
+ "53a-mlp-mnist-integracion": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: Tcl con error (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "Tcl con error": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "vivado"
+ },
+ "54a-motor-red-integracion": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sin la cabecera (7), C que no compila (1).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sin la cabecera": 7,
+   "C que no compila": 1
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "gcc"
+ },
+ "55a-conv2d-integracion": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: Tcl con error (4), IP inexistente (4).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "Tcl con error": 4,
+   "IP inexistente": 4
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "vivado"
+ },
+ "56a-bnn-integracion": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: sin la cabecera (4), C que no compila (4).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "sin la cabecera": 4,
+   "C que no compila": 4
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "gcc"
+ },
+ "57a-mlp-hls4ml-integracion": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: Tcl con error (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "Tcl con error": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "vivado"
+ },
+ "58a-mac-doble-integracion": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: Tcl con error (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "Tcl con error": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "vivado"
+ },
+ "58b-dpu-kv260-integracion": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: Tcl con error (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "Tcl con error": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "vivado"
+ },
+ "59a-espectrograma-integracion": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: Tcl con error (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "Tcl con error": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "vivado"
+ },
+ "60a-cfar-integracion": {
+  "fallos": "En 2 ejecuciones (2 modelos, semilla 1 de 3), no pasó ninguna. Fallos más frecuentes: Tcl con error (8).",
+  "pasa": "0 de 2",
+  "pasa_por_modelo": {
+   "qwen2.5-7b": "0 de 1",
+   "llama3.1-8b": "0 de 1"
+  },
+  "tipos": {
+   "Tcl con error": 8
+  },
+  "semillas": [
+   1
+  ],
+  "tipo": "integracion",
+  "juez": "vivado"
  }
 }

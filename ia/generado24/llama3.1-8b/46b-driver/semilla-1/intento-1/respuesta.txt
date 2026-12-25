@@ -1,0 +1,37 @@
+Parece que te falta el archivo `ber.c` para poder escribir la respuesta. Sin embargo, puedo darte una idea de cómo podrías implementar las funciones `demod_inicia` y `demod_errores` según las macros y funciones definidas en `demod_qpsk.h`.
+
+Aquí tienes un posible contenido para el archivo `ber.c`:
+```c
+#include "demod_qpsk.h"
+
+int demod_inicia(uintptr_t base, uint32_t l) {
+    if (l != demod_qpsk_muestras_valor(base)) {
+        return -1;
+    }
+    int resultado = demod_qpsk_comprueba(base);
+    if (resultado == 0) {
+        return 0;
+    } else {
+        return -1;
+    }
+}
+
+uint32_t demod_errores(const uint32_t *palabras, const uint8_t *tuser, 
+                       const uint8_t *enviados, int n, int retardo) {
+    if (retardo < 0 || retardo >= n) {
+        return 0;
+    }
+    uint32_t errores = 0;
+    for (int i = retardo; i < n; i++) {
+        uint8_t tuser_simbolo = tuser[i % DEMOD_QPSK_MUESTRAS_VALOR_MSK];
+        uint8_t enviado_simbolo = enviados[(i - retardo) % DEMOD_QPSK_MUESTRAS_VALOR_MSK];
+        if (tuser_simbolo != enviado_simbolo) {
+            errores++;
+        }
+    }
+    return errores;
+}
+```
+Ten en cuenta que esta implementación asume que las funciones `demod_qpsk_comprueba`, `demod_qpsk_muestras_valor` y otras funciones definidas en `demod_qpsk.h` están correctamente implementadas. Si necesitas ayuda con la implementación de estas funciones, por favor proporciona más información sobre cómo deberían funcionar.
+
+Recuerda que debes compilar el archivo `ber.c` con las opciones `-std=c99 -Wall -Wextra -Werror -c` para asegurarte de que se cumplen todas las especificaciones del estándar C99 y se generan advertencias y errores si hay algún problema en la implementación.

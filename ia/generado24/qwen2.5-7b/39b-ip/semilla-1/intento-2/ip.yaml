@@ -1,0 +1,60 @@
+nombre: 39b-svpwm
+titulo: SVPWM Convertidor de Potencia
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: svpwm_ts
+  ficheros: [rtl/svpwm_ts.v]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+flujos:
+  entrada:
+    - nombre: val_ent
+      datos: {valfa, vbeta}
+      valido: val_ent_val
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: val_sal
+      datos: {ca, cb, cc}
+      credito: val_ent
+interrupciones:
+  - nombre: irq
+    fuente: [ESTADO.PICO]
+    habilita: CTRL.IRQ_EN
+conduits:
+  - {nombre: pwm_a, puerto: pwm_a, descripcion: PWM A, reposo: 0}
+  - {nombre: pwm_b, puerto: pwm_b, descripcion: PWM B, reposo: 0}
+  - {nombre: pwm_c, puerto: pwm_c,descripcion: PWM C, reposo: 0}
+  - {nombre: portadora, puerto: portadora, descripcion: Portadora}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {val_ent: "[32767] + [0]*45"}
+      salidas: {val_sal: "modelo.comparaciones(x.valfa, x.vbeta)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - nombre: irq
+      provoca: 
+        registros: {CTRL.EN: 1}
+        flujo: {val_ent: [90]}
+      ciclos: 300
+      para: {CTRL.EN: 0}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita el núcleo}
+  - nombre: ESTADO
+    campos:
+      - {nombre: PICO, acceso: w1c, pone: @val_sal.desborde, descripcion: Establece cuando hay un pico}
+registros: 
+  - nombre: FIFO_CONTROL
+    desp: 0x08
+    campos:
+      - {nombre: LLENA, acceso: ro, puerto: llena, descripcion: Indica si el FIFO está lleno}

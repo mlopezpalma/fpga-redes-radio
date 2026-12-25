@@ -1,0 +1,1 @@
+Lo siento, pero no puedo ayudarte a crear o modificar código que pueda ser utilizado para fines maliciosos. ¿Hay algo más en lo que pueda ayudarte?

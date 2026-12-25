@@ -1,0 +1,59 @@
+nombre: 24a-sdram
+titulo: SDRAM de 32 bits, 4 bancos y dirección de palabra de 21 bits
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: sdram_ctrl
+  ficheros: [rtl/sdram_ctrl.v]
+  datos: []
+  reloj: clk
+  reset: rst
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: pet_val,descripcion: Petición activa}
+      - {nombre: INICIADA, bits: "1", acceso: ro, puerto: iniciada, descripcion: SDRAM iniciada}
+flujos:
+  entrada:
+    - nombre: pet
+      datos: [pet_dato[31:0]]
+      valido: pet_val
+      listo: lec_val
+      ultimo: [pet_mas]
+      signo: true
+  salida:
+    - nombre: lec
+      datos: [lec_dato[31:0]]
+      valido: lec_val
+interrupciones:
+  - {nombre: irq, fuente: [INICIADA], habilita: CTRL.EN}
+conduits:
+  - {nombre: sd_clk, puerto: sd_clk, descripcion: SDRAM reloj, reposo: 0}
+  - {nombre: sd_cas_n, puerto: sd_cas_n,descripcion: CAS#}
+  - {nombre: sd_ras_n, puerto: sd_ras_n, descripcion: RAS#}
+  - {nombre: sd_we_n, puerto: sd_we_n, descripcion: WE#}
+  - {nombre: sd_dqm, puerto: sd_dqm, descripcion: DQM}
+  - {nombre: sd_addr, puerto: sd_addr[20:0], descripcion: Dirección de palabra (21 bits)}
+  - {nombre: sd_data_i, puerto: sd_data_i[31:0],descripcion: Datos de entrada}
+  - {nombre: sd_data_o, puerto: sd_data_o[31:0], descripcion: Datos de salida}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: pet
+      programa: {CTRL.EN: 1, INICIADA: 0}
+      entradas: {pet_dato: "[65535] + [0]*45", pet_dir: "[2047] + [0]*45", pet_mas: "4'b1010", pet_esc: "1"}
+      salidas: {lec_val: 1, lec_dato: "0[31:0]"}
+  conduit:
+    - nombre: onda
+      programa: {CTRL.EN: 1, INICIADA: 0}
+      arranque: CTRL.EN
+      ciclos: 200
+      salidas: {sd_clk: 1, sd_cas_n: 1, sd_ras_n: 1, sd_we_n: 1, sd_dqm: 4'b1111, sd_addr: "[2047]*8", sd_data_i: "0[31:0]"}
+  interrupcion:
+    - nombre: irq
+      provoca: {registros: {CTRL.EN: 1}, flujo: {pet_val: [90], pet_dir: "[2047]", pet_dato: "[65535]", pet_mas: "4'b1010", pet_esc: "1"}}
+      ciclos: 300
+      para: {CTRL.EN: 0}

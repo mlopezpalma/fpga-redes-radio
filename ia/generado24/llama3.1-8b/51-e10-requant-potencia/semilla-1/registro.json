@@ -1,0 +1,82 @@
+{
+ "id": "51-e10-requant-potencia",
+ "capitulo": 51,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 10.3,
+   "tokens": 594,
+   "tokens_prompt": 435,
+   "lineas": 75,
+   "objetivo": "neurona_pot2",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:54: warning: implicit definition of wire 'acc'.\ngenerado.v:2: error: Unable to bind wire/reg/memory `BW' in `$unit'\ngenerado.v:72: error: Unable to bind parameter `BX' in `neurona_pot2'\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 11.6,
+   "tokens": 673,
+   "tokens_prompt": 1142,
+   "lineas": 83,
+   "objetivo": "neurona_pot2",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:2: error: Unable to bind wire/reg/memory `BW' in `$unit'\ngenerado.v:79: error: Unable to bind parameter `BX' in `neurona_pot2'\ngenerado.v:75: error: Unable to bind parameter `BX' in `neurona_pot2'\n3 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 12.5,
+   "tokens": 712,
+   "tokens_prompt": 1936,
+   "lineas": 84,
+   "objetivo": "neurona_pot2",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:67: error: Could not find variable ``t'' in ``neurona_pot2''\ngenerado.v:70: error: Could not find variable ``t'' in ``neurona_pot2''\ngenerado.v:71: error: Unable to bind wire/reg/memory `t' in `neurona_pot2'\ngenerado.v:71: error: Unable to elaborate condition expression.\n4 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 13.7,
+   "tokens": 760,
+   "tokens_prompt": 2787,
+   "lineas": 84,
+   "objetivo": "neurona_pot2",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:63: warning: implicit definition of wire 'acc'.\ngenerado.v:73: error: can not select part of scalar: acc\ngenerado.v:76: error: No function named `min' found in this context (neurona_pot2).\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

@@ -1,0 +1,32 @@
+{
+ "intento": 1,
+ "segundos_generacion": 4.4,
+ "tokens": 210,
+ "tokens_prompt": 1729,
+ "lineas": 28,
+ "objetivo": "integrador_xs",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_integrador_xs/icarus": {
+   "pasan": 0,
+   "fallan": 5,
+   "segundos": 0.2
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 3,
+  "senales": [
+   "y"
+  ],
+  "lsb1": 0.0,
+  "prueba": "test_integrador_xs"
+ },
+ "errores_sim": "   running test_integrador_xs.extremos (2/5)\nWARNING  cocotb.regression                  test_integrador_xs.extremos failed\n                                                          File \"test_integrador_xs.py\", line 57, in extremos\n                                                            assert not malas, (f\"{len(malas)} ciclos distintos; el primero, el {malas[0]}: esperaba \"\n                                                        AssertionError: 144 ciclos distintos; el primero, el 1: esperaba (-32768, 0), entrada (0, 1, 0, -32768)\n                                                        assert not [1, 2, 3, 4, 5, 6, ...]\nINFO     cocotb.regression                  running test_integrador_xs.huecos_y_reset (3/5)\nWARNING  cocotb.regression                  test_integrador_xs.huecos_y_reset failed\n                                                          File \"test_integrador_xs.py\", line 66, in huecos_y_reset\nINFO     cocotb.regression                  running test_integrador_xs.aleatoria (4/5)\nWARNING  cocotb.regression                  test_integrador_xs.aleatoria failed\n                                                          File \"test_integrador_xs.py\", line 75, in aleatoria\nINFO     cocotb.regression                  running test_integrador_xs.frontera (5/5)\nWARNING  cocotb.regression                  test_integrador_xs.frontera failed\n                                                          File \"test_integrador_xs.py\", line 86, in frontera\nINFO     cocotb.regression                  *******************************************************************************************\n                                                        ** test_integrador_xs.saturacion       FAIL         240.00           0.00     116118.96  **\n                                                        ** test_integrador_xs.extremos         FAIL        1531.00           0.01     145601.04  **\n                                                        ** test_integrador_xs.huecos_y_reset   FAIL          60.00           0.00      57980.15  **\n                                                        ** test_integrador_xs.aleatoria        FAIL          60.00           0.01       6803.37  **\n                                                        ** test_integrador_xs.frontera         FAIL         230.00           0.00     140563.69  **\n                                                        *******************************************************************************************",
+ "segundos_banco": 1.5,
+ "tipo_fallo": "otro"
+}

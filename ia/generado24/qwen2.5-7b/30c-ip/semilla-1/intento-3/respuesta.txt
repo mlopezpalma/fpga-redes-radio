@@ -1,0 +1,64 @@
+```yaml
+nombre: sonometro
+titulo: Sonómetro de 30c con IP-XACT
+version: "1.0"
+modelo: modelo.py
+
+nucleo:
+  modulo: sonometro
+  ficheros: [rtl/sonometro.v]
+  datos: [rtl/log2_tabla.hex]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.IRQ_EN
+parametros:
+  W: {valor: 16, descripcion: anchos de palabra}
+  K: {valor: 12, expone: true,descripcion: log2(ventana)}
+  T: {valor: 6, expone: true,descripcion: log2(tabla)}
+  F: {valor: 8, expone: true,descripcion: bits fraccionarios}
+
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el proceso}
+      - {nombre: IRQ_EN, bits: "1", acceso: rw, reset: 1, puerto: irq_en, descripcion: habilita las interrupciones}
+
+  - nombre: ESTADO
+    campos:
+      - {nombre: NUEVO, bits: "0", acceso: w1c, pone: nivel_val, reset: 0, puerto: nuevo,descripcion: captura un nuevo nivel}
+      - {nombre: DESB, bits: "1", acceso: w1c, pone: desborde_fifo_out, reset: 0, puerto: desb, descripcion: desborde del FIFO de salida}
+
+niveles:
+  nombre: nivel
+  datos: nivel
+  valido: nivel_val
+
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      signo: true
+  salida:
+    - nombre: nivel
+      datos: y
+      valido: y_val
+      listo: "~lllena"
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.DESB], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: en, puerto: en, descripcion: habilita el proceso, reposo: 0}
+prueba:
+  parametros: {F_CLK: 20000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {nivel: "modelo.nivel(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {x: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

@@ -1,0 +1,14 @@
+{
+ "intento": 4,
+ "segundos_generacion": 27.3,
+ "tokens": 1378,
+ "tokens_prompt": 7229,
+ "espera_cerrojo": 0.0,
+ "lineas": 123,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "sin la cabecera",
+ "errores": "adsb.c: In function ‘adsb_pon_umbral_valor’:\nadsb.c:52:50: error: macro \"ADSB_PON\" requires 2 arguments, but only 1 given\n   52 |     ADSB_REG(base, ADSB_UMBRAL_OFS) = (ADSB_PON(v));\n      |                                                  ^\nadsb.c:38: note: macro \"ADSB_PON\" defined here\n   38 | #define ADSB_PON(c, x) ((uint32_t)((x)))\n      | \nadsb.c:52:40: error: ‘ADSB_PON’ undeclared (first use in this function)\n   52 |     ADSB_REG(base, ADSB_UMBRAL_OFS) = (ADSB_PON(v));\n      |                                        ^~~~~~~~\nadsb.c:52:40: note: each undeclared identifier is reported only once for each function it appears in\nadsb.c: In function ‘adsb_pon_ctrl_irq_en’:\nadsb.c:61:48: error: macro \"ADSB_PON\" requires 2 arguments, but only 1 given\n   61 |     ADSB_REG(base, ADSB_CTRL_OFS) = (ADSB_PON(v));\n      |                                                ^\nadsb.c:38: note: macro \"ADSB_PON\" defined here\n   38 | #define ADSB_PON(c, x) ((uint32_t)((x)))\n      | \nadsb.c:61:38: error: ‘ADSB_PON’ undeclared (first use in this function)\n   61 |     ADSB_REG(base, ADSB_CTRL_OFS) = (ADSB_PON(v));\n      |                                      ^~~~~~~~\n",
+ "segundos_juez": 0.0
+}

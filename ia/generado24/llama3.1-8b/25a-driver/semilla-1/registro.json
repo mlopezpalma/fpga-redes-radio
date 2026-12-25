@@ -1,0 +1,79 @@
+{
+ "id": "25a-driver",
+ "capitulo": 25,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "sw/sigma_delta.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 9.7,
+   "tokens": 548,
+   "tokens_prompt": 817,
+   "espera_cerrojo": 0.0,
+   "lineas": 41,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "In file included from sigma_delta_driver.c:2:\nsigma_delta_driver.c: In function ‘sd_inicia’:\nsigma_delta_driver.c:17:29: error: ‘SIGMA_DELTA_CTRL_EN_POS_POS’ undeclared (first use in this function); did you mean ‘SIGMA_DELTA_CTRL_EN_POS’?\n   17 |     ctrl |= SIGMA_DELTA_PON(SIGMA_DELTA_CTRL_EN_POS, 1);\n      |                             ^~~~~~~~~~~~~~~~~~~~~~~\nsigma_delta.h:34:50: note: in definition of macro ‘SIGMA_DELTA_PON’\n   34 | #define SIGMA_DELTA_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                  ^\nsigma_delta_driver.c:17:29: note: each undeclared identifier is reported only once for each function it appears in\n   17 |     ctrl |= SIGMA_DELTA_PON(SIGMA_DELTA_CTRL_EN_POS, 1);\n      |                             ^~~~~~~~~~~~~~~~~~~~~~~\nsigma_delta.h:34:50: note: in definition of macro ‘SIGMA_DELTA_PON’\n   34 | #define SIGMA_DELTA_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                  ^\nsigma_delta_driver.c:17:29: error: ‘SIGMA_DELTA_CTRL_EN_POS_MSK’ undeclared (first use in this function); did you mean ‘SIGMA_DELTA_CTRL_EN_POS’?\n   17 |     ctrl |= SIGMA_DELTA_PON(SIGMA_DELTA_CTRL_EN_POS, 1);\n      |                             ^~~~~~~~~~~~~~~~~~~~~~~\nsigma_delta.h:34:61: note: in definition of macro ‘SIGMA_DELTA_PON’\n   34 | #define SIGMA_DELTA_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                             ^\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 18.4,
+   "tokens": 1047,
+   "tokens_prompt": 1799,
+   "espera_cerrojo": 0.0,
+   "lineas": 43,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": true,
+   "a_mano": [],
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "No incluye la cabecera generada (sigma_delta.h).",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 16.5,
+   "tokens": 924,
+   "tokens_prompt": 2897,
+   "espera_cerrojo": 0.0,
+   "lineas": 83,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "sigma_delta_driver.c: In function ‘sd_inicia’:\nsigma_delta_driver.c:59:29: error: ‘SIGMA_DELTA_CTRL_EN_POS_POS’ undeclared (first use in this function); did you mean ‘SIGMA_DELTA_CTRL_EN_POS’?\n   59 |     ctrl |= SIGMA_DELTA_PON(SIGMA_DELTA_CTRL_EN_POS, 1);\n      |                             ^~~~~~~~~~~~~~~~~~~~~~~\nsigma_delta_driver.c:32:52: note: in definition of macro ‘SIGMA_DELTA_PON’\n   32 | #define SIGMA_DELTA_PON(c, x) (((uint32_t)(x) << ((c##_POS))) & ((c##_MSK)))\n      |                                                    ^\nsigma_delta_driver.c:59:29: note: each undeclared identifier is reported only once for each function it appears in\n   59 |     ctrl |= SIGMA_DELTA_PON(SIGMA_DELTA_CTRL_EN_POS, 1);\n      |                             ^~~~~~~~~~~~~~~~~~~~~~~\nsigma_delta_driver.c:32:52: note: in definition of macro ‘SIGMA_DELTA_PON’\n   32 | #define SIGMA_DELTA_PON(c, x) (((uint32_t)(x) << ((c##_POS))) & ((c##_MSK)))\n      |                                                    ^\nsigma_delta_driver.c:59:29: error: ‘SIGMA_DELTA_CTRL_EN_POS_MSK’ undeclared (first use in this function); did you mean ‘SIGMA_DELTA_CTRL_EN_POS’?\n   59 |     ctrl |= SIGMA_DELTA_PON(SIGMA_DELTA_CTRL_EN_POS, 1);\n      |                             ^~~~~~~~~~~~~~~~~~~~~~~\nsigma_delta_driver.c:32:67: note: in definition of macro ‘SIGMA_DELTA_PON’\n   32 | #define SIGMA_DELTA_PON(c, x) (((uint32_t)(x) << ((c##_POS))) & ((c##_MSK)))\n      |                                                                   ^\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 18.6,
+   "tokens": 997,
+   "tokens_prompt": 4253,
+   "espera_cerrojo": 0.0,
+   "lineas": 83,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "sigma_delta_driver.c: In function ‘sd_inicia’:\nsigma_delta_driver.c:59:29: error: ‘SIGMA_DELTA_CTRL_EN_MSK_POS’ undeclared (first use in this function); did you mean ‘SIGMA_DELTA_CTRL_EN_POS’?\n   59 |     ctrl |= SIGMA_DELTA_PON(SIGMA_DELTA_CTRL_EN_MSK, 1);\n      |                             ^~~~~~~~~~~~~~~~~~~~~~~\nsigma_delta_driver.c:32:52: note: in definition of macro ‘SIGMA_DELTA_PON’\n   32 | #define SIGMA_DELTA_PON(c, x) (((uint32_t)(x) << ((c##_POS))) & ((c##_MSK)))\n      |                                                    ^\nsigma_delta_driver.c:59:29: note: each undeclared identifier is reported only once for each function it appears in\n   59 |     ctrl |= SIGMA_DELTA_PON(SIGMA_DELTA_CTRL_EN_MSK, 1);\n      |                             ^~~~~~~~~~~~~~~~~~~~~~~\nsigma_delta_driver.c:32:52: note: in definition of macro ‘SIGMA_DELTA_PON’\n   32 | #define SIGMA_DELTA_PON(c, x) (((uint32_t)(x) << ((c##_POS))) & ((c##_MSK)))\n      |                                                    ^\nsigma_delta_driver.c:59:29: error: ‘SIGMA_DELTA_CTRL_EN_MSK_MSK’ undeclared (first use in this function); did you mean ‘SIGMA_DELTA_CTRL_EN_MSK’?\n   59 |     ctrl |= SIGMA_DELTA_PON(SIGMA_DELTA_CTRL_EN_MSK, 1);\n      |                             ^~~~~~~~~~~~~~~~~~~~~~~\nsigma_delta_driver.c:32:67: note: in definition of macro ‘SIGMA_DELTA_PON’\n   32 | #define SIGMA_DELTA_PON(c, x) (((uint32_t)(x) << ((c##_POS))) & ((c##_MSK)))\n      |                                                                   ^\n",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true
+}

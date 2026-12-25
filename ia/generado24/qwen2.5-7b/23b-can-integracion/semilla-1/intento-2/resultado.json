@@ -1,0 +1,14 @@
+{
+ "intento": 2,
+ "segundos_generacion": 7.8,
+ "tokens": 431,
+ "tokens_prompt": 2548,
+ "espera_cerrojo": 0.0,
+ "lineas": 38,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "sin la cabecera",
+ "errores": "  ^~~~~~~~~~~~~~~~~~~\ncan_driver.c: At top level:\ncan_driver.c:31:6: error: conflicting types for ‘can_pon’; have ‘void(uint32_t,  uintptr_t,  uint32_t)’ {aka ‘void(unsigned int,  long unsigned int,  unsigned int)’} [-Werror]\n   31 | void can_pon(uint32_t ofs, uintptr_t base, uint32_t v) {\n      |      ^~~~~~~\ncan_driver.c:5:5: note: previous implicit declaration of ‘can_pon’ with type ‘void(uint32_t,  uintptr_t,  uint32_t)’ {aka ‘void(unsigned int,  long unsigned int,  unsigned int)’}\n    5 |     can_pon(CAN_TX_ID_VALOR_OFS + CAN_TAMANO, base, id);\n      |     ^~~~~~~\ncan_driver.c: In function ‘can_pon’:\ncan_driver.c:32:5: error: implicit declaration of function ‘CAN_REG’ [-Werror=implicit-function-declaration]\n   32 |     CAN_REG(base, ofs) |= v;\n      |     ^~~~~~~\ncan_driver.c:32:24: error: lvalue required as left operand of assignment\n   32 |     CAN_REG(base, ofs) |= v;\n      |                        ^~\ncan_driver.c: At top level:\ncan_driver.c:35:10: error: conflicting types for ‘can_rx_id_valor’; have ‘uint32_t(uintptr_t)’ {aka ‘unsigned int(long unsigned int)’}\n   35 | uint32_t can_rx_id_valor(uintptr_t base) {\n      |          ^~~~~~~~~~~~~~~\ncan_driver.c:19:11: note: previous implicit declaration of ‘can_rx_id_valor’ with type ‘int()’\n   19 |     *id = can_rx_id_valor(base);\n      |           ^~~~~~~~~~~~~~~\ncan_driver.c: In function ‘can_rx_id_valor’:\ncan_driver.c:36:12: error: implicit declaration of function ‘CAN_CAMPO’ [-Werror=implicit-function-declaration]\n   36 |     return CAN_CAMPO(CAN_REG(base, CAN_RX_ID_OFS + CAN_TAMANO), CAN_RX_ID_VALOR);\n      |            ^~~~~~~~~\ncan_driver.c:36:36: error: ‘CAN_RX_ID_OFS’ undeclared (first use in this function)\n   36 |     return CAN_CAMPO(CAN_REG(base, CAN_RX_ID_OFS + CAN_TAMANO), CAN_RX_ID_VALOR);\n      |                                    ^~~~~~~~~~~~~\ncan_driver.c:36:52: error: ‘CAN_TAMANO’ undeclared (first use in this function)\n   36 |     return CAN_CAMPO(CAN_REG(base, CAN_RX_ID_OFS + CAN_TAMANO), CAN_RX_ID_VALOR);\n      |                                                    ^~~~~~~~~~\ncan_driver.c:36:65: error: ‘CAN_RX_ID_VALOR’ undeclared (first use in this function)\n   36 |     return CAN_CAMPO(CAN_REG(base, CAN_RX_ID_OFS + CAN_TAMANO), CAN_RX_ID_VALOR);\n      |                                                                 ^~~~~~~~~~~~~~~\ncan_driver.c:37:1: error: control reaches end of non-void function [-Werror=return-type]\n   37 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

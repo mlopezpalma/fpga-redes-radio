@@ -1,0 +1,89 @@
+El problema es que estás intentando incluir una lista dentro de otra lista en la sección `conduits`. En su lugar, puedes definir cada condujo como un elemento separado.
+
+Aquí te dejo el archivo `ip.yaml` corregido:
+
+```yaml
+nombre: estereo-sad
+titulo: Estereograma con SAD 3x3
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: estereo_sad
+  ficheros: [hdl/41a-estereo-sad/rtl/estereo_sad.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  ANCHO: {valor: 160, descripcion: ancho de la imagen}
+  BPP: {valor: 8, descripcion: bits por píxel}
+  D: {valor: 16, descripcion: desplazamiento máximo}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el estereograma}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: conteo de ventanas completas}
+flujos:
+  entrada:
+    - nombre: x
+      datos: ["izq_e[7:0]", "der_e[7:0]"]
+      valido: val_e
+      listo: "~llena"
+      ultimo: "@cada {ANCHO}"
+      signo: true
+  salida:
+    - nombre: y
+      datos: ["disp_s[3:0]", "sad_s[11:0]"]
+      valido: val_s
+      listo: dentro_s
+      pide: lee
+      latencia: {latencia: LAT}
+      fifo: 32
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - nombre: val_e
+    puerto: val_e
+    descripcion: habilita la entrada izquierda
+  - nombre: sof_e
+    puerto: sof_e
+    descripcion: primer píxel de la imagen
+  - nombre: izq_e
+    puerto: izq_e[7:0]
+    descripcion: píxel izquierdo
+  - nombre: der_e
+    puerto: der_e[7:0]
+    descripcion: píxel derecho
+  - nombre: val_s
+    puerto: val_s
+    descripcion: habilita la salida
+  - nombre: sof_s
+    puerto: sof_s
+    descripcion: primer píxel de la imagen
+  - nombre: dentro_s
+    puerto: dentro_s
+    descripcion: el cálculo está completo
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.estereo(izq, der)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+relojes:
+  - {nombre: wclk, puerto: wclk, reset: wrst, mhz: 150}
+nativo: {bus: avalon, prefijo: avs_, latencia_lectura: 1, error: false, fuera_lee_cero: true}
+compuesta: []
+hls:
+  fuentes: [hdl/41a-estereo-sad/hls/estereo_sad.cpp]
+  incluye: [hdl/41a-estereo-sad/hls/estereo_sad.h]
+  funcion: estereo_sad
+  argumentos: [{nombre: x, tipo: "hls::stream<dato_t> &", interfaz: axis, sentido: entrada, signo: true}]
+```

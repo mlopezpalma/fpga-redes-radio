@@ -1,0 +1,82 @@
+{
+ "id": "47-e9-agc-log",
+ "capitulo": 47,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 14.9,
+   "tokens": 857,
+   "tokens_prompt": 710,
+   "lineas": 37,
+   "objetivo": "agc_log",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:21: error: Could not find variable ``g'' in ``agc_log''\ngenerado.v:22: error: Unable to bind wire/reg/memory `g' in `agc_log'\ngenerado.v:23: error: No function named `max' found in this context (agc_log).\ngenerado.v:26: error: Unable to bind wire/reg/memory `g' in `agc_log'\ngenerado.v:26: error: No function named `abs' found in this context (agc_log).\ngenerado.v:29: error: No function named `max' found in this context (agc_log).\n6 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 9.8,
+   "tokens": 556,
+   "tokens_prompt": 1757,
+   "lineas": 52,
+   "objetivo": "agc_log",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:22: error: Unable to bind parameter `ent[(abs(ent))<(('sd1)<<(W))]' in `agc_log.$unm_blk_3'\ngenerado.v:21: error: Unable to bind parameter `acc' in `agc_log.$unm_blk_3'\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 10.1,
+   "tokens": 565,
+   "tokens_prompt": 2433,
+   "lineas": 54,
+   "objetivo": "agc_log",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:21: error: Unable to bind parameter `acc' in `agc_log.$unm_blk_3'\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 10.5,
+   "tokens": 584,
+   "tokens_prompt": 3079,
+   "lineas": 57,
+   "objetivo": "agc_log",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:27: syntax error\ngenerado.v:27: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

@@ -1,0 +1,55 @@
+A continuación, te presento el código en Verilog-2005 sintetizable para la media exponencial de 17a con carga:
+```verilog
+module media_exp_carga #(parameter W = 16, K = 4, G = 4) (
+    input clk,
+    input rst,
+    input signed [W-1:0] x,
+    input x_val,
+    input carga,
+    output reg signed [W-1:0] acc,
+    output reg signed [W-1:0] y
+);
+
+reg signed [W-1:0] y_val;
+
+always @(posedge clk) begin
+    if (rst) begin
+        acc <= 0;
+        y <= 0;
+        y_val <= 0;
+    end else if (x_val && carga) begin
+        acc <= x << G;
+    end else begin
+        acc <= acc + ((x << G) - acc) >> K;
+    end
+end
+
+always @(posedge clk) begin
+    if (rst || !x_val) begin
+        y <= 0;
+        y_val <= 0;
+    end else begin
+        y <= (acc + (1 << (G-1))) >> G;
+        y_val <= x_val;
+    end
+end
+
+endmodule
+```
+Este código define un módulo llamado `media_exp_carga` con los parámetros `W`, `K` y `G` definidos en la línea de definición del módulo. El módulo tiene las siguientes entradas:
+
+* `clk`: el reloj del sistema
+* `rst`: la señal de reset síncrono
+* `x`: la entrada de datos con signo
+* `x_val`: una señal que indica si se está leyendo un nuevo valor de `x`
+* `carga`: una señal que indica si se debe cargar el acumulador con el valor actual de `x`
+
+Y las siguientes salidas:
+
+* `acc`: el acumulador
+* `y`: la salida media exponencial
+* `y_val`: una señal que indica si la salida `y` es válida
+
+El código utiliza dos bloques `always @(posedge clk)` para actualizar los registros `acc`, `y` y `y_val`. El primer bloque actualiza el acumulador según las reglas de la media exponencial con carga. El segundo bloque actualiza la salida `y` y la señal `y_val` según las reglas de la media exponencial.
+
+Espero que esto te ayude a sintetizar el código en un FPGA. Recuerda que debes verificar que el código se comporte como esperas mediante pruebas y análisis.

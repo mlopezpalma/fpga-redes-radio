@@ -1,0 +1,34 @@
+Entiendo que sigue habiendo problemas con la instancia del módulo `suma_ventana` y la asignación de `y`. Vamos a corregir estos aspectos asegurándonos de que todo esté correctamente definido.
+
+```verilog
+module media_ventana #(parameter W=12, parameter N=8, parameter ARQ=2) (input clk, input rst, input ent_val, input signed [W-1:0] x, output reg sal_val, output signed [W-1:0] y);
+    wire [N*W-1:0] suma;
+    
+    // Instancia de la suma_ventana
+    suma_ventana #(.W(W), .N(N), .ARQ(ARQ)) u_suma (.clk(clk), .rst(rst), .ent_val(ent_val), .x(x), .suma(suma));
+    
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
+            sal_val <= 0;
+            y <= 0;
+        end else begin
+            if (ent_val) begin
+                sal_val <= 1;
+                y <= (suma + N/2) >> log2(N);
+            end else begin
+                sal_val <= 0;
+                y <= 0;
+            end
+        end
+    end
+endmodule
+```
+
+Este código corrige los problemas mencionados:
+
+1. `suma` es una señal de reloj que se pasa al módulo `suma_ventana`.
+2. `y` es asignado correctamente dentro del bloque `always`.
+
+Asegúrate de que `log2(N)` esté correctamente definido en tu entorno Verilog. Si no lo está, puedes usar `N-1` para el desplazamiento aritmético, ya que `N-1` da el número de bits necesarios para representar `N`. 
+
+Si aún tienes problemas, asegúrate de que estás utilizando la función `log2` correctamente o reemplázala por un valor fijo si es necesario.

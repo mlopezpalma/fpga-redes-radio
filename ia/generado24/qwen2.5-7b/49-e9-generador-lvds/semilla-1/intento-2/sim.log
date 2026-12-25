@@ -1,0 +1,42 @@
+              Initialized cocotb v2.1.0 from /home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_generador.r1 (1/3)
+  2409.00ns WARNING  cocotb.regression                  test_generador.r1 failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/49-e9-generador-lvds/semilla-1/intento-2/hdl/49-e9-generador-lvds/tb/test_generador.py", line 49, in r1
+                                                            await prueba(dut, 0, 9)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/49-e9-generador-lvds/semilla-1/intento-2/hdl/49-e9-generador-lvds/tb/test_generador.py", line 40, in prueba
+                                                            assert sal == ref, "el bus no es el de 49a"
+                                                        AssertionError: el bus no es el de 49a
+                                                        assert [(0, 0, 0, 1), (15, 15, 1, 0), (0, 0, 0, 1), (32, 32, 1, 0), (0, 0, 0, 1), (42, 42, 1, 0), ...] == [(27, 15, 1, 1), (16, 50, 0, 0), (55, 32, 1, 1), (52, 52, 0, 0), (42, 10, 1, 1), (22, 48, 0, 0), ...]
+  2409.00ns INFO     cocotb.regression                  running test_generador.r2 (2/3)
+  7222.00ns WARNING  cocotb.regression                  test_generador.r2 failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/49-e9-generador-lvds/semilla-1/intento-2/hdl/49-e9-generador-lvds/tb/test_generador.py", line 54, in r2
+                                                            await prueba(dut, 1, 99)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/49-e9-generador-lvds/semilla-1/intento-2/hdl/49-e9-generador-lvds/tb/test_generador.py", line 40, in prueba
+                                                            assert sal == ref, "el bus no es el de 49a"
+                                                        AssertionError: el bus no es el de 49a
+                                                        assert [(16, 16, 0, 1), (54, 54, 1, 0), (16, 16, 0, 1), (43, 43, 1, 0), (63, 63, 0, 1), (62, 62, 1, 0), ...] == [(19, 16, 1, 1), (45, 47, 1, 1), (57, 54, 0, 0), (39, 56, 0, 0), (61, 63, 1, 1), (30, 51, 1, 1), ...]
+  7222.00ns INFO     cocotb.regression                  running test_generador.aleatoria (3/3)
+                                                            Semilla 44: otro lote en 2R2T.
+ 12035.00ns WARNING  cocotb.regression                  test_generador.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/49-e9-generador-lvds/semilla-1/intento-2/hdl/49-e9-generador-lvds/tb/test_generador.py", line 60, in aleatoria
+                                                            await prueba(dut, 1, 44)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/49-e9-generador-lvds/semilla-1/intento-2/hdl/49-e9-generador-lvds/tb/test_generador.py", line 40, in prueba
+                                                            assert sal == ref, "el bus no es el de 49a"
+                                                        AssertionError: el bus no es el de 49a
+                                                        assert [(14, 14, 0, 1), (48, 48, 1, 0), (14, 14, 0, 1), (60, 60, 1, 0), (37, 37, 0, 1), (52, 52, 1, 0), ...] == [(20, 46, 1, 1), (18, 59, 1, 1), (54, 16, 0, 0), (39, 37, 0, 0), (60, 5, 1, 1), (52, 4, 1, 1), ...]
+ 12035.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_generador.r1              FAIL        2409.00           0.04      53825.45  **
+                                                        ** test_generador.r2              FAIL        4813.00           0.09      54339.17  **
+                                                        ** test_generador.aleatoria       FAIL        4813.00           0.08      56780.48  **
+                                                        **************************************************************************************
+                                                        ** TESTS=3 PASS=0 FAIL=3 SKIP=0              12035.00           0.22      54886.16  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/qwen2.5-7b/49-e9-generador-lvds/s1-k2/49-e9-generador-lvds/icarus-test_generador/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_generador/icarus": {"pasan": 0, "fallan": 3, "segundos": 0.4}}}

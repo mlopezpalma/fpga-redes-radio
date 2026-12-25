@@ -1,0 +1,100 @@
+{
+ "id": "32-e9-tmds-decodificador",
+ "capitulo": 32,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 11.2,
+   "tokens": 655,
+   "tokens_prompt": 404,
+   "lineas": 51,
+   "objetivo": "tmds_dec",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:11: syntax error\ngenerado.v:11: error: invalid module item.\ngenerado.v:37: syntax error\ngenerado.v:38: error: Incomprehensible case expression.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 7.5,
+   "tokens": 430,
+   "tokens_prompt": 1150,
+   "lineas": 47,
+   "objetivo": "tmds_dec",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:11: syntax error\ngenerado.v:11: error: invalid module item.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 6.3,
+   "tokens": 362,
+   "tokens_prompt": 1647,
+   "lineas": 49,
+   "objetivo": "tmds_dec",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:11: syntax error\ngenerado.v:11: error: invalid module item.\ngenerado.v:19: syntax error\ngenerado.v:19: Syntax in assignment statement l-value.\ngenerado.v:26: syntax error\ngenerado.v:26: syntax error\ngenerado.v:26: error: malformed statement\ngenerado.v:30: syntax error\ngenerado.v:30: syntax error\ngenerado.v:30: error: Operand of reduction ^ is not a primary expression.\ngenerado.v:30: Syntax in assignment statement l-value.\ngenerado.v:32: syntax error\ngenerado.v:32: syntax error\ngenerado.v:32: error: malformed statement\ngenerado.v:37: syntax error\ngenerado.v:37: Syntax in assignment statement l-value.\ngenerado.v:46: syntax error\ngenerado.v:46: error: syntax error in continuous assignment\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 6.3,
+   "tokens": 349,
+   "tokens_prompt": 2250,
+   "lineas": 42,
+   "objetivo": "tmds_dec",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_tmds_dec/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.8
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "d"
+    ],
+    "lsb1": 0.016,
+    "prueba": "test_tmds_dec"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_tmds_dec.todos_los_caracteres failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_tmds_dec.py\", line 42, in todos_los_caracteres\n                                                            assert errores == 0, f\"{errores} salidas distintas de la entrada del codificador\"\n                                                        AssertionError: 4753 salidas distintas de la entrada del codificador\n                                                        assert 4753 == 0\nINFO     cocotb.regression                  running test_tmds_dec.aleatoria (2/2)\nWARNING  cocotb.regression                  test_tmds_dec.aleatoria failed\n                                                          File \"test_tmds_dec.py\", line 54, in aleatoria\n                                                        AssertionError: 19819 salidas distintas de la entrada del codificador\n                                                        assert 19819 == 0\nINFO     cocotb.regression                  ********************************************************************************************\n                                                        ** test_tmds_dec.todos_los_caracteres   FAIL       23835.00           0.12     194763.83  **\n                                                        ** test_tmds_dec.aleatoria              FAIL      100985.00           0.51     199125.40  **\n                                                        ********************************************************************************************",
+   "segundos_banco": 2.4,
+   "tipo_fallo": "otro",
+   "segundos_juez": 2.4
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

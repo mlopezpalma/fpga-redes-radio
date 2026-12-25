@@ -1,0 +1,32 @@
+{
+ "intento": 3,
+ "segundos_generacion": 16.6,
+ "tokens": 924,
+ "tokens_prompt": 2744,
+ "lineas": 83,
+ "objetivo": "i2s_s",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_i2s_s/icarus": {
+   "pasan": 0,
+   "fallan": 4,
+   "segundos": 0.2
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 0,
+  "senales": [
+   "lrck"
+  ],
+  "lsb1": 1.0,
+  "prueba": "test_i2s_s"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_i2s_s.tx_dirigida failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_i2s_s.py\", line 73, in tx_dirigida\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_i2s_s.rx_aleatoria (2/4)\nWARNING  cocotb.regression                  test_i2s_s.rx_aleatoria failed\n                                                          File \"test_i2s_s.py\", line 86, in rx_aleatoria\nINFO     cocotb.regression                  running test_i2s_s.lazo_aleatorio (3/4)\nWARNING  cocotb.regression                  test_i2s_s.lazo_aleatorio failed\n                                                          File \"test_i2s_s.py\", line 98, in lazo_aleatorio\nINFO     cocotb.regression                  running test_i2s_s.arranque (4/4)\nWARNING  cocotb.regression                  test_i2s_s.arranque failed\n                                                          File \"test_i2s_s.py\", line 109, in arranque\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_i2s_s.tx_dirigida         FAIL          30.00           0.00      52193.97  **\n                                                        ** test_i2s_s.rx_aleatoria        FAIL          40.00           0.00     103038.08  **\n                                                        ** test_i2s_s.lazo_aleatorio      FAIL          40.00           0.00     147799.46  **\n                                                        ** test_i2s_s.arranque            FAIL          40.00           0.00      91664.28  **\n                                                        **************************************************************************************",
+ "segundos_banco": 0.6,
+ "tipo_fallo": "reset"
+}

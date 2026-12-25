@@ -1,0 +1,14 @@
+{
+ "intento": 1,
+ "segundos_generacion": 8.6,
+ "tokens": 483,
+ "tokens_prompt": 1067,
+ "espera_cerrojo": 0.0,
+ "lineas": 42,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": "d_irq.c:28:30: error: ‘SECDED_ESTADO_DESB_PAL_MSK_POS’ undeclared (first use in this function); did you mean ‘SECDED_ESTADO_DESB_PAL_POS’?\n   28 |     if (SECDED_CAMPO(estado, SECDED_ESTADO_DESB_PAL_MSK)) desbordes++;\n      |                              ^~~~~~~~~~~~~~~~~~~~~~~~~~\nsecded.h:38:48: note: in definition of macro ‘SECDED_CAMPO’\n   38 | #define SECDED_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                                ^\nsecded_irq.c:29:30: error: ‘SECDED_ESTADO_DESB_DEC_MSK_MSK’ undeclared (first use in this function); did you mean ‘SECDED_ESTADO_DESB_DEC_MSK’?\n   29 |     if (SECDED_CAMPO(estado, SECDED_ESTADO_DESB_DEC_MSK)) desbordes++;\n      |                              ^~~~~~~~~~~~~~~~~~~~~~~~~~\nsecded.h:38:36: note: in definition of macro ‘SECDED_CAMPO’\n   38 | #define SECDED_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                    ^\nsecded_irq.c:29:30: error: ‘SECDED_ESTADO_DESB_DEC_MSK_POS’ undeclared (first use in this function); did you mean ‘SECDED_ESTADO_DESB_DEC_POS’?\n   29 |     if (SECDED_CAMPO(estado, SECDED_ESTADO_DESB_DEC_MSK)) desbordes++;\n      |                              ^~~~~~~~~~~~~~~~~~~~~~~~~~\nsecded.h:38:48: note: in definition of macro ‘SECDED_CAMPO’\n   38 | #define SECDED_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                                ^\nsecded_irq.c:31:5: error: ‘secded_simples’ undeclared (first use in this function)\n   31 |     secded_simples += simples;\n      |     ^~~~~~~~~~~~~~\nsecded_irq.c:32:5: error: ‘secded_dobles’ undeclared (first use in this function)\n   32 |     secded_dobles += dobles;\n      |     ^~~~~~~~~~~~~\nsecded_irq.c:33:5: error: ‘secded_desbordes’ undeclared (first use in this function)\n   33 |     secded_desbordes += desbordes;\n      |     ^~~~~~~~~~~~~~~~\nsecded_irq.c: At top level:\nsecded_irq.c:39:10: error: conflicting types for ‘secded_campos_a_valor’; have ‘uint32_t(uint32_t,  uint32_t)’ {aka ‘unsigned int(unsigned int,  unsigned int)’}\n   39 | uint32_t secded_campos_a_valor(uint32_t campos, uint32_t valor) {\n      |          ^~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c:8:23: note: previous implicit declaration of ‘secded_campos_a_valor’ with type ‘int()’\n    8 |     uint32_t estado = secded_campos_a_valor(SECDED_ESTADO_SIMPLE_MSK | SECDED_ESTADO_DOBLE_MSK | SECDED_ESTADO_DESB_PAL_MSK | SECDED_ESTADO_DESB_DEC_MSK, 0);\n      |                       ^~~~~~~~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

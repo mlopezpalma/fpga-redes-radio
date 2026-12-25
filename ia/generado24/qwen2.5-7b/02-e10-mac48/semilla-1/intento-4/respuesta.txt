@@ -1,0 +1,48 @@
+Entiendo que los warnings son debido a la selección de bits fuera del rango válido para `prod`. Vamos a corregir esto asegurándonos de que todas las operaciones se realicen dentro del rango correcto.
+
+Aquí tienes el código completo y corregido:
+
+```verilog
+module mac #(parameter WA=18, parameter WB=18, parameter WACC=48) (input clk, input rst, input en, input clr, input signed [WA-1:0] a, input signed [WB-1:0] b, output reg signed [WACC-1:0] acc, output reg val);
+    reg signed [WA+WB-1:0] prod;
+    
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
+            acc <= 0;
+            val <= 0;
+        end else begin
+            if (en) begin
+                if (clr) begin
+                    prod <= a * b;
+                    acc <= prod[WACC-1:0];
+                end else begin
+                    prod <= {prod[WACC-1:WA+WB], a * b};
+                    acc <= envuelve(prod, WACC);
+                end
+                val <= 0;
+            end else begin
+                if (en) begin
+                    val <= 0;
+                end else begin
+                    val <= acc;
+                end
+            end
+        end
+    end
+    
+    function signed [WACC-1:0] envuelve(signed [WACC+7:0] v);
+        if (v >> WACC)
+            return v - (1 << WACC);
+        else
+            return v & ((1 << WACC) - 1);
+    endfunction
+endmodule
+```
+
+Los cambios realizados son:
+
+1. **Asegurar que `prod` esté en el rango correcto**: Se asegura que `prod` tenga el rango `[WA+WB-1:0]`.
+2. **Asignación de `acc`**: Se asegura que `acc` se asigne correctamente desde `prod[WACC-1:0]`.
+3. **Llamada a la función `envuelve`**: Se corrige para que tome el vector `v` correctamente.
+
+Este código debería resolver los warnings y errores que estás experimentando.

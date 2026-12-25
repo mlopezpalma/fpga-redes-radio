@@ -1,0 +1,26 @@
+{
+ "intento": 4,
+ "segundos_generacion": 11.4,
+ "tokens": 650,
+ "tokens_prompt": 2394,
+ "lineas": 47,
+ "objetivo": "contador_seg",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": false,
+ "simulacion": {
+  "test_contador_seg/icarus": {
+   "pasan": 0,
+   "fallan": 2,
+   "segundos": 0.6
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": false
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_contador_seg.cuenta failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_contador_seg.py\", line 30, in cuenta\n                                                            assert await compara(dut, 520) == 0\n                                                          File \"test_contador_seg.py\", line 22, in compara\n                                                            errores += int(dut.alto.value) != modelo.alto(n, w)\n                                                          File \"_logic_array.py\", line 924, in __int__\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_contador_seg.aleatoria (2/2)\nWARNING  cocotb.regression                  test_contador_seg.aleatoria failed\n                                                          File \"test_contador_seg.py\", line 38, in aleatoria\n                                                            assert await compara(dut, rng.randint(1, 600), reloj=(k == 0)) == 0\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_contador_seg.cuenta       FAIL          20.00           0.00      46517.26  **\n                                                        ** test_contador_seg.aleatoria    FAIL          30.00           0.00     134899.99  **\n                                                        **************************************************************************************",
+ "segundos_banco": 1.0,
+ "tipo_fallo": "no sintetizable"
+}

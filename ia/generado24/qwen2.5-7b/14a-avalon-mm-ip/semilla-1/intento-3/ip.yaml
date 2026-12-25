@@ -1,0 +1,70 @@
+nombre: avalon_mm_divisor
+titulo: Núcleo Divisor
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: divisor_avalon
+  ficheros: [rtl/divisor_avalon.v]
+  datos: []
+  reloj: clk
+  reset: rst
+parametros:
+  W: {valor: 32, descripcion: ancho de palabra}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: OCUPADO, bits: "0", acceso: ro, reset: 1, puerto: ocupado,descripcion: "Ocupado"}
+      - {nombre: POR_CERO, bits: "1", acceso: ro, reset: 0, puerto: por_cero,descripcion: "Por cero"}
+  - nombre: DIVIDENDO
+    desp: 0x08
+    acceso: rw
+    campos:
+      - {nombre: valor, bits: "32", acceso: rw, reset: 0, puerto: dividendo,descripcion: "Dividendo"}
+  - nombre: DIVISOR
+    desp: 0x0C
+    acceso: rw
+    campos:
+      - {nombre: valor, bits: "32", acceso: rw, reset: 1, puerto: divisor,descripcion: "Divisor"}
+  - nombre: COCIENTE
+    desp: 0x10
+    acceso: ro
+    campos:
+      - {nombre: valor, bits: "32", acceso: ro, reset: 0, puerto: q,descripcion: "Cociente"}
+  - nombre: RESTO
+    desp: 0x14
+    acceso: ro
+    campos:
+      - {nombre: valor, bits: "32", acceso: ro, reset: 0, puerto: r,descripcion: "Resto"}
+flujos:
+  entrada:
+    - nombre: x
+      datos: dividendo
+      valido: wr
+      listo: ~waitrequest
+interrupciones:
+  - {nombre: irq, fuente: [OCUPADO], habilita: OCUPADO}
+conduits:
+  - {nombre: clk, puerto: clk, descripcion: "Reloj principal", reposo: 100000000}
+nativo:
+  bus: avalon
+  prefijo: avs_
+  latencia_lectura: 1
+  error: false
+  fuera_lee_cero: true
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: div
+      programa: {OCUPADO: 1, OCUPADO.IRQ_EN: 1}
+      entradas: {x: "1000", y: "7"}
+      salidas: {COCIENTE: "1000 // 7"}
+    - nombre: div
+      programa: {OCUPADO: 1, OCUPADO.IRQ_EN: 1}
+      entradas: {x: "0xFFFFFFFF", y: "3"}
+      salidas: {COCIENTE: "0xFFFFFFFF // 3"}
+    - nombre: div
+      programa: {OCUPADO: 1, OCUPADO.IRQ_EN: 1}
+      entradas: {x: "12345", y: "0"}
+      salidas: {RESTO: "12345 % 0"}

@@ -1,0 +1,79 @@
+{
+ "id": "48b-ip",
+ "capitulo": 48,
+ "tipo": "ip",
+ "juez": "ip-yaml",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "yaml",
+ "adjuntos": [
+  "herramientas/ip.py (cabecera: el formato de ip.yaml)",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 19.2,
+   "tokens": 890,
+   "tokens_prompt": 4995,
+   "espera_cerrojo": 0.0,
+   "lineas": 55,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml ilegible",
+   "errores": "  File \"parser.py\", line 483, in parse_flow_sequence_entry\n    raise ParserError(\"while parsing a flow sequence\", self.marks[-1],\nyaml.parser.ParserError: while parsing a flow sequence\n  in \"<unicode string>\", line 34, column 14:\n          datos: [sim[6:0], pico[32:0]]\n                 ^\nexpected ',' or ']', but got '['\n  in \"<unicode string>\", line 34, column 18:\n          datos: [sim[6:0], pico[32:0]]\n                     ^",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 14.2,
+   "tokens": 738,
+   "tokens_prompt": 6041,
+   "espera_cerrojo": 0.0,
+   "lineas": 57,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml ilegible",
+   "errores": "  File \"parser.py\", line 549, in parse_flow_mapping_key\n    raise ParserError(\"while parsing a flow mapping\", self.marks[-1],\nyaml.parser.ParserError: while parsing a flow mapping\n  in \"<unicode string>\", line 35, column 11:\n            - {nombre: sim, bits: \"6:0\", acces ... \n              ^\nexpected ',' or '}', but got '['\n  in \"<unicode string>\", line 35, column 61:\n     ... : \"6:0\", acceso: ro, puerto: sim[6:0], descripcion: símbolo}\n                                         ^",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 13.9,
+   "tokens": 706,
+   "tokens_prompt": 6944,
+   "espera_cerrojo": 0.0,
+   "lineas": 57,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml ilegible",
+   "errores": "  File \"parser.py\", line 549, in parse_flow_mapping_key\n    raise ParserError(\"while parsing a flow mapping\", self.marks[-1],\nyaml.parser.ParserError: while parsing a flow mapping\n  in \"<unicode string>\", line 35, column 9:\n            {nombre: sim[6:0], bits: \"6:0\",  ... \n            ^\nexpected ',' or '}', but got '['\n  in \"<unicode string>\", line 35, column 21:\n            {nombre: sim[6:0], bits: \"6:0\", acceso: ro,  ... \n                        ^",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 14.7,
+   "tokens": 734,
+   "tokens_prompt": 7816,
+   "espera_cerrojo": 0.0,
+   "lineas": 59,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml ilegible",
+   "errores": "  File \"parser.py\", line 549, in parse_flow_mapping_key\n    raise ParserError(\"while parsing a flow mapping\", self.marks[-1],\nyaml.parser.ParserError: while parsing a flow mapping\n  in \"<unicode string>\", line 35, column 9:\n            {nombre: sim[6:0], bits: \"6:0\",  ... \n            ^\nexpected ',' or '}', but got '['\n  in \"<unicode string>\", line 35, column 21:\n            {nombre: sim[6:0], bits: \"6:0\", acceso: ro,  ... \n                        ^",
+   "segundos_juez": 0.1
+  }
+ ],
+ "fin": true
+}

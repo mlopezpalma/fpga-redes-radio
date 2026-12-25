@@ -1,0 +1,118 @@
+{
+ "id": "27-e10-suavizado",
+ "capitulo": 27,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 4.4,
+   "tokens": 247,
+   "tokens_prompt": 417,
+   "lineas": 30,
+   "objetivo": "suavizado",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_suavizado/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_suavizado.escalon failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_suavizado.py\", line 47, in escalon\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: suavizado contains no child object named x\nINFO     cocotb.regression                  running test_suavizado.aleatoria (2/2)\nWARNING  cocotb.regression                  test_suavizado.aleatoria failed\n                                                          File \"test_suavizado.py\", line 57, in aleatoria\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_suavizado.escalon         FAIL           0.00           0.00          0.00  **\n                                                        ** test_suavizado.aleatoria       FAIL           0.00           0.00          0.00  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 6.1,
+   "tokens": 349,
+   "tokens_prompt": 909,
+   "lineas": 30,
+   "objetivo": "suavizado",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_suavizado/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_suavizado.escalon failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_suavizado.py\", line 47, in escalon\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: suavizado contains no child object named val_ent\nINFO     cocotb.regression                  running test_suavizado.aleatoria (2/2)\nWARNING  cocotb.regression                  test_suavizado.aleatoria failed\n                                                          File \"test_suavizado.py\", line 57, in aleatoria\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_suavizado.escalon         FAIL           0.00           0.00          0.00  **\n                                                        ** test_suavizado.aleatoria       FAIL           0.00           0.00          0.00  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 5.5,
+   "tokens": 308,
+   "tokens_prompt": 1504,
+   "lineas": 28,
+   "objetivo": "suavizado",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_suavizado/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_suavizado.escalon failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_suavizado.py\", line 47, in escalon\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: suavizado contains no child object named x\nINFO     cocotb.regression                  running test_suavizado.aleatoria (2/2)\nWARNING  cocotb.regression                  test_suavizado.aleatoria failed\n                                                          File \"test_suavizado.py\", line 57, in aleatoria\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_suavizado.escalon         FAIL           0.00           0.00          0.00  **\n                                                        ** test_suavizado.aleatoria       FAIL           0.00           0.00          0.00  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.5,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.5
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 6.0,
+   "tokens": 332,
+   "tokens_prompt": 2057,
+   "lineas": 31,
+   "objetivo": "suavizado",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:17: error: y is not a valid l-value in suavizado.\ngenerado.v:7:      : y is declared here as wire.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

@@ -1,0 +1,14 @@
+{
+ "intento": 1,
+ "segundos_generacion": 8.2,
+ "tokens": 460,
+ "tokens_prompt": 901,
+ "espera_cerrojo": 0.0,
+ "lineas": 29,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": "S, 1u);\n      |                                                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~\nintegrador.h:40:49: note: in definition of macro ‘INTEGRADOR_PON’\n   40 | #define INTEGRADOR_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                 ^\nintegrador_driver.c:12:65: error: ‘INTEGRADOR_CTRL_IRQ_EN_POS_MSK’ undeclared (first use in this function); did you mean ‘INTEGRADOR_CTRL_IRQ_EN_POS’?\n   12 |     INTEGRADOR_REG(base, INTEGRADOR_CTRL_OFS) |= INTEGRADOR_PON(INTEGRADOR_CTRL_IRQ_EN_POS, 1u);\n      |                                                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~\nintegrador.h:40:60: note: in definition of macro ‘INTEGRADOR_PON’\n   40 | #define INTEGRADOR_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                            ^\nintegrador_driver.c:14:5: error: implicit declaration of function ‘INTEGRADOR_borra_estado_saturo’; did you mean ‘integrador_borra_estado_saturo’? [-Werror=implicit-function-declaration]\n   14 |     INTEGRADOR_borra_estado_saturo(base);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n      |     integrador_borra_estado_saturo\nIn file included from integrador_driver.c:1:\nintegrador_driver.c: In function ‘integ_saturo’:\nintegrador_driver.c:25:82: error: ‘INTEGRADOR_ESTADO_SATURO_POS_MSK’ undeclared (first use in this function); did you mean ‘INTEGRADOR_ESTADO_SATURO_POS’?\n   25 |     uint32_t sat = INTEGRADOR_CAMPO(INTEGRADOR_REG(base, INTEGRADOR_ESTADO_OFS), INTEGRADOR_ESTADO_SATURO_POS);\n      |                                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\nintegrador.h:39:40: note: in definition of macro ‘INTEGRADOR_CAMPO’\n   39 | #define INTEGRADOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                        ^\nintegrador_driver.c:25:82: error: ‘INTEGRADOR_ESTADO_SATURO_POS_POS’ undeclared (first use in this function); did you mean ‘INTEGRADOR_ESTADO_SATURO_POS’?\n   25 |     uint32_t sat = INTEGRADOR_CAMPO(INTEGRADOR_REG(base, INTEGRADOR_ESTADO_OFS), INTEGRADOR_ESTADO_SATURO_POS);\n      |                                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\nintegrador.h:39:52: note: in definition of macro ‘INTEGRADOR_CAMPO’\n   39 | #define INTEGRADOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                                    ^\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

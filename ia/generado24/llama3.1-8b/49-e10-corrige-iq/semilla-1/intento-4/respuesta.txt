@@ -1,0 +1,50 @@
+El problema no parece estar relacionado con los errores de compilación anteriores, sino con la funcionalidad del diseño. El error se produce porque la salida del módulo `corrige_iq` no coincide con lo esperado según el modelo `modelo.corrige`.
+
+Después de revisar el código y el modelo, creo que el problema está en la lógica del módulo `corrige_iq`. La señal `cambia` es utilizada para intercambiar los valores de `i` y `q`, pero esto no parece ser lo que se espera según el modelo.
+
+Aquí te presento una versión corregida del código:
+```verilog
+module corrige_iq (
+  input  wire clk,
+  input  wire rst,
+  input  wire cambia,
+  input  wire retrasa,
+  input  signed [11:0] i,
+  input  signed [11:0] q,
+
+  output reg signed [11:0] i_o,
+  output reg signed [11:0] q_o
+);
+
+reg signed [11:0] i_ant;
+
+always @(posedge clk or posedge rst) begin
+  if (rst) begin
+    i_ant <= 'd0;
+  end else begin
+    if (retrasa && ~cambia) begin
+      i_ant <= i;
+    end
+  end
+end
+
+always @(posedge clk or posedge rst) begin
+  if (rst) begin
+    i_o <= 'd0;
+    q_o <= 'd0;
+  end else begin
+    if (cambia) begin
+      i_o <= q;
+      q_o <= i_ant;
+    end else begin
+      i_o <= i_ant;
+      q_o <= q;
+    end
+  end
+end
+
+endmodule
+```
+En esta versión, la lógica del módulo `corrige_iq` ha sido modificada para que cuando `cambia` es verdadero, se intercambian los valores de `i` y `q`, pero solo si `retrasa` no está activado. Esto debería coincidir con lo esperado según el modelo.
+
+Espero que esto resuelva el problema. Recuerda que siempre es una buena idea probar el diseño con un banco de pruebas exhaustivo para asegurarte de que funciona correctamente en todas las condiciones posibles.

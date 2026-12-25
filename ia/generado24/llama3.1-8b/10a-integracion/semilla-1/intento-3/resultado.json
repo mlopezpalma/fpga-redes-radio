@@ -1,0 +1,14 @@
+{
+ "intento": 3,
+ "segundos_generacion": 11.0,
+ "tokens": 592,
+ "tokens_prompt": 3262,
+ "espera_cerrojo": 0.0,
+ "lineas": 51,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": "               ^\nIn file included from ordena.c:1:\nordena.c:40:28: error: ‘ORDENA_FORMA_N_POS_POS’ undeclared (first use in this function); did you mean ‘ORDENA_FORMA_N_POS’?\n   40 |         b[i] |= ORDENA_PON(ORDENA_FORMA_N_POS, i);\n      |                            ^~~~~~~~~~~~~~~~~~\nordena.h:26:45: note: in definition of macro ‘ORDENA_PON’\n   26 | #define ORDENA_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                             ^\nordena.c:40:28: note: each undeclared identifier is reported only once for each function it appears in\n   40 |         b[i] |= ORDENA_PON(ORDENA_FORMA_N_POS, i);\n      |                            ^~~~~~~~~~~~~~~~~~\nordena.h:26:45: note: in definition of macro ‘ORDENA_PON’\n   26 | #define ORDENA_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                             ^\nordena.c:40:28: error: ‘ORDENA_FORMA_N_POS_MSK’ undeclared (first use in this function); did you mean ‘ORDENA_FORMA_N_POS’?\n   40 |         b[i] |= ORDENA_PON(ORDENA_FORMA_N_POS, i);\n      |                            ^~~~~~~~~~~~~~~~~~\nordena.h:26:56: note: in definition of macro ‘ORDENA_PON’\n   26 | #define ORDENA_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                        ^\nordena.c:43:23: error: comparison of integer expressions of different signedness: ‘int’ and ‘uint32_t’ {aka ‘unsigned int’} [-Werror=sign-compare]\n   43 |     for (int i = 0; i < forma_w; i++) {\n      |                       ^\nIn file included from ordena.c:1:\nordena.c:44:38: error: ‘ORDENA_FORMA_W_POS_POS’ undeclared (first use in this function); did you mean ‘ORDENA_FORMA_W_POS’?\n   44 |         b[forma_n + i] |= ORDENA_PON(ORDENA_FORMA_W_POS, i);\n      |                                      ^~~~~~~~~~~~~~~~~~\nordena.h:26:45: note: in definition of macro ‘ORDENA_PON’\n   26 | #define ORDENA_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                             ^\nordena.c:44:38: error: ‘ORDENA_FORMA_W_POS_MSK’ undeclared (first use in this function); did you mean ‘ORDENA_FORMA_W_POS’?\n   44 |         b[forma_n + i] |= ORDENA_PON(ORDENA_FORMA_W_POS, i);\n      |                                      ^~~~~~~~~~~~~~~~~~\nordena.h:26:56: note: in definition of macro ‘ORDENA_PON’\n   26 | #define ORDENA_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                        ^\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

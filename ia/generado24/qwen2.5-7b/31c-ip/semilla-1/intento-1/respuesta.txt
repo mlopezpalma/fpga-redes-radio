@@ -1,0 +1,52 @@
+```yaml
+nombre: 31c-clasificador
+titulo: Clasificador de Tramas Audio
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: clasificador_ts
+  ficheros: [rtl/31c_clasificador.v]
+  datos: [rtl/pesos1.hex, rtl/pesos2.hex, rtl/sesgos1.hex, rtl/sesgos2.hex, rtl/red.vh]
+  reloj: clk
+  reset: rst
+parametros:
+  W: {valor: 16, descripcion: bits de muestra}
+  LN: {valor: 9, descripcion: log2(tamaño trama)}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el clasificador}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: contador de tramas}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: y
+      datos: clase[1:0]
+      valido: y_val
+      listo: "4'd16"  # FIFO de 16 palabras (2^LN)
+      credito: x
+interrupciones: 
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: clase, puerto: clase[1:0]}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.Clasificador(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

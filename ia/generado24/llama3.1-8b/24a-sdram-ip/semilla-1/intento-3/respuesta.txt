@@ -1,0 +1,65 @@
+El error se debe a que la palabra clave "nucleo" en el archivo ip.yaml no está correctamente definida.
+
+Aquí te muestro la versión corregida del archivo ip.yaml:
+
+```yaml
+nombre: sdram_ctrl                   # prefijo de módulos y ficheros (sdram_axi, sdram_avalon, sdram_wb); minúsculas
+titulo: SDRAM SDR 32 bits, 4 bancos    # lo que ve el usuario en el catálogo
+version: "1.0"                         # mayor.menor: va en el registro ID y en la VLNV libro-fpga:libro:<n>_axi:<version>
+modelo: modelo.py                      # opcional: el modelo de referencia (por defecto, modelo.py de la carpeta)
+nucleo:
+  modulo: sdram_ctrl                  # módulo o entidad del núcleo
+  ficheros: [rtl/sdram_ctrl.v]         # desde la carpeta del diseño; .vhd/.vhdl → VHDL-2008
+  datos: []                            # opcional: ficheros que lee el núcleo ($readmemh, textio)
+  reloj: clk                          # el reloj del bus (por defecto)
+  reset: rst_n                        # o {puerto: rst_n, activo: bajo}; síncrono. Por defecto activo alto
+  habilita: CTRL.EN                   # opcional: el núcleo está en reset mientras ese campo valga 0
+  fijos: {}                           # opcional: entradas del núcleo atadas a una constante
+parametros:
+  N:     {valor: 4, descripcion: bancos} # los que recibe el núcleo; todos van al Verilog como parámetros de <n>_ip
+registros:
+  - nombre: CTRL
+    desp: 0x04                         # opcional: si falta, el siguiente libre
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: ...}
+flujos:
+  entrada:                             # AXI4-Stream esclavo s_axis_<nombre>
+    - nombre: x
+      datos: x                          # puerto del núcleo (tdata; se rellena a múltiplo de 8 bits)
+      valido: x_val                     # entrada del núcleo; vale tvalid & tready
+      listo: "~llena"                   # salida del núcleo que es tready («~» la niega); sin listo, el núcleo no frena
+      ultimo: ...                       # opcional: tlast;  usuario: ... opcional: tuser
+      signo: true                      # opcional: tdata es un entero con signo (el banco lo lee así)
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val                     # salida del núcleo
+      listo: ...                        # entrada del núcleo que recibe tready; sin listo, la IP pone un FIFO de «fifo» palabras
+      pide: lee                         # o: el núcleo entrega cuando se le pide (una FIFO), «latencia» ciclos después
+      latencia: 1
+      fifo: 64                          # potencia de 2 (por defecto 16)
+      credito: x                        # una salida por cada entrada de x: x se frena para que el FIFO no desborde
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: sd_cs_o, puerto: sd_cs_o, descripcion: ..., reposo: 1}   # reposo: valor de una entrada en el banco
+  - {nombre: sd_ras_o, puerto: sd_ras_o, descripcion: ..., reposo: 1}
+  - {nombre: sd_cas_o, puerto: sd_cas_o, descripcion: ..., reposo: 1}
+  - {nombre: sd_we_o, puerto: sd_we_o, descripcion: ..., reposo: 1}
+  - {nombre: sd_ba_o, puerto: sd_ba_o, descripcion: ..., reposo: 0}
+  - {nombre: sd_dqm_o, puerto: sd_dqm_o, descripcion: ..., reposo: 0}
+  - {nombre: sd_clk_o, puerto: sd_clk_o, descripcion: ..., reposo: 1}
+prueba:
+  parametros: {}                       # sustituyen a los de la IP en el banco (simulación más corta)
+  bucle: {rxd: txd}                    # conduits unidos en el banco (entrada: salida)
+  flujo:
+    - nombre: impulso
+      programa: {}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.fir(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

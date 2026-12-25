@@ -1,0 +1,43 @@
+```yaml
+nombre: carga
+titulo: Carga LFSR de 16 bits con firma final
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: carga
+  ficheros: [rtl/carga.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {}
+parametros:
+  K: {valor: 16, descripcion: unidades}
+  W: {valor: 16, descripcion: anchos de los registros}
+  CICLOS: {valor: 65536, descripcion: ciclos de carga}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita la carga}
+      - {nombre: IRQ_EN, bits: "1", acceso: rw, reset: 0, puerto: en, descripcion: habilita la interrupción de fin de carga}
+  - {nombre: ESTADO, acceso: ro, puerto: estado, descripcion: estado de la carga}
+    campos:
+      - {nombre: FIN, bits: "1", acceso: w1c, reset: 0, puerto: fin, descripcion: indica que se ha llegado al final de la carga}
+      - {nombre: PARADA, bits: "1", acceso: ro, reset: 0, puerto: parada, descripcion: indica si la carga está parada}
+  - {nombre: FIRMA, acceso: ro, puerto: firma, descripcion: firma de la carga}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: fin, puerto: fin, descripcion: indica que se ha llegado al final de la carga}
+  - {nombre: firma, puerto: firma, descripcion: firma de la carga}
+prueba:
+  parametros: {K: 4, CICLOS: 300}
+  bucle: {}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.firma_final(K, CICLOS)"}
+```

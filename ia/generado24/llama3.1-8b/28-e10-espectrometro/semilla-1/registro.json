@@ -1,0 +1,82 @@
+{
+ "id": "28-e10-espectrometro",
+ "capitulo": 28,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 14.0,
+   "tokens": 819,
+   "tokens_prompt": 525,
+   "lineas": 79,
+   "objetivo": "espectrometro",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:35: syntax error\ngenerado.v:35: error: invalid module item.\ngenerado.v:79: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 13.1,
+   "tokens": 761,
+   "tokens_prompt": 1424,
+   "lineas": 78,
+   "objetivo": "espectrometro",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:34: syntax error\ngenerado.v:34: error: invalid module item.\ngenerado.v:78: syntax error\nI give up.\n",
+   "segundos_banco": 0.1,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 13.9,
+   "tokens": 787,
+   "tokens_prompt": 2265,
+   "lineas": 89,
+   "objetivo": "espectrometro",
+   "compila": false,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/28-e10-espectrometro/semilla-1/intento-3/hdl/28-e10-espectrometro/rtl/generado.v:57: warning: Port 5 (Xr) of fft expects 64 bits, got 1.\n/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/28-e10-espectrometro/semilla-1/intento-3/hdl/28-e10-espectrometro/rtl/generado.v:57: warning: Port 6 (Xi) of fft expects 64 bits, got 1.",
+   "pasa": false,
+   "errores_sim": "generado.v:64: warning: implicit definition of wire 'Xr'.\ngenerado.v:65: warning: implicit definition of wire 'Xi'.\ngenerado.v:41: error: No function named `log2' found in this context (espectrometro).\ngenerado.v:41: error: Dimensions must be constant.\ngenerado.v:41       : This MSB expression violates the rule: (log2(N))-('sd1)\ngenerado.v:57: warning: Port 5 (Xr) of fft expects 64 bits, got 1.\ngenerado.v:57:        : Padding 63 high bits of the port.\ngenerado.v:57: warning: Port 6 (Xi) of fft expects 64 bits, got 1.\ngenerado.v:57:        : Padding 63 high bits of the port.\ngenerado.v:75: error: can not select part of scalar: Xr\ngenerado.v:75: error: can not select part of scalar: Xi\ngenerado.v:76: error: sal_k is not a valid l-value in espectrometro.\ngenerado.v:41:      : sal_k is declared here as wire.\ngenerado.v:83: error: can not select part of scalar: Xr\ngenerado.v:83: error: can not select part of scalar: Xi\n7 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 23.8,
+   "tokens": 1308,
+   "tokens_prompt": 3391,
+   "lineas": 103,
+   "objetivo": "espectrometro",
+   "compila": false,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/28-e10-espectrometro/semilla-1/intento-4/hdl/28-e10-espectrometro/rtl/generado.v:57: warning: Port 5 (Xr) of fft expects 1024 bits, got 1.\n/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/28-e10-espectrometro/semilla-1/intento-4/hdl/28-e10-espectrometro/rtl/generado.v:57: warning: Port 6 (Xi) of fft expects 1024 bits, got 1.",
+   "pasa": false,
+   "errores_sim": "ror: can not select part of scalar: Xi\ngenerado.v:81: error: can not select part of scalar: Xi\ngenerado.v:81: error: can not select part of scalar: Xi\ngenerado.v:82: error: can not select part of scalar: Xi\ngenerado.v:82: error: can not select part of scalar: Xi\ngenerado.v:82: error: can not select part of scalar: Xi\ngenerado.v:82: error: can not select part of scalar: Xi\ngenerado.v:75: error: Concatenation/replication may not have zero width in this context.\ngenerado.v:83: error: sal_k is not a valid l-value in espectrometro.\ngenerado.v:41:      : sal_k is declared here as wire.\ngenerado.v:90: error: can not select part of scalar: Xr\ngenerado.v:90: error: can not select part of scalar: Xr\ngenerado.v:90: error: can not select part of scalar: Xr\ngenerado.v:90: error: can not select part of scalar: Xr\ngenerado.v:91: error: can not select part of scalar: Xr\ngenerado.v:91: error: can not select part of scalar: Xr\ngenerado.v:91: error: can not select part of scalar: Xr\ngenerado.v:91: error: can not select part of scalar: Xr\ngenerado.v:92: error: can not select part of scalar: Xr\ngenerado.v:92: error: can not select part of scalar: Xr\ngenerado.v:92: error: can not select part of scalar: Xr\ngenerado.v:92: error: can not select part of scalar: Xr\ngenerado.v:93: error: can not select part of scalar: Xr\ngenerado.v:93: error: can not select part of scalar: Xr\ngenerado.v:93: error: can not select part of scalar: Xr\ngenerado.v:93: error: can not select part of scalar: Xr\ngenerado.v:94: error: can not select part of scalar: Xi\ngenerado.v:94: error: can not select part of scalar: Xi\ngenerado.v:94: error: can not select part of scalar: Xi\ngenerado.v:94: error: can not select part of scalar: Xi\ngenerado.v:95: error: can not select part of scalar: Xi\ngenerado.v:95: error: can not select part of scalar: Xi\ngenerado.v:95: error: can not select part of scalar: Xi\ngenerado.v:95: error: can not select part of scalar: Xi\ngenerado.v:96: error: can not select part of scalar: Xi\ngenerado.v:96: error: can not select part of scalar: Xi\ngenerado.v:96: error: can not select part of scalar: Xi\ngenerado.v:96: error: can not select part of scalar: Xi\ngenerado.v:97: error: can not select part of scalar: Xi\ngenerado.v:97: error: can not select part of scalar: Xi\ngenerado.v:97: error: can not select part of scalar: Xi\ngenerado.v:97: error: can not select part of scalar: Xi\ngenerado.v:90: error: Concatenation/replication may not have zero width in this context.\n69 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

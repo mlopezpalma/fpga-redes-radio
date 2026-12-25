@@ -1,0 +1,82 @@
+{
+ "id": "50-e9-corrector",
+ "capitulo": 50,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 14.0,
+   "tokens": 806,
+   "tokens_prompt": 648,
+   "lineas": 90,
+   "objetivo": "corrector",
+   "compila": false,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/50-e9-corrector/semilla-1/intento-1/hdl/50-e9-corrector/rtl/generado.v:15: warning: Numeric constant truncated to 24 bits.",
+   "pasa": false,
+   "errores_sim": "generado.v:15: warning: extra digits given for sized hex constant.\ngenerado.v:15: warning: Numeric constant truncated to 24 bits.\ngenerado.v:22: error: tabla_sindrome[i] is not a valid l-value in corrector.$ivl_for_loop0.\ngenerado.v:18:      : tabla_sindrome[i] is declared here as wire.\ngenerado.v:25: error: tabla_sindrome[i] is not a valid l-value in corrector.$ivl_for_loop0.$ivl_for_loop1.\ngenerado.v:18:      : tabla_sindrome[i] is declared here as wire.\ngenerado.v:37: error: sindrome_bit is not a valid l-value in corrector.$ivl_for_loop2.\ngenerado.v:32:      : sindrome_bit is declared here as wire.\ngenerado.v:39: error: sindrome_bit is not a valid l-value in corrector.$ivl_for_loop2.\ngenerado.v:32:      : sindrome_bit is declared here as wire.\ngenerado.v:50: error: mascara is not a valid l-value in corrector.$ivl_for_loop3.\ngenerado.v:45:      : mascara is declared here as wire.\ngenerado.v:63: error: msg_c Unable to assign to unresolved wires.\ngenerado.v:64: error: ok Unable to assign to unresolved wires.\ngenerado.v:65: error: corregido Unable to assign to unresolved wires.\ngenerado.v:79: warning: Constant bit select [112] is after vector msg[111:0].\ngenerado.v:79:        : Replacing select with a constant 1'bx.\ngenerado.v:62: warning: always_comb process has no sensitivities.\n8 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 15.6,
+   "tokens": 881,
+   "tokens_prompt": 1879,
+   "lineas": 89,
+   "objetivo": "corrector",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:14: syntax error\ngenerado.v:14: error: syntax error localparam list.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 13.8,
+   "tokens": 770,
+   "tokens_prompt": 2829,
+   "lineas": 88,
+   "objetivo": "corrector",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:13: syntax error\ngenerado.v:13: error: syntax error in parameter list.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 13.7,
+   "tokens": 749,
+   "tokens_prompt": 3668,
+   "lineas": 85,
+   "objetivo": "corrector",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:20: syntax error\ngenerado.v:20: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

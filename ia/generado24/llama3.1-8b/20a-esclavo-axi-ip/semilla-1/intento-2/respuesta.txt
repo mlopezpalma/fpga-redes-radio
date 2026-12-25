@@ -1,0 +1,64 @@
+Lo siento, parece que se me ha escapado una pequeña cosa. Aquí está el fichero ip.yaml corregido:
+
+```yaml
+nombre: esclavo_axi
+titulo: Esclavo AXI4 de 32 bits con 256 palabras
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: axi_mem
+  ficheros: [rtl/axi_mem.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  DW: {valor: 32, descripcion: anchos de datos}
+  AW: {valor: 10, descripcion: anchos de escritura}
+  IDW: {valor: 4, descripcion: anchos de identificación}
+  PAL: {valor: 256, descripcion: palabras de memoria}
+registros:
+  - nombre: CTRL
+    desp: 0x00
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el esclavo}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: cuenta de palabras leídas y escritas}
+flujos:
+  entrada:
+    - nombre: x
+      datos: tdata
+      valido: tvalid
+      listo: tready
+      ultimo: ""
+      signo: true
+salida:
+    - nombre: y
+      datos: tdata
+      valido: tvalid
+      listo: "~llena"
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}
+prueba:
+  parametros: {}
+  bucle: {}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.fir(x)"}
+nativo:
+  bus: axi4
+  prefijo: ""
+  latencia_lectura: 1
+  error: false
+  fuera_lee_cero: true
+compuesta: {}
+hls: {}
+```

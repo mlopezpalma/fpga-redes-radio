@@ -1,0 +1,57 @@
+nombre: mac_doble
+titulo: Doblada Mac de Producto Escalar
+version: "1.0"
+nucleo:
+  modulo: mac_doble_ip
+  ficheros: [rtl/mac_doble_ip.v]
+  datos: []
+  reloj: clk
+  reset: rst
+parametros:
+  NLOG: {valor: 10, descripcion: log2 de la cantidad máxima de productos en un solo grupo}
+  G:    {valor: 7,   descripcion: grupos por acumulador}
+  WA:   {valor: 16 + $NLOG, descripcion: anchura del acumulador (WA bits)}
+registros:
+  - nombre: CTRL
+    campos:
+      - {nombre: val_sal, bits: "7", acceso: w1c, reset: 0, puerto: val_sal, descripcion: Salida de validación}
+      - {nombre: primero, bits: "6", acceso: pulso, reset: 0, puerto: primero, descripcion: Primer trío de datos}
+      - {nombre: ultimo,  bits: "5", acceso: pulso, reset: 0, puerto: ultimo,  descripcion: Último trío de datos}
+      - {nombre: a,       bits: "8", acceso: ro,   reset: 0, puerto: a[7:0],    descripcion: Entrada de activación (8 bits con signo)}
+      - {nombre: w1,      bits: "8", acceso: ro,   reset: 0, puerto: w1[7:0],   descripcion: Peso del canal 1 (8 bits con signo)}
+      - {nombre: w2,      bits: "8", acceso: ro,   reset: 0, puerto: w2[7:0],   descripcion: Peso del canal 2 (8 bits con signo)}
+      - {nombre: desp,    bits: "5",  acceso: rw,   reset: 0, puerto: desp[4:0],   descripcion: Desplazamiento de la activación}
+      - {nombre: relu,    bits: "1",  acceso: rw,   reset: 0, puerto: relu,        descripcion: Activar ReLU (0 = no, 1 = sí)}
+flujos:
+  entrada:
+    - nombre: s_axis_trio
+      datos: s_axis_trio[239:0]  # tdata = {w2, w1, a}
+      valido: s_axis_trio_val
+      listo: s_axis_trio_last
+      signo: true
+      reloj: clk
+  salida:
+    - nombre: m_axis_y
+      datos: m_axis_y[15:0]       # tdata = {y2, y1}
+      valido: m_axis_y_val
+      listo: ~llena
+      reloj: clk
+interrupciones:
+  - {nombre: irq, fuente: [Y, DESB], habilita: CTRL.IRQ_EN}
+conduits:
+  - nombre: val_sal
+    puerto: val_sal
+prueba:
+  parametros: {NLOG: 10, G: 7, WA: 16 + $NLOG}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.val_sal: 1}
+      entradas: {s_axis_trio[239:0]: "[32767] + [0]*45"}
+      salidas: {m_axis_y[15:0]: "modelo.mac_doble(s_axis_trio[239:0])"}
+  conduit:
+    - nombre: val_sal
+      programa: {CTRL.val_sal: 1}
+      arranque: 1
+      ciclos: 200
+      salidas: "<dict puerto: lista>"

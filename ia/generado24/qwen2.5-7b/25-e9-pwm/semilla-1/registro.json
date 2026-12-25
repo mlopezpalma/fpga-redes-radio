@@ -1,0 +1,136 @@
+{
+ "id": "25-e9-pwm",
+ "capitulo": 25,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 6.7,
+   "tokens": 401,
+   "tokens_prompt": 406,
+   "lineas": 61,
+   "objetivo": "pwm",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_pwm/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.4
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "y"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_pwm"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_pwm.niveles failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_pwm.py\", line 35, in niveles\n                                                            assert y == ref, f\"{sum(a != b for a, b in zip(y, ref))} bits distintos\"\n                                                        AssertionError: 508 bits distintos\n                                                        assert [1, 1, 1, 1, 1, 1, ...] == [0, 0, 0, 0, 0, 0, ...]\nINFO     cocotb.regression                  running test_pwm.aleatoria (2/2)\nWARNING  cocotb.regression                  test_pwm.aleatoria failed\n                                                          File \"test_pwm.py\", line 46, in aleatoria\n                                                        AssertionError: 1934 bits distintos\n                                                        assert [1, 1, 1, 1, 1, 1, ...] == [0, 1, 1, 1, 1, 1, ...]\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_pwm.niveles               FAIL       10265.00           0.05     215486.26  **\n                                                        ** test_pwm.aleatoria             FAIL       39185.00           0.18     219942.12  **\n                                                        **************************************************************************************",
+   "segundos_banco": 1.8,
+   "tipo_fallo": "no sintetizable",
+   "segundos_juez": 1.8
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 9.6,
+   "tokens": 568,
+   "tokens_prompt": 1170,
+   "lineas": 61,
+   "objetivo": "pwm",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_pwm/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.4
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "y"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_pwm"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_pwm.niveles failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_pwm.py\", line 35, in niveles\n                                                            assert y == ref, f\"{sum(a != b for a, b in zip(y, ref))} bits distintos\"\n                                                        AssertionError: 508 bits distintos\n                                                        assert [1, 1, 1, 1, 1, 1, ...] == [0, 0, 0, 0, 0, 0, ...]\nINFO     cocotb.regression                  running test_pwm.aleatoria (2/2)\nWARNING  cocotb.regression                  test_pwm.aleatoria failed\n                                                          File \"test_pwm.py\", line 46, in aleatoria\n                                                        AssertionError: 1934 bits distintos\n                                                        assert [1, 1, 1, 1, 1, 1, ...] == [0, 1, 1, 1, 1, 1, ...]\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_pwm.niveles               FAIL       10265.00           0.05     207225.82  **\n                                                        ** test_pwm.aleatoria             FAIL       39185.00           0.17     227996.81  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.8,
+   "tipo_fallo": "no sintetizable",
+   "segundos_juez": 0.8
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 9.9,
+   "tokens": 565,
+   "tokens_prompt": 2101,
+   "lineas": 61,
+   "objetivo": "pwm",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_pwm/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.4
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "y"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_pwm"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_pwm.niveles failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_pwm.py\", line 35, in niveles\n                                                            assert y == ref, f\"{sum(a != b for a, b in zip(y, ref))} bits distintos\"\n                                                        AssertionError: 508 bits distintos\n                                                        assert [1, 1, 1, 1, 1, 1, ...] == [0, 0, 0, 0, 0, 0, ...]\nINFO     cocotb.regression                  running test_pwm.aleatoria (2/2)\nWARNING  cocotb.regression                  test_pwm.aleatoria failed\n                                                          File \"test_pwm.py\", line 46, in aleatoria\n                                                        AssertionError: 1934 bits distintos\n                                                        assert [1, 1, 1, 1, 1, 1, ...] == [0, 1, 1, 1, 1, 1, ...]\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_pwm.niveles               FAIL       10265.00           0.05     221862.11  **\n                                                        ** test_pwm.aleatoria             FAIL       39185.00           0.17     231428.85  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.8,
+   "tipo_fallo": "no sintetizable",
+   "segundos_juez": 0.8
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 10.6,
+   "tokens": 592,
+   "tokens_prompt": 3029,
+   "lineas": 61,
+   "objetivo": "pwm",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:37: syntax error\ngenerado.v:37: error: malformed statement\ngenerado.v:45: syntax error\ngenerado.v:45: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}
