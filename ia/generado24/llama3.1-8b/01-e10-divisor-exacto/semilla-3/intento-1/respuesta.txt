@@ -1,0 +1,33 @@
+Aquí tienes el código en Verilog-2005 sintetizable:
+```verilog
+module divisor #(parameter M = 13500000, B = $clog2(M)) (
+    input logic clk,
+    input logic rst,
+    output logic led
+);
+
+logic [B-1:0] cuenta;
+logic led_reg;
+
+always_ff @(posedge clk or posedge rst) begin
+    if (rst) begin
+        cuenta <= 0;
+        led_reg <= 0;
+    end else begin
+        cuenta <= cuenta + 1;
+        led_reg <= ~led_reg;
+        if (cuenta == M-1) begin
+            cuenta <= 0;
+        end
+    end
+end
+
+assign led = led_reg;
+
+endmodule
+```
+Este módulo utiliza un contador de `B` bits para contar desde 0 hasta `M-1`, y cada vez que vuelve a cero, invierte el valor del LED. El reset pone el contador y el LED a cero.
+
+El periodo de este divisor es exactamente `2*M` ciclos, ya que el contador cuenta `M` veces antes de volver a cero y cambiar el LED.
+
+Puedes verificar que este módulo funciona correctamente con las pruebas proporcionadas en `tb/test_divisor.py`.

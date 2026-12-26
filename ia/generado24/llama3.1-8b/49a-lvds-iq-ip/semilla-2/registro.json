@@ -1,0 +1,79 @@
+{
+ "id": "49a-lvds-iq-ip",
+ "capitulo": 49,
+ "tipo": "ip",
+ "juez": "ip-yaml",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "yaml",
+ "adjuntos": [
+  "herramientas/ip.py (cabecera: el formato de ip.yaml)",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 14.3,
+   "tokens": 563,
+   "tokens_prompt": 6027,
+   "espera_cerrojo": 0.0,
+   "lineas": 52,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml ilegible",
+   "errores": "  File \"scanner.py\", line 258, in fetch_more_tokens\n    raise ScannerError(\"while scanning for the next token\", None,\nyaml.scanner.ScannerError: while scanning for the next token\nfound character '@' that cannot start any token\n  in \"<unicode string>\", line 23, column 13:\n        puerto: @m_axis_iq.ocupacion\n                ^",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 11.0,
+   "tokens": 551,
+   "tokens_prompt": 6707,
+   "espera_cerrojo": 0.0,
+   "lineas": 51,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml ilegible",
+   "errores": "  File \"parser.py\", line 483, in parse_flow_sequence_entry\n    raise ParserError(\"while parsing a flow sequence\", self.marks[-1],\nyaml.parser.ParserError: while parsing a flow sequence\n  in \"<unicode string>\", line 30, column 14:\n          datos: [lvds_iq_d_r[5:0], lvds_iq_d_f[5:0]]\n                 ^\nexpected ',' or ']', but got '['\n  in \"<unicode string>\", line 30, column 26:\n          datos: [lvds_iq_d_r[5:0], lvds_iq_d_f[5:0]]\n                             ^",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 11.1,
+   "tokens": 549,
+   "tokens_prompt": 7432,
+   "espera_cerrojo": 0.0,
+   "lineas": 51,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml ilegible",
+   "errores": "  File \"parser.py\", line 549, in parse_flow_mapping_key\n    raise ParserError(\"while parsing a flow mapping\", self.marks[-1],\nyaml.parser.ParserError: while parsing a flow mapping\n  in \"<unicode string>\", line 45, column 5:\n      - {nombre: lvds_iq_d_r, puerto: lv ... \n        ^\nexpected ',' or '}', but got '['\n  in \"<unicode string>\", line 45, column 46:\n     ... lvds_iq_d_r, puerto: lvds_iq_d_r[5:0]}\n                                         ^",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 11.3,
+   "tokens": 549,
+   "tokens_prompt": 8142,
+   "espera_cerrojo": 0.0,
+   "lineas": 55,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "49a-lvds-iq: ERROR nombre 'lvds-iq': minúsculas, cifras y _",
+   "segundos_juez": 0.1
+  }
+ ],
+ "fin": true
+}

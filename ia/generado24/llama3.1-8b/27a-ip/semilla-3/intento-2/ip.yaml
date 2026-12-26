@@ -1,0 +1,64 @@
+nombre: biquad
+titulo: Biquad FIR de 18 coeficientes
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: biquad
+  ficheros: [hdl/27a-biquad/biquad.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {b0: 65536}
+parametros:
+  N:     {valor: 16, descripcion: tomas}
+  W:      {valor: 16, descripcion: anchos de x y y}
+  C:      {valor: 18, descripcion: anchos de coeficientes}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 1, puerto: en, descripcion: habilita}
+      - {nombre: RE, bits: "1", acceso: w1c, reset: 0, puerto: re, descripcion: realimentación del error}
+      - {nombre: SAT, bits: "2", acceso: w1c, reset: 0, puerto: sat, descripcion: saturar}
+      - {nombre: IRQ_EN, bits: "3", acceso: w1c, reset: 0, puerto: irq_en, descripcion: habilita interrupción}
+  - nombre: ESTADO
+    acceso: ro
+    puerto: estado
+    descripcion: estado del núcleo
+    campos:
+      - {nombre: FIN, bits: "31", acceso: w1c, reset: 0, puerto: fin, descripcion: fin de la lista}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      ultimo: "@cada 4"
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo:~
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: coef, puerto: coef, descripcion: coeficientes biquad, reposo: 1}
+prueba:
+  parametros: {}
+  bucle: {}
+  flujo:
+    - nombre: paso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*15"}
+      salidas: {y: modelo.biquad([i for i in range(16)], (65536, 0, 0, 0, 0), modo=0, sat=1)}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}

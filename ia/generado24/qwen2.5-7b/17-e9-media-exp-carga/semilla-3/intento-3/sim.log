@@ -1,0 +1,37 @@
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.10.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/simulator.cpython-310-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.10.19 interpreter at /home/manuel/.venvs/fpga/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798211532
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_media_exp_carga.carga_inicial (1/2)
+                                                            Con carga en la primera muestra, y vale 5000 desde la primera salida: sin transitorio.
+    40.00ns WARNING  cocotb.regression                  test_media_exp_carga.carga_inicial failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/17-e9-media-exp-carga/semilla-3/intento-3/hdl/17-e9-media-exp-carga/tb/test_media_exp_carga.py", line 43, in carga_inicial
+                                                            ys = await ejecuta(dut, [(1, 5000, 1)] + [(1, 5000, 0)] * 20)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/17-e9-media-exp-carga/semilla-3/intento-3/hdl/17-e9-media-exp-carga/tb/test_media_exp_carga.py", line 31, in ejecuta
+                                                            ys.append(dut.y.value.to_signed())
+                                                        AttributeError: 'Logic' object has no attribute 'to_signed'
+    40.00ns INFO     cocotb.regression                  running test_media_exp_carga.aleatoria (2/2)
+                                                            4000 ciclos aleatorios con carga al 2 % (semilla fija).
+   100.00ns WARNING  cocotb.regression                  test_media_exp_carga.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/17-e9-media-exp-carga/semilla-3/intento-3/hdl/17-e9-media-exp-carga/tb/test_media_exp_carga.py", line 52, in aleatoria
+                                                            await ejecuta(dut, [(int(rng.random() < 0.8), rng.randint(MIN, MAX), int(rng.random() < 0.02))
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/17-e9-media-exp-carga/semilla-3/intento-3/hdl/17-e9-media-exp-carga/tb/test_media_exp_carga.py", line 31, in ejecuta
+                                                            ys.append(dut.y.value.to_signed())
+                                                        AttributeError: 'Logic' object has no attribute 'to_signed'
+   100.00ns INFO     cocotb.regression                  ********************************************************************************************
+                                                        ** TEST                                STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ********************************************************************************************
+                                                        ** test_media_exp_carga.carga_inicial   FAIL          40.00           0.00      65440.63  **
+                                                        ** test_media_exp_carga.aleatoria       FAIL          60.00           0.01      11753.03  **
+                                                        ********************************************************************************************
+                                                        ** TESTS=2 PASS=0 FAIL=2 SKIP=0                      100.00           0.01       9857.60  **
+                                                        ********************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/qwen2.5-7b/17-e9-media-exp-carga/s3-k3/17-e9-media-exp-carga/icarus-test_media_exp_carga/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_media_exp_carga/icarus": {"pasan": 0, "fallan": 2, "segundos": 0.2}}}

@@ -1,0 +1,55 @@
+nombre: bnn
+titulo: Red Binaria 784-128-10 con XNOR y Umbral
+version: "1.0"
+nucleo:
+  modulo: bnn_ts
+  ficheros: [rtl/bnn_ts.v]
+  datos: [rtl/w.hex, rtl/t.hex]
+  reloj: clk
+  reset: rst
+parametros:
+  N0:     {valor: 784, descripcion: neuronas de entrada}
+  N1:     {valor: 128, descripcion: neuronas ocultas}
+  N2:     {valor: 10, descripcion: neuronas de salida}
+  S:      {valor: 16, descripcion: bits por neurona en la capa 1}
+  P:      {valor: 8, descripcion: neuronas en paralelo}
+  BT:     {valor: 10, descripcion: bits de los umbrales y contadores}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: "Habilita la red"}
+  - nombre: ESTADO
+    acceso: ro
+    puerto: estado, descripcion: "Estado de la red"
+    campos:
+      - {nombre: FIN, bits: "31:24", acceso: ro, reset: 0, puerto: estado, despl: 24, descripcion: "Indica si la inferencia está completa"}
+  - nombre: RO
+    acceso: ro
+    puerto: ro, descripcion: "Datos de salida"
+    campos:
+      - {nombre: VAL_SAL, bits: "31", acceso: ro, reset: 0, puerto: val_sal, despl: 24, descripcion: "Indica si hay datos disponibles"}
+      - {nombre: CLASE, bits: "3:0", acceso: ro, reset: 0, puerto: clase, despl: 16, descripcion: "Clase predicha (índice del máximo valor de z)"}
+      - {nombre: PUNT, bits: "95:32", acceso: ro, reset: 0, puerto: punt, despl: 0, descripcion: "Puntos de las diferentes salidas"}
+flujos:
+  entrada:
+    - nombre: img
+      datos: ent_dato
+      valido: ent_val
+      listo: listo
+      signo: true
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: en, puerto: en, descripcion: "Habilita la red"}
+prueba:
+  parametros: {N0: 784, N1: 128, N2: 10, S: 16, P: 8, BT: 10}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {ent_val: "[32767] + [0]*45"}
+      salidas: {punt: "inferencia(ent_dato)"}
+  conduit:
+    - {nombre: listo, programa: {listo: 1}, ciclos: 200, para: {CTRL.EN: 0}}

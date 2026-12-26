@@ -1,0 +1,119 @@
+{
+ "id": "24-e9-dir-bancos",
+ "capitulo": 24,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_e9.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 18.3,
+   "tokens": 801,
+   "tokens_prompt": 6084,
+   "lineas": 78,
+   "objetivo": "sdram_bancos",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:26: warning: Part select [31:22] is selecting after the vector pet_dir[21:0].\ngenerado.v:26:        : Replacing the out of bound bits with 'bx.\ngenerado.v:51: error: pet_listo Unable to assign to unresolved wires.\ngenerado.v:52: error: pet_listo Unable to assign to unresolved wires.\ngenerado.v:53: error: pet_listo Unable to assign to unresolved wires.\ngenerado.v:54: error: pet_listo Unable to assign to unresolved wires.\ngenerado.v:55: error: pet_listo Unable to assign to unresolved wires.\ngenerado.v:56: error: pet_listo Unable to assign to unresolved wires.\n6 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 17.7,
+   "tokens": 895,
+   "tokens_prompt": 7104,
+   "lineas": 85,
+   "objetivo": "sdram_bancos",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_e9/icarus": {
+     "pasan": 0,
+     "fallan": 3,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_e9.dirigida failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_e9.py\", line 20, in dirigida\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: sdram_bancos contains no child object named rst\nINFO     cocotb.regression                  running test_e9.secuencial (2/3)\nWARNING  cocotb.regression                  test_e9.secuencial failed\n                                                          File \"test_e9.py\", line 33, in secuencial\nINFO     cocotb.regression                  running test_e9.aleatoria (3/3)\nWARNING  cocotb.regression                  test_e9.aleatoria failed\n                                                          File \"test_e9.py\", line 46, in aleatoria\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_e9.dirigida               FAIL           0.00           0.02          0.00  **\n                                                        ** test_e9.secuencial             FAIL           0.00           0.02          0.00  **\n                                                        ** test_e9.aleatoria              FAIL           0.00           0.02          0.00  **\n                                                        **************************************************************************************",
+   "segundos_banco": 10.5,
+   "tipo_fallo": "otro",
+   "segundos_juez": 10.5
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 21.3,
+   "tokens": 1044,
+   "tokens_prompt": 8331,
+   "lineas": 92,
+   "objetivo": "sdram_bancos",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_e9/icarus": {
+     "pasan": 0,
+     "fallan": 3,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_e9.dirigida failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_e9.py\", line 20, in dirigida\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: sdram_bancos contains no child object named rst\nINFO     cocotb.regression                  running test_e9.secuencial (2/3)\nWARNING  cocotb.regression                  test_e9.secuencial failed\n                                                          File \"test_e9.py\", line 33, in secuencial\nINFO     cocotb.regression                  running test_e9.aleatoria (3/3)\nWARNING  cocotb.regression                  test_e9.aleatoria failed\n                                                          File \"test_e9.py\", line 46, in aleatoria\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_e9.dirigida               FAIL           0.00           0.02          0.00  **\n                                                        ** test_e9.secuencial             FAIL           0.00           0.02          0.00  **\n                                                        ** test_e9.aleatoria              FAIL           0.00           0.02          0.00  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 27.1,
+   "tokens": 1280,
+   "tokens_prompt": 9707,
+   "lineas": 102,
+   "objetivo": "sdram_bancos",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_e9/icarus": {
+     "pasan": 0,
+     "fallan": 3,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_e9.dirigida failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_e9.py\", line 20, in dirigida\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: sdram_bancos contains no child object named rst\nINFO     cocotb.regression                  running test_e9.secuencial (2/3)\nWARNING  cocotb.regression                  test_e9.secuencial failed\n                                                          File \"test_e9.py\", line 33, in secuencial\nINFO     cocotb.regression                  running test_e9.aleatoria (3/3)\nWARNING  cocotb.regression                  test_e9.aleatoria failed\n                                                          File \"test_e9.py\", line 46, in aleatoria\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_e9.dirigida               FAIL           0.00           0.02          0.00  **\n                                                        ** test_e9.secuencial             FAIL           0.00           0.02          0.00  **\n                                                        ** test_e9.aleatoria              FAIL           0.00           0.02          0.00  **\n                                                        **************************************************************************************",
+   "segundos_banco": 55.3,
+   "tipo_fallo": "no sintetizable",
+   "segundos_juez": 55.3
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

@@ -1,0 +1,14 @@
+{
+ "intento": 2,
+ "segundos_generacion": 16.2,
+ "tokens": 885,
+ "tokens_prompt": 2010,
+ "espera_cerrojo": 0.0,
+ "lineas": 61,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "sin la cabecera",
+ "errores": "  return (id == BARRIDO_ID_RESET) ? 0 : -1;\n      |                   ^~~~~~~~~~~~~~~~\nbarrido.c: In function ‘barrido_ctrl_en’:\nbarrido.c:18:12: error: implicit declaration of function ‘BARRIDO_CAMPO’; did you mean ‘BARRIDO_TAMANO’? [-Werror=implicit-function-declaration]\n   18 |     return BARRIDO_CAMPO(BARRIDO_REG(base, BARRIDO_CTRL_OFS), CTRL_EN_MSK);\n      |            ^~~~~~~~~~~~~\n      |            BARRIDO_TAMANO\nbarrido.c:18:44: error: ‘BARRIDO_CTRL_OFS’ undeclared (first use in this function)\n   18 |     return BARRIDO_CAMPO(BARRIDO_REG(base, BARRIDO_CTRL_OFS), CTRL_EN_MSK);\n      |                                            ^~~~~~~~~~~~~~~~\nbarrido.c: In function ‘barrido_pon_ctrl_en’:\nbarrido.c:22:23: error: ‘BARRIDO_CTRL_OFS’ undeclared (first use in this function)\n   22 |     BARRIDO_REG(base, BARRIDO_CTRL_OFS) = (BARRIDO_PON(CTRL_EN_MSK, v));\n      |                       ^~~~~~~~~~~~~~~~\nbarrido.c:22:44: error: implicit declaration of function ‘BARRIDO_PON’; did you mean ‘BARRIDO_TAMANO’? [-Werror=implicit-function-declaration]\n   22 |     BARRIDO_REG(base, BARRIDO_CTRL_OFS) = (BARRIDO_PON(CTRL_EN_MSK, v));\n      |                                            ^~~~~~~~~~~\n      |                                            BARRIDO_TAMANO\nbarrido.c: In function ‘barrido_estado_led’:\nbarrido.c:26:44: error: ‘BARRIDO_ESTADO_OFS’ undeclared (first use in this function)\n   26 |     return BARRIDO_CAMPO(BARRIDO_REG(base, BARRIDO_ESTADO_OFS), ESTADO_LED_MSK);\n      |                                            ^~~~~~~~~~~~~~~~~~\nbarrido.c: In function ‘main’:\nbarrido.c:48:21: error: storage size of ‘t’ isn’t known\n   48 |     struct timespec t;\n      |                     ^\nbarrido.c:54:9: error: implicit declaration of function ‘nanosleep’ [-Werror=implicit-function-declaration]\n   54 |         nanosleep(&t, NULL);\n      |         ^~~~~~~~~\nbarrido.c:48:21: error: unused variable ‘t’ [-Werror=unused-variable]\n   48 |     struct timespec t;\n      |                     ^\nbarrido.c: In function ‘barrido_comprueba’:\nbarrido.c:15:1: error: control reaches end of non-void function [-Werror=return-type]\n   15 | }\n      | ^\nbarrido.c: In function ‘barrido_ctrl_en’:\nbarrido.c:19:1: error: control reaches end of non-void function [-Werror=return-type]\n   19 | }\n      | ^\nbarrido.c: In function ‘barrido_estado_led’:\nbarrido.c:27:1: error: control reaches end of non-void function [-Werror=return-type]\n   27 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

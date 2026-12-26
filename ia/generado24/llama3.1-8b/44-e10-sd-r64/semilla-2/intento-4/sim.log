@@ -1,0 +1,41 @@
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.10.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/simulator.cpython-310-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.10.19 interpreter at /home/manuel/.venvs/fpga/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798199090
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_sd_r64.continua (1/2)
+                                                            1,25 V: la media de la salida, en voltios, a menos de 5 mV de la esperada (12 bits, R = 64).
+    40.00ns WARNING  cocotb.regression                  test_sd_r64.continua failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/44-e10-sd-r64/semilla-2/intento-4/hdl/44-e10-sd-r64/tb/test_sd_r64.py", line 39, in continua
+                                                            ys = await bucle(dut, 1.25, 200 * modelo.R)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/44-e10-sd-r64/semilla-2/intento-4/hdl/44-e10-sd-r64/tb/test_sd_r64.py", line 27, in bucle
+                                                            ys.append(dut.y.value.to_signed())
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: sd_lvds_r64 contains no child object named y
+    40.00ns INFO     cocotb.regression                  running test_sd_r64.aleatoria (2/2)
+                                                            Escalones de tensión al azar (semilla 39).
+    90.00ns WARNING  cocotb.regression                  test_sd_r64.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/44-e10-sd-r64/semilla-2/intento-4/hdl/44-e10-sd-r64/tb/test_sd_r64.py", line 49, in aleatoria
+                                                            await bucle(dut, lambda n: niveles[n // 600], 6000)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/44-e10-sd-r64/semilla-2/intento-4/hdl/44-e10-sd-r64/tb/test_sd_r64.py", line 27, in bucle
+                                                            ys.append(dut.y.value.to_signed())
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: sd_lvds_r64 contains no child object named y
+    90.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_sd_r64.continua           FAIL          40.00           0.00      66907.08  **
+                                                        ** test_sd_r64.aleatoria          FAIL          50.00           0.00     152015.41  **
+                                                        **************************************************************************************
+                                                        ** TESTS=2 PASS=0 FAIL=2 SKIP=0                 90.00           0.00      41102.90  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/llama3.1-8b/44-e10-sd-r64/s2-k4/44-e10-sd-r64/icarus-test_sd_r64/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_sd_r64/icarus": {"pasan": 0, "fallan": 2, "segundos": 0.2}}}

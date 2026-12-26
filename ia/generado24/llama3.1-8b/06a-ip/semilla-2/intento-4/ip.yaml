@@ -1,0 +1,50 @@
+nombre: barrido
+titulo: Barrido de LED
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: barrido
+  ficheros: [rtl/barrido.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  N: {valor: 6, descripcion: LEDs}
+  DIV: {valor: 2700000, expone: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita}
+      - {nombre: N, bits: "5:0", acceso: ro, puerto: none, descripcion: Número de LEDs}
+registros:
+  - nombre: CUENTA
+    acceso: ro
+    puerto: cuenta
+    descripcion: Contador de división
+  - nombre: ESTADO
+    acceso: ro
+    puerto: estado
+    descripcion: Estado del barrido
+    campos:
+      - {nombre: LED, bits: "N-1:0", acceso: ro, reset: "0", puerto: led, descripcion: LEDs encendidos}
+      - {nombre: PAUSA, bits: "8", acceso: ro, reset: 0, puerto: pausa, descripcion: Pausa}
+flujos:
+  entrada:
+    - nombre: boton
+      datos: boton
+      valido: boton_val
+      listo: "~llena"
+      signo: true
+conduits:
+  - {nombre: led, puerto: led, descripcion: LEDs, reposo: "0"}
+prueba:
+  parametros: {DIV: 4, M: 3}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {boton: "[32767] + [0]*45"}
+      salidas: {led: "modelo.barrido(boton, rst)"}

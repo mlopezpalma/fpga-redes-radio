@@ -1,0 +1,56 @@
+```yaml
+nombre: secded
+titulo: Código de Hamming SECDED (72,64)
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: secded_ts
+  ficheros: [rtl/37a-hamming.v]
+  reloj: clk
+  reset: rst
+parametros:
+  K: {valor: 64, descripcion: tomas}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita la codificación/decodificación}
+  - nombre: ESTADO
+    acceso: ro
+    campos:
+      - {nombre: SIMPLE, bits: "7", reset: 0, puerto: err_simple, descripcion: Señal de error simple}
+      - {nombre: DOBLE, bits: "6", reset: 0, puerto: err_doble, descripcion: Señal de error doble}
+      - {nombre: DESBORDE_CORREGIDO, bits: "5", reset: 0, puerto: desborde_corregido, descripcion: Desbordamiento corregido}
+      - {nombre: DESBORDE_NO_CORREGIDO, bits: "4", reset: 0, puerto: desborde_no_correguido, descripcion: Desbordamiento no corregido}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.DOBLE], habilita: CTRL.EN}
+flujos:
+  entrada:
+    - nombre: cod
+      datos: dato[63:0]
+      valido: cod_val
+      listo: "~llena"
+  salida:
+    - nombre: pal
+      datos: pal[71:0]
+      valido: pal_val
+      pide: lee
+      latencia: 2
+      fifo: 16
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: sin_errores
+      programa: {CTRL.EN: 1, pal_val: 1}
+      entradas: {cod: [codifica(dato) for dato in range(128)]}
+      salidas: {pal: "modelo.decodifica(pal)[0]"}
+    - nombre: un_errore
+      programa: {CTRL.EN: 1, pal_val: 1}
+      entradas: {cod: [codifica(dato) ^ (1 << pos) for dato in range(128) for pos in range(64)]}
+      salidas: {pal: "modelo.decodifica(pal)[0]"}
+    - nombre: sesenta_cien_errores
+      programa: {CTRL.EN: 1, pal_val: 1}
+      entradas: {cod: [codifica(dato) ^ (1 << pos) for dato in range(600) for pos in range(72)]}
+      salidas: {pal: "modelo.decodifica(pal)[0]"}
+```

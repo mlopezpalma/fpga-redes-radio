@@ -1,0 +1,47 @@
+Aquí te dejo el código en Verilog-2005 sintetizable para el integrador asimétrico:
+
+```verilog
+module integrador_asim(
+  input clk,
+  input rst_sync,
+  input signed [W-1:0] x,
+  input x_val,
+  input resta,
+  output reg signed [A-1:0] y,
+  output reg sat
+);
+
+reg [W-1:0] s;
+wire x_new;
+
+always @(posedge clk)
+begin
+  if (rst_sync)
+    begin
+      y <= 0;
+      sat <= 0;
+    end
+  else if (x_val)
+    begin
+      s = y - x if (resta) ? y + x;
+      y <= min(max(s, -(1 << (A-1))), (1 << (A-1)) - 1);
+      sat <= (s > (1 << (A-1)) - 1 || s < -(1 << (A-1)));
+    end
+end
+
+assign y = y;
+assign sat = sat;
+
+endmodule
+```
+
+Este módulo se sincroniza con el reloj `clk` y tiene una entrada de reset asincrónico (`rst_sync`). El valor de `y` y `sat` cambian cada flanco cuando `x_val` es 1. La salida `y` está saturada a los valores máximo y mínimo posibles en `A` bits, y la salida `sat` es 1 si se produjo una saturación.
+
+El código utiliza las siguientes directivas:
+
+*   `reg`: Define variables de registro que pueden cambiar su valor en cada flanco del reloj.
+*   `wire`: Define señales que conectan componentes entre sí.
+*   `assign`: Asigna el valor de una salida a otra variable o señal.
+*   `always @(posedge clk)`: Define un bloque de código que se ejecuta cada vez que hay un flanco ascendente en el reloj `clk`.
+
+Espero que esto te ayude. ¡Si tienes alguna pregunta, no dudes en preguntar!

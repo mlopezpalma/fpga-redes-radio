@@ -1,0 +1,32 @@
+{
+ "intento": 1,
+ "segundos_generacion": 7.0,
+ "tokens": 341,
+ "tokens_prompt": 1664,
+ "lineas": 38,
+ "objetivo": "ram",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_ram/icarus": {
+   "pasan": 0,
+   "fallan": 4,
+   "segundos": 0.8
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 2055,
+  "senales": [
+   "rdata"
+  ],
+  "lsb1": 0.0,
+  "prueba": "test_ram"
+ },
+ "errores_sim": "            File \"test_ram.py\", line 56, in llena_y_lee\n                                                            assert errores == 0, f\"{errores} ciclos distintos del modelo\"\n                                                        AssertionError: 1025 ciclos distintos del modelo\n                                                        assert 1025 == 0\nINFO     cocotb.regression                  running test_ram.lee_mientras_escribe (2/4)\nWARNING  cocotb.regression                  test_ram.lee_mientras_escribe failed\n                                                          File \"test_ram.py\", line 65, in lee_mientras_escribe\n                                                        AssertionError: 9 ciclos distintos del modelo\n                                                        assert 9 == 0\nINFO     cocotb.regression                  running test_ram.aleatoria (3/4)\nWARNING  cocotb.regression                  test_ram.aleatoria failed\n                                                          File \"test_ram.py\", line 77, in aleatoria\n                                                        AssertionError: 6059 ciclos distintos del modelo\n                                                        assert 6059 == 0\nINFO     cocotb.regression                  running test_ram.arranque (4/4)\nWARNING  cocotb.regression                  test_ram.arranque failed\n                                                          File \"test_ram.py\", line 89, in arranque\n                                                        AssertionError: 7 ciclos distintos del modelo\n                                                        assert 7 == 0\nINFO     cocotb.regression                  ***************************************************************************************\n                                                        ** test_ram.llena_y_lee            FAIL       20501.00           0.16     131078.47  **\n                                                        ** test_ram.lee_mientras_escribe   FAIL          81.00           0.00     117946.50  **\n                                                        ** test_ram.aleatoria              FAIL       60661.00           0.47     129106.36  **\n                                                        ** test_ram.arranque               FAIL          91.00           0.00      85147.39  **\n                                                        ***************************************************************************************",
+ "segundos_banco": 1.6,
+ "tipo_fallo": "otro"
+}

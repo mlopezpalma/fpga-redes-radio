@@ -1,0 +1,65 @@
+nombre: usb_linea
+titulo: Controlador USB de velocidad completa
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: usb_linea
+  ficheros: [rtl/usb_linea.v]
+  reloj: clk_48mhz
+  reset: rst
+parametros:
+  N:     {valor: 2, descripcion: "Sobrecarga del relleno"}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: tx_val, descripcion: "Habilita el emisor"}
+      - {nombre: CRC16, bits: "1", acceso: w1c, reset: 0, puerto: tx_crc16, descripcion: "Añade CRC16 al paquete"}
+  - nombre: ESTADO
+    campos:
+      - {nombre: FIN, bits: "0", acceso: w1c, reset: 0, puerto: rx_fin, descripcion: "Fin del paquete recibido"}
+      - {nombre: ERR, bits: "1", acceso: w1c, reset: 0, puerto: rx_err, descripcion: "Error de recepción"}
+      - {nombre: ACTIVO, bits: "2", acceso: ro, puerto: rx_activo, descripcion: "Estado de la línea"}
+      - {nombre: DESB, bits: "3", acceso: ro, puerto: rx_desborde, descripcion: "Desbordamiento del FIFO de entrada"}
+flujos:
+  entrada:
+    - nombre: tx
+      datos: tx_dato[7:0]
+      valido: tx_val
+      listo: ~tx_listo
+      ultimo: tx_ultimo
+      signo: true
+  salida:
+    - nombre: rx
+      datos: [rx_dato, rx_crc16_ok, rx_crc5_ok]
+      valido: rx_val
+      latencia: 1
+      fifo: 64
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - nombre: dp_o
+    puerto: dp_o
+    reposo: 1
+  - nombre: dn_o
+    puerto: dn_o
+    reposo: 1
+prueba:
+  parametros: {N: 2, F_CLK: 48000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: emisor
+      programa: 
+        - {CTRL.EN: 1}
+        - {tx_val: [0, 1], tx_dato: "0x55", tx_ultimo: 1, tx_crc16: 1}
+        - {tx_val: 0}
+      entradas: {}
+      salidas: {rx_dato: "0x55", rx_crc16_ok: 1, rx_crc5_ok: 1}
+    - nombre: receptor
+      programa:
+        - {tx_val: [1], tx_dato: "0x55", tx_ultimo: 1, tx_crc16: 1}
+        - {tx_val: 0}
+      entradas: {}
+      salidas: {rx_dato: "0x55", rx_crc16_ok: 1, rx_crc5_ok: 1}
+Nombres que ve el banco dentro de la IP (instancia «ip» de cada envoltorio): c_CTRL_EN para EN, c_ESTADO_FIN para FIN,
+c_ESTADO_ERR para ERR, c_ESTADO_ACTIVO para ACTIVO y c_ESTADO_DESB para DESB; rst_nucleo y n_dp_o, n_dn_o.

@@ -1,0 +1,14 @@
+{
+ "intento": 1,
+ "segundos_generacion": 11.5,
+ "tokens": 625,
+ "tokens_prompt": 1169,
+ "espera_cerrojo": 0.0,
+ "lineas": 38,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": ":47:62: note: in definition of macro ‘PWM_CENTRADO_PON’\n   47 | #define PWM_CENTRADO_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                              ^\npwm_lazo.c: In function ‘pwm_valle’:\npwm_lazo.c:25:20: error: comparison of unsigned expression in ‘< 0’ is always false [-Werror=type-limits]\n   25 |     ciclo = (ciclo < 0) ? 0 : ((ciclo > PWM_CENTRADO_REG(base,\n      |                    ^\nIn file included from pwm_lazo.c:1:\npwm_lazo.c:31:27: error: ‘PWM_CENTRADO_ESTADO_VALLE_POS_POS’ undeclared (first use in this function); did you mean ‘PWM_CENTRADO_ESTADO_VALLE_POS’?\n   31 |         ~PWM_CENTRADO_PON(PWM_CENTRADO_ESTADO_VALLE_POS, 1);\n      |                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\npwm_centrado.h:47:51: note: in definition of macro ‘PWM_CENTRADO_PON’\n   47 | #define PWM_CENTRADO_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                   ^\npwm_lazo.c:31:27: error: ‘PWM_CENTRADO_ESTADO_VALLE_POS_MSK’ undeclared (first use in this function); did you mean ‘PWM_CENTRADO_ESTADO_VALLE_POS’?\n   31 |         ~PWM_CENTRADO_PON(PWM_CENTRADO_ESTADO_VALLE_POS, 1);\n      |                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\npwm_centrado.h:47:62: note: in definition of macro ‘PWM_CENTRADO_PON’\n   47 | #define PWM_CENTRADO_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                              ^\npwm_lazo.c:33:26: error: ‘PWM_CENTRADO_CICLO_VALOR_POS_POS’ undeclared (first use in this function); did you mean ‘PWM_CENTRADO_CICLO_VALOR_POS’?\n   33 |         PWM_CENTRADO_PON(PWM_CENTRADO_CICLO_VALOR_POS, ciclo);\n      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\npwm_centrado.h:47:51: note: in definition of macro ‘PWM_CENTRADO_PON’\n   47 | #define PWM_CENTRADO_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                   ^\npwm_lazo.c:33:26: error: ‘PWM_CENTRADO_CICLO_VALOR_POS_MSK’ undeclared (first use in this function); did you mean ‘PWM_CENTRADO_CICLO_VALOR_MSK’?\n   33 |         PWM_CENTRADO_PON(PWM_CENTRADO_CICLO_VALOR_POS, ciclo);\n      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\npwm_centrado.h:47:62: note: in definition of macro ‘PWM_CENTRADO_PON’\n   47 | #define PWM_CENTRADO_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                              ^\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

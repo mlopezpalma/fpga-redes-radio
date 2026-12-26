@@ -1,0 +1,14 @@
+{
+ "intento": 1,
+ "segundos_generacion": 6.9,
+ "tokens": 379,
+ "tokens_prompt": 761,
+ "espera_cerrojo": 0.0,
+ "lineas": 18,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "C que no compila",
+ "errores": "sintonia.c: In function ‘mezclador_sintoniza’:\nsintonia.c:5:47: error: implicit declaration of function ‘abs’ [-Werror=implicit-function-declaration]\n    5 |     if (mezclador_iq_comprueba(base) == -1 || abs(f_hz) >= fs_hz / 2.0) {\n      |                                               ^~~\nsintonia.c:3:1: note: include ‘<stdlib.h>’ or provide a declaration of ‘abs’\n    2 | #include \"mezclador_iq.h\"\n  +++ |+#include <stdlib.h>\n    3 | \nsintonia.c:5:47: error: using integer absolute value function ‘abs’ when argument is of floating-point type ‘double’ [-Werror=absolute-value]\n    5 |     if (mezclador_iq_comprueba(base) == -1 || abs(f_hz) >= fs_hz / 2.0) {\n      |                                               ^~~\nsintonia.c:5:51: error: ‘abs’ argument 1 type is ‘double’ where ‘int’ is expected in a call to built-in function declared without prototype [-Werror=builtin-declaration-mismatch]\n    5 |     if (mezclador_iq_comprueba(base) == -1 || abs(f_hz) >= fs_hz / 2.0) {\n      |                                                   ^~~~\n<built-in>: note: built-in ‘abs’ declared here\nsintonia.c:9:31: error: implicit declaration of function ‘round’ [-Werror=implicit-function-declaration]\n    9 |     uint32_t fcw = (uint32_t)(round(f_hz / fs_hz * (double)1 << 32));\n      |                               ^~~~~\nsintonia.c:3:1: note: include ‘<math.h>’ or provide a declaration of ‘round’\n    2 | #include \"mezclador_iq.h\"\n  +++ |+#include <math.h>\n    3 | \nsintonia.c:9:31: error: incompatible implicit declaration of built-in function ‘round’ [-Werror=builtin-declaration-mismatch]\n    9 |     uint32_t fcw = (uint32_t)(round(f_hz / fs_hz * (double)1 << 32));\n      |                               ^~~~~\nsintonia.c:9:31: note: include ‘<math.h>’ or provide a declaration of ‘round’\nsintonia.c:9:62: error: invalid operands to binary << (have ‘double’ and ‘int’)\n    9 |     uint32_t fcw = (uint32_t)(round(f_hz / fs_hz * (double)1 << 32));\n      |                                     ~~~~~~~~~~~~~~~~~~~~~~~~ ^~\n      |                                                  |\n      |                                                  double\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

@@ -1,0 +1,46 @@
+nombre: mlp_hls4ml
+titulo: Red MLP de 64-16-10 generada por HLS4ML
+version: "1.0"
+nucleo:
+  modulo: mlp_hls4ml
+  ficheros:
+    - rtl/mlp_hls4ml.v
+  datos: []
+  reloj: clk
+  reset: rst
+parametros:
+  BZ: {valor: 2, descripcion: "Bandejas por lotes"}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: "Habilita la red"}
+  - nombre: ESTADO
+    campos:
+      - {nombre: FIN, bits: "15 downto 8", acceso: w1c, reset: 0, puerto: fin, descripcion: "Finaliza una inferencia"}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_valido
+      listo: x_listo
+      signo: true
+  salida:
+    - nombre: z
+      datos: z
+      credito: x
+conduits:
+  - {nombre: ap_ready, puerto: x_listo}
+prueba:
+  parametros: {BZ: 2}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {z: "modelo.red(x, p)[1]"}
+conduits:
+  - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  - {nombre: irq_provoca, programa: {registros: {CTRL.EN: 1}, flujo: {x: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}

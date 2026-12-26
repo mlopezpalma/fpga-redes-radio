@@ -1,0 +1,158 @@
+{
+ "id": "33-e10-divisor",
+ "capitulo": 33,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 6.9,
+   "tokens": 407,
+   "tokens_prompt": 351,
+   "lineas": 54,
+   "objetivo": "divisor",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_divisor/icarus": {
+     "pasan": 0,
+     "fallan": 1,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "listo",
+     "q"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_divisor"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_divisor.cocientes failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_divisor.py\", line 38, in cocientes\n                                                            assert q == modelo.divide(x, n, WX), f\"{x}/{n}: {q}\"\n                                                        AssertionError: 0/1: 16777215\n                                                        assert 16777215 == 0\n                                                         +  where 0 = <function divide at 0x7f0c63ee15a0>(0, 1, 24)\n                                                        ** test_divisor.cocientes         FAIL          40.00           0.00      28946.93  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 12.4,
+   "tokens": 724,
+   "tokens_prompt": 974,
+   "lineas": 87,
+   "objetivo": "divisor",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_divisor/icarus": {
+     "pasan": 0,
+     "fallan": 1,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "listo",
+     "q"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_divisor"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_divisor.cocientes failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_divisor.py\", line 38, in cocientes\n                                                            assert q == modelo.divide(x, n, WX), f\"{x}/{n}: {q}\"\n                                                        AssertionError: 0/1: 16777215\n                                                        assert 16777215 == 0\n                                                         +  where 0 = <function divide at 0x7311456515a0>(0, 1, 24)\n                                                        ** test_divisor.cocientes         FAIL          40.00           0.00      32039.32  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 10.9,
+   "tokens": 622,
+   "tokens_prompt": 1915,
+   "lineas": 54,
+   "objetivo": "divisor",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_divisor/icarus": {
+     "pasan": 0,
+     "fallan": 1,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 4,
+    "senales": [
+     "listo",
+     "q"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_divisor"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_divisor.cocientes failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_divisor.py\", line 38, in cocientes\n                                                            assert q == modelo.divide(x, n, WX), f\"{x}/{n}: {q}\"\n                                                        AssertionError: 0/1: 16777215\n                                                        assert 16777215 == 0\n                                                         +  where 0 = <function divide at 0x70ab9ffe15a0>(0, 1, 24)\n                                                        ** test_divisor.cocientes         FAIL          50.00           0.00      39365.37  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 14.0,
+   "tokens": 776,
+   "tokens_prompt": 2751,
+   "lineas": 57,
+   "objetivo": "divisor",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_divisor/icarus": {
+     "pasan": 0,
+     "fallan": 1,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 4,
+    "senales": [
+     "listo",
+     "q"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_divisor"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_divisor.cocientes failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_divisor.py\", line 38, in cocientes\n                                                            assert q == modelo.divide(x, n, WX), f\"{x}/{n}: {q}\"\n                                                        AssertionError: 0/1: 16777215\n                                                        assert 16777215 == 0\n                                                         +  where 0 = <function divide at 0x7562c48e15a0>(0, 1, 24)\n                                                        ** test_divisor.cocientes         FAIL          50.00           0.00      38818.58  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.6
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

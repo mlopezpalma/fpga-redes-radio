@@ -1,0 +1,79 @@
+{
+ "id": "25a-ip",
+ "capitulo": 25,
+ "tipo": "ip",
+ "juez": "ip-yaml",
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "yaml",
+ "adjuntos": [
+  "herramientas/ip.py (cabecera: el formato de ip.yaml)",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 10.1,
+   "tokens": 434,
+   "tokens_prompt": 4227,
+   "espera_cerrojo": 0.0,
+   "lineas": 42,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml ilegible",
+   "errores": "  File \"scanner.py\", line 577, in fetch_value\n    raise ScannerError(None, None,\nyaml.scanner.ScannerError: mapping values are not allowed here\n  in \"<unicode string>\", line 19, column 33:\n        puerto: muestra, descripcion: muestra de entrada x[n]\n                                    ^",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 8.3,
+   "tokens": 433,
+   "tokens_prompt": 4766,
+   "espera_cerrojo": 0.0,
+   "lineas": 40,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml ilegible",
+   "errores": "  File \"parser.py\", line 549, in parse_flow_mapping_key\n    raise ParserError(\"while parsing a flow mapping\", self.marks[-1],\nyaml.parser.ParserError: while parsing a flow mapping\n  in \"<unicode string>\", line 17, column 5:\n      - {nombre: MUESTRA, acceso: rw, pu ... \n        ^\nexpected ',' or '}', but got '['\n  in \"<unicode string>\", line 17, column 85:\n     ... escripcion: muestra de entrada x[n]}\n                                         ^",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 8.4,
+   "tokens": 431,
+   "tokens_prompt": 5353,
+   "espera_cerrojo": 0.0,
+   "lineas": 40,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml ilegible",
+   "errores": "  File \"parser.py\", line 549, in parse_flow_mapping_key\n    raise ParserError(\"while parsing a flow mapping\", self.marks[-1],\nyaml.parser.ParserError: while parsing a flow mapping\n  in \"<unicode string>\", line 17, column 5:\n      - {nombre: MUESTRA, acceso: rw, pu ... \n        ^\nexpected ',' or '}', but got '['\n  in \"<unicode string>\", line 17, column 85:\n     ... escripcion: muestra de entrada x[n]}\n                                         ^",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 8.5,
+   "tokens": 431,
+   "tokens_prompt": 5938,
+   "espera_cerrojo": 0.0,
+   "lineas": 40,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml ilegible",
+   "errores": "  File \"parser.py\", line 549, in parse_flow_mapping_key\n    raise ParserError(\"while parsing a flow mapping\", self.marks[-1],\nyaml.parser.ParserError: while parsing a flow mapping\n  in \"<unicode string>\", line 17, column 5:\n      - {nombre: MUESTRA, acceso: rw, pu ... \n        ^\nexpected ',' or '}', but got '['\n  in \"<unicode string>\", line 17, column 85:\n     ... escripcion: muestra de entrada x[n]}\n                                         ^",
+   "segundos_juez": 0.1
+  }
+ ],
+ "fin": true
+}

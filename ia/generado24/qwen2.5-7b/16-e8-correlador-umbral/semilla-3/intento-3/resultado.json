@@ -1,0 +1,33 @@
+{
+ "intento": 3,
+ "segundos_generacion": 10.4,
+ "tokens": 557,
+ "tokens_prompt": 2824,
+ "lineas": 41,
+ "objetivo": "correlador_umbral",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_umbral/icarus": {
+   "pasan": 0,
+   "fallan": 2,
+   "segundos": 0.3
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 68,
+  "senales": [
+   "det",
+   "listo"
+  ],
+  "lsb1": 1.0,
+  "prueba": "test_umbral"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_umbral.patron_y_ruido failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_umbral.py\", line 39, in patron_y_ruido\n                                                            assert [(y, d) for _, y, d in vistas] == modelo.bloques(xs)\n                                                        AssertionError: assert [] == [(518832, 1), (518832, 1), (69355, 0), (-17956, 0), (37581, 0), (-38905, 0), ...]\n                                                         +  where [(518832, 1), (518832, 1), (69355, 0), (-17956, 0), (37581, 0), (-38905, 0), ...] = <function bloques at 0x774d72751630>([120, 120, 118, 108, 85, 40, ...])\nWARNING  cocotb.regression                  test_umbral.aleatoria failed\n                                                          File \"test_umbral.py\", line 53, in aleatoria\n                                                        AssertionError: assert [] == [(507437, 1), (87142, 0), (518464, 1), (-47762, 0), (25988, 0), (85950, 0), ...]\n                                                         +  where [(507437, 1), (87142, 0), (518464, 1), (-47762, 0), (25988, 0), (85950, 0), ...] = <function bloques at 0x774d72751630>([118, 126, 112, 116, 65, 46, ...])\n                                                        ** test_umbral.patron_y_ruido     FAIL        4605.00           0.03     173526.54  **\n                                                        ** test_umbral.aleatoria          FAIL       26215.00           0.14     183474.59  **\n                                                        **************************************************************************************",
+ "segundos_banco": 0.7,
+ "tipo_fallo": "otro"
+}

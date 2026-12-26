@@ -1,0 +1,35 @@
+Aquí está el código en Verilog sintetizable para la media de ventana:
+```verilog
+module media_ventana #(parameter W=12, parameter N=8, parameter ARQ=2)
+    (input logic clk,
+     input logic rst,
+     input logic ent_val,
+     input signed [W-1:0] x,
+     output logic sal_val,
+     output signed [W-1:0] y);
+
+    // Instancia la suma de ventana
+    suma_ventana #(W, N, ARQ) suma (
+        .clk(clk),
+        .rst(rst),
+        .ent_val(ent_val),
+        .x(x),
+        .suma(suma)
+    );
+
+    // Desplaza aritméticamente y registra
+    logic [N-1:0] suma_desp;
+    always_ff @(posedge clk) begin
+        if (rst) suma_desp <= 0;
+        else suma_desp <= (suma + N/2) >> $clog2(N);
+    end
+
+    // Salida con un ciclo de retraso
+    assign sal_val = ent_val & ~rst;
+    always_ff @(posedge clk) begin
+        if (sal_val) y <= suma_desp;
+    end
+
+endmodule
+```
+Este código define el módulo `media_ventana` que toma como entrada la señal de reloj `clk`, la señal de reset `rst`, la señal de entrada de muestra `ent_val`, el valor de la muestra `x`, y produce como salida la señal de salida de media `y`. El módulo utiliza la suma de ventana implementada en el archivo `hdl/07a-suma-ventana` para calcular la suma de las muestras, luego desplaza aritméticamente la suma con un desplazamiento de `log2(N)` bits y registra el resultado. La salida se produce con un ciclo de retraso después de que la señal de entrada de muestra sea alta.

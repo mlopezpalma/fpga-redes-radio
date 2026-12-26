@@ -1,0 +1,54 @@
+El problema se debe a que el fichero `hdl/25a-sigma-delta/sigma_delta.v` no existe. Debe ser `hdl/25a-sigma-delta/sigma_delta.vhd` o `hdl/25a-sigma-delta/sigma_delta.v`. Corrige la ruta del núcleo en el fichero `ip.yaml`:
+
+```yaml
+nombre: sigma_delta
+titulo: Sigma-delta de 16 bits, orden 2
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: sigma_delta
+  ficheros: [hdl/25a-sigma-delta/sigma_delta.vhd]
+  datos: []
+  reloj: clk
+  reset: {puerto: rst, activo: bajo}
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  W:     {valor: 16, descripcion: anchos de los puertos}
+  ORDEN: {valor: 2, expone: true}   # (1 o 2)
+  G:     {valor: 5, descripcion: bits del integrador de la salida}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 1, puerto: en, descripcion: habilita el núcleo}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: conteo de muestras}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      ultimo: tlast
+      signo: true
+salida:
+  - nombre: y
+    datos: y
+    valido: y_val
+    listo: y_rdy
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: onda, puerto: onda_o, descripcion: seno de amplitud relativa 0.5, 100 ciclos}
+prueba:
+  parametros: {ORDEN: 2}   # cambia los parámetros expuestos
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.sigma_delta(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+```

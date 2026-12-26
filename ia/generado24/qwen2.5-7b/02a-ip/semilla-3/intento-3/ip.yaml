@@ -1,0 +1,51 @@
+nombre: mac
+titulo: Núcleo MAC de 16x16 con acumulación de 40 bits
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: mac_ts
+  ficheros: [rtl/mac.v]
+  reloj: clk
+  reset: rst
+parametros:
+  WA: {valor: 16, descripcion: Ancho de a}
+  WB: {valor: 16, descripcion: Ancho de b}
+  WACC: {valor: 40, descripcion: Ancho del acumulador}
+registros:
+  - nombre: FORMA
+    campos:
+      - {nombre: WA, bits: "7", acceso: ro, reset: 0, valor: 16, descripcion: Ancho de a en bits}
+      - {nombre: WB, bits: "7", acceso: ro, reset: 0, valor: 16, descripcion: Ancho de b en bits}
+      - {nombre: WACC, bits: "8", acceso: ro, reset: 0, valor: 40, descripcion: Ancho del acumulador en bits}
+  - nombre: ESTADO
+    campos:
+      - {nombre: OCUPACION, bits: "5", acceso: ro, reset: 0, puerto: acc.ocupacion, descripcion: Cantidad de palabras en el FIFO de salida}
+flujos:
+  entrada:
+    - nombre: ab
+      datos: b a
+      valido: clr
+      listo: ~llena
+      signo: true
+  salida:
+    - nombre: acc
+      datos: acc
+      valido: val
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: ab
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.mac(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista}"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}

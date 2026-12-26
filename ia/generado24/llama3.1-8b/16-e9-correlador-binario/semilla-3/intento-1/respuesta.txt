@@ -1,0 +1,51 @@
+Aquí te dejo el código en Verilog-2005 sintetizable para el correlador binario:
+```verilog
+module correlador_binario #(parameter LN = 6, B = 8, W = B + LN + 1) (
+    input clk,
+    input rst,
+    output val,
+    input signed [B-1:0] x,
+    output signed [W-1:0] y,
+    output listo
+);
+
+reg [LN-1:0] coeficientes;
+reg [W-1:0] producto;
+reg [W-1:0] acumulado;
+reg [W-1:0] signo;
+
+always @(posedge clk) begin
+    if (rst) begin
+        coeficientes <= 0;
+        producto <= 0;
+        acumulado <= 0;
+        signo <= 0;
+    end else begin
+        val <= 1'b1;
+        if (x != 0) begin
+            producto <= x * signo;
+            acumulado <= acumulado + producto;
+            coeficientes <= coeficientes + 1;
+            signo <= ~signo; // cambia el signo cada vez que se suma un nuevo producto
+        end else begin
+            val <= 1'b0;
+        end
+    end
+
+    if (coeficientes == LN) begin
+        y <= acumulado;
+        listo <= 1'b1;
+        coeficientes <= 0;
+        producto <= 0;
+        acumulado <= 0;
+        signo <= 0;
+    end
+end
+
+endmodule
+```
+Este módulo utiliza un conjunto de reglas para calcular el valor del correlador. Cuando se detecta una entrada no nula (`x != 0`), se calcula el producto entre `x` y el signo actual, se suma a la acumuladora y se cambia el signo. Si se llega al final del bloque de muestras (cuando `coeficientes == LN`), se establece el valor del correlador en la acumuladora y se resetean los valores internos.
+
+Recuerda que este módulo asume que el ancho de datos (`B`) es suficiente para representar los números enteros con signo, y que el número de muestras por bloque (`LN`) es igual a 6. Si necesitas ajustar estos parámetros, debes hacerlo en la definición del módulo.
+
+Espero que esto te ayude a implementar el correlador binario en Verilog-2005 sintetizable. ¡Si tienes alguna pregunta o necesitas más ayuda no dudes en preguntar!

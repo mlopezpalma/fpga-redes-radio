@@ -1,0 +1,199 @@
+Aquí tienes el código en Verilog-2005 para el módulo estereo_census:
+```verilog
+module estereo_census (
+    clk,
+    rst,
+    val_e,
+    sof_e,
+    izq_e [7:0],
+    der_e [7:0],
+    val_s,
+    sof_s,
+    dentro_s,
+    disp_s [DW-1:0],
+    coste_s [3:0]
+);
+
+parameter ANCHO = 160;
+parameter D = 16;
+parameter DW = $clog2(D);
+parameter WIDTH = ANCHO * D;
+
+input clk;
+input rst;
+input val_e;
+input sof_e;
+input [7:0] izq_e;
+input [7:0] der_e;
+output val_s;
+output sof_s;
+output dentro_s;
+output reg [DW-1:0] disp_s;
+output reg [3:0] coste_s;
+
+reg [WIDTH-1:0] centro_izq, centro_der;
+reg [WIDTH-1:0] codigos_izq, codigos_der;
+reg [2:0][WIDTH-1:0] pc;
+
+always @(posedge clk)
+begin
+    if (rst)
+    begin
+        val_s <= 0;
+        sof_s <= 0;
+        dentro_s <= 0;
+        disp_s <= 0;
+        coste_s <= 0;
+    end
+    else
+    begin
+        if (val_e)
+        begin
+            centro_izq <= izq_e[D-1+:D];
+            centro_der <= der_e[D-1+:D];
+
+            for (int i = 0; i < D; i++)
+                codigos_izq[i] <= {8'{0}};
+            for (int i = 0; i < D; i++)
+                codigos_der[i] <= {8'{0}};
+
+            pc[2] <= centro_izq;
+        end
+    end
+end
+
+always @(posedge clk)
+begin
+    if (rst)
+    begin
+        dentro_s <= 0;
+        disp_s <= 0;
+        coste_s <= 0;
+    end
+    else
+    begin
+        if (val_e && sof_e)
+        begin
+            for (int i = 0; i < D; i++)
+                codigos_izq[i] = {8'{0}};
+            for (int i = 0; i < D; i++)
+                codigos_der[i] = {8'{0}};
+
+            dentro_s <= 1;
+        end
+    end
+end
+
+always @(posedge clk)
+begin
+    if (rst)
+    begin
+        disp_s <= 0;
+        coste_s <= 0;
+    end
+    else
+    begin
+        if (val_e && sof_e && dentro_s)
+        begin
+            for (int i = 0; i < D; i++)
+                codigos_izq[i] = {8'{0}};
+            for (int i = 0; i < D; i++)
+                codigos_der[i] = {8'{0}};
+
+            for (int r = 0; r < 3; r++)
+                for (int q = 0; q < 3; q++)
+                    if ((r, q) != (1, 1))
+                        begin
+                            int idx = r * D + q;
+                            codigos_izq[idx] |= centro_izq[idx] < pc[2][idx] ? {8'{1}} : {8'{0}};
+                            codigos_der[idx] |= centro_der[idx] < pc[2][idx] ? {8'{1}} : {8'{0}};
+                        end
+
+            for (int i = 0; i < D; i++)
+                begin
+                    int idx = i;
+                    coste_s[i] <= $unsigned(codigos_izq[idx] ^ codigos_der[idx]);
+                    disp_s[idx] <= pc[2][idx];
+                end
+        end
+    end
+end
+
+always @(posedge clk)
+begin
+    if (rst)
+    begin
+        val_s <= 0;
+        sof_s <= 0;
+    end
+    else
+    begin
+        if (val_e && sof_e && dentro_s)
+        begin
+            int idx = D - 1;
+            val_s <= coste_s[idx] == 4'b0000 ? 1 : 0;
+
+            if (coste_s[idx] != 4'b0000)
+                sof_s <= 1;
+        end
+    end
+end
+
+endmodule
+```
+Y aquí tienes el modelo.py que corresponde al código anterior:
+```python
+import importlib.util
+from pathlib import Path
+
+import numpy as np
+
+_spec = importlib.util.spec_from_file_location(
+    "modelo_41a", Path(__file__).resolve().parents[2] / "hdl" / "41a-estereo-sad" / "modelo.py")
+sad = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(sad)
+
+
+def codigos(img):
+    """Código census de la ventana que termina en (y, x); 0 donde no hay ventana."""
+    img = np.asarray(img, np.int64)
+    alto, ancho = img.shape
+    c = np.zeros((alto, ancho), np.int64)
+    centro = img[1:alto - 1, 1:ancho - 1]
+    n = 0
+    for r in range(3):
+        for q in range(3):
+            if (r, q) == (1, 1):
+                continue
+            v = img[r:alto - 2 + r, q:ancho - 2 + q]
+            c[2:, 2:] |= (v < centro).astype(np.int64) << n
+            n += 1
+    return c
+
+
+def estereo_census(izq, der, d_max=16):
+    cl, cr = codigos(izq), codigos(der)
+    alto, ancho = cl.shape
+    pc = np.array([bin(k).count("1") for k in range(256)])
+    out = []
+    for y in range(alto):
+        for x in range(ancho):
+            if y >= 2 and x >= d_max + 1:
+                costes = [pc[cl[y, x] ^ cr[y, x - d]] for d in range(d_max)]
+                d = int(np.argmin(costes))
+                out.append((1, d, int(costes[d])))
+            else:
+                out.append((0, 0, 0))
+    return out
+
+
+def mapa_census(izq, der, d_max=16):
+    """Mapa centrado (como sad.mapa con w = 3) para comparar con la verdad del terreno."""
+    o = estereo_census(izq, der, d_max)
+    alto, ancho = np.asarray(izq).shape
+    m = np.array([d if k else -1 for k, d, _ in o]).reshape(alto, ancho)
+    r = np.full((alto, ancho), -1)
+    r[:-1, :-1] = m[1:, 1:]
+    return r
+```
+Espero que esto sea lo que buscas. Recuerda que este código es una implementación de la transformada census en Verilog y Python, y no es un modelo de aprendizaje automático como tal.

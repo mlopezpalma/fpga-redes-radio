@@ -1,0 +1,78 @@
+{
+ "id": "21a-pwm-axil-integracion",
+ "capitulo": 21,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "pwm.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 12.1,
+   "tokens": 658,
+   "tokens_prompt": 1197,
+   "espera_cerrojo": 0.0,
+   "lineas": 57,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "(((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                          ^\npwm_driver.c:41:51: error: ‘PWM_CMP1_VALOR_POS_MSK’ undeclared (first use in this function); did you mean ‘PWM_CMP1_VALOR_MSK’?\n   41 |             PWM_REG(base, PWM_CMP1_OFS) = PWM_PON(PWM_CMP1_VALOR_POS, milesimas);\n      |                                                   ^~~~~~~~~~~~~~~~~~\npwm.h:63:53: note: in definition of macro ‘PWM_PON’\n   63 | #define PWM_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                     ^\npwm_driver.c:44:51: error: ‘PWM_CMP2_VALOR_POS_POS’ undeclared (first use in this function); did you mean ‘PWM_CMP2_VALOR_POS’?\n   44 |             PWM_REG(base, PWM_CMP2_OFS) = PWM_PON(PWM_CMP2_VALOR_POS, milesimas);\n      |                                                   ^~~~~~~~~~~~~~~~~~\npwm.h:63:42: note: in definition of macro ‘PWM_PON’\n   63 | #define PWM_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                          ^\npwm_driver.c:44:51: error: ‘PWM_CMP2_VALOR_POS_MSK’ undeclared (first use in this function); did you mean ‘PWM_CMP2_VALOR_POS’?\n   44 |             PWM_REG(base, PWM_CMP2_OFS) = PWM_PON(PWM_CMP2_VALOR_POS, milesimas);\n      |                                                   ^~~~~~~~~~~~~~~~~~\npwm.h:63:53: note: in definition of macro ‘PWM_PON’\n   63 | #define PWM_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                     ^\npwm_driver.c:47:51: error: ‘PWM_CMP3_VALOR_POS_POS’ undeclared (first use in this function); did you mean ‘PWM_CMP3_VALOR_POS’?\n   47 |             PWM_REG(base, PWM_CMP3_OFS) = PWM_PON(PWM_CMP3_VALOR_POS, milesimas);\n      |                                                   ^~~~~~~~~~~~~~~~~~\npwm.h:63:42: note: in definition of macro ‘PWM_PON’\n   63 | #define PWM_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                          ^\npwm_driver.c:47:51: error: ‘PWM_CMP3_VALOR_POS_MSK’ undeclared (first use in this function); did you mean ‘PWM_CMP3_VALOR_POS’?\n   47 |             PWM_REG(base, PWM_CMP3_OFS) = PWM_PON(PWM_CMP3_VALOR_POS, milesimas);\n      |                                                   ^~~~~~~~~~~~~~~~~~\npwm.h:63:53: note: in definition of macro ‘PWM_PON’\n   63 | #define PWM_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                     ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 13.4,
+   "tokens": 722,
+   "tokens_prompt": 2580,
+   "espera_cerrojo": 0.0,
+   "lineas": 57,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "(((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                          ^\npwm_driver.c:41:51: error: ‘PWM_CMP1_VALOR_POS_MSK’ undeclared (first use in this function); did you mean ‘PWM_CMP1_VALOR_MSK’?\n   41 |             PWM_REG(base, PWM_CMP1_OFS) = PWM_PON(PWM_CMP1_VALOR_POS, milesimas);\n      |                                                   ^~~~~~~~~~~~~~~~~~\npwm.h:63:53: note: in definition of macro ‘PWM_PON’\n   63 | #define PWM_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                     ^\npwm_driver.c:44:51: error: ‘PWM_CMP2_VALOR_POS_POS’ undeclared (first use in this function); did you mean ‘PWM_CMP2_VALOR_POS’?\n   44 |             PWM_REG(base, PWM_CMP2_OFS) = PWM_PON(PWM_CMP2_VALOR_POS, milesimas);\n      |                                                   ^~~~~~~~~~~~~~~~~~\npwm.h:63:42: note: in definition of macro ‘PWM_PON’\n   63 | #define PWM_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                          ^\npwm_driver.c:44:51: error: ‘PWM_CMP2_VALOR_POS_MSK’ undeclared (first use in this function); did you mean ‘PWM_CMP2_VALOR_POS’?\n   44 |             PWM_REG(base, PWM_CMP2_OFS) = PWM_PON(PWM_CMP2_VALOR_POS, milesimas);\n      |                                                   ^~~~~~~~~~~~~~~~~~\npwm.h:63:53: note: in definition of macro ‘PWM_PON’\n   63 | #define PWM_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                     ^\npwm_driver.c:47:51: error: ‘PWM_CMP3_VALOR_POS_POS’ undeclared (first use in this function); did you mean ‘PWM_CMP3_VALOR_POS’?\n   47 |             PWM_REG(base, PWM_CMP3_OFS) = PWM_PON(PWM_CMP3_VALOR_POS, milesimas);\n      |                                                   ^~~~~~~~~~~~~~~~~~\npwm.h:63:42: note: in definition of macro ‘PWM_PON’\n   63 | #define PWM_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                          ^\npwm_driver.c:47:51: error: ‘PWM_CMP3_VALOR_POS_MSK’ undeclared (first use in this function); did you mean ‘PWM_CMP3_VALOR_POS’?\n   47 |             PWM_REG(base, PWM_CMP3_OFS) = PWM_PON(PWM_CMP3_VALOR_POS, milesimas);\n      |                                                   ^~~~~~~~~~~~~~~~~~\npwm.h:63:53: note: in definition of macro ‘PWM_PON’\n   63 | #define PWM_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                     ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 17.2,
+   "tokens": 899,
+   "tokens_prompt": 4027,
+   "espera_cerrojo": 0.0,
+   "lineas": 57,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "PWM_CUENTA_VALOR_POS, 0);\n      |                                           ^~~~~~~~~~~~~~~~~~~~\npwm.h:63:53: note: in definition of macro ‘PWM_PON’\n   63 | #define PWM_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                     ^\npwm_driver.c:24:5: error: implicit declaration of function ‘PWM_pon_ctrl_presc’; did you mean ‘pwm_pon_ctrl_presc’? [-Werror=implicit-function-declaration]\n   24 |     PWM_pon_ctrl_presc(base, presc);\n      |     ^~~~~~~~~~~~~~~~~~\n      |     pwm_pon_ctrl_presc\nIn file included from pwm_driver.c:1:\npwm_driver.c:25:44: error: ‘PWM_CTRL_EN_POS_POS’ undeclared (first use in this function); did you mean ‘PWM_CTRL_EN_POS’?\n   25 |     PWM_REG(base, PWM_CTRL_OFS) |= PWM_PON(PWM_CTRL_EN_POS, 1);\n      |                                            ^~~~~~~~~~~~~~~\npwm.h:63:42: note: in definition of macro ‘PWM_PON’\n   63 | #define PWM_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                          ^\npwm_driver.c:25:44: error: ‘PWM_CTRL_EN_POS_MSK’ undeclared (first use in this function); did you mean ‘PWM_CTRL_EN_MSK’?\n   25 |     PWM_REG(base, PWM_CTRL_OFS) |= PWM_PON(PWM_CTRL_EN_POS, 1);\n      |                                            ^~~~~~~~~~~~~~~\npwm.h:63:53: note: in definition of macro ‘PWM_PON’\n   63 | #define PWM_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                     ^\npwm_driver.c: In function ‘pwm_ciclo’:\npwm_driver.c:38:51: error: ‘PWM_CUENTA_VALOR_POS_POS’ undeclared (first use in this function); did you mean ‘PWM_CUENTA_VALOR_POS’?\n   38 |             PWM_REG(base, PWM_CMP0_OFS) = PWM_PON(PWM_CUENTA_VALOR_POS, milesimas);\n      |                                                   ^~~~~~~~~~~~~~~~~~~~\npwm.h:63:42: note: in definition of macro ‘PWM_PON’\n   63 | #define PWM_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                          ^\npwm_driver.c:38:51: error: ‘PWM_CUENTA_VALOR_POS_MSK’ undeclared (first use in this function); did you mean ‘PWM_CUENTA_VALOR_POS’?\n   38 |             PWM_REG(base, PWM_CMP0_OFS) = PWM_PON(PWM_CUENTA_VALOR_POS, milesimas);\n      |                                                   ^~~~~~~~~~~~~~~~~~~~\npwm.h:63:53: note: in definition of macro ‘PWM_PON’\n   63 | #define PWM_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                     ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 15.1,
+   "tokens": 756,
+   "tokens_prompt": 5671,
+   "espera_cerrojo": 0.0,
+   "lineas": 57,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "o ‘PWM_PON’\n   63 | #define PWM_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                          ^\npwm_driver.c:41:51: error: ‘PWM_CMP1_VALOR_POS_MSK’ undeclared (first use in this function); did you mean ‘PWM_CMP1_VALOR_MSK’?\n   41 |             PWM_REG(base, PWM_CMP1_OFS) = PWM_PON(PWM_CMP1_VALOR_POS, milesimas);\n      |                                                   ^~~~~~~~~~~~~~~~~~\npwm.h:63:53: note: in definition of macro ‘PWM_PON’\n   63 | #define PWM_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                     ^\npwm_driver.c:44:51: error: ‘PWM_CMP2_VALOR_POS_POS’ undeclared (first use in this function); did you mean ‘PWM_CMP2_VALOR_POS’?\n   44 |             PWM_REG(base, PWM_CMP2_OFS) = PWM_PON(PWM_CMP2_VALOR_POS, milesimas);\n      |                                                   ^~~~~~~~~~~~~~~~~~\npwm.h:63:42: note: in definition of macro ‘PWM_PON’\n   63 | #define PWM_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                          ^\npwm_driver.c:44:51: error: ‘PWM_CMP2_VALOR_POS_MSK’ undeclared (first use in this function); did you mean ‘PWM_CMP2_VALOR_POS’?\n   44 |             PWM_REG(base, PWM_CMP2_OFS) = PWM_PON(PWM_CMP2_VALOR_POS, milesimas);\n      |                                                   ^~~~~~~~~~~~~~~~~~\npwm.h:63:53: note: in definition of macro ‘PWM_PON’\n   63 | #define PWM_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                     ^\npwm_driver.c:47:51: error: ‘PWM_CMP3_VALOR_POS_POS’ undeclared (first use in this function); did you mean ‘PWM_CMP3_VALOR_POS’?\n   47 |             PWM_REG(base, PWM_CMP3_OFS) = PWM_PON(PWM_CMP3_VALOR_POS, milesimas);\n      |                                                   ^~~~~~~~~~~~~~~~~~\npwm.h:63:42: note: in definition of macro ‘PWM_PON’\n   63 | #define PWM_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                          ^\npwm_driver.c:47:51: error: ‘PWM_CMP3_VALOR_POS_MSK’ undeclared (first use in this function); did you mean ‘PWM_CMP3_VALOR_POS’?\n   47 |             PWM_REG(base, PWM_CMP3_OFS) = PWM_PON(PWM_CMP3_VALOR_POS, milesimas);\n      |                                                   ^~~~~~~~~~~~~~~~~~\npwm.h:63:53: note: in definition of macro ‘PWM_PON’\n   63 | #define PWM_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                     ^\n",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true
+}

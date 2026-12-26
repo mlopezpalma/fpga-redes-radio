@@ -1,0 +1,51 @@
+El problema parece ser debido a que los macros `PWM_CENTRADO_PON` están siendo utilizados de manera incorrecta. El error se debe a que no hay definidos los campos `_POS` y `_MSK` para las constantes `PWM_CENTRADO_ESTADO_VALLE_POS`, `PWM_CENTRADO_CICLO_VALOR_POS`.
+
+Aquí te dejo el archivo completo con las correcciones necesarias:
+```c
+#include "hdl/38c-pwm/ip/sw/pwm_centrado.h"
+
+int pwm_inicia(uintptr_t base, uint32_t per, uint32_t tm) {
+    if (per < 2) return -1;
+
+    int resultado = pwm_centrado_comprueba(base);
+    if (resultado != 0) return -1;
+
+    PWM_CENTRADO_REG(base, PWM_CENTRADO_PER_OFS) =
+        PWM_CENTRADO_PON(PWM_CENTRADO_PER_VALOR_POS, per);
+    PWM_CENTRADO_REG(base, PWM_CENTRADO_TM_OFS) =
+        PWM_CENTRADO_PON(PWM_CENTRADO_TM_VALOR_POS, tm);
+
+    PWM_CENTRADO_REG(base, PWM_CENTRADO_CTRL_OFS) |=
+        PWM_CENTRADO_PON(PWM_CENTRADO_CTRL_EN_POS, 1);
+    PWM_CENTRADO_REG(base, PWM_CENTRADO_CTRL_OFS) |=
+        PWM_CENTRADO_PON(PWM_CENTRADO_CTRL_IRQ_EN_POS, 1);
+
+    return 0;
+}
+
+void pwm_valle(uintptr_t base, int32_t u, int32_t umax) {
+    uint32_t ciclo = (u + umax) * PWM_CENTRADO_REG(base, PWM_CENTRADO_PER_OFS) /
+                     (2 * umax);
+    ciclo = (ciclo < 0) ? 0 : ((ciclo > PWM_CENTRADO_REG(base,
+                                                        PWM_CENTRADO_PER_OFS)) ?
+                                 PWM_CENTRADO_REG(base, PWM_CENTRADO_PER_OFS)
+                                 : ciclo);
+
+    PWM_CENTRADO_REG(base, PWM_CENTRADO_ESTADO_OFS) &=
+        ~PWM_CENTRADO_PON(PWM_CENTRADO_ESTADO_VALLE_POS_MSK, 1);
+    PWM_CENTRADO_REG(base, PWM_CENTRADO_CICLO_OFS) =
+        PWM_CENTRADO_PON(PWM_CENTRADO_CICLO_VALOR_POS, ciclo);
+
+    PWM_CENTRADO_REG(base, PWM_CENTRADO_ESTADO_OFS) |=
+        PWM_CENTRADO_PON(PWM_CENTRADO_ESTADO_VALLE_MSK, 1);
+}
+```
+En el archivo `pwm_centrado.h`, debes agregar las definiciones para los campos `_POS` y `_MSK` de las constantes `PWM_CENTRADO_ESTADO_VALLE_POS` y `PWM_CENTRADO_CICLO_VALOR_POS`. Por ejemplo:
+```c
+#define PWM_CENTRADO_ESTADO_VALLE_POS 0u
+#define PWM_CENTRADO_ESTADO_VALLE_MSK 0x00000001u
+
+#define PWM_CENTRADO_CICLO_VALOR_POS 0u
+#define PWM_CENTRADO_CICLO_VALOR_MSK 0x00000FFFu
+```
+Esto debería solucionar el problema y permitir que el código compile correctamente.

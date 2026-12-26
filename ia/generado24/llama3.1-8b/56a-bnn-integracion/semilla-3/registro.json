@@ -1,0 +1,78 @@
+{
+ "id": "56a-bnn-integracion",
+ "capitulo": 56,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "ip/sw/bnn.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 17.2,
+   "tokens": 942,
+   "tokens_prompt": 1059,
+   "espera_cerrojo": 0.0,
+   "lineas": 91,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "= BNN_ESTADO_RES_MSK)\n      |                       ^~~~~~~~~~~~~~~~~~\nbnn.c:57:27: error: ‘BNN_ESTADO_DESB_MSK’ undeclared (first use in this function)\n   57 |         else if (estado & BNN_ESTADO_DESB_MSK)\n      |                           ^~~~~~~~~~~~~~~~~~~\nbnn.c: In function ‘imprime_forma’:\nbnn.c:69:5: error: implicit declaration of function ‘printf’ [-Werror=implicit-function-declaration]\n   69 |     printf(\"FORMA: N0=%u, N1=0x%04X, N2=0x%08X\\n\", n0, n1, n2);\n      |     ^~~~~~\nbnn.c:3:1: note: include ‘<stdio.h>’ or provide a declaration of ‘printf’\n    2 | #include <unistd.h>\n  +++ |+#include <stdio.h>\n    3 | \nbnn.c:69:5: error: incompatible implicit declaration of built-in function ‘printf’ [-Werror=builtin-declaration-mismatch]\n   69 |     printf(\"FORMA: N0=%u, N1=0x%04X, N2=0x%08X\\n\", n0, n1, n2);\n      |     ^~~~~~\nbnn.c:69:5: note: include ‘<stdio.h>’ or provide a declaration of ‘printf’\nbnn.c: In function ‘main’:\nbnn.c:81:9: error: incompatible implicit declaration of built-in function ‘printf’ [-Werror=builtin-declaration-mismatch]\n   81 |         printf(\"Periférico presente\\n\");\n      |         ^~~~~~\nbnn.c:81:9: note: include ‘<stdio.h>’ or provide a declaration of ‘printf’\nbnn.c:86:9: error: incompatible implicit declaration of built-in function ‘printf’ [-Werror=builtin-declaration-mismatch]\n   86 |         printf(\"Periférico no encontrado\\n\");\n      |         ^~~~~~\nbnn.c:86:9: note: include ‘<stdio.h>’ or provide a declaration of ‘printf’\nbnn.c: In function ‘bnn_comprueba’:\nbnn.c:12:1: error: control reaches end of non-void function [-Werror=return-type]\n   12 | }\n      | ^\nbnn.c: In function ‘bnn_forma_n0’:\nbnn.c:17:1: error: control reaches end of non-void function [-Werror=return-type]\n   17 | }\n      | ^\nbnn.c: In function ‘bnn_forma_n1’:\nbnn.c:21:1: error: control reaches end of non-void function [-Werror=return-type]\n   21 | }\n      | ^\nbnn.c: In function ‘bnn_forma_n2’:\nbnn.c:25:1: error: control reaches end of non-void function [-Werror=return-type]\n   25 | }\n      | ^\nbnn.c: In function ‘bnn_estado_res’:\nbnn.c:30:1: error: control reaches end of non-void function [-Werror=return-type]\n   30 | }\n      | ^\nbnn.c: In function ‘bnn_estado_desb’:\nbnn.c:38:1: error: control reaches end of non-void function [-Werror=return-type]\n   38 | }\n      | ^\nbnn.c: In function ‘bnn_ocupacion_valor’:\nbnn.c:47:1: error: control reaches end of non-void function [-Werror=return-type]\n   47 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 18.1,
+   "tokens": 959,
+   "tokens_prompt": 2850,
+   "espera_cerrojo": 0.0,
+   "lineas": 92,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "N(BNN_ESTADO_DESB_POS, 1);\n      |                   ^~~~~~~~~~~~~~\nbnn.c:42:45: error: ‘BNN_ESTADO_DESB_POS’ undeclared (first use in this function)\n   42 |     BNN_REG(base, BNN_ESTADO_OFS) = BNN_PON(BNN_ESTADO_DESB_POS, 1);\n      |                                             ^~~~~~~~~~~~~~~~~~~\nbnn.c: In function ‘bnn_ocupacion_valor’:\nbnn.c:47:36: error: ‘BNN_OCUPACION_OFS’ undeclared (first use in this function)\n   47 |     return BNN_CAMPO(BNN_REG(base, BNN_OCUPACION_OFS), BNN_OCUPACION_VALOR_POS);\n      |                                    ^~~~~~~~~~~~~~~~~\nbnn.c:47:56: error: ‘BNN_OCUPACION_VALOR_POS’ undeclared (first use in this function)\n   47 |     return BNN_CAMPO(BNN_REG(base, BNN_OCUPACION_OFS), BNN_OCUPACION_VALOR_POS);\n      |                                                        ^~~~~~~~~~~~~~~~~~~~~~~\nbnn.c: In function ‘bnn_espera’:\nbnn.c:54:9: error: implicit declaration of function ‘usleep’; did you mean ‘sleep’? [-Werror=implicit-function-declaration]\n   54 |         usleep(1000); // espera 1 milisegundo\n      |         ^~~~~~\n      |         sleep\nbnn.c:56:23: error: ‘BNN_ESTADO_RES_MSK’ undeclared (first use in this function)\n   56 |         if (estado == BNN_ESTADO_RES_MSK)\n      |                       ^~~~~~~~~~~~~~~~~~\nbnn.c:58:28: error: ‘BNN_ESTADO_DESB_MSK’ undeclared (first use in this function)\n   58 |         else if ((estado & BNN_ESTADO_DESB_MSK) != 0) // Corregido aquí\n      |                            ^~~~~~~~~~~~~~~~~~~\nbnn.c: In function ‘bnn_comprueba’:\nbnn.c:13:1: error: control reaches end of non-void function [-Werror=return-type]\n   13 | }\n      | ^\nbnn.c: In function ‘bnn_forma_n0’:\nbnn.c:18:1: error: control reaches end of non-void function [-Werror=return-type]\n   18 | }\n      | ^\nbnn.c: In function ‘bnn_forma_n1’:\nbnn.c:22:1: error: control reaches end of non-void function [-Werror=return-type]\n   22 | }\n      | ^\nbnn.c: In function ‘bnn_forma_n2’:\nbnn.c:26:1: error: control reaches end of non-void function [-Werror=return-type]\n   26 | }\n      | ^\nbnn.c: In function ‘bnn_estado_res’:\nbnn.c:31:1: error: control reaches end of non-void function [-Werror=return-type]\n   31 | }\n      | ^\nbnn.c: In function ‘bnn_estado_desb’:\nbnn.c:39:1: error: control reaches end of non-void function [-Werror=return-type]\n   39 | }\n      | ^\nbnn.c: In function ‘bnn_ocupacion_valor’:\nbnn.c:48:1: error: control reaches end of non-void function [-Werror=return-type]\n   48 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 18.3,
+   "tokens": 929,
+   "tokens_prompt": 4617,
+   "espera_cerrojo": 0.0,
+   "lineas": 92,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "N(BNN_ESTADO_DESB_POS, 1);\n      |                   ^~~~~~~~~~~~~~\nbnn.c:42:45: error: ‘BNN_ESTADO_DESB_POS’ undeclared (first use in this function)\n   42 |     BNN_REG(base, BNN_ESTADO_OFS) = BNN_PON(BNN_ESTADO_DESB_POS, 1);\n      |                                             ^~~~~~~~~~~~~~~~~~~\nbnn.c: In function ‘bnn_ocupacion_valor’:\nbnn.c:47:36: error: ‘BNN_OCUPACION_OFS’ undeclared (first use in this function)\n   47 |     return BNN_CAMPO(BNN_REG(base, BNN_OCUPACION_OFS), BNN_OCUPACION_VALOR_POS);\n      |                                    ^~~~~~~~~~~~~~~~~\nbnn.c:47:56: error: ‘BNN_OCUPACION_VALOR_POS’ undeclared (first use in this function)\n   47 |     return BNN_CAMPO(BNN_REG(base, BNN_OCUPACION_OFS), BNN_OCUPACION_VALOR_POS);\n      |                                                        ^~~~~~~~~~~~~~~~~~~~~~~\nbnn.c: In function ‘bnn_espera’:\nbnn.c:54:9: error: implicit declaration of function ‘usleep’; did you mean ‘sleep’? [-Werror=implicit-function-declaration]\n   54 |         usleep(1000); // espera 1 milisegundo\n      |         ^~~~~~\n      |         sleep\nbnn.c:56:23: error: ‘BNN_ESTADO_RES_MSK’ undeclared (first use in this function)\n   56 |         if (estado == BNN_ESTADO_RES_MSK)\n      |                       ^~~~~~~~~~~~~~~~~~\nbnn.c:58:28: error: ‘BNN_ESTADO_DESB_MSK’ undeclared (first use in this function)\n   58 |         else if ((estado & BNN_ESTADO_DESB_MSK) != 0) // Corregido aquí\n      |                            ^~~~~~~~~~~~~~~~~~~\nbnn.c: In function ‘bnn_comprueba’:\nbnn.c:13:1: error: control reaches end of non-void function [-Werror=return-type]\n   13 | }\n      | ^\nbnn.c: In function ‘bnn_forma_n0’:\nbnn.c:18:1: error: control reaches end of non-void function [-Werror=return-type]\n   18 | }\n      | ^\nbnn.c: In function ‘bnn_forma_n1’:\nbnn.c:22:1: error: control reaches end of non-void function [-Werror=return-type]\n   22 | }\n      | ^\nbnn.c: In function ‘bnn_forma_n2’:\nbnn.c:26:1: error: control reaches end of non-void function [-Werror=return-type]\n   26 | }\n      | ^\nbnn.c: In function ‘bnn_estado_res’:\nbnn.c:31:1: error: control reaches end of non-void function [-Werror=return-type]\n   31 | }\n      | ^\nbnn.c: In function ‘bnn_estado_desb’:\nbnn.c:39:1: error: control reaches end of non-void function [-Werror=return-type]\n   39 | }\n      | ^\nbnn.c: In function ‘bnn_ocupacion_valor’:\nbnn.c:48:1: error: control reaches end of non-void function [-Werror=return-type]\n   48 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 20.0,
+   "tokens": 978,
+   "tokens_prompt": 6354,
+   "espera_cerrojo": 0.0,
+   "lineas": 96,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "     uint32_t reg = BNN_REG(base, BNN_ESTADO_OFS);\n      |                                  ^~~~~~~~~~~~~~\nbnn.c:45:18: error: ‘BNN_ESTADO_DESB_POS’ undeclared (first use in this function)\n   45 |     reg |= (1 << BNN_ESTADO_DESB_POS); // Corregido aquí\n      |                  ^~~~~~~~~~~~~~~~~~~\nbnn.c: In function ‘bnn_ocupacion_valor’:\nbnn.c:51:36: error: ‘BNN_OCUPACION_OFS’ undeclared (first use in this function)\n   51 |     return BNN_CAMPO(BNN_REG(base, BNN_OCUPACION_OFS), BNN_OCUPACION_VALOR_POS);\n      |                                    ^~~~~~~~~~~~~~~~~\nbnn.c:51:56: error: ‘BNN_OCUPACION_VALOR_POS’ undeclared (first use in this function)\n   51 |     return BNN_CAMPO(BNN_REG(base, BNN_OCUPACION_OFS), BNN_OCUPACION_VALOR_POS);\n      |                                                        ^~~~~~~~~~~~~~~~~~~~~~~\nbnn.c: In function ‘bnn_espera’:\nbnn.c:58:9: error: implicit declaration of function ‘usleep’; did you mean ‘sleep’? [-Werror=implicit-function-declaration]\n   58 |         usleep(1000); // espera 1 milisegundo\n      |         ^~~~~~\n      |         sleep\nbnn.c:60:23: error: ‘BNN_ESTADO_RES_MSK’ undeclared (first use in this function)\n   60 |         if (estado == BNN_ESTADO_RES_MSK)\n      |                       ^~~~~~~~~~~~~~~~~~\nbnn.c:62:28: error: ‘BNN_ESTADO_DESB_MSK’ undeclared (first use in this function)\n   62 |         else if ((estado & BNN_ESTADO_DESB_MSK) != 0) // Corregido aquí\n      |                            ^~~~~~~~~~~~~~~~~~~\nbnn.c: In function ‘bnn_comprueba’:\nbnn.c:13:1: error: control reaches end of non-void function [-Werror=return-type]\n   13 | }\n      | ^\nbnn.c: In function ‘bnn_forma_n0’:\nbnn.c:18:1: error: control reaches end of non-void function [-Werror=return-type]\n   18 | }\n      | ^\nbnn.c: In function ‘bnn_forma_n1’:\nbnn.c:22:1: error: control reaches end of non-void function [-Werror=return-type]\n   22 | }\n      | ^\nbnn.c: In function ‘bnn_forma_n2’:\nbnn.c:26:1: error: control reaches end of non-void function [-Werror=return-type]\n   26 | }\n      | ^\nbnn.c: In function ‘bnn_estado_res’:\nbnn.c:31:1: error: control reaches end of non-void function [-Werror=return-type]\n   31 | }\n      | ^\nbnn.c: In function ‘bnn_estado_desb’:\nbnn.c:41:1: error: control reaches end of non-void function [-Werror=return-type]\n   41 | }\n      | ^\nbnn.c: In function ‘bnn_ocupacion_valor’:\nbnn.c:52:1: error: control reaches end of non-void function [-Werror=return-type]\n   52 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true
+}

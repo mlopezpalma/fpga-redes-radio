@@ -1,0 +1,14 @@
+{
+ "intento": 3,
+ "segundos_generacion": 10.2,
+ "tokens": 530,
+ "tokens_prompt": 3582,
+ "espera_cerrojo": 0.0,
+ "lineas": 43,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": "ote: in definition of macro ‘FIR_HLS_PON’\n   47 | #define FIR_HLS_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                              ^\nfir.c:22:17: note: each undeclared identifier is reported only once for each function it appears in\n   22 |     FIR_HLS_PON(FIR_HLS_IER_AP_DONE_MSK, 1)(base);\n      |                 ^~~~~~~~~~~~~~~~~~~~~~~\nfir_hls.h:47:46: note: in definition of macro ‘FIR_HLS_PON’\n   47 | #define FIR_HLS_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                              ^\nfir.c:22:17: error: ‘FIR_HLS_IER_AP_DONE_MSK_MSK’ undeclared (first use in this function); did you mean ‘FIR_HLS_IER_AP_DONE_MSK’?\n   22 |     FIR_HLS_PON(FIR_HLS_IER_AP_DONE_MSK, 1)(base);\n      |                 ^~~~~~~~~~~~~~~~~~~~~~~\nfir_hls.h:47:57: note: in definition of macro ‘FIR_HLS_PON’\n   47 | #define FIR_HLS_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                         ^\nfir.c:26:9: error: implicit declaration of function ‘usleep’; did you mean ‘sleep’? [-Werror=implicit-function-declaration]\n   26 |         usleep(1000); // 1ms\n      |         ^~~~~~\n      |         sleep\nfir.c:14:14: error: unused variable ‘ctrl’ [-Werror=unused-variable]\n   14 |     uint32_t ctrl = FIR_HLS_CTRL(base);\n      |              ^~~~\nfir.c: At top level:\nfir.c:35:10: error: conflicting types for ‘FIR_HLS_CTRL’; have ‘uint32_t(uintptr_t)’ {aka ‘unsigned int(long unsigned int)’}\n   35 | uint32_t FIR_HLS_CTRL(uintptr_t base) {\n      |          ^~~~~~~~~~~~\nfir.c:14:21: note: previous implicit declaration of ‘FIR_HLS_CTRL’ with type ‘int()’\n   14 |     uint32_t ctrl = FIR_HLS_CTRL(base);\n      |                     ^~~~~~~~~~~~\nIn file included from fir.c:5:\nfir_hls.h:47:43: error: expected ‘)’ before ‘<<’ token\n   47 | #define FIR_HLS_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                           ^~\nfir.c:39:6: note: in expansion of macro ‘FIR_HLS_PON’\n   39 | void FIR_HLS_PON(uint32_t mask, uint32_t value)(uintptr_t base) {\n      |      ^~~~~~~~~~~\nfir_hls.h:47:55: error: expected ‘)’ before ‘&’ token\n   47 | #define FIR_HLS_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                       ^\nfir.c:39:6: note: in expansion of macro ‘FIR_HLS_PON’\n   39 | void FIR_HLS_PON(uint32_t mask, uint32_t value)(uintptr_t base) {\n      |      ^~~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

@@ -1,0 +1,114 @@
+```verilog
+module complementario_k (
+    input wire clk,
+    input wire rst,
+    input wire val_ent,
+    input wire [3:0] k,
+    input wire signed [15:0] w,
+    input wire signed [15:0] b0,
+    input wire signed [31:0] z,
+    output reg signed [31:0] theta
+);
+
+    localparam FS = 16;
+    reg signed [47:0] th;
+
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
+            th <= 0;
+            theta <= 0;
+        end else if (val_ent) begin
+            reg signed [47:0] thp, e;
+            thp = th + ((w - b0) << FS);
+            e = z << FS - thp;
+            th <= thp + (((e + (1 << (k - 1))) >> k));
+            theta <= th >> FS;
+        end
+    end
+
+endmodule
+```
+
+El error indica que hay una desviación entre el comportamiento del módulo Verilog y el modelo en Python. La corrección implica asegurarse de que la lógica de redondeo sea correcta y consistente.
+
+### Corrección:
+
+1. **Redondeo**: En el modelo original, se utiliza un ajuste para redondear el valor antes de asignarlo a `th`. Esto debe ser replicado en Verilog.
+2. **Cálculos Bit a Bit**: Asegurarse de que los cálculos bit a bit sean correctos.
+
+```verilog
+module complementario_k (
+    input wire clk,
+    input wire rst,
+    input wire val_ent,
+    input wire [3:0] k,
+    input wire signed [15:0] w,
+    input wire signed [15:0] b0,
+    input wire signed [31:0] z,
+    output reg signed [31:0] theta
+);
+
+    localparam FS = 16;
+    reg signed [47:0] th;
+
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
+            th <= 0;
+            theta <= 0;
+        end else if (val_ent) begin
+            reg signed [47:0] thp, e;
+            // Calcular la parte entera de w - b0
+            wire signed [15:0] diff = w - b0;
+            thp = th + ((diff << FS));
+            // Calcular la diferencia entre z y thp
+            e = z << FS - thp;
+
+            // Ajuste para redondeo
+            reg signed [48:0] temp;
+            temp = (thp + e) >> k;
+            if ({temp[47], temp[46]} == 2'b01) begin
+                temp += 1;
+            end
+
+            th <= temp[47:1];
+            theta <= th >> FS;
+        end
+    end
+
+endmodule
+```
+
+### Explicación de la Corrección:
+
+- **Redondeo**: Se ha implementado un ajuste similar al del modelo Python. Si el bit más significativo y el siguiente son `01`, se suma 1 para redondear hacia arriba.
+- **Cálculos Bit a Bit**: Asegurarse de que los cálculos bit a bit sean correctos, especialmente en la parte del ajuste.
+
+### Prueba con `model.py`:
+
+```python
+"""Modelo de 40-e9-complementario-k: el filtro de 40a con K elegido en marcha (entrada k, de 1 a 15).
+
+    θ⁻ = θ + (w − b0),  θ = θ⁻ + redondeo((z − θ⁻)·2^-k)
+Con k pequeño el filtro sigue al acelerómetro (arranque rápido); con k grande, al giróscopo.
+"""
+FS = 16
+
+
+def ajusta(v, bits=48):
+    v &= (1 << bits) - 1
+    return v - (1 << bits) if v >> (bits - 1) else v
+
+
+class Complementario:
+    def __init__(self):
+        self.th = 0
+
+    def paso(self, w, z, b0, k):
+        thp = ajusta(self.th + ((w - b0) << FS))
+        e = ajusta((z << FS) - thp)
+        self.th = ajusta(thp + ((e + (1 << (k - 1))) >> k))
+        return ajusta(self.th >> FS, 32)
+
+```
+
+Este código debería resolver el problema y asegurar que el comportamiento del módulo Verilog se alinee con el modelo en Python.

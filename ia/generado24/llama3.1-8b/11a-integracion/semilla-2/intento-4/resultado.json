@@ -1,0 +1,14 @@
+{
+ "intento": 4,
+ "segundos_generacion": 8.7,
+ "tokens": 430,
+ "tokens_prompt": 4922,
+ "espera_cerrojo": 0.0,
+ "lineas": 39,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": "fir.c: In function ‘main’:\nfir.c:13:22: error: implicit declaration of function ‘strtoul’ [-Werror=implicit-function-declaration]\n   13 |     uintptr_t base = strtoul(argv[1], NULL, 16);\n      |                      ^~~~~~~\nIn file included from fir.c:5:\nfir.c:21:17: error: ‘FIR_HLS_IER_AP_DONE_MSK_POS’ undeclared (first use in this function); did you mean ‘FIR_HLS_IER_AP_DONE_MSK’?\n   21 |     FIR_HLS_PON(FIR_HLS_IER_AP_DONE_MSK, 1)(base);\n      |                 ^~~~~~~~~~~~~~~~~~~~~~~\nfir_hls.h:47:46: note: in definition of macro ‘FIR_HLS_PON’\n   47 | #define FIR_HLS_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                              ^\nfir.c:21:17: note: each undeclared identifier is reported only once for each function it appears in\n   21 |     FIR_HLS_PON(FIR_HLS_IER_AP_DONE_MSK, 1)(base);\n      |                 ^~~~~~~~~~~~~~~~~~~~~~~\nfir_hls.h:47:46: note: in definition of macro ‘FIR_HLS_PON’\n   47 | #define FIR_HLS_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                              ^\nfir.c:21:17: error: ‘FIR_HLS_IER_AP_DONE_MSK_MSK’ undeclared (first use in this function); did you mean ‘FIR_HLS_IER_AP_DONE_MSK’?\n   21 |     FIR_HLS_PON(FIR_HLS_IER_AP_DONE_MSK, 1)(base);\n      |                 ^~~~~~~~~~~~~~~~~~~~~~~\nfir_hls.h:47:57: note: in definition of macro ‘FIR_HLS_PON’\n   47 | #define FIR_HLS_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                         ^\nfir.c:25:9: error: implicit declaration of function ‘usleep’; did you mean ‘sleep’? [-Werror=implicit-function-declaration]\n   25 |         usleep(1000); // 1ms\n      |         ^~~~~~\n      |         sleep\nfir.c: At top level:\nfir.c:34: error: \"FIR_HLS_PON\" redefined [-Werror]\n   34 | #define FIR_HLS_PON(c, x) ((c##_MSK & (uint32_t)(x)) |= (((uint32_t)(x)) << c##_POS))\n      | \nIn file included from fir.c:5:\nfir_hls.h:47: note: this is the location of the previous definition\n   47 | #define FIR_HLS_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      | \ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

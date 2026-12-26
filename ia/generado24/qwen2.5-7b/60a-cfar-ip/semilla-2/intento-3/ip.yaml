@@ -1,0 +1,55 @@
+nombre: cfar
+titulo: Detector de Ocupación CFAR #128x35x4x2x8x12x87x63x4x15
+version: "1.0"
+nucleo:
+  modulo: cfar_ts
+  ficheros: [rtl/cfar_ts.v]
+  datos: []
+  reloj: clk
+  reset: rst
+parametros:
+  N:     {valor: 128, descripcion: puntos de la FFT}
+  WP:    {valor: 35, expone: true, descripcion: bits de la potencia acumulada (2·16 + 3 del espectrómetro)}
+  H:     {valor: 4, descripcion: celdas de referencia a cada lado}
+  G:     {valor: 2, descripcion: celdas de guarda a cada lado}
+  FT:    {valor: 8, expone: true, descripcion: bits fraccionarios del umbral}
+  TQ:    {valor: 87, expone: true, descripcion: umbral t = TQ/2^FT ≈ 0.34 (Pfa por bin ≈ 1e-3 con M=8 y 2H=8)}
+  KMIN:  {valor: 1, descripcion: límite inferior del barrido}
+  KMAX:  {valor: 63, descripcion: límite superior del barrido}
+  CB:    {valor: 4, descripcion: bins por canal (canales de fs/32 con N=128)}
+  C:     {valor: 15, expone: true, descripcion: canales 1…C}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Activa el barrido}
+  - nombre: ESTADO
+    acceso: ro
+    puerto: estado
+    campos:
+      - {nombre: FIN, bits: "0", acceso: ro, reset: 0, puerto: fin, descripcion: Fin de barrido}
+      - {nombre: OCCUPADO, bits: "15 downto 8", acceso: ro, reset: 0, puerto: ocupado, descripcion: Ocupación de canales}
+      - {nombre: DESB_DET, bits: "7 downto 0", acceso: ro, reset: 0, puerto: desborde_det, descripcion: Desbordamiento detector}
+      - {nombre: DESB_OCU, bits: "15", acceso: ro, reset: 0, puerto: desborde_ocu, descripcion: Desbordamiento ocupación}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: det_k, puerto: det_k, descripcion: Salida de canales detectados (k[6:0])}
+  - {nombre: det, puerto: det, descripcion: Salida de detección binaria (bit 0)}
+  - {nombre: ocu_val, puerto: ocu_val, descripcion: Validez de salida ocupación}
+  - {nombre: ocu_mask, puerto: ocu_mask, descripción: Máscara de ocupación (C bits)}
+prueba:
+  parametros: {TQ: 87, FT: 8}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.cfar(x)"}

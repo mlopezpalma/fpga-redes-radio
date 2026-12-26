@@ -1,0 +1,71 @@
+Aquí está el código en Verilog-2005 sintetizable:
+```verilog
+module mac #(parameter W = 16, G = 8, FO = 15)(input clk, rst, val, ult,
+                                             input signed [W-1:0] a, b,
+                                             output reg signed [2*W+G-1:0] y,
+                                             output reg desb,
+                                             output reg signed [W-1:0] val_sal);
+
+reg signed [W-1:0] acum;
+reg signed [W-1:0] producto;
+
+always @(posedge clk) begin
+    if (rst == 1'b1) begin
+        acum <= 0;
+        producto <= 0;
+    end else if (val == 1'b1) begin
+        producto <= a * b + (1 << (2*(W-1)-FO)) - 1 + (((a * b) >> (2*(W-1)-FO)) & 1);
+        acum <= acum + producto;
+        y <= acum;
+    end else if (ult == 1'b1) begin
+        desb <= (acum > (1 << (W-1)) || acum < -(1 << (W-1)));
+        val_sal <= (acum > (1 << (W-1)) || acum < -(1 << (W-1)));
+        y <= ({(acum >> (2*(W-1)-FO)), (acum >> (2*(W-1)-FO-1))} << 1) + ((acum[2*(W-1)-FO+1] & 1'b1) ? 1 : 0);
+        acum <= 0;
+    end
+end
+
+always @(posedge clk) begin
+    if (rst == 1'b1) begin
+        val <= 0;
+    end else if (val == 1'b1) begin
+        val <= 0;
+    end
+end
+
+always @(posedge clk) begin
+    if (rst == 1'b1) begin
+        ult <= 0;
+    end else if (ult == 1'b1) begin
+        ult <= 0;
+    end
+end
+
+endmodule
+```
+Este código define un módulo llamado `mac` que tiene las siguientes entradas y salidas:
+
+* Entradas:
+ + `clk`: el reloj del sistema.
+ + `rst`: la señal de reset del sistema (sincrónico, activo alto).
+ + `val`: una señal que indica si se está procesando un producto o no.
+ + `ult`: una señal que indica si se ha alcanzado el último producto en una suma.
+ + `a` y `b`: las entradas de los dos números a multiplicar (con signo, Q1.(W-1)).
+* Salidas:
+ + `y`: la salida del acumulador (con signo, 2W+G bits).
+ + `desb`: una señal que indica si se ha producido un desborde en el acumulador.
+ + `val_sal`: una señal que indica si la salida `y` es válida o no.
+
+El módulo tiene tres bloques de código:
+
+1. El primer bloque es un `always` que procesa los productos y actualiza las salidas del módulo. Este bloque se ejecuta en cada reloj positivo.
+2. El segundo bloque es un `always` que gestiona la señal `val`. Este bloque se ejecuta en cada reloj positivo.
+3. El tercer bloque es un `always` que gestiona la señal `ult`. Este bloque se ejecuta en cada reloj positivo.
+
+El primer bloque es el más complejo y procesa los productos de la siguiente manera:
+
+* Si la señal `rst` está activada, se inicializan las variables `acum` y `producto`.
+* Si la señal `val` está activada, se calcula el producto de las entradas `a` y `b`, se suma al acumulador y se actualiza la salida `y`.
+* Si la señal `ult` está activada, se verifica si se ha producido un desborde en el acumulador y se actualizan las salidas del módulo.
+
+El segundo y tercer bloques son simples y gestionan las señales `val` y `ult`, respectivamente.

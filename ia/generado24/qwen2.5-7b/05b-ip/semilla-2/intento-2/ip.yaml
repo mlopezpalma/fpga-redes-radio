@@ -1,0 +1,32 @@
+nombre: fifo_sincrona
+titulo: FIFO Síncrona
+version: "1.0"
+nucleo:
+  modulo: fifo_sincrona
+  ficheros: [rtl/fifo_sincrona.v]
+  reloj: clk
+parametros:
+  W: {valor: 16, descripcion: ancho de dato}
+  AW: {valor: 9, descripcion: profundidad en palabras}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita la FIFO}
+  - {nombre: ESTADO, acceso: ro, puerto: estado, descripcion: estado de la FIFO}
+  - {nombre: SALIDA, acceso: ro, puerto: salida, descripcion: ocupación actual en palabras}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      pide: lee
+      latencia: 1
+      fifo: 4
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}

@@ -1,0 +1,82 @@
+{
+ "id": "55-e10-media2",
+ "capitulo": 55,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 9.5,
+   "tokens": 568,
+   "tokens_prompt": 484,
+   "lineas": 56,
+   "objetivo": "media2",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:30: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:30: error: A reference to a wire or reg (`j') is not allowed in a constant expression.\ngenerado.v:30: error: Part select expressions must be constant.\ngenerado.v:30:      : This lsb expression violates the rule: (('sd8)*(C))*(((i)*('sd2))+(j))\ngenerado.v:30: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:30: error: A reference to a wire or reg (`j') is not allowed in a constant expression.\ngenerado.v:30: error: Part select expressions must be constant.\ngenerado.v:30:      : This msb expression violates the rule: ((('sd8)*(C))*((((i)*('sd2))+(j))+('sd1)))-('sd1)\ngenerado.v:30: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:30: error: A reference to a wire or reg (`j') is not allowed in a constant expression.\ngenerado.v:30: error: Part select expressions must be constant.\ngenerado.v:30:      : This lsb expression violates the rule: (('sd8)*(C))*(((i)*('sd2))+(j))\ngenerado.v:30: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:30: error: A reference to a wire or reg (`j') is not allowed in a constant expression.\ngenerado.v:30: error: Part select expressions must be constant.\ngenerado.v:30:      : This msb expression violates the rule: ((('sd8)*(C))*((((i)*('sd2))+(j))+('sd1)))-('sd1)\n12 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 9.8,
+   "tokens": 564,
+   "tokens_prompt": 1539,
+   "lineas": 55,
+   "objetivo": "media2",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:30: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:30: error: A reference to a wire or reg (`j') is not allowed in a constant expression.\ngenerado.v:30: error: Part select expressions must be constant.\ngenerado.v:30:      : This lsb expression violates the rule: (('sd8)*(C))*(((i)*('sd2))+(j))\ngenerado.v:30: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:30: error: A reference to a wire or reg (`j') is not allowed in a constant expression.\ngenerado.v:30: error: Part select expressions must be constant.\ngenerado.v:30:      : This msb expression violates the rule: ((('sd8)*(C))*((((i)*('sd2))+(j))+('sd1)))-('sd1)\ngenerado.v:30: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:30: error: A reference to a wire or reg (`j') is not allowed in a constant expression.\ngenerado.v:30: error: Part select expressions must be constant.\ngenerado.v:30:      : This lsb expression violates the rule: (('sd8)*(C))*(((i)*('sd2))+(j))\ngenerado.v:30: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:30: error: A reference to a wire or reg (`j') is not allowed in a constant expression.\ngenerado.v:30: error: Part select expressions must be constant.\ngenerado.v:30:      : This msb expression violates the rule: ((('sd8)*(C))*((((i)*('sd2))+(j))+('sd1)))-('sd1)\n12 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 13.5,
+   "tokens": 757,
+   "tokens_prompt": 2590,
+   "lineas": 56,
+   "objetivo": "media2",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": ":30: error: A reference to a wire or reg (`j') is not allowed in a constant expression.\ngenerado.v:30: error: Part select expressions must be constant.\ngenerado.v:30:      : This msb expression violates the rule: ((('sd8)*(C))*((((i)*('sd2))+(j))+('sd1)))-('sd1)\ngenerado.v:30: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:30: error: A reference to a wire or reg (`j') is not allowed in a constant expression.\ngenerado.v:30: error: Part select expressions must be constant.\ngenerado.v:30:      : This lsb expression violates the rule: (('sd8)*(C))*(((i)*('sd2))+(j))\ngenerado.v:30: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:30: error: A reference to a wire or reg (`j') is not allowed in a constant expression.\ngenerado.v:30: error: Part select expressions must be constant.\ngenerado.v:30:      : This msb expression violates the rule: ((('sd8)*(C))*((((i)*('sd2))+(j))+('sd1)))-('sd1)\ngenerado.v:49: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:49: error: A reference to a wire or reg (`j') is not allowed in a constant expression.\ngenerado.v:49: error: Part select expressions must be constant.\ngenerado.v:49:      : This lsb expression violates the rule: (((('sd8)*(C))*(i))*('sd4))+(('sd32)*(j))\ngenerado.v:49: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:49: error: A reference to a wire or reg (`j') is not allowed in a constant expression.\ngenerado.v:49: error: Part select expressions must be constant.\ngenerado.v:49:      : This msb expression violates the rule: ((((('sd8)*(C))*(i))*('sd4))+(('sd32)*(j)))+('sd7)\ngenerado.v:50: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:50: error: A reference to a wire or reg (`j') is not allowed in a constant expression.\ngenerado.v:50: error: Part select expressions must be constant.\ngenerado.v:50:      : This lsb expression violates the rule: ((((('sd8)*(C))*(i))*('sd4))+(('sd32)*(j)))+('sd16)\ngenerado.v:50: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:50: error: A reference to a wire or reg (`j') is not allowed in a constant expression.\ngenerado.v:50: error: Part select expressions must be constant.\ngenerado.v:50:      : This msb expression violates the rule: ((((('sd8)*(C))*(i))*('sd4))+(('sd32)*(j)))+('sd24)\n24 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 14.9,
+   "tokens": 786,
+   "tokens_prompt": 4283,
+   "lineas": 63,
+   "objetivo": "media2",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "s not allowed in a constant expression.\ngenerado.v:30: error: Part select expressions must be constant.\ngenerado.v:30:      : This lsb expression violates the rule: (('sd8)*(C))*(((i)*('sd2))+(j))\ngenerado.v:30: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:30: error: A reference to a wire or reg (`j') is not allowed in a constant expression.\ngenerado.v:30: error: Part select expressions must be constant.\ngenerado.v:30:      : This msb expression violates the rule: ((('sd8)*(C))*((((i)*('sd2))+(j))+('sd1)))-('sd1)\ngenerado.v:54: error: A reference to a wire or reg (`idx') is not allowed in a constant expression.\ngenerado.v:54: error: Part select expressions must be constant.\ngenerado.v:54:      : This lsb expression violates the rule: idx\ngenerado.v:54: error: A reference to a wire or reg (`idx') is not allowed in a constant expression.\ngenerado.v:54: error: Part select expressions must be constant.\ngenerado.v:54:      : This msb expression violates the rule: (idx)+('sd7)\ngenerado.v:55: error: A reference to a wire or reg (`idx') is not allowed in a constant expression.\ngenerado.v:55: error: Part select expressions must be constant.\ngenerado.v:55:      : This lsb expression violates the rule: (idx)+('sd8)\ngenerado.v:55: error: A reference to a wire or reg (`idx') is not allowed in a constant expression.\ngenerado.v:55: error: Part select expressions must be constant.\ngenerado.v:55:      : This msb expression violates the rule: (idx)+('sd15)\ngenerado.v:56: error: A reference to a wire or reg (`idx') is not allowed in a constant expression.\ngenerado.v:56: error: Part select expressions must be constant.\ngenerado.v:56:      : This lsb expression violates the rule: (idx)+('sd16)\ngenerado.v:56: error: A reference to a wire or reg (`idx') is not allowed in a constant expression.\ngenerado.v:56: error: Part select expressions must be constant.\ngenerado.v:56:      : This msb expression violates the rule: (idx)+('sd23)\ngenerado.v:57: error: A reference to a wire or reg (`idx') is not allowed in a constant expression.\ngenerado.v:57: error: Part select expressions must be constant.\ngenerado.v:57:      : This lsb expression violates the rule: (idx)+('sd24)\ngenerado.v:57: error: A reference to a wire or reg (`idx') is not allowed in a constant expression.\ngenerado.v:57: error: Part select expressions must be constant.\ngenerado.v:57:      : This msb expression violates the rule: (idx)+('sd31)\n28 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

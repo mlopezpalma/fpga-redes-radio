@@ -1,0 +1,44 @@
+nombre: udp_tx
+titulo: Emisor UDP TX sin cambios en RTL
+version: "1.0"
+modelo: modelo.py
+
+nucleo:
+  modulo: udp_tx
+  ficheros: [rtl/udp_tx.v, ../34c-crc/rtl/crc.v]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.ENVIA
+
+parametros:
+  LONGITUD: {valor: 64, descripcion: "Longitud de la trama"}
+  AW: {valor: 6, descripcion: "Ancho del bus de dirección"}
+
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: ENVIA, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: "Empieza una trama"}
+  - nombre: ESTADO
+    acceso: ro
+    puerto: ocupado
+
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+  salida:
+    - nombre: txd
+      datos: txd
+      valido: tx_en
+      credito: 16
+
+conduits:
+  - nombre: envia
+    puerto: ENVIA
+
+prueba:
+  parametros: {LONGITUD: 64, AW: 6}
+  bucle: {tx: txd}

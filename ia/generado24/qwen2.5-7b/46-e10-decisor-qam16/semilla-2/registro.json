@@ -1,0 +1,120 @@
+{
+ "id": "46-e10-decisor-qam16",
+ "capitulo": 46,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 4.9,
+   "tokens": 287,
+   "tokens_prompt": 497,
+   "lineas": 35,
+   "objetivo": "decisor_qam16",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:27: syntax error\ngenerado.v:27: error: Syntax error between internal '}' and closing '}' of repeat concatenation.\ngenerado.v:27: syntax error\ngenerado.v:27: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 4.8,
+   "tokens": 287,
+   "tokens_prompt": 886,
+   "lineas": 35,
+   "objetivo": "decisor_qam16",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:27: syntax error\ngenerado.v:27: error: Syntax error between internal '}' and closing '}' of repeat concatenation.\ngenerado.v:27: syntax error\ngenerado.v:27: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 4.9,
+   "tokens": 290,
+   "tokens_prompt": 1275,
+   "lineas": 35,
+   "objetivo": "decisor_qam16",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_decisor_qam16/icarus": {
+     "pasan": 0,
+     "fallan": 3,
+     "segundos": 0.7
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "d_val"
+    ],
+    "tipo": "latencia",
+    "desfase": -1,
+    "prueba": "test_decisor_qam16"
+   },
+   "errores_sim": "ecisor_qam16.bordes failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_decisor_qam16.py\", line 66, in bordes\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_decisor_qam16.aleatoria (2/3)\nWARNING  cocotb.regression                  test_decisor_qam16.aleatoria failed\n                                                          File \"test_decisor_qam16.py\", line 75, in aleatoria\n                                                            assert np.array_equal(d, ref), f\"{int(np.sum(d != ref))} decisiones distintas del modelo\"\n                                                        AssertionError: 1408 decisiones distintas del modelo\n                                                        assert False\n                                                         +  where False = <function array_equal at 0x7def048f61b0>(array([ 0,  0,  0, ..., 12, 12, 12], shape=(1500,)), array([ 4,  0,  1, ..., 15, 15,  4], shape=(1500,)))\n                                                            16-QAM de extremo a extremo: sin ruido no hay errores; con Eb/N0 = 10 dB, BER cerca de la teoría.\nWARNING  cocotb.regression                  test_decisor_qam16.cadena failed\n                                                          File \"test_decisor_qam16.py\", line 86, in cadena\n                                                        AssertionError: 2824 decisiones distintas del modelo\n                                                         +  where False = <function array_equal at 0x7def048f61b0>(array([ 0,  0, 15, ...,  0, 12, 12], shape=(3006,)), array([ 5, 15,  7, ...,  2,  2,  5], shape=(3006,)))\n                                                        ** test_decisor_qam16.bordes      FAIL          40.00           0.00      57107.61  **\n                                                        ** test_decisor_qam16.aleatoria   FAIL       15040.00           0.12     127273.03  **\n                                                        ** test_decisor_qam16.cadena      FAIL       30100.00           0.21     145313.28  **\n                                                        **************************************************************************************",
+   "segundos_banco": 1.1,
+   "tipo_fallo": "latencia",
+   "segundos_juez": 1.1
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 6.5,
+   "tokens": 360,
+   "tokens_prompt": 2190,
+   "lineas": 35,
+   "objetivo": "decisor_qam16",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_decisor_qam16/icarus": {
+     "pasan": 0,
+     "fallan": 3,
+     "segundos": 0.6
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "d_val"
+    ],
+    "tipo": "latencia",
+    "desfase": -1,
+    "prueba": "test_decisor_qam16"
+   },
+   "errores_sim": "ecisor_qam16.bordes failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_decisor_qam16.py\", line 66, in bordes\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_decisor_qam16.aleatoria (2/3)\nWARNING  cocotb.regression                  test_decisor_qam16.aleatoria failed\n                                                          File \"test_decisor_qam16.py\", line 75, in aleatoria\n                                                            assert np.array_equal(d, ref), f\"{int(np.sum(d != ref))} decisiones distintas del modelo\"\n                                                        AssertionError: 1408 decisiones distintas del modelo\n                                                        assert False\n                                                         +  where False = <function array_equal at 0x795620688ab0>(array([ 0,  0,  0, ..., 12, 12, 12], shape=(1500,)), array([ 4,  0,  1, ..., 15, 15,  4], shape=(1500,)))\n                                                            16-QAM de extremo a extremo: sin ruido no hay errores; con Eb/N0 = 10 dB, BER cerca de la teoría.\nWARNING  cocotb.regression                  test_decisor_qam16.cadena failed\n                                                          File \"test_decisor_qam16.py\", line 86, in cadena\n                                                        AssertionError: 2824 decisiones distintas del modelo\n                                                         +  where False = <function array_equal at 0x795620688ab0>(array([ 0,  0, 15, ...,  0, 12, 12], shape=(3006,)), array([ 5, 15,  7, ...,  2,  2,  5], shape=(3006,)))\n                                                        ** test_decisor_qam16.bordes      FAIL          40.00           0.00      59047.30  **\n                                                        ** test_decisor_qam16.aleatoria   FAIL       15040.00           0.11     135820.42  **\n                                                        ** test_decisor_qam16.cadena      FAIL       30100.00           0.21     144412.75  **\n                                                        **************************************************************************************",
+   "segundos_banco": 1.0,
+   "tipo_fallo": "latencia",
+   "segundos_juez": 1.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

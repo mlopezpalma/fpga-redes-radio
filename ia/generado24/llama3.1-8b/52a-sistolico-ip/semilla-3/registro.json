@@ -1,0 +1,79 @@
+{
+ "id": "52a-sistolico-ip",
+ "capitulo": 52,
+ "tipo": "ip",
+ "juez": "ip-yaml",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "yaml",
+ "adjuntos": [
+  "herramientas/ip.py (cabecera: el formato de ip.yaml)",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 12.3,
+   "tokens": 532,
+   "tokens_prompt": 4352,
+   "espera_cerrojo": 0.0,
+   "lineas": 54,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "52a-sistolico: ERROR yosys no lee el núcleo: ERROR: File `systolic_ts.v' not found or is a directory",
+   "segundos_juez": 0.3
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 10.2,
+   "tokens": 532,
+   "tokens_prompt": 4957,
+   "espera_cerrojo": 0.0,
+   "lineas": 54,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "52a-sistolico: ERROR yosys no lee el núcleo: ERROR: File `systolic_ts.v' not found or is a directory",
+   "segundos_juez": 0.3
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 18.9,
+   "tokens": 979,
+   "tokens_prompt": 5562,
+   "espera_cerrojo": 0.0,
+   "lineas": 54,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "52a-sistolico: ERROR yosys no lee el núcleo: ERROR: File `systolic_ts.v' not found or is a directory",
+   "segundos_juez": 0.3
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 19.1,
+   "tokens": 968,
+   "tokens_prompt": 6614,
+   "espera_cerrojo": 0.0,
+   "lineas": 94,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml ilegible",
+   "errores": "  File \"scanner.py\", line 291, in stale_possible_simple_keys\n    raise ScannerError(\"while scanning a simple key\", key.mark,\nyaml.scanner.ScannerError: while scanning a simple key\n  in \"<unicode string>\", line 55, column 1:\n    module systolic_ts(\n    ^\ncould not find expected ':'\n  in \"<unicode string>\", line 63, column 1:\n    );\n    ^",
+   "segundos_juez": 0.1
+  }
+ ],
+ "fin": true
+}

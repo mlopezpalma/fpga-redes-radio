@@ -1,0 +1,132 @@
+{
+ "id": "07-e8-suma-recursiva",
+ "capitulo": 7,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_suma_recursiva.py",
+  "tb/test_n5.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 7.2,
+   "tokens": 354,
+   "tokens_prompt": 1633,
+   "lineas": 33,
+   "objetivo": "suma_recursiva",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.sv:27: error: sal_val is not a valid l-value in suma_recursiva.\ngenerado.sv:10:      : sal_val is declared here as wire.\nElaboration failed\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 6.2,
+   "tokens": 336,
+   "tokens_prompt": 2077,
+   "lineas": 31,
+   "objetivo": "suma_recursiva",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_suma_recursiva/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.4
+    },
+    "test_n5/icarus": {
+     "pasan": 0,
+     "fallan": 3,
+     "segundos": 0.4
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 2,
+    "senales": [
+     "sal_val"
+    ],
+    "tipo": "latencia",
+    "desfase": 1,
+    "prueba": "test_suma_recursiva"
+   },
+   "errores_sim": " 12288), (6, 14336), ...])\nWARNING  cocotb.regression                  test_suma_recursiva.aleatoria failed\n                                                          File \"test_suma_recursiva.py\", line 87, in aleatoria\n                                                        AssertionError: 3002 salidas, el modelo da 2122\n                                                        assert 3002 == 2122\n                                                         +  where 3002 = len([(1, 5216), (2, 8035), (3, 10303), (4, 10303), (5, 11552), (6, 15316), ...])\nWARNING  cocotb.regression                  test_suma_recursiva.arranque failed\n                                                          File \"test_suma_recursiva.py\", line 96, in arranque\n                                                        AssertionError: 16 salidas, el modelo da 14\n                                                        assert 16 == 14\n                                                         +  where 16 = len([(2, 50), (3, 50), (4, 50), (5, 60), (6, 70), (7, 80), ...])\n                                                        ** test_suma_recursiva.escalon     FAIL         241.00           0.00     116682.50  **\n                                                        ** test_suma_recursiva.extremos    FAIL         371.00           0.00     149538.28  **\n                                                        ** test_suma_recursiva.aleatoria   FAIL       30051.00           0.19     154482.91  **\n                                                        ** test_suma_recursiva.arranque    FAIL         201.00           0.00     102147.28  **\n                                                        ***************************************************************************************\n                                                         +  where 3002 = len([(1, 1399), (2, 2103), (3, 2702), (4, 2702), (5, 3047), (6, 4051), ...])\n                                                         +  where 22 = len([(1, 1024), (2, 1536), (3, 2048), (4, 2560), (5, 3072), (6, 3584), ...])\n                                                        ** test_suma_recursiva.aleatoria   FAIL       30041.00           0.20     151646.95  **\n                                                        ** test_suma_recursiva.escalon     FAIL         251.00           0.00     142298.56  **\n                                                        ** test_suma_recursiva.extremos    FAIL         251.00           0.00     140739.01  **",
+   "segundos_banco": 1.1,
+   "tipo_fallo": "latencia",
+   "segundos_juez": 1.1
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 6.2,
+   "tokens": 318,
+   "tokens_prompt": 3022,
+   "lineas": 31,
+   "objetivo": "suma_recursiva",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.sv:23: syntax error\ngenerado.sv:23: error: Syntax error between internal '}' and closing '}' of repeat concatenation.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 5.7,
+   "tokens": 299,
+   "tokens_prompt": 3420,
+   "lineas": 31,
+   "objetivo": "suma_recursiva",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_suma_recursiva/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.4
+    },
+    "test_n5/icarus": {
+     "pasan": 0,
+     "fallan": 3,
+     "segundos": 0.4
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 2,
+    "senales": [
+     "sal_val"
+    ],
+    "tipo": "latencia",
+    "desfase": 1,
+    "prueba": "test_suma_recursiva"
+   },
+   "errores_sim": "                                     File \"test_suma_recursiva.py\", line 87, in aleatoria\n                                                        AssertionError: 3002 salidas, el modelo da 2122\n                                                        assert 3002 == 2122\n                                                         +  where 3002 = len([(1, -2773), (2, -5216), (3, -7780), (4, -7780), (5, -10048), (6, -11297), ...])\nWARNING  cocotb.regression                  test_suma_recursiva.arranque failed\n                                                          File \"test_suma_recursiva.py\", line 96, in arranque\n                                                            assert malas == 0, f\"{malas} sumas distintas del modelo\"\n                                                        AssertionError: 14 sumas distintas del modelo\n                                                        assert 14 == 0\nINFO     cocotb.regression                  ***************************************************************************************\n                                                        ** test_suma_recursiva.escalon     FAIL         241.00           0.00     120222.17  **\n                                                        ** test_suma_recursiva.extremos    FAIL         371.00           0.00     153910.49  **\n                                                        ** test_suma_recursiva.aleatoria   FAIL       30051.00           0.19     158365.36  **\n                                                        ** test_suma_recursiva.arranque    FAIL         201.00           0.00     104098.37  **\n                                                        ***************************************************************************************\n                                                         +  where 3002 = len([(1, -789), (2, -1399), (3, -2072), (4, -2072), (5, -2671), (6, -3047), ...])\n                                                         +  where 21 = len([(2, -1024), (3, -1536), (4, -2048), (5, -2560), (6, -3072), (7, -3584), ...])\n                                                        ** test_suma_recursiva.aleatoria   FAIL       30041.00           0.19     155027.14  **\n                                                        ** test_suma_recursiva.escalon     FAIL         251.00           0.00     152969.22  **\n                                                        ** test_suma_recursiva.extremos    FAIL         251.00           0.00     143867.08  **",
+   "segundos_banco": 1.1,
+   "tipo_fallo": "latencia",
+   "segundos_juez": 1.1
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

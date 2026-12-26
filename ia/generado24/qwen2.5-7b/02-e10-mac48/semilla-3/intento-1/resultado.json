@@ -1,0 +1,33 @@
+{
+ "intento": 1,
+ "segundos_generacion": 5.6,
+ "tokens": 260,
+ "tokens_prompt": 2096,
+ "lineas": 34,
+ "objetivo": "mac",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_mac/icarus": {
+   "pasan": 0,
+   "fallan": 6,
+   "segundos": 2.0
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 3,
+  "senales": [
+   "acc",
+   "val"
+  ],
+  "tipo": "reset",
+  "prueba": "test_mac"
+ },
+ "errores_sim": "tos del modelo\n                                                        assert 8192 == 0\nINFO     cocotb.regression                  running test_mac.aleatoria (4/6)\nWARNING  cocotb.regression                  test_mac.aleatoria failed\n                                                          File \"test_mac.py\", line 91, in aleatoria\n                                                        AssertionError: 4996 ciclos distintos del modelo\n                                                        assert 4996 == 0\nINFO     cocotb.regression                  running test_mac.reset_en_marcha (5/6)\nWARNING  cocotb.regression                  test_mac.reset_en_marcha failed\n                                                          File \"test_mac.py\", line 99, in reset_en_marcha\n                                                        AssertionError: 50 ciclos distintos del modelo\n                                                        assert 50 == 0\nINFO     cocotb.regression                  running test_mac.arranque (6/6)\nWARNING  cocotb.regression                  test_mac.arranque failed\n                                                          File \"test_mac.py\", line 113, in arranque\n                                                        AssertionError: 9 ciclos distintos del modelo\n                                                        assert 9 == 0\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_mac.producto_escalar      FAIL          50.00           0.00      63612.99  **\n                                                        ** test_mac.extremos              FAIL       81971.00           0.68     121082.55  **\n                                                        ** test_mac.desborda              FAIL       81981.00           0.68     121303.42  **\n                                                        ** test_mac.aleatoria             FAIL       50061.00           0.43     116560.48  **\n                                                        ** test_mac.reset_en_marcha       FAIL         561.00           0.01     105647.13  **\n                                                        ** test_mac.arranque              FAIL         151.00           0.00      84578.20  **\n                                                        **************************************************************************************",
+ "segundos_banco": 2.5,
+ "tipo_fallo": "reset"
+}

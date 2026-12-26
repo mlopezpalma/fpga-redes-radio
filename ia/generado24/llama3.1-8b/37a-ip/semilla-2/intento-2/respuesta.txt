@@ -1,0 +1,87 @@
+```yaml
+nombre: secded
+titulo: Código de Hamming extendido SECDED (bit a bit igual que rtl/)
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: 37a-hamming
+  ficheros: [hdl/37a-hamming/37a_hamming.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.IRQ_EN
+parametros:
+  K: {valor: 64, descripcion: bits de dato}
+  R: {valor: 7, expone: true}
+  N: {valor: 72, expresion: "K + R + 1"}
+registros:
+  - nombre: CTRL
+    desp: 0x00
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en}
+      - {nombre: IRQ_EN, bits: "1", acceso: w1c, reset: 0, puerto: irq_en}
+      - {nombre: SIMPLE, bits: "2", acceso: w1c, reset: 0, puerto: simple}
+      - {nombre: DOBLE, bits: "3", acceso: w1c, reset: 0, puerto: doble}
+      - {nombre: SINDROME, bits: "6", acceso: ro, puerto: sindrome}
+      - {nombre: ESTADO, bits: "7", acceso: rw, reset: 0, puerto: estado}
+      - {nombre: FIN, bits: "8", acceso: w1c, reset: 0, puerto: fin}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: }
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: cod_val, puerto: cod_val, descripcion: , reposo: 0}
+  - {nombre: dato, puerto: dato, descripcion: }
+  - {nombre: pal, puerto: pal, descripcion: , reposo: 0}
+  - {nombre: dec_val, puerto: dec_val, descripcion: , reposo: 0}
+  - {nombre: recibida, puerto: recibida, descripcion: }
+  - {nombre: corregido, puerto: corregido, descripcion: }
+flujos:
+  entrada:
+    - nombre: cod
+      datos: dato
+      valido: x_val
+      listo: "~llena"
+      ultimo: "@cada 2"
+      signo: true
+      relacion: "1:1"
+      credito: 1
+  salida:
+    - nombre: pal
+      datos: pal
+      valido: y_val
+      listo: ""
+      pide: lee
+      latencia: 2
+      fifo: 16
+      credito: 1
+    - nombre: dec
+      datos: corregido
+      valido: y_val
+      listo: ""
+      pide: lee
+      latencia: 2
+      fifo: 16
+      credito: 1
+prueba:
+  parametros: {F_CLK: 100000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: sin errores
+      programa: {CTRL.EN: 1, CTRL.IRQ_EN: 0}
+      entradas: {cod: "[0]*64"}
+      salidas: {pal: "modelo.codifica(x)"}
+    - nombre: un error en cada posición
+      programa: {CTRL.EN: 1, CTRL.IRQ_EN: 0}
+      entradas: {cod: "[32767] + [0]*45"}
+      salidas: {pal: "modelo.codifica(x)"}
+    - nombre: 600 palabras con 0 a 3 errores
+      programa: {CTRL.EN: 1, CTRL.IRQ_EN: 0}
+      entradas: {cod: "[32767] + [0]*45", txd: "[32767] + [0]*560"}
+      salidas: {pal: "modelo.codifica(x)"}
+  interrupcion:
+    - nombre: irq
+      provoca: {CTRL.EN: 1, CTRL.IRQ_EN: 0, recibida: "[90]"}
+      ciclos: 300
+      para: {CTRL.EN: 0}
+```

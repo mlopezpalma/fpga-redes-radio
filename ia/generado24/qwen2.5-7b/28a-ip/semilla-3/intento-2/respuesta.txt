@@ -1,0 +1,59 @@
+```yaml
+nombre: fft
+titulo: FFT radix-2 SDF de N = 256 puntos, W = 16, ESCALA = −1, INVERSA = 0
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: fft_sdf
+  ficheros: [rtl/fft_sdf.v]
+  datos: []
+  reloj: clk
+  reset: rst
+parametros:
+  N: {valor: 256, descripcion: puntos}
+  W: {valor: 16, descripcion: bits con signo}
+  ESCALA: {valor: -1, const: true}
+  INVERSA: {valor: 0, const: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el cauce}
+      - {nombre: INVERSA, bits: "16", acceso: ro, puerto: inversa, descripcion: modo inverso}
+flujos:
+  entrada:
+    - nombre: x
+      datos: tdata[31:0]
+      valido: tvalid
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: y
+      datos: [tdata[7:0], tdata[15:8]]
+      valido: tvalid
+      listo: tready
+      pide: lee
+      latencia: "2N + 3·log2 N + 1"
+      fifo: 64
+      credito: x_val
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.EN}
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: salidas de control, reposo: 0}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.fft(x)[1]"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+relojes:
+  - {nombre: wclk, puerto: wclk, reset: wrst, mhz: 150}
+nucleo.reloj: null
+flujos.salida[].relacion: "16:1"
+```

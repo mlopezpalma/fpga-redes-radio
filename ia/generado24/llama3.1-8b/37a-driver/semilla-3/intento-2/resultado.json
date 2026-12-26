@@ -1,0 +1,14 @@
+{
+ "intento": 2,
+ "segundos_generacion": 10.0,
+ "tokens": 528,
+ "tokens_prompt": 2282,
+ "espera_cerrojo": 0.0,
+ "lineas": 42,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": "undeclared (first use in this function); did you mean ‘SECDED_CTRL_IRQ_EN_POS’?\n    9 |     SECDED_REG(base, SECDED_CTRL_OFS) |= SECDED_PON(SECDED_CTRL_IRQ_EN_POS, 1);\n      |                                                     ^~~~~~~~~~~~~~~~~~~~~~\nsecded.h:39:45: note: in definition of macro ‘SECDED_PON’\n   39 | #define SECDED_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                             ^\nsecded_irq.c:9:53: note: each undeclared identifier is reported only once for each function it appears in\n    9 |     SECDED_REG(base, SECDED_CTRL_OFS) |= SECDED_PON(SECDED_CTRL_IRQ_EN_POS, 1);\n      |                                                     ^~~~~~~~~~~~~~~~~~~~~~\nsecded.h:39:45: note: in definition of macro ‘SECDED_PON’\n   39 | #define SECDED_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                             ^\nsecded_irq.c:9:53: error: ‘SECDED_CTRL_IRQ_EN_POS_MSK’ undeclared (first use in this function); did you mean ‘SECDED_CTRL_IRQ_EN_POS’?\n    9 |     SECDED_REG(base, SECDED_CTRL_OFS) |= SECDED_PON(SECDED_CTRL_IRQ_EN_POS, 1);\n      |                                                     ^~~~~~~~~~~~~~~~~~~~~~\nsecded.h:39:56: note: in definition of macro ‘SECDED_PON’\n   39 | #define SECDED_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                        ^\nsecded_irq.c: In function ‘secded_atiende’:\nsecded_irq.c:16:41: error: initialization of ‘volatile uint32_t *’ {aka ‘volatile unsigned int *’} from incompatible pointer type ‘volatile uint32_t **’ {aka ‘volatile unsigned int **’} [-Werror=incompatible-pointer-types]\n   16 |     volatile uint32_t *secded_simples = &secded_simples;\n      |                                         ^\nsecded_irq.c:17:40: error: initialization of ‘volatile uint32_t *’ {aka ‘volatile unsigned int *’} from incompatible pointer type ‘volatile uint32_t **’ {aka ‘volatile unsigned int **’} [-Werror=incompatible-pointer-types]\n   17 |     volatile uint32_t *secded_dobles = &secded_dobles;\n      |                                        ^\nsecded_irq.c:18:43: error: initialization of ‘volatile uint32_t *’ {aka ‘volatile unsigned int *’} from incompatible pointer type ‘volatile uint32_t **’ {aka ‘volatile unsigned int **’} [-Werror=incompatible-pointer-types]\n   18 |     volatile uint32_t *secded_desbordes = &secded_desbordes;\n      |                                           ^\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

@@ -1,0 +1,118 @@
+{
+ "id": "54-e10-burbujas",
+ "capitulo": 54,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 12.2,
+   "tokens": 691,
+   "tokens_prompt": 534,
+   "lineas": 38,
+   "objetivo": "motor_burbujas",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:22: error: can not select part of scalar: escrituras\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 8.1,
+   "tokens": 458,
+   "tokens_prompt": 1297,
+   "lineas": 38,
+   "objetivo": "motor_burbujas",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_burbujas/icarus": {
+     "pasan": 0,
+     "fallan": 1,
+     "segundos": 0.4
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_burbujas.burbujas failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_burbujas.py\", line 17, in burbujas\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: motor_burbujas contains no child object named cfg_we\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_burbujas.burbujas         FAIL           0.00           0.03          0.00  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.7,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.7
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 8.0,
+   "tokens": 441,
+   "tokens_prompt": 1927,
+   "lineas": 38,
+   "objetivo": "motor_burbujas",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_burbujas/icarus": {
+     "pasan": 0,
+     "fallan": 1,
+     "segundos": 0.4
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_burbujas.burbujas failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_burbujas.py\", line 17, in burbujas\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: motor_burbujas contains no child object named cfg_we\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_burbujas.burbujas         FAIL           0.00           0.03          0.00  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.7,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.7
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 8.2,
+   "tokens": 448,
+   "tokens_prompt": 2540,
+   "lineas": 38,
+   "objetivo": "motor_burbujas",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_burbujas/icarus": {
+     "pasan": 0,
+     "fallan": 1,
+     "segundos": 0.4
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_burbujas.burbujas failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_burbujas.py\", line 17, in burbujas\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: motor_burbujas contains no child object named cfg_we\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_burbujas.burbujas         FAIL           0.00           0.03          0.00  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.7,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.7
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

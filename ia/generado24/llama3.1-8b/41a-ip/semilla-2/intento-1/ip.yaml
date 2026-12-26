@@ -1,0 +1,58 @@
+nombre: estereo_sad
+titulo: Estereograma por SAD 3x3
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: estereo_sad
+  ficheros: [hdl/41a-estereo-sad/rtl/estereo_sad.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  ANCHO: {valor: 160, descripcion: ancho de la imagen}
+  BPP: {valor: 8, descripcion: bits por píxel}
+  D: {valor: 16, descripcion: desplazamiento máximo}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita/deshabilita el núcleo}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: conteo de ciclos con val_e = 1}
+flujos:
+  entrada:
+    - nombre: x
+      datos: [izq_e, der_e]
+      valido: val_e
+      listo: "~llena"
+      ultimo: sof_e
+      signo: true
+  salida:
+    - nombre: y
+      datos: [disp_s, sad_s]
+      valido: val_s
+      listo: dentro_s
+      pide: lee
+      latencia: 10
+      fifo: 32
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: izq_e, puerto: izq_e, descripcion: píxel izquierdo de la imagen; reposo: 0}
+  - {nombre: der_e, puerto: der_e, descripcion: píxel derecho de la imagen; reposo: 0}
+  - {nombre: sof_e, puerto: sof_e, descripcion: fin de línea (sof); reposo: 0}
+prueba:
+  parametros: {F_CLK: 20000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: "modelo.estereo(x)"
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}

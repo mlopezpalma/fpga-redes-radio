@@ -1,0 +1,78 @@
+nombre: motor-red-densa-programable
+titulo: Motor de red densa programable
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: motor_red_densa_programable_ts
+  ficheros: [rtl/motor_red_densa_programable_ts.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  P: {valor: 8, descripcion: neuronas por palabra}
+  LP: {valor: 3, descripcion: pasadas de la memoria externa}
+  WA: {valor: 32, descripcion: anchos de los acumuladores y sesgos}
+  AA: {valor: 8, descripcion: bits de dirección para las activaciones}
+  AB: {valor: 6, descripcion: bits de dirección para los sesgos}
+  AD: {valor: 3, descripcion: bits de dirección para los descriptores}
+  AF: {valor: 6, descripcion: bits de dirección para la memoria externa}
+  T: {valor: 16, descripcion: ráfagas de hasta T palabras}
+  AM: {valor: 20, descripcion: anchos de la memoria externa}
+  NZ: {valor: 16, descripcion: logits como máximo}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el motor}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: conteo de palabras procesadas}
+flujos:
+  entrada:
+    - nombre: x
+      datos: ent_dato
+      valido: ent_val
+      listo: "~llena"
+      ultimo: tlast
+      usuario: tuser
+      signo: true
+  salida:
+    - nombre: y
+      datos: val_sal, clase, punt
+      valido: ~llena
+      listo: ""
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: motor_o, puerto: motor_o, descripcion: salida del motor, reposo: 1}
+prueba:
+  parametros: {}
+  bucle: {}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: "modelo.red(x)"
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+relojes:
+  - {nombre: wclk, puerto: wclk, reset: wrst, mhz: 150}
+nucleo.reloj: null
+flujos.salida[].relacion: "16:1"
+flujos.salida[].ultimo: "@cada 4"
+nativo: {bus: avalon, prefijo: avs_, latencia_lectura: 1, error: false, fuera_lee_cero: true}
+compuesta:
+  celdas: []
+  conexiones: []
+hls:
+  fuentes: [hls/motor.cpp]
+  incluye: [hls/motor.h]
+  funcion: motor
+  argumentos:
+    - {nombre: x, tipo: "hls::stream<dato_t> &", interfaz: axis, sentido: entrada, signo: true}

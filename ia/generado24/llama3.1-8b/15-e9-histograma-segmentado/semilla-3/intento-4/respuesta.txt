@@ -1,0 +1,71 @@
+El problema se debe a que los parámetros `B` y `W` no están siendo utilizados correctamente en la definición del módulo.
+
+Aquí te dejo el código corregido:
+
+```verilog
+module histograma(
+  input clk,
+  input rst,
+  input val,
+  input [9:0] dato, // B = 10
+  input lee,
+  input [9:0] dir, // B = 10
+  output reg [17:0] cuenta, // W = 18
+  output reg val_cuenta,
+  output reg listo
+);
+
+  // Registros para anticipar lecturas y escrituras
+  reg [9:0] ptr;
+  reg borrando, lee_ant, dir_ant;
+  reg [17:0] cuenta_ant;
+
+  // Registro de memoria (BRAM)
+  reg [32767:0] mem[1023:0];
+
+  initial begin
+    ptr = 0;
+    borrando = 0;
+    listo = 0;
+  end
+
+  always @(posedge clk) begin
+    if (rst == 1) begin
+      ptr <= 0;
+      borrando <= 0;
+      lee_ant <= 0;
+      dir_ant <= 0;
+      cuenta_ant <= 0;
+      listo <= 0;
+    end else begin
+      // Borrar casillas tras rst
+      if (borrando == 1) begin
+        mem[ptr] <= 0;
+        ptr <= (ptr + 1) % (1024);
+        if (ptr == 1023)
+          borrando <= 0;
+      end
+
+      // Anticipar lecturas y escrituras
+      if (val == 1 && lee_ant == 0) begin
+        val_cuenta <= 0;
+        cuenta <= cuenta_ant + 1;
+        mem[dato] <= cuenta;
+      end else if (lee == 1 && borrando == 0) begin
+        listo <= 1;
+        val_cuenta <= 1;
+        cuenta <= cuenta_ant;
+      end
+
+      // Actualizar antiguos valores de lectura y escritura
+      lee_ant <= lee;
+      dir_ant <= dir;
+    end
+  end
+
+  assign cuenta = (ptr == dato) ? mem[dato] : cuenta_ant;
+
+endmodule
+```
+
+En este código, los parámetros `B` y `W` se han reemplazado por valores constantes. El registro de memoria (`mem`) tiene una dimensión de `1024:0`, lo que permite acceder a las casillas de la memoria con índices de 0 a 1023. La cuenta (`cuenta`) es un registro de `18` bits, lo que permite almacenar los valores de conteo para cada casilla.

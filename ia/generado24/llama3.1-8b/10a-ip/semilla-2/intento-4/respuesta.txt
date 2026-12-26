@@ -1,0 +1,57 @@
+El problema es que el parámetro `N` se define como una constante en el archivo Verilog, pero no se pasa como un parámetro al módulo `ordenacion`. Para solucionar este problema, podemos eliminar la definición de `N` en el archivo Verilog y pasarla como un parámetro al módulo `ordenacion`.
+
+Aquí está el archivo `ip.yaml` actualizado:
+```yaml
+nombre: ordenacion
+titulo: Ordenación por ciclo de 8 números de 8 bits sin signo
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: ordenacion
+  ficheros: [rtl/ordenacion.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  N:     {valor: 8, descripcion: números a ordenar}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: ciclo actual}
+flujos:
+  entrada:
+    - nombre: x
+      datos: ent[63:56]
+      valido: ent_val
+      listo: "~llena"
+      ultimo: ""
+      signo: false
+  salida:
+    - nombre: y
+      datos: sal[63:56]
+      valido: sal_val
+      listo: ""
+      pide: lee
+      latencia: 6
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: ent_o, puerto: ent_o, descripcion: ..., reposo: "0"}
+prueba:
+  parametros: {F_CLK: 20000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*7"}
+      salidas: {y: "modelo.ordena(x)"}
+compuesta: {}
+hls: {}
+```

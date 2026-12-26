@@ -1,0 +1,77 @@
+```yaml
+nombre: divisor_avalon
+titulo: Divisor de 32 bits Avalon-MM
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: divisor_avalon #(W=32)
+  ficheros: [rtl/divisor_avalon.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  W: {valor: 32, descripcion: anchos de puertos}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita}
+      - {nombre: IRQ_EN, bits: "1", acceso: w1c, reset: 0, puerto: en, descripcion: interrupción}
+  - nombre: CUENTA
+    acceso: ro
+    puerto: cuenta
+    descripcion: contador de ciclos
+  - nombre: DIVIDENDO
+    acceso: rw
+    puerto: dividendo
+    descripcion: dividendo
+  - nombre: DIVISOR
+    acceso: rw
+    puerto: divisor
+    descripcion: divisor
+  - nombre: COCIENTE
+    acceso: ro
+    puerto: cociente
+    descripcion: cociente
+  - nombre: RESTO
+    acceso: ro
+    puerto: resto
+    descripcion: resto
+flujos:
+  entrada:
+    - nombre: x
+      datos: dividendo
+      valido: ~llena
+      listo: "~llena"
+      ultimo: "@cada 1"
+      signo: true
+  salida:
+    - nombre: y
+      datos: cociente
+      valido: y_val
+      listo: "~llena"
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}
+prueba:
+  parametros: {}
+  bucle: {}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "1000"}
+      salidas: {y: "modelo.divide(x, y)"}
+nativo:
+  bus: avalon
+  prefijo: avs_
+  latencia_lectura: 1
+  error: false
+  fuera_lee_cero: true
+```

@@ -1,0 +1,39 @@
+{
+ "intento": 4,
+ "segundos_generacion": 16.6,
+ "tokens": 864,
+ "tokens_prompt": 4692,
+ "lineas": 91,
+ "objetivo": "axi_lite_ciclos",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_ciclos/icarus": {
+   "pasan": 0,
+   "fallan": 2,
+   "segundos": 0.2
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 0,
+  "senales": [
+   "s_axi_arready",
+   "s_axi_awready",
+   "s_axi_bresp",
+   "s_axi_bvalid",
+   "s_axi_rdata",
+   "s_axi_rresp",
+   "s_axi_rvalid",
+   "s_axi_wready"
+  ],
+  "tipo": "reset",
+  "prueba": "test_ciclos"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_ciclos.diferencias failed\n                                                        Traceback (most recent call last):\n                                                          File \"maestro.py\", line 39, in _envia\n                                                            raise ValueError(\n                                                        ValueError: 28 is not convertible to Logic\nINFO     cocotb.regression                  running test_ciclos.resto_igual (2/2)\nWARNING  cocotb.regression                  test_ciclos.resto_igual failed\n                                                          File \"test_ciclos.py\", line 63, in resto_igual\n                                                            raise ValueError(f\"Cannot convert {self!r} to int\")\n                                                        ValueError: Cannot convert Logic('Z') to int\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_ciclos.diferencias        FAIL          30.00           0.00      46655.21  **\n                                                        ** test_ciclos.resto_igual        FAIL          40.00           0.00     120463.80  **\n                                                        **************************************************************************************",
+ "segundos_banco": 0.6,
+ "tipo_fallo": "reset"
+}

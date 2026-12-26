@@ -1,0 +1,82 @@
+{
+ "id": "52-e10-ocupacion",
+ "capitulo": 52,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 24.3,
+   "tokens": 1358,
+   "tokens_prompt": 895,
+   "lineas": 116,
+   "objetivo": "sistolico_ocup",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:104: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:111: warning: Static variable initialization requires explicit lifetime in this context.\ngenerado.v:116: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 22.5,
+   "tokens": 1243,
+   "tokens_prompt": 2348,
+   "lineas": 125,
+   "objetivo": "sistolico_ocup",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:72: error: A reference to a wire or reg (`ent_pri') is not allowed in a constant expression.\ngenerado.v:72: error: Part select expressions must be constant.\ngenerado.v:72:      : This msb expression violates the rule: ((ent_pri)*(W))+((W)-('sd1))\ngenerado.v:73: error: A reference to a wire or reg (`ent_pri') is not allowed in a constant expression.\ngenerado.v:73: error: Part select expressions must be constant.\ngenerado.v:73:      : This lsb expression violates the rule: (ent_pri)*(W)\ngenerado.v:73: error: A reference to a wire or reg (`ent_pri') is not allowed in a constant expression.\ngenerado.v:73: error: Part select expressions must be constant.\ngenerado.v:73:      : This msb expression violates the rule: ((ent_pri)*(W))+((W)-('sd1))\ngenerado.v:74: error: A reference to a wire or reg (`ent_pri') is not allowed in a constant expression.\ngenerado.v:74: error: Part select expressions must be constant.\ngenerado.v:74:      : This lsb expression violates the rule: (ent_pri)*(W)\ngenerado.v:74: error: A reference to a wire or reg (`ent_pri') is not allowed in a constant expression.\ngenerado.v:74: error: Part select expressions must be constant.\ngenerado.v:74:      : This msb expression violates the rule: ((ent_pri)*(W))+((W)-('sd1))\ngenerado.v:75: error: A reference to a wire or reg (`ent_pri') is not allowed in a constant expression.\ngenerado.v:75: error: Part select expressions must be constant.\ngenerado.v:75:      : This lsb expression violates the rule: (ent_pri)*(W)\ngenerado.v:75: error: A reference to a wire or reg (`ent_pri') is not allowed in a constant expression.\ngenerado.v:75: error: Part select expressions must be constant.\ngenerado.v:75:      : This msb expression violates the rule: ((ent_pri)*(W))+((W)-('sd1))\ngenerado.v:79: error: total is not a valid l-value in sistolico_ocup.$ivl_for_loop5.$ivl_for_loop6.\ngenerado.v:36:      : total is declared here as wire.\ngenerado.v:93: error: utiles is not a valid l-value in sistolico_ocup.$ivl_for_loop7.$ivl_for_loop8.\ngenerado.v:37:      : utiles is declared here as wire.\ngenerado.v:101: error: total is not a valid l-value in sistolico_ocup.\ngenerado.v:36:      : total is declared here as wire.\ngenerado.v:109: error: c[((((i)*(N))+(j))*(ACC))+((ACC)-('sd1)):(((i)*(N))+(j))*(ACC)] is not a valid l-value in sistolico_ocup.$ivl_for_loop9.$ivl_for_loop10.\ngenerado.v:35:      : c[((((i)*(N))+(j))*(ACC))+((ACC)-('sd1)):(((i)*(N))+(j))*(ACC)] is declared here as wire.\n56 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 21.8,
+   "tokens": 1063,
+   "tokens_prompt": 5653,
+   "lineas": 103,
+   "objetivo": "sistolico_ocup",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:95: error: 'R' has already been declared in this scope.\ngenerado.v:21:      : It was declared here as a variable.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 20.2,
+   "tokens": 1013,
+   "tokens_prompt": 6797,
+   "lineas": 100,
+   "objetivo": "sistolico_ocup",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:1: error: Port c[(((N)*(N))*(ACC))-('sd1):'sd0] (9) of module sistolico_ocup is not declared within module.\ngenerado.v:2: error: no wire/reg c[(((N)*(N))*(ACC))-('sd1):'sd0] in module sistolico_ocup.\ngenerado.v:3: error: the number of indices (1) is greater than the number of dimensions (0).\ngenerado.v:3: assert: elab_net.cc:205: failed assertion rc\n",
+   "segundos_banco": 1.1,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 1.1
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

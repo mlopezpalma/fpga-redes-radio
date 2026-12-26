@@ -1,0 +1,56 @@
+```yaml
+nombre: mlp_hls4ml
+titulo: Red de 64-16-10 con pesos de hls4ml
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: mlp_ts
+  ficheros: [rtl/hls/mul.v, rtl/hls/mlp_hls4ml.v]
+  datos: [rom0.hex, rom1.hex]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  BZ: {valor: 21}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: ...}
+      - {nombre: IRQ_EN, bits: "1", acceso: w1c, puerto: irq_en, descripcion: ...}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: ...}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      ultimo: ...
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: ...
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.red(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

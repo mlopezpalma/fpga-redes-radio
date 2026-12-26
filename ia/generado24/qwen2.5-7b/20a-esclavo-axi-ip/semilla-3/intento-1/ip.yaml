@@ -1,0 +1,26 @@
+nombre: 20a-esclavo-axi
+titulo: Esclavo AXI4 completo
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: axi_mem
+  ficheros: [rtl/axi_mem.v]
+parametros:
+  DW: {valor: 32, descripcion: Ancho de datos}
+  AW: {valor: 10, descripcion: Ancho de la dirección}
+  IDW: {valor: 4, descripcion: Ancho del identificador}
+  PAL: {valor: 256, descripcion: Tamaño del mapa de memoria}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita el acceso a la memoria}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.EN}
+nativo: {bus: axi4, prefijo: "", latencia_lectura: 1, error: false, fuera_lee_cero: true}

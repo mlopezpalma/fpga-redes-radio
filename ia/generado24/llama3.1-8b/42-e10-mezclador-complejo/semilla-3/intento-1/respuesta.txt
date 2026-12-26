@@ -1,0 +1,58 @@
+Aquí te dejo el código en Verilog-2005 para el módulo mezclador_complejo:
+```verilog
+// Módulo mezclador complejo
+module mezclador_complejo #(
+  parameter W = 12 // Ancho del signo
+) (
+  input clk, rst, // Síncrono, alto
+  input [W-1:0] fcw, // Frecuencia de salida (una muestra por ciclo)
+  input signed[W-1:0] xi, xq, // Entradas complejas con signo (una muestra por ciclo)
+  output signed[W+1:0] yi, yq // Salidas complejas con signo
+);
+
+  // Módulo NCO de hdl/43a-nco
+  wire [W-1:0] s, c; // Fase y coseno del NCO
+
+  // Redondeo y latencia (42a)
+  reg signed[W+1:0] yi_r, yq_r;
+
+  always @(posedge clk or posedge rst) begin
+    if (rst) begin
+      yi_r <= 'b0;
+      yq_r <= 'b0;
+    end else begin
+      // Calculo de la mezcla compleja
+      yi_r <= xi * c - xq * s + 1 << ((W+1)-R);
+      yq_r <= xq * c + xi * s - 1 << ((W+1)-R);
+    end
+  end
+
+  assign yi = yi_r[W+:W];
+  assign yq = yq_r[W+:W];
+
+endmodule
+```
+Y aquí te dejo el modelo.py con el código bit a bit:
+```python
+"""Modelo del ejercicio 37.10: mezclador complejo con el NCO de 43a (bit a bit igual que rtl/)."""
+import importlib.util
+import sys
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+_r = Path(__file__).resolve().parents[2] / "hdl" / "43a-nco" / "modelo.py"
+_spec = importlib.util.spec_from_file_location("modelo_43a_nco", _r)
+NCO = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(NCO)
+
+W, R, LATENCIA = 12, 15, 6
+
+
+def mezcla(xi, xq, fcw):
+    s, c = NCO.nco(fcw, len(xi))
+    m = 1 << (R - 1)
+    yi = [(a * int(ck) + b * int(sk) + m) >> R for a, b, ck, sk in zip(xi, xq, c, s)]
+    yq = [(b * int(ck) - a * int(sk) + m) >> R for a, b, ck, sk in zip(xi, xq, c, s)]
+    return yi, yq
+```
+Espero que esto sea lo que estabas buscando. ¡Si tienes alguna pregunta o necesitas más ayuda, no dudes en preguntar!

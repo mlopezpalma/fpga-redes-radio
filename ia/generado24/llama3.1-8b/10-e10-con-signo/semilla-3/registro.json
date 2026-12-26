@@ -1,0 +1,83 @@
+{
+ "id": "10-e10-con-signo",
+ "capitulo": 10,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "amaranth",
+ "adjuntos": [
+  "tb/test_ordenacion.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 14.6,
+   "tokens": 772,
+   "tokens_prompt": 1740,
+   "lineas": 94,
+   "objetivo": "ordenacion",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "  File \"generado_amaranth.py\", line 31\n    self.registro_sal = [D FlipFlop() for _ in range(N)]\n                         ^^^^^^^^^^^^\nSyntaxError: invalid syntax. Perhaps you forgot a comma?\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 14.2,
+   "tokens": 781,
+   "tokens_prompt": 2608,
+   "lineas": 94,
+   "objetivo": "ordenacion",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "Traceback (most recent call last):\n  File \"generado_amaranth.py\", line 2, in <module>\n    from amaranth.hdl import convert_register_to_verilog\nImportError: cannot import name 'convert_register_to_verilog' from 'amaranth.hdl' (__init__.py)\n",
+   "segundos_banco": 0.1,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 14.3,
+   "tokens": 772,
+   "tokens_prompt": 3500,
+   "lineas": 94,
+   "objetivo": "ordenacion",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "Traceback (most recent call last):\n  File \"generado_amaranth.py\", line 2, in <module>\n    import amaranth.hdl.converters as converters\nModuleNotFoundError: No module named 'amaranth.hdl.converters'\n",
+   "segundos_banco": 0.1,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 14.4,
+   "tokens": 763,
+   "tokens_prompt": 4370,
+   "lineas": 94,
+   "objetivo": "ordenacion",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "Traceback (most recent call last):\n  File \"generado_amaranth.py\", line 2, in <module>\n    import pyverilog\nModuleNotFoundError: No module named 'pyverilog'\n",
+   "segundos_banco": 0.1,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.1
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

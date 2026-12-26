@@ -1,0 +1,56 @@
+nombre: nco
+titulo: NCO de 32 bits con cuarto de onda y seno/coseno
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: nco_ts
+  ficheros: [rtl/nco.v]
+  datos: [rtl/tabla_cuarto.hex]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  N:     {valor: 32, descripcion: muestras}
+  P:      {valor: 12, descripcion: desplazamiento}
+  A:      {valor: 16, descripcion: amplitud}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita}
+      - {nombre: FCW, bits: "32", acceso: w1c, puerto: fcw, descripcion: frecuencia de la onda}
+  - nombre: CUENTA
+    desp: 0x08
+    descripcion: Contador de muestras
+    campos:
+      - {nombre: VALOR, bits: "32", acceso: ro, puerto: cuenta, descripcion: valor de la cuenta}
+flujos:
+  entrada:
+    - nombre: x
+      datos: fcw
+      valido: ~ctrl_en
+      listo: "~llena"
+      ultimo: "@4"
+  salida:
+    - nombre: y
+      datos: sen
+      valido: y_val
+      listo: "seno_listo"
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [estado.finito], habilita: ctrl.irq_en}
+conduits:
+  - {nombre: seno_o, puerto: seno_o, descripcion: salida del seno, reposo: 0}
+prueba:
+  parametros: {F_CLK: 10000000}
+  bucle: {rx: tx}
+  flujo:
+    - nombre: impulso
+      programa: {ctrl_en: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.nco(x)"}

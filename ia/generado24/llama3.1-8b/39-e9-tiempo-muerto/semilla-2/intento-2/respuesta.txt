@@ -1,0 +1,52 @@
+El problema se debe a que estamos intentando asignar valores a variables `alto_int` y `bajo_int` que no están definidas como reglas síncronas en el momento de la asignación.
+
+Aquí te dejo el código corregido:
+```verilog
+module tiempo_muerto #(
+  parameter D = 50,
+  parameter CW = 6
+) (
+  input clk,
+  input rst,
+  input [39:0] pwm,
+  output reg alto,
+  output reg bajo
+);
+
+reg [CW-1:0] contador;
+reg [CW-1:0] pwm_ant;
+
+always @(posedge clk or posedge rst) begin
+  if (rst) begin
+    alto <= 0;
+    bajo <= 0;
+    contador <= 0;
+  end else begin
+    if (pwm != pwm_ant) begin
+      alto <= 0;
+      bajo <= 0;
+      contador <= 0;
+    end else if (contador == D-1) begin
+      alto <= 0;
+      bajo <= 0;
+    end else begin
+      contador <= contador + 1;
+    end
+
+    alto <= pwm && (contador < D);
+    bajo <= ~pwm && (contador < D);
+
+    pwm_ant <= pwm;
+  end
+end
+
+assign alto = alto & ~bajo;
+assign bajo = bajo & ~alto;
+
+endmodule
+```
+He hecho los siguientes cambios:
+
+* He definido `alto` y `bajo` como reglas síncronas (`output reg`) en lugar de como señales (`output wire`).
+* He eliminado las asignaciones a `alto_int` y `bajo_int`, ya que no son necesarias.
+* He modificado las asignaciones a `alto` y `bajo` para utilizar la lógica correcta.

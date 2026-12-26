@@ -1,0 +1,131 @@
+{
+ "id": "06-e9-contador-seg",
+ "capitulo": 6,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_contador_seg.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 3.7,
+   "tokens": 196,
+   "tokens_prompt": 651,
+   "lineas": 37,
+   "objetivo": "contador_seg",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:3: Include file common.svh not found\nerror: Unable to find the root module \"contador_seg\" in the Verilog source.\n     : Perhaps ``-s contador_seg'' is incorrect?\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 4.2,
+   "tokens": 234,
+   "tokens_prompt": 945,
+   "lineas": 34,
+   "objetivo": "contador_seg",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_contador_seg/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_contador_seg.cuenta failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_contador_seg.py\", line 30, in cuenta\n                                                            assert await compara(dut, 520) == 0\n                                                          File \"test_contador_seg.py\", line 22, in compara\n                                                            errores += int(dut.alto.value) != modelo.alto(n, w)\n                                                          File \"handle.py\", line 461, in __getattr__\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: contador_seg contains no child object named alto. Did you mean: 'alta'?\nINFO     cocotb.regression                  running test_contador_seg.aleatoria (2/2)\nWARNING  cocotb.regression                  test_contador_seg.aleatoria failed\n                                                          File \"test_contador_seg.py\", line 38, in aleatoria\n                                                            assert await compara(dut, rng.randint(1, 600), reloj=(k == 0)) == 0\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_contador_seg.cuenta       FAIL          20.00           0.00      44384.38  **\n                                                        ** test_contador_seg.aleatoria    FAIL          30.00           0.00     120278.57  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 4.5,
+   "tokens": 239,
+   "tokens_prompt": 1523,
+   "lineas": 36,
+   "objetivo": "contador_seg",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_contador_seg/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "alto"
+    ],
+    "tipo": "reset",
+    "prueba": "test_contador_seg"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_contador_seg.cuenta failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_contador_seg.py\", line 30, in cuenta\n                                                            assert await compara(dut, 520) == 0\n                                                        AssertionError: assert 138 == 0\nINFO     cocotb.regression                  running test_contador_seg.aleatoria (2/2)\nWARNING  cocotb.regression                  test_contador_seg.aleatoria failed\n                                                          File \"test_contador_seg.py\", line 38, in aleatoria\n                                                            assert await compara(dut, rng.randint(1, 600), reloj=(k == 0)) == 0\n                                                        AssertionError: assert 166 == 0\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_contador_seg.cuenta       FAIL        5220.00           0.02     227041.04  **\n                                                        ** test_contador_seg.aleatoria    FAIL        5910.00           0.02     256067.81  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "reset",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 6.3,
+   "tokens": 343,
+   "tokens_prompt": 2042,
+   "lineas": 32,
+   "objetivo": "contador_seg",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_contador_seg/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "alto"
+    ],
+    "tipo": "reset",
+    "prueba": "test_contador_seg"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_contador_seg.cuenta failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_contador_seg.py\", line 30, in cuenta\n                                                            assert await compara(dut, 520) == 0\n                                                        AssertionError: assert 4 == 0\nINFO     cocotb.regression                  running test_contador_seg.aleatoria (2/2)\nWARNING  cocotb.regression                  test_contador_seg.aleatoria failed\n                                                          File \"test_contador_seg.py\", line 38, in aleatoria\n                                                            assert await compara(dut, rng.randint(1, 600), reloj=(k == 0)) == 0\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_contador_seg.cuenta       FAIL        5220.00           0.02     254296.86  **\n                                                        ** test_contador_seg.aleatoria    FAIL        5910.00           0.02     275311.97  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "reset",
+   "segundos_juez": 0.6
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

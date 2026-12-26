@@ -1,0 +1,14 @@
+{
+ "intento": 1,
+ "segundos_generacion": 3.4,
+ "tokens": 180,
+ "tokens_prompt": 794,
+ "espera_cerrojo": 0.0,
+ "lineas": 23,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "sin la cabecera",
+ "errores": "calibra.c: In function ‘complementario_calibra’:\ncalibra.c:4:18: error: implicit declaration of function ‘complementario_comprueba’; did you mean ‘complementario_calibra’? [-Werror=implicit-function-declaration]\n    4 |     if (n < 1 || complementario_comprueba(base) != COMPLEMENTARIO_ID_RESET) {\n      |                  ^~~~~~~~~~~~~~~~~~~~~~~~\n      |                  complementario_calibra\ncalibra.c:4:52: error: ‘COMPLEMENTARIO_ID_RESET’ undeclared (first use in this function)\n    4 |     if (n < 1 || complementario_comprueba(base) != COMPLEMENTARIO_ID_RESET) {\n      |                                                    ^~~~~~~~~~~~~~~~~~~~~~~\ncalibra.c:4:52: note: each undeclared identifier is reported only once for each function it appears in\ncalibra.c:12:21: error: implicit declaration of function ‘round’ [-Werror=implicit-function-declaration]\n   12 |     int16_t media = round(suma / n);\n      |                     ^~~~~\ncalibra.c:2:1: note: include ‘<math.h>’ or provide a declaration of ‘round’\n    1 | #include <stdint.h>\n  +++ |+#include <math.h>\n    2 | \ncalibra.c:12:21: error: incompatible implicit declaration of built-in function ‘round’ [-Werror=builtin-declaration-mismatch]\n   12 |     int16_t media = round(suma / n);\n      |                     ^~~~~\ncalibra.c:12:21: note: include ‘<math.h>’ or provide a declaration of ‘round’\ncalibra.c:14:15: error: comparison is always false due to limited range of data type [-Werror=type-limits]\n   14 |     if (media > 0x7FFF) {\n      |               ^\ncalibra.c:16:22: error: comparison is always false due to limited range of data type [-Werror=type-limits]\n   16 |     } else if (media < -0x8000) {\n      |                      ^\ncalibra.c:20:5: error: implicit declaration of function ‘complementario_pon_b0_valor’ [-Werror=implicit-function-declaration]\n   20 |     complementario_pon_b0_valor(base, media);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

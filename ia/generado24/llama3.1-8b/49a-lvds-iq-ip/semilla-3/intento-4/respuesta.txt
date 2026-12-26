@@ -1,0 +1,53 @@
+```yaml
+nombre: lvds_iq
+titulo: Desentramador LVDS-IQ del AD9361
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: lvds_iq
+  ficheros: [rtl/lvds_iq.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  N: {valor: 6, descripcion: bits por flanco}
+registros:
+  - nombre: CTRL
+    desp: 0x00
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el desentramador}
+      - {nombre: MODO2R, bits: "1", acceso: rw, reset: 0, puerto: modo2r, descripcion: Modo de recepción (0: 1R1T, 1: 2R2T)}
+flujos:
+  entrada:
+    - nombre: x
+      datos: [lvds_iq_d_r[5:0], lvds_iq_d_f[5:0]]
+      valido: ~lvds_iq_pv
+      listo: lvds_iq_llena
+      ultimo: lvds_iq_tlast
+      signo: true
+  salida:
+    - nombre: y
+      datos: [lvds_iq_q1, lvds_iq_i1, lvds_iq_q0, lvds_iq_i0]
+      valido: lvds_iq_val
+      listo: ~lvds_iq_llena
+      pide: lee
+      latencia: 2
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.ERR, ESTADO.DESB], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: d_r, puerto: lvds_iq_d_r[5:0]}
+  - {nombre: d_f, puerto: lvds_iq_d_f[5:0]}
+  - {nombre: fr_r, puerto: lvds_iq_fr_r}
+  - {nombre: fr_f, puerto: lvds_iq_fr_f}
+prueba:
+  parametros: {N: 6}
+  bucle: {}
+  flujo:
+    - nombre: ejemplo
+      programa: {CTRL.EN: 1}
+      entradas: {x: [[0x1234, 0x5678], [0x9012, 0x3456], [0x0000, 0x0000]]}
+      salidas: {y: modelo.lvds_iq(paso=e, modo2r=0) for e in entradas['x']}
+```

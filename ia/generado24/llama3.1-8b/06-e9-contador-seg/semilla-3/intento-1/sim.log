@@ -1,0 +1,33 @@
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.10.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/simulator.cpython-310-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.10.19 interpreter at /home/manuel/.venvs/fpga/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798228143
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_contador_seg.cuenta (1/2)
+                                                            W = 8 y L = 3 (parámetros del banco): dos vueltas completas, 520 ciclos.
+  5220.00ns WARNING  cocotb.regression                  test_contador_seg.cuenta failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/06-e9-contador-seg/semilla-3/intento-1/hdl/06-e9-contador-seg/tb/test_contador_seg.py", line 30, in cuenta
+                                                            assert await compara(dut, 520) == 0
+                                                        AssertionError: assert 460 == 0
+  5220.00ns INFO     cocotb.regression                  running test_contador_seg.aleatoria (2/2)
+                                                            Resets en instantes al azar (semilla 6).
+ 11130.00ns WARNING  cocotb.regression                  test_contador_seg.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/06-e9-contador-seg/semilla-3/intento-1/hdl/06-e9-contador-seg/tb/test_contador_seg.py", line 38, in aleatoria
+                                                            assert await compara(dut, rng.randint(1, 600), reloj=(k == 0)) == 0
+                                                        AssertionError: assert 504 == 0
+ 11130.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_contador_seg.cuenta       FAIL        5220.00           0.02     231616.03  **
+                                                        ** test_contador_seg.aleatoria    FAIL        5910.00           0.02     242165.88  **
+                                                        **************************************************************************************
+                                                        ** TESTS=2 PASS=0 FAIL=2 SKIP=0              11130.00           0.05     233518.06  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/llama3.1-8b/06-e9-contador-seg/s3-k1/06-e9-contador-seg/icarus-test_contador_seg/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_contador_seg/icarus": {"pasan": 0, "fallan": 2, "segundos": 0.2}}}

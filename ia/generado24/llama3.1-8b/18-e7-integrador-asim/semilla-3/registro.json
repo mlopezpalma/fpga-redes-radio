@@ -1,0 +1,83 @@
+{
+ "id": "18-e7-integrador-asim",
+ "capitulo": 18,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_integrador_asim.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 7.9,
+   "tokens": 401,
+   "tokens_prompt": 1713,
+   "lineas": 34,
+   "objetivo": "integrador_asim",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:20: syntax error\ngenerado.v:20: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 6.9,
+   "tokens": 383,
+   "tokens_prompt": 2180,
+   "lineas": 36,
+   "objetivo": "integrador_asim",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:21: syntax error\ngenerado.v:21: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 5.8,
+   "tokens": 319,
+   "tokens_prompt": 2629,
+   "lineas": 37,
+   "objetivo": "integrador_asim",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:16: error: y is not a valid l-value in integrador_asim.\ngenerado.v:7:      : y is declared here as wire.\ngenerado.v:17: error: sat is not a valid l-value in integrador_asim.\ngenerado.v:8:      : sat is declared here as wire.\ngenerado.v:24: error: y is not a valid l-value in integrador_asim.\ngenerado.v:7:      : y is declared here as wire.\ngenerado.v:25: error: sat is not a valid l-value in integrador_asim.\ngenerado.v:8:      : sat is declared here as wire.\n4 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 6.6,
+   "tokens": 352,
+   "tokens_prompt": 3146,
+   "lineas": 37,
+   "objetivo": "integrador_asim",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:34: warning: implicit definition of wire 'y'.\ngenerado.v:24: error: No function named `min' found in this context (integrador_asim).\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

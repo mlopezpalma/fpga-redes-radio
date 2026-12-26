@@ -1,0 +1,58 @@
+nombre: complementario
+titulo: Filtro complementario de primer orden en coma fija
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: 40a-complementario
+  ficheros: [hdl/40a-complementario.v]
+  datos: []
+  reloj: clk
+  reset: {puerto: rst_n, activo: bajo}
+  habilita: CTRL.EN
+  fijos: {b0: 0}
+parametros:
+  K: {valor: 8, descripcion: orden del filtro}
+  FS: {valor: 16, descripcion: unidades de fracción en el ángulo}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 1, puerto: en, descripcion: habilita}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: conteo de muestras}
+flujos:
+  entrada:
+    - nombre: x
+      datos: [w, z]
+      valido: x_val
+      listo: "~llena"
+      ultimo: tlast
+      signo: true
+  salida:
+    - nombre: y
+      datos: theta
+      valido: y_val
+      listo: "~llena"
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: b0, puerto: b0, descripcion: sesgo, reposo: 300}
+prueba:
+  parametros: {F_CLK: 20000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.Complementario().paso(x, z)"}
+  conduit:
+    - {nombre: onda, programa: {K: 8}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+relojes:
+  - {nombre: wclk, puerto: wclk, reset: wrst, mhz: 150}
+nativo: {bus: avalon, prefijo: avs_, latencia_lectura: 1, error: false, fuera_lee_cero: true}

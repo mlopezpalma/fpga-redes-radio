@@ -1,0 +1,123 @@
+{
+ "id": "02-e10-mac48",
+ "capitulo": 2,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_mac.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 9.4,
+   "tokens": 470,
+   "tokens_prompt": 2046,
+   "lineas": 46,
+   "objetivo": "mac",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:6: error: Unable to bind parameter `WA' in `mac'\ngenerado.v:6: error: Dimensions must be constant.\ngenerado.v:6       : This MSB expression violates the rule: (WA)-('sd1)\ngenerado.v:8: error: Unable to bind parameter `WACC' in `mac'\ngenerado.v:8: error: Dimensions must be constant.\ngenerado.v:8       : This MSB expression violates the rule: (WACC)-('sd1)\ngenerado.v:7: error: Unable to bind parameter `WB' in `mac'\ngenerado.v:7: error: Dimensions must be constant.\ngenerado.v:7       : This MSB expression violates the rule: (WB)-('sd1)\ngenerado.v:13: error: Unable to bind parameter `WA' in `mac'\ngenerado.v:13: error: Unable to bind parameter `WB' in `mac'\ngenerado.v:13: error: Dimensions must be constant.\ngenerado.v:13       : This MSB expression violates the rule: ((WA)+(WB))-('sd2)\ngenerado.v:12: error: Unable to bind parameter `WA' in `mac'\ngenerado.v:12: error: Dimensions must be constant.\ngenerado.v:12       : This MSB expression violates the rule: (WA)-('sd1)\ngenerado.v:12: error: Unable to bind parameter `WA' in `mac'\ngenerado.v:12: error: Dimensions must be constant.\ngenerado.v:12       : This MSB expression violates the rule: (WA)-('sd1)\ngenerado.v:35: error: Unable to bind wire/reg/memory `WA' in `mac'\ngenerado.v:35: error: Unable to bind wire/reg/memory `WB' in `mac'\n15 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 6.7,
+   "tokens": 355,
+   "tokens_prompt": 2959,
+   "lineas": 46,
+   "objetivo": "mac",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:35: error: Concatenation operand \"'sd47\" has indefinite width.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 7.8,
+   "tokens": 423,
+   "tokens_prompt": 3388,
+   "lineas": 46,
+   "objetivo": "mac",
+   "compila": true,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/02-e10-mac48/semilla-2/intento-3/hdl/02-e10-mac48/rtl/generado.v:35: warning: Numeric constant truncated to 35 bits.",
+   "sintetizable": true,
+   "simulacion": {
+    "test_mac/icarus": {
+     "pasan": 0,
+     "fallan": 6,
+     "segundos": 1.7
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "acc",
+     "val"
+    ],
+    "tipo": "latencia",
+    "desfase": -2,
+    "prueba": "test_mac"
+   },
+   "errores_sim": "tos del modelo\n                                                        assert 8192 == 0\nINFO     cocotb.regression                  running test_mac.aleatoria (4/6)\nWARNING  cocotb.regression                  test_mac.aleatoria failed\n                                                          File \"test_mac.py\", line 91, in aleatoria\n                                                        AssertionError: 5000 ciclos distintos del modelo\n                                                        assert 5000 == 0\nINFO     cocotb.regression                  running test_mac.reset_en_marcha (5/6)\nWARNING  cocotb.regression                  test_mac.reset_en_marcha failed\n                                                          File \"test_mac.py\", line 99, in reset_en_marcha\n                                                        AssertionError: 50 ciclos distintos del modelo\n                                                        assert 50 == 0\nINFO     cocotb.regression                  running test_mac.arranque (6/6)\nWARNING  cocotb.regression                  test_mac.arranque failed\n                                                          File \"test_mac.py\", line 113, in arranque\n                                                        AssertionError: 9 ciclos distintos del modelo\n                                                        assert 9 == 0\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_mac.producto_escalar      FAIL         211.00           0.00     112701.03  **\n                                                        ** test_mac.extremos              FAIL       81971.00           0.58     140758.53  **\n                                                        ** test_mac.desborda              FAIL       81981.00           0.58     141051.97  **\n                                                        ** test_mac.aleatoria             FAIL       50061.00           0.37     135167.08  **\n                                                        ** test_mac.reset_en_marcha       FAIL         561.00           0.00     136192.88  **\n                                                        ** test_mac.arranque              FAIL         151.00           0.00      99179.24  **\n                                                        **************************************************************************************",
+   "segundos_banco": 2.2,
+   "tipo_fallo": "latencia",
+   "segundos_juez": 2.2
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 7.3,
+   "tokens": 374,
+   "tokens_prompt": 4270,
+   "lineas": 54,
+   "objetivo": "mac",
+   "compila": true,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/02-e10-mac48/semilla-2/intento-4/hdl/02-e10-mac48/rtl/generado.v:35: warning: Numeric constant truncated to 35 bits.",
+   "sintetizable": true,
+   "simulacion": {
+    "test_mac/icarus": {
+     "pasan": 0,
+     "fallan": 6,
+     "segundos": 1.7
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "acc",
+     "val"
+    ],
+    "tipo": "latencia",
+    "desfase": -2,
+    "prueba": "test_mac"
+   },
+   "errores_sim": "tos del modelo\n                                                        assert 8192 == 0\nINFO     cocotb.regression                  running test_mac.aleatoria (4/6)\nWARNING  cocotb.regression                  test_mac.aleatoria failed\n                                                          File \"test_mac.py\", line 91, in aleatoria\n                                                        AssertionError: 5000 ciclos distintos del modelo\n                                                        assert 5000 == 0\nINFO     cocotb.regression                  running test_mac.reset_en_marcha (5/6)\nWARNING  cocotb.regression                  test_mac.reset_en_marcha failed\n                                                          File \"test_mac.py\", line 99, in reset_en_marcha\n                                                        AssertionError: 50 ciclos distintos del modelo\n                                                        assert 50 == 0\nINFO     cocotb.regression                  running test_mac.arranque (6/6)\nWARNING  cocotb.regression                  test_mac.arranque failed\n                                                          File \"test_mac.py\", line 113, in arranque\n                                                        AssertionError: 9 ciclos distintos del modelo\n                                                        assert 9 == 0\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_mac.producto_escalar      FAIL         211.00           0.00     110055.99  **\n                                                        ** test_mac.extremos              FAIL       81971.00           0.59     139132.84  **\n                                                        ** test_mac.desborda              FAIL       81981.00           0.58     140854.59  **\n                                                        ** test_mac.aleatoria             FAIL       50061.00           0.39     129131.11  **\n                                                        ** test_mac.reset_en_marcha       FAIL         561.00           0.00     134392.34  **\n                                                        ** test_mac.arranque              FAIL         151.00           0.00      99010.03  **\n                                                        **************************************************************************************",
+   "segundos_banco": 2.2,
+   "tipo_fallo": "latencia",
+   "segundos_juez": 2.2
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

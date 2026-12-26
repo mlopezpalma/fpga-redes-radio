@@ -1,0 +1,82 @@
+{
+ "id": "11a-integracion",
+ "capitulo": 11,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "fir_hls.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 6.6,
+   "tokens": 353,
+   "tokens_prompt": 1224,
+   "espera_cerrojo": 0.0,
+   "lineas": 45,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": true,
+   "a_mano": [
+    "0x00000080"
+   ],
+   "pasa": false,
+   "tipo_fallo": "máscara o dirección a mano",
+   "errores": "Escribe a mano desplazamientos o máscaras que la cabecera ya define (0x00000080): usa sus macros y funciones.",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 6.5,
+   "tokens": 375,
+   "tokens_prompt": 1651,
+   "espera_cerrojo": 0.0,
+   "lineas": 45,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "In file included from fir.c:8:\nfir.c: In function ‘main’:\nfir.c:35:55: error: ‘FIR_HLS_ISR_AP_READY_MSK_MSK’ undeclared (first use in this function); did you mean ‘FIR_HLS_ISR_AP_READY_MSK’?\n   35 |         if (FIR_HLS_CAMPO(fir_hls_isr_ap_ready(base), FIR_HLS_ISR_AP_READY_MSK)) {\n      |                                                       ^~~~~~~~~~~~~~~~~~~~~~~~\nfir_hls.h:46:37: note: in definition of macro ‘FIR_HLS_CAMPO’\n   46 | #define FIR_HLS_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                     ^\nfir.c:35:55: note: each undeclared identifier is reported only once for each function it appears in\n   35 |         if (FIR_HLS_CAMPO(fir_hls_isr_ap_ready(base), FIR_HLS_ISR_AP_READY_MSK)) {\n      |                                                       ^~~~~~~~~~~~~~~~~~~~~~~~\nfir_hls.h:46:37: note: in definition of macro ‘FIR_HLS_CAMPO’\n   46 | #define FIR_HLS_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                     ^\nfir.c:35:55: error: ‘FIR_HLS_ISR_AP_READY_MSK_POS’ undeclared (first use in this function); did you mean ‘FIR_HLS_ISR_AP_READY_POS’?\n   35 |         if (FIR_HLS_CAMPO(fir_hls_isr_ap_ready(base), FIR_HLS_ISR_AP_READY_MSK)) {\n      |                                                       ^~~~~~~~~~~~~~~~~~~~~~~~\nfir_hls.h:46:49: note: in definition of macro ‘FIR_HLS_CAMPO’\n   46 | #define FIR_HLS_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                                 ^\n",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 6.8,
+   "tokens": 372,
+   "tokens_prompt": 2498,
+   "espera_cerrojo": 0.0,
+   "lineas": 45,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "In file included from fir.c:8:\nfir.c: In function ‘main’:\nfir.c:33:53: error: ‘FIR_HLS_ISR_AP_DONE_MSK_MSK’ undeclared (first use in this function); did you mean ‘FIR_HLS_ISR_AP_DONE_MSK’?\n   33 |     while (FIR_HLS_CAMPO(fir_hls_isr_ap_done(base), FIR_HLS_ISR_AP_DONE_MSK)) {\n      |                                                     ^~~~~~~~~~~~~~~~~~~~~~~\nfir_hls.h:46:37: note: in definition of macro ‘FIR_HLS_CAMPO’\n   46 | #define FIR_HLS_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                     ^\nfir.c:33:53: note: each undeclared identifier is reported only once for each function it appears in\n   33 |     while (FIR_HLS_CAMPO(fir_hls_isr_ap_done(base), FIR_HLS_ISR_AP_DONE_MSK)) {\n      |                                                     ^~~~~~~~~~~~~~~~~~~~~~~\nfir_hls.h:46:37: note: in definition of macro ‘FIR_HLS_CAMPO’\n   46 | #define FIR_HLS_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                     ^\nfir.c:33:53: error: ‘FIR_HLS_ISR_AP_DONE_MSK_POS’ undeclared (first use in this function); did you mean ‘FIR_HLS_ISR_AP_DONE_POS’?\n   33 |     while (FIR_HLS_CAMPO(fir_hls_isr_ap_done(base), FIR_HLS_ISR_AP_DONE_MSK)) {\n      |                                                     ^~~~~~~~~~~~~~~~~~~~~~~\nfir_hls.h:46:49: note: in definition of macro ‘FIR_HLS_CAMPO’\n   46 | #define FIR_HLS_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                                 ^\nfir.c:35:55: error: ‘FIR_HLS_ISR_AP_READY_MSK_MSK’ undeclared (first use in this function); did you mean ‘FIR_HLS_ISR_AP_READY_MSK’?\n   35 |         if (FIR_HLS_CAMPO(fir_hls_isr_ap_ready(base), FIR_HLS_ISR_AP_READY_MSK)) {\n      |                                                       ^~~~~~~~~~~~~~~~~~~~~~~~\nfir_hls.h:46:37: note: in definition of macro ‘FIR_HLS_CAMPO’\n   46 | #define FIR_HLS_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                     ^\nfir.c:35:55: error: ‘FIR_HLS_ISR_AP_READY_MSK_POS’ undeclared (first use in this function); did you mean ‘FIR_HLS_ISR_AP_READY_POS’?\n   35 |         if (FIR_HLS_CAMPO(fir_hls_isr_ap_ready(base), FIR_HLS_ISR_AP_READY_MSK)) {\n      |                                                       ^~~~~~~~~~~~~~~~~~~~~~~~\nfir_hls.h:46:49: note: in definition of macro ‘FIR_HLS_CAMPO’\n   46 | #define FIR_HLS_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                                 ^\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 7.2,
+   "tokens": 374,
+   "tokens_prompt": 3632,
+   "espera_cerrojo": 0.0,
+   "lineas": 45,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": true,
+   "a_mano": [],
+   "pasa": true,
+   "tipo_fallo": null,
+   "errores": "",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true
+}

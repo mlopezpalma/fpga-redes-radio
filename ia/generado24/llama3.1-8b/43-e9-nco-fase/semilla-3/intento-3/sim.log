@@ -1,0 +1,44 @@
+ga/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798235679
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_nco_fase.desfases (1/2)
+    60.00ns WARNING  cocotb.regression                  test_nco_fase.desfases failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/43-e9-nco-fase/semilla-3/intento-3/hdl/43-e9-nco-fase/tb/test_nco_fase.py", line 37, in desfases
+                                                            s, c = await captura(dut, fcw, d, 800, reloj=(k == 0))
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/43-e9-nco-fase/semilla-3/intento-3/hdl/43-e9-nco-fase/tb/test_nco_fase.py", line 26, in captura
+                                                            c.append(dut.coseno.value.to_signed())
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 806, in to_signed
+                                                            value = self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+    60.00ns INFO     cocotb.regression                  running test_nco_fase.cuarto_de_vuelta (2/2)
+                                                            Con desfase 2^(P-2) = π/2, el seno es el coseno sin desfase.
+   130.00ns WARNING  cocotb.regression                  test_nco_fase.cuarto_de_vuelta failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/43-e9-nco-fase/semilla-3/intento-3/hdl/43-e9-nco-fase/tb/test_nco_fase.py", line 45, in cuarto_de_vuelta
+                                                            s90, _ = await captura(dut, 0x0123_4567, 1024, 500, reloj=True)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/43-e9-nco-fase/semilla-3/intento-3/hdl/43-e9-nco-fase/tb/test_nco_fase.py", line 26, in captura
+                                                            c.append(dut.coseno.value.to_signed())
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 806, in to_signed
+                                                            value = self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+   130.00ns INFO     cocotb.regression                  ****************************************************************************************
+                                                        ** TEST                            STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ****************************************************************************************
+                                                        ** test_nco_fase.desfases           FAIL          60.00           0.00      94225.99  **
+                                                        ** test_nco_fase.cuarto_de_vuelta   FAIL          70.00           0.00     209407.79  **
+                                                        ****************************************************************************************
+                                                        ** TESTS=2 PASS=0 FAIL=2 SKIP=0                  130.00           0.00      75026.09  **
+                                                        ****************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/llama3.1-8b/43-e9-nco-fase/s3-k3/43-e9-nco-fase/icarus-test_nco_fase/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_nco_fase/icarus": {"pasan": 0, "fallan": 2, "segundos": 0.3}}}
+/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/43-e9-nco-fase/semilla-3/intento-3/hdl/43-e9-nco-fase/rtl/generado.v:52: warning: extra digits given for sized binary constant.
+/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/43-e9-nco-fase/semilla-3/intento-3/hdl/43-e9-nco-fase/rtl/generado.v:52: warning: Numeric constant truncated to 1 bits.

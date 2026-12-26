@@ -1,0 +1,29 @@
+El problema es que la señal `led` no está registrada, por lo que su valor cambia instantáneamente cuando se invierte. Para solucionar esto, podemos registrar la señal `led` con una sola flip-flop. Aquí está el código corregido:
+```verilog
+module divisor #(parameter M = 13500000, B = $clog2(M)) (
+    input clk,
+    input rst,
+    output reg led
+);
+
+reg [B-1:0] cuenta;
+reg prev_led;
+
+always @(posedge clk) begin
+    if (rst) begin
+        cuenta <= 0;
+        led <= 0;
+    end else begin
+        cuenta <= cuenta + 1;
+        prev_led <= led;
+        led <= ~led;
+        if (cuenta == M - 1)
+            cuenta <= 0;
+    end
+end
+
+endmodule
+```
+En este código, hemos agregado una variable `prev_led` que registra el valor anterior de la señal `led`. Luego, en cada flanco de subida del reloj, se invierte la señal `led` y su valor anterior se guarda en `prev_led`. De esta manera, la señal `led` siempre tendrá un valor establecido en el momento anterior al cambio.
+
+Con este código, debería funcionar correctamente con el código de prueba proporcionado.

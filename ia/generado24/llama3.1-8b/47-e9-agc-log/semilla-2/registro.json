@@ -1,0 +1,100 @@
+{
+ "id": "47-e9-agc-log",
+ "capitulo": 47,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 13.6,
+   "tokens": 766,
+   "tokens_prompt": 710,
+   "lineas": 48,
+   "objetivo": "agc_log",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:31: error: No function named `abs' found in this context (agc_log).\ngenerado.v:40: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\ngenerado.v:42: warning: A non-blocking assignment should not be used in an always_comb process.\ngenerado.v:43: warning: A non-blocking assignment should not be used in an always_comb process.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 7.9,
+   "tokens": 444,
+   "tokens_prompt": 1622,
+   "lineas": 48,
+   "objetivo": "agc_log",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_agc_log/icarus": {
+     "pasan": 0,
+     "fallan": 3,
+     "segundos": 1.8
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 1,
+    "senales": [
+     "gan"
+    ],
+    "lsb1": 0.0,
+    "prueba": "test_agc_log"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_agc_log.saltos_de_nivel failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_agc_log.py\", line 49, in saltos_de_nivel\n                                                            assert errores == 0, f\"{errores} muestras distintas del modelo\"\n                                                        AssertionError: 9000 muestras distintas del modelo\n                                                        assert 9000 == 0\nINFO     cocotb.regression                  running test_agc_log.saturacion (2/3)\nWARNING  cocotb.regression                  test_agc_log.saturacion failed\n                                                          File \"test_agc_log.py\", line 56, in saturacion\n                                                        AssertionError: 3000 muestras distintas del modelo\n                                                        assert 3000 == 0\nINFO     cocotb.regression                  running test_agc_log.aleatoria (3/3)\nWARNING  cocotb.regression                  test_agc_log.aleatoria failed\n                                                          File \"test_agc_log.py\", line 67, in aleatoria\n                                                        AssertionError: 12000 muestras distintas del modelo\n                                                        assert 12000 == 0\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_agc_log.saltos_de_nivel   FAIL       90035.00           0.70     128233.13  **\n                                                        ** test_agc_log.saturacion        FAIL       30035.00           0.19     157549.30  **\n                                                        ** test_agc_log.aleatoria         FAIL      120035.00           0.77     155935.13  **\n                                                        **************************************************************************************",
+   "segundos_banco": 4.8,
+   "tipo_fallo": "otro",
+   "segundos_juez": 4.8
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 8.8,
+   "tokens": 474,
+   "tokens_prompt": 2464,
+   "lineas": 48,
+   "objetivo": "agc_log",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:27: error: g is not a valid l-value in agc_log.\ngenerado.v:18:      : g is declared here as wire.\ngenerado.v:40: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\ngenerado.v:42: warning: A non-blocking assignment should not be used in an always_comb process.\ngenerado.v:43: warning: A non-blocking assignment should not be used in an always_comb process.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 8.1,
+   "tokens": 437,
+   "tokens_prompt": 3096,
+   "lineas": 48,
+   "objetivo": "agc_log",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:27: error: g is not a valid l-value in agc_log.\ngenerado.v:18:      : g is declared here as wire.\ngenerado.v:40: sorry: constant selects in always_* processes are not currently supported (all bits will be included).\ngenerado.v:42: warning: A non-blocking assignment should not be used in an always_comb process.\ngenerado.v:43: warning: A non-blocking assignment should not be used in an always_comb process.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

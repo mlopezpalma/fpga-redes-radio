@@ -1,0 +1,52 @@
+{
+ "id": "02-e11-ram-lat1",
+ "capitulo": 2,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_ram.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 4.5,
+   "tokens": 216,
+   "tokens_prompt": 1697,
+   "lineas": 33,
+   "objetivo": "ram",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_ram/icarus": {
+     "pasan": 4,
+     "fallan": 0,
+     "segundos": 0.8
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": true,
+   "errores_sim": "",
+   "segundos_banco": 4.6,
+   "tipo_fallo": null,
+   "ecp5": {
+    "recursos": null,
+    "fmax_mhz": null,
+    "error": "omitida en el experimento de ia24"
+   },
+   "segundos_juez": 4.6
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

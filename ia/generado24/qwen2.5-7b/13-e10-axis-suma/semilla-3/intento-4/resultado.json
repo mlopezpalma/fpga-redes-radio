@@ -1,0 +1,26 @@
+{
+ "intento": 4,
+ "segundos_generacion": 11.4,
+ "tokens": 627,
+ "tokens_prompt": 3165,
+ "lineas": 67,
+ "objetivo": "axis_suma",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_suma/icarus": {
+   "pasan": 0,
+   "fallan": 1,
+   "segundos": 0.2
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": false
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_suma.paquetes failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_suma.py\", line 49, in paquetes\n                                                            assert await flujo(dut, xs, us, p, q, rng) == modelo.sumas(xs, us)\n                                                          File \"test_suma.py\", line 25, in flujo\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: axis_suma contains no child object named s_axis_tready. Did you mean: 'm_axis_tready'?\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_suma.paquetes             FAIL          20.00           0.00       7976.29  **\n                                                        **************************************************************************************",
+ "segundos_banco": 0.6,
+ "tipo_fallo": "signo"
+}

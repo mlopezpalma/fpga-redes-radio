@@ -1,0 +1,62 @@
+El error indica que el archivo `bnn_ts.v` no se encuentra en la ruta esperada o es una carpeta. Verificando el contenido del fichero `ip.yaml`, veo que el modulo debe ser `rtl/bnn_ts` y no sólo `bnn_ts`. Aquí te dejo el contenido completo del fichero `ip.yaml`:
+
+```yaml
+nombre: bnn
+titulo: Red binaria BNN de 784-128-10
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: rtl/bnn_ts
+  ficheros: [rtl/bnn_ts.v]
+  datos: [rtl/w.hex, rtl/t.hex]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  N0: {valor: 784, descripcion: entradas}
+  N1: {valor: 128, descripcion: neuronas ocultas}
+  N2: {valor: 10, descripcion: salidas}
+  S: {valor: 16, descripcion: bits por neurona}
+  P: {valor: 8, descripcion: neuronas en paralelo}
+  BT: {valor: 10, descripcion: bits de los umbrales y contadores}
+registros:
+- nombre: CTRL
+  desp: 0x04
+  descripcion: Control
+  campos:
+    - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita}
+- {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: contador}
+flujos:
+  entrada:
+    - nombre: x
+      datos: ent_dato
+      valido: ent_val
+      listo: ~llena
+      ultimo: tlast
+      usuario: tuser
+      signo: true
+  salida:
+    - nombre: y
+      datos: {punt, clase}
+      valido: val_sal
+      listo: tready
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+- {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+- {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.fir(x)"}
+```
+
+Espero que esto resuelva el problema.

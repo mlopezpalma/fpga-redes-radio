@@ -1,0 +1,82 @@
+{
+ "id": "57-e9-rf64",
+ "capitulo": 57,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 14.7,
+   "tokens": 840,
+   "tokens_prompt": 1256,
+   "lineas": 79,
+   "objetivo": "mlp_hls4ml",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "ls4ml'\ngenerado.v:29: error: Dimensions must be constant.\ngenerado.v:29       : This MSB expression violates the rule: (N1)-('sd1)\ngenerado.v:30: error: Unable to bind parameter `N2' in `mlp_hls4ml'\ngenerado.v:30: error: Dimensions must be constant.\ngenerado.v:30       : This MSB expression violates the rule: (N2)-('sd1)\ngenerado.v:31: error: Unable to bind parameter `N2' in `mlp_hls4ml'\ngenerado.v:31: error: Dimensions must be constant.\ngenerado.v:31       : This MSB expression violates the rule: (N2)-('sd1)\ngenerado.v:35: error: x_listo_wire is not a valid l-value in mlp_hls4ml.\ngenerado.v:21:      : x_listo_wire is declared here as wire.\ngenerado.v:38: error: x_listo_wire is not a valid l-value in mlp_hls4ml.\ngenerado.v:21:      : x_listo_wire is declared here as wire.\ngenerado.v:41: error: x_listo_wire is not a valid l-value in mlp_hls4ml.\ngenerado.v:21:      : x_listo_wire is declared here as wire.\ngenerado.v:48: error: Unable to bind wire/reg/memory `N2' in `mlp_hls4ml'\ngenerado.v:53: error: part select z_intermedio[][19:21] is out of order.\ngenerado.v:52: error: Unable to bind wire/reg/memory `N2' in `mlp_hls4ml'\ngenerado.v:59: error: h['sd0] is not a valid l-value in mlp_hls4ml.\ngenerado.v:29:      : h['sd0] is declared here as wire.\ngenerado.v:61: error: h[k] is not a valid l-value in mlp_hls4ml.\ngenerado.v:29:      : h[k] is declared here as wire.\ngenerado.v:63: error: h[k] is not a valid l-value in mlp_hls4ml.$ivl_for_loop0.\ngenerado.v:29:      : h[k] is declared here as wire.\ngenerado.v:62: error: Unable to bind wire/reg/memory `N0' in `mlp_hls4ml.$ivl_for_loop0'\ngenerado.v:65: error: h[k] is not a valid l-value in mlp_hls4ml.\ngenerado.v:29:      : h[k] is declared here as wire.\ngenerado.v:60: error: Unable to bind wire/reg/memory `N1' in `mlp_hls4ml'\ngenerado.v:68: error: z_intermedio[k] is not a valid l-value in mlp_hls4ml.\ngenerado.v:30:      : z_intermedio[k] is declared here as wire.\ngenerado.v:70: error: z_intermedio[k] is not a valid l-value in mlp_hls4ml.$ivl_for_loop1.\ngenerado.v:30:      : z_intermedio[k] is declared here as wire.\ngenerado.v:69: error: Unable to bind wire/reg/memory `N1' in `mlp_hls4ml.$ivl_for_loop1'\ngenerado.v:72: error: z_intermedio[k] is not a valid l-value in mlp_hls4ml.\ngenerado.v:30:      : z_intermedio[k] is declared here as wire.\ngenerado.v:67: error: Unable to bind wire/reg/memory `N2' in `mlp_hls4ml'\ngenerado.v:58: warning: @* found no sensitivities so it will never trigger.\n35 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 31.3,
+   "tokens": 1695,
+   "tokens_prompt": 3487,
+   "lineas": 149,
+   "objetivo": "mlp_hls4ml",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "v:67: error: Unable to bind wire/reg/memory `N1' in `mlp_hls4ml.$ivl_for_loop1'\ngenerado.v:65: error: Unable to bind wire/reg/memory `N2' in `mlp_hls4ml'\ngenerado.v:56: warning: @* found no sensitivities so it will never trigger.\ngenerado.v:77: error: h[k] is not a valid l-value in mlp_hls4ml.\ngenerado.v:28:      : h[k] is declared here as wire.\ngenerado.v:76: error: Unable to bind wire/reg/memory `N1' in `mlp_hls4ml'\ngenerado.v:79: error: Unable to bind wire/reg/memory `N2' in `mlp_hls4ml'\ngenerado.v:84: error: h[k] is not a valid l-value in mlp_hls4ml.\ngenerado.v:28:      : h[k] is declared here as wire.\ngenerado.v:86: error: h[k] is not a valid l-value in mlp_hls4ml.$ivl_for_loop2.\ngenerado.v:28:      : h[k] is declared here as wire.\ngenerado.v:85: error: Unable to bind wire/reg/memory `N0' in `mlp_hls4ml.$ivl_for_loop2'\ngenerado.v:88: error: h[k] is not a valid l-value in mlp_hls4ml.\ngenerado.v:28:      : h[k] is declared here as wire.\ngenerado.v:83: error: Unable to bind wire/reg/memory `N1' in `mlp_hls4ml'\ngenerado.v:92: error: Unable to bind wire/reg/memory `N1' in `mlp_hls4ml.$ivl_for_loop3'\ngenerado.v:90: error: Unable to bind wire/reg/memory `N2' in `mlp_hls4ml'\ngenerado.v:103: error: h[k] is not a valid l-value in mlp_hls4ml.\ngenerado.v:28:      : h[k] is declared here as wire.\ngenerado.v:102: error: Unable to bind wire/reg/memory `N1' in `mlp_hls4ml'\ngenerado.v:105: error: Unable to bind wire/reg/memory `N2' in `mlp_hls4ml'\ngenerado.v:110: error: h[k] is not a valid l-value in mlp_hls4ml.\ngenerado.v:28:      : h[k] is declared here as wire.\ngenerado.v:112: error: h[k] is not a valid l-value in mlp_hls4ml.$ivl_for_loop4.\ngenerado.v:28:      : h[k] is declared here as wire.\ngenerado.v:111: error: Unable to bind wire/reg/memory `N0' in `mlp_hls4ml.$ivl_for_loop4'\ngenerado.v:114: error: h[k] is not a valid l-value in mlp_hls4ml.\ngenerado.v:28:      : h[k] is declared here as wire.\ngenerado.v:109: error: Unable to bind wire/reg/memory `N1' in `mlp_hls4ml'\ngenerado.v:118: error: Unable to bind wire/reg/memory `N1' in `mlp_hls4ml.$ivl_for_loop5'\ngenerado.v:116: error: Unable to bind wire/reg/memory `N2' in `mlp_hls4ml'\ngenerado.v:129: error: Could not find variable ``z_reg[k]'' in ``mlp_hls4ml''\ngenerado.v:128: error: Unable to bind wire/reg/memory `N2' in `mlp_hls4ml'\ngenerado.v:133: error: Could not find variable ``z_reg[k]'' in ``mlp_hls4ml''\ngenerado.v:132: error: Unable to bind wire/reg/memory `N2' in `mlp_hls4ml'\n57 error(s) during elaboration.\n",
+   "segundos_banco": 0.1,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 36.5,
+   "tokens": 1766,
+   "tokens_prompt": 7287,
+   "lineas": 149,
+   "objetivo": "mlp_hls4ml",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "v:67: error: Unable to bind wire/reg/memory `N1' in `mlp_hls4ml.$ivl_for_loop1'\ngenerado.v:65: error: Unable to bind wire/reg/memory `N2' in `mlp_hls4ml'\ngenerado.v:56: warning: @* found no sensitivities so it will never trigger.\ngenerado.v:77: error: h[k] is not a valid l-value in mlp_hls4ml.\ngenerado.v:28:      : h[k] is declared here as wire.\ngenerado.v:76: error: Unable to bind wire/reg/memory `N1' in `mlp_hls4ml'\ngenerado.v:79: error: Unable to bind wire/reg/memory `N2' in `mlp_hls4ml'\ngenerado.v:84: error: h[k] is not a valid l-value in mlp_hls4ml.\ngenerado.v:28:      : h[k] is declared here as wire.\ngenerado.v:86: error: h[k] is not a valid l-value in mlp_hls4ml.$ivl_for_loop2.\ngenerado.v:28:      : h[k] is declared here as wire.\ngenerado.v:85: error: Unable to bind wire/reg/memory `N0' in `mlp_hls4ml.$ivl_for_loop2'\ngenerado.v:88: error: h[k] is not a valid l-value in mlp_hls4ml.\ngenerado.v:28:      : h[k] is declared here as wire.\ngenerado.v:83: error: Unable to bind wire/reg/memory `N1' in `mlp_hls4ml'\ngenerado.v:92: error: Unable to bind wire/reg/memory `N1' in `mlp_hls4ml.$ivl_for_loop3'\ngenerado.v:90: error: Unable to bind wire/reg/memory `N2' in `mlp_hls4ml'\ngenerado.v:103: error: h[k] is not a valid l-value in mlp_hls4ml.\ngenerado.v:28:      : h[k] is declared here as wire.\ngenerado.v:102: error: Unable to bind wire/reg/memory `N1' in `mlp_hls4ml'\ngenerado.v:105: error: Unable to bind wire/reg/memory `N2' in `mlp_hls4ml'\ngenerado.v:110: error: h[k] is not a valid l-value in mlp_hls4ml.\ngenerado.v:28:      : h[k] is declared here as wire.\ngenerado.v:112: error: h[k] is not a valid l-value in mlp_hls4ml.$ivl_for_loop4.\ngenerado.v:28:      : h[k] is declared here as wire.\ngenerado.v:111: error: Unable to bind wire/reg/memory `N0' in `mlp_hls4ml.$ivl_for_loop4'\ngenerado.v:114: error: h[k] is not a valid l-value in mlp_hls4ml.\ngenerado.v:28:      : h[k] is declared here as wire.\ngenerado.v:109: error: Unable to bind wire/reg/memory `N1' in `mlp_hls4ml'\ngenerado.v:118: error: Unable to bind wire/reg/memory `N1' in `mlp_hls4ml.$ivl_for_loop5'\ngenerado.v:116: error: Unable to bind wire/reg/memory `N2' in `mlp_hls4ml'\ngenerado.v:129: error: Could not find variable ``z_reg[k]'' in ``mlp_hls4ml''\ngenerado.v:128: error: Unable to bind wire/reg/memory `N2' in `mlp_hls4ml'\ngenerado.v:133: error: Could not find variable ``z_reg[k]'' in ``mlp_hls4ml''\ngenerado.v:132: error: Unable to bind wire/reg/memory `N2' in `mlp_hls4ml'\n57 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 36.2,
+   "tokens": 1585,
+   "tokens_prompt": 11157,
+   "lineas": 115,
+   "objetivo": "mlp_hls4ml",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "or: h['sd0] is not a valid l-value in mlp_hls4ml.\ngenerado.v:28:      : h['sd0] is declared here as wire.\ngenerado.v:63: error: h[k] is not a valid l-value in mlp_hls4ml.\ngenerado.v:28:      : h[k] is declared here as wire.\ngenerado.v:65: error: h[k] is not a valid l-value in mlp_hls4ml.$ivl_for_loop0.\ngenerado.v:28:      : h[k] is declared here as wire.\ngenerado.v:64: error: Unable to bind wire/reg/memory `N0' in `mlp_hls4ml.$ivl_for_loop0'\ngenerado.v:67: error: h[k] is not a valid l-value in mlp_hls4ml.\ngenerado.v:28:      : h[k] is declared here as wire.\ngenerado.v:62: error: Unable to bind wire/reg/memory `N1' in `mlp_hls4ml'\ngenerado.v:71: error: Unable to bind wire/reg/memory `N1' in `mlp_hls4ml.$ivl_for_loop1'\ngenerado.v:69: error: Unable to bind wire/reg/memory `N2' in `mlp_hls4ml'\ngenerado.v:60: warning: @* found no sensitivities so it will never trigger.\ngenerado.v:80: error: h[k] is not a valid l-value in mlp_hls4ml.\ngenerado.v:28:      : h[k] is declared here as wire.\ngenerado.v:80: error: Unable to bind wire/reg/memory `N1' in `mlp_hls4ml'\ngenerado.v:81: error: Unable to bind wire/reg/memory `N2' in `mlp_hls4ml'\ngenerado.v:83: error: h[k] is not a valid l-value in mlp_hls4ml.\ngenerado.v:28:      : h[k] is declared here as wire.\ngenerado.v:83: error: Unable to bind wire/reg/memory `N1' in `mlp_hls4ml'\ngenerado.v:85: error: h[k] is not a valid l-value in mlp_hls4ml.$ivl_for_loop2.\ngenerado.v:28:      : h[k] is declared here as wire.\ngenerado.v:85: error: Unable to bind wire/reg/memory `N1' in `mlp_hls4ml.$ivl_for_loop2'\ngenerado.v:84: error: Unable to bind wire/reg/memory `N0' in `mlp_hls4ml.$ivl_for_loop2'\ngenerado.v:87: error: h[k] is not a valid l-value in mlp_hls4ml.\ngenerado.v:28:      : h[k] is declared here as wire.\ngenerado.v:87: error: Unable to bind wire/reg/memory `N1' in `mlp_hls4ml'\ngenerado.v:88: error: Unable to bind wire/reg/memory `N2' in `mlp_hls4ml'\ngenerado.v:90: error: Unable to bind wire/reg/memory `N2' in `mlp_hls4ml.$ivl_for_loop3'\ngenerado.v:89: error: Unable to bind wire/reg/memory `N1' in `mlp_hls4ml.$ivl_for_loop3'\ngenerado.v:92: error: Unable to bind wire/reg/memory `N2' in `mlp_hls4ml'\ngenerado.v:98: error: Could not find variable ``z_reg[k]'' in ``mlp_hls4ml''\ngenerado.v:98: error: Unable to bind wire/reg/memory `N2' in `mlp_hls4ml'\ngenerado.v:100: error: Could not find variable ``z_reg[k]'' in ``mlp_hls4ml''\ngenerado.v:100: error: Unable to bind wire/reg/memory `N2' in `mlp_hls4ml'\n56 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

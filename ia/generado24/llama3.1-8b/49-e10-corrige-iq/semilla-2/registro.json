@@ -1,0 +1,101 @@
+{
+ "id": "49-e10-corrige-iq",
+ "capitulo": 49,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 8.3,
+   "tokens": 474,
+   "tokens_prompt": 416,
+   "lineas": 51,
+   "objetivo": "corrige_iq",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:23: error: cambia is not a valid l-value in corrige_iq.\ngenerado.v:4:      : cambia is declared here as wire.\ngenerado.v:24: error: retrasa is not a valid l-value in corrige_iq.\ngenerado.v:5:      : retrasa is declared here as wire.\ngenerado.v:45: error: retrasa is not a valid l-value in corrige_iq.\ngenerado.v:5:      : retrasa is declared here as wire.\n3 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 8.8,
+   "tokens": 501,
+   "tokens_prompt": 1062,
+   "lineas": 54,
+   "objetivo": "corrige_iq",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_corrige/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 4,
+    "senales": [
+     "i_o",
+     "q_o"
+    ],
+    "tipo": "reset",
+    "prueba": "test_corrige"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_corrige.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_corrige.py\", line 41, in aleatoria\n                                                            assert await ejecuta(dut, ms, cambia, retrasa, rng) == modelo.corrige(ms, cambia, retrasa)\n                                                          File \"test_corrige.py\", line 29, in ejecuta\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_corrige.desfase (2/2)\nWARNING  cocotb.regression                  test_corrige.desfase failed\n                                                          File \"test_corrige.py\", line 52, in desfase\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_corrige.aleatoria         FAIL          16.00           0.00      14842.49  **\n                                                        ** test_corrige.desfase           FAIL          12.00           0.00      22183.77  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.5,
+   "tipo_fallo": "reset",
+   "segundos_juez": 0.5
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 12.7,
+   "tokens": 709,
+   "tokens_prompt": 1847,
+   "lineas": 71,
+   "objetivo": "corrige_iq",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:44: error: retrasa is not a valid l-value in corrige_iq.\ngenerado.v:5:      : retrasa is declared here as wire.\ngenerado.v:59: error: retrasa is not a valid l-value in corrige_iq.\ngenerado.v:5:      : retrasa is declared here as wire.\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 12.3,
+   "tokens": 674,
+   "tokens_prompt": 2690,
+   "lineas": 71,
+   "objetivo": "corrige_iq",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:44: error: retrasa is not a valid l-value in corrige_iq.\ngenerado.v:5:      : retrasa is declared here as wire.\ngenerado.v:59: error: retrasa is not a valid l-value in corrige_iq.\ngenerado.v:5:      : retrasa is declared here as wire.\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

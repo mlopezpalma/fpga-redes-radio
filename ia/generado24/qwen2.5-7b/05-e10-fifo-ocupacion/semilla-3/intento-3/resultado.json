@@ -1,0 +1,32 @@
+{
+ "intento": 3,
+ "segundos_generacion": 14.1,
+ "tokens": 711,
+ "tokens_prompt": 5001,
+ "lineas": 88,
+ "objetivo": "fifo_ocupacion",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": false,
+ "simulacion": {
+  "test_fifo_ocupacion/icarus": {
+   "pasan": 0,
+   "fallan": 3,
+   "segundos": 1.2
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 92,
+  "senales": [
+   "llena"
+  ],
+  "lsb1": 1.0,
+  "prueba": "test_fifo_ocupacion"
+ },
+ "errores_sim": "333.0, 'r', 142, 1, 1, 0)), ((120333.0, 'r', 0, 1, 0, 15), (120333.0, 'r', 244, 1, 0....0, 'r', 0, 1, 0, 1), (159333.0, 'r', 86, 1, 0, 1)), ((172333.0, 'r', 1, 1, 1, 10), (172333.0, 'r', 55, 1, 1, 0)), ...]\nINFO     cocotb.regression                  running test_fifo_ocupacion.lector_rapido (2/3)\nWARNING  cocotb.regression                  test_fifo_ocupacion.lector_rapido failed\n                                                          File \"test_fifo_ocupacion.py\", line 85, in lector_rapido\n                                                        AssertionError: 2947 flancos distintos del modelo, el primero ((30088334.0, 'r', None, 0, 1, 6), (30088334.0, 'r', None, 0, 1, 0))\n                                                        assert not [((30088334.0, 'r', None, 0, 1, 6), (30088334.0, 'r', None, 0, 1, 0)), ((30098334.0, 'r', None, 0, 1, 6), (30098334.0,...0, 1, 6), (30128334.0, 'r', None, 0, 1, 0)), ((30138334.0, 'r', None, 0, 0, 7), (30138334.0, 'r', None, 0, 0, 1)), ...]\nINFO     cocotb.regression                  running test_fifo_ocupacion.relojes_lejanos (3/3)\nWARNING  cocotb.regression                  test_fifo_ocupacion.relojes_lejanos failed\n                                                          File \"test_fifo_ocupacion.py\", line 92, in relojes_lejanos\n                                                        AssertionError: 2340 flancos distintos del modelo, el primero ((60118335.0, 'w', 1), (60118335.0, 'w', 0))\n                                                        assert not [((60118335.0, 'w', 1), (60118335.0, 'w', 0)), ((60125335.0, 'w', 1), (60125335.0, 'w', 0)), ((60132335.0, 'w', 1), (6...(60139335.0, 'w', 0)), ((60146335.0, 'w', 1), (60146335.0, 'w', 0)), ((60153335.0, 'w', 1), (60153335.0, 'w', 0)), ...]\nINFO     cocotb.regression                  *********************************************************************************************\n                                                        ** test_fifo_ocupacion.escritor_rapido   FAIL       30045.00           0.36      84513.80  **\n                                                        ** test_fifo_ocupacion.lector_rapido     FAIL       30038.33           0.35      86937.61  **\n                                                        ** test_fifo_ocupacion.relojes_lejanos   FAIL       28031.50           0.30      94262.33  **\n                                                        *********************************************************************************************",
+ "segundos_banco": 1.7,
+ "tipo_fallo": "no sintetizable"
+}

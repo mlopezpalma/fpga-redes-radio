@@ -1,0 +1,53 @@
+```yaml
+nombre: 13b-axis
+titulo: GANANCIA de 16 bits con AXI4-Stream
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: axis_ganancia
+  ficheros: [rtl/axis_ganancia.v]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 256, puerto: ganancia, descripcion: Ganancia}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: Cuenta de entrada}
+flujos:
+  entrada:
+    - nombre: x
+      datos: s_axis_tdata
+      valido: s_axis_tvalid
+      listo: m_axis_tready
+      signo: true
+  salida:
+    - nombre: y
+      datos: m_axis_tdata
+      valido: m_axis_tvalid
+      listo: ~s_axis_tlast
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: ganancia, puerto: ganancia_o, descripcion: Salida de la ganancia, reposo: 256}
+prueba:
+  parametros: {F_CLK: 100000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: random
+      programa: 
+        - {CTRL.EN: 1}
+        - {s_axis_tdata: "[32767] + [0]*45"}
+      salidas: {m_axis_tdata: "modelo.ganancia(x, g)"}
+    - nombre: saturacion_positiva
+      programa: 
+        - {CTRL.EN: 1}
+        - {s_axis_tdata: "[32768] + [0]*45"}
+      salidas: {m_axis_tdata: "modelo.ganancia(x, g)"}
+    - nombre: saturacion_negativa
+      programa: 
+        - {CTRL.EN: 1}
+        - {s_axis_tdata: "[-32768] + [0]*45"}
+      salidas: {m_axis_tdata: "modelo.ganancia(x, g)"}
+```

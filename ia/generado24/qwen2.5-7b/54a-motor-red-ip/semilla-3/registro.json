@@ -1,0 +1,79 @@
+{
+ "id": "54a-motor-red-ip",
+ "capitulo": 54,
+ "tipo": "ip",
+ "juez": "ip-yaml",
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "yaml",
+ "adjuntos": [
+  "herramientas/ip.py (cabecera: el formato de ip.yaml)",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 22.0,
+   "tokens": 909,
+   "tokens_prompt": 7200,
+   "espera_cerrojo": 0.0,
+   "lineas": 67,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml ilegible",
+   "errores": "  File \"parser.py\", line 549, in parse_flow_mapping_key\n    raise ParserError(\"while parsing a flow mapping\", self.marks[-1],\nyaml.parser.ParserError: while parsing a flow mapping\n  in \"<unicode string>\", line 54, column 5:\n      - {nombre: mem_dir[AM-1:0], puerto ... \n        ^\nexpected ',' or '}', but got '['\n  in \"<unicode string>\", line 54, column 21:\n      - {nombre: mem_dir[AM-1:0], puerto: mem_dir[19:0], ... \n                        ^",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 19.0,
+   "tokens": 915,
+   "tokens_prompt": 8279,
+   "espera_cerrojo": 0.0,
+   "lineas": 79,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml ilegible",
+   "errores": "  File \"parser.py\", line 549, in parse_flow_mapping_key\n    raise ParserError(\"while parsing a flow mapping\", self.marks[-1],\nyaml.parser.ParserError: while parsing a flow mapping\n  in \"<unicode string>\", line 77, column 17:\n          entradas: {ent_dato[7*P-1:0]: \"[32767] + [ ... \n                    ^\nexpected ',' or '}', but got '['\n  in \"<unicode string>\", line 77, column 26:\n          entradas: {ent_dato[7*P-1:0]: \"[32767] + [0]*45\"}\n                             ^",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 19.5,
+   "tokens": 912,
+   "tokens_prompt": 9381,
+   "espera_cerrojo": 0.0,
+   "lineas": 79,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml ilegible",
+   "errores": "  File \"scanner.py\", line 577, in fetch_value\n    raise ScannerError(None, None,\nyaml.scanner.ScannerError: mapping values are not allowed here\n  in \"<unicode string>\", line 77, column 34:\n          entradas: ent_dato[7*P-1:0]: \"[32767] + [0]*45\"\n                                     ^",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 20.0,
+   "tokens": 913,
+   "tokens_prompt": 10415,
+   "espera_cerrojo": 0.0,
+   "lineas": 79,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml ilegible",
+   "errores": "  File \"parser.py\", line 483, in parse_flow_sequence_entry\n    raise ParserError(\"while parsing a flow sequence\", self.marks[-1],\nyaml.parser.ParserError: while parsing a flow sequence\n  in \"<unicode string>\", line 77, column 17:\n          entradas: [ent_dato[7*P-1:0]: \"[32767] + [ ... \n                    ^\nexpected ',' or ']', but got '['\n  in \"<unicode string>\", line 77, column 26:\n          entradas: [ent_dato[7*P-1:0]: \"[32767] + [0]*45\"]\n                             ^",
+   "segundos_juez": 0.1
+  }
+ ],
+ "fin": true
+}

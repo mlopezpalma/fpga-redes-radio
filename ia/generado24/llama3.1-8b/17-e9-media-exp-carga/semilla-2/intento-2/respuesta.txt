@@ -1,0 +1,48 @@
+El problema se debe a que estoy asignando directamente las variables `y` y `y_val` en la línea final del módulo, lo cual no es posible ya que `y` y `y_val` son reglas (reg) y no pueden ser asignadas de esta manera.
+
+Aquí te dejo el código corregido:
+
+```verilog
+module media_exp_carga(
+  input  clk,
+  input  rst_n,
+  input  [W-1:0] x,
+  input  x_val,
+  input  carga,
+  output reg signed [G-1:0] y,
+  output wire [1:0] y_val
+);
+
+parameter W = 16, K = 4, G = 4;
+
+reg [W-1:0] acc;
+reg v1, v2;
+
+always @(posedge clk)
+begin
+  if (rst_n == 1'b0)
+    acc <= 0;
+  else begin
+    y <= ((acc + (1 << (G - 1))) >> G);
+    if (x_val) begin
+      if (carga) begin
+        acc <= x << G;
+      end else begin
+        acc <= acc + (((x << G) - acc) >> K);
+      end
+    end
+    v2 <= x_val;
+  end
+end
+
+assign y_val = v2;
+
+initial begin
+  $dumpfile("media_exp_carga.vcd");
+  $dumpvars(0, media_exp_carga);
+end
+
+endmodule
+```
+
+En este código, he cambiado el tipo de `y` a `reg signed [G-1:0]`, y he movido la asignación de `y_val` a una línea aparte usando un `assign`. De esta manera, la asignación se hace correctamente y el compilador no genera errores.

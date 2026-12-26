@@ -1,0 +1,42 @@
+nombre: sigma_delta
+titulo: Núcleo Sigma-Delta de Orden 2
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: sigma_delta_ts
+  ficheros: [rtl/sigma_delta_ts.v]
+parametros:
+  W:     {valor: 16, descripcion: Bits}
+  ORDEN: {valor: 2, expone: true, descripcion: Orden del filtro (1 o 2)}
+  G:     {valor: 5, descripcion: Bits de guardia}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita el núcleo mientras valga 1}
+  - nombre: MUESTRA
+    acceso: rw
+    puerto: muestra
+    reset: 0
+    descripcion: Entrada de muestra x[n]
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: MUESTRA, programa: {CTRL.EN: 1}, arranque: 0, ciclos: 200, salidas: "{'MUESTRA': [0] * 45 + [12000] * 300 + [-30000] * 600}"}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: entrada
+      programa: {CTRL.EN: 1, MUESTRA: 12000}
+      entradas: {x: "[12000] * 300 + [-30000] * 600"}
+      salidas: {y: "modelo.sigma_delta(x, W=16, ORDEN=2, G=5)[LATENCIA:]"}

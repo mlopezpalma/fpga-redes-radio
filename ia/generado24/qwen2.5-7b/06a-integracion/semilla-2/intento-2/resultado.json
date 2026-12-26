@@ -1,0 +1,14 @@
+{
+ "intento": 2,
+ "segundos_generacion": 7.6,
+ "tokens": 413,
+ "tokens_prompt": 1868,
+ "espera_cerrojo": 0.0,
+ "lineas": 48,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "C que no compila",
+ "errores": " of function ‘clock_gettime’ [-Werror=implicit-function-declaration]\n   32 |     clock_gettime(CLOCK_MONOTONIC_RAW, &start);\n      |     ^~~~~~~~~~~~~\nbarrido.c:32:19: error: ‘CLOCK_MONOTONIC_RAW’ undeclared (first use in this function)\n   32 |     clock_gettime(CLOCK_MONOTONIC_RAW, &start);\n      |                   ^~~~~~~~~~~~~~~~~~~\nbarrido.c:32:19: note: each undeclared identifier is reported only once for each function it appears in\nbarrido.c:34:23: error: comparison of integer expressions of different signedness: ‘int’ and ‘unsigned int’ [-Werror=sign-compare]\n   34 |     for (int i = 0; i < BARRIDO_TAMANO * 10; i++) { // 10 segundos a 100ms intervalos\n      |                       ^\nbarrido.c:40:9: error: implicit declaration of function ‘nanosleep’ [-Werror=implicit-function-declaration]\n   40 |         nanosleep(&((struct timespec){.tv_sec = 0, .tv_nsec = 10000000}), NULL);\n      |         ^~~~~~~~~\nbarrido.c:40:40: error: ‘struct timespec’ has no member named ‘tv_sec’\n   40 |         nanosleep(&((struct timespec){.tv_sec = 0, .tv_nsec = 10000000}), NULL);\n      |                                        ^~~~~~\nbarrido.c:40:49: error: excess elements in struct initializer [-Werror]\n   40 |         nanosleep(&((struct timespec){.tv_sec = 0, .tv_nsec = 10000000}), NULL);\n      |                                                 ^\nbarrido.c:40:49: note: (near initialization for ‘(anonymous)’)\nbarrido.c:40:53: error: ‘struct timespec’ has no member named ‘tv_nsec’\n   40 |         nanosleep(&((struct timespec){.tv_sec = 0, .tv_nsec = 10000000}), NULL);\n      |                                                     ^~~~~~~\nbarrido.c:40:63: error: excess elements in struct initializer [-Werror]\n   40 |         nanosleep(&((struct timespec){.tv_sec = 0, .tv_nsec = 10000000}), NULL);\n      |                                                               ^~~~~~~~\nbarrido.c:40:63: note: (near initialization for ‘(anonymous)’)\nbarrido.c:40:38: error: invalid use of undefined type ‘struct timespec’\n   40 |         nanosleep(&((struct timespec){.tv_sec = 0, .tv_nsec = 10000000}), NULL);\n      |                                      ^\nbarrido.c:31:28: error: unused variable ‘end’ [-Werror=unused-variable]\n   31 |     struct timespec start, end;\n      |                            ^~~\nbarrido.c:31:21: error: unused variable ‘start’ [-Werror=unused-variable]\n   31 |     struct timespec start, end;\n      |                     ^~~~~\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

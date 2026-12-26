@@ -1,0 +1,61 @@
+```yaml
+nombre: fm_discriminador
+titulo: Discriminador de FM con CORDIC y deénfasis
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: fm_discriminador_ts
+  ficheros: [rtl/fm_discriminador_ts.v]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  W: {valor: 16, descripcion: bits de frecuencia}
+  F: {valor: 8, descripcion: bits de audio}
+  ALFA: {valor: 5240, descripcion: constante de deénfasis}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el procesamiento}
+  - {nombre: ESTADO, acceso: ro, puerto: ocupacion, descripción: ocupación del FIFO de salida}
+flujos:
+  entrada:
+    - nombre: i_ent
+      datos: i_ent
+      valido: i_val
+      listo: "~llena"
+      signo: true
+    - nombre: q_ent
+      datos: q_ent
+      valido: q_val
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: audio
+      datos: y_audio
+      valido: y_val_audio
+      listo: ...
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: [i_ent, q_ent]
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: clk, puerto: clk, descripcion: reloj de la IP}
+prueba:
+  parametros: {F_CLK: 240000, W: 16, F: 8, ALFA: 5240}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: entrada
+      programa: 
+        - {CTRL.EN: 1}
+        - {i_ent: "[32767] + [0]*45"}
+        - {q_ent: "[32767] + [0]*45"}
+      salidas: {y_audio: "modelo.fm([(i, q) for i, q in zip(i_ent, q_ent)], f=F, alfa=ALFA)"}
+  conduit:
+    - {nombre: estado, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "ESTADO.ocupacion"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {i_ent: [90], q_ent: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

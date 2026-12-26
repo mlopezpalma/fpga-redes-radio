@@ -1,0 +1,95 @@
+{
+ "id": "17-e8-media-exp-k",
+ "capitulo": 17,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_media_exp_k.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 12.9,
+   "tokens": 711,
+   "tokens_prompt": 988,
+   "lineas": 52,
+   "objetivo": "media_exp_k",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:7: error: Unable to bind parameter `W' in `media_exp_k'\ngenerado.v:7: error: Unable to bind parameter `G' in `media_exp_k'\ngenerado.v:7: error: Dimensions must be constant.\ngenerado.v:7       : This MSB expression violates the rule: ((W)+(G))+('sd1)\ngenerado.v:12: error: Unable to bind parameter `LATENCIA' in `media_exp_k'\ngenerado.v:12: error: Dimensions must be constant.\ngenerado.v:12       : This MSB expression violates the rule: (LATENCIA)-('sd1)\ngenerado.v:6: error: Unable to bind parameter `KB' in `media_exp_k'\ngenerado.v:6: error: Dimensions must be constant.\ngenerado.v:6       : This MSB expression violates the rule: (KB)-('sd1)\ngenerado.v:5: error: Unable to bind parameter `W' in `media_exp_k'\ngenerado.v:5: error: Dimensions must be constant.\ngenerado.v:5       : This MSB expression violates the rule: (W)-('sd1)\ngenerado.v:8: error: Unable to bind parameter `W' in `media_exp_k'\ngenerado.v:8: error: Dimensions must be constant.\ngenerado.v:8       : This MSB expression violates the rule: (W)-('sd1)\ngenerado.v:13: error: Unable to bind parameter `W' in `media_exp_k'\ngenerado.v:13: error: Dimensions must be constant.\ngenerado.v:13       : This MSB expression violates the rule: (W)-('sd1)\ngenerado.v:22: error: Unable to bind wire/reg/memory `G' in `media_exp_k'\ngenerado.v:23: error: Unable to bind wire/reg/memory `G' in `media_exp_k'\ngenerado.v:23: error: Unable to bind wire/reg/memory `G' in `media_exp_k'\ngenerado.v:33: error: acc_reg Unable to assign to unresolved wires.\ngenerado.v:34: error: y_reg Unable to assign to unresolved wires.\ngenerado.v:37: error: acc_reg Unable to assign to unresolved wires.\ngenerado.v:38: error: y_reg Unable to assign to unresolved wires.\n20 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 11.0,
+   "tokens": 594,
+   "tokens_prompt": 2253,
+   "lineas": 59,
+   "objetivo": "media_exp_k",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:7: error: Unable to bind parameter `W' in `media_exp_k'\ngenerado.v:7: error: Unable to bind parameter `G' in `media_exp_k'\ngenerado.v:7: error: Dimensions must be constant.\ngenerado.v:7       : This MSB expression violates the rule: ((W)+(G))+('sd1)\ngenerado.v:12: error: Unable to bind parameter `LATENCIA' in `media_exp_k'\ngenerado.v:12: error: Dimensions must be constant.\ngenerado.v:12       : This MSB expression violates the rule: (LATENCIA)-('sd1)\ngenerado.v:12: error: Unable to bind parameter `W' in `media_exp_k'\ngenerado.v:12: error: Unable to bind parameter `G' in `media_exp_k'\ngenerado.v:12: error: Dimensions must be constant.\ngenerado.v:12       : This MSB expression violates the rule: ((W)+(G))+('sd1)\ngenerado.v:6: error: Unable to bind parameter `KB' in `media_exp_k'\ngenerado.v:6: error: Dimensions must be constant.\ngenerado.v:6       : This MSB expression violates the rule: (KB)-('sd1)\ngenerado.v:5: error: Unable to bind parameter `W' in `media_exp_k'\ngenerado.v:5: error: Dimensions must be constant.\ngenerado.v:5       : This MSB expression violates the rule: (W)-('sd1)\ngenerado.v:8: error: Unable to bind parameter `W' in `media_exp_k'\ngenerado.v:8: error: Dimensions must be constant.\ngenerado.v:8       : This MSB expression violates the rule: (W)-('sd1)\ngenerado.v:13: error: Unable to bind parameter `W' in `media_exp_k'\ngenerado.v:13: error: Dimensions must be constant.\ngenerado.v:13       : This MSB expression violates the rule: (W)-('sd1)\ngenerado.v:22: error: Unable to bind wire/reg/memory `G' in `media_exp_k'\ngenerado.v:23: error: Unable to bind wire/reg/memory `G' in `media_exp_k'\ngenerado.v:23: error: Unable to bind wire/reg/memory `G' in `media_exp_k'\ngenerado.v:32: error: acc_reg Unable to assign to unresolved wires.\ngenerado.v:35: error: acc_reg Unable to assign to unresolved wires.\ngenerado.v:45: error: Unable to bind wire/reg/memory `G' in `media_exp_k'\ngenerado.v:45: error: Unable to bind wire/reg/memory `G' in `media_exp_k'\n23 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 11.4,
+   "tokens": 596,
+   "tokens_prompt": 3492,
+   "lineas": 65,
+   "objetivo": "media_exp_k",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:38: error: acc_reg Unable to assign to unresolved wires.\ngenerado.v:41: error: acc_reg Unable to assign to unresolved wires.\ngenerado.v:48: error: y_reg Unable to assign to unresolved wires.\ngenerado.v:51: error: y_reg Unable to assign to unresolved wires.\n4 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 10.5,
+   "tokens": 550,
+   "tokens_prompt": 4210,
+   "lineas": 62,
+   "objetivo": "media_exp_k",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_media_exp_k/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_media_exp_k.cada_k failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_media_exp_k.py\", line 39, in cada_k\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: media_exp_k contains no child object named rst\nINFO     cocotb.regression                  running test_media_exp_k.aleatoria (2/2)\nWARNING  cocotb.regression                  test_media_exp_k.aleatoria failed\n                                                          File \"test_media_exp_k.py\", line 46, in aleatoria\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_media_exp_k.cada_k        FAIL           0.00           0.00          0.00  **\n                                                        ** test_media_exp_k.aleatoria     FAIL           0.00           0.00          0.00  **\n                                                        **************************************************************************************",
+   "segundos_banco": 1.4,
+   "tipo_fallo": "signo",
+   "segundos_juez": 1.4
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

@@ -1,0 +1,46 @@
+                              AssertionError: 8192 ciclos distintos del modelo
+                                                        assert 8192 == 0
+164163.00ns INFO     cocotb.regression                  running test_mac.aleatoria (4/6)
+                                                            5000 ciclos al azar (semilla 2): 80 % con dato, 5 % empiezan suma nueva.
+214224.00ns WARNING  cocotb.regression                  test_mac.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/02-e10-mac48/semilla-3/intento-3/hdl/02-e10-mac48/tb/test_mac.py", line 91, in aleatoria
+                                                            await ejecuta(dut, aleatorio(random.Random(2), 5000))
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/02-e10-mac48/semilla-3/intento-3/hdl/02-e10-mac48/tb/test_mac.py", line 45, in ejecuta
+                                                            assert errores == 0, f"{errores} ciclos distintos del modelo"
+                                                        AssertionError: 4999 ciclos distintos del modelo
+                                                        assert 4999 == 0
+214224.00ns INFO     cocotb.regression                  running test_mac.reset_en_marcha (5/6)
+                                                            Un reset a mitad de una suma pone a cero el acumulador y la validez.
+214785.00ns WARNING  cocotb.regression                  test_mac.reset_en_marcha failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/02-e10-mac48/semilla-3/intento-3/hdl/02-e10-mac48/tb/test_mac.py", line 99, in reset_en_marcha
+                                                            await ejecuta(dut, aleatorio(rng, 50))
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/02-e10-mac48/semilla-3/intento-3/hdl/02-e10-mac48/tb/test_mac.py", line 45, in ejecuta
+                                                            assert errores == 0, f"{errores} ciclos distintos del modelo"
+                                                        AssertionError: 49 ciclos distintos del modelo
+                                                        assert 49 == 0
+214785.00ns INFO     cocotb.regression                  running test_mac.arranque (6/6)
+                                                            Traza del diagrama de tiempos: dos sumas de cuatro productos.
+214936.01ns WARNING  cocotb.regression                  test_mac.arranque failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/02-e10-mac48/semilla-3/intento-3/hdl/02-e10-mac48/tb/test_mac.py", line 113, in arranque
+                                                            await ejecuta(dut, ent)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/02-e10-mac48/semilla-3/intento-3/hdl/02-e10-mac48/tb/test_mac.py", line 45, in ejecuta
+                                                            assert errores == 0, f"{errores} ciclos distintos del modelo"
+                                                        AssertionError: 9 ciclos distintos del modelo
+                                                        assert 9 == 0
+214936.01ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_mac.producto_escalar      FAIL         211.00           0.00     114703.90  **
+                                                        ** test_mac.extremos              FAIL       81971.00           0.58     141919.81  **
+                                                        ** test_mac.desborda              FAIL       81981.00           0.57     145065.11  **
+                                                        ** test_mac.aleatoria             FAIL       50061.00           0.36     138648.09  **
+                                                        ** test_mac.reset_en_marcha       FAIL         561.00           0.00     143639.31  **
+                                                        ** test_mac.arranque              FAIL         151.00           0.00      97237.81  **
+                                                        **************************************************************************************
+                                                        ** TESTS=6 PASS=0 FAIL=6 SKIP=0             214936.01           1.51     142044.67  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/llama3.1-8b/02-e10-mac48/s3-k3/02-e10-mac48/icarus-test_mac/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_mac/icarus": {"pasan": 0, "fallan": 6, "segundos": 1.7}}}

@@ -1,0 +1,80 @@
+{
+ "id": "38c-driver",
+ "capitulo": 38,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "hdl/38c-pwm/ip/sw/pwm_centrado.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 11.5,
+   "tokens": 625,
+   "tokens_prompt": 1169,
+   "espera_cerrojo": 0.0,
+   "lineas": 38,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": ":47:62: note: in definition of macro ‘PWM_CENTRADO_PON’\n   47 | #define PWM_CENTRADO_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                              ^\npwm_lazo.c: In function ‘pwm_valle’:\npwm_lazo.c:25:20: error: comparison of unsigned expression in ‘< 0’ is always false [-Werror=type-limits]\n   25 |     ciclo = (ciclo < 0) ? 0 : ((ciclo > PWM_CENTRADO_REG(base,\n      |                    ^\nIn file included from pwm_lazo.c:1:\npwm_lazo.c:31:27: error: ‘PWM_CENTRADO_ESTADO_VALLE_POS_POS’ undeclared (first use in this function); did you mean ‘PWM_CENTRADO_ESTADO_VALLE_POS’?\n   31 |         ~PWM_CENTRADO_PON(PWM_CENTRADO_ESTADO_VALLE_POS, 1);\n      |                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\npwm_centrado.h:47:51: note: in definition of macro ‘PWM_CENTRADO_PON’\n   47 | #define PWM_CENTRADO_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                   ^\npwm_lazo.c:31:27: error: ‘PWM_CENTRADO_ESTADO_VALLE_POS_MSK’ undeclared (first use in this function); did you mean ‘PWM_CENTRADO_ESTADO_VALLE_POS’?\n   31 |         ~PWM_CENTRADO_PON(PWM_CENTRADO_ESTADO_VALLE_POS, 1);\n      |                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\npwm_centrado.h:47:62: note: in definition of macro ‘PWM_CENTRADO_PON’\n   47 | #define PWM_CENTRADO_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                              ^\npwm_lazo.c:33:26: error: ‘PWM_CENTRADO_CICLO_VALOR_POS_POS’ undeclared (first use in this function); did you mean ‘PWM_CENTRADO_CICLO_VALOR_POS’?\n   33 |         PWM_CENTRADO_PON(PWM_CENTRADO_CICLO_VALOR_POS, ciclo);\n      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\npwm_centrado.h:47:51: note: in definition of macro ‘PWM_CENTRADO_PON’\n   47 | #define PWM_CENTRADO_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                   ^\npwm_lazo.c:33:26: error: ‘PWM_CENTRADO_CICLO_VALOR_POS_MSK’ undeclared (first use in this function); did you mean ‘PWM_CENTRADO_CICLO_VALOR_MSK’?\n   33 |         PWM_CENTRADO_PON(PWM_CENTRADO_CICLO_VALOR_POS, ciclo);\n      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\npwm_centrado.h:47:62: note: in definition of macro ‘PWM_CENTRADO_PON’\n   47 | #define PWM_CENTRADO_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                              ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 14.0,
+   "tokens": 749,
+   "tokens_prompt": 2602,
+   "espera_cerrojo": 0.0,
+   "lineas": 38,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": " ‘PWM_CENTRADO_ESTADO_VALLE_POS_MSK_MSK’ undeclared (first use in this function); did you mean ‘PWM_CENTRADO_ESTADO_VALLE_POS’?\n   31 |         ~PWM_CENTRADO_PON(PWM_CENTRADO_ESTADO_VALLE_POS_MSK, 1);\n      |                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\npwm_centrado.h:47:62: note: in definition of macro ‘PWM_CENTRADO_PON’\n   47 | #define PWM_CENTRADO_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                              ^\npwm_lazo.c:33:26: error: ‘PWM_CENTRADO_CICLO_VALOR_POS_POS’ undeclared (first use in this function); did you mean ‘PWM_CENTRADO_CICLO_VALOR_POS’?\n   33 |         PWM_CENTRADO_PON(PWM_CENTRADO_CICLO_VALOR_POS, ciclo);\n      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\npwm_centrado.h:47:51: note: in definition of macro ‘PWM_CENTRADO_PON’\n   47 | #define PWM_CENTRADO_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                   ^\npwm_lazo.c:33:26: error: ‘PWM_CENTRADO_CICLO_VALOR_POS_MSK’ undeclared (first use in this function); did you mean ‘PWM_CENTRADO_CICLO_VALOR_MSK’?\n   33 |         PWM_CENTRADO_PON(PWM_CENTRADO_CICLO_VALOR_POS, ciclo);\n      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\npwm_centrado.h:47:62: note: in definition of macro ‘PWM_CENTRADO_PON’\n   47 | #define PWM_CENTRADO_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                              ^\npwm_lazo.c:36:26: error: ‘PWM_CENTRADO_ESTADO_VALLE_MSK_POS’ undeclared (first use in this function); did you mean ‘PWM_CENTRADO_ESTADO_VALLE_POS’?\n   36 |         PWM_CENTRADO_PON(PWM_CENTRADO_ESTADO_VALLE_MSK, 1);\n      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\npwm_centrado.h:47:51: note: in definition of macro ‘PWM_CENTRADO_PON’\n   47 | #define PWM_CENTRADO_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                   ^\npwm_lazo.c:36:26: error: ‘PWM_CENTRADO_ESTADO_VALLE_MSK_MSK’ undeclared (first use in this function); did you mean ‘PWM_CENTRADO_ESTADO_VALLE_MSK’?\n   36 |         PWM_CENTRADO_PON(PWM_CENTRADO_ESTADO_VALLE_MSK, 1);\n      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\npwm_centrado.h:47:62: note: in definition of macro ‘PWM_CENTRADO_PON’\n   47 | #define PWM_CENTRADO_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                              ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 25.6,
+   "tokens": 1341,
+   "tokens_prompt": 4142,
+   "espera_cerrojo": 0.0,
+   "lineas": 55,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": true,
+   "a_mano": [],
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "No incluye la cabecera generada (pwm_centrado.h). Faltan las funciones pedidas: pwm_inicia, pwm_valle.",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 36.0,
+   "tokens": 1849,
+   "tokens_prompt": 5553,
+   "espera_cerrojo": 0.0,
+   "lineas": 55,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": true,
+   "a_mano": [],
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "No incluye la cabecera generada (pwm_centrado.h). Faltan las funciones pedidas: pwm_inicia, pwm_valle.",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true
+}

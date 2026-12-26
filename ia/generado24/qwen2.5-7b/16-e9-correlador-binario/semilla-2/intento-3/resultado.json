@@ -1,0 +1,32 @@
+{
+ "intento": 3,
+ "segundos_generacion": 9.7,
+ "tokens": 547,
+ "tokens_prompt": 2323,
+ "lineas": 43,
+ "objetivo": "correlador_binario",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": false,
+ "simulacion": {
+  "test_binario/icarus": {
+   "pasan": 0,
+   "fallan": 2,
+   "segundos": 0.4
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 5,
+  "senales": [
+   "y"
+  ],
+  "lsb1": 0.0,
+  "prueba": "test_binario"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_binario.extremos failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_binario.py\", line 39, in extremos\n                                                            assert [y for _, y in vistas] == modelo.bloques(xs)\n                                                        AssertionError: assert [] == [-1024, -8164, 8156]\n                                                         +  where [-1024, -8164, 8156] = <function bloques at 0x77b21ecf1480>([-128, -128, -128, -128, -128, -128, ...])\nWARNING  cocotb.regression                  test_binario.aleatoria failed\n                                                          File \"test_binario.py\", line 49, in aleatoria\n                                                        AssertionError: assert [0, 0, 0, 0, 0, 0, ...] == [-147, -858, 689, -1326, -519, -114, ...]\n                                                         +  where [-147, -858, 689, -1326, -519, -114, ...] = <function bloques at 0x77b21ecf1480>([57, 112, 118, 17, 85, -12, ...])\n                                                        ** test_binario.extremos          FAIL        2045.00           0.02     114680.74  **\n                                                        ** test_binario.aleatoria         FAIL       25495.00           0.22     114750.39  **\n                                                        **************************************************************************************",
+ "segundos_banco": 0.8,
+ "tipo_fallo": "no sintetizable"
+}

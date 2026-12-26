@@ -1,0 +1,14 @@
+{
+ "intento": 2,
+ "segundos_generacion": 25.1,
+ "tokens": 1327,
+ "tokens_prompt": 2989,
+ "espera_cerrojo": 0.0,
+ "lineas": 94,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "sin la cabecera",
+ "errores": "~~~~~~~~~~~~~~~~~~~~~~~~~\nganancia.c: In function ‘ganancia_q_borra_estado_desb’:\nganancia.c:54:43: error: ‘GANANCIA_Q_ESTADO_OFS’ undeclared (first use in this function); did you mean ‘GANANCIA_Q_TAMANO’?\n   54 |     uint32_t valor = GANANCIA_Q_REG(base, GANANCIA_Q_ESTADO_OFS) & ~GANANCIA_Q_ESTADO_DESB_MSK;\n      |                                           ^~~~~~~~~~~~~~~~~~~~~\n      |                                           GANANCIA_Q_TAMANO\nganancia.c:54:69: error: ‘GANANCIA_Q_ESTADO_DESB_MSK’ undeclared (first use in this function)\n   54 |     uint32_t valor = GANANCIA_Q_REG(base, GANANCIA_Q_ESTADO_OFS) & ~GANANCIA_Q_ESTADO_DESB_MSK;\n      |                                                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~\nganancia.c: In function ‘main’:\nganancia.c:64:22: error: implicit declaration of function ‘strtoul’ [-Werror=implicit-function-declaration]\n   64 |     uintptr_t base = strtoul(argv[1], NULL, 16);\n      |                      ^~~~~~~\nganancia.c:85:44: error: ‘GANANCIA_Q_ESTADO_OFS’ undeclared (first use in this function); did you mean ‘GANANCIA_Q_TAMANO’?\n   85 |     uint32_t estado = GANANCIA_Q_REG(base, GANANCIA_Q_ESTADO_OFS);\n      |                                            ^~~~~~~~~~~~~~~~~~~~~\n      |                                            GANANCIA_Q_TAMANO\nganancia.c:87:18: error: ‘GANANCIA_Q_ESTADO_DESB_MSK’ undeclared (first use in this function)\n   87 |     if (estado & GANANCIA_Q_ESTADO_DESB_MSK) {\n      |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~\nganancia.c: In function ‘ganancia_q_comprueba’:\nganancia.c:11:1: error: control reaches end of non-void function [-Werror=return-type]\n   11 | }\n      | ^\nganancia.c: In function ‘ganancia_q_ctrl_modo’:\nganancia.c:15:1: error: control reaches end of non-void function [-Werror=return-type]\n   15 | }\n      | ^\nganancia.c: In function ‘ganancia_q_ctrl_sat’:\nganancia.c:24:1: error: control reaches end of non-void function [-Werror=return-type]\n   24 | }\n      | ^\nganancia.c: In function ‘ganancia_q_ctrl_irq_en’:\nganancia.c:33:1: error: control reaches end of non-void function [-Werror=return-type]\n   33 | }\n      | ^\nganancia.c: In function ‘ganancia_q_b_valor’:\nganancia.c:42:1: error: control reaches end of non-void function [-Werror=return-type]\n   42 | }\n      | ^\nganancia.c: In function ‘ganancia_q_estado_desb’:\nganancia.c:51:1: error: control reaches end of non-void function [-Werror=return-type]\n   51 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

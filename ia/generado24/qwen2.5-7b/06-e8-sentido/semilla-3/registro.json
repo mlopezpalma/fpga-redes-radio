@@ -1,0 +1,155 @@
+{
+ "id": "06-e8-sentido",
+ "capitulo": 6,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_sentido.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 8.9,
+   "tokens": 468,
+   "tokens_prompt": 1816,
+   "lineas": 69,
+   "objetivo": "barrido_sentido",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_sentido/icarus": {
+     "pasan": 0,
+     "fallan": 3,
+     "segundos": 0.5
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "led"
+    ],
+    "lsb1": 0.0,
+    "prueba": "test_sentido"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_sentido.barrido_libre failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_sentido.py\", line 48, in barrido_libre\n                                                            assert e == 0, f\"{e} discrepancias con el modelo\"\n                                                        AssertionError: 146 discrepancias con el modelo\n                                                        assert 146 == 0\nINFO     cocotb.regression                  running test_sentido.rebote_corto_no_cuenta (2/3)\nWARNING  cocotb.regression                  test_sentido.rebote_corto_no_cuenta failed\n                                                          File \"test_sentido.py\", line 62, in rebote_corto_no_cuenta\n                                                        AssertionError: 126 discrepancias con el modelo\n                                                        assert 126 == 0\nINFO     cocotb.regression                  running test_sentido.aleatoria (3/3)\nWARNING  cocotb.regression                  test_sentido.aleatoria failed\n                                                          File \"test_sentido.py\", line 76, in aleatoria\n                                                        AssertionError: 7597 discrepancias con el modelo\n                                                        assert 7597 == 0\nINFO     cocotb.regression                  *********************************************************************************************\n                                                        ** test_sentido.barrido_libre            FAIL        1060.00           0.01     146238.06  **\n                                                        ** test_sentido.rebote_corto_no_cuenta   FAIL         860.00           0.01     154770.37  **\n                                                        ** test_sentido.aleatoria                FAIL       50040.00           0.32     156311.54  **\n                                                        *********************************************************************************************",
+   "segundos_banco": 0.9,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.9
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 9.3,
+   "tokens": 512,
+   "tokens_prompt": 2726,
+   "lineas": 69,
+   "objetivo": "barrido_sentido",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_sentido/icarus": {
+     "pasan": 0,
+     "fallan": 3,
+     "segundos": 0.5
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "led"
+    ],
+    "lsb1": 0.0,
+    "prueba": "test_sentido"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_sentido.barrido_libre failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_sentido.py\", line 48, in barrido_libre\n                                                            assert e == 0, f\"{e} discrepancias con el modelo\"\n                                                        AssertionError: 146 discrepancias con el modelo\n                                                        assert 146 == 0\nINFO     cocotb.regression                  running test_sentido.rebote_corto_no_cuenta (2/3)\nWARNING  cocotb.regression                  test_sentido.rebote_corto_no_cuenta failed\n                                                          File \"test_sentido.py\", line 62, in rebote_corto_no_cuenta\n                                                        AssertionError: 126 discrepancias con el modelo\n                                                        assert 126 == 0\nINFO     cocotb.regression                  running test_sentido.aleatoria (3/3)\nWARNING  cocotb.regression                  test_sentido.aleatoria failed\n                                                          File \"test_sentido.py\", line 76, in aleatoria\n                                                        AssertionError: 7597 discrepancias con el modelo\n                                                        assert 7597 == 0\nINFO     cocotb.regression                  *********************************************************************************************\n                                                        ** test_sentido.barrido_libre            FAIL        1060.00           0.01     141516.53  **\n                                                        ** test_sentido.rebote_corto_no_cuenta   FAIL         860.00           0.01     150963.14  **\n                                                        ** test_sentido.aleatoria                FAIL       50040.00           0.32     156723.73  **\n                                                        *********************************************************************************************",
+   "segundos_banco": 0.9,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.9
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 12.6,
+   "tokens": 674,
+   "tokens_prompt": 3680,
+   "lineas": 77,
+   "objetivo": "barrido_sentido",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_sentido/icarus": {
+     "pasan": 0,
+     "fallan": 3,
+     "segundos": 0.5
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "led"
+    ],
+    "lsb1": 0.0,
+    "prueba": "test_sentido"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_sentido.barrido_libre failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_sentido.py\", line 48, in barrido_libre\n                                                            assert e == 0, f\"{e} discrepancias con el modelo\"\n                                                        AssertionError: 146 discrepancias con el modelo\n                                                        assert 146 == 0\nINFO     cocotb.regression                  running test_sentido.rebote_corto_no_cuenta (2/3)\nWARNING  cocotb.regression                  test_sentido.rebote_corto_no_cuenta failed\n                                                          File \"test_sentido.py\", line 62, in rebote_corto_no_cuenta\n                                                        AssertionError: 126 discrepancias con el modelo\n                                                        assert 126 == 0\nINFO     cocotb.regression                  running test_sentido.aleatoria (3/3)\nWARNING  cocotb.regression                  test_sentido.aleatoria failed\n                                                          File \"test_sentido.py\", line 76, in aleatoria\n                                                        AssertionError: 7597 discrepancias con el modelo\n                                                        assert 7597 == 0\nINFO     cocotb.regression                  *********************************************************************************************\n                                                        ** test_sentido.barrido_libre            FAIL        1060.00           0.01     143966.26  **\n                                                        ** test_sentido.rebote_corto_no_cuenta   FAIL         860.00           0.01     153835.39  **\n                                                        ** test_sentido.aleatoria                FAIL       50040.00           0.32     158139.85  **\n                                                        *********************************************************************************************",
+   "segundos_banco": 0.9,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.9
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 13.2,
+   "tokens": 683,
+   "tokens_prompt": 4796,
+   "lineas": 77,
+   "objetivo": "barrido_sentido",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_sentido/icarus": {
+     "pasan": 0,
+     "fallan": 3,
+     "segundos": 0.5
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "led"
+    ],
+    "lsb1": 0.0,
+    "prueba": "test_sentido"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_sentido.barrido_libre failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_sentido.py\", line 48, in barrido_libre\n                                                            assert e == 0, f\"{e} discrepancias con el modelo\"\n                                                        AssertionError: 146 discrepancias con el modelo\n                                                        assert 146 == 0\nINFO     cocotb.regression                  running test_sentido.rebote_corto_no_cuenta (2/3)\nWARNING  cocotb.regression                  test_sentido.rebote_corto_no_cuenta failed\n                                                          File \"test_sentido.py\", line 62, in rebote_corto_no_cuenta\n                                                        AssertionError: 126 discrepancias con el modelo\n                                                        assert 126 == 0\nINFO     cocotb.regression                  running test_sentido.aleatoria (3/3)\nWARNING  cocotb.regression                  test_sentido.aleatoria failed\n                                                          File \"test_sentido.py\", line 76, in aleatoria\n                                                        AssertionError: 7597 discrepancias con el modelo\n                                                        assert 7597 == 0\nINFO     cocotb.regression                  *********************************************************************************************\n                                                        ** test_sentido.barrido_libre            FAIL        1060.00           0.01     143719.58  **\n                                                        ** test_sentido.rebote_corto_no_cuenta   FAIL         860.00           0.01     125054.35  **\n                                                        ** test_sentido.aleatoria                FAIL       50040.00           0.31     161212.53  **\n                                                        *********************************************************************************************",
+   "segundos_banco": 0.9,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.9
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

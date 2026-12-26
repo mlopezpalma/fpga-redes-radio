@@ -1,0 +1,32 @@
+{
+ "intento": 4,
+ "segundos_generacion": 10.3,
+ "tokens": 555,
+ "tokens_prompt": 3363,
+ "lineas": 53,
+ "objetivo": "booth",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": false,
+ "simulacion": {
+  "test_booth/icarus": {
+   "pasan": 0,
+   "fallan": 2,
+   "segundos": 0.2
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 0,
+  "senales": [
+   "listo"
+  ],
+  "tipo": "reset",
+  "prueba": "test_booth"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_booth.esquinas failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_booth.py\", line 40, in esquinas\n                                                            assert p == modelo.producto(a, b), f\"{a}·{b}: {p}\"\n                                                        AssertionError: -32768·-32768: -2147450880\n                                                        assert -2147450880 == 1073741824\n                                                         +  where 1073741824 = <function producto at 0x71540d825750>(-32768, -32768)\nWARNING  cocotb.regression                  test_booth.aleatoria failed\n                                                          File \"test_booth.py\", line 50, in aleatoria\n                                                        AssertionError: -1829·6985: -119801637\n                                                        assert -119801637 == -12775565\n                                                         +  where -12775565 = <function producto at 0x71540d825750>(-1829, 6985)\n                                                        ** test_booth.esquinas            FAIL         100.00           0.00     115141.85  **\n                                                        ** test_booth.aleatoria           FAIL         110.00           0.00     189788.35  **\n                                                        **************************************************************************************",
+ "segundos_banco": 0.6,
+ "tipo_fallo": "no sintetizable"
+}

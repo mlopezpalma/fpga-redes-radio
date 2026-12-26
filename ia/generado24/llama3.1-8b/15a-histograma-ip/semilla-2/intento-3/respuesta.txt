@@ -1,0 +1,63 @@
+El problema es que el puerto `llena` no existe en el módulo `histograma`. En su lugar, debemos utilizar el campo `listo` del registro `CTRL`.
+
+Aquí está la corrección:
+
+```yaml
+nombre: histograma
+titulo: Histograma de 10 bits
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: histograma
+  ficheros: [rtl/histograma.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {}
+parametros:
+  B: {valor: 10, descripcion: bits de la casilla}
+  W: {valor: 18, descripcion: anchos del registro}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 1, puerto: en, descripcion: habilita/deshabilita el núcleo}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: valor del registro de la casilla que lee el núcleo}
+  - {nombre: VAL_CUENTA, acceso: ro, puerto: val_cuenta, descripcion: valor anterior del registro de la casilla que lee el núcleo}
+  - {nombre: LISTO, acceso: ro, puerto: listo, descripcion: habilita/deshabilita la salida del núcleo}
+flujos:
+  entrada:
+    - nombre: x
+      datos: dato
+      valido: val
+      listo: CTRL.LISTO
+      ultimo: tlast
+      signo: true
+  salida:
+    - nombre: y
+      datos: cuenta
+      valido: ~CTRL.LISTO
+      listo: CTRL.EN
+      pide: lee
+      latencia: 2
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}
+prueba:
+  parametros: {F_CLK: 1000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.histograma(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

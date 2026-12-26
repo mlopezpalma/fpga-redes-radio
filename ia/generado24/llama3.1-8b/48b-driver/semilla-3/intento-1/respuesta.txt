@@ -1,0 +1,33 @@
+Aquí te dejo el fichero `lora_trama.c` que implementa las funciones solicitadas:
+```c
+#include "hdl/48b-lora/ip/sw/lora_rx.h"
+
+int lora_inicia(uintptr_t base, uint32_t sf) {
+    if (lora_rx_comprueba(base) != 0) {
+        return -1;
+    }
+    if (sf != lora_rx_sf_valor(base)) {
+        return -1;
+    }
+    return 0;
+}
+
+int lora_desempaqueta(const uint64_t *palabras, int n, uint32_t sf, uint16_t *simbolos, uint64_t *picos, uint64_t umbral) {
+    int i, cuenta = 0;
+    for (i = 0; i < n; i++) {
+        uint32_t simbolo = lora_rx_CAMPO(palabras[i], LORA_RX_SF_VALOR_MSK);
+        uint64_t pico = lora_rx_CAMPO(palabras[i], LORA_RX_SF_VALOR_MSK + 33);
+        if (pico < umbral) {
+            cuenta++;
+        }
+        simbolos[i] = simbolo;
+        picos[i] = pico;
+    }
+    return cuenta;
+}
+```
+Este código utiliza las macros y funciones definidas en `lora_rx.h` para acceder a los registros del periférico LoRa. La función `lora_inicia` verifica que el registro SF tenga el valor deseado y que el periférico esté presente en la base de direcciones proporcionada. Si alguna de estas condiciones no se cumple, devuelve -1.
+
+La función `lora_desempaqueta` recibe un arreglo de palabras `uint64_t`, el número de palabras `n`, el factor de ensanchado `sf`, y dos arreglos de salida para los símbolos y picos. Itera sobre cada palabra del arreglo, extrae el símbolo y el pico usando las macros `LORA_RX_CAMPO` y compara el pico con el umbral. Si el pico es menor que el umbral, incrementa la cuenta de símbolos con un pico por debajo del umbral. Finalmente, devuelve la cuenta de símbolos.
+
+Recuerda que este código asume que las direcciones de memoria están correctamente configuradas y que el periférico LoRa está presente en la base de direcciones proporcionada.

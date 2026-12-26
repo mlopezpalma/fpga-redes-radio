@@ -1,0 +1,32 @@
+{
+ "intento": 4,
+ "segundos_generacion": 13.0,
+ "tokens": 651,
+ "tokens_prompt": 6002,
+ "lineas": 60,
+ "objetivo": "divisor_dos_bits",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_divisor/icarus": {
+   "pasan": 0,
+   "fallan": 5,
+   "segundos": 0.2
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 1,
+  "senales": [
+   "avs_readdata"
+  ],
+  "tipo": "reset",
+  "prueba": "test_divisor"
+ },
+ "errores_sim": "\n                                                        Traceback (most recent call last):\n                                                          File \"test_divisor.py\", line 84, in identificacion\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: divisor_dos_bits contains no child object named avs_waitrequest\nINFO     cocotb.regression                  running test_divisor.dirigidas (2/5)\nWARNING  cocotb.regression                  test_divisor.dirigidas failed\n                                                          File \"test_divisor.py\", line 96, in dirigidas\nINFO     cocotb.regression                  running test_divisor.espera_medida (3/5)\nWARNING  cocotb.regression                  test_divisor.espera_medida failed\n                                                          File \"test_divisor.py\", line 122, in espera_medida\nINFO     cocotb.regression                  running test_divisor.aleatoria (4/5)\nWARNING  cocotb.regression                  test_divisor.aleatoria failed\n                                                          File \"test_divisor.py\", line 141, in aleatoria\nINFO     cocotb.regression                  running test_divisor.traza (5/5)\nWARNING  cocotb.regression                  test_divisor.traza failed\n                                                          File \"test_divisor.py\", line 163, in traza\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_divisor.identificacion    FAIL           5.00           0.00      12310.03  **\n                                                        ** test_divisor.dirigidas         FAIL           5.00           0.00      36138.40  **\n                                                        ** test_divisor.espera_medida     FAIL           5.00           0.00      38756.39  **\n                                                        ** test_divisor.aleatoria         FAIL           5.00           0.00      37605.58  **\n                                                        ** test_divisor.traza             FAIL           5.00           0.00      34163.04  **\n                                                        **************************************************************************************",
+ "segundos_banco": 0.6,
+ "tipo_fallo": "reset"
+}

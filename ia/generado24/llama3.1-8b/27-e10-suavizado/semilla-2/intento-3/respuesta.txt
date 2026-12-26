@@ -1,0 +1,43 @@
+El error "el simulador no termina" puede deberse a varios motivos, pero en este caso, creo que es debido a la falta de una inicialización adecuada del registro `state` cuando se produce un reloj (`clk`) sin un reset (`rst`) previo.
+
+Aquí está el código completo y corregido:
+```verilog
+module suavizado (
+    input clk,
+    input rst,
+    input signed [W-1:0] x,
+    output reg signed [W-1:0] val_sal,
+    output reg signed [W-1:0] y
+);
+
+// Constantes
+parameter W = 16;
+parameter K = 4;
+
+// Registros del estado
+reg signed [W+K-1:0] state; // Cambiado a signed para que coincida con la entrada x
+
+always @(posedge clk)
+begin
+    if (rst)
+        state <= 0;
+    else
+        state <= state + {x, ~state[K]};
+end
+
+// Filtro de un polo
+assign val_sal = (state >> K) + {{(W-K){1'b0}}, state[K-1:0]};
+
+always @(posedge clk)
+begin
+    if (rst)
+        y <= 0;
+    else
+        y <= val_sal;
+end
+
+endmodule
+```
+En este código, he agregado el signo a la declaración del registro `state`, para que coincida con el tipo de los registros `x` y `y`. Además, he cambiado el nombre de la salida `val_ent` por `x`, ya que se utiliza como entrada en el filtro.
+
+Espero que esto resuelva el problema. Si sigues teniendo problemas, por favor proporciona más detalles sobre lo que sucede durante la simulación.

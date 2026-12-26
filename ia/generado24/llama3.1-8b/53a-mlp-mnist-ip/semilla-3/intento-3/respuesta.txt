@@ -1,0 +1,63 @@
+```yaml
+nombre: mlp
+titulo: Red neuronal de 784-32-10
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: mlp_ts
+  ficheros: [rtl/mlp.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  N0: {valor: 784, descripcion: entradas}
+  N1: {valor: 32, descripcion: neuronas ocultas}
+  N2: {valor: 10, descripcion: salidas}
+  P: {valor: 8, descripcion: MAC en paralelo}
+  WA: {valor: 32, descripcion: ancho de los pesos}
+registros:
+- nombre: CTRL
+  desp: 0x04
+  descripcion: Control
+  campos:
+    - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita}
+    - {nombre: LLENA, bits: "1", acceso: w1c, puerto: lleno, descripcion: el núcleo está lleno}
+- {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: conteo de palabras}
+flujos:
+  entrada:
+    - nombre: x
+      datos: ent_dato
+      valido: ent_val
+      listo: "~llena"
+      ultimo: tlast
+      signo: true
+  salida:
+    - nombre: y
+      datos: {punt, clase}
+      valido: val_sal
+      listo: tready
+      pide: lee
+      latencia: 1
+      fifo: 4
+interrupciones:
+- {nombre: irq, fuente: [ESTADO.LISTO], habilita: CTRL.IRQ_EN}
+conduits:
+- {nombre: m_axis_c, puerto: m_axis_c, descripcion: ..., reposo: 1}
+prueba:
+  parametros: {F_CLK: 20000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.red(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+
+relojes:
+- {nombre: wclk, puerto: wclk, reset: wrst, mhz: 150}
+nucleo.reloj: null
+flujos.salida[].relacion: "1:4"
+```

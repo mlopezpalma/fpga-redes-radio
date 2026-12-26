@@ -1,0 +1,25 @@
+El problema es que el operador de desplazamiento a la izquierda (`<<`) está intentando desplazar un `uint32_t` 32 lugares, lo que es imposible ya que solo hay 5 bits disponibles para el desplazamiento.
+
+En lugar de eso, podemos usar una constante que represente el valor máximo posible para `FCW`, que es `2^31-1`. Esto nos permite evitar el problema del desplazamiento a la izquierda:
+```c
+#include "hdl/44a-ddc/ip/sw/ddc.h"
+#include <math.h>
+
+int ddc_sintoniza(uintptr_t base, double f_hz, double fs_hz) {
+    if (ddc_comprueba(base) == -1 || fabs(f_hz) >= fs_hz / 2.0) {
+        return -1;
+    }
+    uint32_t fcw = round(f_hz / fs_hz * (uint32_t)(2147483647));
+    DDC_REG(base, DDC_FCW_OFS) = fcw;
+    return 0;
+}
+
+int ddc_perdidas(uintptr_t base) {
+    if (ddc_estado_desb(base)) {
+        ddc_borra_estado_desb(base);
+        return 1;
+    }
+    return 0;
+}
+```
+Ahora debería pasar el juez.

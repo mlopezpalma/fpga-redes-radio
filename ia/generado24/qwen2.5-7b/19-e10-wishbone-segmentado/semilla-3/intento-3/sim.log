@@ -1,0 +1,43 @@
+ed.cpp:114  in initialize                      Using Python 3.10.19 interpreter at /home/manuel/.venvs/fpga/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798211632
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_segmentado.una_por_ciclo (1/2)
+                                                            64 escrituras A, B seguidas: una por flanco de reloj, sin ningún STALL.
+    30.00ns WARNING  cocotb.regression                  test_segmentado.una_por_ciclo failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/19-e10-wishbone-segmentado/semilla-3/intento-3/hdl/19-e10-wishbone-segmentado/tb/test_segmentado.py", line 61, in una_por_ciclo
+                                                            _, ciclos = await rafaga(dut, pet)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/19-e10-wishbone-segmentado/semilla-3/intento-3/hdl/19-e10-wishbone-segmentado/tb/test_segmentado.py", line 30, in rafaga
+                                                            dut.wb_adr_i.value, dut.wb_dat_i.value, dut.wb_sel_i.value = adr, dato, 0xF
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 883, in value
+                                                            return self._set_value(value, _GPISetAction.DEPOSIT)
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 1269, in _set_value
+                                                            raise ValueError(
+                                                        ValueError: Int value (15) out of range for assignment of 3-bit signal ('wb_sel_i')
+    30.00ns INFO     cocotb.regression                  running test_segmentado.aleatoria (2/2)
+                                                            Ráfagas al azar (semilla 19), con lecturas tras escribir B: STALL debe evitarlas.
+    70.00ns WARNING  cocotb.regression                  test_segmentado.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/19-e10-wishbone-segmentado/semilla-3/intento-3/hdl/19-e10-wishbone-segmentado/tb/test_segmentado.py", line 81, in aleatoria
+                                                            leidas, _ = await rafaga(dut, pet)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/19-e10-wishbone-segmentado/semilla-3/intento-3/hdl/19-e10-wishbone-segmentado/tb/test_segmentado.py", line 30, in rafaga
+                                                            dut.wb_adr_i.value, dut.wb_dat_i.value, dut.wb_sel_i.value = adr, dato, 0xF
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 883, in value
+                                                            return self._set_value(value, _GPISetAction.DEPOSIT)
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 1269, in _set_value
+                                                            raise ValueError(
+                                                        ValueError: Int value (15) out of range for assignment of 3-bit signal ('wb_sel_i')
+    70.00ns INFO     cocotb.regression                  ***************************************************************************************
+                                                        ** TEST                           STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***************************************************************************************
+                                                        ** test_segmentado.una_por_ciclo   FAIL          30.00           0.00      43171.74  **
+                                                        ** test_segmentado.aleatoria       FAIL          40.00           0.00     145905.53  **
+                                                        ***************************************************************************************
+                                                        ** TESTS=2 PASS=0 FAIL=2 SKIP=0                  70.00           0.00      39151.43  **
+                                                        ***************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/qwen2.5-7b/19-e10-wishbone-segmentado/s3-k3/19-e10-wishbone-segmentado/icarus-test_segmentado/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_segmentado/icarus": {"pasan": 0, "fallan": 2, "segundos": 0.2}}}

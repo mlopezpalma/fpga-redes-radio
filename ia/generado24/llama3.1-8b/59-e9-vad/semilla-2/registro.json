@@ -1,0 +1,82 @@
+{
+ "id": "59-e9-vad",
+ "capitulo": 59,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 11.3,
+   "tokens": 640,
+   "tokens_prompt": 474,
+   "lineas": 50,
+   "objetivo": "vad",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:40: warning: implicit definition of wire 'clk'.\ngenerado.v:41: warning: implicit definition of wire 'rst'.\ngenerado.v:43: warning: implicit definition of wire 'b'.\ngenerado.v:44: warning: implicit definition of wire 'voz_out'.\ngenerado.v:45: warning: implicit definition of wire 's_out'.\ngenerado.v:21: error: activa is not a valid l-value in vad.\ngenerado.v:12:      : activa is declared here as wire.\ngenerado.v:22: error: Cannot assign to array s. Did you forget a word index?\ngenerado.v:33: warning: Part select [7:0] is selecting after the array word b[][3:0].\ngenerado.v:33:        : Replacing the out of bound bits with 'bx.\ngenerado.v:33: error: Array s needs an array index here.\nElaboration failed\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 9.3,
+   "tokens": 520,
+   "tokens_prompt": 1361,
+   "lineas": 45,
+   "objetivo": "vad",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:40: warning: Array dimensions in incomplete port declarations are currently ignored.\ngenerado.v:40:        : The dimensions specified in the net or variable declaration will be used.\ngenerado.v:22: error: activa is not a valid l-value in vad.$ivl_for_loop0.\ngenerado.v:15:      : activa is declared here as wire.\ngenerado.v:36: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:36: error: Array index expressions must be constant here.\n3 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 7.7,
+   "tokens": 418,
+   "tokens_prompt": 2057,
+   "lineas": 44,
+   "objetivo": "vad",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:39: warning: Array dimensions in incomplete port declarations are currently ignored.\ngenerado.v:39:        : The dimensions specified in the net or variable declaration will be used.\ngenerado.v:22: error: activa is not a valid l-value in vad.$ivl_for_loop0.\ngenerado.v:15:      : activa is declared here as wire.\ngenerado.v:35: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:35: error: Array index expressions must be constant here.\n3 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 8.0,
+   "tokens": 427,
+   "tokens_prompt": 2651,
+   "lineas": 43,
+   "objetivo": "vad",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:39: warning: Array dimensions in incomplete port declarations are currently ignored.\ngenerado.v:39:        : The dimensions specified in the net or variable declaration will be used.\ngenerado.v:21: error: Unable to bind wire/reg/memory `val[i]['sd7:'sd0]' in `vad.$ivl_for_loop0'\ngenerado.v:21: error: Unable to elaborate condition expression.\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

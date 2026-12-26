@@ -1,0 +1,49 @@
+nombre: demod_qpsk
+titulo: Demodulador QPSK con Filtro RRC
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: demod_qpsk
+  ficheros: [rtl/46b-demod-qpsk.v]
+  datos: [rtl/rrc_rx.hex]
+  reloj: clk
+  reset: rst
+parametros:
+  L: {valor: 4, descripcion: "Número de muestras por símbolo"}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 1, puerto: en, descripcion: "Habilita el demodulador"}
+  - {nombre: ESTADO, acceso: ro, puerto: estado, descripcion: "Ocupación y desborde del FIFO de salida"}
+flujos:
+  entrada:
+    - nombre: x
+      datos: [i, q]
+      valido: ~x_val
+      listo: x_val
+      signo: true
+  salida:
+    - nombre: z
+      datos: [zi, zq]
+      valido: y_val
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: ~y_val
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: en, puerto: en, descripcion: "Habilitación del demodulador", reposo: 1}
+prueba:
+  parametros: {L: 4, F_CLK: 200000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: sin_ruido
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[65535]*600"}
+      salidas: {z: "modelo.demod(i, q)"}
+    - nombre: ruido_ebno4
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[65535]*1000", y: "modelo.canal(i, q, 4.0, rng, 2)"} 
+      salidas: {z: "modelo.demod(i, q)"}

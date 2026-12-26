@@ -1,0 +1,42 @@
+nombre: 40a_complementario
+titulo: Complementario de primer orden con sesgo
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: hdl/40a_complementario
+  ficheros: [rtl/40a_complementario.v]
+parametros:
+  K: {valor: 8, descripcion: "Número de pasos para el sesgo"}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: "Habilita la entrada"}
+  - {nombre: B0, acceso: rw, puerto: b0, descripcion: "Sesgo del giróscopo (16 bits)"}
+flujos:
+  entrada:
+    - nombre: wz
+      datos: [val_ent]
+      valido: val_ent_val
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: theta
+      datos: val_sal
+      valido: val_sal_val
+      pide: lee
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.EN}
+conduits:
+  - {nombre: b0, puerto: B0, descripcion: "Sesgo del giróscopo (16 bits)"}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: entrada
+      programa: {CTRL.EN: 1, val_ent: "[500] + [0]*45"}
+      salidas: {val_sal: "modelo.Complementario().paso(val_ent, B0)"}
+    - nombre: salida
+      programa: {CTRL.EN: 1, val_ent: "[32768] * (range(1500) + range(-1500))"}
+interrupcion:
+  - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {val_ent: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}

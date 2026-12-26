@@ -1,0 +1,51 @@
+{
+ "id": "10a-integracion",
+ "capitulo": 10,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "ordena.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 6.1,
+   "tokens": 346,
+   "tokens_prompt": 675,
+   "espera_cerrojo": 0.0,
+   "lineas": 41,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "ordena.c: In function ‘main’:\nordena.c:32:14: error: variable ‘buffer’ set but not used [-Werror=unused-but-set-variable]\n   32 |     uint64_t buffer[BUFFER_SIZE];\n      |              ^~~~~~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 4.6,
+   "tokens": 270,
+   "tokens_prompt": 1129,
+   "espera_cerrojo": 0.0,
+   "lineas": 36,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": true,
+   "a_mano": [],
+   "pasa": true,
+   "tipo_fallo": null,
+   "errores": "",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true
+}

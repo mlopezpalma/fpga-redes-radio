@@ -1,0 +1,82 @@
+{
+ "id": "26-e10-fir-hilbert",
+ "capitulo": 26,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 12.7,
+   "tokens": 708,
+   "tokens_prompt": 902,
+   "lineas": 79,
+   "objetivo": "fir_ts",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:60: error: No function named `float' found in this context (fir_ts.disena.$ivl_for_loop1).\ngenerado.v:62: error: No function named `float' found in this context (fir_ts.disena.$ivl_for_loop1).\ngenerado.v:28: error: Cannot assign to array COEF. Did you forget a word index?\ngenerado.v:35: error: y_val is not a valid l-value in fir_ts.\ngenerado.v:7:      : y_val is declared here as wire.\ngenerado.v:36: error: y_out Unable to assign to unresolved wires.\ngenerado.v:37: error: y_val_out is not a valid l-value in fir_ts.\ngenerado.v:9:      : y_val_out is declared here as wire.\ngenerado.v:74: error: Cannot assign to array COEF. Did you forget a word index?\n7 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 14.2,
+   "tokens": 792,
+   "tokens_prompt": 1859,
+   "lineas": 76,
+   "objetivo": "fir_ts",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:51: syntax error\ngenerado.v:51: error: malformed statement\ngenerado.v:53: syntax error\ngenerado.v:53: error: malformed statement\ngenerado.v:66: syntax error\ngenerado.v:66: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 15.9,
+   "tokens": 872,
+   "tokens_prompt": 2757,
+   "lineas": 87,
+   "objetivo": "fir_ts",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:28: syntax error\ngenerado.v:28: error: malformed statement\ngenerado.v:53: syntax error\ngenerado.v:53: error: malformed statement\ngenerado.v:55: syntax error\ngenerado.v:55: error: malformed statement\ngenerado.v:68: syntax error\ngenerado.v:68: error: malformed statement\ngenerado.v:79: syntax error\ngenerado.v:79: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 11.9,
+   "tokens": 636,
+   "tokens_prompt": 3775,
+   "lineas": 65,
+   "objetivo": "fir_ts",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:30: syntax error\ngenerado.v:30: error: malformed statement\ngenerado.v:57: syntax error\ngenerado.v:57: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

@@ -1,0 +1,65 @@
+```yaml
+nombre: usb_linea
+titulo: Línea USB de velocidad completa (12 Mb/s)
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: usb_linea
+  ficheros: [rtl/usb_linea.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  N:     {valor: 8, descripcion: tomas}
+  F_CLK: {valor: 48000000, expone: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita}
+      - {nombre: TX_VAL, bits: "1", acceso: w1c, reset: 0, puerto: tx_val, descripcion: Valido de transmisión}
+      - {nombre: TX_LISTO, bits: "1", acceso: pulso, reset: 0, puerto: tx_listo, descripcion: Transmisión lista}
+      - {nombre: TX_ULTIMO, bits: "1", acceso: w1c, reset: 0, puerto: tx_ultimo, descripcion: Paquete final}
+      - {nombre: TX_CRC16, bits: "8", acceso: w, reset: 0, puerto: tx_crc16, descripcion: CRC-16 de transmisión}
+      - {nombre: RX_VAL, bits: "1", acceso: ro, reset: 0, puerto: rx_val, descripcion: Valido de recepción}
+      - {nombre: RX_FIN, bits: "1", acceso: w1c, reset: 0, puerto: rx_fin, descripcion: Fin del paquete}
+      - {nombre: RX_ERR, bits: "1", acceso: ro, reset: 0, puerto: rx_err, descripcion: Error en recepción}
+      - {nombre: RX_ACTIVO, bits: "1", acceso: ro, reset: 0, puerto: rx_activo, descripcion: Línea activa}
+      - {nombre: RX_CRC16_OK, bits: "1", acceso: ro, reset: 0, puerto: rx_crc16_ok, descripcion: CRC-16 correcto en recepción}
+flujos:
+  entrada:
+    - nombre: x
+      datos: tx_dato
+      valido: tx_val
+      listo: "~llena"
+      ultimo: TX_ULTIMO
+      signo: true
+  salida:
+    - nombre: y
+      datos: rx_dato
+      valido: rx_val
+      listo: ~rx_activo
+      pide: lee
+      latencia: 1
+      fifo: 64
+      credito: x
+conduits:
+  - {nombre: DP_O, puerto: dp_o, descripcion: D+}
+  - {nombre: DN_O, puerto: dn_o, descripcion: D-}
+  - {nombre: OE, puerto: oe, descripcion: Control de emisor}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+prueba:
+  parametros: {F_CLK: 48000000}
+  bucle: {}
+  flujo:
+    - nombre: paquete
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: modelo.recibe(modelo.paquete(...))}
+conduits:
+  - {nombre: onda, reposo: 1}
+```

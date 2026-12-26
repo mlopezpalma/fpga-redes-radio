@@ -1,0 +1,67 @@
+nombre: motor_red
+titulo: Motor de Red Densa Programable
+version: "1.0"
+nucleo:
+  modulo: motor_red_ts
+  ficheros: [rtl/motor_red_ts.v]
+  datos: []
+  reloj: clk
+  reset: rst
+parametros:
+  P:     {valor: 8, descripcion: neuronas por ciclo}
+  LP:    {valor: 3, descripcion: longitud del descriptor}
+  WA:    {valor: 32, descripcion: bits de activación}
+  AA:    {valor: 8, descripcion: bits de dirección activaciones}
+  AB:    {valor: 6, descripcion: bits de dirección sesgos}
+  AD:    {valor: 3, descripcion: bits de dirección descriptor}
+  AF:    {valor: 6, descripcion: FIFO de datos}
+  T:     {valor: 16, descripcion: ráfaga máxima}
+  AM:    {valor: 20, descripcion: memoria de pesos activaciones}
+  NZ:    {valor: 16, descripcion: logits máximo}
+registros:
+  - nombre: CFG_DIR
+    desp: 0x04
+    campos:
+      - {nombre: DESCRIPTOR, bits: "11", acceso: rw, reset: 0b10101010, puerto: cfg_dir[11:3], descripcion: descriptor de la capa}
+      - {nombre: SIEGO, bits: "2", acceso: rw, reset: 0, puerto: cfg_dir[2:0], descripcion: sesgo de la capa (bit 11: 0)}
+  - nombre: CFG_DATO
+    campos:
+      - {nombre: DATO, bits: "32", acceso: rw, reset: 0, puerto: cfg_dato[31:0], descripcion: dato a configurar}
+  - nombre: CTRL
+    campos:
+      - {nombre: WE, bits: "1", acceso: pulso, reset: 0, puerto: ent_val, descripcion: escritura en CFG_DIR y CFG_DATO}
+flujos:
+  entrada:
+    - nombre: s_axis_img
+      datos: ent_dato[7*P-1:0]
+      valido: ent_val
+      listo: listo
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - nombre: val_sal
+    puerto: val_sal
+  - nombre: clase
+    puerto: clase[3:0]
+  - nombre: punt
+    puerto: punt[WA-1:0]
+  - nombre: mem_pide
+    puerto: mem_pide
+  - nombre: mem_dir
+    puerto: mem_dir[AM-1:0]
+  - nombre: mem_lon
+    puerto: mem_lon[7:0]
+  - nombre: mem_acepta
+    puerto: mem_acepta
+prueba:
+  parametros: {P: 8, LP: 3, WA: 32, AA: 8, AB: 6, AD: 3, AF: 6, T: 16, AM: 20, NZ: 16}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {ent_dato: "[32767] + [0]*45"}
+      salidas: {val_sal: "modelo.ciclos_formula(parametros)"}
+  conduit:
+    - {nombre: val_sal, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {ent_val: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}

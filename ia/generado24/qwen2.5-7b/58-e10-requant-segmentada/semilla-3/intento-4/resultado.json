@@ -1,0 +1,32 @@
+{
+ "intento": 4,
+ "segundos_generacion": 13.7,
+ "tokens": 689,
+ "tokens_prompt": 4518,
+ "lineas": 43,
+ "objetivo": "mac_seg",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_mac_seg/icarus": {
+   "pasan": 0,
+   "fallan": 4,
+   "segundos": 1.0
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 4,
+  "senales": [
+   "val_sal"
+  ],
+  "lsb1": 1.0,
+  "prueba": "test_mac_seg"
+ },
+ "errores_sim": "ING  cocotb.regression                  test_mac_seg.requantizacion failed\n                                                          File \"test_mac_seg.py\", line 111, in requantizacion\n                                                        AssertionError: hardware [(0, 0, 0, 0), (0, 0, 32640, 0), (-128, 0, 40064, 0), (-128, 0, 44928, 0)]… frente a modelo [(-128, -128, -7252, -7644), (127, 127, 17857, 8191), (-128, -128, -32300, -20798), (-128, 127, -50560, 15005)]…\n                                                        assert [(0, 0, 0, 0), (0, 0, 32640, 0), (-128, 0, 40064, 0), (-128, 0, 44928, 0), (-128, 0, 75264, 0), (0, 0, 93952, 0), ...] == [(-128, -128, -7252, -7644), (127, 127, 17857, 8191), (-128, -128, -32300, -20798), (-128, 127, -50560, 15005)]\nINFO     cocotb.regression                  running test_mac_seg.aleatoria (4/4)\nWARNING  cocotb.regression                  test_mac_seg.aleatoria failed\n                                                          File \"test_mac_seg.py\", line 130, in aleatoria\n                                                        AssertionError: hardware [(0, 0, 0, 0), (0, 0, 768, 0), (48, 0, 15744, 0), (-40, 0, 32512, 0)]… frente a modelo [(127, 127, 142409, 158306), (127, 53, 4386, 855), (127, -12, 17467, -188), (-128, -128, -110247, -156335)]…\n                                                        assert [(0, 0, 0, 0), (0, 0, 768, 0), (48, 0, 15744, 0), (-40, 0, 32512, 0), (-16, 0, 34560, 0), (112, 0, 54400, 0), ...] == [(127, 127, 142409, 158306), (127, 53, 4386, 855), (127, -12, 17467, -188), (-128, -128, -110247, -156335), (127, 127, 21497, 20112), (-128, -128, -48738, -47523), ...]\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_mac_seg.latencia          FAIL          50.00           0.00      70477.43  **\n                                                        ** test_mac_seg.extremos          FAIL       31100.00           0.31     101937.57  **\n                                                        ** test_mac_seg.requantizacion    FAIL        1080.00           0.01     111263.34  **\n                                                        ** test_mac_seg.aleatoria         FAIL       72570.00           0.49     147702.30  **\n                                                        **************************************************************************************",
+ "segundos_banco": 1.7,
+ "tipo_fallo": "latencia"
+}

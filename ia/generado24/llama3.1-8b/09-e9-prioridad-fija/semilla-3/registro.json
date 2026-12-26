@@ -1,0 +1,137 @@
+{
+ "id": "09-e9-prioridad-fija",
+ "capitulo": 9,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_prioridad.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 7.1,
+   "tokens": 388,
+   "tokens_prompt": 746,
+   "lineas": 23,
+   "objetivo": "prioridad",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_prioridad/icarus": {
+     "pasan": 1,
+     "fallan": 1,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 10,
+    "senales": [
+     "gnt"
+    ],
+    "lsb1": 0.692,
+    "prueba": "test_prioridad"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_prioridad.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_prioridad.py\", line 37, in aleatoria\n                                                            assert gnt == ref.paso(req, rst)\n                                                        AssertionError: assert 2 == 0\n                                                         +  where 0 = paso(0, 0)\n                                                        ** test_prioridad.aleatoria       FAIL         100.00           0.00      93666.29  **\n                                                        ** test_prioridad.inanicion       PASS         510.00           0.00     149425.76  **",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 5.6,
+   "tokens": 311,
+   "tokens_prompt": 1313,
+   "lineas": 27,
+   "objetivo": "prioridad",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_prioridad/icarus": {
+     "pasan": 1,
+     "fallan": 1,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 10,
+    "senales": [
+     "gnt"
+    ],
+    "lsb1": 0.692,
+    "prueba": "test_prioridad"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_prioridad.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_prioridad.py\", line 37, in aleatoria\n                                                            assert gnt == ref.paso(req, rst)\n                                                        AssertionError: assert 2 == 0\n                                                         +  where 0 = paso(0, 0)\n                                                        ** test_prioridad.aleatoria       FAIL         100.00           0.00      94511.62  **\n                                                        ** test_prioridad.inanicion       PASS         510.00           0.00     148862.73  **",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 5.4,
+   "tokens": 295,
+   "tokens_prompt": 1803,
+   "lineas": 27,
+   "objetivo": "prioridad",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_prioridad/icarus": {
+     "pasan": 1,
+     "fallan": 1,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "gnt"
+    ],
+    "lsb1": 0.704,
+    "prueba": "test_prioridad"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_prioridad.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_prioridad.py\", line 37, in aleatoria\n                                                            assert gnt == ref.paso(req, rst)\n                                                        AssertionError: assert 8 == 1\n                                                         +  where 1 = paso(9, 0)\n                                                        ** test_prioridad.aleatoria       FAIL          30.00           0.00      50401.11  **\n                                                        ** test_prioridad.inanicion       PASS         510.00           0.00     152094.70  **",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 7.7,
+   "tokens": 425,
+   "tokens_prompt": 2277,
+   "lineas": 37,
+   "objetivo": "prioridad",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:31: syntax error\ngenerado.v:31: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

@@ -1,0 +1,113 @@
+{
+ "id": "19-e10-wishbone-segmentado",
+ "capitulo": 19,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_segmentado.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 8.5,
+   "tokens": 452,
+   "tokens_prompt": 1548,
+   "lineas": 54,
+   "objetivo": "acelerador_seg",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:27: error: wb_ack_o is not a valid l-value in acelerador_seg.\ngenerado.v:7:      : wb_ack_o is declared here as wire.\ngenerado.v:37: error: wb_ack_o is not a valid l-value in acelerador_seg.\ngenerado.v:7:      : wb_ack_o is declared here as wire.\ngenerado.v:46: error: wb_ack_o is not a valid l-value in acelerador_seg.\ngenerado.v:7:      : wb_ack_o is declared here as wire.\ngenerado.v:47: error: wb_stall_o is not a valid l-value in acelerador_seg.\ngenerado.v:7:      : wb_stall_o is declared here as wire.\n4 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 8.4,
+   "tokens": 472,
+   "tokens_prompt": 2220,
+   "lineas": 57,
+   "objetivo": "acelerador_seg",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_segmentado/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_segmentado.una_por_ciclo failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_segmentado.py\", line 54, in una_por_ciclo\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: acelerador_seg contains no child object named wb_sel_i. Did you mean: 'wb_stb_i'?\nINFO     cocotb.regression                  running test_segmentado.aleatoria (2/2)\nWARNING  cocotb.regression                  test_segmentado.aleatoria failed\n                                                          File \"test_segmentado.py\", line 71, in aleatoria\nINFO     cocotb.regression                  ***************************************************************************************\n                                                        ** test_segmentado.una_por_ciclo   FAIL           0.00           0.00          0.00  **\n                                                        ** test_segmentado.aleatoria       FAIL           0.00           0.00          0.00  **\n                                                        ***************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 10.7,
+   "tokens": 587,
+   "tokens_prompt": 2959,
+   "lineas": 58,
+   "objetivo": "acelerador_seg",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_segmentado/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 4,
+    "senales": [
+     "wb_ack_o"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_segmentado"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_segmentado.una_por_ciclo failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_segmentado.py\", line 61, in una_por_ciclo\n                                                            raise ValueError(\n                                                        ValueError: Int value (15) out of range for assignment of 3-bit signal ('wb_sel_i')\nINFO     cocotb.regression                  running test_segmentado.aleatoria (2/2)\nWARNING  cocotb.regression                  test_segmentado.aleatoria failed\n                                                          File \"test_segmentado.py\", line 81, in aleatoria\nINFO     cocotb.regression                  ***************************************************************************************\n                                                        ** test_segmentado.una_por_ciclo   FAIL          30.00           0.00      43171.74  **\n                                                        ** test_segmentado.aleatoria       FAIL          40.00           0.00     145905.53  **\n                                                        ***************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 13.9,
+   "tokens": 745,
+   "tokens_prompt": 3808,
+   "lineas": 65,
+   "objetivo": "acelerador_seg",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:57: error: wb_sel_i is not a valid l-value in acelerador_seg.\ngenerado.v:10:      : wb_sel_i is declared here as wire.\ngenerado.v:57: error: wb_sel_i is not a valid l-value in acelerador_seg.\ngenerado.v:10:      : wb_sel_i is declared here as wire.\ngenerado.v:57: error: wb_sel_i is not a valid l-value in acelerador_seg.\ngenerado.v:10:      : wb_sel_i is declared here as wire.\ngenerado.v:57: error: wb_sel_i is not a valid l-value in acelerador_seg.\ngenerado.v:10:      : wb_sel_i is declared here as wire.\ngenerado.v:57: error: wb_sel_i is not a valid l-value in acelerador_seg.\ngenerado.v:10:      : wb_sel_i is declared here as wire.\ngenerado.v:58: error: wb_sel_i is not a valid l-value in acelerador_seg.\ngenerado.v:10:      : wb_sel_i is declared here as wire.\ngenerado.v:59: error: wb_sel_i is not a valid l-value in acelerador_seg.\ngenerado.v:10:      : wb_sel_i is declared here as wire.\n7 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

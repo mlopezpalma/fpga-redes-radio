@@ -1,0 +1,61 @@
+```yaml
+nombre: demod_qpsk
+titulo: Demodulador QPSK de 46b
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: demod_qpsk
+  ficheros:
+    - hdl/46b-demod-qpsk/demod_qpsk.v
+  datos: [rtl/rrc_rx.hex]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  L:     {valor: 4, descripcion: muestras de decisión por símbolo}
+  FASE:   {valor: 0, descripcion: fase del contador para la muestra de decisión}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita/deshabilita}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: contador de muestras de decisión}
+flujos:
+  entrada:
+    - nombre: x
+      datos: i
+      valido: x_val
+      listo: "~llena"
+      ultimo: "@cada 4"
+      signo: true
+      reloj: wclk
+      relacion: "16:1"
+  - nombre: y
+      datos: q
+      valido: y_val
+      listo: "~llena"
+      ultimo: "@cada 4"
+      signo: true
+      reloj: wclk
+      relacion: "16:1"
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: iq_o, puerto: iq_o, descripcion: salida de IQ, reposo: 0}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45", y: "[32767] + [0]*45"}
+      salidas: {z: "modelo.demod(x, y)", tuser: "2 * (zi < 0) + (zq < 0)"}
+nativo:
+  bus: avalon
+  prefijo: avs_
+  latencia_lectura: 1
+  error: false
+  fuera_lee_cero: true
+```

@@ -1,0 +1,79 @@
+{
+ "id": "60a-cfar-ip",
+ "capitulo": 60,
+ "tipo": "ip",
+ "juez": "ip-yaml",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "yaml",
+ "adjuntos": [
+  "herramientas/ip.py (cabecera: el formato de ip.yaml)",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 18.1,
+   "tokens": 799,
+   "tokens_prompt": 5255,
+   "espera_cerrojo": 0.0,
+   "lineas": 79,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml ilegible",
+   "errores": "  File \"parser.py\", line 438, in parse_block_mapping_key\n    raise ParserError(\"while parsing a block mapping\", self.marks[-1],\nyaml.parser.ParserError: while parsing a block mapping\n  in \"<unicode string>\", line 1, column 1:\n    nombre: cfar\n    ^\nexpected <block end>, but found '<block sequence start>'\n  in \"<unicode string>\", line 32, column 3:\n      - nombre: MASCARA\n      ^",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 16.1,
+   "tokens": 811,
+   "tokens_prompt": 6193,
+   "espera_cerrojo": 0.0,
+   "lineas": 80,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml ilegible",
+   "errores": "  File \"scanner.py\", line 258, in fetch_more_tokens\n    raise ScannerError(\"while scanning for the next token\", None,\nyaml.scanner.ScannerError: while scanning for the next token\nfound character '@' that cannot start any token\n  in \"<unicode string>\", line 59, column 15:\n          ultimo: @cada 4\n                  ^",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 17.4,
+   "tokens": 868,
+   "tokens_prompt": 7118,
+   "espera_cerrojo": 0.0,
+   "lineas": 80,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "  File \"shutil.py\", line 254, in copyfile\n    with open(src, 'rb') as fsrc:\nFileNotFoundError: [Errno 2] No such file or directory: 'cfar_coef.hex'",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 17.2,
+   "tokens": 845,
+   "tokens_prompt": 8071,
+   "espera_cerrojo": 0.0,
+   "lineas": 80,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "60a-cfar: ERROR yosys no lee el núcleo: ERROR: File `cfar_ts.v' not found or is a directory",
+   "segundos_juez": 0.3
+  }
+ ],
+ "fin": true
+}

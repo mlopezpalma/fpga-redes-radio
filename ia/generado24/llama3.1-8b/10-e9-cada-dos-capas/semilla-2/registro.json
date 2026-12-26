@@ -1,0 +1,83 @@
+{
+ "id": "10-e9-cada-dos-capas",
+ "capitulo": 10,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "amaranth",
+ "adjuntos": [
+  "tb/test_ordenacion.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 116.6,
+   "tokens": 6144,
+   "tokens_prompt": 1731,
+   "lineas": 646,
+   "objetivo": "ordenacion",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "  File \"generado_amaranth.py\", line 1\n    ```python\n    ^\nSyntaxError: invalid syntax\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 24.7,
+   "tokens": 1214,
+   "tokens_prompt": 7947,
+   "lineas": 122,
+   "objetivo": "ordenacion",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "Traceback (most recent call last):\n  File \"generado_amaranth.py\", line 2, in <module>\n    from amaranth.hdl import convert_register_to_constant\nImportError: cannot import name 'convert_register_to_constant' from 'amaranth.hdl' (__init__.py)\n",
+   "segundos_banco": 0.1,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 24.6,
+   "tokens": 1176,
+   "tokens_prompt": 9270,
+   "lineas": 121,
+   "objetivo": "ordenacion",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "Traceback (most recent call last):\n  File \"generado_amaranth.py\", line 2, in <module>\n    from amaranth.lib.fifos import SyncFIFO as FIFO\nModuleNotFoundError: No module named 'amaranth.lib.fifos'\n",
+   "segundos_banco": 0.1,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 13.4,
+   "tokens": 626,
+   "tokens_prompt": 10548,
+   "lineas": 61,
+   "objetivo": "ordenacion",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "Traceback (most recent call last):\n  File \"generado_amaranth.py\", line 4, in <module>\n    class Ordenacion(Module):\n  File \"generado_amaranth.py\", line 5, in Ordenacion\n    def __init__(self, N=8, W=8, R=2, cada=R):\nNameError: name 'R' is not defined\n",
+   "segundos_banco": 0.2,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.2
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

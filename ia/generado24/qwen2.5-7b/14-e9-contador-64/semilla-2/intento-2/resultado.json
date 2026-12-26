@@ -1,0 +1,32 @@
+{
+ "intento": 2,
+ "segundos_generacion": 6.9,
+ "tokens": 391,
+ "tokens_prompt": 2107,
+ "lineas": 40,
+ "objetivo": "contador64_avalon",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_contador64/icarus": {
+   "pasan": 0,
+   "fallan": 2,
+   "segundos": 0.2
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 1,
+  "senales": [
+   "avs_readdata"
+  ],
+  "lsb1": 0.0,
+  "prueba": "test_contador64"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_contador64.atomica failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_contador64.py\", line 39, in atomica\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: contador64_avalon contains no child object named avs_read\nINFO     cocotb.regression                  running test_contador64.aleatoria (2/2)\nWARNING  cocotb.regression                  test_contador64.aleatoria failed\n                                                          File \"test_contador64.py\", line 61, in aleatoria\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_contador64.atomica        FAIL           5.00           0.00      13884.38  **\n                                                        ** test_contador64.aleatoria      FAIL           5.00           0.00      41663.54  **\n                                                        **************************************************************************************",
+ "segundos_banco": 0.6,
+ "tipo_fallo": "otro"
+}

@@ -1,0 +1,85 @@
+```yaml
+nombre: acelerador_wb
+titulo: Acelerador Wishbone B4
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: acelerador_wb
+  ficheros: [rtl/acelerador_wb.v]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+registros:
+  - nombre: ID
+    desp: 0x00
+    descripcion: Identificador
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Control}
+  - nombre: A
+    desp: 0x08
+    campos:
+      - {nombre: A0, bits: "7-4", acceso: w1c, reset: 0, puerto: a[3]}
+      - {nombre: A1, bits: "3-0", acceso: w1c, reset: 0, puerto: a[0]}
+  - nombre: B
+    desp: 0x0C
+    campos:
+      - {nombre: B0, bits: "7-4", acceso: w1c, reset: 0, puerto: b[3]}
+      - {nombre: B1, bits: "3-0", acceso: w1c, reset: 0, puerto: b[0]}
+  - nombre: ACC
+    desp: 0x10
+    campos:
+      - {nombre: ACC_LSB, bits: "7-0", acceso: ro, puerto: acc[7:0], descripcion: Acumulador LSB}
+      - {nombre: ACC_MSB, bits: "31-8", acceso: ro, puerto: acc[31:8], descripcion: Acumulador MSB}
+  - nombre: N
+    desp: 0x14
+    campos:
+      - {nombre: COUNT_LSB, bits: "7-0", acceso: ro, puerto: count[7:0], descripcion: Contador LSB}
+      - {nombre: COUNT_MSB, bits: "31-8", acceso: ro, puerto: count[31:8], descripcion: Contador MSB}
+  - nombre: DESPL
+    desp: 0x18
+    campos:
+      - {nombre: DESPL_LSB, bits: "4-0", acceso: ro, puerto: despl[4:0], descripcion: Desplazamiento LSB}
+      - {nombre: DESPL_MSB, bits: "7-5", acceso: ro, puerto: despl[15:8], descripcion: Desplazamiento MSB}
+  - nombre: RES
+    desp: 0x1C
+    campos:
+      - {nombre: RESULT_LSB, bits: "7-0", acceso: ro, puerto: res[7:0], descripcion: Resultado LSB}
+      - {nombre: RESULT_MSB, bits: "31-8", acceso: ro, puerto: res[31:8], descripcion: Resultado MSB}
+flujos:
+  entrada:
+    - nombre: x
+      datos: a
+      valido: en_a
+      listo: "~llena"
+  salida:
+    - nombre: y
+      datos: acc
+      credito: 16
+interrupciones:
+  - {nombre: irq, fuente: [CTRL.EN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: en_a, puerto: en_a, descripcion: Habilita escritura A, reposo: 0}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: escrituras
+      programa: 
+        - {CTRL.EN: 1}
+        - {A: [1, 2, 3, 4], B: [5, 6, 7, 8]}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.producto_escalar(x, modelo.w)"}
+    - nombre: lecturas
+      programa:
+        - {CTRL.EN: 1}
+        - {A: [1, 2, 3, 4], B: [5, 6, 7, 8]}
+      salidas: {y: "modelo.lee(ip, 4)"}
+nativo:
+  bus: wishbone
+  prefijo: wb_
+  latencia_lectura: 1
+  error: false
+  fuera_lee_cero: true
+```

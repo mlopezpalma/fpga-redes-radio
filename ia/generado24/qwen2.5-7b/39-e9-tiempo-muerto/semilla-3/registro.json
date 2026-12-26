@@ -1,0 +1,154 @@
+{
+ "id": "39-e9-tiempo-muerto",
+ "capitulo": 39,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 3.8,
+   "tokens": 221,
+   "tokens_prompt": 394,
+   "lineas": 27,
+   "objetivo": "tiempo_muerto",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_tiempo_muerto/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.6
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 2,
+    "senales": [
+     "bajo"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_tiempo_muerto"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_tiempo_muerto.pwm_centrado failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_tiempo_muerto.py\", line 40, in pwm_centrado\n                                                            assert salida == modelo.tiempo_muerto(entrada)\n                                                        AssertionError: assert [(0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), ...] == [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), ...]\n                                                         +  where [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), ...] = <function tiempo_muerto at 0x7e702e051360>([0, 0, 0, 0, 0, 0, ...])\nWARNING  cocotb.regression                  test_tiempo_muerto.aleatoria failed\n                                                          File \"test_tiempo_muerto.py\", line 56, in aleatoria\n                                                        AssertionError: assert [(1, 0), (1, 0), (1, 0), (1, 0), (1, 0), (1, 0), ...] == [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), ...]\n                                                         +  where [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), ...] = <function tiempo_muerto at 0x7e702e051360>([1, 1, 1, 1, 1, 1, ...])\n                                                        ** test_tiempo_muerto.pwm_centrado   FAIL       40975.00           0.21     192228.69  **\n                                                        ** test_tiempo_muerto.aleatoria      FAIL       51805.00           0.27     194347.33  **\n                                                        *****************************************************************************************",
+   "segundos_banco": 1.1,
+   "tipo_fallo": "otro",
+   "segundos_juez": 1.1
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 16.3,
+   "tokens": 939,
+   "tokens_prompt": 1181,
+   "lineas": 27,
+   "objetivo": "tiempo_muerto",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_tiempo_muerto/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.6
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 2,
+    "senales": [
+     "bajo"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_tiempo_muerto"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_tiempo_muerto.pwm_centrado failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_tiempo_muerto.py\", line 40, in pwm_centrado\n                                                            assert salida == modelo.tiempo_muerto(entrada)\n                                                        AssertionError: assert [(0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), ...] == [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), ...]\n                                                         +  where [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), ...] = <function tiempo_muerto at 0x751397251360>([0, 0, 0, 0, 0, 0, ...])\nWARNING  cocotb.regression                  test_tiempo_muerto.aleatoria failed\n                                                          File \"test_tiempo_muerto.py\", line 56, in aleatoria\n                                                        AssertionError: assert [(1, 0), (1, 0), (1, 0), (1, 0), (1, 0), (1, 0), ...] == [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), ...]\n                                                         +  where [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), ...] = <function tiempo_muerto at 0x751397251360>([1, 1, 1, 1, 1, 1, ...])\n                                                        ** test_tiempo_muerto.pwm_centrado   FAIL       40975.00           0.21     193464.54  **\n                                                        ** test_tiempo_muerto.aleatoria      FAIL       51805.00           0.27     194045.56  **\n                                                        *****************************************************************************************",
+   "segundos_banco": 1.1,
+   "tipo_fallo": "otro",
+   "segundos_juez": 1.1
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 18.6,
+   "tokens": 1020,
+   "tokens_prompt": 2686,
+   "lineas": 23,
+   "objetivo": "tiempo_muerto",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_tiempo_muerto/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.7
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "bajo"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_tiempo_muerto"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_tiempo_muerto.pwm_centrado failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_tiempo_muerto.py\", line 40, in pwm_centrado\n                                                            assert salida == modelo.tiempo_muerto(entrada)\n                                                        AssertionError: assert [(0, 0), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), ...] == [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), ...]\n                                                         +  where [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), ...] = <function tiempo_muerto at 0x7f6590661360>([0, 0, 0, 0, 0, 0, ...])\nWARNING  cocotb.regression                  test_tiempo_muerto.aleatoria failed\n                                                          File \"test_tiempo_muerto.py\", line 56, in aleatoria\n                                                        AssertionError: assert [(1, 0), (1, 0), (1, 0), (1, 0), (1, 0), (1, 0), ...] == [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), ...]\n                                                         +  where [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), ...] = <function tiempo_muerto at 0x7f6590661360>([1, 1, 1, 1, 1, 1, ...])\n                                                        ** test_tiempo_muerto.pwm_centrado   FAIL       40975.00           0.22     186855.90  **\n                                                        ** test_tiempo_muerto.aleatoria      FAIL       51805.00           0.27     189377.27  **\n                                                        *****************************************************************************************",
+   "segundos_banco": 1.1,
+   "tipo_fallo": "otro",
+   "segundos_juez": 1.1
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 19.0,
+   "tokens": 997,
+   "tokens_prompt": 4272,
+   "lineas": 23,
+   "objetivo": "tiempo_muerto",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_tiempo_muerto/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.7
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "bajo"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_tiempo_muerto"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_tiempo_muerto.pwm_centrado failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_tiempo_muerto.py\", line 40, in pwm_centrado\n                                                            assert salida == modelo.tiempo_muerto(entrada)\n                                                        AssertionError: assert [(0, 0), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), ...] == [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), ...]\n                                                         +  where [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), ...] = <function tiempo_muerto at 0x71f07f261360>([0, 0, 0, 0, 0, 0, ...])\nWARNING  cocotb.regression                  test_tiempo_muerto.aleatoria failed\n                                                          File \"test_tiempo_muerto.py\", line 56, in aleatoria\n                                                        AssertionError: assert [(1, 0), (1, 0), (1, 0), (1, 0), (1, 0), (1, 0), ...] == [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), ...]\n                                                         +  where [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), ...] = <function tiempo_muerto at 0x71f07f261360>([1, 1, 1, 1, 1, 1, ...])\n                                                        ** test_tiempo_muerto.pwm_centrado   FAIL       40975.00           0.22     189823.43  **\n                                                        ** test_tiempo_muerto.aleatoria      FAIL       51805.00           0.27     189428.25  **\n                                                        *****************************************************************************************",
+   "segundos_banco": 1.1,
+   "tipo_fallo": "otro",
+   "segundos_juez": 1.1
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

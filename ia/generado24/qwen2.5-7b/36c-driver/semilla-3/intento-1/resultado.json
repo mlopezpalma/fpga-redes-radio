@@ -1,0 +1,14 @@
+{
+ "intento": 1,
+ "segundos_generacion": 8.1,
+ "tokens": 459,
+ "tokens_prompt": 731,
+ "espera_cerrojo": 0.0,
+ "lineas": 49,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": "prbs_driver.c: In function ‘ber_mide’:\nprbs_driver.c:6:5: error: implicit declaration of function ‘prbs_borra_errores’ [-Werror=implicit-function-declaration]\n    6 |     prbs_borra_errores(base);\n      |     ^~~~~~~~~~~~~~~~~~\nprbs_driver.c: In function ‘ber_prueba’:\nprbs_driver.c:32:9: error: implicit declaration of function ‘printf’ [-Werror=implicit-function-declaration]\n   32 |         printf(\"Error: ERRORES no incrementó correctamente. Valor esperado: 4, obtenido: %u\\n\", errores);\n      |         ^~~~~~\nprbs_driver.c:3:1: note: include ‘<stdio.h>’ or provide a declaration of ‘printf’\n    2 | #include \"prbs.h\"\n  +++ |+#include <stdio.h>\n    3 | \nprbs_driver.c:32:9: error: incompatible implicit declaration of built-in function ‘printf’ [-Werror=builtin-declaration-mismatch]\n   32 |         printf(\"Error: ERRORES no incrementó correctamente. Valor esperado: 4, obtenido: %u\\n\", errores);\n      |         ^~~~~~\nprbs_driver.c:32:9: note: include ‘<stdio.h>’ or provide a declaration of ‘printf’\nprbs_driver.c:34:9: error: incompatible implicit declaration of built-in function ‘printf’ [-Werror=builtin-declaration-mismatch]\n   34 |         printf(\"Prueba exitosa: ERRORES incrementó correctamente.\\n\");\n      |         ^~~~~~\nprbs_driver.c:34:9: note: include ‘<stdio.h>’ or provide a declaration of ‘printf’\nprbs_driver.c: At top level:\nprbs_driver.c:38:6: error: conflicting types for ‘prbs_borra_errores’; have ‘void(uintptr_t)’ {aka ‘void(long unsigned int)’} [-Werror]\n   38 | void prbs_borra_errores(uintptr_t base) {\n      |      ^~~~~~~~~~~~~~~~~~\nprbs_driver.c:6:5: note: previous implicit declaration of ‘prbs_borra_errores’ with type ‘void(uintptr_t)’ {aka ‘void(long unsigned int)’}\n    6 |     prbs_borra_errores(base);\n      |     ^~~~~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

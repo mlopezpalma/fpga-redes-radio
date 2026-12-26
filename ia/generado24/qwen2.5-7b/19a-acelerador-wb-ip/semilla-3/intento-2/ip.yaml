@@ -1,0 +1,72 @@
+nombre: acelerador_wb
+titulo: Acelerador Wishbone B4
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: acelerador_wb
+  ficheros: [rtl/acelerador_wb.v]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+registros:
+  - nombre: ID
+    desp: 0x00
+    descripcion: Identificación
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita escritura}
+  - nombre: A
+    desp: 0x08
+    campos:
+      - {nombre: a0, bits: "7-4", acceso: w1c, reset: 0, puerto: a[3]}
+      - {nombre: a1, bits: "3-0", acceso: w1c, reset: 0, puerto: a[0]}
+  - nombre: B
+    desp: 0x0C
+    campos:
+      - {nombre: b0, bits: "7-4", acceso: w1c, reset: 0, puerto: b[3]}
+      - {nombre: b1, bits: "3-0", acceso: w1c, reset: 0, puerto: b[0]}
+  - nombre: ACC
+    desp: 0x10
+    campos:
+      - {nombre: acc, bits: "31-0", acceso: ro, reset: 0, puerto: acc}
+  - nombre: N
+    desp: 0x14
+    campos:
+      - {nombre: n, bits: "31-0", acceso: ro, reset: 0, puerto: n}
+  - nombre: DESPL
+    desp: 0x18
+    campos:
+      - {nombre: despl, bits: "4-0", acceso: rw, reset: 0, puerto: despl, descripcion: Desplazamiento}
+  - nombre: RES
+    desp: 0x1C
+    campos:
+      - {nombre: res, bits: "7-0", acceso: ro, reset: 0, puerto: res, descripcion: Resultado}
+flujos:
+  entrada:
+    - nombre: dat_i
+      datos: dat_i
+      valido: dat_i_valid
+      listo: "~dat_o_valid"
+interrupciones:
+  - {nombre: irq, fuente: [CTRL.EN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: en, puerto: en, descripcion: Habilita escritura a A y B, reposo: 0}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {dat_i: "[32767] + [0]*45"}
+      salidas: {dat_o: "modelo.producto_escalar(x, w)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "{'dat_i': [32767]*45}"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {dat_i: "[90]"}}, ciclos: 300, para: {CTRL.EN: 0}}
+nativo:
+  bus: wishbone
+  prefijo: wb_
+  latencia_lectura: 1
+  error: false
+  fuera_lee_cero: true

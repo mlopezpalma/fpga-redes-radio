@@ -1,0 +1,58 @@
+El error se debe a que el carácter `@` no es válido como inicio de un token en YAML. Para solucionar este problema, simplemente debemos reemplazar `@cic` por la forma correcta de referenciar al flujo `cic` desde el registro `CTRL`.
+
+```yaml
+nombre: cic_dec
+titulo: Diezmador CIC 16:1
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: cic_ts
+  ficheros: [hdl/29a-cic/cic_ts.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  R:     {valor: 16, descripcion: diezmado}
+  N:     {valor: 4, descripcion: etapas}
+  M:     {valor: 1, descripcion: retardo diferencial}
+  WIN:   {valor: 16, descripcion: bits de entrada}
+  WOUT:  {valor: 16, descripcion: bits de salida}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita}
+      - {nombre: IRQ_EN, bits: "1", acceso: w1c, reset: 0, puerto: , descripcion: habilita interrupción}
+      - {nombre: FIN, bits: "0", acceso: ro, puerto: cic.ocupacion, descripcion: fin de la secuencia}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: ~llena
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      pide: lee
+      latencia: 1
+      credito: x
+      relacion: "16:1"
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits: []
+prueba:
+  parametros: {}
+  bucle: {}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {"y": "modelo.fir(x)"}
+  conduit: []
+  interrupcion: []
+```

@@ -1,0 +1,54 @@
+Aquí te dejo el código en Verilog-2005 sintetizable para la respira_cuadratica:
+```verilog
+module respira_cuadratica #(
+  parameter N = 25,
+  parameter W = 8
+) (
+  input clk,
+  input rst,
+  output reg led_respira
+);
+
+// Contador libre de N bits
+reg [N-1:0] cuenta;
+
+// Calculo del brillo cuadratico
+wire [(W-1):0] brillo;
+assign brillo = (cuenta[W-1:0] < brillo_q) ? 8'hff : {brillo_q, W{1'b0}};
+
+// Invertir los bits N-2 … N-1-W de la cuenta si el bit N-1 vale 1
+wire [(N-2):0] b;
+assign b = ~({cuenta[N-1], cuenta[(N-2):W]} & (1 << W)) | ({cuenta[N-1], cuenta[(N-2):W]} & (1 << W));
+
+// Calculo del brillo cuadrático
+function [7:0] brillo_q;
+  input [N-1:0] cuenta;
+  begin
+    reg m = (1 << W) - 1;
+    reg rampa = (cuenta >> (N - 1 - W)) & m;
+    reg b = (~rampa & m) if (cuenta >> (N - 1)) & 1 else rampa;
+    return (b * b) >> W;
+  end
+endfunction
+
+// Compara el valor actual de la cuenta con el brillo cuadrático
+assign led_respira = (cuenta[W-1:0] < brillo);
+
+// Sincronización del contador
+always @(posedge clk)
+  if (rst)
+    cuenta <= 0;
+  else
+    cuenta <= cuenta + 1;
+
+endmodule
+```
+Este código define el módulo `respira_cuadratica` con los parámetros `N` y `W`, que representan la longitud del contador y el ancho del brillo cuadrático, respectivamente. El módulo tiene como entradas el reloj `clk` y el reset `rst`, y como salida la señal de luz `led_respira`.
+
+El módulo define un contador libre de `N` bits llamado `cuenta`, que se sincroniza con el reloj `clk`. El valor del brillo cuadrático es calculado mediante la función `brillo_q`, que toma como entrada el valor actual de la cuenta y devuelve el valor del brillo.
+
+La señal de luz `led_respira` se calcula comparando el valor actual de la cuenta con el valor del brillo cuadrático. Si el valor de la cuenta es menor que el valor del brillo, entonces la señal de luz se establece en 1; de lo contrario, se establece en 0.
+
+El código también define una función `brillo_q` que calcula el valor del brillo cuadrático a partir del valor actual de la cuenta. Esta función es llamada desde el módulo principal para calcular el valor del brillo cuadrático.
+
+Espero que esto te ayude. ¡Si tienes alguna pregunta o necesitas más ayuda, no dudes en preguntar!

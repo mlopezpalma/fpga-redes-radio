@@ -1,0 +1,87 @@
+nombre: pwm_centrado
+titulo: PWM Centrado con Tiempo Muerto
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: pwm_centrado
+  ficheros: [rtl/pwm_centrado.v]
+parametros:
+  W: {valor: 12, descripcion: anchos de puertos}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 1, puerto: en, descripcion: control del núcleo}
+  - nombre: PER
+    acceso: rw
+    puerto: per
+    reset: 1023
+    campos:
+      - {nombre: VALOR, bits: "10", acceso: rw, reset: 1023, puerto: per, descripcion: período en ciclos}
+  - nombre: CICLO
+    acceso: rw
+    puerto: ciclo
+    reset: 0
+    campos:
+      - {nombre: VALOR, bits: "10", acceso: rw, reset: 0, puerto: ciclo, descripcion: ciclo alto a cada lado del valle en ciclos}
+  - nombre: TM
+    acceso: rw
+    puerto: tm
+    reset: 255
+    campos:
+      - {nombre: VALOR, bits: "8", acceso: rw, reset: 255, puerto: tm, descripcion: tiempo muerto en ciclos}
+conduits:
+  - nombre: pwm_o
+    puerto: pwm_o
+    reposo: 0
+flujos:
+  entrada:
+    - nombre: x
+      datos: per
+      valido: x_val
+      listo: "~llena"
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.EN}
+prueba:
+  parametros: {F_CLK: 200000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: onda
+      programa:
+        - {CTRL.EN: 1}
+      entradas:
+        - {PER: 10, CICLO: 3, TM: 2}
+      salidas:
+        alto: "y[1]"
+        bajo: "y[0]"
+        inicio: "inicio"
+      ciclos: 200
+    - nombre: onda
+      programa:
+        - {CTRL.EN: 1}
+      entradas:
+        - {PER: 50, CICLO: 25, TM: 3}
+      salidas:
+        alto: "y[1]"
+        bajo: "y[0]"
+        inicio: "inicio"
+      ciclos: 500
+    - nombre: onda
+      programa:
+        - {CTRL.EN: 1}
+      entradas:
+        - {PER: 50, CICLO: 50, TM: 3}
+      salidas:
+        alto: "y[1]"
+        bajo: "y[0]"
+        inicio: "inicio"
+      ciclos: 300
+    interrupcion:
+      provoca:
+        - {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}
+      ciclos: 300
+      para: {CTRL.EN: 0}

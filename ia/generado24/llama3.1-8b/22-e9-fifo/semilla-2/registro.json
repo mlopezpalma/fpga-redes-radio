@@ -1,0 +1,83 @@
+{
+ "id": "22-e9-fifo",
+ "capitulo": 22,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_captura.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 127.4,
+   "tokens": 6144,
+   "tokens_prompt": 5072,
+   "lineas": 837,
+   "objetivo": "captura_adc",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:3: warning: macro verilog undefined (and assumed null) at this point.\ngenerado.v:1: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 143.5,
+   "tokens": 6144,
+   "tokens_prompt": 11299,
+   "lineas": 841,
+   "objetivo": "captura_adc",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:3: warning: macro verilog undefined (and assumed null) at this point.\ngenerado.v:1: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 35.6,
+   "tokens": 1252,
+   "tokens_prompt": 12511,
+   "lineas": 169,
+   "objetivo": "captura_adc",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:64: syntax error\ngenerado.v:64: Syntax in assignment statement l-value.\ngenerado.v:77: warning: extra digits given for sized hex constant.\ngenerado.v:79: syntax error\ngenerado.v:79: error: malformed statement\ngenerado.v:81: syntax error\ngenerado.v:81: error: malformed statement\ngenerado.v:118: syntax error\ngenerado.v:118: error: malformed statement\ngenerado.v:154: syntax error\ngenerado.v:154: error: malformed statement\ngenerado.v:164: warning: extra digits given for sized hex constant.\ncaptura_spi.v:51: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 24.2,
+   "tokens": 1059,
+   "tokens_prompt": 13957,
+   "lineas": 131,
+   "objetivo": "captura_adc",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:64: syntax error\ngenerado.v:64: Syntax in assignment statement l-value.\ngenerado.v:77: warning: extra digits given for sized hex constant.\ngenerado.v:79: syntax error\ngenerado.v:79: error: malformed statement\ngenerado.v:81: syntax error\ngenerado.v:81: error: malformed statement\ngenerado.v:117: warning: extra digits given for sized hex constant.\ncaptura_spi.v:51: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

@@ -1,0 +1,14 @@
+{
+ "intento": 2,
+ "segundos_generacion": 6.0,
+ "tokens": 317,
+ "tokens_prompt": 2605,
+ "espera_cerrojo": 0.0,
+ "lineas": 29,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": "can_driver.c: In function ‘can_envia’:\ncan_driver.c:6:5: error: implicit declaration of function ‘CAN_pon_TX_ID_VALOR’; did you mean ‘can_pon_tx_id_valor’? [-Werror=implicit-function-declaration]\n    6 |     CAN_pon_TX_ID_VALOR(base, id);\n      |     ^~~~~~~~~~~~~~~~~~~\n      |     can_pon_tx_id_valor\ncan_driver.c:7:5: error: implicit declaration of function ‘CAN_pon_TX_DLC_VALOR’ [-Werror=implicit-function-declaration]\n    7 |     CAN_pon_TX_DLC_VALOR(base, n);\n      |     ^~~~~~~~~~~~~~~~~~~~\ncan_driver.c:12:5: error: implicit declaration of function ‘CAN_pon_TX_DATOS_ALTO_VALOR’; did you mean ‘CAN_TX_DATOS_ALTO_OFS’? [-Werror=implicit-function-declaration]\n   12 |     CAN_pon_TX_DATOS_ALTO_VALOR(base, dato);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~\n      |     CAN_TX_DATOS_ALTO_OFS\ncan_driver.c: In function ‘can_recibe’:\ncan_driver.c:19:15: error: implicit declaration of function ‘CAN_TX_ID_VALOR’; did you mean ‘CAN_TX_ID_VALOR_POS’? [-Werror=implicit-function-declaration]\n   19 |         *id = CAN_TX_ID_VALOR(base);\n      |               ^~~~~~~~~~~~~~~\n      |               CAN_TX_ID_VALOR_POS\ncan_driver.c:20:17: error: implicit declaration of function ‘CAN_TX_DLC_VALOR’; did you mean ‘CAN_TX_DLC_VALOR_MSK’? [-Werror=implicit-function-declaration]\n   20 |         int n = CAN_TX_DLC_VALOR(base);\n      |                 ^~~~~~~~~~~~~~~~\n      |                 CAN_TX_DLC_VALOR_MSK\ncan_driver.c:22:37: error: implicit declaration of function ‘CAN_TX_DATOS_ALTO_VALOR’; did you mean ‘CAN_TX_DATOS_ALTO_OFS’? [-Werror=implicit-function-declaration]\n   22 |             datos[i] = ((uint8_t*)(&CAN_TX_DATOS_ALTO_VALOR(base)))[3 - i];\n      |                                     ^~~~~~~~~~~~~~~~~~~~~~~\n      |                                     CAN_TX_DATOS_ALTO_OFS\ncan_driver.c:22:36: error: lvalue required as unary ‘&’ operand\n   22 |             datos[i] = ((uint8_t*)(&CAN_TX_DATOS_ALTO_VALOR(base)))[3 - i];\n      |                                    ^\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

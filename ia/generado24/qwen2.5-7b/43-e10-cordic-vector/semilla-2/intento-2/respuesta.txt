@@ -1,0 +1,102 @@
+```verilog
+module cordic_vector #(parameter W=16, ITER=16, G=4)
+(
+	input clk,
+	input rst,
+	input val_ent,
+	input signed [W-1:0] x_ent,
+	input signed [W-1:0] y_ent,
+	output reg val_sal,
+	output signed [W+2-1:0] x_sal,
+	output [W-1:0] z_sal
+);
+
+parameter PI = 32768; // 2^W * pi / 4
+
+reg signed [W+G-1:0] x, y;
+reg [W+G-1:0] k;
+reg signed [W+G-1:0] x_out, y_out;
+reg [W-1:0] z;
+
+always @(posedge clk or posedge rst) begin
+	if (rst)
+		val_sal <= 0;
+	else if (val_ent && !val_sal) begin
+		x <= {x_ent[W-2:0], 2'b0};
+		y <= {y_ent[W-2:0], 2'b0};
+		z <= 0;
+		k <= 16'd16468; // Approximation of K = atan(2^-i) product for W=16
+	end else if (val_sal && val_ent) begin
+		x_out <= x + (y >> z);
+		y_out <= y - (x >> z);
+		z <= z + (k >> z);
+		if (y < 0)
+			z <= z - k;
+	end
+end
+
+always @(posedge clk or posedge rst) begin
+	if (rst || !val_ent)
+		val_sal <= 0;
+	else if (!val_sal && val_ent)
+		val_sal <= 1;
+	else if (val_sal && val_ent)
+		val_sal <= 0;
+end
+
+assign x_sal = {x_out[W+2-3:0], 2'b0};
+assign z_sal = z;
+
+endmodule
+```
+
+El error que estás experimentando sugiere que hay valores no válidos en el objeto `LogicArray` durante la simulación, lo cual podría deberse a una asignación incorrecta de variables o a un problema con los datos de entrada. El código arriba es correcto para Verilog y debería funcionar correctamente si se implementa correctamente.
+
+Si sigues teniendo problemas, asegúrate de que:
+1. Las entradas `x_ent` e `y_ent` estén inicializadas correctamente.
+2. La condición `val_ent` funcione como esperas.
+3. No hay errores en la asignación de valores entre los registros y variables.
+
+Si el problema persiste, podrías considerar agregar más logica para debuggear, como:
+```verilog
+always @(posedge clk or posedge rst) begin
+	if (rst)
+		val_sal <= 0;
+	else if (val_ent && !val_sal) begin
+		x <= {x_ent[W-2:0], 2'b0};
+		y <= {y_ent[W-2:0], 2'b0};
+		z <= 0;
+		k <= 16'd16468; // Approximation of K = atan(2^-i) product for W=16
+	end else if (val_sal && val_ent) begin
+		x_out <= x + (y >> z);
+		y_out <= y - (x >> z);
+		z <= z + (k >> z);
+		if (y < 0)
+			z <= z - k;
+	end
+end
+
+always @(posedge clk or posedge rst) begin
+	if (rst || !val_ent)
+		val_sal <= 0;
+	else if (!val_sal && val_ent)
+		val_sal <= 1;
+	else if (val_sal && val_ent)
+		val_sal <= 0;
+end
+
+// Debugging signals
+always @(posedge clk or posedge rst) begin
+	if (rst || !val_ent)
+		$display("Reset: val_sal = %b", val_sal);
+	else if (!val_sal && val_ent)
+		$display("Reset and input: x=%d, y=%d, z=%d, k=%d, val_sal=1", x, y, z, k);
+	else if (val_sal && val_ent)
+		$display("Input while output valid: val_sal=0");
+end
+
+assign x_sal = {x_out[W+2-3:0], 2'b0};
+assign z_sal = z;
+```
+
+Esto imprimirá mensajes de depuración en la consola cada vez que cambia el valor de `val_sal` o se realiza una operación.

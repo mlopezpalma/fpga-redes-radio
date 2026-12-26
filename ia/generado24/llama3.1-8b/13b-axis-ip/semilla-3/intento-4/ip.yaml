@@ -1,0 +1,56 @@
+nombre: axis_ganancia
+titulo: Ganancia de 13 bits con saturación
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: axis_ganancia
+  ficheros: [rtl/axis_ganancia.v]
+  datos: []
+  reloj: clk
+  reset: rst_nucleo
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  W: {valor: 16, descripcion: anchos de entrada y salida}
+  SH: {valor: 8, descripcion: desplazamiento del resultado}
+  MODO: {valor: 2, descripcion: modo de funcionamiento}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 1, puerto: en, descripcion: habilita el núcleo}
+      - {nombre: GANANCIA, bits: "16", acceso: rw, reset: 256, puerto: ganancia, descripcion: ganancia}
+flujos:
+  entrada:
+    - nombre: x
+      datos: s_axis_tdata
+      valido: s_axis_tvalid
+      listo: tready
+      ultimo: "@cada 4"
+      signo: true
+  salida:
+    - nombre: y
+      datos: m_axis_tdata
+      valido: y_val
+      listo: CTRL.EN
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.ganancia(x, g)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}

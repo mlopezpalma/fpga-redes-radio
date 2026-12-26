@@ -1,0 +1,65 @@
+El problema es que la ruta del fichero de RTL está mal escrita. El fichero debe estar en la carpeta `hdl/39b-svpwm` para que pueda ser leído correctamente.
+
+Aquí te dejo el fichero `ip.yaml` completo y correcto:
+
+```yaml
+nombre: svpwm
+titulo: SVPWM de 39b con 16 bits de valor absoluto y 11 de comparación
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: svpwm
+  ficheros: [svpwm.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  W: {valor: 16, descripcion: bits de valor absoluto}
+  B: {valor: 11, descripcion: bits de comparación}
+  C3: {valor: 56756, descripcion: constante Clarke}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el núcleo}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: conteo de palabras en el FIFO}
+flujos:
+  entrada:
+    - nombre: x
+      datos: val_ent.re
+      valido: val_ent.valfa
+      listo: "~llena"
+      ultimo: "@cada 6"     # tlast cada 6 palabras (latencia del modelo)
+      signo: true
+  salida:
+    - nombre: y
+      datos: val_sal.ca, val_sal.cb, val_sal.cc
+      valido: val_ent.valfa
+      listo: None
+      pide: lee
+      latencia: 0
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.PICO, ESTADO.DESBORDE], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_a, puerto: pwm_a, descripcion: PWM A}
+  - {nombre: pwm_b, puerto: pwm_b, descripcion: PWM B}
+  - {nombre: pwm_c, puerto: pwm_c, descripcion: PWM C}
+  - {nombre: portadora, puerto: portadora, descripcion: portadora de la SVPWM}
+  - {nombre: pico, puerto: pico, descripcion: pico de cada periodo de 2*2^B ciclos}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.svpwm(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

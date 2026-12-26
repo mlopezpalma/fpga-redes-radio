@@ -1,0 +1,99 @@
+El error se debe a que el fichero `systolic_ts.v` no existe en la carpeta `rtl`. Debe ser creado en esa carpeta.
+
+Aquí te dejo el archivo `ip.yaml` con la configuración necesaria y el archivo `systolic_ts.v` con el código necesario para el núcleo:
+
+```yaml
+nombre: sistolico
+titulo: Sistolico de 4x8 bits con 24 bits de ACC
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: systolic_ts
+  ficheros: [rtl/systolic_ts.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  N: {valor: 4, descripcion: filas}
+  W: {valor: 8, descripcion: anchos de los enteros}
+  ACC: {valor: 24, descripcion: anchos del acumulador}
+registros:
+- nombre: CTRL
+  desp: 0x04
+  descripcion: Control
+  campos:
+  - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el núcleo}
+  - {nombre: SAL_VAL, bits: "1", acceso: w1c, puerto: sal_val, descripcion: pone a 1 cuando hay salida}
+- {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: contador de ciclos}
+flujos:
+  entrada:
+    - nombre: x
+      datos: [ent_val, ent_pri]
+      valido: ent_val
+      listo: "~llena"
+      ultimo: ent_ult
+      signo: true
+  salida:
+    - nombre: y
+      datos: c
+      valido: sal_val
+      listo: ""
+      pide: lee
+      latencia: 1
+      fifo: 4
+      credito: x
+interrupciones:
+- {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+- {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}
+prueba:
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.sistolico(x)"}
+interrupcion:
+- {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+
+module systolic_ts(
+  input clk,
+  input rst,
+  input [1:0] ent_val, ent_pri, ent_ult,
+  input [7:0] a_col[N*W-1:0],
+  input [7:0] b_fila[N*W-1:0],
+  output reg sal_val,
+  output [23:0] c[N*N*ACC-1:0]
+);
+
+reg [23:0] valor;
+reg [(N*N*ACC)-1:0] producto;
+
+always @(posedge clk) begin
+  if (rst == 1'b0)
+    valor <= '0;
+  else if (ent_val[0] == 2'b01 && ent_pri == 2'b00)
+    valor <= {((a_col[N*W-1:0] * b_fila[7:0]) + producto), producto[N*ACC-1:N*ACC-24]};
+end
+
+always @(posedge clk) begin
+  if (rst == 1'b0 || ent_val[0] != 2'b01)
+    producto <= '0;
+  else if (ent_pri == 2'b00 && ent_ult == 2'b11)
+    producto[N*ACC-1:N*ACC-24] <= valor;
+end
+
+always @(posedge clk) begin
+  sal_val <= ent_val[1];
+  if (ent_val[0] == 2'b01 && ent_pri == 2'b00)
+    c[(N*N*ACC)-1:(N*N*ACC)-24] <= producto[N*ACC-1:N*ACC-24];
+end
+
+initial begin
+  sal_val <= '0;
+  producto <= '0;
+end
+
+endmodule
+```

@@ -1,0 +1,39 @@
+El problema se debe a que la expresión `(cuenta[N-1])` es indefinida, ya que `N-1` puede ser igual a 0. Para solucionar esto, podemos usar una condición para evitar acceder al bit más a la derecha de la cuenta cuando no está definido.
+
+Aquí está el código corregido:
+```verilog
+module respira_cuadratica #(
+    parameter N = 25,
+    parameter W = 8
+) (
+    input clk,
+    input rst,
+    output reg led_respira
+);
+
+reg [N-1:0] cuenta;
+reg [(N-W-1):0] b;
+
+always @(posedge clk)
+begin
+    if (rst)
+        cuenta <= 'b0;
+    else
+        cuenta <= cuenta + 1'b1;
+end
+
+assign b = {cuenta[N-W-2:N-1], ~cuenta[N-1]} & {(1 << W) - 1};
+
+wire brillo = (b * b >> W);
+
+always @(posedge clk)
+begin
+    if (rst)
+        led_respira <= 'b0;
+    else
+        led_respira <= (cuenta[W-1:0] < brillo);
+end
+
+endmodule
+```
+En este código, he cambiado la asignación de `b` para evitar acceder al bit más a la derecha de la cuenta cuando no está definido. Además, he cambiado el tipo de `b` a `(N-W-1):0` para que tenga una longitud fija y no dependa del valor de `N`.

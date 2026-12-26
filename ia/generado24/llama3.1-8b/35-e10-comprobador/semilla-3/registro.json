@@ -1,0 +1,104 @@
+{
+ "id": "35-e10-comprobador",
+ "capitulo": 35,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 16.3,
+   "tokens": 940,
+   "tokens_prompt": 219,
+   "lineas": 80,
+   "objetivo": "comprueba_fcs",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:16: syntax error\ngenerado.v:1: Errors in port declarations.\ngenerado.v:29: syntax error\ngenerado.v:29: error: malformed statement\ngenerado.v:33: syntax error\ngenerado.v:33: error: Operand of reduction ^ is not a primary expression.\ngenerado.v:48: warning: implicit definition of wire 'crc_out'.\ngenerado.v:52: syntax error\ngenerado.v:52: error: Syntax error in instance port expression(s).\ngenerado.v:52: error: Invalid module instantiation\ngenerado.v:59: syntax error\ngenerado.v:59: Syntax in assignment statement l-value.\ngenerado.v:64: syntax error\ngenerado.v:64: Syntax in assignment statement l-value.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 15.2,
+   "tokens": 852,
+   "tokens_prompt": 1369,
+   "lineas": 81,
+   "objetivo": "comprueba_fcs",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:16: syntax error\ngenerado.v:1: Errors in port declarations.\ngenerado.v:29: syntax error\ngenerado.v:29: error: malformed statement\ngenerado.v:33: syntax error\ngenerado.v:33: error: Operand of reduction ^ is not a primary expression.\ngenerado.v:48: warning: implicit definition of wire 'crc_out'.\ngenerado.v:53: syntax error\ngenerado.v:53: error: Syntax error in instance port expression(s).\ngenerado.v:53: error: Invalid module instantiation\ngenerado.v:64: syntax error\ngenerado.v:64: Syntax in assignment statement l-value.\ngenerado.v:65: syntax error\ngenerado.v:65: Syntax in assignment statement l-value.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 10.3,
+   "tokens": 565,
+   "tokens_prompt": 2431,
+   "lineas": 47,
+   "objetivo": "comprueba_fcs",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_comprueba/icarus": {
+     "pasan": 0,
+     "fallan": 1,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_comprueba.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_comprueba.py\", line 37, in aleatoria\n                                                            assert int(dut.fin.value) == 1, \"falta el pulso de fin\"\n                                                          File \"handle.py\", line 461, in __getattr__\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: comprueba_fcs contains no child object named fin\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_comprueba.aleatoria       FAIL        1136.00           0.01      81587.92  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 9.4,
+   "tokens": 503,
+   "tokens_prompt": 3196,
+   "lineas": 41,
+   "objetivo": "comprueba_fcs",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_comprueba/icarus": {
+     "pasan": 0,
+     "fallan": 1,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_comprueba.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_comprueba.py\", line 37, in aleatoria\n                                                            assert int(dut.fin.value) == 1, \"falta el pulso de fin\"\n                                                          File \"handle.py\", line 461, in __getattr__\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: comprueba_fcs contains no child object named fin\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_comprueba.aleatoria       FAIL        1136.00           0.01      82621.49  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.6
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

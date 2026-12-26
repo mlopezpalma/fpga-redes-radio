@@ -1,0 +1,45 @@
+ fondo de escala: la ganancia en continua es 1 y la salida satura sin dar la vuelta.
+ 60470.00ns WARNING  cocotb.regression                  test_fir.saturacion failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/11-e9-fir-ii2/semilla-3/intento-2/hdl/11-e9-fir-ii2/tb/test_fir.py", line 72, in saturacion
+                                                            compara(ys, xs)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/11-e9-fir-ii2/semilla-3/intento-2/hdl/11-e9-fir-ii2/tb/test_fir.py", line 53, in compara
+                                                            assert len(ys) == len(xs), f"salen {len(ys)} muestras de {len(xs)}"
+                                                        AssertionError: salen 113 muestras de 120
+                                                        assert 113 == 120
+                                                         +  where 113 = len([32767, -2, 32765, -4, 32763, -6, ...])
+                                                         +  and   120 = len([32767, 32767, 32767, 32767, 32767, 32767, ...])
+ 60470.00ns INFO     cocotb.regression                  running test_fir.aleatoria (3/4)
+                                                            3000 muestras al azar (semilla 11) con un 20 % de huecos en la entrada y un 20 % de frenos en la salida.
+1262505.00ns WARNING  cocotb.regression                  test_fir.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/11-e9-fir-ii2/semilla-3/intento-2/hdl/11-e9-fir-ii2/tb/test_fir.py", line 82, in aleatoria
+                                                            compara(ys, xs)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/11-e9-fir-ii2/semilla-3/intento-2/hdl/11-e9-fir-ii2/tb/test_fir.py", line 53, in compara
+                                                            assert len(ys) == len(xs), f"salen {len(ys)} muestras de {len(xs)}"
+                                                        AssertionError: salen 2993 muestras de 3000
+                                                        assert 2993 == 3000
+                                                         +  where 2993 = len([26526, -10745, 15709, 7831, -734, 28857, ...])
+                                                         +  and   3000 = len([26526, 28265, 26454, -7878, -8565, 29591, ...])
+1262505.00ns INFO     cocotb.regression                  running test_fir.caudal (4/4)
+                                                            A plena carga entra una muestra cada II ciclos en régimen permanente; deja la traza del diagrama de tiempos.
+1265920.00ns WARNING  cocotb.regression                  test_fir.caudal failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/11-e9-fir-ii2/semilla-3/intento-2/hdl/11-e9-fir-ii2/tb/test_fir.py", line 100, in caudal
+                                                            compara(ys, xs)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/11-e9-fir-ii2/semilla-3/intento-2/hdl/11-e9-fir-ii2/tb/test_fir.py", line 54, in compara
+                                                            assert not malas, f"{len(malas)} muestras distintas del modelo; la primera, la {malas[0]}"
+                                                        AssertionError: 189 muestras distintas del modelo; la primera, la 0
+                                                        assert not [0, 1, 2, 3, 4, 5, ...]
+1265920.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_fir.impulso               FAIL       10435.00           0.07     151129.83  **
+                                                        ** test_fir.saturacion            FAIL       50035.00           0.33     151542.85  **
+                                                        ** test_fir.aleatoria             FAIL     1202035.00           8.08     148789.95  **
+                                                        ** test_fir.caudal                FAIL        3415.00           0.03     107808.50  **
+                                                        **************************************************************************************
+                                                        ** TESTS=4 PASS=0 FAIL=4 SKIP=0            1265920.00           8.51     148732.80  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/qwen2.5-7b/11-e9-fir-ii2/s3-k2/11-e9-fir-ii2/icarus-test_fir/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_fir/icarus": {"pasan": 0, "fallan": 4, "segundos": 8.7}}}

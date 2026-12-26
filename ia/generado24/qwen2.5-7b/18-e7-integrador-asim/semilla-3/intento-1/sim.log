@@ -1,0 +1,42 @@
+                                                File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+    80.00ns INFO     cocotb.regression                  running test_integrador_asim.aleatoria (4/5)
+                                                            5000 ciclos aleatorios (semilla fija): x uniforme, resta al 50 %, validez al 80 %.
+   110.00ns WARNING  cocotb.regression                  test_integrador_asim.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/18-e7-integrador-asim/semilla-3/intento-1/hdl/18-e7-integrador-asim/tb/test_integrador_asim.py", line 76, in aleatoria
+                                                            await ejecuta(dut, ent)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/18-e7-integrador-asim/semilla-3/intento-1/hdl/18-e7-integrador-asim/tb/test_integrador_asim.py", line 34, in ejecuta
+                                                            if dut.y.value.to_signed() != ref[k][0] or int(dut.sat.value) != ref[k][1]:
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 806, in to_signed
+                                                            value = self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+   110.00ns INFO     cocotb.regression                  running test_integrador_asim.frontera (5/5)
+                                                            La suma cae justo en los dos topes: no satura (sat = 0); un paso más allá, sí.
+   140.00ns WARNING  cocotb.regression                  test_integrador_asim.frontera failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/18-e7-integrador-asim/semilla-3/intento-1/hdl/18-e7-integrador-asim/tb/test_integrador_asim.py", line 88, in frontera
+                                                            await ejecuta(dut, ent)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/18-e7-integrador-asim/semilla-3/intento-1/hdl/18-e7-integrador-asim/tb/test_integrador_asim.py", line 34, in ejecuta
+                                                            if dut.y.value.to_signed() != ref[k][0] or int(dut.sat.value) != ref[k][1]:
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 806, in to_signed
+                                                            value = self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+   140.00ns INFO     cocotb.regression                  *********************************************************************************************
+                                                        ** TEST                                 STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *********************************************************************************************
+                                                        ** test_integrador_asim.saturacion       FAIL          20.00           0.00      40140.66  **
+                                                        ** test_integrador_asim.extremos         FAIL          30.00           0.00     109688.40  **
+                                                        ** test_integrador_asim.huecos_y_reset   FAIL          30.00           0.00      40650.46  **
+                                                        ** test_integrador_asim.aleatoria        FAIL          30.00           0.01       3603.30  **
+                                                        ** test_integrador_asim.frontera         FAIL          30.00           0.00     119693.60  **
+                                                        *********************************************************************************************
+                                                        ** TESTS=5 PASS=0 FAIL=5 SKIP=0                       140.00           0.01      11936.79  **
+                                                        *********************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/qwen2.5-7b/18-e7-integrador-asim/s3-k1/18-e7-integrador-asim/icarus-test_integrador_asim/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_integrador_asim/icarus": {"pasan": 0, "fallan": 5, "segundos": 0.2}}}

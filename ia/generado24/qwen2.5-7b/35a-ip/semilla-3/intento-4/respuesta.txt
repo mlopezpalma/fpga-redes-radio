@@ -1,0 +1,48 @@
+```yaml
+nombre: udp_tx
+titulo: Emisor UDP TX
+version: "1.0"
+nucleo:
+  modulo: udp_tx
+  ficheros: [rtl/udp_tx.v, ../34c-crc/rtl/crc.v]
+  reloj: clk
+  reset: rst
+parametros:
+  LONG: {valor: 64, descripcion: Longitud de la trama}
+  AW: {valor: 6, descripcion: Ancho de la dirección del RAM}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: envia, descripcion: Inicia una trama}
+  - nombre: CARGA
+    campos:
+      - {nombre: ESCRIBE, bits: "16", acceso: w1c, reset: 0, puerto: dir[5:0], descripcion: Escribe la dirección}
+      - {nombre: DATO, bits: "7", acceso: w1c, reset: 0, puerto: dato[7:0], descripcion: Escribe el byte de carga}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+  salida:
+    - nombre: txd
+      datos: txd[7:0]
+      valido: tx_en
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.OCUPADO], habilita: CTRL.EN}
+conduits:
+  - {nombre: envia, puerto: envia, descripcion: Inicia una trama}
+prueba:
+  parametros: {LONG: 64, AW: 6}
+  bucle: {txd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[255] + [0]*45"}
+      salidas: {txd: "modelo.udp_tx(x)"}
+  conduit:
+    - {nombre: envia, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

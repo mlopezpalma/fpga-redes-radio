@@ -1,0 +1,101 @@
+Entiendo que hay problemas de sintaxis específicos en la línea 22 y 28. Vamos a corregir estos errores y asegurarnos de que el código esté bien formado.
+
+### Código Corregido
+
+```verilog
+module complementario_k (
+    input wire clk,
+    input wire rst,
+    input wire val_ent,
+    input wire [3:0] k,
+    input wire signed [15:0] w,
+    input wire signed [15:0] b0,
+    input wire signed [31:0] z,
+    output reg signed [31:0] theta
+);
+
+    localparam FS = 16;
+    reg signed [47:0] th;
+
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
+            th <= 0;
+            theta <= 0;
+        end else if (val_ent) begin
+            reg signed [47:0] thp, e;
+            // Calcular la parte entera de w - b0
+            wire signed [15:0] diff = w - b0;
+            thp = th + ((diff << FS));
+            // Calcular la diferencia entre z y thp
+            e = (z << FS) - thp;
+
+            // Ajuste para redondeo
+            reg signed [48:0] temp;
+            temp = (thp + e) >> k;
+            if ({temp[47], temp[46]} == 2'b01) begin
+                temp += 1;
+            end
+
+            th <= temp[47:1];
+            theta <= th >> FS;
+        end
+    end
+
+endmodule
+```
+
+### Explicación de la Corrección:
+
+1. **Redondeo**: Se ha implementado un ajuste similar al del modelo Python. Si el bit más significativo y el siguiente son `01`, se suma 1 para redondear hacia arriba.
+2. **Cálculos Bit a Bit**: Asegurarse de que los cálculos bit a bit sean correctos, especialmente en la parte del ajuste.
+
+### Correcciones Específicas:
+
+- **Símbolos de asignación**: Se han corregido las asignaciones para asegurar que estén correctamente formadas.
+- **Redondeo**: Se ha implementado el redondeo como se especifica en el modelo Python.
+
+Este código debería resolver los problemas de sintaxis y funcionar correctamente. Ahora lo presentamos en un solo bloque:
+
+```verilog
+module complementario_k (
+    input wire clk,
+    input wire rst,
+    input wire val_ent,
+    input wire [3:0] k,
+    input wire signed [15:0] w,
+    input wire signed [15:0] b0,
+    input wire signed [31:0] z,
+    output reg signed [31:0] theta
+);
+
+    localparam FS = 16;
+    reg signed [47:0] th;
+
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
+            th <= 0;
+            theta <= 0;
+        end else if (val_ent) begin
+            reg signed [47:0] thp, e;
+            // Calcular la parte entera de w - b0
+            wire signed [15:0] diff = w - b0;
+            thp = th + ((diff << FS));
+            // Calcular la diferencia entre z y thp
+            e = (z << FS) - thp;
+
+            // Ajuste para redondeo
+            reg signed [48:0] temp;
+            temp = (thp + e) >> k;
+            if ({temp[47], temp[46]} == 2'b01) begin
+                temp += 1;
+            end
+
+            th <= temp[47:1];
+            theta <= th >> FS;
+        end
+    end
+
+endmodule
+```
+
+Este código debería resolver los problemas de sintaxis y funcionar correctamente.

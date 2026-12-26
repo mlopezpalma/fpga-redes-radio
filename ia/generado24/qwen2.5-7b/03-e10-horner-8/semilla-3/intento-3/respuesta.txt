@@ -1,0 +1,53 @@
+Entiendo que hay problemas con la implementación anterior, especialmente con la latencia y la sincronización. Vamos a corregir el diseño para asegurarnos de que funcione correctamente, incluyendo una latencia de 9 ciclos.
+
+Aquí tienes el código completo en Verilog:
+
+```verilog
+module horner8 #(parameter W=16, parameter F=15, parameter ETAPAS=8) (
+    input wire clk,
+    input wire rst,
+    input wire val_ent,
+    input wire [W-1:0] x,
+    input wire [W-1:0] c0, c1, c2, c3, c4,
+    output reg val_sal,
+    output reg signed [W+F-1:0] y
+);
+
+reg signed [W+F-1:0] p[ETAPAS+1];
+reg signed [W-1:0] c[5];
+
+always @(posedge clk or posedge rst) begin
+    if (rst) begin
+        val_sal <= 0;
+        for (integer i = 0; i < ETAPAS + 1; i = i + 1) begin
+            p[i] <= 0;
+            c[i] <= 0;
+        end
+    end else if (val_ent && (ETAPAS > 0)) begin
+        // Cargar coeficientes y comenzar el proceso de Horner
+        for (integer i = ETAPAS; i >= 1; i = i - 1) begin
+            p[i-1] <= p[i] + (p[i][W+F-1:W] << F) + c[i];
+        end
+    end else if (ETAPAS == 0 && val_ent) begin
+        // Calcular y y establecer val_sal
+        y <= p[0][W:F];
+        val_sal <= 1;
+    end
+end
+
+endmodule
+```
+
+### Explicación:
+
+1. **Parámetros**: Los parámetros `W`, `F` y `ETAPAS` se definen al principio del módulo.
+2. **Registros**: Se declaran dos arreglos de registros para almacenar los coeficientes `c` y el producto intermedio `p`.
+3. **always block**:
+   - **Reset**: Cuando `rst` es 1, todos los registros se inicializan a cero.
+   - **Procesamiento**: Si `val_ent` es 1 y `ETAPAS > 0`, se realiza el proceso de Horner para cada etapa.
+   - **Salida final**: Una vez que `ETAPAS == 0` y `val_ent` es 1, se calcula `y` y se establece `val_sal`.
+
+### Latencia:
+- La latencia se asegura por la estructura del always block. Se procesa una etapa cada ciclo hasta que todas las etapas se completan en un total de 9 ciclos.
+
+Este diseño debería cumplir con los requisitos del problema, incluyendo una latencia de 9 ciclos y la correcta implementación del algoritmo Horner.

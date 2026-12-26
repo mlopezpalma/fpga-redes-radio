@@ -1,0 +1,101 @@
+{
+ "id": "12-e9-carga-dsp",
+ "capitulo": 12,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_carga_dsp.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 7.5,
+   "tokens": 386,
+   "tokens_prompt": 1418,
+   "lineas": 46,
+   "objetivo": "carga_dsp",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:23: error: fin is not a valid l-value in carga_dsp.\ngenerado.v:5:      : fin is declared here as wire.\ngenerado.v:31: error: x[i] is not a valid l-value in carga_dsp.$ivl_for_loop1.\ngenerado.v:16:      : x[i] is declared here as wire.\ngenerado.v:34: error: fin is not a valid l-value in carga_dsp.\ngenerado.v:5:      : fin is declared here as wire.\ngenerado.v:40: error: Could not find variable ``firmas'' in ``carga_dsp''\n4 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 7.4,
+   "tokens": 407,
+   "tokens_prompt": 1996,
+   "lineas": 46,
+   "objetivo": "carga_dsp",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:31: error: x[i] is not a valid l-value in carga_dsp.$ivl_for_loop1.\ngenerado.v:16:      : x[i] is declared here as wire.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 7.4,
+   "tokens": 408,
+   "tokens_prompt": 2502,
+   "lineas": 46,
+   "objetivo": "carga_dsp",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_carga_dsp/icarus": {
+     "pasan": 0,
+     "fallan": 3,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "firma"
+    ],
+    "tipo": "reset",
+    "prueba": "test_carga_dsp"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_carga_dsp.hasta_parar failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_carga_dsp.py\", line 44, in hasta_parar\n                                                            errores += (dut.firma.value.to_unsigned() != firma) + (int(dut.fin.value) != fin)\n                                                          File \"_logic_array.py\", line 792, in to_unsigned\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_carga_dsp.reset_en_marcha (2/3)\nWARNING  cocotb.regression                  test_carga_dsp.reset_en_marcha failed\n                                                          File \"test_carga_dsp.py\", line 53, in reset_en_marcha\nINFO     cocotb.regression                  running test_carga_dsp.aleatoria (3/3)\nWARNING  cocotb.regression                  test_carga_dsp.aleatoria failed\n                                                          File \"test_carga_dsp.py\", line 65, in aleatoria\nINFO     cocotb.regression                  ****************************************************************************************\n                                                        ** test_carga_dsp.hasta_parar       FAIL          30.00           0.00      42753.68  **\n                                                        ** test_carga_dsp.reset_en_marcha   FAIL          40.00           0.00     114527.54  **\n                                                        ** test_carga_dsp.aleatoria         FAIL          40.00           0.00     103592.60  **\n                                                        ****************************************************************************************",
+   "segundos_banco": 1.4,
+   "tipo_fallo": "reset",
+   "segundos_juez": 1.4
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 10.8,
+   "tokens": 573,
+   "tokens_prompt": 3299,
+   "lineas": 46,
+   "objetivo": "carga_dsp",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:31: error: x[i] is not a valid l-value in carga_dsp.$ivl_for_loop1.\ngenerado.v:16:      : x[i] is declared here as wire.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

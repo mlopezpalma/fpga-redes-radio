@@ -1,0 +1,43 @@
+ += (dut.firma.value.to_unsigned() != firma) + (int(dut.fin.value) != fin)
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 792, in to_unsigned
+                                                            return self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+    30.00ns INFO     cocotb.regression                  running test_carga_dsp.reset_en_marcha (2/3)
+                                                            Un reset a mitad y otro tras parar: vuelve a la misma secuencia.
+    70.00ns WARNING  cocotb.regression                  test_carga_dsp.reset_en_marcha failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/12-e9-carga-dsp/semilla-3/intento-3/hdl/12-e9-carga-dsp/tb/test_carga_dsp.py", line 53, in reset_en_marcha
+                                                            e += await ciclos(dut, ref, [0] * 57 + [1] + [0] * (ref.ciclos + 5) + [1, 1] + [0] * 40)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/12-e9-carga-dsp/semilla-3/intento-3/hdl/12-e9-carga-dsp/tb/test_carga_dsp.py", line 27, in ciclos
+                                                            errores += (dut.firma.value.to_unsigned() != firma) + (int(dut.fin.value) != fin)
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 792, in to_unsigned
+                                                            return self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+    70.00ns INFO     cocotb.regression                  running test_carga_dsp.aleatoria (3/3)
+                                                            3000 ciclos con resets al azar (semilla 12): ráfagas de 1 a 400 ciclos entre resets de 1 a 3 ciclos.
+   110.00ns WARNING  cocotb.regression                  test_carga_dsp.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/12-e9-carga-dsp/semilla-3/intento-3/hdl/12-e9-carga-dsp/tb/test_carga_dsp.py", line 65, in aleatoria
+                                                            e += await ciclos(dut, ref, seq[:3000])
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/12-e9-carga-dsp/semilla-3/intento-3/hdl/12-e9-carga-dsp/tb/test_carga_dsp.py", line 27, in ciclos
+                                                            errores += (dut.firma.value.to_unsigned() != firma) + (int(dut.fin.value) != fin)
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 792, in to_unsigned
+                                                            return self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+   110.00ns INFO     cocotb.regression                  ****************************************************************************************
+                                                        ** TEST                            STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ****************************************************************************************
+                                                        ** test_carga_dsp.hasta_parar       FAIL          30.00           0.00      42753.68  **
+                                                        ** test_carga_dsp.reset_en_marcha   FAIL          40.00           0.00     114527.54  **
+                                                        ** test_carga_dsp.aleatoria         FAIL          40.00           0.00     103592.60  **
+                                                        ****************************************************************************************
+                                                        ** TESTS=3 PASS=0 FAIL=3 SKIP=0                  110.00           0.00      43758.83  **
+                                                        ****************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/llama3.1-8b/12-e9-carga-dsp/s3-k3/12-e9-carga-dsp/icarus-test_carga_dsp/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_carga_dsp/icarus": {"pasan": 0, "fallan": 3, "segundos": 0.2}}}

@@ -1,0 +1,82 @@
+{
+ "id": "25-e10-sd-dither",
+ "capitulo": 25,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 6.0,
+   "tokens": 347,
+   "tokens_prompt": 529,
+   "lineas": 36,
+   "objetivo": "sd_dither",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:32: error: Could not find variable ``envuelle'' in ``sd_dither.envuelve.$unm_blk_4''\ngenerado.v:23: error: Too many arguments (2, expecting 1) in call to function.\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 5.9,
+   "tokens": 347,
+   "tokens_prompt": 985,
+   "lineas": 36,
+   "objetivo": "sd_dither",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:32: error: Could not find variable ``envuelle'' in ``sd_dither.envuelve''\ngenerado.v:31: error: Unable to elaborate statement in function envuelve.\ngenerado.v:23: error: Too many arguments (2, expecting 1) in call to function.\n3 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 7.2,
+   "tokens": 417,
+   "tokens_prompt": 1453,
+   "lineas": 36,
+   "objetivo": "sd_dither",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:32: error: Could not find variable ``envuelle'' in ``sd_dither.envuelve''\ngenerado.v:31: error: Unable to elaborate statement in function envuelve.\ngenerado.v:23: error: Too many arguments (2, expecting 1) in call to function.\n3 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 8.1,
+   "tokens": 463,
+   "tokens_prompt": 1991,
+   "lineas": 36,
+   "objetivo": "sd_dither",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:32: error: Could not find variable ``envuelle'' in ``sd_dither.envuelve''\ngenerado.v:31: error: Unable to elaborate statement in function envuelve.\ngenerado.v:23: error: Too many arguments (2, expecting 1) in call to function.\n3 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

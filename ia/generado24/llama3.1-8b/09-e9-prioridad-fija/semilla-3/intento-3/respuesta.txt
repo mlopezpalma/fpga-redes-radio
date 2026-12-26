@@ -1,0 +1,32 @@
+El problema se debe a que la salida `gnt` no está siendo actualizada correctamente cuando hay más de un usuario pidiendo acceso. Aquí tienes el código corregido:
+```verilog
+module prioridad #(parameter N = 4) (
+    input   clk, 
+    input   rst,
+    input [N-1:0] req,
+    output reg [N-1:0] gnt
+);
+
+reg [N-1:0] peticion_anterior;
+always @(posedge clk)
+begin
+    if (rst)
+        begin
+            gnt <= 0;
+            peticion_anterior <= 0;
+        end
+    else
+    begin
+        // Buscar el índice más bajo que pide y no haya pedido antes
+        for (int i = N-1; i >= 0; i--)
+            if (req[i] && !(peticion_anterior[i]))
+                gnt <= (1 << i);
+        peticion_anterior <= req;
+    end
+end
+
+endmodule
+```
+El cambio principal es la adición de una condicional para que solo se actualice `gnt` si el usuario no ha pedido acceso antes. De esta manera, siempre se atiende al primer usuario que pide acceso y no lo había hecho antes.
+
+Este código debería pasar correctamente y cumplir con todos los requisitos del problema.

@@ -1,0 +1,51 @@
+```yaml
+nombre: 43a_nco
+titulo: NCO de 32 bits con cuarto de onda y salida de seno y coseno
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: nco_ts
+  ficheros: [hdl/43a-nco/nco.v]
+  datos: [rtl/tabla_cuarto.hex]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  N:     {valor: 32, descripcion: tomas}
+  P:     {valor: 12, descripcion: desplazamiento de la cuarta de onda}
+  A:     {valor: 16, descripcion: anchura de los números en bits}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita el núcleo}
+  - {nombre: FCW, acceso: w1c, puerto: fcw, descripcion: Fase de cuarto de onda}
+flujos:
+  entrada:
+    - nombre: x
+      datos: fcw
+      valido: fcw_val
+      listo: "~llena"
+  salida:
+    - nombre: y
+      datos: seno
+      valido: seno_val
+      listo: "~llena"
+      pide: lee
+      latencia: 4
+      fifo: 16
+conduits:
+  - {nombre: seno, puerto: seno, descripcion: Seno de la onda}
+  - {nombre: coseno, puerto: coseno, descripcion: Coseno de la onda}
+prueba:
+  parametros: {F_CLK: 1000000}
+  bucle: {fcw: x.fcw}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.nco(x)"}
+
+```

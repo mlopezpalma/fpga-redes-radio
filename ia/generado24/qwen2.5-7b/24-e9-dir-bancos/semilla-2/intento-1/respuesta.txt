@@ -1,0 +1,79 @@
+```verilog
+module sdram_bancos (
+    input wire clk,
+    input wire rst_n,
+    input wire pet_val,
+    output reg pet_listo,
+    input wire pet_esc,
+    input wire [21:0] pet_dir,
+    input wire [31:0] pet_dato,
+    output reg [31:0] lec_dato
+);
+
+parameter BANCOS = 4;
+parameter FILAS = 2048;
+parameter COLUMNAS = 256;
+parameter ANCHO = 32;
+
+reg [9:0] fila, columna, banco;
+wire [31:0] dir;
+
+always @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+        fila <= 10'b0;
+        columna <= 8'b0;
+        banco <= 2'b0;
+    end else if (pet_val && pet_esc) begin
+        fila <= pet_dir[31:22];
+        columna <= pet_dir[21:14];
+        banco <= pet_dir[13:12];
+    end
+end
+
+assign dir = {fila, banco, columna};
+
+reg [31:0] datos[FILAS*ANCHO*BANCOS];
+
+always @(posedge clk) begin
+    if (pet_val && !pet_esc) begin
+        lec_dato <= datos[dir];
+    end else if (pet_val && pet_esc) begin
+        datos[dir] <= pet_dato;
+    end
+end
+
+reg [31:0] ciclo;
+
+always @(posedge clk) begin
+    if (!rst_n) begin
+        ciclo <= 0;
+    end else if (pet_val && !pet_listo) begin
+        case ({fila, banco})
+            12'b0 : pet_listo <= 1'b0; // tINIT
+            12'b1000_0000_0000 : pet_listo <= 1'b0; // tRCD
+            12'b1000_0000_0001 : pet_listo <= 1'b0; // tRP
+            12'b1000_0001_0000 : pet_listo <= 1'b0; // tRAS
+            12'b1000_0001_0001 : pet_listo <= 1'b0; // tRFC
+            default : pet_listo <= 1'b1;
+        endcase
+    end else if (pet_val && pet_listo) begin
+        case ({fila, banco})
+            12'b0 : ciclo <= 32'd0; // tINIT
+            12'b1000_0000_0000 : ciclo <= 32'd18; // tRCD
+            12'b1000_0000_0001 : ciclo <= 32'd18; // tRP
+            12'b1000_0001_0000 : ciclo <= 32'd42; // tRAS
+            12'b1000_0001_0001 : ciclo <= 32'd60; // tRFC
+            default : ciclo <= ciclo + 1;
+        endcase
+    end
+end
+
+assign pet_listo = (ciclo == 32'd60) ? 1'b1 : 1'b0;
+
+initial begin
+    $dumpfile("sdram_bancos.vcd");
+    $dumpvars(0, sdram_bancos);
+end
+
+endmodule
+```

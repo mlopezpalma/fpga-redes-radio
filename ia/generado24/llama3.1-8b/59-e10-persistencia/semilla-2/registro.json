@@ -1,0 +1,136 @@
+{
+ "id": "59-e10-persistencia",
+ "capitulo": 59,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 9.8,
+   "tokens": 560,
+   "tokens_prompt": 442,
+   "lineas": 53,
+   "objetivo": "persistencia",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:37: error: alarma is not a valid l-value in persistencia.\ngenerado.v:7:      : alarma is declared here as wire.\ngenerado.v:38: error: tipo is not a valid l-value in persistencia.\ngenerado.v:8:      : tipo is declared here as wire.\ngenerado.v:40: error: alarma is not a valid l-value in persistencia.\ngenerado.v:7:      : alarma is declared here as wire.\ngenerado.v:42: error: tipo is not a valid l-value in persistencia.\ngenerado.v:8:      : tipo is declared here as wire.\ngenerado.v:44: error: alarma is not a valid l-value in persistencia.\ngenerado.v:7:      : alarma is declared here as wire.\n5 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 9.4,
+   "tokens": 529,
+   "tokens_prompt": 1232,
+   "lineas": 55,
+   "objetivo": "persistencia",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_persistencia/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "tipo"
+    ],
+    "lsb1": 0.0,
+    "prueba": "test_persistencia"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_persistencia.golpe_y_vibracion failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_persistencia.py\", line 35, in golpe_y_vibracion\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_persistencia.aleatoria (2/2)\nWARNING  cocotb.regression                  test_persistencia.aleatoria failed\n                                                          File \"test_persistencia.py\", line 46, in aleatoria\nINFO     cocotb.regression                  *********************************************************************************************\n                                                        ** test_persistencia.golpe_y_vibracion   FAIL          25.00           0.00      53721.74  **\n                                                        ** test_persistencia.aleatoria           FAIL          25.00           0.00      87403.42  **\n                                                        *********************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "no sintetizable",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 10.0,
+   "tokens": 553,
+   "tokens_prompt": 2014,
+   "lineas": 55,
+   "objetivo": "persistencia",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_persistencia/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "tipo"
+    ],
+    "lsb1": 0.0,
+    "prueba": "test_persistencia"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_persistencia.golpe_y_vibracion failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_persistencia.py\", line 35, in golpe_y_vibracion\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_persistencia.aleatoria (2/2)\nWARNING  cocotb.regression                  test_persistencia.aleatoria failed\n                                                          File \"test_persistencia.py\", line 46, in aleatoria\nINFO     cocotb.regression                  *********************************************************************************************\n                                                        ** test_persistencia.golpe_y_vibracion   FAIL          25.00           0.00      55552.34  **\n                                                        ** test_persistencia.aleatoria           FAIL          25.00           0.00      84393.03  **\n                                                        *********************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "no sintetizable",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 11.7,
+   "tokens": 638,
+   "tokens_prompt": 2820,
+   "lineas": 58,
+   "objetivo": "persistencia",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_persistencia/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "tipo"
+    ],
+    "lsb1": 0.0,
+    "prueba": "test_persistencia"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_persistencia.golpe_y_vibracion failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_persistencia.py\", line 35, in golpe_y_vibracion\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_persistencia.aleatoria (2/2)\nWARNING  cocotb.regression                  test_persistencia.aleatoria failed\n                                                          File \"test_persistencia.py\", line 46, in aleatoria\nINFO     cocotb.regression                  *********************************************************************************************\n                                                        ** test_persistencia.golpe_y_vibracion   FAIL          25.00           0.00      55029.23  **\n                                                        ** test_persistencia.aleatoria           FAIL          25.00           0.00      85996.37  **\n                                                        *********************************************************************************************",
+   "segundos_banco": 0.5,
+   "tipo_fallo": "no sintetizable",
+   "segundos_juez": 0.5
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

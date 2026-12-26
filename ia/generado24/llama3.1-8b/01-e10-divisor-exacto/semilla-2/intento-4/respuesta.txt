@@ -1,0 +1,38 @@
+El problema es que la señal `led` tiene valores de "X" (indeterminado) durante algunos ciclos, lo que hace que no se pueda convertir a entero.
+
+Para solucionar esto, podemos agregar una variable registrada para almacenar el valor anterior de la cuenta y usarla para determinar si hay un cambio en el valor de la señal `led`.
+
+Aquí está el código corregido:
+```verilog
+module divisor #(parameter M = 13500000, B = $clog2(M)) (
+    input clk,
+    input rst,
+    output reg led
+);
+
+reg [B-1:0] cuenta;
+reg prev_cuenta;
+reg prev_led;
+
+always @(posedge clk) begin
+    if (rst) begin
+        cuenta <= 0;
+        prev_cuenta <= 0;
+        prev_led <= 0;
+        led <= 0;
+    end else begin
+        prev_cuenta <= cuenta;
+        if (cuenta == M - 1)
+            cuenta <= 0;
+        else
+            cuenta <= cuenta + 1;
+        prev_led <= ~prev_led; // Se invierte el valor anterior de la señal led
+        led <= (prev_cuenta != cuenta) ? (~prev_led) : led;
+    end
+end
+
+endmodule
+```
+En este código, se ha agregado una variable registrada `prev_cuenta` para almacenar el valor anterior de la cuenta. Luego, en cada flanco de subida del reloj, se actualiza la cuenta y se invierte el valor anterior de la señal `led` si hay un cambio en la cuenta.
+
+Con este código, debería funcionar correctamente con el código de prueba proporcionado.

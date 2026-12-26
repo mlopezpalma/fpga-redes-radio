@@ -1,0 +1,60 @@
+```yaml
+nombre: coma_fija
+titulo: Núcleo de Multiplicación en Coma Fija
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: coma_fija
+  ficheros: [rtl/coma_fija.v]
+  reloj: clk
+  reset: rst
+parametros:
+  WA: {valor: 16, descripcion: Ancho de A}
+  WB: {valor: 16, descripcion: Ancho de B}
+  WO: {valor: 16, descripcion: Ancho de la Salida}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 2, puerto: en, descripcion: Habilita el núcleo}
+      - {nombre: SAT, bits: "1", acceso: rw, reset: 1, puerto: sat, descripcion: Saturación de salida}
+      - {nombre: IRQ_EN, bits: "3", acceso: rw, reset: 0, puerto: irq_en, descripcion: Habilita la interrupción}
+  - nombre: ESTADO
+    desp: 0x08
+    descripcion: Estado del Núcleo
+    campos:
+      - {nombre: DESB, bits: "15", acceso: w1c, reset: 0, puerto: desb, descripcion: Desbordado}
+      - {nombre: OCUPACION, bits: "7:8", acceso: ro, reset: 0, puerto: ocupacion, descripcion: Ocupación del FIFO de Salida}
+flujos:
+  entrada:
+    - nombre: a
+      datos: a
+      valido: val_ent
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: "s_axis_a.last"
+      pide: lee
+      latencia: 1
+      fifo: 16
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.DESB], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: a, puerto: s_axis_a.tdata, descripcion: Flujo de entrada A, reposo: -32768}
+prueba:
+  parametros: {F_CLK: 100000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: prueba
+      programa: {CTRL.EN: 1}
+      entradas: {a: "[32767] + [0]*45"}
+      salidas: {y: "modelo.multiplica(a, b, CTRL.MODO, CTRL.SAT)"}
+  conduit:
+    - {nombre: desbordado, programa: {CTRL.EN: 1}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {a: [-32768, -32768]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

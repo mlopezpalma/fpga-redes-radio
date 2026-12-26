@@ -1,0 +1,67 @@
+nombre: complementario
+titulo: Filtro complementario de primer orden
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: 40a-complementario
+  ficheros: [hdl/40a-complementario.v]
+  datos: []
+  reloj: clk
+  reset: {puerto: rst, activo: alto}
+  habilita: CTRL.EN
+  fijos: {}
+parametros:
+  K: {valor: 8, descripcion: orden del filtro}
+  FS: {valor: 16, expone: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita el filtro}
+  - {nombre: ESTADO, acceso: ro, puerto: estado, descripcion: Estado del filtro}
+flujos:
+  entrada:
+    - nombre: w
+      datos: [w]
+      valido: w_val
+      listo: "~llena"
+      ultimo: tlast
+      signo: true
+      reloj: wclk
+    - nombre: z
+      datos: [z]
+      valido: z_val
+      listo: "~llena"
+      ultimo: tlast
+      signo: true
+      reloj: wclk
+  salida:
+    - nombre: theta
+      datos: [theta]
+      valido: theta_val
+      listo: "~llena"
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: w
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: b0, puerto: b0, descripcion: Sesgo del giróscopo, valor mínimo de entrada}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {w: "[32767] + [0]*45", z: "[32767] + [0]*45"}
+      salidas: {theta: "modelo.Complementario().paso(w, z)"}
+relojes:
+  - nombre: wclk
+    puerto: wclk
+    reset: wrst
+    mhz: 150
+nativo: {}
+compuesta: {}
+hls: {}

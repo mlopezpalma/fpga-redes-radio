@@ -1,0 +1,76 @@
+```yaml
+nombre: divisor_avalon
+titulo: Divisor de N bits
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: divisor_avalon
+  ficheros: [rtl/divisor_avalon.v]
+  reloj: clk
+  reset: rst
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: "Habilita la operación"}
+      - {nombre: IRQ_EN, bits: "1", acceso: rw, reset: 0, puerto: irq_en, descripcion: "Habilita la interrupción"}
+  - nombre: ESTADO
+    desp: 0x08
+    campos:
+      - {nombre: OCUPADO, bits: "0", acceso: ro, reset: 0, puerto: ocupado, descripcion: "Indica si el divisor está ocupado"}
+      - {nombre: POR_CERO, bits: "1", acceso: ro, reset: 0, puerto: por_cero, descripcion: "Indica si el divisor fue dividido entre cero"}
+  - nombre: DIVIDENDO
+    desp: 0x0C
+    acceso: rw
+    campos:
+      - {nombre: valor, bits: "32", acceso: rw, reset: 0, puerto: dividendo, descripcion: "Dividendo a dividir"}
+  - nombre: DIVISOR
+    desp: 0x10
+    acceso: rw
+    campos:
+      - {nombre: valor, bits: "32", acceso: rw, reset: 0, puerto: divisor, descripcion: "Divisor"}
+  - nombre: COCIENTE
+    desp: 0x14
+    acceso: ro
+    campos:
+      - {nombre: valor, bits: "32", acceso: ro, reset: 0, puerto: cociente, descripcion: "Resultado de la división"}
+  - nombre: RESTO
+    desp: 0x18
+    acceso: ro
+    campos:
+      - {nombre: valor, bits: "32", acceso: ro, reset: 0, puerto: resto, descripcion: "Resto de la división"}
+flujos:
+  entrada: x
+  salida: y
+nativo:
+  bus: avalon
+  prefijo: avs_
+  latencia_lectura: 1
+  fuera_lee_cero: true
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: div
+      programa: 
+        - {CTRL.EN: 1}
+        - {DIVIDENDO: "1000"}
+        - {espera: 10}
+        - {lee: {COCIENTE: "1000 // 7"}}
+    - nombre: div_2
+      programa:
+        - {CTRL.EN: 1}
+        - {DIVIDENDO: "0xFFFFFFFF"}
+        - {espera: 8}
+        - {lee: {COCIENTE: "0xFFFFFFFF // 3"}}
+    - nombre: div_3
+      programa:
+        - {CTRL.EN: 1}
+        - {DIVIDENDO: "12345"}
+        - {espera: 4}
+        - {lee: {COCIENTE: "12345 // 0"}}
+interrupciones:
+  - nombre: irq
+    fuente: [ESTADO.FIN]
+    habilita: CTRL.IRQ_EN
+```

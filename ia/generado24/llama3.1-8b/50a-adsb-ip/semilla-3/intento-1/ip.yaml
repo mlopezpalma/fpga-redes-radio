@@ -1,0 +1,53 @@
+nombre: adsb_rx
+titulo: Receptor ADS-B de Mode S
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: adsb_v
+  ficheros: [rtl/adsb.v]
+  datos: [datos/mode_s.hex, datos/adcs.txt]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  W: {valor: 12, descripcion: bits con signo de I y Q}
+  K: {valor: 4, descripcion: razón mínima entre la media de los pulsos y la del silencio}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el receptor}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: conteo de muestras}
+flujos:
+  entrada:
+    - nombre: x
+      datos: [i_in, q_in]
+      valido: val_in
+      listo: ~llena
+      ultimo: "@cada 4"
+      usuario: umbral
+  salida:
+    - nombre: y
+      datos: [msg, largo, sindrome]
+      valido: msg_val
+      pide: lee
+      latencia: 1
+      fifo: 8
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.MSG], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: umbral_o, puerto: umbral_o, descripcion: ..., reposo: 120}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: "modelo.py.fir(x)"
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+interrupcion:
+  - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}

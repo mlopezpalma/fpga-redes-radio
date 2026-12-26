@@ -1,0 +1,33 @@
+{
+ "intento": 1,
+ "segundos_generacion": 7.6,
+ "tokens": 435,
+ "tokens_prompt": 442,
+ "lineas": 40,
+ "objetivo": "persistencia",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_persistencia/icarus": {
+   "pasan": 0,
+   "fallan": 2,
+   "segundos": 0.2
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 10,
+  "senales": [
+   "alarma",
+   "tipo"
+  ],
+  "lsb1": 0.667,
+  "prueba": "test_persistencia"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_persistencia.golpe_y_vibracion failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_persistencia.py\", line 35, in golpe_y_vibracion\n                                                            assert sal == modelo.persistencia(clases), \"distinto del modelo\"\n                                                        AssertionError: distinto del modelo\n                                                        assert [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), ...] == [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), ...]\n                                                         +  where [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), ...] = <function persistencia at 0x73a00f3357e0>([0, 0, 1, 0, 0, 2, ...])\nWARNING  cocotb.regression                  test_persistencia.aleatoria failed\n                                                          File \"test_persistencia.py\", line 46, in aleatoria\n                                                        assert [(0, 0), (0, 0), (0, 0), (1, 1), (1, 1), (1, 1), ...] == [(0, 0), (0, 0), (1, 1), (1, 1), (1, 1), (1, 1), ...]\n                                                         +  where [(0, 0), (0, 0), (1, 1), (1, 1), (1, 1), (1, 1), ...] = <function persistencia at 0x73a00f3357e0>([1, 1, 1, 1, 3, 3, ...])\n                                                        ** test_persistencia.golpe_y_vibracion   FAIL         155.00           0.00     118068.34  **\n                                                        ** test_persistencia.aleatoria           FAIL        4145.00           0.02     185458.21  **\n                                                        *********************************************************************************************",
+ "segundos_banco": 0.6,
+ "tipo_fallo": "otro"
+}

@@ -1,0 +1,44 @@
+Aquí tienes el código en C que implementa la función `udp_envia`:
+```c
+#include "sw/udp_tx.h"
+
+int udp_envia(uintptr_t base, const uint8_t *carga, int n) {
+    // Comprobamos si el ID coincide con el definido en UDP_TX_ID
+    if (udp_tx_comprueba(base) != 0) {
+        return -1;
+    }
+
+    // Esperamos a que ESTADO.OCUPADO sea 0
+    while (udp_tx_estado_ocupado(base)) {}
+
+    // Calculamos la longitud de carga, redondeando al múltiplo de 4 si es impar
+    int longitud = n + (n % 4 != 0 ? 3 - (n % 4) : 0);
+
+    // Si la longitud excede UDP_TX_LONGITUD, devolvemos un error
+    if (longitud > udp_tx_longitud_valor(base)) {
+        return -1;
+    }
+
+    // Preparamos la carga en CARGA (DATO, DIR y ESCRIBE a la vez)
+    for (int i = 0; i < longitud; ++i) {
+        uint32_t dato = carga[i] ? carga[i] : 0;
+        udp_tx_pon_carga_dato(base,dato);
+        udp_tx_pon_carga_dir(base, i == longitud - 1 ? 0x0003F00 : (i % 4 != 0 ? 0 : 0x0003F00));
+        udp_tx_borra_estado_fin(base); // no es necesario
+    }
+
+    // Pulso CTRL.ENVIA
+    udp_tx_dispara_ctrl_envia(base);
+
+    return 0;
+}
+```
+Este código implementa la función `udp_envia` según las especificaciones proporcionadas. Primero, comprueba si el ID del periférico coincide con el definido en UDP_TX_ID. Luego, espera a que ESTADO.OCUPADO sea 0 antes de proceder.
+
+A continuación, calcula la longitud de carga redondeando al múltiplo de 4 si es impar. Si la longitud excede UDP_TX_LONGITUD, devuelve un error.
+
+Luego, preparamos la carga en CARGA (DATO, DIR y ESCRIBE a la vez) utilizando las funciones `udp_tx_pon_carga_dato`, `udp_tx_pon_carga_dir` y `udp_tx_borra_estado_fin`.
+
+Finalmente, pulsamos CTRL.ENVIA con la función `udp_tx_dispara_ctrl_envia` y devolvemos 0 para indicar que se ha enviado correctamente.
+
+Recuerda que este código utiliza las funciones generadas por la herramienta `ip.py` definidas en el archivo `sw/udp_tx.h`.

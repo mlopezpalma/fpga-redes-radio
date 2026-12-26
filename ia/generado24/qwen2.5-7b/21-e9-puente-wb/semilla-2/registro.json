@@ -1,0 +1,131 @@
+{
+ "id": "21-e9-puente-wb",
+ "capitulo": 21,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_puente.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 17.2,
+   "tokens": 995,
+   "tokens_prompt": 1310,
+   "lineas": 129,
+   "objetivo": "puente_wb_axil",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_puente/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_puente.registros_al_azar failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_puente.py\", line 30, in registros_al_azar\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: pwm_wb contains no child object named wb_cyc_i\nINFO     cocotb.regression                  running test_puente.pwm_y_ciclos (2/2)\nWARNING  cocotb.regression                  test_puente.pwm_y_ciclos failed\n                                                          File \"test_puente.py\", line 52, in pwm_y_ciclos\nINFO     cocotb.regression                  ***************************************************************************************\n                                                        ** test_puente.registros_al_azar   FAIL           0.00           0.00          0.00  **\n                                                        ** test_puente.pwm_y_ciclos        FAIL           0.00           0.00          0.00  **\n                                                        ***************************************************************************************",
+   "segundos_banco": 1.9,
+   "tipo_fallo": "otro",
+   "segundos_juez": 1.9
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 17.6,
+   "tokens": 1001,
+   "tokens_prompt": 2577,
+   "lineas": 127,
+   "objetivo": "puente_wb_axil",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_puente/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_puente.registros_al_azar failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_puente.py\", line 30, in registros_al_azar\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: pwm_wb contains no child object named wb_cyc_i\nINFO     cocotb.regression                  running test_puente.pwm_y_ciclos (2/2)\nWARNING  cocotb.regression                  test_puente.pwm_y_ciclos failed\n                                                          File \"test_puente.py\", line 52, in pwm_y_ciclos\nINFO     cocotb.regression                  ***************************************************************************************\n                                                        ** test_puente.registros_al_azar   FAIL           0.00           0.00          0.00  **\n                                                        ** test_puente.pwm_y_ciclos        FAIL           0.00           0.00          0.00  **\n                                                        ***************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 21.5,
+   "tokens": 1181,
+   "tokens_prompt": 3850,
+   "lineas": 127,
+   "objetivo": "puente_wb_axil",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_puente/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_puente.registros_al_azar failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_puente.py\", line 30, in registros_al_azar\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: pwm_wb contains no child object named wb_cyc_i\nINFO     cocotb.regression                  running test_puente.pwm_y_ciclos (2/2)\nWARNING  cocotb.regression                  test_puente.pwm_y_ciclos failed\n                                                          File \"test_puente.py\", line 52, in pwm_y_ciclos\nINFO     cocotb.regression                  ***************************************************************************************\n                                                        ** test_puente.registros_al_azar   FAIL           0.00           0.00          0.00  **\n                                                        ** test_puente.pwm_y_ciclos        FAIL           0.00           0.00          0.00  **\n                                                        ***************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 35.8,
+   "tokens": 1873,
+   "tokens_prompt": 5303,
+   "lineas": 202,
+   "objetivo": "puente_wb_axil",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_puente/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_puente.registros_al_azar failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_puente.py\", line 30, in registros_al_azar\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: pwm_wb contains no child object named wb_cyc_i\nINFO     cocotb.regression                  running test_puente.pwm_y_ciclos (2/2)\nWARNING  cocotb.regression                  test_puente.pwm_y_ciclos failed\n                                                          File \"test_puente.py\", line 52, in pwm_y_ciclos\nINFO     cocotb.regression                  ***************************************************************************************\n                                                        ** test_puente.registros_al_azar   FAIL           0.00           0.00          0.00  **\n                                                        ** test_puente.pwm_y_ciclos        FAIL           0.00           0.00          0.00  **\n                                                        ***************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.6
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

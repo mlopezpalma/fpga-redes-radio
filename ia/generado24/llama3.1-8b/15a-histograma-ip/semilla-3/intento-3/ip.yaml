@@ -1,0 +1,61 @@
+nombre: histograma
+titulo: Histograma de 10 bits
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: histograma
+  ficheros: [rtl/histograma.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 1, puerto: en}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: Cuenta de la casilla leída}
+flujos:
+  entrada:
+    - nombre: x
+      datos: dato[9:0]
+      valido: val
+      listo: "listo"
+      ultimo: "@cada 1"
+      signo: true
+salida:
+  - nombre: y
+    datos: cuenta[17:0]
+    valido: ~listo
+    pide: lee
+    latencia: 2
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.LISTO], habilita: CTRL.IRQ_EN}
+conduits:
+  - nombre: cuenta_o
+    puerto: cuenta[17:0]
+    descripcion: Cuenta de la casilla leída
+    reposo: 0
+prueba:
+  parametros: {}
+  bucle: {}
+  flujo:
+    - nombre: azar
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "cuentas([32767], B=10, W=18)"}
+  conduit:
+    - nombre: cuenta
+      programa: {PER: 10}
+      arranque: CTRL.EN
+      ciclos: 200
+      salidas: "<dict puerto: lista>"
+compuesta: {}
+hls: {}
+nativo:
+  bus: wishbone
+  prefijo: wb_
+  latencia_lectura: 1
+  error: false
+  fuera_lee_cero: true

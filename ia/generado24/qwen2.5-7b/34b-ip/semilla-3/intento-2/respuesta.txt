@@ -1,0 +1,49 @@
+```yaml
+nombre: spi
+titulo: Maestro SPI
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: hdl/34b-spi/spi_master
+  ficheros: [hdl/34b-spi/spi_master.v]
+  reloj: clk
+  reset: rst
+parametros:
+  CPOL: {valor: 0, descripcion: Polímero de SCK}
+  CPHA: {valor: 0, descripcion: Fase del dato}
+  DIV: {valor: 50, descripcion: Divisor medio período SCK en ciclos, ≥ 1}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: INICIO, bits: "0", acceso: rw, reset: 0, puerto: inicio, descripcion: Inicia la palabra}
+      - {nombre: TX_DATO, bits: "7:0", acceso: w1c, reset: 0, puerto: tx_dato, descripcion: Dato a enviar}
+      - {nombre: ULTIMO, bits: "8", acceso: ro, puerto: ultimo, descripcion: Última palabra enviada}
+  - nombre: ESTADO
+    campos:
+      - {nombre: LISTO, bits: "0", acceso: ro, reset: 1, puerto: listo, descripcion: Lista para recibir datos}
+flujos:
+  entrada:
+    - nombre: rx
+      datos: rx_dato[7:0]
+      valido: rx_val
+      listo: "~llena"
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.LISTO], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: sck_o, puerto: sck, descripcion: SCK, reposo: 0}
+  - {nombre: mosi_o, puerto: mosi, descripcion: MOSI, reposo: 0}
+  - {nombre: miso_i, puerto: miso, descripcion: MISO}
+prueba:
+  parametros: {CPOL: 0, CPHA: 0, DIV: 50}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.INICIO: 1}
+      entradas: {tx_dato: "[255] * 4"}
+      salidas: {rx_dato: "modelo.spi(tx_dato)"}
+  conduit:
+    - {nombre: sck_o, programa: {PER: 10}, arranque: CTRL.INICIO, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.INICIO: 1}, flujo: {tx_dato: [90]}}, ciclos: 300, para: {CTRL.INICIO: 0}}
+```

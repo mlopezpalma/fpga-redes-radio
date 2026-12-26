@@ -1,0 +1,161 @@
+Aquí te dejo el módulo `cuadratura_filtro` en Verilog-2005 y el modelo `modelo.py` correspondiente:
+
+**Verilog**
+```verilog
+module cuadratura_filtro #(parameter PW = 32, parameter K = 4) (
+    input clk,
+    input rst,
+    input [PW-1:0] a,
+    input [PW-1:0] b,
+    output reg [PW-1:0] pos,
+    output reg err
+);
+
+reg [2*PW-1:0] sa, sb;
+reg [PW-1:0] fa, fb, pa, pb, na, nb;
+
+always @(posedge clk) begin
+    if (rst) begin
+        sa <= 3'd3 * a;
+        sb <= 3'd3 * b;
+        fa <= a;
+        fb <= b;
+        pa <= a;
+        pb <= b;
+        na <= 0;
+        nb <= 0;
+        pos <= 0;
+        err <= 0;
+    end else begin
+        sa <= ((sa >> 1) | (a << PW));
+        sb <= ((sb >> 1) | (b << PW));
+        
+        fa <= a;
+        fb <= b;
+        
+        pa <= fa;
+        pb <= fb;
+        
+        for (int i = 0; i < 2; i++) begin
+            string s = ("ab"[i]);
+            reg f = (sa >> (PW + i)) & 1;
+            reg n = na;
+            
+            if (f != fa) begin
+                n <= 0;
+            end else if (n == (K - 1)) begin
+                f <= 1;
+                n <= 0;
+            end else begin
+                n <= n + 1;
+            end
+            
+            fa[i] = f;
+            na[i] = n;
+        end
+        
+        reg ca = fa[0] ^ fb[0];
+        reg cb = fa[1] ^ fb[1];
+        
+        if (ca != cb) begin
+            pos <= _c2(pos - 1, PW);
+        end
+        
+        if (ca & cb) begin
+            err <= 1;
+        end
+    end
+end
+
+function [PW-1:0] _c2(input [PW-1:0] v, input w);
+    v &= ((1 << w) - 1);
+    return v - (1 << w) if (v >> (w - 1)) else v;
+endfunction
+
+endmodule
+```
+
+**Modelo.py**
+```python
+"""Modelo del decodificador con filtro (ejercicio 33.9), bit a bit igual que rtl/cuadratura_filtro.v."""
+
+import random
+
+def _c2(v, w):
+    v &= (1 << w) - 1
+    return v - (1 << w) if v >> (w - 1) else v
+
+class Filtro:
+    def __init__(self, K=4, PW=32):
+        self.K, self.PW = K, PW
+        self.sa = self.sb = [0] * 2
+        self.fa = self.fb = self.pa = self.pb = self.na = self.nb = [0] * 2
+        self.pos = self.err = 0
+
+    def paso(self, a, b, rst=0):
+        sa1, sb1 = (self.sa[0] >> 1) & 1, (self.sb[0] >> 1) & 1
+        fa, fb, pa, pb = self.fa[0], self.fb[0], self.pa[0], self.pb[0]
+        ca, cb, atras = fa ^ pa, fb ^ pb, pa ^ fb
+        
+        for i in range(2):
+            s = "ab"[i]
+            f = (self.sa[i] >> 1) & 1
+            n = self.na[i]
+            
+            if f != fa:
+                n = 0
+            elif n == (self.K - 1):
+                f = 1
+                n = 0
+            else:
+                n += 1
+            
+            setattr(self, "f" + s, f)
+            setattr(self, "n" + s, n)
+        
+        if ca ^ cb:
+            self.pos = _c2(self.pos - 1 if atras else self.pos + 1, self.PW)
+        
+        if ca & cb:
+            self.err = 1
+        
+        return self.pos, self.err
+
+if __name__ == "__main__":
+    # Prueba aleatoria con semilla fija
+    seed = 12345
+    random.seed(seed)
+    
+    K = 4
+    PW = 32
+    
+    filtro = Filtro(K, PW)
+    
+    for i in range(100):
+        a = random.randint(0, (1 << PW) - 1)
+        b = random.randint(0, (1 << PW) - 1)
+        
+        pos, err = filtro.paso(a, b, rst=1)
+        
+        if err:
+            print("Error en paso", i)
+        
+        for j in range(10):
+            a_nuevo = random.randint(0, (1 << PW) - 1)
+            b_nuevo = random.randint(0, (1 << PW) - 1)
+            
+            pos_nueva, err_nueva = filtro.paso(a_nuevo, b_nuevo)
+            
+            if err_nueva:
+                print("Error en paso", i + j)
+            
+            a = a_nuevo
+            b = b_nuevo
+        
+        pos_final, _ = filtro.paso(0, 0)
+        
+        if abs(pos - pos_final) > 1:
+            print("Posición final incorrecta")
+```
+
+Nota que el modelo `modelo.py` es una implementación bit-a-bit de la lógica del módulo Verilog. La prueba aleatoria se ejecuta con una semilla fija para reproducibilidad.

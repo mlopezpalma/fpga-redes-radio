@@ -1,0 +1,61 @@
+El error se debe a que el juez no encuentra el archivo `tabla_cuarto.hex` en la ruta especificada.
+
+Suponiendo que el archivo `tablacuarto.hex` está ubicado en la carpeta `hdl/43a-nco/rtl`, podemos modificar el campo `datos` de la siguiente manera:
+
+```yaml
+nombre: costas
+titulo: Lazo de Costas de 47a
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: costas_ts
+  ficheros: [hdl/47a-costas]
+  datos: [hdl/43a-nco/rtl/tabla_cuarto.hex] # ruta relativa al archivo
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {fcw0: "0x00200000"}
+parametros:
+  N:     {valor: 32, descripcion: tomas}
+  F_CLK: {valor: 100000000, expone: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita}
+      - {nombre: QPSK, bits: "1", acceso: w1c, puerto: qpsk, descripcion: Modo QPSK}
+      - {nombre: FCW0, bits: "31:0", acceso: rw, reset: 0x00200000, puerto: fcw0, descripcion: Frecuencia de trabajo}
+flujos:
+  entrada:
+    - nombre: x
+      datos: ent_i
+      valido: ent_q_val
+      listo: "~llena"
+      ultimo: ~tlast
+      signo: true
+  salida:
+    - nombre: y
+      datos: sal_i
+      valido: sal_q_val
+      listo: "~listo"
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: ent_i, puerto: ent_i, descripcion: Entrada I sin signo de 12 bits, reposo 700}
+  - {nombre: sal_i, puerto: sal_i, descripcion: Salida I con signo de 13 bits, err y frec}
+prueba:
+  flujo:
+    - nombre: BPSK
+      programa: {CTRL.EN: 1, CTRL.QPSK: 0}
+      entradas: {x: "[32767] + [0]*31"}
+      salidas: {y: "modelo.ejecuta(x, x, fcw0=0x00200000, qpsk=False)"}
+    - nombre: QPSK
+      programa: {CTRL.EN: 1, CTRL.QPSK: 1}
+      entradas: {x: "[32767] + [0]*31"}
+      salidas: {y: "modelo.ejecuta(x, x, fcw0=0xFFF00000, qpsk=True)"}
+```

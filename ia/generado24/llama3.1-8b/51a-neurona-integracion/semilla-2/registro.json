@@ -1,0 +1,78 @@
+{
+ "id": "51a-neurona-integracion",
+ "capitulo": 51,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "ip/sw/neurona.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 17.5,
+   "tokens": 973,
+   "tokens_prompt": 1110,
+   "espera_cerrojo": 0.0,
+   "lineas": 96,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "_OFS’ undeclared (first use in this function)\n   58 |     return NEURONA_CAMPO(NEURONA_REG(base, NEURONA_OCUPACION_OFS), OCUPACION_VALOR_POS);\n      |                                            ^~~~~~~~~~~~~~~~~~~~~\nneurona.c:58:68: error: ‘OCUPACION_VALOR_POS’ undeclared (first use in this function)\n   58 |     return NEURONA_CAMPO(NEURONA_REG(base, NEURONA_OCUPACION_OFS), OCUPACION_VALOR_POS);\n      |                                                                    ^~~~~~~~~~~~~~~~~~~\nneurona.c: In function ‘main’:\nneurona.c:88:9: error: implicit declaration of function ‘printf’ [-Werror=implicit-function-declaration]\n   88 |         printf(\"Error: %d\\n\", resultado);\n      |         ^~~~~~\nneurona.c:3:1: note: include ‘<stdio.h>’ or provide a declaration of ‘printf’\n    2 | #include <math.h>\n  +++ |+#include <stdio.h>\n    3 | \nneurona.c:88:9: error: incompatible implicit declaration of built-in function ‘printf’ [-Werror=builtin-declaration-mismatch]\n   88 |         printf(\"Error: %d\\n\", resultado);\n      |         ^~~~~~\nneurona.c:88:9: note: include ‘<stdio.h>’ or provide a declaration of ‘printf’\nneurona.c:92:5: error: incompatible implicit declaration of built-in function ‘printf’ [-Werror=builtin-declaration-mismatch]\n   92 |     printf(\"Neurona programada con éxito\\n\");\n      |     ^~~~~~\nneurona.c:92:5: note: include ‘<stdio.h>’ or provide a declaration of ‘printf’\nneurona.c: In function ‘neurona_comprueba’:\nneurona.c:11:1: error: control reaches end of non-void function [-Werror=return-type]\n   11 | }\n      | ^\nneurona.c: In function ‘neurona_m0_valor’:\nneurona.c:15:1: error: control reaches end of non-void function [-Werror=return-type]\n   15 | }\n      | ^\nneurona.c: In function ‘neurona_desp_valor’:\nneurona.c:23:1: error: control reaches end of non-void function [-Werror=return-type]\n   23 | }\n      | ^\nneurona.c: In function ‘neurona_ctrl_irq_en’:\nneurona.c:35:1: error: control reaches end of non-void function [-Werror=return-type]\n   35 | }\n      | ^\nneurona.c: In function ‘neurona_estado_y’:\nneurona.c:43:1: error: control reaches end of non-void function [-Werror=return-type]\n   43 | }\n      | ^\nneurona.c: In function ‘neurona_estado_desb’:\nneurona.c:51:1: error: control reaches end of non-void function [-Werror=return-type]\n   51 | }\n      | ^\nneurona.c: In function ‘neurona_ocupacion_valor’:\nneurona.c:59:1: error: control reaches end of non-void function [-Werror=return-type]\n   59 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 17.4,
+   "tokens": 928,
+   "tokens_prompt": 2869,
+   "espera_cerrojo": 0.0,
+   "lineas": 97,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "error: ‘ESTADO_DESB_POS’ undeclared (first use in this function)\n   51 |     return NEURONA_CAMPO(NEURONA_REG(base, NEURONA_ESTADO_OFS), ESTADO_DESB_POS);\n      |                                                                 ^~~~~~~~~~~~~~~\nneurona.c: In function ‘neurona_borra_estado_desb’:\nneurona.c:55:23: error: ‘NEURONA_ESTADO_OFS’ undeclared (first use in this function); did you mean ‘NEURONA_DESP_OFS’?\n   55 |     NEURONA_REG(base, NEURONA_ESTADO_OFS) = 1 << ESTADO_DESB_POS;\n      |                       ^~~~~~~~~~~~~~~~~~\n      |                       NEURONA_DESP_OFS\nneurona.c:55:50: error: ‘ESTADO_DESB_POS’ undeclared (first use in this function)\n   55 |     NEURONA_REG(base, NEURONA_ESTADO_OFS) = 1 << ESTADO_DESB_POS;\n      |                                                  ^~~~~~~~~~~~~~~\nneurona.c: In function ‘neurona_ocupacion_valor’:\nneurona.c:59:44: error: ‘NEURONA_OCUPACION_OFS’ undeclared (first use in this function)\n   59 |     return NEURONA_CAMPO(NEURONA_REG(base, NEURONA_OCUPACION_OFS), OCUPACION_VALOR_POS);\n      |                                            ^~~~~~~~~~~~~~~~~~~~~\nneurona.c:59:68: error: ‘OCUPACION_VALOR_POS’ undeclared (first use in this function)\n   59 |     return NEURONA_CAMPO(NEURONA_REG(base, NEURONA_OCUPACION_OFS), OCUPACION_VALOR_POS);\n      |                                                                    ^~~~~~~~~~~~~~~~~~~\nneurona.c: In function ‘neurona_comprueba’:\nneurona.c:12:1: error: control reaches end of non-void function [-Werror=return-type]\n   12 | }\n      | ^\nneurona.c: In function ‘neurona_m0_valor’:\nneurona.c:16:1: error: control reaches end of non-void function [-Werror=return-type]\n   16 | }\n      | ^\nneurona.c: In function ‘neurona_desp_valor’:\nneurona.c:24:1: error: control reaches end of non-void function [-Werror=return-type]\n   24 | }\n      | ^\nneurona.c: In function ‘neurona_ctrl_irq_en’:\nneurona.c:36:1: error: control reaches end of non-void function [-Werror=return-type]\n   36 | }\n      | ^\nneurona.c: In function ‘neurona_estado_y’:\nneurona.c:44:1: error: control reaches end of non-void function [-Werror=return-type]\n   44 | }\n      | ^\nneurona.c: In function ‘neurona_estado_desb’:\nneurona.c:52:1: error: control reaches end of non-void function [-Werror=return-type]\n   52 | }\n      | ^\nneurona.c: In function ‘neurona_ocupacion_valor’:\nneurona.c:60:1: error: control reaches end of non-void function [-Werror=return-type]\n   60 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 20.3,
+   "tokens": 1046,
+   "tokens_prompt": 4580,
+   "espera_cerrojo": 0.0,
+   "lineas": 101,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "SP_OFS\nneurona.c:53:65: error: ‘ESTADO_DESB_POS’ undeclared (first use in this function)\n   53 |     return NEURONA_CAMPO(NEURONA_REG(base, NEURONA_ESTADO_OFS), ESTADO_DESB_POS);\n      |                                                                 ^~~~~~~~~~~~~~~\nneurona.c: In function ‘neurona_borra_estado_desb’:\nneurona.c:57:41: error: ‘NEURONA_ESTADO_OFS’ undeclared (first use in this function); did you mean ‘NEURONA_DESP_OFS’?\n   57 |     uint32_t estado = NEURONA_REG(base, NEURONA_ESTADO_OFS);\n      |                                         ^~~~~~~~~~~~~~~~~~\n      |                                         NEURONA_DESP_OFS\nneurona.c:58:22: error: ‘ESTADO_DESB_POS’ undeclared (first use in this function)\n   58 |     estado &= ~(1 << ESTADO_DESB_POS);\n      |                      ^~~~~~~~~~~~~~~\nneurona.c: In function ‘neurona_ocupacion_valor’:\nneurona.c:63:44: error: ‘NEURONA_OCUPACION_OFS’ undeclared (first use in this function)\n   63 |     return NEURONA_CAMPO(NEURONA_REG(base, NEURONA_OCUPACION_OFS), OCUPACION_VALOR_POS);\n      |                                            ^~~~~~~~~~~~~~~~~~~~~\nneurona.c:63:68: error: ‘OCUPACION_VALOR_POS’ undeclared (first use in this function)\n   63 |     return NEURONA_CAMPO(NEURONA_REG(base, NEURONA_OCUPACION_OFS), OCUPACION_VALOR_POS);\n      |                                                                    ^~~~~~~~~~~~~~~~~~~\nneurona.c: In function ‘neurona_comprueba’:\nneurona.c:12:1: error: control reaches end of non-void function [-Werror=return-type]\n   12 | }\n      | ^\nneurona.c: In function ‘neurona_m0_valor’:\nneurona.c:16:1: error: control reaches end of non-void function [-Werror=return-type]\n   16 | }\n      | ^\nneurona.c: In function ‘neurona_desp_valor’:\nneurona.c:24:1: error: control reaches end of non-void function [-Werror=return-type]\n   24 | }\n      | ^\nneurona.c: In function ‘neurona_ctrl_irq_en’:\nneurona.c:36:1: error: control reaches end of non-void function [-Werror=return-type]\n   36 | }\n      | ^\nneurona.c: In function ‘neurona_estado_y’:\nneurona.c:44:1: error: control reaches end of non-void function [-Werror=return-type]\n   44 | }\n      | ^\nneurona.c: In function ‘neurona_estado_desb’:\nneurona.c:54:1: error: control reaches end of non-void function [-Werror=return-type]\n   54 | }\n      | ^\nneurona.c: In function ‘neurona_ocupacion_valor’:\nneurona.c:64:1: error: control reaches end of non-void function [-Werror=return-type]\n   64 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 21.6,
+   "tokens": 1070,
+   "tokens_prompt": 6404,
+   "espera_cerrojo": 0.0,
+   "lineas": 108,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "ona_estado_y’:\nneurona.c:50:44: error: ‘NEURONA_ESTADO_OFS’ undeclared (first use in this function)\n   50 |     return NEURONA_CAMPO(NEURONA_REG(base, NEURONA_ESTADO_OFS), ESTADO_Y_POS);\n      |                                            ^~~~~~~~~~~~~~~~~~\nneurona.c: In function ‘neurona_borra_estado_y’:\nneurona.c:54:41: error: ‘NEURONA_ESTADO_OFS’ undeclared (first use in this function)\n   54 |     uint32_t estado = NEURONA_REG(base, NEURONA_ESTADO_OFS);\n      |                                         ^~~~~~~~~~~~~~~~~~\nneurona.c: In function ‘neurona_estado_desb’:\nneurona.c:60:44: error: ‘NEURONA_ESTADO_OFS’ undeclared (first use in this function)\n   60 |     return NEURONA_CAMPO(NEURONA_REG(base, NEURONA_ESTADO_OFS), ESTADO_DESB_POS);\n      |                                            ^~~~~~~~~~~~~~~~~~\nneurona.c: In function ‘neurona_borra_estado_desb’:\nneurona.c:64:41: error: ‘NEURONA_ESTADO_OFS’ undeclared (first use in this function)\n   64 |     uint32_t estado = NEURONA_REG(base, NEURONA_ESTADO_OFS);\n      |                                         ^~~~~~~~~~~~~~~~~~\nneurona.c: In function ‘neurona_ocupacion_valor’:\nneurona.c:70:44: error: ‘NEURONA_OCUPACION_OFS’ undeclared (first use in this function)\n   70 |     return NEURONA_CAMPO(NEURONA_REG(base, NEURONA_OCUPACION_OFS), OCUPACION_VALOR_POS);\n      |                                            ^~~~~~~~~~~~~~~~~~~~~\nneurona.c: In function ‘neurona_comprueba’:\nneurona.c:19:1: error: control reaches end of non-void function [-Werror=return-type]\n   19 | }\n      | ^\nneurona.c: In function ‘neurona_m0_valor’:\nneurona.c:23:1: error: control reaches end of non-void function [-Werror=return-type]\n   23 | }\n      | ^\nneurona.c: In function ‘neurona_desp_valor’:\nneurona.c:31:1: error: control reaches end of non-void function [-Werror=return-type]\n   31 | }\n      | ^\nneurona.c: In function ‘neurona_ctrl_irq_en’:\nneurona.c:43:1: error: control reaches end of non-void function [-Werror=return-type]\n   43 | }\n      | ^\nneurona.c: In function ‘neurona_estado_y’:\nneurona.c:51:1: error: control reaches end of non-void function [-Werror=return-type]\n   51 | }\n      | ^\nneurona.c: In function ‘neurona_estado_desb’:\nneurona.c:61:1: error: control reaches end of non-void function [-Werror=return-type]\n   61 | }\n      | ^\nneurona.c: In function ‘neurona_ocupacion_valor’:\nneurona.c:71:1: error: control reaches end of non-void function [-Werror=return-type]\n   71 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true
+}

@@ -1,0 +1,109 @@
+nombre: sistolico
+titulo: Sistolico de 4 entradas, 8 bits por palabra y 24 bits de suma
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: sistolico_ts
+  ficheros:
+    - rtl/sistolico.v
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  N: {valor: 4, descripcion: entradas}
+  W: {valor: 8, descripcion: bits por palabra}
+  ACC: {valor: 24, descripcion: anchos de suma}
+registros:
+- nombre: CTRL
+  desp: 0x00
+  descripcion: Control
+  campos:
+    - nombre: EN
+      bits: "0"
+      acceso: rw
+      reset: 1
+      puerto: en
+      descripcion: habilita el núcleo
+- nombre: CUENTA
+  acceso: ro
+  puerto: cuenta
+  descripcion: cuenta de palabras procesadas
+- nombre: ESTADO
+  acceso: w1c
+  puerto: estado
+  descripcion: estado del núcleo
+  campos:
+    - nombre: FIN
+      bits: "0"
+      reset: 0
+- nombre: DESB
+  acceso: w1c
+  puerto: desb
+  descripcion: desborde de FIFO
+  campos:
+    - nombre: OCUPADO
+      bits: "0"
+- nombre: SAL_VAL
+  acceso: pulso
+  puerto: sal_val
+  descripcion: fin del bloque
+  campos:
+    - nombre: FIN
+      reset: 0
+registros:
+- nombre: C
+  desp: 0x04
+  descripcion: suma acumulada
+  campos:
+    - nombre: VALOR
+      bits: "0"
+      acceso: ro
+      puerto: c
+      descripcion: valor de la suma
+- nombre: DESB
+  acceso: w1c
+  puerto: desb
+  descripcion: desborde de FIFO
+  campos:
+    - nombre: OCUPADO
+      bits: "0"
+flujos:
+  entrada:
+    - nombre: x
+      datos: [ent_val, ent_pri]
+      valido: ent_val
+      listo: '~llena'
+      ultimo: ent_ult
+      usuario: ent_pri
+  salida:
+    - nombre: y
+      datos: sal_val
+      valido: sal_val
+      listo: '~llena'
+      pide: 'lee'
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+- nombre: irq
+  fuente: [ESTADO.FIN]
+  habilita: CTRL.IRQ_EN
+conduits:
+- nombre: clk_o
+  puerto: clk_o
+  descripcion: reloj del núcleo
+  reposo: 1
+prueba:
+  parametros: {F_CLK: 100000000}
+  bucle: {}
+  flujo:
+    - nombre: entrada
+      programa: {}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.producto(A, B)"}
+interrupcion:
+- nombre: irq
+  provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}
+  ciclos: 300
+  para: {CTRL.EN: 0}

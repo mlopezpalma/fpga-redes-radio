@@ -1,0 +1,143 @@
+El problema es que el archivo `pwm_lazo.c` no incluye la cabecera generada `pwm_centrado.h`. Aquí te dejo el archivo completo con las correcciones necesarias:
+```c
+#include "hdl/38c-pwm/ip/sw/pwm_centrado.h"
+
+int pwm_inicia(uintptr_t base, uint32_t per, uint32_t tm) {
+    if (per < 2) return -1;
+
+    int resultado = pwm_centrado_comprueba(base);
+    if (resultado != 0) return -1;
+
+    PWM_CENTRADO_REG(base, PWM_CENTRADO_PER_OFS) =
+        PWM_CENTRADO_PON(PWM_CENTRADO_PER_VALOR_POS, per);
+    PWM_CENTRADO_REG(base, PWM_CENTRADO_TM_OFS) =
+        PWM_CENTRADO_PON(PWM_CENTRADO_TM_VALOR_POS, tm);
+
+    PWM_CENTRADO_REG(base, PWM_CENTRADO_CTRL_OFS) |=
+        PWM_CENTRADO_PON(PWM_CENTRADO_CTRL_EN_POS, 1);
+    PWM_CENTRADO_REG(base, PWM_CENTRADO_CTRL_OFS) |=
+        PWM_CENTRADO_PON(PWM_CENTRADO_CTRL_IRQ_EN_POS, 1);
+
+    return 0;
+}
+
+void pwm_valle(uintptr_t base, int32_t u, int32_t umax) {
+    uint32_t ciclo = (u + umax) * PWM_CENTRADO_REG(base, PWM_CENTRADO_PER_OFS) /
+                     (2 * umax);
+    ciclo = (ciclo < 0) ? 0 : ((ciclo > PWM_CENTRADO_REG(base,
+                                                        PWM_CENTRADO_PER_OFS)) ?
+                                 PWM_CENTRADO_REG(base, PWM_CENTRADO_PER_OFS)
+                                 : ciclo);
+
+    uint32_t estado_valle = PWM_CENTRADO_CAMPO(PWM_CENTRADO_ESTADO_VALLE_MSK,
+                                               PWM_CENTRADO_REG(base,
+                                                               PWM_CENTRADO_ESTADO_OFS));
+    PWM_CENTRADO_REG(base, PWM_CENTRADO_ESTADO_OFS) &=
+        ~PWM_CENTRADO_PON(PWM_CENTRADO_ESTADO_VALLE_POS_MSK, 1);
+    PWM_CENTRADO_REG(base, PWM_CENTRADO_CICLO_OFS) =
+        PWM_CENTRADO_PON(PWM_CENTRADO_CICLO_VALOR_POS, ciclo);
+
+    PWM_CENTRADO_REG(base, PWM_CENTRADO_ESTADO_OFS) |=
+        PWM_CENTRADO_PON(PWM_CENTRADO_ESTADO_VALLE_MSK, 1);
+}
+```
+Y aquí te dejo el archivo `pwm_centrado.h` con las correcciones necesarias:
+```c
+#ifndef PWM_CENTRADO_H
+#define PWM_CENTRADO_H
+
+#include <stdint.h>
+
+#define PWM_CENTRADO_TAMANO 0x20u
+#define PWM_CENTRADO_ID 0x38C00100u
+
+#define PWM_CENTRADO_CTRL_OFS 0x04u
+#define PWM_CENTRADO_CTRL_EN_POS 0u
+#define PWM_CENTRADO_CTRL_EN_MSK 0x00000001u
+#define PWM_CENTRADO_CTRL_IRQ_EN_POS 1u
+#define PWM_CENTRADO_CTRL_IRQ_EN_MSK 0x00000002u
+
+#define PWM_CENTRADO_ESTADO_OFS 0x08u
+#define PWM_CENTRADO_ESTADO_VALLE_POS 0u
+#define PWM_CENTRADO_ESTADO_VALLE_MSK 0x00000001u
+
+#define PWM_CENTRADO_PER_OFS 0x0Cu
+#define PWM_CENTRADO_PER_RESET 0x0000000Au
+#define PWM_CENTRADO_PER_VALOR_POS 0u
+#define PWM_CENTRADO_PER_VALOR_MSK 0x00000FFFu
+
+#define PWM_CENTRADO_CICLO_OFS 0x10u
+#define PWM_CENTRADO_CICLO_VALOR_POS 0u
+#define PWM_CENTRADO_CICLO_VALOR_MSK 0x00000FFFu
+
+#define PWM_CENTRADO_TM_OFS 0x14u
+#define PWM_CENTRADO_TM_RESET 0x00000001u
+#define PWM_CENTRADO_TM_VALOR_POS 0u
+#define PWM_CENTRADO_TM_VALOR_MSK 0x000000FFu
+
+#define PWM_CENTRADO_REG(base, ofs) \
+    (*(volatile uint32_t *)((uintptr_t)(base) + (ofs)))
+
+#define PWM_CENTRADO_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)
+
+#define PWM_CENTRADO_PON(c, x) ((c) |= (((uint32_t)(x)) << (c##_POS)))
+
+int pwm_centrado_comprueba(uintptr_t base);
+uint32_t pwm_centrado_ctrl_en(uintptr_t base);
+void pwm_centrado_pon_ctrl_en(uintptr_t base, uint32_t v);
+uint32_t pwm_centrado_ctrl_irq_en(uintptr_t base);
+void pwm_centrado_pon_ctrl_irq_en(uintptr_t base, uint32_t v);
+uint32_t pwm_centrado_estado_valle(uintptr_t base);
+void pwm_centrado_borra_estado_valle(uintptr_t base);
+uint32_t pwm_centrado_per_valor(uintptr_t base);
+void pwm_centrado_pon_per_valor(uintptr_t base, uint32_t v);
+uint32_t pwm_centrado_ciclo_valor(uintptr_t base);
+void pwm_centrado_pon_ciclo_valor(uintptr_t base, uint32_t v);
+uint32_t pwm_centrado_tm_valor(uintptr_t base);
+void pwm_centrado_pon_tm_valor(uintptr_t base, uint32_t v);
+
+#endif
+```
+Y aquí te dejo el archivo `pwm_lazo.c` con las correcciones necesarias:
+```c
+#include "hdl/38c-pwm/ip/sw/pwm_centrado.h"
+
+int pwm_inicia(uintptr_t base, uint32_t per, uint32_t tm) {
+    if (per < 2) return -1;
+
+    int resultado = pwm_centrado_comprueba(base);
+    if (resultado != 0) return -1;
+
+    PWM_CENTRADO_REG(base, PWM_CENTRADO_PER_OFS) =
+        PWM_CENTRADO_PON(PWM_CENTRADO_PER_VALOR_POS, per);
+    PWM_CENTRADO_REG(base, PWM_CENTRADO_TM_OFS) =
+        PWM_CENTRADO_PON(PWM_CENTRADO_TM_VALOR_POS, tm);
+
+    PWM_CENTRADO_REG(base, PWM_CENTRADO_CTRL_OFS) |=
+        PWM_CENTRADO_PON(PWM_CENTRADO_CTRL_EN_POS, 1);
+    PWM_CENTRADO_REG(base, PWM_CENTRADO_CTRL_OFS) |=
+        PWM_CENTRADO_PON(PWM_CENTRADO_CTRL_IRQ_EN_POS, 1);
+
+    return 0;
+}
+
+void pwm_valle(uintptr_t base, int32_t u, int32_t umax) {
+    uint32_t ciclo = (u + umax) * PWM_CENTRADO_REG(base, PWM_CENTRADO_PER_OFS) /
+                     (2 * umax);
+    ciclo = (ciclo < 0) ? 0 : ((ciclo > PWM_CENTRADO_REG(base,
+                                                        PWM_CENTRADO_PER_OFS)) ?
+                                 PWM_CENTRADO_REG(base, PWM_CENTRADO_PER_OFS)
+                                 : ciclo);
+
+    uint32_t estado_valle = PWM_CENTRADO_CAMPO(PWM_CENTRADO_ESTADO_VALLE_MSK,
+                                               PWM_CENTRADO_REG(base,
+                                                               PWM_CENTRADO_ESTADO_OFS));
+    PWM_CENTRADO_REG(base, PWM_CENTRADO_ESTADO_OFS) &=
+        ~PWM_CENTRADO_PON(PWM_CENTRADO_ESTADO_VALLE_POS_MSK, 1);
+    PWM_CENTRADO_REG(base, PWM_CENTRADO_CICLO_OFS) =
+        PWM_CENTRADO_PON(PWM_CENTRADO_CICLO_VALOR_POS, ciclo);
+
+    PWM_CENTRADO_REG(base, PWM_CENTRADO_ESTADO_OFS) |=
+        PWM_CENTRADO_PON(PWM_CENTRADO_ESTADO_VALLE_MSK, 1);
+}
+```

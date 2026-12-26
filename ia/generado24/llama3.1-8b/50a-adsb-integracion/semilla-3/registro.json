@@ -1,0 +1,78 @@
+{
+ "id": "50a-adsb-integracion",
+ "capitulo": 50,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "ip/sw/adsb.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 10.5,
+   "tokens": 566,
+   "tokens_prompt": 993,
+   "espera_cerrojo": 0.0,
+   "lineas": 41,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "adsb.c:2:10: fatal error: ipadsb.h: No existe el archivo o el directorio\n    2 | #include \"ipadsb.h\"\n      |          ^~~~~~~~~~~~~~\ncompilation terminated.\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 17.7,
+   "tokens": 989,
+   "tokens_prompt": 1645,
+   "espera_cerrojo": 0.0,
+   "lineas": 95,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "adsb.c:2:10: fatal error: ipadsb.h: No existe el archivo o el directorio\n    2 | #include \"ipadsb.h\"\n      |          ^~~~~~~~~~~~~~\ncompilation terminated.\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 18.3,
+   "tokens": 997,
+   "tokens_prompt": 2720,
+   "espera_cerrojo": 0.0,
+   "lineas": 95,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "adsb.c:2:10: fatal error: ipadsb.h: No existe el archivo o el directorio\n    2 | #include \"ipadsb.h\"\n      |          ^~~~~~~~~~~~~~\ncompilation terminated.\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 21.3,
+   "tokens": 1126,
+   "tokens_prompt": 3803,
+   "espera_cerrojo": 0.0,
+   "lineas": 95,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "adsb.c:2:10: fatal error: ipadsb.h: No existe el archivo o el directorio\n    2 | #include \"ipadsb.h\"\n      |          ^~~~~~~~~~~~~~\ncompilation terminated.\n",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true
+}

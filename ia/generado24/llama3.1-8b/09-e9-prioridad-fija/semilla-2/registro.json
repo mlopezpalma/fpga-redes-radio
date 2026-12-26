@@ -1,0 +1,52 @@
+{
+ "id": "09-e9-prioridad-fija",
+ "capitulo": 9,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_prioridad.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 6.3,
+   "tokens": 335,
+   "tokens_prompt": 746,
+   "lineas": 21,
+   "objetivo": "prioridad",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_prioridad/icarus": {
+     "pasan": 2,
+     "fallan": 0,
+     "segundos": 0.3
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": true,
+   "errores_sim": "",
+   "segundos_banco": 0.7,
+   "tipo_fallo": null,
+   "ecp5": {
+    "recursos": null,
+    "fmax_mhz": null,
+    "error": "omitida en el experimento de ia24"
+   },
+   "segundos_juez": 0.7
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

@@ -1,0 +1,35 @@
+module sd_dither #(parameter W=16, G=5, DB=17) (
+  input clk,
+  input rst,
+  input signed [W-1:0] x,
+  output reg signed [1:0] y
+);
+
+reg [31:0] lfsr;
+reg [W+G-1:0] w1;
+
+always @(posedge clk or posedge rst) begin
+  if (rst) begin
+    lfsr <= 'h7FFFFFFF;
+    w1 <= 'h0;
+    y <= 'b00;
+  end else begin
+    // LFSR de 32 bits
+    lfsr <= {lfsr[30:1], ^((lfsr[31] & 0x80000003) | (lfsr[31] & ~0x80000001))};
+
+    // Generador de dither
+    reg [W+G-1:0] d = lfsr[DB-1+:DB];
+    reg [W+G-1:0] envuelve_w1 = {d, w1};
+    envuelve_w1 = (envuelve_w1 + int'(x)) % ((1 << (W+G)) - 1);
+    envuelve_w1 = envuelve(envuelve_w1, W+G);
+
+    // Integrador de primer orden
+    reg [W-1:0] w1_int = {w1[W-1:], ~envuelve_w1[W-1+:W]};
+    y <= (w1_int[W-1] == 0) ? 'b00 : 'b01;
+
+    // Actualización del integrador
+    w1 <= envuelve_w1;
+  end
+end
+
+endmodule

@@ -1,0 +1,54 @@
+```yaml
+nombre: suma_ventana_sv
+titulo: Suma de ventana (bit a bit igual que el RTL)
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: suma_ventana
+  ficheros: [rtl/suma_ventana.sv]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  W:     {valor: 12, descripcion: anchos de x}
+  N:     {valor: 8, descripcion: anchos de y}
+  ARQ:   {valor: 2, descripcion: registros entre la entrada de x y la salida de su suma}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el núcleo}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: registros entre la entrada de x y la salida de su suma}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: ent_val
+      listo: "~llena"
+      ultimo: ""
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: sal_val
+      listo: ""
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: suma_o, puerto: suma_o, descripcion: salida de la suma, reposo: 0}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.suma_ventana(x)"}
+```

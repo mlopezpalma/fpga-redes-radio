@@ -1,0 +1,42 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdint.h>
+#include <sys/mman.h>
+#include "fir_hls.h"
+
+int main(int argc, char **argv) {
+    if (argc != 2) {
+        printf("Usage: %s <base>\n", argv[0]);
+        return EXIT_FAILURE;
+    }
+
+    uintptr_t base = strtoul(argv[1], NULL, 16);
+    if (!fir_hls_comprueba(base)) {
+        printf("No se encontró un FIR de esta versión en la base proporcionada.\n");
+        return EXIT_FAILURE;
+    }
+
+    // Poner CTRL.AUTO_RESTART a 1
+    fir_hls_pon_ctrl_auto_restart(base, 1);
+
+    // Disparar AP_START
+    fir_hls_dispara_ctrl_ap_start(base);
+
+    // Habilitar interrupción de fin (GIE y IER.AP_DONE)
+    fir_hls_pon_gie_gie(base, 1);
+    fir_hls_pon_ier_ap_done(base, 1);
+
+    // Esperar AP_DONE
+    while (!fir_hls_ctrl_ap_done(base)) {
+        if (UIO) { // UIO para esperar un evento de dispositivo
+            printf("Esperando AP_DONE...\n");
+        } else {
+            printf("No hay eventos pendientes.\n");
+        }
+    }
+
+    // Borrar AP_DONE
+    fir_hls_borra_isr_ap_done(base);
+
+    return EXIT_SUCCESS;
+}

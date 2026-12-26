@@ -1,0 +1,78 @@
+{
+ "id": "51a-neurona-integracion",
+ "capitulo": 51,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "ip/sw/neurona.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 6.7,
+   "tokens": 361,
+   "tokens_prompt": 1184,
+   "espera_cerrojo": 0.0,
+   "lineas": 48,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "neurona.c: In function ‘main’:\nneurona.c:31:33: error: implicit declaration of function ‘mmap’ [-Werror=implicit-function-declaration]\n   31 |     uintptr_t base = (uintptr_t)mmap(NULL, NEURONA_TAMANO, PROT_READ | PROT_WRITE, MAP_SHARED, 3, 0);\n      |                                 ^~~~\nneurona.c:31:60: error: ‘PROT_READ’ undeclared (first use in this function)\n   31 |     uintptr_t base = (uintptr_t)mmap(NULL, NEURONA_TAMANO, PROT_READ | PROT_WRITE, MAP_SHARED, 3, 0);\n      |                                                            ^~~~~~~~~\nneurona.c:31:60: note: each undeclared identifier is reported only once for each function it appears in\nneurona.c:31:72: error: ‘PROT_WRITE’ undeclared (first use in this function)\n   31 |     uintptr_t base = (uintptr_t)mmap(NULL, NEURONA_TAMANO, PROT_READ | PROT_WRITE, MAP_SHARED, 3, 0);\n      |                                                                        ^~~~~~~~~~\nneurona.c:31:84: error: ‘MAP_SHARED’ undeclared (first use in this function)\n   31 |     uintptr_t base = (uintptr_t)mmap(NULL, NEURONA_TAMANO, PROT_READ | PROT_WRITE, MAP_SHARED, 3, 0);\n      |                                                                                    ^~~~~~~~~~\nneurona.c:32:17: error: ‘MAP_FAILED’ undeclared (first use in this function)\n   32 |     if (base == MAP_FAILED) {\n      |                 ^~~~~~~~~~\nneurona.c:44:5: error: implicit declaration of function ‘munmap’ [-Werror=implicit-function-declaration]\n   44 |     munmap((void*)base, NEURONA_TAMANO);\n      |     ^~~~~~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 7.4,
+   "tokens": 410,
+   "tokens_prompt": 2023,
+   "espera_cerrojo": 0.0,
+   "lineas": 58,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "neurona.c: In function ‘main’:\nneurona.c:33:14: error: implicit declaration of function ‘open’; did you mean ‘fopen’? [-Werror=implicit-function-declaration]\n   33 |     int fd = open(\"/dev/uio0\", O_RDWR);\n      |              ^~~~\n      |              fopen\nneurona.c:33:32: error: ‘O_RDWR’ undeclared (first use in this function)\n   33 |     int fd = open(\"/dev/uio0\", O_RDWR);\n      |                                ^~~~~~\nneurona.c:33:32: note: each undeclared identifier is reported only once for each function it appears in\nneurona.c:40:14: error: comparison between pointer and integer [-Werror]\n   40 |     if (base == MAP_FAILED) {\n      |              ^~\nneurona.c:42:9: error: implicit declaration of function ‘close’; did you mean ‘fclose’? [-Werror=implicit-function-declaration]\n   42 |         close(fd);\n      |         ^~~~~\n      |         fclose\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 7.7,
+   "tokens": 422,
+   "tokens_prompt": 2736,
+   "espera_cerrojo": 0.0,
+   "lineas": 60,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "neurona.c: In function ‘main’:\nneurona.c:42:14: error: comparison between pointer and integer [-Werror]\n   42 |     if (base == MAP_FAILED) {\n      |              ^~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 7.7,
+   "tokens": 422,
+   "tokens_prompt": 3258,
+   "espera_cerrojo": 0.0,
+   "lineas": 60,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "neurona.c: In function ‘main’:\nneurona.c:42:14: error: comparison between pointer and integer [-Werror]\n   42 |     if (base == MAP_FAILED) {\n      |              ^~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.1
+  }
+ ],
+ "fin": true
+}

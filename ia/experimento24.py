@@ -853,6 +853,26 @@ def juez_parametros(e: dict, codigo: str, modelo: str, semilla: int, k: int) -> 
             "errores": "" if ok else (X.extracto_sim(sim["log"]) or sim.get("error", "el banco falla"))}
 
 
+# tiempo máximo del banco de un ejercicio. Hasta el 2026-12-25 05:30 (toda la semilla 1 y el principio de la 2) era
+# max(240 s, 8 × el banco de la solución), como en el cap. 18; un diseño generado que no termina llegaba a 50 min.
+# Desde entonces, 10 × el banco medido de la solución, entre 120 y 600 s (600 s si no hay medida). De la semilla 1,
+# 11 intentos pasaron de ese tope nuevo y ninguno de ellos pasó el banco.
+CAMBIOS = [{"fecha": "2026-12-25 05:30", "que": "tiempo máximo del banco de los ejercicios",
+            "antes": "max(240 s, 8 × banco de la solución) (hasta 2984 s en 40-e10-ultrasonidos)",
+            "ahora": "min(600 s, max(120 s, 10 × banco de la solución)); 600 s sin medida",
+            "semilla_1": "toda con el tope anterior; 11 intentos lo superaron y ninguno pasó",
+            "desde": "semilla 2 de qwen2.5-7b desde 40-e10-ultrasonidos (intento 2 aún con el anterior)"},
+           {"fecha": "2026-12-25 05:45", "que": "el mismo tope, con un mínimo de 2 × el banco de la solución",
+            "ahora": "max(min(600 s, max(120 s, 10 × solución)), 2 × solución): 746 s en 40-e10-ultrasonidos; "
+                     "los demás ejercicios no cambian"}]
+
+
+def tiempo_banco(t_solucion: float | None) -> int:
+    if t_solucion is None:
+        return 600
+    return int(max(min(600, max(120, 10 * t_solucion)), 2 * t_solucion))   # nunca menos que 2 × la solución
+
+
 # ---------------------------------------------------------------- una ejecución (modelo, prompt, semilla)
 def ejecuta(e: dict, modelo: str, semilla: int) -> dict:
     juez = juez_de(e)
@@ -860,7 +880,7 @@ def ejecuta(e: dict, modelo: str, semilla: int) -> dict:
         t = REPO / "evidencia" / f"{e['banco'].split('/')[-1]}.json"
         t_orig = sum(v.get("segundos", 5) for v in json.loads(t.read_text())["simulacion"].values()) \
             if t.exists() else 60
-        reg = X.ejecuta(e, modelo, semilla, int(max(240, 8 * t_orig)))
+        reg = X.ejecuta(e, modelo, semilla, tiempo_banco(t_orig if t.exists() else None))
         reg.update(tipo=e["tipo"], juez="banco")
         for it in reg["intentos"]:
             it["segundos_juez"] = it.get("segundos_banco")
@@ -993,7 +1013,7 @@ def resumen() -> dict:
            "nota_ip_py": "Si ip.py cambió durante el experimento (envoltorio Avalon y entrada «pide»), los jueces ip "
                          "medidos antes siguen valiendo para la parte AXI; cada ejecución lleva la fecha de ip.py.",
            "tipos_ip": TIPOS_IP, "tipos_integracion": TIPOS_INTEGRACION, "tipos_ejercicio": X.TIPOS,
-           "pasan_por_tipo": tabla,
+           "pasan_por_tipo": tabla, "cambios": CAMBIOS,
            "horas": {"generacion": round(horas_gen, 2), "jueces": round(horas_juez, 2),
                      "espera_cerrojo": round(horas_espera, 2),
                      "reloj": round((max(mt) - min(mt)) / 3600, 2) if mt else 0,

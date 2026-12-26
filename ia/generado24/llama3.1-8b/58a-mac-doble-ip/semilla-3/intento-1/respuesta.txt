@@ -1,0 +1,57 @@
+```yaml
+nombre: mac_doble
+titulo: MAC doble de 41 tomas
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: mac_doble_ts
+  ficheros: [rtl/mac_doble_ts.v]
+  datos: [mac_doble_coef.hex]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  NLOG: {valor: 10, descripcion: logaritmo de la cantidad de productos}
+  G: {valor: 7, descripcion: grupos de productos por acumulador}
+registros:
+- nombre: CTRL
+  desp: 0x04
+  descripcion: Control
+  campos:
+    - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el circuito}
+    - {nombre: WA, bits: "16", acceso: ro, puerto: wa, descripcion: anchos de los acumuladores}
+- {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: conteo de productos por grupo}
+flujos:
+  entrada:
+    - nombre: x
+      datos: [a, w1, w2]
+      valido: val
+      listo: "~llena"
+      ultimo: tlast
+      usuario: primero
+      signo: true
+  salida:
+    - nombre: y
+      datos: [y1, y2]
+      valido: y_val
+      pide: lee
+      latencia: 5
+      fifo: 16
+      credito: x
+interrupciones:
+- {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+- {nombre: pwm_o, puerto: pwm_o, descripcion: salida del circuito, reposo: 1}
+prueba:
+  parametros:
+    F_CLK: 2000000
+  bucle:
+    rxd: txd
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.mac_doble(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+```

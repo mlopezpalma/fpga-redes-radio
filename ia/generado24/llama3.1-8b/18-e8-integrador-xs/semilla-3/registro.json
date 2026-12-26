@@ -1,0 +1,83 @@
+{
+ "id": "18-e8-integrador-xs",
+ "capitulo": 18,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_integrador_xs.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 12.2,
+   "tokens": 643,
+   "tokens_prompt": 1689,
+   "lineas": 41,
+   "objetivo": "integrador_xs",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:4: error: Unable to bind parameter `W' in `integrador_xs'\ngenerado.v:4: error: Dimensions must be constant.\ngenerado.v:4       : This MSB expression violates the rule: (W)-('sd1)\ngenerado.v:12: error: Unable to bind parameter `W' in `integrador_xs'\ngenerado.v:12: error: Dimensions must be constant.\ngenerado.v:12       : This MSB expression violates the rule: (W)+('sd1)\ngenerado.v:7: error: Unable to bind parameter `A' in `integrador_xs'\ngenerado.v:7: error: Dimensions must be constant.\ngenerado.v:7       : This MSB expression violates the rule: (A)-('sd1)\ngenerado.v:15: error: Unable to bind wire/reg/memory `W' in `integrador_xs'\ngenerado.v:15: error: Unable to elaborate r-value: (y_signed[W])?(1'd1):(1'd0)\ngenerado.v:20: error: Unable to bind parameter `W' in `integrador_xs'\ngenerado.v:21: error: y_signed is not a valid l-value in integrador_xs.\ngenerado.v:7:      : y_signed is declared here as wire.\ngenerado.v:25: error: Unable to bind parameter `W' in `integrador_xs'\ngenerado.v:25: error: Unable to bind wire/reg/memory `W' in `integrador_xs'\ngenerado.v:25: error: Concatenation/replication may not have zero width in this context.\ngenerado.v:25: error: Concatenation/replication may not have zero width in this context.\ngenerado.v:29: error: Unable to bind wire/reg/memory `W' in `integrador_xs'\ngenerado.v:29: error: Unable to elaborate condition expression.\ngenerado.v:37: error: sat is not a valid l-value in integrador_xs.\ngenerado.v:15:      : sat is declared here as wire.\nElaboration failed\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 9.3,
+   "tokens": 495,
+   "tokens_prompt": 2822,
+   "lineas": 45,
+   "objetivo": "integrador_xs",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:25: error: y_signed is not a valid l-value in integrador_xs.\ngenerado.v:7:      : y_signed is declared here as wire.\ngenerado.v:34: error: y_signed is not a valid l-value in integrador_xs.\ngenerado.v:7:      : y_signed is declared here as wire.\ngenerado.v:41: error: sat is not a valid l-value in integrador_xs.\ngenerado.v:19:      : sat is declared here as wire.\nElaboration failed\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 9.2,
+   "tokens": 493,
+   "tokens_prompt": 3477,
+   "lineas": 49,
+   "objetivo": "integrador_xs",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:25: error: y_signed is not a valid l-value in integrador_xs.\ngenerado.v:7:      : y_signed is declared here as wire.\ngenerado.v:26: error: sat_wire is not a valid l-value in integrador_xs.\ngenerado.v:19:      : sat_wire is declared here as wire.\ngenerado.v:35: error: y_signed is not a valid l-value in integrador_xs.\ngenerado.v:7:      : y_signed is declared here as wire.\ngenerado.v:42: error: sat_wire is not a valid l-value in integrador_xs.\ngenerado.v:19:      : sat_wire is declared here as wire.\nElaboration failed\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 9.2,
+   "tokens": 486,
+   "tokens_prompt": 4169,
+   "lineas": 49,
+   "objetivo": "integrador_xs",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:25: error: y_signed is not a valid l-value in integrador_xs.\ngenerado.v:7:      : y_signed is declared here as wire.\ngenerado.v:26: error: sat_wire is not a valid l-value in integrador_xs.\ngenerado.v:19:      : sat_wire is declared here as wire.\ngenerado.v:35: error: y_signed is not a valid l-value in integrador_xs.\ngenerado.v:7:      : y_signed is declared here as wire.\ngenerado.v:42: error: sat_wire is not a valid l-value in integrador_xs.\ngenerado.v:19:      : sat_wire is declared here as wire.\nElaboration failed\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

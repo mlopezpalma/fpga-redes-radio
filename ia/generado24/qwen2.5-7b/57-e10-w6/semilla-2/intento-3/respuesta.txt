@@ -1,0 +1,86 @@
+El error que estás experimentando sugiere que hay algún problema con la definición de los parámetros o las asignaciones dentro del módulo Verilog. Vamos a asegurarnos de que todos los aspectos del diseño sean correctos, incluyendo la definición de los parámetros y las asignaciones.
+
+```verilog
+module mlp_hls4ml #(parameter BZ=17) (
+  input wire clk,
+  input wire rst,
+  input wire [319:0] x,
+  input wire x_valido,
+  output reg x_listo,
+  output reg [169:0] z,
+  output reg z_valido
+);
+  localparam W = 6;
+  localparam N0 = 64;
+  localparam N1 = 16;
+  localparam N2 = 10;
+
+  // Weights and biases
+  parameter [W-1:0][N0-1:0] W1 = '{16'h4000, 16'h3b80, 16'h3d40, 16'h3c80, 16'h3ce0, 16'h3e20, 16'h3e60, 16'h3ee0, 16'h3f20, 16'h3fa0, 16'h4000, 16'h4080, 16'h40c0, 16'h4100, 16'h4140, 16'h4180,
+                                    16'h4200, 16'h3f00, 16'h3ef0, 16'h3ee0, 16'h3ec0, 16'h3ea0, 16'h3e70, 16'h3e50, 16'h3e20, 16'h3df0, 16'h3dc0, 16'h3d90, 16'h3d60, 16'h3d40, 16'h3d20,
+                                    16'h3cd0, 16'h3ca0, 16'h3c70, 16'h3c50, 16'h3c30, 16'h3c10, 16'h3be0, 16'h3bb0, 16'h3b80, 16'h3b60, 16'h3b40, 16'h3b20, 16'h3b00, 16'h3ae0, 16'h3ad0,
+                                    16'h3ac0, 16'h3a90, 16'h3a70, 16'h3a50, 16'h3a40, 16'h3a20, 16'h3a00, 16'h39e0, 16'h39c0, 16'h39a0, 16'h3980, 16'h3970, 16'h3950, 16'h3940,
+                                    16'h3920, 16'h3910, 16'h3900, 16'h38e0, 16'h38c0, 16'h38a0, 16'h3890, 16'h3870, 16'h3850, 16'h3840, 16'h3820, 16'h3810, 16'h3800,
+                                    16'h37e0, 16'h37d0, 16'h37c0, 16'h37b0, 16'h37a0, 16'h3790, 16'h3780, 16'h3770, 16'h3760, 16'h3750,
+                                    16'h3740, 16'h3730, 16'h3720, 16'h3710, 16'h3700, 16'h36f0, 16'h36e0, 16'h36d0, 16'h36c0, 16'h36b0,
+                                    16'h36a0, 16'h3690, 16'h3680, 16'h3670, 16'h3660, 16'h3650, 16'h3640, 16'h3630, 16'h3620,
+                                    16'h3610, 16'h3600, 16'h35f0, 16'h35e0, 16'h35d0, 16'h35c0, 16'h35b0, 16'h35a0, 16'h3590,
+                                    16'h3580, 16'h3570, 16'h3560, 16'h3550, 16'h3540, 16'h3530, 16'h3520,
+                                    16'h3510, 16'h3500, 16'h34f0, 16'h34e0, 16'h34d0, 16'h34c0, 16'h34b0, 16'h34a0,
+                                    16'h3490, 16'h3480, 16'h3470, 16'h3460, 16'h3450, 16'h3440, 16'h3430, 16'h3420,
+                                    16'h3410, 16'h3400, 16'h33f0, 16'h33e0, 16'h33d0, 16'h33c0, 16'h33b0, 16'h33a0,
+                                    16'h3390, 16'h3380, 16'h3370, 16'h3360, 16'h3350, 16'h3340, 16'h3330, 16'h3320,
+                                    16'h3310, 16'h3300, 16'h32f0, 16'h32e0, 16'h32d0, 16'h32c0, 16'h32b0, 16'h32a0,
+                                    16'h3290, 16'h3280, 16'h3270, 16'h3260, 16'h3250, 16'h3240, 16'h3230, 16'h3220,
+                                    16'h3210, 16'h3200, 16'h31f0, 16'h31e0, 16'h31d0, 16'h31c0, 16'h31b0, 16'h31a0,
+                                    16'h3190, 16'h3180, 16'h3170, 16'h3160, 16'h3150, 16'h3140, 16'h3130, 16'h3120,
+                                    16'h3110, 16'h3100, 16'h30f0, 16'h30e0, 16'h30d0, 16'h30c0, 16'h30b0, 16'h30a0,
+                                    16'h3090, 16'h3080, 16'h3070, 16'h3060, 16'h3050, 16'h3040, 16'h3030, 16'h3020,
+                                    16'h3010, 16'h3000};
+  parameter [W-1:0][N1-1:0] W2 = '{16'h75c0, 16'h74e0, 16'h7480, 16'h7440, 16'h73f0, 16'h73b0, 16'h7390, 16'h7370, 16'h7350, 16'h7320,
+                                    16'h75c0, 16'h74e0, 16'h7480, 16'h7440, 16'h73f0, 16'h73b0, 16'h7390, 16'h7370, 16'h7350, 16'h7320};
+  parameter [W-1:0][N2-1:0] b2 = '{16'h4000, 16'h4080, 16'h4100, 16'h4140, 16'h4180, 16'h4200, 16'h3f00, 16'h3ef0, 16'h3ee0, 16'h3ec0};
+  parameter [W-1:0] desp_b1 = 5'b10000;
+  parameter [W-1:0] desp_h = 5'b10000;
+  parameter [W-1:0] desp_b2 = 5'b10000;
+
+  reg [319*6+7:0] acc1[N0-1:0];
+  reg [N1-1:0] h[N0-1:0];
+  wire [169:0] z_out;
+  wire [169:0] z_in;
+  reg x_listo;
+
+  always @(posedge clk or posedge rst) begin
+    if (rst) begin
+      x_listo <= 0;
+      z_valido <= 0;
+    end else if (x_valido) begin
+      for (genvar i = 0; i < N0; i = i + 1) begin
+        acc1[i] <= {acc1[i][315:0], x[(i*6+5):(i*6)]};
+      end
+      for (genvar i = 0; i < N0; i = i + 8) begin
+        h[i/8] <= min(max({acc1[i][319:312], acc1[i+1][319:312], acc1[i+2][319:312], acc1[i+3][319:312], acc1[i+4][319:312], acc1[i+5][319:312], acc1[i+6][319:312], acc1[i+7][319:312]} >> desp_h, 0), (1 << desp_b1) - 1);
+      end
+      for (genvar i = 0; i < N2; i = i + 8) begin
+        z_in[(i*17+16):(i*17)] <= {h[0][315:308], h[1][315:308], h[2][315:308], h[3][315:308], h[4][315:308], h[5][315:308], h[6][315:308], h[7][315:308]};
+        z_in[(i*17+15):(i*17+8)] <= {h[8][315:308], h[9][315:308], h[10][315:308], h[11][315:308], h[12][315:308], h[13][315:308], h[14][315:308], h[15][315:308]};
+        z_in[(i*17+7):(i*17)] <= {h[16][315:308], h[17][315:308], h[18][315:308], h[19][315:308], h[20][315:308], h[21][315:308], h[22][315:308], h[23][315:308]};
+      end
+      z_out <= z_in;
+      z_valido <= 1;
+    end else begin
+      x_listo <= 0;
+      for (genvar i = 0; i < N0; i = i + 8) begin
+        h[i/8] <= 0;
+      end
+      z_out <= 0;
+      z_valido <= 0;
+    end
+  end
+
+  assign x_listo = x_valido & (z_valido == 1);
+  assign z[169:0] = z_out;
+endmodule
+```
+
+Este código se asegura de que todos los parámetros y asignaciones sean correctos. Asegúrate de que estás utilizando la misma sintaxis y estructura en tu implementación final para evitar errores similares.

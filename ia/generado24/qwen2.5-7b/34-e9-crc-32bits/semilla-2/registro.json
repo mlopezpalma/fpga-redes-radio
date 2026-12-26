@@ -1,0 +1,134 @@
+{
+ "id": "34-e9-crc-32bits",
+ "capitulo": 34,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 12.0,
+   "tokens": 733,
+   "tokens_prompt": 266,
+   "lineas": 85,
+   "objetivo": "crc32_d32",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_crc32_d32/icarus": {
+     "pasan": 0,
+     "fallan": 1,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "crc"
+    ],
+    "lsb1": 0.667,
+    "prueba": "test_crc32_d32"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_crc32_d32.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_crc32_d32.py\", line 33, in aleatoria\n                                                            assert errores == 0\n                                                        AssertionError: assert 2 == 0\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_crc32_d32.aleatoria       FAIL          31.00           0.00      42722.85  **\n                                                        **************************************************************************************",
+   "segundos_banco": 1.9,
+   "tipo_fallo": "otro",
+   "segundos_juez": 1.9
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 13.4,
+   "tokens": 797,
+   "tokens_prompt": 1166,
+   "lineas": 87,
+   "objetivo": "crc32_d32",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:71: syntax error\ngenerado.v:72: Syntax in assignment statement l-value.\ngenerado.v:78: syntax error\ngenerado.v:79: error: invalid module item.\ngenerado.v:80: syntax error\ngenerado.v:80: error: Invalid module instantiation\ngenerado.v:84: error: invalid module item.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 16.1,
+   "tokens": 922,
+   "tokens_prompt": 2092,
+   "lineas": 101,
+   "objetivo": "crc32_d32",
+   "compila": true,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/34-e9-crc-32bits/semilla-2/intento-3/hdl/34-e9-crc-32bits/rtl/generado.v:29: warning: Port 4 (dato) of crc_paralelo expects 32 bits, got 8.",
+   "sintetizable": true,
+   "simulacion": {
+    "test_crc32_d32/icarus": {
+     "pasan": 0,
+     "fallan": 1,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "crc"
+    ],
+    "lsb1": 0.667,
+    "prueba": "test_crc32_d32"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_crc32_d32.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_crc32_d32.py\", line 33, in aleatoria\n                                                            assert errores == 0\n                                                        AssertionError: assert 2 == 0\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_crc32_d32.aleatoria       FAIL          31.00           0.00      41811.15  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "anchura",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 16.8,
+   "tokens": 942,
+   "tokens_prompt": 3181,
+   "lineas": 100,
+   "objetivo": "crc32_d32",
+   "compila": true,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/34-e9-crc-32bits/semilla-2/intento-4/hdl/34-e9-crc-32bits/rtl/generado.v:29: warning: Port 4 (dato) of crc_paralelo expects 32 bits, got 8.",
+   "sintetizable": true,
+   "simulacion": {
+    "test_crc32_d32/icarus": {
+     "pasan": 0,
+     "fallan": 1,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "crc"
+    ],
+    "lsb1": 0.667,
+    "prueba": "test_crc32_d32"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_crc32_d32.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_crc32_d32.py\", line 33, in aleatoria\n                                                            assert errores == 0\n                                                        AssertionError: assert 2 == 0\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_crc32_d32.aleatoria       FAIL          31.00           0.00      43480.46  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "anchura",
+   "segundos_juez": 0.6
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

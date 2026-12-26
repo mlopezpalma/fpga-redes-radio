@@ -1,0 +1,106 @@
+{
+ "id": "28-e9-producto-3m",
+ "capitulo": 28,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 8.8,
+   "tokens": 502,
+   "tokens_prompt": 375,
+   "lineas": 60,
+   "objetivo": "fft_etapa",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:13: error: Unable to bind wire/reg/memory `rst' in `fft64.fft_inst.fft_etapa_inst'\ngenerado.v:13: error: Unable to elaborate condition expression.\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 10.2,
+   "tokens": 584,
+   "tokens_prompt": 973,
+   "lineas": 67,
+   "objetivo": "fft_etapa",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:15: error: producto is not a valid l-value in fft64.fft_inst.fft_etapa_inst.\ngenerado.v:8:      : producto is declared here as wire.\ngenerado.v:23: error: producto is not a valid l-value in fft64.fft_inst.fft_etapa_inst.\ngenerado.v:8:      : producto is declared here as wire.\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 10.2,
+   "tokens": 570,
+   "tokens_prompt": 1691,
+   "lineas": 67,
+   "objetivo": "fft_etapa",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_fft3m/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.3
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_fft3m.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_fft3m.py\", line 13, in aleatoria\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: fft64 contains no child object named ent_val\nINFO     cocotb.regression                  running test_fft3m.extremos (2/2)\n                                                            Componentes en todo el rango (saturación) y un tono: la latencia no cambia.\nWARNING  cocotb.regression                  test_fft3m.extremos failed\n                                                          File \"test_fft3m.py\", line 19, in extremos\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_fft3m.aleatoria           FAIL           0.00           0.01          0.00  **\n                                                        ** test_fft3m.extremos            FAIL           0.00           0.00          0.00  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.7,
+   "tipo_fallo": "latencia",
+   "segundos_juez": 0.7
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 10.4,
+   "tokens": 567,
+   "tokens_prompt": 2531,
+   "lineas": 67,
+   "objetivo": "fft_etapa",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_fft3m/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.3
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_fft3m.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_fft3m.py\", line 13, in aleatoria\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: fft64 contains no child object named ent_val\nINFO     cocotb.regression                  running test_fft3m.extremos (2/2)\n                                                            Componentes en todo el rango (saturación) y un tono: la latencia no cambia.\nWARNING  cocotb.regression                  test_fft3m.extremos failed\n                                                          File \"test_fft3m.py\", line 19, in extremos\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_fft3m.aleatoria           FAIL           0.00           0.01          0.00  **\n                                                        ** test_fft3m.extremos            FAIL           0.00           0.00          0.00  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.7,
+   "tipo_fallo": "latencia",
+   "segundos_juez": 0.7
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

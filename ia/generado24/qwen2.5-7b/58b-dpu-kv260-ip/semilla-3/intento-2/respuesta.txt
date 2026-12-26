@@ -1,0 +1,58 @@
+```yaml
+nombre: dpu
+titulo: DPUCZDX8G 4.1 B4096
+version: "1.0"
+modelo: modelo.py
+
+nucleo:
+  modulo: dpuczdx8g
+  ficheros: [rtl/dpuczdx8g.v]
+  reloj: aclk
+  reset: s_axi_aresetn
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+
+parametros:
+  N_WORDS: {valor: 4096, descripcion: "Número de palabras en el buffer"}
+
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: "Habilita la operación"}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: "Contador de palabras procesadas"}
+
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: "Salida PWM", reposo: 1}
+
+relojes:
+  - {nombre: wclk, puerto: wclk, reset: wrst, mhz: 150}
+nucleo.reloj: null
+
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.dpu(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

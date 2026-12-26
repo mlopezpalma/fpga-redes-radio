@@ -1,0 +1,40 @@
+```yaml
+nombre: led_respira
+titulo: Controlador LED que respira y parpadea
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: led_respira
+  ficheros: [rtl/led_respira.v]
+parametros:
+  N:     {valor: 25, descripcion: tomas}
+  W:     {valor: 8, expone: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita el núcleo mientras valga 0}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: Contador interno}
+flujos:
+  entrada: 
+    - nombre: clk
+      datos: clk
+      valido: clk_val
+      listo: "~led_parpadeo"
+  salida: 
+    - nombre: led_respira
+      datos: led_respira
+interrupciones: 
+  - {nombre: irq, fuente: [CTRL.EN], habilita: CTRL.EN}
+conduits:
+  - {nombre: led_parpadeo, puerto: led_parpadeo, descripcion: Salida de parpadeo del LED, reposo: 0}
+prueba:
+  parametros: {N: 12, W: 4}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {clk: "[8192] + [0]*45"}
+      salidas: {led_respira: "salidas(k, N=12, W=4)[k % (1 << 25)][1]"}
+```

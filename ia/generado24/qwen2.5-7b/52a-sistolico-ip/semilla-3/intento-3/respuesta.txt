@@ -1,0 +1,50 @@
+```yaml
+nombre: sistolico
+titulo: Array Sistólico de Multiplicación y Acumulación
+version: "1.0"
+nucleo:
+  modulo: systolic_array
+  ficheros: [rtl/systolic_array.v]
+  datos: []
+  reloj: clk
+  reset: rst
+parametros:
+  N: {valor: 4, descripcion: filas}
+  W: {valor: 8, descripcion: bits de entrada}
+  ACC: {valor: 24, descripcion: bits del acumulador}
+registros:
+  - nombre: CTRL
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Inicio de la operación}
+      - {nombre: FIN, bits: "1", acceso: ro, puerto: fin, descripcion: Fin de la operación}
+  - nombre: ESTADO
+    campos:
+      - {nombre: C, bits: "23", acceso: w1c, puerto: c, descripcion: Estado del MAC}
+      - {nombre: DESB, bits: "8", acceso: w1c, puerto: desb, descripcion: Desborde del acumulador}
+flujos:
+  entrada:
+    - nombre: s_axis_ab
+      datos: {tdata: {b_fila, a_col}, tvalid: ent_val, tuser: ent_pri, tlast: ent_ult}
+      listo: "~llena"
+  salida:
+    - nombre: m_axis_c
+      datos: c
+      pide: lee
+      latencia: 1
+      fifo: 4
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.EN}
+conduits:
+  - {nombre: ent_val, puerto: ent_val, descripcion: Validación de la entrada, reposo: 1}
+  - {nombre: ent_pri, puerto: ent_pri, descripcion: Prioridad de la entrada, reposo: 0}
+  - {nombre: ent_ult, puerto: ent_ult, descripcion: Último dato de la matriz A, reposo: 1}
+  - {nombre: c, puerto: c, descripcion: Salida del MAC, reposo: 0}
+prueba:
+  parametros: {N: 4, W: 8, ACC: 24, F_CLK: 50000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {s_axis_ab: "[empaqueta(A, B)] + [0]*45"}
+      salidas: {m_axis_c: "desempaqueta(C, N*N, ACC)"}
+```

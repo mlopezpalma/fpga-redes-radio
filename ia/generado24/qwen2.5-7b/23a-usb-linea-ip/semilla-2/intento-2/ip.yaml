@@ -1,0 +1,73 @@
+nombre: usb_linea
+titulo: USB Linea (velocidad completa)
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: usb_linea
+  ficheros: [rtl/usb_linea.v]
+  reloj: clk_48mhz
+  reset: rst_n
+parametros:
+  N:     {valor: 2, descripcion: "Número de bits por símbolo"}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: tx_en, descripcion: "Habilita el emisor/receptor"}
+      - {nombre: TX_VAL, bits: "1-2", acceso: w1c, reset: 0, puerto: tx_val, descripcion: "Validez del dato de transmisión"}
+      - {nombre: TX_LISTO, bits: "3", acceso: pulso, reset: 0, puerto: tx_listo, descripcion: "Pulso al confirmar la transmisión completada"}
+      - {nombre: TX_ULTIMO, bits: "4", acceso: w1c, reset: 0, puerto: tx_ultimo, descripcion: "Cierra el paquete de transmisión"}
+      - {nombre: TX_CRC16, bits: "5-7", acceso: rw, reset: 0, puerto: tx_crc16, descripcion: "CRC16 del paquete de transmisión (último byte) y primer byte"}
+  - nombre: ESTADO
+    desp: 0x08
+    campos:
+      - {nombre: FIN, bits: "0", acceso: w1c, reset: 0, puerto: rx_fin, descripcion: "Fin del paquete de recepción"}
+      - {nombre: DESB, bits: "1", acceso: w1c, reset: 0, puerto: desbordamiento, descripcion: "Desbordamiento del FIFO de recepción"}
+      - {nombre: ACTIVO, bits: "2", acceso: ro, reset: 0, puerto: rx_activo, descripcion: "Indica si el receptor está activo"}
+      - {nombre: OCUPACION, bits: "3-7", acceso: ro, reset: 0, puerto: ocupacion, descripcion: "Ocupación del FIFO de recepción (0-15)"}
+interrupciones:
+  - {nombre: IRQ, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+flujos:
+  entrada:
+    - nombre: tx
+      datos: tx_dato[7:0]
+      valido: tx_val
+      listo: ~tx_listo
+      ultimo: tx_ultimo
+      signo: true
+  salida:
+    - nombre: rx
+      datos: rx_dato[7:0]
+      valido: rx_val
+      listo: 1'b1
+      pide: lee
+      latencia: 1
+      fifo: 64
+      credito: tx
+conduits:
+  - {nombre: dp_o, puerto: dp_o, descripcion: "D+ de la línea USB", reposo: 1}
+  - {nombre: dn_o, puerto: dn_o, descripcion: "D- de la línea USB", reposo: 1}
+prueba:
+  parametros: {F_CLK: 48000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: emisor
+      programa: 
+        - {CTRL.EN: 1, tx_dato: [7:0] "96", tx_val: 1, tx_ultimo: 1, tx_crc16: 0x8421}  
+        - {tx_dato: [7:0] "32", tx_val: 1, tx_ultimo: 1, tx_crc16: 0x8421}
+        - {tx_dato: [7:0] "96", tx_val: 1, tx_ultimo: 1, tx_crc16: 0}
+        - {tx_dato: [7:0] "32", tx_val: 1, tx_ultimo: 1, tx_crc16: 0}
+    conduit:
+      - {nombre: dp_o, programa: {dp_i: dp_o}}
+      - {nombre: dn_o, programa: {dn_i: dn_o}}
+      - arranque: 1
+      - ciclos: 500
+      - salidas: 
+          dp_o: "dp_i"
+          dn_o: "dn_i"
+  interrupcion:
+    - nombre: IRQ
+      provoca: 
+        - {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}
+      ciclos: 300
+      para: {CTRL.EN: 0}

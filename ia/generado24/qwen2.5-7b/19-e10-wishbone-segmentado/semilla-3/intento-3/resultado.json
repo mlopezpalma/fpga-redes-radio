@@ -1,0 +1,32 @@
+{
+ "intento": 3,
+ "segundos_generacion": 10.7,
+ "tokens": 587,
+ "tokens_prompt": 2959,
+ "lineas": 58,
+ "objetivo": "acelerador_seg",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_segmentado/icarus": {
+   "pasan": 0,
+   "fallan": 2,
+   "segundos": 0.2
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 4,
+  "senales": [
+   "wb_ack_o"
+  ],
+  "lsb1": 1.0,
+  "prueba": "test_segmentado"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_segmentado.una_por_ciclo failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_segmentado.py\", line 61, in una_por_ciclo\n                                                            raise ValueError(\n                                                        ValueError: Int value (15) out of range for assignment of 3-bit signal ('wb_sel_i')\nINFO     cocotb.regression                  running test_segmentado.aleatoria (2/2)\nWARNING  cocotb.regression                  test_segmentado.aleatoria failed\n                                                          File \"test_segmentado.py\", line 81, in aleatoria\nINFO     cocotb.regression                  ***************************************************************************************\n                                                        ** test_segmentado.una_por_ciclo   FAIL          30.00           0.00      43171.74  **\n                                                        ** test_segmentado.aleatoria       FAIL          40.00           0.00     145905.53  **\n                                                        ***************************************************************************************",
+ "segundos_banco": 0.6,
+ "tipo_fallo": "otro"
+}

@@ -1,0 +1,69 @@
+Aquí está el código en Verilog-2005 sintetizable:
+```verilog
+module mac(
+    input clk,
+    input rst,
+    input [W-1:0] a,
+    input [W-1:0] b,
+    output reg signed [2*W+G-1:0] y,
+    output reg desb,
+    output reg val,
+    output reg ult,
+    output reg val_sal
+);
+
+reg [15:0] producto;
+reg [2*W+G-1:0] acumulador;
+
+always @(posedge clk) begin
+    if (rst) begin
+        producto <= 16'd0;
+        acumulador <= {<<G>{1'b0}};
+        val <= 1'b0;
+        ult <= 1'b0;
+        desb <= 1'b0;
+        y <= 2*W+G'd0;
+    end else if (val) begin
+        producto = a * b + ((a*b[15]) & (1 << FO)) - (1 << FO);
+        acumulador = acumulador + producto;
+        val <= 1'b0;
+        ult <= 1'b0;
+    end else if (ult) begin
+        y = acumulador >> FO;
+        desb = (acumulador[2*W+G-1] != 0);
+        val_sal <= 1'b1;
+        val <= 1'b0;
+        ult <= 1'b0;
+    end else if (desb) begin
+        y = {<<W{y[W-1]}, W'd0};
+        desb <= 1'b0;
+    end
+end
+
+always @(posedge clk) begin
+    if (rst) begin
+        val_sal <= 1'b0;
+    end else if (val_sal) begin
+        val_sal <= 1'b0;
+    end
+end
+
+endmodule
+```
+Este módulo `mac` tiene las siguientes entradas y salidas:
+
+*   `clk`: reloj del sistema.
+*   `rst`: señal de reset sincrónico, activa alto.
+*   `a` y `b`: operandos de 16 bits con signo (Q1.15).
+*   `val`: señal de validación, indica que se está procesando un producto nuevo.
+*   `ult`: señal de último producto, indica que se ha terminado la suma.
+*   `desb`: señal de desborde, indica si el acumulador ha sobrepasado su capacidad.
+*   `val_sal`: señal de salida de validación, indica cuando se tiene una salida válida.
+
+Las salidas del módulo son:
+
+*   `y`: resultado de la suma con signo (Q1.15).
+*   `desb`: señal de desborde, indica si el acumulador ha sobrepasado su capacidad.
+*   `val_sal`: señal de salida de validación, indica cuando se tiene una salida válida.
+
+El módulo utiliza un acumulador de 2W+G bits para almacenar la suma. Cuando llega un nuevo producto, se calcula el producto y se agrega al acumulador. Si el acumulador supera su capacidad, se activa la señal de desborde `desb`. Si se ha terminado la suma, se redondea el resultado al par y se activa la señal de último producto `ult`.

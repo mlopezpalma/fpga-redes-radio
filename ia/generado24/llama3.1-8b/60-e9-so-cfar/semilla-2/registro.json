@@ -1,0 +1,82 @@
+{
+ "id": "60-e9-so-cfar",
+ "capitulo": 60,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 18.8,
+   "tokens": 1059,
+   "tokens_prompt": 657,
+   "lineas": 92,
+   "objetivo": "cfar_so",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:59: error: 'det' has already been declared in this scope.\ngenerado.v:8:      : It was declared here as a variable.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 14.5,
+   "tokens": 808,
+   "tokens_prompt": 1797,
+   "lineas": 91,
+   "objetivo": "cfar_so",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:88: syntax error\ngenerado.v:88: error: syntax error in left side of continuous assignment.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 15.3,
+   "tokens": 836,
+   "tokens_prompt": 2677,
+   "lineas": 100,
+   "objetivo": "cfar_so",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:97: syntax error\ngenerado.v:97: error: syntax error in left side of continuous assignment.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 15.6,
+   "tokens": 839,
+   "tokens_prompt": 3585,
+   "lineas": 103,
+   "objetivo": "cfar_so",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:38: error: Part select expressions must be constant.\ngenerado.v:38:      : This lsb expression violates the rule: (((N)/('sd2))-(i))-((N)/(G))\ngenerado.v:38: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:38: error: Part select expressions must be constant.\ngenerado.v:38:      : This msb expression violates the rule: (((N)/('sd2))-(i))-(((G)*(N))/(H))\ngenerado.v:38: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:38: error: Part select expressions must be constant.\ngenerado.v:38:      : This lsb expression violates the rule: (((N)/('sd2))-(i))-((N)/(G))\ngenerado.v:38: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:38: error: Part select expressions must be constant.\ngenerado.v:38:      : This msb expression violates the rule: (((N)/('sd2))-(i))-(((G)*(N))/(H))\ngenerado.v:41: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:41: error: Part select expressions must be constant.\ngenerado.v:41:      : This lsb expression violates the rule: (((i)+('sd1))*(G))-('sd1)\ngenerado.v:41: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:41: error: Part select expressions must be constant.\ngenerado.v:41:      : This msb expression violates the rule: (i)*(G)\ngenerado.v:41: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:41: error: Part select expressions must be constant.\ngenerado.v:41:      : This msb expression violates the rule: (((N)/('sd2))+(i))+(((G)*(N))/(H))\ngenerado.v:41: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:41: error: Part select expressions must be constant.\ngenerado.v:41:      : This msb expression violates the rule: (((N)/('sd2))+(i))+(((G)*(N))/(H))\ngenerado.v:41: warning: Part select [128:128] is selecting after the vector S[127:0].\ngenerado.v:41:        : Replacing the out of bound bits with 'bx.\ngenerado.v:54: error: part select S[76:128] is out of order.\ngenerado.v:65: error: part select S[76:128] is out of order.\ngenerado.v:75: error: Unable to bind wire/reg/memory `ent_k' in `cfar_so'\ngenerado.v:75: error: Unable to elaborate condition expression.\ngenerado.v:93: error: Unable to bind wire/reg/memory `ent_k' in `cfar_so'\ngenerado.v:93: error: Unable to elaborate condition expression.\n32 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

@@ -1,0 +1,63 @@
+nombre: espectrograma
+titulo: Espectrograma mel logarítmico de 256 muestras
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: espectrograma
+  ficheros: [../28a-fft/rtl/fft.v, rtl/espectrograma.v]
+  datos: [hann.hex, bandas.hex, w8.hex, w256.hex]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  N:     {valor: 256, descripcion: muestras por trama}
+  F_CLK: {valor: 12000, expone: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: }
+flujos:
+  entrada:
+    - nombre: x
+      datos: ent_x
+      valido: ent_val
+      signo: true
+  salida:
+    - nombre: y
+      datos: sal_l
+      valido: sal_ini
+      listo: ~llena
+      ultimo: @cada 4
+      usuario: sal_ini
+      relacion: "256:1"
+interrupciones:
+  - {nombre: irq, fuente: [TRAMA o DESB], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: espectrograma_o, puerto: espectrograma_o, descripcion: , reposo: 0}
+prueba:
+  parametros: {F_CLK: 12000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*255"}
+      salidas: {y: "modelo.espectrograma(x)"}
+
+relojes:
+  - {nombre: wclk, puerto: wclk, reset: wrst, mhz: 150}
+
+compuesta:
+
+hls:
+
+nativo:
+  bus: axi
+  prefijo: s_
+  latencia_lectura: 1
+
+interrupcion:
+  - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+

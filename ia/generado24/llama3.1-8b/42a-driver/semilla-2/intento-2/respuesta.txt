@@ -1,0 +1,25 @@
+Aquí te dejo el código `sintonia.c` corregido:
+```c
+#include <stdint.h>
+#include "mezclador_iq.h"
+#include <stdlib.h>
+#include <math.h>
+
+int mezclador_sintoniza(uintptr_t base, double f_hz, double fs_hz) {
+    if (mezclador_iq_comprueba(base) == -1 || abs(f_hz) >= fs_hz / 2.0) {
+        return -1;
+    }
+
+    uint32_t fcw = (uint32_t)(round(f_hz / fs_hz * (double)1e9));
+    if (f_hz < 0) {
+        fcw |= (1 << 31);
+    }
+    mezclador_iq_pon_fcw_valor(base, fcw);
+    mezclador_iq_pon_ctrl_en(base, 1);
+
+    return 0;
+}
+```
+He agregado las inclusiones de `stdlib.h` y `math.h` para que estén disponibles las funciones `abs()` y `round()`. Además, he cambiado el operador `<<` a `(double)1e9` para que se pueda realizar la multiplicación entre un número entero y una constante de punto flotante.
+
+Espero que esto resuelva los problemas. ¡Buena suerte en el juez!

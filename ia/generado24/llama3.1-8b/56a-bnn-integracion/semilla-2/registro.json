@@ -1,0 +1,78 @@
+{
+ "id": "56a-bnn-integracion",
+ "capitulo": 56,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "ip/sw/bnn.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 20.3,
+   "tokens": 1120,
+   "tokens_prompt": 1059,
+   "espera_cerrojo": 0.0,
+   "lineas": 98,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "    bnn_forma_n1(base),\n      |            ^~~~~~~~~~~~\nbnn.c:54:12: error: implicit declaration of function ‘bnn_forma_n2’ [-Werror=implicit-function-declaration]\n   54 |            bnn_forma_n2(base));\n      |            ^~~~~~~~~~~~\nbnn.c: In function ‘bnn_espera’:\nbnn.c:60:9: error: implicit declaration of function ‘usleep’; did you mean ‘sleep’? [-Werror=implicit-function-declaration]\n   60 |         usleep(1000);\n      |         ^~~~~~\n      |         sleep\nbnn.c:61:21: error: implicit declaration of function ‘bnn_estado_res’ [-Werror=implicit-function-declaration]\n   61 |         resultado = bnn_estado_res(base);\n      |                     ^~~~~~~~~~~~~~\nbnn.c:66:9: error: implicit declaration of function ‘bnn_borra_estado_desb’ [-Werror=implicit-function-declaration]\n   66 |         bnn_borra_estado_desb(base);\n      |         ^~~~~~~~~~~~~~~~~~~~~\nbnn.c:69:30: error: implicit declaration of function ‘bnn_ocupacion_valor’ [-Werror=implicit-function-declaration]\n   69 |         uint32_t ocupacion = bnn_ocupacion_valor(base);\n      |                              ^~~~~~~~~~~~~~~~~~~\nbnn.c:70:9: error: implicit declaration of function ‘bnn_borra_estado_res’ [-Werror=implicit-function-declaration]\n   70 |         bnn_borra_estado_res(base);\n      |         ^~~~~~~~~~~~~~~~~~~~\nbnn.c: In function ‘main’:\nbnn.c:81:9: error: incompatible implicit declaration of built-in function ‘printf’ [-Werror=builtin-declaration-mismatch]\n   81 |         printf(\"No hay bnn en la dirección %p\\n\", (void*)base);\n      |         ^~~~~~\nbnn.c:81:9: note: include ‘<stdio.h>’ or provide a declaration of ‘printf’\nbnn.c:89:13: error: incompatible implicit declaration of built-in function ‘printf’ [-Werror=builtin-declaration-mismatch]\n   89 |             printf(\"Se acabó el tiempo\\n\");\n      |             ^~~~~~\nbnn.c:89:13: note: include ‘<stdio.h>’ or provide a declaration of ‘printf’\nbnn.c:91:13: error: incompatible implicit declaration of built-in function ‘printf’ [-Werror=builtin-declaration-mismatch]\n   91 |             printf(\"Error: DESB a 1\\n\");\n      |             ^~~~~~\nbnn.c:91:13: note: include ‘<stdio.h>’ or provide a declaration of ‘printf’\nbnn.c:93:13: error: incompatible implicit declaration of built-in function ‘printf’ [-Werror=builtin-declaration-mismatch]\n   93 |             printf(\"OCUPACION: %d\\n\", resultado);\n      |             ^~~~~~\nbnn.c:93:13: note: include ‘<stdio.h>’ or provide a declaration of ‘printf’\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 19.3,
+   "tokens": 1028,
+   "tokens_prompt": 2897,
+   "espera_cerrojo": 0.0,
+   "lineas": 99,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "bnn.c:3:10: fatal error: ipbnn.h: No existe el archivo o el directorio\n    3 | #include \"ipbnn.h\"\n      |          ^~~~~~~~~~~~~\ncompilation terminated.\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 19.5,
+   "tokens": 1032,
+   "tokens_prompt": 4011,
+   "espera_cerrojo": 0.0,
+   "lineas": 99,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "bnn.c:3:10: fatal error: ipbnn.h: No existe el archivo o el directorio\n    3 | #include \"ipbnn.h\"\n      |          ^~~~~~~~~~~~~\ncompilation terminated.\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 20.1,
+   "tokens": 1043,
+   "tokens_prompt": 5129,
+   "espera_cerrojo": 0.0,
+   "lineas": 99,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "bnn.c:3:10: fatal error: ipbnn.h: No existe el archivo o el directorio\n    3 | #include \"ipbnn.h\"\n      |          ^~~~~~~~~\ncompilation terminated.\n",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true
+}

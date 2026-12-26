@@ -1,0 +1,40 @@
+nombre: prbs7
+titulo: Generador y Comprobador PRBS7
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: prbs_ts
+  ficheros: [rtl/prbs_ts.v]
+parametros:
+  N:     {valor: 7, descripcion: grado del polinomio}
+  T:     {valor: 6, descripcion: exponente}
+  W:     {valor: 10, descripcion: bits por ciclo}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: gen_en, descripcion: habilita el PRBS}
+      - {nombre: INYECTA, bits: "1-9", acceso: w1c, reset: 0, puerto: inyecta, descripcion: índice de palabra para inyección}
+flujos:
+  entrada:
+    - nombre: gen
+      datos: gen[9:0]
+      valido: gen_val
+interrupciones:
+  - {nombre: irq, fuente: [CHK.VAL], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: chk, puerto: chk[9:0], descripcion: salidas del comprobador, reposo: 16'h0000}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {gen: "[317] + [0]*45"}
+      salidas: {chk: "modelo.comprueba(gen, N=7, T=6, W=10)"}
+  conduit:
+    - nombre: onda
+      programa: {CTRL.EN: 1}
+      arranque: CTRL.EN
+      ciclos: 300
+      salidas: {chk: chk}

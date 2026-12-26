@@ -1,0 +1,82 @@
+{
+ "id": "13-e9-axi-lite-ciclos",
+ "capitulo": 13,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_ciclos.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 20.6,
+   "tokens": 1152,
+   "tokens_prompt": 1042,
+   "lineas": 102,
+   "objetivo": "axi_lite_ciclos",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:99: error: Unable to bind wire/reg/memory `s_axi_arready' in `axi_lite_ciclos'\ngenerado.v:99: error: Unable to bind wire/reg/memory `s_axi_awready' in `axi_lite_ciclos'\ngenerado.v:99: error: Unable to elaborate r-value: ((s_axi_arready)&&(s_axi_awready))?('sd1):('sd0)\ngenerado.v:51: error: s_axi_wstrb is not a valid l-value in axi_lite_ciclos.\ngenerado.v:10:      : s_axi_wstrb is declared here as wire.\ngenerado.v:56: error: Unable to bind wire/reg/memory `s_axi_arready' in `axi_lite_ciclos'\ngenerado.v:56: error: Unable to bind wire/reg/memory `s_axi_awready' in `axi_lite_ciclos'\ngenerado.v:56: error: Unable to elaborate condition expression.\n7 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 22.7,
+   "tokens": 1242,
+   "tokens_prompt": 2465,
+   "lineas": 108,
+   "objetivo": "axi_lite_ciclos",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:56: error: Unable to bind wire/reg/memory `s_axi_arready' in `axi_lite_ciclos'\ngenerado.v:56: error: Unable to bind wire/reg/memory `s_axi_awready' in `axi_lite_ciclos'\ngenerado.v:56: error: Unable to elaborate condition expression.\ngenerado.v:73: error: Unable to bind wire/reg/memory `s_axi_arready' in `axi_lite_ciclos'\ngenerado.v:73: error: Unable to elaborate condition expression.\ngenerado.v:104: error: Unable to bind wire/reg/memory `s_axi_arready' in `axi_lite_ciclos'\ngenerado.v:104: error: Unable to bind wire/reg/memory `s_axi_awready' in `axi_lite_ciclos'\ngenerado.v:104: error: Unable to elaborate condition expression.\nElaboration failed\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 16.8,
+   "tokens": 882,
+   "tokens_prompt": 3950,
+   "lineas": 85,
+   "objetivo": "axi_lite_ciclos",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:58: error: Unable to bind wire/reg/memory `s_axi_arready' in `axi_lite_ciclos'\ngenerado.v:58: error: Unable to elaborate condition expression.\ngenerado.v:81: error: Unable to bind wire/reg/memory `s_axi_arready' in `axi_lite_ciclos'\ngenerado.v:81: error: Unable to bind wire/reg/memory `s_axi_awready' in `axi_lite_ciclos'\ngenerado.v:81: error: Unable to elaborate condition expression.\nElaboration failed\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 17.2,
+   "tokens": 884,
+   "tokens_prompt": 5001,
+   "lineas": 85,
+   "objetivo": "axi_lite_ciclos",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:58: error: Unable to bind wire/reg/memory `s_axi_arready' in `axi_lite_ciclos'\ngenerado.v:58: error: Unable to elaborate condition expression.\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

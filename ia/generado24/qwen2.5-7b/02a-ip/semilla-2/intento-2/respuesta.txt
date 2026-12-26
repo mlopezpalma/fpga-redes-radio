@@ -1,0 +1,61 @@
+```yaml
+nombre: mac
+titulo: Núcleo MAC (WA=16, WB=16, WACC=40)
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: mac_ts
+  ficheros: [rtl/mac.v]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  WA: {valor: 16, descripcion: Ancho de a}
+  WB: {valor: 16, descripcion: Ancho de b}
+  WACC: {valor: 40, descripcion: Ancho del registro acc}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita la operación MAC}
+      - {nombre: CLR, bits: "1", acceso: w1c, pone: 1, borrar: 0, puerto: clr, descripcion: Inicializa el registro acc a cero}
+flujos:
+  entrada:
+    - nombre: ab
+      datos: tdata[31:0]
+      valido: tvalid
+      listo: tready
+      signo: true
+  salida:
+    - nombre: acc
+      datos: tdata
+      valido: tvalid
+      listo: tready
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: clr_o, puerto: clr, reposo: 0}
+prueba:
+  parametros: {WA: 16, WB: 16, WACC: 40}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: producto_escalar
+      programa: |
+        clr = 1
+        en = 1
+        for i in range(8):
+            x = [32767] + [0]*45
+            y = modelo.producto_escalar(x, x)
+            yield en, clr, x, x
+            en = 0
+            clr = 0
+      salidas: {y: "tdata"}
+  conduit:
+    - nombre: onda
+      programa: {CTRL.EN: 1}
+      arranque: CTRL.EN
+      ciclos: 200
+      salidas: "<dict puerto: lista>"
+interrupcion:
+  - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

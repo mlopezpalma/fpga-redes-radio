@@ -1,0 +1,14 @@
+{
+ "intento": 1,
+ "segundos_generacion": 6.6,
+ "tokens": 374,
+ "tokens_prompt": 742,
+ "espera_cerrojo": 0.0,
+ "lineas": 47,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": "barrido.c: In function ‘main’:\nbarrido.c:14:22: error: implicit declaration of function ‘strtoul’ [-Werror=implicit-function-declaration]\n   14 |     uintptr_t base = strtoul(argv[1], NULL, 16);\n      |                      ^~~~~~~\nIn file included from barrido.c:6:\nbarrido.c:25:31: error: ‘BARRIDO_CTRL_EN_MSK_POS’ undeclared (first use in this function); did you mean ‘BARRIDO_CTRL_EN_POS’?\n   25 |     uint32_t en = BARRIDO_PON(BARRIDO_CTRL_EN_MSK, 1);\n      |                               ^~~~~~~~~~~~~~~~~~~\nbarrido.h:30:46: note: in definition of macro ‘BARRIDO_PON’\n   30 | #define BARRIDO_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                              ^\nbarrido.c:25:31: note: each undeclared identifier is reported only once for each function it appears in\n   25 |     uint32_t en = BARRIDO_PON(BARRIDO_CTRL_EN_MSK, 1);\n      |                               ^~~~~~~~~~~~~~~~~~~\nbarrido.h:30:46: note: in definition of macro ‘BARRIDO_PON’\n   30 | #define BARRIDO_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                              ^\nbarrido.c:25:31: error: ‘BARRIDO_CTRL_EN_MSK_MSK’ undeclared (first use in this function); did you mean ‘BARRIDO_CTRL_EN_MSK’?\n   25 |     uint32_t en = BARRIDO_PON(BARRIDO_CTRL_EN_MSK, 1);\n      |                               ^~~~~~~~~~~~~~~~~~~\nbarrido.h:30:57: note: in definition of macro ‘BARRIDO_PON’\n   30 | #define BARRIDO_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                         ^\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

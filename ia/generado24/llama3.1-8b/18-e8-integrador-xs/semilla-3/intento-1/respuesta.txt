@@ -1,0 +1,51 @@
+Aquí te dejo el código en Verilog-2005 sintetizable para el integrador XS:
+```verilog
+module integrador_xs(
+  input   clk,
+  input   rst_sync,
+  input   [W-1:0] x_signed,      // señal con signo
+  input   x_val,
+  input   resta,
+  output  [A-1:0] y_signed,     // salida con signo
+  output  sat                    // saturación simétrica en ±(2^(A−1) − 1)
+);
+
+// Registros para la señal xs de W+1 bits (±x registrado)
+reg signed [W+1:0] xs_reg;
+
+// Saturación simétrica
+wire sat = y_signed[W] ? 1'b1 : 1'b0;
+
+// Comportamiento en función de los inputs
+always @(posedge clk or posedge rst_sync) begin
+  if (rst_sync) begin
+    xs_reg <= {W{1'b0}};
+    y_signed <= {A{1'b0}};
+  end else begin
+    // Latencia de 2 ciclos entre x_val e y: xs_reg se actualiza un ciclo antes que y
+    if (x_val && !rst_sync) begin
+      xs_reg <= {{(W-1){xs_reg[W]}} ^ x_signed};
+    end
+
+    // Actualización de y cuando xs_reg está establecido
+    if (!rst_sync && xs_reg[W+1]) begin
+      y_signed <= xs_reg + (xs_reg >> W);
+    end
+  end
+end
+
+// Saturación simétrica en ±(2^(A−1) − 1)
+always @* begin
+  sat = |y_signed;
+end
+
+endmodule
+```
+Este módulo tiene los siguientes comportamientos:
+
+*   Los registros `xs_reg` y `y_signed` se inicializan con cero cuando el sincronizador de reset (`rst_sync`) está activo.
+*   Cuando la señal `x_val` es activada, el contenido de `xs_reg` se actualiza a la suma o resta de `x_signed` según sea necesario. Esto introduce una latencia de dos ciclos entre `x_val` e `y`.
+*   Cuando la señal `xs_reg[W+1]` está establecida (indicando que los valores de `xs_reg` están establecidos), el contenido de `y_signed` se actualiza a la suma o resta de `xs_reg`. Esto ocurre con un ciclo de retraso para asegurar que las señales estén establecidas antes de realizar la operación.
+*   La salida `sat` es una función de la señal `y_signed`, siendo 1 cuando el valor absoluto de `y_signed` excede el límite superior o inferior.
+
+Espero que esto te ayude. Recuerda verificar los detalles del comportamiento y ajustar según sea necesario para asegurar que se cumplan las especificaciones.

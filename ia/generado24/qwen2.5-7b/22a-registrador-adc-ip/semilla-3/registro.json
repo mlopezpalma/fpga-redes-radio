@@ -1,0 +1,79 @@
+{
+ "id": "22a-registrador-adc-ip",
+ "capitulo": 22,
+ "tipo": "ip",
+ "juez": "ip-yaml",
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "yaml",
+ "adjuntos": [
+  "herramientas/ip.py (cabecera: el formato de ip.yaml)",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 22.3,
+   "tokens": 1009,
+   "tokens_prompt": 5606,
+   "espera_cerrojo": 0.0,
+   "lineas": 88,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "22a-registrador-adc: ERROR yosys no lee el núcleo: captura_adc.v:7: ERROR:Can't find object for defparam `N`!",
+   "segundos_juez": 0.3
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 20.8,
+   "tokens": 1041,
+   "tokens_prompt": 6693,
+   "espera_cerrojo": 0.0,
+   "lineas": 89,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "  File \"shutil.py\", line 254, in copyfile\n    with open(src, 'rb') as fsrc:\nFileNotFoundError: [Errno 2] No such file or directory: 'captura_coef.hex'",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 21.2,
+   "tokens": 1034,
+   "tokens_prompt": 7821,
+   "espera_cerrojo": 0.0,
+   "lineas": 89,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "22a-registrador-adc: ERROR yosys no lee el núcleo: captura_adc.v:7: ERROR:Can't find object for defparam `N`!",
+   "segundos_juez": 0.3
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 21.3,
+   "tokens": 1009,
+   "tokens_prompt": 8933,
+   "espera_cerrojo": 0.0,
+   "lineas": 88,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "22a-registrador-adc: ERROR yosys no lee el núcleo: captura_adc.v:7: ERROR:Can't find object for defparam `N`!",
+   "segundos_juez": 0.3
+  }
+ ],
+ "fin": true
+}

@@ -1,0 +1,59 @@
+nombre: fm_discriminador
+titulo: Discriminador de FM sin contrapresión
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: fm_discriminador
+  ficheros: [rtl/fm_discriminador.v]
+  reloj: clk
+  reset: rst
+parametros:
+  W: {valor: 16, descripcion: bits de la fase}
+  F: {valor: 8, descripcion: bits del desfase}
+  ALFA: {valor: 5240, descripcion: factor de deénfasis, constante}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el discriminador}
+  - {nombre: ESTADO, acceso: ro, puerto: estado, descripcion: ocupación y desborde del FIFO de salida}
+flujos:
+  entrada:
+    - nombre: iq
+      datos: [i_ent, q_ent]
+      valido: val_ent
+      listo: "~ocupacion"
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+prueba:
+  parametros: {F_CLK: 240000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: tono
+      programa: |
+        from math import sin, pi
+        fs = 240_000
+        tau = 50e-6
+        alfa = 1 - exp(-1 / (fs * tau))
+        alfa_q16 = int(alfa * (1 << 16))
+        f = 1_000
+        desv = 75_000
+        t = arange(0, 240000 / fs, 1/fs)
+        i = sin(2*pi*f*t) + sin(2*pi*(f+desv)*t)
+        q = -sin(2*pi*f*t) - sin(2*pi*(f-desv)*t)
+      entradas: {i_ent: "i", q_ent: "q"}
+      salidas: {audio: "y[15:0]", frec: "y[31:16]"}
+  conduit:
+    - nombre: estado
+      programa: |
+        import random
+        random.seed(42)
+        for _ in range(200):
+            yield from w_ciclo()
+            en = random.randint(0, 1)
+            if en == 1:
+                llena = random.randint(0, 15)
+                desbordo = random.randint(0, 1)
+                yield from w_estado(llena, desbordo)
+    - {nombre: w_ciclo, programa: "yield from [CTRL.EN: 1]*20 + [CTRL.EN: 0]*30"}
+    - {nombre: w_estado, programa: "yield from [ESTADO.LLENA: llena, ESTADO.DESBORDE: desbordo]"}

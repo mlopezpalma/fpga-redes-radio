@@ -1,0 +1,68 @@
+Aquí te dejo el módulo en Verilog-2005 que implementa el pasa todo de Schroeder:
+```verilog
+module pasatodo #(parameter W=16, AW=12) (
+    input  wire clk,
+    input  wire rst,
+    input  wire [W-1:0] x,
+    input  wire signed [W-1:0] g,
+    input  wire [AW-1:0] d,
+    output reg signed [W-1:0] val_ent,
+    output reg signed [W-1:0] y,
+    output reg val_sal
+);
+
+reg signed [W-1:0] v;
+reg signed [W-1:0] q;
+
+always @(posedge clk) begin
+    if (rst) begin
+        v <= 0;
+        q <= 0;
+    end else begin
+        if ((d >= 1) && ((d % 3) == 0)) begin
+            q <= x + (v * g);
+            val_ent <= sat(q, W);
+            v <= sat(v - (q * g), W);
+        end
+    end
+end
+
+reg [AW-1:0] wp;
+reg [W-1:0] mem [(1 << AW)-1:0];
+
+always @(posedge clk) begin
+    if (rst) begin
+        wp <= 0;
+        for (integer i = 0; i < (1 << AW); i++) begin
+            mem[i] <= 0;
+        end
+    end else begin
+        if ((d >= 1) && ((d % 3) == 0)) begin
+            mem[wp] <= val_ent;
+            wp <= (wp + 1);
+        end
+    end
+end
+
+assign y = sat(mem[(wp - d) % (1 << AW)] * g, W);
+
+always @(posedge clk) begin
+    if ((d >= 1) && ((d % 3) == 0)) val_sal <= 1'b1;
+end
+
+endmodule
+```
+Este módulo implementa el pasa todo de Schroeder según la forma dada en tu pregunta. El módulo tiene los siguientes puertos:
+
+* `clk`: reloj del sistema.
+* `rst`: señal de reset del sistema.
+* `x`: entrada del sistema, un valor con signo de W bits.
+* `g`: ganancia del sistema, un valor con signo de W bits.
+* `d`: retardo del sistema, un valor sin signo de AW bits (>= 1).
+* `val_ent`: salida de la entrada del sistema, un valor con signo de W bits.
+* `y`: salida de la salida del sistema, un valor con signo de W bits.
+* `val_sal`: señal que indica si se está mostrando una muestra.
+
+El módulo utiliza un reloj para actualizar los valores internos cada vez que el retardo es múltiplo de 3. El retardo y la ganancia se utilizan para calcular la salida del sistema según la fórmula dada en tu pregunta. La salida se almacena en una línea circular en BRAM, con un retardo de AW bits.
+
+Espero que esto te ayude a implementar el pasa todo de Schroeder en Verilog.

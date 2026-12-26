@@ -1,0 +1,70 @@
+El problema es que el fichero `lora_rx.v` no existe porque se generó con el script `modelo.py`. Para solucionar esto, debemos ejecutar el script `modelo.py` antes de intentar copiar los ficheros.
+
+Aquí está la versión corregida del archivo `ip.yaml`:
+
+```yaml
+nombre: lora_rx
+titulo: Receptor de LoRa con FFT de 28 bits
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: lora_rx_48b
+  ficheros: []
+  datos: [hdl/48b-lora/chirp_sf7.hex, hdl/28a-fft/rtl/fft.v, rtl/chirp.v, rtl/w8.hex, rtl/w16.hex, rtl/w32.hex, rtl/w64.hex, rtl/w128.hex]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos:
+    - puerto: SF
+      valor: 7
+parametros:
+  M: {valor: 128, descripcion: muestras por símbolo}
+  N: {valor: 64, descripcion: puntos de la FFT}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, puerto: en, descripcion: habilita el receptor}
+      - {nombre: IRQ_EN, bits: "1", acceso: w1c, puerto: none, descripcion: activa la interrupción}
+      - {nombre: FIN, bits: "1", acceso: ro, puerto: none, descripcion: símbolo terminado}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: conteo de muestras por símbolo}
+  - {nombre: ESTADO, acceso: ro, puerto: estado, descripcion: ocupación y desborde del FIFO de salida}
+flujos:
+  entrada:
+    - nombre: x
+      datos: [ent_re, ent_im]
+      valido: x_val
+      listo: "~llena"
+  salida:
+    - nombre: y
+      datos: [sim, pico]
+      valido: y_val
+      listo: "~lleno"
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.demodula(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```
+
+Luego, antes de intentar copiar los ficheros, debemos ejecutar el script `modelo.py` para generar los ficheros necesarios:
+
+```bash
+python modelo.py 7
+```
+
+De esta manera, todos los ficheros necesarios estarán disponibles en la carpeta correcta y se podrán copiar correctamente.

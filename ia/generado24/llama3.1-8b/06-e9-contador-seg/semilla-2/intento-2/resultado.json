@@ -1,0 +1,26 @@
+{
+ "intento": 2,
+ "segundos_generacion": 4.2,
+ "tokens": 234,
+ "tokens_prompt": 945,
+ "lineas": 34,
+ "objetivo": "contador_seg",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_contador_seg/icarus": {
+   "pasan": 0,
+   "fallan": 2,
+   "segundos": 0.2
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": false
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_contador_seg.cuenta failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_contador_seg.py\", line 30, in cuenta\n                                                            assert await compara(dut, 520) == 0\n                                                          File \"test_contador_seg.py\", line 22, in compara\n                                                            errores += int(dut.alto.value) != modelo.alto(n, w)\n                                                          File \"handle.py\", line 461, in __getattr__\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: contador_seg contains no child object named alto. Did you mean: 'alta'?\nINFO     cocotb.regression                  running test_contador_seg.aleatoria (2/2)\nWARNING  cocotb.regression                  test_contador_seg.aleatoria failed\n                                                          File \"test_contador_seg.py\", line 38, in aleatoria\n                                                            assert await compara(dut, rng.randint(1, 600), reloj=(k == 0)) == 0\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_contador_seg.cuenta       FAIL          20.00           0.00      44384.38  **\n                                                        ** test_contador_seg.aleatoria    FAIL          30.00           0.00     120278.57  **\n                                                        **************************************************************************************",
+ "segundos_banco": 0.6,
+ "tipo_fallo": "otro"
+}

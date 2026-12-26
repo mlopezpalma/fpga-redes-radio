@@ -1,0 +1,61 @@
+```yaml
+nombre: dvi_patron
+titulo: DVI patrón de 640 × 480
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: dvi_patron
+  ficheros:
+    - ../32a-vga-timing/rtl/vga_timing.v
+    - ../32b-tmds/rtl/tmds.v
+    - rtl/patron.v
+    - rtl/dvi_patron.v
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  H_ACT: {valor: 640, expone: true}
+  V_ACT: {valor: 480, expone: true}
+  H_FP: {valor: 16, expone: true}
+  H_SYNC: {valor: 96, expone: true}
+  H_BP: {valor: 48, expone: true}
+  V_FP: {valor: 10, expone: true}
+  V_SYNC: {valor: 2, expone: true}
+  V_BP: {valor: 37, expone: true}
+  H_POL: {valor: 1, expone: true}
+  V_POL: {valor: 0, expone: true}
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita el núcleo}
+      - {nombre: IRQ_EN, bits: "1", acceso: w1c, puerto: irq_en, descripcion: Habilita la interrupción}
+      - {nombre: PATRON, bits: "2", acceso: rw, reset: 0, puerto: patron, descripcion: Elige el patrón}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      ultimo: "@cada 1"
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: "~llena"
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: tmds0, puerto: tmds0, descripcion: Canal azul}
+  - {nombre: tmds1, puerto: tmds1, descripcion: Canal verde}
+  - {nombre: tmds2, puerto: tmds2, descripcion: Canal rojo}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*640"}
+      salidas: {y: "modelo.salidas(480, sel, H_ACT=640, V_ACT=480)"}
+```

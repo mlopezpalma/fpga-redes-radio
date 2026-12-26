@@ -1,0 +1,82 @@
+{
+ "id": "58-e10-requant-segmentada",
+ "capitulo": 58,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 18.4,
+   "tokens": 990,
+   "tokens_prompt": 1476,
+   "lineas": 104,
+   "objetivo": "mac_seg",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:42: syntax error\ngenerado.v:42: error: malformed statement\ngenerado.v:77: syntax error\ngenerado.v:77: error: malformed statement\ngenerado.v:79: syntax error\ngenerado.v:79: error: malformed statement\ngenerado.v:89: syntax error\ngenerado.v:89: error: malformed statement\ngenerado.v:90: syntax error\ngenerado.v:90: error: malformed statement\ngenerado.v:92: syntax error\ngenerado.v:92: error: malformed statement\ngenerado.v:93: syntax error\ngenerado.v:93: error: malformed statement\ngenerado.v:95: syntax error\ngenerado.v:95: error: malformed statement\ngenerado.v:96: syntax error\ngenerado.v:96: error: malformed statement\ngenerado.v:97: syntax error\ngenerado.v:97: error: malformed statement\ngenerado.v:98: syntax error\ngenerado.v:98: error: malformed statement\ngenerado.v:101: syntax error\ngenerado.v:101: Syntax in assignment statement l-value.\ngenerado.v:103: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 17.2,
+   "tokens": 917,
+   "tokens_prompt": 2768,
+   "lineas": 84,
+   "objetivo": "mac_seg",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:42: syntax error\ngenerado.v:42: error: malformed statement\ngenerado.v:69: error: port clk already has a port declaration.\ngenerado.v:2: error: Port ``clk'' has already been declared a port.\ngenerado.v:70: error: port rst already has a port declaration.\ngenerado.v:3: error: Port ``rst'' has already been declared a port.\ngenerado.v:72: error: port a already has a port declaration.\ngenerado.v:4: error: Port ``a'' has already been declared a port.\ngenerado.v:73: error: port w1 already has a port declaration.\ngenerado.v:5: error: Port ``w1'' has already been declared a port.\ngenerado.v:73: error: port w2 already has a port declaration.\ngenerado.v:5: error: Port ``w2'' has already been declared a port.\ngenerado.v:75: relu definition conflicts with definition at generado.v:7.\ngenerado.v:76: y1 definition conflicts with definition at generado.v:8.\ngenerado.v:76: y2 definition conflicts with definition at generado.v:8.\ngenerado.v:77: acc1 definition conflicts with definition at generado.v:9.\ngenerado.v:77: acc2 definition conflicts with definition at generado.v:9.\ngenerado.v:78: val_sal definition conflicts with definition at generado.v:10.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 18.4,
+   "tokens": 974,
+   "tokens_prompt": 4037,
+   "lineas": 86,
+   "objetivo": "mac_seg",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:42: syntax error\ngenerado.v:42: error: malformed statement\ngenerado.v:69: error: port clk already has a port declaration.\ngenerado.v:2: error: Port ``clk'' has already been declared a port.\ngenerado.v:70: error: port rst already has a port declaration.\ngenerado.v:3: error: Port ``rst'' has already been declared a port.\ngenerado.v:72: error: port a_in already has a port declaration.\ngenerado.v:4: error: Port ``a_in'' has already been declared a port.\ngenerado.v:73: error: port w1_in already has a port declaration.\ngenerado.v:5: error: Port ``w1_in'' has already been declared a port.\ngenerado.v:73: error: port w2_in already has a port declaration.\ngenerado.v:5: error: Port ``w2_in'' has already been declared a port.\ngenerado.v:75: relu definition conflicts with definition at generado.v:7.\ngenerado.v:76: y1_out definition conflicts with definition at generado.v:8.\ngenerado.v:77: y2_out definition conflicts with definition at generado.v:8.\ngenerado.v:78: acc1_out definition conflicts with definition at generado.v:9.\ngenerado.v:79: acc2_out definition conflicts with definition at generado.v:9.\ngenerado.v:80: val_sal_out definition conflicts with definition at generado.v:10.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 19.1,
+   "tokens": 983,
+   "tokens_prompt": 5374,
+   "lineas": 86,
+   "objetivo": "mac_seg",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:42: syntax error\ngenerado.v:42: error: malformed statement\ngenerado.v:69: error: port clk already has a port declaration.\ngenerado.v:2: error: Port ``clk'' has already been declared a port.\ngenerado.v:70: error: port rst already has a port declaration.\ngenerado.v:3: error: Port ``rst'' has already been declared a port.\ngenerado.v:72: error: port a_in already has a port declaration.\ngenerado.v:4: error: Port ``a_in'' has already been declared a port.\ngenerado.v:73: error: port w1_in already has a port declaration.\ngenerado.v:5: error: Port ``w1_in'' has already been declared a port.\ngenerado.v:73: error: port w2_in already has a port declaration.\ngenerado.v:5: error: Port ``w2_in'' has already been declared a port.\ngenerado.v:75: relu_out definition conflicts with definition at generado.v:7.\ngenerado.v:76: y1_out definition conflicts with definition at generado.v:8.\ngenerado.v:77: y2_out definition conflicts with definition at generado.v:8.\ngenerado.v:78: acc1_out definition conflicts with definition at generado.v:9.\ngenerado.v:79: acc2_out definition conflicts with definition at generado.v:9.\ngenerado.v:80: val_sal_out definition conflicts with definition at generado.v:10.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

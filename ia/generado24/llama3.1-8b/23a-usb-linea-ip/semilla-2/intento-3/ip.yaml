@@ -1,0 +1,63 @@
+nombre: usb_linea
+titulo: Línea USB de velocidad completa
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: usb_linea
+  ficheros: [rtl/usb_linea.v]
+  datos: []
+  reloj: clk_48mhz
+  reset: rst
+parametros:
+  N:     {valor: 8, descripcion: bits de dato}
+  F_CLK: {valor: 48000000, expone: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita}
+      - {nombre: TX_VAL, bits: "1", acceso: w1c, reset: 0, puerto: tx_val, descripcion: Dato válido}
+      - {nombre: TX_LISTO, bits: "2", acceso: pulso, reset: 0, puerto: tx_listo, descripcion: Dato listo}
+      - {nombre: TX_ULTIMO, bits: "3", acceso: w1c, reset: 0, puerto: tx_ultimo, descripcion: Paquete finalizado}
+      - {nombre: TX_CRC16, bits: "4", acceso: w1c, reset: 0, puerto: tx_crc16, descripcion: CRC16}
+      - {nombre: RX_VAL, bits: "5", acceso: ro, reset: 0, puerto: rx_val, descripcion: Dato válido}
+      - {nombre: RX_LISTO, bits: "6", acceso: ro, reset: 0, puerto: rx_listo, descripcion: Dato listo}
+      - {nombre: RX_FIN, bits: "7", acceso: w1c, reset: 0, puerto: rx_fin, descripcion: Paquete finalizado}
+flujos:
+  entrada:
+    - nombre: x
+      datos: tx_dato[7:0]
+      valido: tx_val
+      listo: "~tx_listo"
+      ultimo: "tx_ultimo"
+      signo: true
+  salida:
+    - nombre: y
+      datos: rx_dato[7:0]
+      valido: rx_val
+      listo: "~rx_listo"
+      pide: lee
+      latencia: 1
+      fifo: 64
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [CTRL.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: dp_o, puerto: dp_o, descripcion: D+ salida}
+  - {nombre: dn_o, puerto: dn_o, descripcion: D- salida}
+  - {nombre: oe, puerto: oe, descripcion: OE salida}
+  - {nombre: dp_i, puerto: dp_i, descripcion: D+ entrada}
+  - {nombre: dn_i, puerto: dn_i, descripcion: D- entrada}
+prueba:
+  parametros: {F_CLK: 48000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: "modelo.recibe(modelo.paquete(...))"
+conduits_ciclo_a_ciclo:
+  - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+interrupcion:
+  - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}

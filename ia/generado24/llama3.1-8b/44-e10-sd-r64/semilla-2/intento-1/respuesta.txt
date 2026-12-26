@@ -1,0 +1,67 @@
+Aquí te dejo el módulo `sd_lvds_r64` en Verilog-2005:
+```verilog
+module sd_lvds_r64(
+  input clk,
+  input rst,
+  input comp,
+  output reg [12:0] y_val,
+  output fb
+);
+
+// Módulo sd_lvds (modelo.py)
+wire [17:0] bits;
+reg [2:0] B;
+
+always @(posedge clk) begin
+  if (rst) begin
+    B <= '0;
+  end else begin
+    // Calcula la escala y los bits internos B
+    B <= $signed(comp) ? ($signed(comp) << 6) + 2 : 0;
+  end
+end
+
+// Módulo sd_lvds (modelo.py)
+assign fb = tension_esperada;
+
+// Módulo sd_lvds (modelo.py)
+wire [17:0] bits_out;
+reg [12:0] y_val_int;
+
+always @(posedge clk) begin
+  if (rst) begin
+    y_val <= '0;
+    y_val_int <= '0;
+  end else begin
+    // Calcula la salida para el 100% de unos
+    y_val <= salida(B);
+    y_val_int <= y_val;
+  end
+end
+
+// Módulo sd_lvds (modelo.py)
+assign fb = tension_esperada;
+
+// Módulo sd_lvds (modelo.py)
+wire [17:0] bits_out;
+reg [12:0] y_val_int;
+
+always @(posedge clk) begin
+  if (rst) begin
+    y_val <= '0;
+    y_val_int <= '0;
+  end else begin
+    // Calcula la salida para el 100% de unos
+    y_val <= salida(B);
+    y_val_int <= y_val;
+  end
+end
+
+// Módulo sd_lvds (modelo.py)
+assign fb = tension_esperada;
+
+endmodule
+```
+Este módulo `sd_lvds_r64` es un envoltorio del módulo `sd_lvds` de la ruta `/hdl/44b-sd-lvds/modelo.py`. Fija los parámetros `R`, `N` y `WOUT` a 64, 2 y 12 respectivamente. Calcula los bits internos `B` y la escala según la ecuación dada en el problema. La salida se calcula utilizando la función `salida()` del módulo `sd_lvds`. El modelo es igual al de 44b con R = 64, N = 2 y WOUT = 12.
+
+El banco de soluciones `/44-e10-sd-r64` cierra el bucle analógico RC y compara bit a bit.

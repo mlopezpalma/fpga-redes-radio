@@ -1,0 +1,32 @@
+{
+ "intento": 3,
+ "segundos_generacion": 8.0,
+ "tokens": 424,
+ "tokens_prompt": 3001,
+ "lineas": 41,
+ "objetivo": "ram",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_ram/icarus": {
+   "pasan": 0,
+   "fallan": 4,
+   "segundos": 0.3
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 1026,
+  "senales": [
+   "rval"
+  ],
+  "lsb1": 1.0,
+  "prueba": "test_ram"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_ram.llena_y_lee failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_ram.py\", line 56, in llena_y_lee\n                                                            errores += dut.rdata.value.to_unsigned() != dato\n                                                          File \"handle.py\", line 461, in __getattr__\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: ram contains no child object named rdata. Did you mean: 'wdata'?\nINFO     cocotb.regression                  running test_ram.lee_mientras_escribe (2/4)\nWARNING  cocotb.regression                  test_ram.lee_mientras_escribe failed\n                                                          File \"test_ram.py\", line 65, in lee_mientras_escribe\nINFO     cocotb.regression                  running test_ram.aleatoria (3/4)\nWARNING  cocotb.regression                  test_ram.aleatoria failed\n                                                          File \"test_ram.py\", line 77, in aleatoria\nINFO     cocotb.regression                  running test_ram.arranque (4/4)\nWARNING  cocotb.regression                  test_ram.arranque failed\n                                                          File \"traza.py\", line 39, in captura\nINFO     cocotb.regression                  ***************************************************************************************\n                                                        ** test_ram.llena_y_lee            FAIL       10260.00           0.07     147730.60  **\n                                                        ** test_ram.lee_mientras_escribe   FAIL          40.00           0.00     126876.58  **\n                                                        ** test_ram.aleatoria              FAIL         680.00           0.01      50457.98  **\n                                                        ** test_ram.arranque               FAIL          10.00           0.00      49615.47  **\n                                                        ***************************************************************************************",
+ "segundos_banco": 0.7,
+ "tipo_fallo": "otro"
+}

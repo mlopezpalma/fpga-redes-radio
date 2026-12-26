@@ -1,0 +1,14 @@
+{
+ "intento": 1,
+ "segundos_generacion": 5.0,
+ "tokens": 264,
+ "tokens_prompt": 780,
+ "espera_cerrojo": 0.0,
+ "lineas": 16,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "C que no compila",
+ "errores": "eclared identifier is reported only once for each function it appears in\n    5 |     COSTAS_REG(base, CTRL) = 0;\n      |                      ^~~~\ncostas.h:29:50: note: in definition of macro ‘COSTAS_REG’\n   29 |     (*(volatile uint32_t *)((uintptr_t)(base) + (ofs)))\n      |                                                  ^~~\ncostas_mide.c:6:42: error: ‘CTRL_POS’ undeclared (first use in this function)\n    6 |     COSTAS_REG(base, CTRL) |= COSTAS_PON(CTRL, qpsk);\n      |                                          ^~~~\ncostas.h:31:45: note: in definition of macro ‘COSTAS_PON’\n   31 | #define COSTAS_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                             ^\ncostas_mide.c:6:42: error: ‘CTRL_MSK’ undeclared (first use in this function)\n    6 |     COSTAS_REG(base, CTRL) |= COSTAS_PON(CTRL, qpsk);\n      |                                          ^~~~\ncostas.h:31:56: note: in definition of macro ‘COSTAS_PON’\n   31 | #define COSTAS_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                        ^\ncostas_mide.c:7:22: error: ‘FCW0’ undeclared (first use in this function)\n    7 |     COSTAS_REG(base, FCW0) = fcw0;\n      |                      ^~~~\ncostas.h:29:50: note: in definition of macro ‘COSTAS_REG’\n   29 |     (*(volatile uint32_t *)((uintptr_t)(base) + (ofs)))\n      |                                                  ^~~\ncostas_mide.c:8:37: error: ‘CTRL_EN_POS’ undeclared (first use in this function)\n    8 |     COSTAS_REG(base, CTRL) |= (1 << CTRL_EN_POS);\n      |                                     ^~~~~~~~~~~\nIn file included from costas_mide.c:1:\ncostas_mide.c: In function ‘costas_desvio_hz’:\ncostas_mide.c:13:41: error: ‘FREC’ undeclared (first use in this function)\n   13 |     int32_t frec_val = COSTAS_REG(base, FREC);\n      |                                         ^~~~\ncostas.h:29:50: note: in definition of macro ‘COSTAS_REG’\n   29 |     (*(volatile uint32_t *)((uintptr_t)(base) + (ofs)))\n      |                                                  ^~~\ncostas_mide.c:14:44: error: left shift count >= width of type [-Werror=shift-count-overflow]\n   14 |     return ((double)frec_val * fs_hz) / (1 << 32);\n      |                                            ^~\ncostas_mide.c:14:39: error: division by zero [-Werror=div-by-zero]\n   14 |     return ((double)frec_val * fs_hz) / (1 << 32);\n      |                                       ^\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

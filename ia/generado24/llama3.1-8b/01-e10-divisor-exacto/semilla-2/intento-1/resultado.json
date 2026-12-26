@@ -1,0 +1,32 @@
+{
+ "intento": 1,
+ "segundos_generacion": 5.8,
+ "tokens": 316,
+ "tokens_prompt": 672,
+ "lineas": 22,
+ "objetivo": "divisor",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_divisor/icarus": {
+   "pasan": 0,
+   "fallan": 2,
+   "segundos": 0.2
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 3,
+  "senales": [
+   "led"
+  ],
+  "lsb1": 1.0,
+  "prueba": "test_divisor"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_divisor.periodo failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_divisor.py\", line 28, in periodo\n                                                            assert int(dut.led.value) == ref[k], f\"ciclo {k}\"\n                                                        AssertionError: ciclo 0\n                                                        assert 1 == 0\n                                                         +  where 1 = int(Logic('1'))\nWARNING  cocotb.regression                  test_divisor.aleatoria failed\n                                                          File \"test_divisor.py\", line 44, in aleatoria\n                                                            assert int(dut.led.value) == ref[k]\n                                                        AssertionError: assert 1 == 0\n                                                        ** test_divisor.periodo           FAIL          30.00           0.00      62112.06  **\n                                                        ** test_divisor.aleatoria         FAIL          20.00           0.00      94994.74  **\n                                                        **************************************************************************************",
+ "segundos_banco": 0.6,
+ "tipo_fallo": "otro"
+}

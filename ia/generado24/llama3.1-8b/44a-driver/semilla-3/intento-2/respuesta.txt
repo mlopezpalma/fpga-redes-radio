@@ -1,0 +1,23 @@
+El problema es que el fichero `ddc_canal.c` no incluye la cabecera `<math.h>` para usar las funciones `fabs()` y `round()`. Aquí te dejo la versión corregida:
+```c
+#include "hdl/44a-ddc/ip/sw/ddc.h"
+#include <math.h>
+
+int ddc_sintoniza(uintptr_t base, double f_hz, double fs_hz) {
+    if (ddc_comprueba(base) == -1 || fabs(f_hz) >= fs_hz / 2.0) {
+        return -1;
+    }
+    uint32_t fcw = round(f_hz / fs_hz * (1 << 32));
+    DDC_REG(base, DDC_FCW_OFS) = fcw;
+    return 0;
+}
+
+int ddc_perdidas(uintptr_t base) {
+    if (ddc_estado_desb(base)) {
+        ddc_borra_estado_desb(base);
+        return 1;
+    }
+    return 0;
+}
+```
+También he eliminado la línea `#include "hdlddc.h"` ya que no es necesaria y podría causar problemas de inclusión múltiple.

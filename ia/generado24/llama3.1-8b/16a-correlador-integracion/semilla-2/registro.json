@@ -1,0 +1,65 @@
+{
+ "id": "16a-correlador-integracion",
+ "capitulo": 16,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "correlador.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 9.0,
+   "tokens": 485,
+   "tokens_prompt": 971,
+   "espera_cerrojo": 0.0,
+   "lineas": 48,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "RQ_EN_MSK’?\n   20 |     uint32_t irq_en = CORRELADOR_PON(CORRELADOR_CTRL_IRQ_EN_POS, 1) | (ctrl & ~CORRELADOR_CTRL_IRQ_EN_MSK);\n      |                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~\ncorrelador.h:41:60: note: in definition of macro ‘CORRELADOR_PON’\n   41 | #define CORRELADOR_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                            ^\ncorrelador_driver.c: In function ‘corr_atiende’:\ncorrelador_driver.c:29:48: error: ‘CORRELADOR_ESTADO_BLOQUE_POS_MSK’ undeclared (first use in this function); did you mean ‘CORRELADOR_ESTADO_BLOQUE_POS’?\n   29 |     uint32_t bloque = CORRELADOR_CAMPO(estado, CORRELADOR_ESTADO_BLOQUE_POS);\n      |                                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncorrelador.h:40:40: note: in definition of macro ‘CORRELADOR_CAMPO’\n   40 | #define CORRELADOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                        ^\ncorrelador_driver.c:29:48: error: ‘CORRELADOR_ESTADO_BLOQUE_POS_POS’ undeclared (first use in this function); did you mean ‘CORRELADOR_ESTADO_BLOQUE_POS’?\n   29 |     uint32_t bloque = CORRELADOR_CAMPO(estado, CORRELADOR_ESTADO_BLOQUE_POS);\n      |                                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\ncorrelador.h:40:52: note: in definition of macro ‘CORRELADOR_CAMPO’\n   40 | #define CORRELADOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                                    ^\ncorrelador_driver.c:30:46: error: ‘CORRELADOR_ESTADO_DESB_POS_MSK’ undeclared (first use in this function); did you mean ‘CORRELADOR_ESTADO_DESB_POS’?\n   30 |     uint32_t desb = CORRELADOR_CAMPO(estado, CORRELADOR_ESTADO_DESB_POS);\n      |                                              ^~~~~~~~~~~~~~~~~~~~~~~~~~\ncorrelador.h:40:40: note: in definition of macro ‘CORRELADOR_CAMPO’\n   40 | #define CORRELADOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                        ^\ncorrelador_driver.c:30:46: error: ‘CORRELADOR_ESTADO_DESB_POS_POS’ undeclared (first use in this function); did you mean ‘CORRELADOR_ESTADO_DESB_POS’?\n   30 |     uint32_t desb = CORRELADOR_CAMPO(estado, CORRELADOR_ESTADO_DESB_POS);\n      |                                              ^~~~~~~~~~~~~~~~~~~~~~~~~~\ncorrelador.h:40:52: note: in definition of macro ‘CORRELADOR_CAMPO’\n   40 | #define CORRELADOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                                    ^\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 10.3,
+   "tokens": 532,
+   "tokens_prompt": 2172,
+   "espera_cerrojo": 0.0,
+   "lineas": 48,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "In file included from correlador_driver.c:2:\ncorrelador_driver.c: In function ‘corr_inicia’:\ncorrelador_driver.c:20:38: error: ‘CORRELADOR_CTRL_IRQ_EN_POS_POS’ undeclared (first use in this function); did you mean ‘CORRELADOR_CTRL_IRQ_EN_POS’?\n   20 |     uint32_t irq_en = CORRELADOR_PON(CORRELADOR_CTRL_IRQ_EN_POS, 1) | (ctrl & ~CORRELADOR_CTRL_IRQ_EN_MSK);\n      |                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~\ncorrelador.h:41:49: note: in definition of macro ‘CORRELADOR_PON’\n   41 | #define CORRELADOR_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                 ^\ncorrelador_driver.c:20:38: note: each undeclared identifier is reported only once for each function it appears in\n   20 |     uint32_t irq_en = CORRELADOR_PON(CORRELADOR_CTRL_IRQ_EN_POS, 1) | (ctrl & ~CORRELADOR_CTRL_IRQ_EN_MSK);\n      |                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~\ncorrelador.h:41:49: note: in definition of macro ‘CORRELADOR_PON’\n   41 | #define CORRELADOR_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                 ^\ncorrelador_driver.c:20:38: error: ‘CORRELADOR_CTRL_IRQ_EN_POS_MSK’ undeclared (first use in this function); did you mean ‘CORRELADOR_CTRL_IRQ_EN_MSK’?\n   20 |     uint32_t irq_en = CORRELADOR_PON(CORRELADOR_CTRL_IRQ_EN_POS, 1) | (ctrl & ~CORRELADOR_CTRL_IRQ_EN_MSK);\n      |                                      ^~~~~~~~~~~~~~~~~~~~~~~~~~\ncorrelador.h:41:60: note: in definition of macro ‘CORRELADOR_PON’\n   41 | #define CORRELADOR_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                            ^\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 9.8,
+   "tokens": 514,
+   "tokens_prompt": 3203,
+   "espera_cerrojo": 0.0,
+   "lineas": 48,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": true,
+   "a_mano": [],
+   "pasa": true,
+   "tipo_fallo": null,
+   "errores": "",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true
+}

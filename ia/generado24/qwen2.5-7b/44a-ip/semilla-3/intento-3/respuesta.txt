@@ -1,0 +1,70 @@
+```yaml
+nombre: ddc
+titulo: DDC de 44a
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: ddc_comp
+  ficheros: [rtl/ddc_comp.v]
+  datos: [rtl/ddc_comp.hex, rtl/tabla_cuarto.hex]
+  reloj: clk
+  reset: rst
+parametros:
+  WX: {valor: 12, descripcion: bits del ADC y de I/Q en la cadena}
+  WM: {valor: 18, descripcion: bits del ADC y de I/Q en la cadena}
+  R: {valor: 16, descripcion: CIC}
+  NC: {valor: 4, descripcion: CIC}
+  NF: {valor: 21, descripcion: tomas del compensador}
+  WA: {valor: 36, descripcion: bits de las sumas del FIR (wa_minimo de 26a)}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 1, puerto: en, descripcion: habilita el DDC}
+  - {nombre: FCW, acceso: rw, puerto: fcw, reset: 4294967296, const: 0x40000000, descripcion: frecuencia de sintonía (rw)}
+  - {nombre: ESTADO, acceso: ro, puerto: estado, campos:
+      - {nombre: OCP, bits: "15", acceso: ro, reset: 0, const: 0x8000, descripcion: ocupación del FIFO}
+      - {nombre: DESB, bits: "16", acceso: ro, reset: 0, const: 0x7fff, descripcion: desborde del FIFO}}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: y
+      datos: [y_i, y_q]
+      valido: y_val
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.DESB], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: fcw_i, puerto: fcw, descripcion: entrada de frecuencia de sintonía, reposo: 4294967296}
+prueba:
+  parametros: {F_CLK: 100000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1, fcw_i: (4294967296, 4300000000)}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.ddc(x, fcw_i)"}
+  conduit:
+    - nombre: onda
+      programa: {CTRL.EN: 1, PER: 10}
+      arranque: CTRL.EN
+      ciclos: 200
+      salidas: {y_i: [], y_q: []}
+  interrupcion:
+    - nombre: irq
+      provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}
+      ciclos: 300
+      para: {CTRL.EN: 0}
+relojes:
+  - {nombre: wclk, puerto: wclk, reset: wrst, mhz: 150}
+nucleo.reloj: null
+flujos.salida[].relacion: "16:1"
+```

@@ -1,0 +1,82 @@
+{
+ "id": "51-e9-sigmoide-tramos",
+ "capitulo": 51,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 11.5,
+   "tokens": 641,
+   "tokens_prompt": 769,
+   "lineas": 62,
+   "objetivo": "sigmoide",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:44: error: No function named `round' found in this context (sigmoide.sigmoide).\ngenerado.v:31: error: No function named `round' found in this context (sigmoide).\ngenerado.v:34: warning: returning 'bx for out of bounds array access c[16].\ngenerado.v:38: error: v is not a valid l-value in sigmoide.\ngenerado.v:17:      : v is declared here as wire.\ngenerado.v:40: error: Concatenation operand \"((v)+('sd128))>>('sd8)\" has indefinite width.\n4 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 11.4,
+   "tokens": 642,
+   "tokens_prompt": 1598,
+   "lineas": 62,
+   "objetivo": "sigmoide",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:44: error: No function named `exp' found in this context (sigmoide.sigmoide).\ngenerado.v:34: warning: returning 'bx for out of bounds array access c[16].\ngenerado.v:38: error: v is not a valid l-value in sigmoide.\ngenerado.v:17:      : v is declared here as wire.\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 10.6,
+   "tokens": 585,
+   "tokens_prompt": 2376,
+   "lineas": 63,
+   "objetivo": "sigmoide",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:45: error: The argument to $signed must be a vector type.\ngenerado.v:34: warning: returning 'bx for out of bounds array access c[16].\ngenerado.v:38: error: v is not a valid l-value in sigmoide.\ngenerado.v:17:      : v is declared here as wire.\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 10.3,
+   "tokens": 558,
+   "tokens_prompt": 3090,
+   "lineas": 62,
+   "objetivo": "sigmoide",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:44: error: No function named `exp' found in this context (sigmoide.sigmoide).\ngenerado.v:38: error: v is not a valid l-value in sigmoide.\ngenerado.v:17:      : v is declared here as wire.\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

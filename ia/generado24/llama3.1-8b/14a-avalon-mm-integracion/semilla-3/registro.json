@@ -1,0 +1,78 @@
+{
+ "id": "14a-avalon-mm-integracion",
+ "capitulo": 14,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "div.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 7.5,
+   "tokens": 408,
+   "tokens_prompt": 776,
+   "espera_cerrojo": 0.0,
+   "lineas": 32,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "#_MSK)\n      |                                                     ^\ndiv_driver.c:14:13: error: ‘DIV_DIVISOR_OFS_POS’ undeclared (first use in this function); did you mean ‘DIV_DIVISOR_OFS’?\n   14 |     DIV_PON(DIV_DIVISOR_OFS, b);\n      |             ^~~~~~~~~~~~~~~\ndiv.h:37:42: note: in definition of macro ‘DIV_PON’\n   37 | #define DIV_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                          ^\ndiv_driver.c:14:13: error: ‘DIV_DIVISOR_OFS_MSK’ undeclared (first use in this function); did you mean ‘DIV_DIVISOR_OFS’?\n   14 |     DIV_PON(DIV_DIVISOR_OFS, b);\n      |             ^~~~~~~~~~~~~~~\ndiv.h:37:53: note: in definition of macro ‘DIV_PON’\n   37 | #define DIV_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                     ^\ndiv_driver.c:20:39: error: ‘DIV_ESTADO_OCUPADO_POS_MSK’ undeclared (first use in this function); did you mean ‘DIV_ESTADO_OCUPADO_POS’?\n   20 |         if (DIV_CAMPO(DIV_ESTADO_OFS, DIV_ESTADO_OCUPADO_POS) == 0 && iteraciones < 10000) {\n      |                                       ^~~~~~~~~~~~~~~~~~~~~~\ndiv.h:36:33: note: in definition of macro ‘DIV_CAMPO’\n   36 | #define DIV_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                 ^\ndiv_driver.c:20:39: error: ‘DIV_ESTADO_OCUPADO_POS_POS’ undeclared (first use in this function); did you mean ‘DIV_ESTADO_OCUPADO_POS’?\n   20 |         if (DIV_CAMPO(DIV_ESTADO_OFS, DIV_ESTADO_OCUPADO_POS) == 0 && iteraciones < 10000) {\n      |                                       ^~~~~~~~~~~~~~~~~~~~~~\ndiv.h:36:45: note: in definition of macro ‘DIV_CAMPO’\n   36 | #define DIV_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                             ^\ndiv_driver.c:27:10: error: ‘DIV_COCIENTE’ undeclared (first use in this function); did you mean ‘DIV_COCIENTE_OFS’?\n   27 |     *q = DIV_COCIENTE Valor(base);\n      |          ^~~~~~~~~~~~\n      |          DIV_COCIENTE_OFS\ndiv_driver.c:27:22: error: expected ‘;’ before ‘Valor’\n   27 |     *q = DIV_COCIENTE Valor(base);\n      |                      ^~~~~~\n      |                      ;\ndiv_driver.c:28:10: error: ‘DIV_RESTO’ undeclared (first use in this function); did you mean ‘DIV_REG’?\n   28 |     *r = DIV_RESTO Valor(base);\n      |          ^~~~~~~~~\n      |          DIV_REG\ndiv_driver.c:28:19: error: expected ‘;’ before ‘Valor’\n   28 |     *r = DIV_RESTO Valor(base);\n      |                   ^~~~~~\n      |                   ;\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 9.4,
+   "tokens": 502,
+   "tokens_prompt": 1956,
+   "espera_cerrojo": 0.0,
+   "lineas": 32,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "V_DIVIDENDO_OFS, a);\n      |             ^~~~~~~~~~~~~~~~~\ndiv.h:37:53: note: in definition of macro ‘DIV_PON’\n   37 | #define DIV_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                     ^\ndiv_driver.c:14:13: error: ‘DIV_DIVISOR_OFS_POS’ undeclared (first use in this function); did you mean ‘DIV_DIVISOR_OFS’?\n   14 |     DIV_PON(DIV_DIVISOR_OFS, b);\n      |             ^~~~~~~~~~~~~~~\ndiv.h:37:42: note: in definition of macro ‘DIV_PON’\n   37 | #define DIV_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                          ^\ndiv_driver.c:14:13: error: ‘DIV_DIVISOR_OFS_MSK’ undeclared (first use in this function); did you mean ‘DIV_DIVISOR_OFS’?\n   14 |     DIV_PON(DIV_DIVISOR_OFS, b);\n      |             ^~~~~~~~~~~~~~~\ndiv.h:37:53: note: in definition of macro ‘DIV_PON’\n   37 | #define DIV_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                     ^\ndiv_driver.c:20:39: error: ‘DIV_ESTADO_OCUPADO_POS_MSK’ undeclared (first use in this function); did you mean ‘DIV_ESTADO_OCUPADO_POS’?\n   20 |         if (DIV_CAMPO(DIV_ESTADO_OFS, DIV_ESTADO_OCUPADO_POS) == 0 && iteraciones < 10000) {\n      |                                       ^~~~~~~~~~~~~~~~~~~~~~\ndiv.h:36:33: note: in definition of macro ‘DIV_CAMPO’\n   36 | #define DIV_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                 ^\ndiv_driver.c:20:39: error: ‘DIV_ESTADO_OCUPADO_POS_POS’ undeclared (first use in this function); did you mean ‘DIV_ESTADO_OCUPADO_POS’?\n   20 |         if (DIV_CAMPO(DIV_ESTADO_OFS, DIV_ESTADO_OCUPADO_POS) == 0 && iteraciones < 10000) {\n      |                                       ^~~~~~~~~~~~~~~~~~~~~~\ndiv.h:36:45: note: in definition of macro ‘DIV_CAMPO’\n   36 | #define DIV_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                             ^\ndiv_driver.c:27:10: error: implicit declaration of function ‘DIV_COCIENTE_valor’; did you mean ‘DIV_COCIENTE_OFS’? [-Werror=implicit-function-declaration]\n   27 |     *q = DIV_COCIENTE_valor(base);\n      |          ^~~~~~~~~~~~~~~~~~\n      |          DIV_COCIENTE_OFS\ndiv_driver.c:28:10: error: implicit declaration of function ‘DIV_RESTO_valor’; did you mean ‘div_resto_valor’? [-Werror=implicit-function-declaration]\n   28 |     *r = DIV_RESTO_valor(base);\n      |          ^~~~~~~~~~~~~~~\n      |          div_resto_valor\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 9.5,
+   "tokens": 492,
+   "tokens_prompt": 3231,
+   "espera_cerrojo": 0.0,
+   "lineas": 30,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "In file included from div_driver.c:1:\ndiv_driver.c: In function ‘div_divide’:\ndiv_driver.c:18:53: error: ‘DIV_ESTADO_OCUPADO_POS_POS’ undeclared (first use in this function); did you mean ‘DIV_ESTADO_OCUPADO_POS’?\n   18 |         if (DIV_REG(base, DIV_ESTADO_OFS) & DIV_PON(DIV_ESTADO_OCUPADO_POS, 1) == 0 && iteraciones < 10000) {\n      |                                                     ^~~~~~~~~~~~~~~~~~~~~~\ndiv.h:37:42: note: in definition of macro ‘DIV_PON’\n   37 | #define DIV_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                          ^\ndiv_driver.c:18:53: note: each undeclared identifier is reported only once for each function it appears in\n   18 |         if (DIV_REG(base, DIV_ESTADO_OFS) & DIV_PON(DIV_ESTADO_OCUPADO_POS, 1) == 0 && iteraciones < 10000) {\n      |                                                     ^~~~~~~~~~~~~~~~~~~~~~\ndiv.h:37:42: note: in definition of macro ‘DIV_PON’\n   37 | #define DIV_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                          ^\ndiv_driver.c:18:53: error: ‘DIV_ESTADO_OCUPADO_POS_MSK’ undeclared (first use in this function); did you mean ‘DIV_ESTADO_OCUPADO_POS’?\n   18 |         if (DIV_REG(base, DIV_ESTADO_OFS) & DIV_PON(DIV_ESTADO_OCUPADO_POS, 1) == 0 && iteraciones < 10000) {\n      |                                                     ^~~~~~~~~~~~~~~~~~~~~~\ndiv.h:37:53: note: in definition of macro ‘DIV_PON’\n   37 | #define DIV_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                     ^\ndiv_driver.c:25:10: error: implicit declaration of function ‘DIV_COCIENTE_valor’; did you mean ‘DIV_COCIENTE_OFS’? [-Werror=implicit-function-declaration]\n   25 |     *q = DIV_COCIENTE_valor(base);\n      |          ^~~~~~~~~~~~~~~~~~\n      |          DIV_COCIENTE_OFS\ndiv_driver.c:26:10: error: implicit declaration of function ‘DIV_RESTO_valor’; did you mean ‘div_resto_valor’? [-Werror=implicit-function-declaration]\n   26 |     *r = DIV_RESTO_valor(base);\n      |          ^~~~~~~~~~~~~~~\n      |          div_resto_valor\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 9.9,
+   "tokens": 503,
+   "tokens_prompt": 4365,
+   "espera_cerrojo": 0.0,
+   "lineas": 30,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "In file included from div_driver.c:1:\ndiv_driver.c: In function ‘div_divide’:\ndiv_driver.c:18:54: error: ‘DIV_ESTADO_OCUPADO_POS_POS’ undeclared (first use in this function); did you mean ‘DIV_ESTADO_OCUPADO_POS’?\n   18 |         if ((DIV_REG(base, DIV_ESTADO_OFS) & DIV_PON(DIV_ESTADO_OCUPADO_POS, 1)) == 0 && iteraciones < 10000) {\n      |                                                      ^~~~~~~~~~~~~~~~~~~~~~\ndiv.h:37:42: note: in definition of macro ‘DIV_PON’\n   37 | #define DIV_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                          ^\ndiv_driver.c:18:54: note: each undeclared identifier is reported only once for each function it appears in\n   18 |         if ((DIV_REG(base, DIV_ESTADO_OFS) & DIV_PON(DIV_ESTADO_OCUPADO_POS, 1)) == 0 && iteraciones < 10000) {\n      |                                                      ^~~~~~~~~~~~~~~~~~~~~~\ndiv.h:37:42: note: in definition of macro ‘DIV_PON’\n   37 | #define DIV_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                          ^\ndiv_driver.c:18:54: error: ‘DIV_ESTADO_OCUPADO_POS_MSK’ undeclared (first use in this function); did you mean ‘DIV_ESTADO_OCUPADO_POS’?\n   18 |         if ((DIV_REG(base, DIV_ESTADO_OFS) & DIV_PON(DIV_ESTADO_OCUPADO_POS, 1)) == 0 && iteraciones < 10000) {\n      |                                                      ^~~~~~~~~~~~~~~~~~~~~~\ndiv.h:37:53: note: in definition of macro ‘DIV_PON’\n   37 | #define DIV_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                     ^\n",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true
+}

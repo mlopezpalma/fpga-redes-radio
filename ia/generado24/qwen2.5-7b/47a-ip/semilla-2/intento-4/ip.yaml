@@ -1,0 +1,71 @@
+nombre: costas
+titulo: Lazo de Costas de QPSK
+version: "1.0"
+modelo: modelo.py
+
+nucleo:
+  modulo: costas_ts
+  ficheros: [rtl/costas_ts.v]
+  datos: []
+  reloj: clk
+  reset: rst
+
+parametros:
+  N:     {valor: 32, descripcion: tomas}
+  W:     {valor: 12, descripcion: bits de entrada I y Q}
+  GP:    {valor: 14, descripcion: ganancia proporcional}
+  GI:    {valor: 8, descripcion: ganancia integral}
+
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 1, puerto: en, descripcion: habilita}
+      - {nombre: QPSK, bits: "1", acceso: rw, reset: 0, puerto: qpsk, descripcion: modo QPSK (1) vs BPSK (0)}
+  - nombre: FCW0
+    desp: 0x08
+    campos:
+      - {nombre: valor, bits: "31:0", acceso: rw, reset: 2_000_000, puerto: fcw0, descripcion: frecuencia de sintonía}
+  - nombre: FREC
+    desp: 0x0c
+    campos:
+      - {nombre: valor, bits: "31:0", acceso: ro, reset: 0, puerto: freq, descripcion: frecuencia actual}
+
+flujos:
+  entrada:
+    - nombre: ent_i
+      datos: ent_i
+      valido: ent_i_val
+      listo: ""
+      signo: true
+  salida:
+    - nombre: sal_i
+      datos: sal_i
+      valido: sal_i_val
+      listo: ""
+      pide: lee
+      latencia: 16
+      fifo: 16
+      credito: ent_i
+
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+
+conduits:
+  - {nombre: en, puerto: en, descripcion: entrada del núcleo, reposo: 1}
+  - {nombre: qpsk, puerto: qpsk, descripcion: modo QPSK (1) vs BPSK (0), reposo: 0}
+
+prueba:
+  parametros: {F_CLK: 20_000_000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: bpsk
+      programa: {CTRL.EN: 1, QPSK: 0, FCW0: 0x200000}
+      entradas: {ent_i: "[32767] + [0]*45"}
+      salidas: {sal_i: "ejecuta(ent_i, ent_q, fcw0=0x200000)[0]"}
+    - nombre: qpsk
+      programa: {CTRL.EN: 1, QPSK: 1, FCW0: 0xFFF00000}
+      entradas: {ent_i: "[32767] + [0]*45"}
+      salidas: {sal_i: "ejecuta(ent_i, ent_q, fcw0=0xFFF00000)[0]"}
+
+nucleo.reloj: null

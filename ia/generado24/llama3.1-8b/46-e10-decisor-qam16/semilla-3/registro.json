@@ -1,0 +1,118 @@
+{
+ "id": "46-e10-decisor-qam16",
+ "capitulo": 46,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 12.1,
+   "tokens": 679,
+   "tokens_prompt": 467,
+   "lineas": 64,
+   "objetivo": "decisor_qam16",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:17: error: cannot perform a part select on array d.\ngenerado.v:38: error: Could not find variable ``stato'' in ``decisor_qam16''\ngenerado.v:48: error: Could not find variable ``stato'' in ``decisor_qam16''\n3 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 12.3,
+   "tokens": 688,
+   "tokens_prompt": 1265,
+   "lineas": 64,
+   "objetivo": "decisor_qam16",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:17: error: cannot perform a part select on array d.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 12.6,
+   "tokens": 696,
+   "tokens_prompt": 2024,
+   "lineas": 67,
+   "objetivo": "decisor_qam16",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_decisor_qam16/icarus": {
+     "pasan": 0,
+     "fallan": 3,
+     "segundos": 0.3
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "d_val"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_decisor_qam16"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_decisor_qam16.bordes failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_decisor_qam16.py\", line 66, in bordes\n                                                        TypeError: int() argument must be a string, a bytes-like object or a real number, not 'Array'\nINFO     cocotb.regression                  running test_decisor_qam16.aleatoria (2/3)\nWARNING  cocotb.regression                  test_decisor_qam16.aleatoria failed\n                                                          File \"test_decisor_qam16.py\", line 75, in aleatoria\nINFO     cocotb.regression                  running test_decisor_qam16.cadena (3/3)\n                                                            16-QAM de extremo a extremo: sin ruido no hay errores; con Eb/N0 = 10 dB, BER cerca de la teoría.\nWARNING  cocotb.regression                  test_decisor_qam16.cadena failed\n                                                          File \"test_decisor_qam16.py\", line 86, in cadena\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_decisor_qam16.bordes      FAIL          30.00           0.00      43308.67  **\n                                                        ** test_decisor_qam16.aleatoria   FAIL          40.00           0.01       7004.86  **\n                                                        ** test_decisor_qam16.cadena      FAIL          40.00           0.00      32987.46  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.7,
+   "tipo_fallo": "no sintetizable",
+   "segundos_juez": 0.7
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 17.0,
+   "tokens": 918,
+   "tokens_prompt": 3096,
+   "lineas": 85,
+   "objetivo": "decisor_qam16",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_decisor_qam16/icarus": {
+     "pasan": 0,
+     "fallan": 3,
+     "segundos": 0.3
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "d_val"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_decisor_qam16"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_decisor_qam16.bordes failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_decisor_qam16.py\", line 66, in bordes\n                                                        TypeError: int() argument must be a string, a bytes-like object or a real number, not 'Array'\nINFO     cocotb.regression                  running test_decisor_qam16.aleatoria (2/3)\nWARNING  cocotb.regression                  test_decisor_qam16.aleatoria failed\n                                                          File \"test_decisor_qam16.py\", line 75, in aleatoria\nINFO     cocotb.regression                  running test_decisor_qam16.cadena (3/3)\n                                                            16-QAM de extremo a extremo: sin ruido no hay errores; con Eb/N0 = 10 dB, BER cerca de la teoría.\nWARNING  cocotb.regression                  test_decisor_qam16.cadena failed\n                                                          File \"test_decisor_qam16.py\", line 86, in cadena\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_decisor_qam16.bordes      FAIL          30.00           0.00      45225.88  **\n                                                        ** test_decisor_qam16.aleatoria   FAIL          40.00           0.01       7079.49  **\n                                                        ** test_decisor_qam16.cadena      FAIL          40.00           0.00      30292.66  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.7,
+   "tipo_fallo": "no sintetizable",
+   "segundos_juez": 0.7
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

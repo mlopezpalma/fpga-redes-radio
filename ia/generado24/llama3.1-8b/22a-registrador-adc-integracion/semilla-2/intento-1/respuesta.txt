@@ -1,0 +1,44 @@
+Aquí te dejo el driver bare-metal para la IP registrador_axi en C99:
+```c
+#include "registrador.h"
+
+int reg_arranca(uintptr_t base, uint32_t f_clk, uint32_t f_muestreo, uint32_t longitud) {
+    // Comprueba si es un registrador de esta versión
+    if (registrador_comprueba(base) != REGISTRADOR_ID_RESET) {
+        return -1;
+    }
+
+    // Calcula el período en ciclos
+    uint32_t periodo = f_clk / f_muestreo;
+
+    // Si no cabe en 24 bits o es menor que 33·DIVISOR + 2, devuelve -1
+    if (periodo >= (1 << 24) || periodo < (33 * REGISTRADOR_DIVISOR_RESET + 2)) {
+        return -1;
+    }
+
+    // Fija la longitud y borra la pérdida
+    registrador_pon_longitud_valor(base, longitud);
+    registrador_borra_estado_perdida(base);
+
+    // Habilita la interrupción y pone EN
+    registrador_pon_ctrl_irq_en(base, 1);
+    registrador_pon_ctrl_en(base, 1);
+
+    return 0;
+}
+
+void reg_para(uintptr_t base) {
+    // Poner el registrador en modo de espera (no hay nada que hacer aquí)
+}
+
+uint32_t reg_perdidas(uintptr_t base) {
+    // Lee la pérdida y borra la pérdida
+    uint32_t perdidas = registrador_perdidas_valor(base);
+    registrador_borra_estado_perdida(base);
+
+    return perdidas;
+}
+```
+Este código define las tres funciones que se piden: `reg_arranca`, `reg_para` y `reg_perdidas`. La función `reg_arranca` comprueba si el registrador es de la versión correcta, calcula el período en ciclos, fija la longitud y borra la pérdida, habilita la interrupción y pone EN. La función `reg_para` simplemente no hace nada ya que no hay instrucciones específicas para poner el registrador en modo de espera. La función `reg_perdidas` lee la pérdida y borra la pérdida.
+
+Recuerda que este código asume que las funciones definidas en la cabecera `registrador.h` funcionan correctamente. Si tienes alguna duda o necesitas ayuda con algo específico, no dudes en preguntar.

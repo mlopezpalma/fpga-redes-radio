@@ -1,0 +1,61 @@
+```yaml
+nombre: cic_dec
+titulo: CIC Diezmador 29a
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: cic_dec
+  ficheros: [rtl/cic_dec.v]
+  reloj: clk
+  reset: rst
+parametros:
+  R:     {valor: 16, descripcion: Diezmado}
+  N:     {valor: 4,   descripcion: Etapas}
+  M:     {valor: 1,   descripcion: Retardo diferencial}
+  WIN:   {valor: 16,  descripcion: Bits de entrada}
+  WOUT:  {valor: 16,  descripcion: Bits de salida}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita el diezmador}
+  - {nombre: ESTADO, acceso: ro, puerto: estado, descripcion: Estado del FIFO de salida}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: Salida PWM de prueba, reposo: 1}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: escalon
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.cic(x, R, N, M, WIN, WOUT)"}
+    - nombre: tono
+      programa:
+        - {CTRL.EN: 1}
+        - {x: "math.sin(math.radians(i * 36)) * 8192 for i in range(4000)}"
+      salidas: {y: "modelo.cic(x, R, N, M, WIN, WOUT)"}
+    - nombre: random
+      programa:
+        - {CTRL.EN: 1}
+        - {x: "[random.randint(-32768, 32767) for _ in range(4000)]"}
+      salidas: {y: "modelo.cic(x, R, N, M, WIN, WOUT)"}
+```

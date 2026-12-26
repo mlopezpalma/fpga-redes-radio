@@ -1,0 +1,53 @@
+```yaml
+nombre: media-exp
+titulo: Media exponencial con signo
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: media_exp
+  ficheros: [rtl/media_exp.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  W:     {valor: 16, descripcion: anchura de x y y}
+  K:     {valor: 4, descripcion: constante de la media exponencial}
+  G:     {valor: 4, descripcion: potencia de dos para el desplazamiento}
+registros:
+- nombre: CTRL
+  desp: 0x04
+  descripcion: Control
+  campos:
+    - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita/deshabilita la media exponencial}
+- {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: cuenta de ciclos}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      ultimo: "@cada 2"
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones: []
+conduits: []
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: escalon
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: "respuesta_escalon(400, x=1000)"
+  conduit: []
+  interrupcion: []
+```

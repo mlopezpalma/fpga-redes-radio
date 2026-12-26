@@ -1,0 +1,85 @@
+El problema es que el fichero `cfar_coef.hex` no existe en la carpeta `rtl`. Debemos eliminar esta línea para que funcione correctamente.
+
+Aquí está la versión corregida:
+
+```yaml
+nombre: cfar
+titulo: Detector de ocupación CFAR
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: cfar_ts
+  ficheros: [rtl/cfar_ts.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  N: {valor: 128, descripcion: puntos de la FFT}
+  WP: {valor: 35, descripcion: bits de la potencia acumulada}
+  H: {valor: 4, descripcion: celdas de referencia a cada lado}
+  G: {valor: 2, descripcion: celdas de guarda a cada lado}
+  FT: {valor: 8, descripcion: bits fraccionarios del umbral}
+  TQ: {valor: 87, expone: true, descripcion: umbral}
+  KMIN: {valor: 1, descripcion: bin minimo}
+  KMAX: {valor: 63, descripcion: bin maximo}
+  CB: {valor: 4, descripcion: bins por canal}
+  C: {valor: 15, descripcion: canales}
+registros:
+- nombre: CTRL
+  desp: 0x04
+  descripcion: Control
+  campos:
+    - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita}
+    - {nombre: IRQ_EN, bits: "1", acceso: w1c, puerto: irq_en, descripcion: habilita interrupcion}
+- nombre: CUENTA
+  acceso: ro
+  puerto: cuenta
+  descripcion: conteo de ciclos
+- nombre: ESTADO
+  acceso: w1c
+  puerto: estado
+  descripcion: estado del detector
+  campos:
+    - {nombre: MASCARA, acceso: rw, puerto: mascara, descripcion: mascara de ocupacion}
+    - {nombre: DESB_DET, acceso: w1c, puerto: desb_det, descripcion: desborde en deteccion}
+    - {nombre: DESB_OCU, acceso: w1c, puerto: desb_ocu, descripcion: desborde en ocupacion}
+    - {nombre: OCUPADO, acceso: ro, puerto: ocupado, descripcion: ocupado}
+- nombre: DET
+  acceso: ro
+  puerto: det
+  descripcion: resultado de la deteccion
+- nombre: OCU
+  acceso: ro
+  puerto: ocu
+  descripcion: mascara de ocupacion
+  campos:
+    - {nombre: MASK, acceso: ro, puerto: mask, descripcion: mascara de ocupacion por canal}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: ~llena
+      ultimo: cada 4
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      pide: lee
+      latencia: 1
+      fifo: 16
+interrupciones:
+- {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+- {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}
+prueba:
+  parametros: {TQ: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.cfar(x)"}
+```

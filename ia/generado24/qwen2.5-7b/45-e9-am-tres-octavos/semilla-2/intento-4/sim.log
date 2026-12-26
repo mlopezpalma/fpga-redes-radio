@@ -1,0 +1,44 @@
+0ns INFO     cocotb.regression                  running test_am_tres_octavos.angulos (1/3)
+                                                            Radio fijo en toda la vuelta: la envolvente está entre 0,972·r y 1,068·r.
+    30.00ns WARNING  cocotb.regression                  test_am_tres_octavos.angulos failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/45-e9-am-tres-octavos/semilla-2/intento-4/hdl/45-e9-am-tres-octavos/tb/test_am_tres_octavos.py", line 36, in recoge
+                                                            rec.append((dut.env_sal.value.to_unsigned(), dut.audio.value.to_signed()))
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 792, in to_unsigned
+                                                            return self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+    30.00ns INFO     cocotb.regression                  running test_am_tres_octavos.tono_am (2/3)
+                                                            Portadora AM con 300 Hz de desajuste y un tono: deja la traza de la figura.
+    90.00ns WARNING  cocotb.regression                  test_am_tres_octavos.tono_am failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/45-e9-am-tres-octavos/semilla-2/intento-4/hdl/45-e9-am-tres-octavos/tb/test_am_tres_octavos.py", line 36, in recoge
+                                                            rec.append((dut.env_sal.value.to_unsigned(), dut.audio.value.to_signed()))
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 792, in to_unsigned
+                                                            return self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+    90.00ns INFO     cocotb.regression                  running test_am_tres_octavos.aleatoria (3/3)
+                                                            3000 muestras al azar (semilla 40) con un 20 % de ciclos sin muestra.
+   140.00ns WARNING  cocotb.regression                  test_am_tres_octavos.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/45-e9-am-tres-octavos/semilla-2/intento-4/hdl/45-e9-am-tres-octavos/tb/test_am_tres_octavos.py", line 36, in recoge
+                                                            rec.append((dut.env_sal.value.to_unsigned(), dut.audio.value.to_signed()))
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 792, in to_unsigned
+                                                            return self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+   140.00ns INFO     cocotb.regression                  ****************************************************************************************
+                                                        ** TEST                            STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ****************************************************************************************
+                                                        ** test_am_tres_octavos.angulos     FAIL          30.00           0.00      39922.76  **
+                                                        ** test_am_tres_octavos.tono_am     FAIL          60.00           0.00      36764.91  **
+                                                        ** test_am_tres_octavos.aleatoria   FAIL          50.00           0.00      15456.48  **
+                                                        ****************************************************************************************
+                                                        ** TESTS=3 PASS=0 FAIL=3 SKIP=0                  140.00           0.01      21061.06  **
+                                                        ****************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/qwen2.5-7b/45-e9-am-tres-octavos/s2-k4/45-e9-am-tres-octavos/icarus-test_am_tres_octavos/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_am_tres_octavos/icarus": {"pasan": 0, "fallan": 3, "segundos": 0.2}}}

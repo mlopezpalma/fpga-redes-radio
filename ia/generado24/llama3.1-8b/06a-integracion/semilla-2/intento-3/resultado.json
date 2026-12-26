@@ -1,0 +1,14 @@
+{
+ "intento": 3,
+ "segundos_generacion": 17.9,
+ "tokens": 933,
+ "tokens_prompt": 3671,
+ "espera_cerrojo": 0.0,
+ "lineas": 78,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "sin la cabecera",
+ "errores": ";\n      |                                            ^~~~~~~~~~~~~~~~~~\nbarrido.c: In function ‘map_base’:\nbarrido.c:42:75: error: ‘MAP_ANONYMOUS’ undeclared (first use in this function)\n   42 |     return mmap((void*)base, tamano, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_ANONYMOUS, -1, 0);\n      |                                                                           ^~~~~~~~~~~~~\nbarrido.c: In function ‘main’:\nbarrido.c:63:25: error: passing argument 1 of ‘barrido_pon_ctrl_en’ makes integer from pointer without a cast [-Werror=int-conversion]\n   63 |     barrido_pon_ctrl_en(mapped_base, 1);\n      |                         ^~~~~~~~~~~\n      |                         |\n      |                         void *\nbarrido.c:24:36: note: expected ‘uintptr_t’ {aka ‘long unsigned int’} but argument is of type ‘void *’\n   24 | void barrido_pon_ctrl_en(uintptr_t base, uint32_t v) {\n      |                          ~~~~~~~~~~^~~~\nbarrido.c:65:21: error: storage size of ‘t’ isn’t known\n   65 |     struct timespec t;\n      |                     ^\nbarrido.c:71:9: error: implicit declaration of function ‘nanosleep’ [-Werror=implicit-function-declaration]\n   71 |         nanosleep(&t, NULL);\n      |         ^~~~~~~~~\nbarrido.c:74:25: error: passing argument 1 of ‘barrido_pon_ctrl_en’ makes integer from pointer without a cast [-Werror=int-conversion]\n   74 |     barrido_pon_ctrl_en(mapped_base, 0);\n      |                         ^~~~~~~~~~~\n      |                         |\n      |                         void *\nbarrido.c:24:36: note: expected ‘uintptr_t’ {aka ‘long unsigned int’} but argument is of type ‘void *’\n   24 | void barrido_pon_ctrl_en(uintptr_t base, uint32_t v) {\n      |                          ~~~~~~~~~~^~~~\nbarrido.c:65:21: error: unused variable ‘t’ [-Werror=unused-variable]\n   65 |     struct timespec t;\n      |                     ^\nbarrido.c: In function ‘barrido_comprueba’:\nbarrido.c:18:1: error: control reaches end of non-void function [-Werror=return-type]\n   18 | }\n      | ^\nbarrido.c: In function ‘barrido_ctrl_en’:\nbarrido.c:22:1: error: control reaches end of non-void function [-Werror=return-type]\n   22 | }\n      | ^\nbarrido.c: In function ‘barrido_estado_led’:\nbarrido.c:30:1: error: control reaches end of non-void function [-Werror=return-type]\n   30 | }\n      | ^\nbarrido.c: In function ‘map_base’:\nbarrido.c:43:1: error: control reaches end of non-void function [-Werror=return-type]\n   43 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

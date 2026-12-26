@@ -1,0 +1,100 @@
+{
+ "id": "40-e9-complementario-k",
+ "capitulo": 40,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 4.0,
+   "tokens": 227,
+   "tokens_prompt": 579,
+   "lineas": 29,
+   "objetivo": "complementario_k",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_complementario_k/icarus": {
+     "pasan": 1,
+     "fallan": 1,
+     "segundos": 0.7
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "theta"
+    ],
+    "lsb1": 0.0,
+    "prueba": "test_complementario_k"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_complementario_k.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_complementario_k.py\", line 32, in aleatoria\n                                                            assert errores == 0, f\"{errores} muestras distintas del modelo\"\n                                                        AssertionError: 4000 muestras distintas del modelo\n                                                        assert 4000 == 0\nINFO     cocotb.regression                  running test_complementario_k.arranque_rapido (2/2)\n                                                        ** test_complementario_k.aleatoria         FAIL       80020.00           0.45     176029.62  **\n                                                        ** test_complementario_k.arranque_rapido   PASS       23980.00           0.10     230066.52  **",
+   "segundos_banco": 1.2,
+   "tipo_fallo": "otro",
+   "segundos_juez": 1.2
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 18.0,
+   "tokens": 1051,
+   "tokens_prompt": 1053,
+   "lineas": 40,
+   "objetivo": "complementario_k",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:22: syntax error\ngenerado.v:22: Syntax in assignment statement l-value.\ngenerado.v:28: syntax error\ngenerado.v:28: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 15.7,
+   "tokens": 889,
+   "tokens_prompt": 2196,
+   "lineas": 40,
+   "objetivo": "complementario_k",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:22: syntax error\ngenerado.v:22: Syntax in assignment statement l-value.\ngenerado.v:28: syntax error\ngenerado.v:28: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 16.0,
+   "tokens": 877,
+   "tokens_prompt": 3177,
+   "lineas": 40,
+   "objetivo": "complementario_k",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:22: syntax error\ngenerado.v:22: Syntax in assignment statement l-value.\ngenerado.v:28: syntax error\ngenerado.v:28: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

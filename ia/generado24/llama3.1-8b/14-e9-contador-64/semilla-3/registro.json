@@ -1,0 +1,119 @@
+{
+ "id": "14-e9-contador-64",
+ "capitulo": 14,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_contador64.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 15.5,
+   "tokens": 841,
+   "tokens_prompt": 1408,
+   "lineas": 84,
+   "objetivo": "contador64_avalon",
+   "compila": false,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/14-e9-contador-64/semilla-3/intento-1/hdl/14-e9-contador-64/rtl/generado.v:73: warning: Numeric constant truncated to 16 bits.",
+   "pasa": false,
+   "errores_sim": "generado.v:73: warning: extra digits given for sized hex constant.\ngenerado.v:73: warning: Numeric constant truncated to 16 bits.\ngenerado.v:26: error: avs_readdata is not a valid l-value in contador64_avalon.\ngenerado.v:11:      : avs_readdata is declared here as wire.\ngenerado.v:27: error: avs_address is not a valid l-value in contador64_avalon.\ngenerado.v:6:      : avs_address is declared here as wire.\ngenerado.v:28: error: avs_read is not a valid l-value in contador64_avalon.\ngenerado.v:7:      : avs_read is declared here as wire.\ngenerado.v:29: error: avs_write is not a valid l-value in contador64_avalon.\ngenerado.v:8:      : avs_write is declared here as wire.\ngenerado.v:30: error: avs_writedata is not a valid l-value in contador64_avalon.\ngenerado.v:9:      : avs_writedata is declared here as wire.\ngenerado.v:37: error: avs_readdata is not a valid l-value in contador64_avalon.\ngenerado.v:11:      : avs_readdata is declared here as wire.\ngenerado.v:39: error: avs_readdata is not a valid l-value in contador64_avalon.\ngenerado.v:11:      : avs_readdata is declared here as wire.\ngenerado.v:66: error: avs_address is not a valid l-value in contador64_avalon.\ngenerado.v:6:      : avs_address is declared here as wire.\ngenerado.v:67: error: avs_write is not a valid l-value in contador64_avalon.\ngenerado.v:8:      : avs_write is declared here as wire.\ngenerado.v:68: error: avs_writedata is not a valid l-value in contador64_avalon.\ngenerado.v:9:      : avs_writedata is declared here as wire.\n10 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 15.6,
+   "tokens": 846,
+   "tokens_prompt": 2759,
+   "lineas": 86,
+   "objetivo": "contador64_avalon",
+   "compila": true,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/14-e9-contador-64/semilla-3/intento-2/hdl/14-e9-contador-64/rtl/generado.v:73: warning: Numeric constant truncated to 16 bits.",
+   "sintetizable": true,
+   "simulacion": {
+    "test_contador64/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "avs_waitrequest"
+    ],
+    "tipo": "reset",
+    "prueba": "test_contador64"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_contador64.atomica failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_contador64.py\", line 40, in atomica\n                                                            self.errores += int(d.avs_waitrequest.value) != 0\n                                                          File \"_logic.py\", line 255, in __int__\n                                                            raise ValueError(f\"Cannot convert {self!r} to int\")\n                                                        ValueError: Cannot convert Logic('Z') to int\nINFO     cocotb.regression                  running test_contador64.aleatoria (2/2)\nWARNING  cocotb.regression                  test_contador64.aleatoria failed\n                                                          File \"test_contador64.py\", line 70, in aleatoria\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_contador64.atomica        FAIL          35.00           0.00      60398.35  **\n                                                        ** test_contador64.aleatoria      FAIL          35.00           0.00     111798.92  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.5,
+   "tipo_fallo": "reset",
+   "segundos_juez": 0.5
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 16.5,
+   "tokens": 880,
+   "tokens_prompt": 3879,
+   "lineas": 86,
+   "objetivo": "contador64_avalon",
+   "compila": false,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/14-e9-contador-64/semilla-3/intento-3/hdl/14-e9-contador-64/rtl/generado.v:73: warning: Numeric constant truncated to 16 bits.",
+   "pasa": false,
+   "errores_sim": "generado.v:73: warning: extra digits given for sized hex constant.\ngenerado.v:73: warning: Numeric constant truncated to 16 bits.\ngenerado.v:37: error: avs_readdata is not a valid l-value in contador64_avalon.\ngenerado.v:11:      : avs_readdata is declared here as wire.\ngenerado.v:39: error: avs_readdata is not a valid l-value in contador64_avalon.\ngenerado.v:11:      : avs_readdata is declared here as wire.\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 17.2,
+   "tokens": 898,
+   "tokens_prompt": 4931,
+   "lineas": 84,
+   "objetivo": "contador64_avalon",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_contador64/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "avs_waitrequest"
+    ],
+    "tipo": "reset",
+    "prueba": "test_contador64"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_contador64.atomica failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_contador64.py\", line 40, in atomica\n                                                            self.errores += d.avs_readdata.value.to_unsigned() != self.mod.readdata\n                                                          File \"_logic_array.py\", line 792, in to_unsigned\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_contador64.aleatoria (2/2)\nWARNING  cocotb.regression                  test_contador64.aleatoria failed\n                                                          File \"test_contador64.py\", line 70, in aleatoria\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_contador64.atomica        FAIL          35.00           0.00      57621.89  **\n                                                        ** test_contador64.aleatoria      FAIL          35.00           0.00     105997.97  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "reset",
+   "segundos_juez": 0.6
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

@@ -1,0 +1,102 @@
+Entiendo que los errores persisten, lo cual sugiere posibles problemas en la lógica de transición o en cómo se maneja el contador. Vamos a corregir el diseño del módulo Verilog para asegurarnos de que funcione correctamente.
+
+Aquí tienes el código completo:
+
+```verilog
+module tiempo_muerto #(parameter D=50, parameter CW=6) (input clk, input rst, input pwm, output reg alto, output reg bajo);
+  localparam T = 2**CW;
+  reg [CW-1:0] cnt;
+
+  always @(posedge clk or posedge rst) begin
+    if (rst) begin
+      alto <= 0;
+      bajo <= 0;
+      cnt <= 0;
+    end else begin
+      // Si el pwm cambia de estado, reiniciar el contador y establecer las salidas adecuadas
+      if (pwm != cnt[0]) begin
+        cnt <= 0;
+        alto <= pwm;
+        bajo <= ~pwm;
+      end else if (cnt < D) begin
+        // Incrementar el contador si no se ha alcanzado D ciclos
+        cnt <= cnt + 1;
+      end
+    end
+  end
+endmodule
+```
+
+Y aquí tienes un ejemplo de prueba utilizando `cocotb`:
+
+```python
+import cocotb
+from cocotb.triggers import RisingEdge
+
+@cocotb.test()
+async def test_tiempo_muerto(dut):
+    # Configura la frecuencia de reloj
+    clk_period = 10  # en ns
+    dut.clk <= 0
+    
+    # Inicializa las señales
+    dut.pwm <= 0
+    dut.rst <= 1
+
+    # Espera una ciclo completo para asegurar que el reset se haya completado
+    await ClockCycles(dut.clk, 2)
+    
+    # Lleva la señal de reset a bajo
+    dut.rst <= 0
+    
+    # Define las secuencias de entrada y salida esperada
+    pwm_sequence = [0, 1, 0, 1, 0, 1] * 5 + [0]
+    expected_output = []
+    
+    for i in range(len(pwm_sequence)):
+        if pwm_sequence[i] == 1:
+            expected_output.append((1, 0))
+        else:
+            expected_output.append((0, 1))
+        
+        # Genera la secuencia de entrada
+        await RisingEdge(dut.clk)
+        dut.pwm <= pwm_sequence[i]
+    
+    # Espera un ciclo adicional para asegurar que las puertas se apagan
+    await ClockCycles(dut.clk, 1)
+
+    # Verifica la salida esperada con el modelo
+    model_output = tiempo_muerto(pwm_sequence)
+    assert dut.alto.value == expected_output[-1][0], f"Expected alto={expected_output[-1][0]}, but got {dut.alto.value}"
+    assert dut.bajo.value == expected_output[-1][1], f"Expected bajo={expected_output[-1][1]}, but got {dut.bajo.value}"
+
+def tiempo_muerto(entrada, D=50):
+    p, n, out = 0, 0, []
+    for x in entrada:
+        if x != p:
+            n = 0
+        elif n < D:
+            n += 1
+        p = x
+        out.append((int(p and n == D), int(not p and n == D)))
+    return out
+
+# Ejemplo de uso del modelo
+print(tiempo_muerto([0, 1, 0, 1, 0, 1]))
+```
+
+### Explicación del Código:
+
+1. **Verilog**:
+   - El módulo `tiempo_muerto` tiene un contador que se reinicia cada vez que el estado de `pwm` cambia.
+   - Si `pwm` cambia a `1`, entonces `alto` se establece en `1` y `bajo` en `0`.
+   - Si `pwm` cambia a `0`, entonces `bajo` se establece en `1` y `alto` en `0`.
+   - El contador aumenta hasta que alcanza el valor `D`.
+
+2. **Prueba con Cocotb**:
+   - La prueba genera una secuencia de entrada para `pwm`.
+   - Verifica si las salidas `alto` e `bajo` coinciden con lo esperado según el modelo.
+   - Utiliza un ciclo para generar la secuencia y verificar los resultados.
+
+Este código debería resolver los problemas mencionados.

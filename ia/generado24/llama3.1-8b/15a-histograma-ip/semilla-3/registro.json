@@ -1,0 +1,79 @@
+{
+ "id": "15a-histograma-ip",
+ "capitulo": 15,
+ "tipo": "ip",
+ "juez": "ip-yaml",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "yaml",
+ "adjuntos": [
+  "herramientas/ip.py (cabecera: el formato de ip.yaml)",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 11.3,
+   "tokens": 473,
+   "tokens_prompt": 4555,
+   "espera_cerrojo": 0.0,
+   "lineas": 55,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml ilegible",
+   "errores": "  File \"parser.py\", line 549, in parse_flow_mapping_key\n    raise ParserError(\"while parsing a flow mapping\", self.marks[-1],\nyaml.parser.ParserError: while parsing a flow mapping\n  in \"<unicode string>\", line 36, column 5:\n      - {nombre: cuenta_o, puerto: cuent ... \n        ^\nexpected ',' or '}', but got '['\n  in \"<unicode string>\", line 36, column 38:\n     ... nombre: cuenta_o, puerto: cuenta[17:0], descripcion: Cuenta de l ... \n                                         ^",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 9.3,
+   "tokens": 477,
+   "tokens_prompt": 5186,
+   "espera_cerrojo": 0.0,
+   "lineas": 62,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "15a-histograma: ERROR flujo x: el núcleo no tiene el puerto llena",
+   "segundos_juez": 0.3
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 10.1,
+   "tokens": 521,
+   "tokens_prompt": 5724,
+   "espera_cerrojo": 0.0,
+   "lineas": 62,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "15a-histograma: ERROR flujo x: «@cada» solo en flujos de salida",
+   "segundos_juez": 0.3
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 10.1,
+   "tokens": 514,
+   "tokens_prompt": 6307,
+   "espera_cerrojo": 0.0,
+   "lineas": 62,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "15a-histograma: ERROR nativo: el núcleo no tiene wb_cyc_i",
+   "segundos_juez": 0.3
+  }
+ ],
+ "fin": true
+}

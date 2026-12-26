@@ -1,0 +1,118 @@
+{
+ "id": "26-e9-fir-sistolico",
+ "capitulo": 26,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 7.0,
+   "tokens": 398,
+   "tokens_prompt": 928,
+   "lineas": 34,
+   "objetivo": "fir_sis",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_sistolico/icarus": {
+     "pasan": 0,
+     "fallan": 3,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "y_val"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_sistolico"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_sistolico.impulso failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_sistolico.py\", line 24, in recoge\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_sistolico.escalones (2/3)\nWARNING  cocotb.regression                  test_sistolico.escalones failed\nINFO     cocotb.regression                  running test_sistolico.aleatoria (3/3)\nWARNING  cocotb.regression                  test_sistolico.aleatoria failed\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_sistolico.impulso         FAIL          40.00           0.00      55594.93  **\n                                                        ** test_sistolico.escalones       FAIL          50.00           0.00     121695.96  **\n                                                        ** test_sistolico.aleatoria       FAIL          50.00           0.00      38299.65  **\n                                                        **************************************************************************************",
+   "segundos_banco": 1.4,
+   "tipo_fallo": "reset",
+   "segundos_juez": 1.4
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 6.9,
+   "tokens": 398,
+   "tokens_prompt": 1640,
+   "lineas": 34,
+   "objetivo": "fir_sis",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_sistolico/icarus": {
+     "pasan": 0,
+     "fallan": 3,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "y_val"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_sistolico"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_sistolico.impulso failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_sistolico.py\", line 24, in recoge\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_sistolico.escalones (2/3)\nWARNING  cocotb.regression                  test_sistolico.escalones failed\nINFO     cocotb.regression                  running test_sistolico.aleatoria (3/3)\nWARNING  cocotb.regression                  test_sistolico.aleatoria failed\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_sistolico.impulso         FAIL          40.00           0.00      54697.94  **\n                                                        ** test_sistolico.escalones       FAIL          50.00           0.00     119935.14  **\n                                                        ** test_sistolico.aleatoria       FAIL          50.00           0.00      38565.87  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "reset",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 9.8,
+   "tokens": 556,
+   "tokens_prompt": 2352,
+   "lineas": 36,
+   "objetivo": "fir_sis",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:11: syntax error\ngenerado.v:12: Syntax in assignment statement l-value.\ngenerado.v:12: syntax error\ngenerado.v:12: error: malformed statement\ngenerado.v:12: syntax error\ngenerado.v:13: Syntax in assignment statement l-value.\ngenerado.v:24: syntax error\ngenerado.v:24: error: Syntax error between internal '}' and closing '}' of repeat concatenation.\ngenerado.v:26: syntax error\ngenerado.v:26: error: Syntax error between internal '}' and closing '}' of repeat concatenation.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 11.3,
+   "tokens": 631,
+   "tokens_prompt": 3092,
+   "lineas": 45,
+   "objetivo": "fir_sis",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:31: syntax error\ngenerado.v:31: error: Syntax error between internal '}' and closing '}' of repeat concatenation.\ngenerado.v:33: syntax error\ngenerado.v:33: error: Syntax error between internal '}' and closing '}' of repeat concatenation.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

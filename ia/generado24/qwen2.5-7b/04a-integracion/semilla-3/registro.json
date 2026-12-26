@@ -1,0 +1,78 @@
+{
+ "id": "04a-integracion",
+ "capitulo": 4,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "ganancia_q.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 9.6,
+   "tokens": 529,
+   "tokens_prompt": 1135,
+   "espera_cerrojo": 0.0,
+   "lineas": 61,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "ganancia.c: In function ‘main’:\nganancia.c:25:9: error: void value not ignored as it ought to be\n   25 |     ret = ganancia_q_pon_ctrl_modo(base, GANANCIA_Q_CTRL_MODO_POS);\n      |         ^\nganancia.c:32:9: error: void value not ignored as it ought to be\n   32 |     ret = ganancia_q_pon_b_valor(base, 0x7FFF);\n      |         ^\nganancia.c:39:9: error: void value not ignored as it ought to be\n   39 |     ret = ganancia_q_pon_ctrl_irq_en(base, GANANCIA_Q_CTRL_IRQ_EN_MSK);\n      |         ^\nganancia.c:51:13: error: void value not ignored as it ought to be\n   51 |         ret = ganancia_q_borra_estado_desb(base);\n      |             ^\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 9.5,
+   "tokens": 535,
+   "tokens_prompt": 1910,
+   "espera_cerrojo": 0.0,
+   "lineas": 61,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "ganancia.c: In function ‘main’:\nganancia.c:25:9: error: void value not ignored as it ought to be\n   25 |     ret = ganancia_q_pon_ctrl_modo(base, GANANCIA_Q_CTRL_MODO_POS);\n      |         ^\nganancia.c:32:9: error: void value not ignored as it ought to be\n   32 |     ret = ganancia_q_pon_b_valor(base, GANANCIA_Q_B_VALOR_MSK);\n      |         ^\nganancia.c:39:9: error: void value not ignored as it ought to be\n   39 |     ret = ganancia_q_pon_ctrl_irq_en(base, GANANCIA_Q_CTRL_IRQ_EN_MSK);\n      |         ^\nganancia.c:51:13: error: void value not ignored as it ought to be\n   51 |         ret = ganancia_q_borra_estado_desb(base);\n      |             ^\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 10.4,
+   "tokens": 570,
+   "tokens_prompt": 2695,
+   "espera_cerrojo": 0.0,
+   "lineas": 56,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "   |                                                                    ^\nganancia_q.h:41:60: note: in definition of macro ‘GANANCIA_Q_PON’\n   41 | #define GANANCIA_Q_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                            ^\nganancia_q.h:41:63: error: expected ‘)’ before ‘_MSK’\n   41 | #define GANANCIA_Q_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                              ~                                ^~~~\nganancia.c:31:18: note: in expansion of macro ‘GANANCIA_Q_PON’\n   31 |     uint32_t b = GANANCIA_Q_PON(GANANCIA_Q_B(base, GANANCIA_Q_B_OFS), 0x7FFF);\n      |                  ^~~~~~~~~~~~~~\nganancia.c:38:81: error: pasting \")\" and \"_POS\" does not give a valid preprocessing token\n   38 |     uint32_t ctrl_irq = GANANCIA_Q_PON(GANANCIA_Q_CTRL(base, GANANCIA_Q_CTRL_OFS), 0x8);\n      |                                                                                 ^\nganancia_q.h:41:49: note: in definition of macro ‘GANANCIA_Q_PON’\n   41 | #define GANANCIA_Q_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                 ^\nganancia_q.h:41:52: error: expected ‘)’ before ‘_POS’\n   41 | #define GANANCIA_Q_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                               ~                    ^~~~\nganancia.c:38:25: note: in expansion of macro ‘GANANCIA_Q_PON’\n   38 |     uint32_t ctrl_irq = GANANCIA_Q_PON(GANANCIA_Q_CTRL(base, GANANCIA_Q_CTRL_OFS), 0x8);\n      |                         ^~~~~~~~~~~~~~\nganancia.c:38:81: error: pasting \")\" and \"_MSK\" does not give a valid preprocessing token\n   38 |     uint32_t ctrl_irq = GANANCIA_Q_PON(GANANCIA_Q_CTRL(base, GANANCIA_Q_CTRL_OFS), 0x8);\n      |                                                                                 ^\nganancia_q.h:41:60: note: in definition of macro ‘GANANCIA_Q_PON’\n   41 | #define GANANCIA_Q_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                            ^\nganancia_q.h:41:63: error: expected ‘)’ before ‘_MSK’\n   41 | #define GANANCIA_Q_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                              ~                                ^~~~\nganancia.c:38:25: note: in expansion of macro ‘GANANCIA_Q_PON’\n   38 |     uint32_t ctrl_irq = GANANCIA_Q_PON(GANANCIA_Q_CTRL(base, GANANCIA_Q_CTRL_OFS), 0x8);\n      |                         ^~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 11.3,
+   "tokens": 577,
+   "tokens_prompt": 4092,
+   "espera_cerrojo": 0.0,
+   "lineas": 52,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "ganancia.c: In function ‘main’:\nganancia.c:31:11: error: ‘GANANCIANCIA_Q_B_VALOR_MSK’ undeclared (first use in this function); did you mean ‘GANANCIA_Q_B_VALOR_MSK’?\n   31 |     b &= ~GANANCIANCIA_Q_B_VALOR_MSK;\n      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~\n      |           GANANCIA_Q_B_VALOR_MSK\nganancia.c:31:11: note: each undeclared identifier is reported only once for each function it appears in\n",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true
+}

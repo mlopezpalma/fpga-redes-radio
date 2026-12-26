@@ -1,0 +1,63 @@
+```yaml
+nombre: neurona
+titulo: Neurona de 8 bits con ReLU y requantización
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: neurona_ts
+  ficheros: [rtl/neurona_ts.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  BX: {valor: 8, descripcion: bits de x}
+  BW: {valor: 8, descripcion: bits de w}
+  NLOG: {valor: 8, descripcion: bits del producto}
+  BM: {valor: 16, descripcion: bits de m0}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita}
+      - {nombre: VALOR, bits: "1", acceso: w1c, puerto: valor, descripcion: valor del acumulador}
+      - {nombre: LATENCIA, bits: "2", acceso: ro, puerto: latencia, descripcion: latencia en ciclos}
+  - nombre: ESTADO
+    campos:
+      - {nombre: FIN, bits: "0", acceso: w1c, puerto: fin, descripcion: fin de ciclo}
+      - {nombre: Y, bits: "1", acceso: ro, puerto: y, descripcion: salida de la neurona}
+  - nombre: DESB
+    campos:
+      - {nombre: FIN, bits: "0", acceso: w1c, puerto: fin, descripcion: fin de ciclo}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: val
+      listo: "~llena"
+      ultimo: ult
+      usuario: primero
+      signo: false
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: ~lleno
+      pide: lee
+      latencia: LATENCIA
+      fifo: 16
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "requant(acc, m0, desp)"}
+```
+
+Nota: El código anterior es un ejemplo de cómo podría ser estructurado el archivo `ip.yaml` para la neurona. Es importante mencionar que este es solo un ejemplo y puede requerir ajustes dependiendo del diseño específico y las necesidades del proyecto.

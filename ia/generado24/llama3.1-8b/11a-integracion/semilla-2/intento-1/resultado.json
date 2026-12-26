@@ -1,0 +1,14 @@
+{
+ "intento": 1,
+ "segundos_generacion": 9.3,
+ "tokens": 496,
+ "tokens_prompt": 1146,
+ "espera_cerrojo": 0.0,
+ "lineas": 39,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "C que no compila",
+ "errores": "‘unsigned int *’} from ‘uint32_t’ {aka ‘unsigned int’} makes pointer from integer without a cast [-Werror=int-conversion]\n   45 |     (*(volatile uint32_t *)((uintptr_t)(base) + (ofs)))\n      |     ^\nfir.c:14:22: note: in expansion of macro ‘FIR_HLS_REG’\n   14 |     uint32_t *ctrl = FIR_HLS_REG(base, FIR_HLS_CTRL_OFS);\n      |                      ^~~~~~~~~~~\nfir_hls.h:45:5: error: initialization of ‘uint32_t *’ {aka ‘unsigned int *’} from ‘uint32_t’ {aka ‘unsigned int’} makes pointer from integer without a cast [-Werror=int-conversion]\n   45 |     (*(volatile uint32_t *)((uintptr_t)(base) + (ofs)))\n      |     ^\nfir.c:15:21: note: in expansion of macro ‘FIR_HLS_REG’\n   15 |     uint32_t *gie = FIR_HLS_REG(base, FIR_HLS_GIE_OFS);\n      |                     ^~~~~~~~~~~\nfir_hls.h:45:5: error: initialization of ‘uint32_t *’ {aka ‘unsigned int *’} from ‘uint32_t’ {aka ‘unsigned int’} makes pointer from integer without a cast [-Werror=int-conversion]\n   45 |     (*(volatile uint32_t *)((uintptr_t)(base) + (ofs)))\n      |     ^\nfir.c:16:21: note: in expansion of macro ‘FIR_HLS_REG’\n   16 |     uint32_t *ier = FIR_HLS_REG(base, FIR_HLS_IER_OFS);\n      |                     ^~~~~~~~~~~\nfir_hls.h:45:5: error: initialization of ‘uint32_t *’ {aka ‘unsigned int *’} from ‘uint32_t’ {aka ‘unsigned int’} makes pointer from integer without a cast [-Werror=int-conversion]\n   45 |     (*(volatile uint32_t *)((uintptr_t)(base) + (ofs)))\n      |     ^\nfir.c:17:21: note: in expansion of macro ‘FIR_HLS_REG’\n   17 |     uint32_t *isr = FIR_HLS_REG(base, FIR_HLS_ISR_OFS);\n      |                     ^~~~~~~~~~~\nfir.c:31:9: error: implicit declaration of function ‘usleep’; did you mean ‘sleep’? [-Werror=implicit-function-declaration]\n   31 |         usleep(1000); // 1ms\n      |         ^~~~~~\n      |         sleep\nfir.c:17:15: error: unused variable ‘isr’ [-Werror=unused-variable]\n   17 |     uint32_t *isr = FIR_HLS_REG(base, FIR_HLS_ISR_OFS);\n      |               ^~~\nfir.c:16:15: error: unused variable ‘ier’ [-Werror=unused-variable]\n   16 |     uint32_t *ier = FIR_HLS_REG(base, FIR_HLS_IER_OFS);\n      |               ^~~\nfir.c:15:15: error: unused variable ‘gie’ [-Werror=unused-variable]\n   15 |     uint32_t *gie = FIR_HLS_REG(base, FIR_HLS_GIE_OFS);\n      |               ^~~\nfir.c:14:15: error: unused variable ‘ctrl’ [-Werror=unused-variable]\n   14 |     uint32_t *ctrl = FIR_HLS_REG(base, FIR_HLS_CTRL_OFS);\n      |               ^~~~\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

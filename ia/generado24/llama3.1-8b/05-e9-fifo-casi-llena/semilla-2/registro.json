@@ -1,0 +1,138 @@
+{
+ "id": "05-e9-fifo-casi-llena",
+ "capitulo": 5,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_fifo_casi_llena.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 8.9,
+   "tokens": 462,
+   "tokens_prompt": 1596,
+   "lineas": 52,
+   "objetivo": "fifo_casi_llena",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_fifo_casi_llena/icarus": {
+     "pasan": 1,
+     "fallan": 3,
+     "segundos": 0.6
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "llena",
+     "valido"
+    ],
+    "tipo": "reset",
+    "prueba": "test_fifo_casi_llena"
+   },
+   "errores_sim": "                                                       assert not [(15, (None, 0, 1, 1, 0, 0), (None, 0, 1, 0, 16, 1)), (16, (None, 0, 0, 0, 1, 0), (None, 0, 1, 0, 16, 1)), (17, (None,... 0, 16, 1)), (19, (None, 0, 0, 0, 4, 0), (None, 0, 1, 0, 16, 1)), (20, (0, 1, 0, 0, 3, 0), (160, 1, 0, 0, 15, 1)), ...]\nINFO     cocotb.regression                  running test_fifo_casi_llena.a_la_vez (2/4)\nWARNING  cocotb.regression                  test_fifo_casi_llena.a_la_vez failed\n                                                          File \"test_fifo_casi_llena.py\", line 50, in a_la_vez\n                                                        AssertionError: 51 ciclos distintos del modelo, el primero (0, (0, 1, 1, 1, 0, 0), (None, 0, 0, 0, 1, 0))\n                                                        assert not [(0, (0, 1, 1, 1, 0, 0), (None, 0, 0, 0, 1, 0)), (1, (0, 1, 1, 1, 0, 0), (0, 1, 0, 0, 1, 0)), (2, (0, 1, 1, 1, 0, 0), ...0), (2, 1, 0, 0, 1, 0)), (4, (0, 1, 1, 1, 0, 0), (3, 1, 0, 0, 1, 0)), (5, (0, 1, 1, 1, 0, 0), (4, 1, 0, 0, 1, 0)), ...]\nINFO     cocotb.regression                  running test_fifo_casi_llena.aleatoria (3/4)\nWARNING  cocotb.regression                  test_fifo_casi_llena.aleatoria failed\n                                                          File \"test_fifo_casi_llena.py\", line 60, in aleatoria\n                                                        AssertionError: 5924 ciclos distintos del modelo, el primero (3, (0, 1, 1, 1, 0, 0), (183, 1, 0, 1, 0, 0))\n                                                        assert not [(3, (0, 1, 1, 1, 0, 0), (183, 1, 0, 1, 0, 0)), (4, (None, 0, 1, 1, 0, 0), (None, 0, 0, 1, 0, 0)), (8, (0, 1, 0, 0, 2,...93, 1, 0, 0, 2, 0)), (12, (1, 1, 0, 0, 4, 0), (227, 1, 0, 0, 4, 0)), (14, (0, 1, 0, 0, 3, 0), (2, 1, 0, 0, 3, 0)), ...]\nINFO     cocotb.regression                  running test_fifo_casi_llena.umbral (4/4)\n                                                        ** test_fifo_casi_llena.llenar_y_vaciar   FAIL         415.00           0.00     116651.48  **\n                                                        ** test_fifo_casi_llena.a_la_vez          FAIL         525.00           0.00     120030.23  **\n                                                        ** test_fifo_casi_llena.aleatoria         FAIL       60015.00           0.44     137141.99  **\n                                                        ** test_fifo_casi_llena.umbral            PASS         165.00           0.00     137123.37  **",
+   "segundos_banco": 1.1,
+   "tipo_fallo": "reset",
+   "segundos_juez": 1.1
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 10.6,
+   "tokens": 552,
+   "tokens_prompt": 3062,
+   "lineas": 51,
+   "objetivo": "fifo_casi_llena",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_fifo_casi_llena/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.6
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "llena"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_fifo_casi_llena"
+   },
+   "errores_sim": "sert not [(0, (0, 1, 1, 1, 0, 0), (None, 0, 0, 0, 1, 0)), (1, (0, 1, 1, 1, 0, 0), (0, 1, 0, 0, 1, 0)), (2, (0, 1, 1, 1, 0, 0), ...0), (2, 1, 0, 0, 1, 0)), (4, (0, 1, 1, 1, 0, 0), (3, 1, 0, 0, 1, 0)), (5, (0, 1, 1, 1, 0, 0), (4, 1, 0, 0, 1, 0)), ...]\nINFO     cocotb.regression                  running test_fifo_casi_llena.aleatoria (3/4)\nWARNING  cocotb.regression                  test_fifo_casi_llena.aleatoria failed\n                                                          File \"test_fifo_casi_llena.py\", line 60, in aleatoria\n                                                        AssertionError: 5918 ciclos distintos del modelo, el primero (1, (None, 0, 0, 0, 2, 0), (None, 0, 0, 0, 1, 0))\n                                                        assert not [(1, (None, 0, 0, 0, 2, 0), (None, 0, 0, 0, 1, 0)), (2, (None, 0, 0, 0, 3, 0), (None, 0, 0, 0, 1, 0)), (3, (0, 1, 0, 0..., 1, 0, 0)), (5, (None, 0, 0, 0, 4, 0), (None, 0, 0, 0, 1, 0)), (6, (None, 0, 0, 0, 5, 0), (None, 0, 0, 0, 2, 0)), ...]\nINFO     cocotb.regression                  running test_fifo_casi_llena.umbral (4/4)\nWARNING  cocotb.regression                  test_fifo_casi_llena.umbral failed\n                                                          File \"test_fifo_casi_llena.py\", line 68, in umbral\n                                                        AssertionError: 2 ciclos distintos del modelo, el primero (13, (0, 1, 0, 0, 13, 1), (0, 1, 0, 0, 12, 1))\n                                                        assert not [(13, (0, 1, 0, 0, 13, 1), (0, 1, 0, 0, 12, 1)), (14, (1, 1, 0, 0, 12, 1), (1, 1, 0, 0, 11, 0))]\nINFO     cocotb.regression                  **********************************************************************************************\n                                                        ** test_fifo_casi_llena.llenar_y_vaciar   FAIL         415.00           0.00     115165.33  **\n                                                        ** test_fifo_casi_llena.a_la_vez          FAIL         525.00           0.00     120124.35  **\n                                                        ** test_fifo_casi_llena.aleatoria         FAIL       60015.00           0.44     136427.22  **\n                                                        ** test_fifo_casi_llena.umbral            FAIL         165.00           0.00     129825.68  **\n                                                        **********************************************************************************************",
+   "segundos_banco": 1.0,
+   "tipo_fallo": "otro",
+   "segundos_juez": 1.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 12.1,
+   "tokens": 616,
+   "tokens_prompt": 4499,
+   "lineas": 54,
+   "objetivo": "fifo_casi_llena",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:51: error: Unresolved net/uwire casi_llena cannot have multiple drivers.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 10.9,
+   "tokens": 566,
+   "tokens_prompt": 5190,
+   "lineas": 53,
+   "objetivo": "fifo_casi_llena",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_fifo_casi_llena/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.6
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "llena"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_fifo_casi_llena"
+   },
+   "errores_sim": "sert not [(0, (0, 1, 1, 1, 0, 0), (None, 0, 0, 0, 1, 0)), (1, (0, 1, 1, 1, 0, 0), (0, 1, 0, 0, 1, 0)), (2, (0, 1, 1, 1, 0, 0), ...0), (2, 1, 0, 0, 1, 0)), (4, (0, 1, 1, 1, 0, 0), (3, 1, 0, 0, 1, 0)), (5, (0, 1, 1, 1, 0, 0), (4, 1, 0, 0, 1, 0)), ...]\nINFO     cocotb.regression                  running test_fifo_casi_llena.aleatoria (3/4)\nWARNING  cocotb.regression                  test_fifo_casi_llena.aleatoria failed\n                                                          File \"test_fifo_casi_llena.py\", line 60, in aleatoria\n                                                        AssertionError: 5925 ciclos distintos del modelo, el primero (1, (None, 0, 0, 0, 2, 0), (None, 0, 0, 0, 1, 0))\n                                                        assert not [(1, (None, 0, 0, 0, 2, 0), (None, 0, 0, 0, 1, 0)), (2, (None, 0, 0, 0, 3, 0), (None, 0, 0, 0, 1, 0)), (3, (0, 1, 0, 0..., 1, 0, 0)), (5, (None, 0, 0, 0, 4, 0), (None, 0, 0, 0, 1, 0)), (6, (None, 0, 0, 0, 5, 0), (None, 0, 0, 0, 2, 0)), ...]\nINFO     cocotb.regression                  running test_fifo_casi_llena.umbral (4/4)\nWARNING  cocotb.regression                  test_fifo_casi_llena.umbral failed\n                                                          File \"test_fifo_casi_llena.py\", line 68, in umbral\n                                                        AssertionError: 2 ciclos distintos del modelo, el primero (13, (1, 1, 0, 0, 13, 1), (0, 1, 0, 0, 12, 1))\n                                                        assert not [(13, (1, 1, 0, 0, 13, 1), (0, 1, 0, 0, 12, 1)), (14, (0, 1, 0, 0, 12, 1), (1, 1, 0, 0, 11, 0))]\nINFO     cocotb.regression                  **********************************************************************************************\n                                                        ** test_fifo_casi_llena.llenar_y_vaciar   FAIL         415.00           0.00     114194.11  **\n                                                        ** test_fifo_casi_llena.a_la_vez          FAIL         525.00           0.00     116762.83  **\n                                                        ** test_fifo_casi_llena.aleatoria         FAIL       60015.00           0.45     134107.19  **\n                                                        ** test_fifo_casi_llena.umbral            FAIL         165.00           0.00     129766.76  **\n                                                        **********************************************************************************************",
+   "segundos_banco": 1.1,
+   "tipo_fallo": "otro",
+   "segundos_juez": 1.1
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

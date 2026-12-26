@@ -1,0 +1,57 @@
+Aquí está el módulo `neurona_pot2` en Verilog-2005:
+```verilog
+module neurona_pot2 (
+  input clk,
+  input rst,
+  input val,
+  input primero,
+  input ultimo,
+  input signed [BX-1:0] x,
+  input signed [BW-1:0] w,
+  input signed [WA-1:0] sesgo,
+  input [5:0] desp,
+  output reg signed [BX-1:0] y,
+  output val_sal
+);
+
+reg signed [BX-1:0] acc;
+reg signed [BX-1:0] t;
+
+always @(posedge clk)
+begin
+  if (rst)
+    begin
+      acc <= 0;
+      t <= 0;
+      y <= 0;
+    end
+  else if (primero && val)
+    begin
+      acc <= sesgo;
+      t <= acc;
+    end
+  else if (!ultimo && val)
+    begin
+      acc <= acc + x * w;
+      t <= acc;
+    end
+  else if (val_sal)
+    begin
+      y <= min(max((t >> desp) + ((1 << desp) >> 1), 0), (1 << BX) - 1);
+    end
+end
+
+always @(posedge clk)
+begin
+  if (!rst && val && primero)
+    val_sal <= 1;
+  else
+    val_sal <= 0;
+end
+
+`default_nettype none
+endmodule
+```
+Este módulo define las entradas y salidas del problema, y la lógica de funcionamiento se implementa mediante dos bloques de siempre. El primer bloque calcula el valor de `acc` y `t` en función de las entradas, mientras que el segundo bloque actualiza la salida `val_sal` cuando es necesario.
+
+El módulo utiliza registros para almacenar los valores de `acc`, `t` y `y`, y las salidas se actualizan en función de las condiciones dadas. El reset síncrono es activado a nivel alto, como se indica en el problema.

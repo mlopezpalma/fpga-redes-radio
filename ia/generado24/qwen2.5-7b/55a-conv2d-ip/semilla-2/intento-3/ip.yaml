@@ -1,0 +1,43 @@
+nombre: extractor_cnn
+titulo: Extractor CNN de la segunda capa
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: extractor_cnn
+  ficheros: [rtl/extractor_cnn.v]
+  datos: []
+  reloj: clk
+  reset: rst
+parametros:
+  N:     {valor: 28, descripcion: ancho de la imagen}
+registros:
+  - nombre: ESTADO
+    campos:
+      - {nombre: CAR, bits: "0", acceso: rw, reset: 0, puerto: car, descripcion: estado en canal}
+      - {nombre: DESB, bits: "1", acceso: rw, reset: 0, puerto: deb, descripcion: desbordamiento}
+flujos:
+  entrada:
+    - nombre: pix
+      datos: pix_e
+      valido: val_e
+      listo: "~llena"
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.DEB], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: sof_s, puerto: sof_s, descripcion: sof de salida, reposo: 1}
+  - {nombre: val_s, puerto: val_s, descripcion: val de salida, reposo: 0}
+  - {nombre: pix_s, puerto: pix_s, descripcion: píxeles de salida, reposo: 0}
+prueba:
+  parametros: {N: 28}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: 
+        - {CTRL.EN: 1}
+        - {val_e: [1]*56, pix_e: "range(64)", val_e: 0}
+        - {val_e: 1, pix_e: "range(64)", val_e: 0}
+        - {val_e: 1, pix_e: "range(64)", val_e: 0}
+      entradas:
+        - {pix_e: "[255]*8", val_e: [1]*7, pix_e: "range(64) + [255]*8", val_e: 0}
+      salidas: 
+        - {pix_s: "model.pix_s(pix_e)"}

@@ -1,0 +1,55 @@
+Aquí te dejo el módulo `fir_ts` en Verilog-2005:
+```verilog
+module fir_ts(
+    input clk,
+    input rst,
+    input [WX-1:0] x,
+    input x_val,
+    output reg [WO-1:0] y,
+    output y_val,
+    output reg [LATENCIA-1:0] valid
+);
+
+parameter N = 31;
+parameter WX = 16;
+parameter WC = 18;
+parameter FRAC = 17;
+parameter WA = 35;
+parameter WO = 16;
+parameter SIMETRICO = -1;
+parameter COEF = "fir_coef.hex";
+
+reg [WA-1:0] coef;
+reg [FRAC-1:0] acc;
+
+always @(posedge clk)
+begin
+    if (rst)
+        valid <= 0;
+    else
+        valid <= valid + 1;
+end
+
+always @(posedge clk)
+begin
+    if (x_val)
+    begin
+        coef <= COEF[coef+1];
+        acc <= {acc[FRAC-2:0], SIMETRICO * coef[WC-1]};
+    end
+end
+
+always @(posedge clk)
+begin
+    if (valid == LATENCIA)
+    begin
+        y <= (acc >> FRAC) + (coef << (WO - 1));
+        valid <= 0;
+    end
+end
+
+assign y_val = (valid == LATENCIA);
+```
+Este módulo implementa el transformador de Hilbert con coeficientes descargados de un archivo HEX. El valor `SIMETRICO` es utilizado para calcular la transformada de Hilbert, que es una función coseno a seno. La respuesta se calcula en Q1.17.
+
+El banco compara con el modelo y comprueba que un coseno de 0,2·fs sale como un seno retrasado 15 muestras.

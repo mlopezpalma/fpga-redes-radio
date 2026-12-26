@@ -1,0 +1,96 @@
+nombre: 31c_clasificador
+titulo: Clasificador de audio
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: clasificador
+  ficheros: [hdl/31c-clasificador/clasificador.v]
+  datos: [pesos1.hex, pesos2.hex, sesgos1.hex, sesgos2.hex, red.vh]
+  reloj: clk
+  reset: rst
+parametros:
+  LN: {valor: 9, descripcion: logaritmo de la cantidad de muestras en una trama}
+  W: {valor: 16, descripcion: anchura de las muestras}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el clasificador}
+      - {nombre: IRQ_EN, bits: "1", acceso: w1c, reset: 0, puerto: irq_en, descripcion: permite interrupciones}
+      - {nombre: TRAMA, bits: "2", acceso: w1c, reset: 0, puerto: trama, descripcion: indica el final de una trama}
+      - {nombre: DESB, bits: "3", acceso: w1c, reset: 0, puerto: desb, descripcion: indica un desborde en la salida}
+  - nombre: CUENTA
+    desp: 0x08
+    descripcion: Cuenta de muestras
+    campos:
+      - {nombre: VALOR, bits: "16", acceso: ro, puerto: valor, descripcion: muestra el número de muestras procesadas}
+  - nombre: CLASE
+    desp: 0x10
+    descripcion: Clase de la trama
+    campos:
+      - {nombre: VALOR, bits: "2", acceso: ro, puerto: valor, descripcion: indica la clase de la trama}
+  - nombre: PUNT
+    desp: 0x14
+    descripcion: Puntuación de la trama
+    campos:
+      - {nombre: VALOR, bits: "24", acceso: ro, puerto: valor, descripcion: muestra la puntuación de la trama}
+  - nombre: F0
+    desp: 0x18
+    descripcion: Rasgo A de la trama
+    campos:
+      - {nombre: VALOR, bits: "10", acceso: ro, puerto: valor, descripcion: muestra el rasgo A de la trama}
+  - nombre: F1
+    desp: 0x20
+    descripcion: Rasgo D de la trama
+    campos:
+      - {nombre: VALOR, bits: "10", acceso: ro, puerto: valor, descripcion: muestra el rasgo D de la trama}
+  - nombre: F2
+    desp: 0x28
+    descripcion: Rasgo Z de la trama
+    campos:
+      - {nombre: VALOR, bits: "10", acceso: ro, puerto: valor, descripcion: muestra el rasgo Z de la trama}
+  - nombre: F3
+    desp: 0x30
+    descripcion: Rasgo M de la trama
+    campos:
+      - {nombre: VALOR, bits: "10", acceso: ro, puerto: valor, descripcion: muestra el rasgo M de la trama}
+
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      ultimo: tlast
+      signo: true
+
+salida:
+  - nombre: y
+    datos: y
+    valido: y_val
+    listo: '~llena'
+    pide: lee
+    latencia: 1
+    fifo: 16
+    credito: x
+
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}
+
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.fir(x)"}
+
+conduits:
+  - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+interrupcion:
+  - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}

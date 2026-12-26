@@ -1,0 +1,36 @@
+nombre: mezclador_iq
+titulo: Mezclador de señales en cuadratura
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: mezclador_iq
+  ficheros: [hdl/42a-mezclador-iq/mezclador_iq.v]
+  datos: [rtl/tabla_cuarto.hex]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos:
+    - puerto: fcw
+      valor: 0x01234567
+  parametros:
+    W: {valor: 12, descripcion: bits de la muestra}
+    fcw: {valor: [31:0], descripcion: frecuencia de trabajo en ciclos por muestra}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el mezclador}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: contador de ciclos desde que se puso a 1 CTRL.EN}
+conduits:
+  - {nombre: x, puerto: x, descripcion: entrada en cuadratura, signo de W bits con un ciclo por muestra, sin valid}
+  - {nombre: i, puerto: i, descripcion: salida en cuadratura, signo de A bits con seis ciclos de latencia, sin valid}
+  - {nombre: q, puerto: q, descripcion: salida en cuadratura, signo de A bits con seis ciclos de latencia, sin valid}
+prueba:
+  parametros: {fcw: [0x01, 0x23, 0x45, 0x67]}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {i: "modelo.mezcla(x, fcw)", q: "modelo.mezcla(x, fcw)"}
+

@@ -1,0 +1,83 @@
+{
+ "id": "16-e8-correlador-umbral",
+ "capitulo": 16,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_umbral.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 18.6,
+   "tokens": 1031,
+   "tokens_prompt": 1130,
+   "lineas": 63,
+   "objetivo": "correlador_umbral",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:60: syntax error\ngenerado.v:60: error: syntax error in continuous assignment\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 12.3,
+   "tokens": 686,
+   "tokens_prompt": 2230,
+   "lineas": 77,
+   "objetivo": "correlador_umbral",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:60: syntax error\ngenerado.v:60: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 12.5,
+   "tokens": 683,
+   "tokens_prompt": 2982,
+   "lineas": 75,
+   "objetivo": "correlador_umbral",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:53: syntax error\ngenerado.v:53: error: malformed statement\ngenerado.v:66: syntax error\ngenerado.v:68: Syntax in assignment statement l-value.\ngenerado.v:69: syntax error\ngenerado.v:70: error: invalid module item.\ngenerado.v:71: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 9.9,
+   "tokens": 529,
+   "tokens_prompt": 3787,
+   "lineas": 66,
+   "objetivo": "correlador_umbral",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:57: syntax error\ngenerado.v:59: Syntax in assignment statement l-value.\ngenerado.v:60: syntax error\ngenerado.v:61: error: invalid module item.\ngenerado.v:62: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

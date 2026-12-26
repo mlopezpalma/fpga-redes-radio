@@ -1,0 +1,78 @@
+{
+ "id": "11a-integracion",
+ "capitulo": 11,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "fir_hls.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 9.3,
+   "tokens": 496,
+   "tokens_prompt": 1146,
+   "espera_cerrojo": 0.0,
+   "lineas": 39,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "‘unsigned int *’} from ‘uint32_t’ {aka ‘unsigned int’} makes pointer from integer without a cast [-Werror=int-conversion]\n   45 |     (*(volatile uint32_t *)((uintptr_t)(base) + (ofs)))\n      |     ^\nfir.c:14:22: note: in expansion of macro ‘FIR_HLS_REG’\n   14 |     uint32_t *ctrl = FIR_HLS_REG(base, FIR_HLS_CTRL_OFS);\n      |                      ^~~~~~~~~~~\nfir_hls.h:45:5: error: initialization of ‘uint32_t *’ {aka ‘unsigned int *’} from ‘uint32_t’ {aka ‘unsigned int’} makes pointer from integer without a cast [-Werror=int-conversion]\n   45 |     (*(volatile uint32_t *)((uintptr_t)(base) + (ofs)))\n      |     ^\nfir.c:15:21: note: in expansion of macro ‘FIR_HLS_REG’\n   15 |     uint32_t *gie = FIR_HLS_REG(base, FIR_HLS_GIE_OFS);\n      |                     ^~~~~~~~~~~\nfir_hls.h:45:5: error: initialization of ‘uint32_t *’ {aka ‘unsigned int *’} from ‘uint32_t’ {aka ‘unsigned int’} makes pointer from integer without a cast [-Werror=int-conversion]\n   45 |     (*(volatile uint32_t *)((uintptr_t)(base) + (ofs)))\n      |     ^\nfir.c:16:21: note: in expansion of macro ‘FIR_HLS_REG’\n   16 |     uint32_t *ier = FIR_HLS_REG(base, FIR_HLS_IER_OFS);\n      |                     ^~~~~~~~~~~\nfir_hls.h:45:5: error: initialization of ‘uint32_t *’ {aka ‘unsigned int *’} from ‘uint32_t’ {aka ‘unsigned int’} makes pointer from integer without a cast [-Werror=int-conversion]\n   45 |     (*(volatile uint32_t *)((uintptr_t)(base) + (ofs)))\n      |     ^\nfir.c:17:21: note: in expansion of macro ‘FIR_HLS_REG’\n   17 |     uint32_t *isr = FIR_HLS_REG(base, FIR_HLS_ISR_OFS);\n      |                     ^~~~~~~~~~~\nfir.c:31:9: error: implicit declaration of function ‘usleep’; did you mean ‘sleep’? [-Werror=implicit-function-declaration]\n   31 |         usleep(1000); // 1ms\n      |         ^~~~~~\n      |         sleep\nfir.c:17:15: error: unused variable ‘isr’ [-Werror=unused-variable]\n   17 |     uint32_t *isr = FIR_HLS_REG(base, FIR_HLS_ISR_OFS);\n      |               ^~~\nfir.c:16:15: error: unused variable ‘ier’ [-Werror=unused-variable]\n   16 |     uint32_t *ier = FIR_HLS_REG(base, FIR_HLS_IER_OFS);\n      |               ^~~\nfir.c:15:15: error: unused variable ‘gie’ [-Werror=unused-variable]\n   15 |     uint32_t *gie = FIR_HLS_REG(base, FIR_HLS_GIE_OFS);\n      |               ^~~\nfir.c:14:15: error: unused variable ‘ctrl’ [-Werror=unused-variable]\n   14 |     uint32_t *ctrl = FIR_HLS_REG(base, FIR_HLS_CTRL_OFS);\n      |               ^~~~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 8.7,
+   "tokens": 457,
+   "tokens_prompt": 2456,
+   "espera_cerrojo": 0.0,
+   "lineas": 39,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "fir.c: In function ‘main’:\nfir.c:13:22: error: implicit declaration of function ‘strtoul’ [-Werror=implicit-function-declaration]\n   13 |     uintptr_t base = strtoul(argv[1], NULL, 16);\n      |                      ^~~~~~~\nfir.c:14:22: error: cast to pointer from integer of different size [-Werror=int-to-pointer-cast]\n   14 |     uint32_t *ctrl = (uint32_t *)FIR_HLS_REG(base, FIR_HLS_CTRL_OFS);\n      |                      ^\nfir.c:15:20: error: implicit declaration of function ‘FIR_HLS_GIE’; did you mean ‘FIR_HLS_REG’? [-Werror=implicit-function-declaration]\n   15 |     uint32_t gie = FIR_HLS_GIE(base);\n      |                    ^~~~~~~~~~~\n      |                    FIR_HLS_REG\nfir.c:16:20: error: implicit declaration of function ‘FIR_HLS_IER_AP_DONE’; did you mean ‘FIR_HLS_IER_AP_DONE_MSK’? [-Werror=implicit-function-declaration]\n   16 |     uint32_t ier = FIR_HLS_IER_AP_DONE(base);\n      |                    ^~~~~~~~~~~~~~~~~~~\n      |                    FIR_HLS_IER_AP_DONE_MSK\nfir.c:17:20: error: implicit declaration of function ‘FIR_HLS_ISR_AP_DONE’; did you mean ‘FIR_HLS_ISR_AP_DONE_POS’? [-Werror=implicit-function-declaration]\n   17 |     uint32_t isr = FIR_HLS_ISR_AP_DONE(base);\n      |                    ^~~~~~~~~~~~~~~~~~~\n      |                    FIR_HLS_ISR_AP_DONE_POS\nfir.c:31:9: error: implicit declaration of function ‘usleep’; did you mean ‘sleep’? [-Werror=implicit-function-declaration]\n   31 |         usleep(1000); // 1ms\n      |         ^~~~~~\n      |         sleep\nfir.c:17:14: error: unused variable ‘isr’ [-Werror=unused-variable]\n   17 |     uint32_t isr = FIR_HLS_ISR_AP_DONE(base);\n      |              ^~~\nfir.c:16:14: error: unused variable ‘ier’ [-Werror=unused-variable]\n   16 |     uint32_t ier = FIR_HLS_IER_AP_DONE(base);\n      |              ^~~\nfir.c:15:14: error: unused variable ‘gie’ [-Werror=unused-variable]\n   15 |     uint32_t gie = FIR_HLS_GIE(base);\n      |              ^~~\nfir.c:14:15: error: unused variable ‘ctrl’ [-Werror=unused-variable]\n   14 |     uint32_t *ctrl = (uint32_t *)FIR_HLS_REG(base, FIR_HLS_CTRL_OFS);\n      |               ^~~~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 10.2,
+   "tokens": 530,
+   "tokens_prompt": 3582,
+   "espera_cerrojo": 0.0,
+   "lineas": 43,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "ote: in definition of macro ‘FIR_HLS_PON’\n   47 | #define FIR_HLS_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                              ^\nfir.c:22:17: note: each undeclared identifier is reported only once for each function it appears in\n   22 |     FIR_HLS_PON(FIR_HLS_IER_AP_DONE_MSK, 1)(base);\n      |                 ^~~~~~~~~~~~~~~~~~~~~~~\nfir_hls.h:47:46: note: in definition of macro ‘FIR_HLS_PON’\n   47 | #define FIR_HLS_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                              ^\nfir.c:22:17: error: ‘FIR_HLS_IER_AP_DONE_MSK_MSK’ undeclared (first use in this function); did you mean ‘FIR_HLS_IER_AP_DONE_MSK’?\n   22 |     FIR_HLS_PON(FIR_HLS_IER_AP_DONE_MSK, 1)(base);\n      |                 ^~~~~~~~~~~~~~~~~~~~~~~\nfir_hls.h:47:57: note: in definition of macro ‘FIR_HLS_PON’\n   47 | #define FIR_HLS_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                         ^\nfir.c:26:9: error: implicit declaration of function ‘usleep’; did you mean ‘sleep’? [-Werror=implicit-function-declaration]\n   26 |         usleep(1000); // 1ms\n      |         ^~~~~~\n      |         sleep\nfir.c:14:14: error: unused variable ‘ctrl’ [-Werror=unused-variable]\n   14 |     uint32_t ctrl = FIR_HLS_CTRL(base);\n      |              ^~~~\nfir.c: At top level:\nfir.c:35:10: error: conflicting types for ‘FIR_HLS_CTRL’; have ‘uint32_t(uintptr_t)’ {aka ‘unsigned int(long unsigned int)’}\n   35 | uint32_t FIR_HLS_CTRL(uintptr_t base) {\n      |          ^~~~~~~~~~~~\nfir.c:14:21: note: previous implicit declaration of ‘FIR_HLS_CTRL’ with type ‘int()’\n   14 |     uint32_t ctrl = FIR_HLS_CTRL(base);\n      |                     ^~~~~~~~~~~~\nIn file included from fir.c:5:\nfir_hls.h:47:43: error: expected ‘)’ before ‘<<’ token\n   47 | #define FIR_HLS_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                           ^~\nfir.c:39:6: note: in expansion of macro ‘FIR_HLS_PON’\n   39 | void FIR_HLS_PON(uint32_t mask, uint32_t value)(uintptr_t base) {\n      |      ^~~~~~~~~~~\nfir_hls.h:47:55: error: expected ‘)’ before ‘&’ token\n   47 | #define FIR_HLS_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                       ^\nfir.c:39:6: note: in expansion of macro ‘FIR_HLS_PON’\n   39 | void FIR_HLS_PON(uint32_t mask, uint32_t value)(uintptr_t base) {\n      |      ^~~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 8.7,
+   "tokens": 430,
+   "tokens_prompt": 4922,
+   "espera_cerrojo": 0.0,
+   "lineas": 39,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "fir.c: In function ‘main’:\nfir.c:13:22: error: implicit declaration of function ‘strtoul’ [-Werror=implicit-function-declaration]\n   13 |     uintptr_t base = strtoul(argv[1], NULL, 16);\n      |                      ^~~~~~~\nIn file included from fir.c:5:\nfir.c:21:17: error: ‘FIR_HLS_IER_AP_DONE_MSK_POS’ undeclared (first use in this function); did you mean ‘FIR_HLS_IER_AP_DONE_MSK’?\n   21 |     FIR_HLS_PON(FIR_HLS_IER_AP_DONE_MSK, 1)(base);\n      |                 ^~~~~~~~~~~~~~~~~~~~~~~\nfir_hls.h:47:46: note: in definition of macro ‘FIR_HLS_PON’\n   47 | #define FIR_HLS_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                              ^\nfir.c:21:17: note: each undeclared identifier is reported only once for each function it appears in\n   21 |     FIR_HLS_PON(FIR_HLS_IER_AP_DONE_MSK, 1)(base);\n      |                 ^~~~~~~~~~~~~~~~~~~~~~~\nfir_hls.h:47:46: note: in definition of macro ‘FIR_HLS_PON’\n   47 | #define FIR_HLS_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                              ^\nfir.c:21:17: error: ‘FIR_HLS_IER_AP_DONE_MSK_MSK’ undeclared (first use in this function); did you mean ‘FIR_HLS_IER_AP_DONE_MSK’?\n   21 |     FIR_HLS_PON(FIR_HLS_IER_AP_DONE_MSK, 1)(base);\n      |                 ^~~~~~~~~~~~~~~~~~~~~~~\nfir_hls.h:47:57: note: in definition of macro ‘FIR_HLS_PON’\n   47 | #define FIR_HLS_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                         ^\nfir.c:25:9: error: implicit declaration of function ‘usleep’; did you mean ‘sleep’? [-Werror=implicit-function-declaration]\n   25 |         usleep(1000); // 1ms\n      |         ^~~~~~\n      |         sleep\nfir.c: At top level:\nfir.c:34: error: \"FIR_HLS_PON\" redefined [-Werror]\n   34 | #define FIR_HLS_PON(c, x) ((c##_MSK & (uint32_t)(x)) |= (((uint32_t)(x)) << c##_POS))\n      | \nIn file included from fir.c:5:\nfir_hls.h:47: note: this is the location of the previous definition\n   47 | #define FIR_HLS_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      | \ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true
+}

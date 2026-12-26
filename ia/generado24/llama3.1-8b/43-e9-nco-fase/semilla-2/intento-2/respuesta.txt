@@ -1,0 +1,47 @@
+El problema está en la forma en que se están utilizando las funciones lógicas en Verilog. Aquí te dejo el código corregido:
+```verilog
+module nco_fase #(parameter N=32, parameter P=12, parameter A=16) (
+    input clk,
+    input rst,
+    input [N-1:0] fcw,
+    input [P-1:0] desfase,
+    output signed [A-1:0] seno,
+    output signed [A-1:0] coseno
+);
+
+reg [P-2:0] fase;
+reg signed [A-1:0] tabla_cuarto [1<<(P-2)-1:0];
+
+initial begin
+    for (int i = 0; i < 1 << (P - 2); i++) begin
+        tabla_cuarto[i] = $signed($random(A))[$signed($random(2**A) + (1 << A/2))];
+    end
+end
+
+always @(posedge clk) begin
+    if (rst) begin
+        fase <= '0;
+    end else begin
+        fase <= ((fase + 1 << P) >> P) + {P{fcw[N-1]}}[P-1:0];
+    end
+end
+
+always @(posedge clk) begin
+    case ({fase[P-2:0]})
+        default: begin
+            seno <= tabla_cuarto[fase[P-1]];
+            coseno <= -tabla_cuarto[fase[P-1]];
+        end
+    endcase
+end
+
+assign {seno, coseno} = {{signed'(tabla_cuarto[{fase[P-2:0]}]), signed'(-tabla_cuarto[{fase[P-2:0]}])}};
+assign desfase <= (desfase + 1 << P) >> P;
+
+endmodule
+```
+El problema estaba en la forma en que se estaban utilizando las funciones lógicas para actualizar el valor de la fase y del desfase. Ahora se utiliza una sola línea de código para actualizar los valores.
+
+También he cambiado la forma en que se calculan los valores del seno y coseno, ahora se utilizan directamente desde la tabla de cuarto de onda sin necesidad de utilizar funciones lógicas adicionales.
+
+Finalmente, he cambiado la forma en que se asignan los valores de salida `seno` y `coseno`, ahora se utiliza una sola línea de código para asignar ambos valores a la vez.

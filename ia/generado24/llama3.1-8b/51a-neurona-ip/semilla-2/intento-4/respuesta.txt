@@ -1,0 +1,57 @@
+```yaml
+nombre: neurona
+titulo: Neurona de 8 bits con ReLU y requantización
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: neurona
+  ficheros: [rtl/neurona.v]
+  datos: []
+  reloj: clk
+  reset: rst
+parametros:
+  BX: {valor: 8, descripcion: bits de x}
+  BW: {valor: 8, descripcion: bits de w}
+  NLOG: {valor: 8, descripcion: bits del producto}
+  BM: {valor: 16, descripcion: bits de m0}
+registros:
+  - nombre: CTRL
+    campos:
+      - {nombre: EN, acceso: rw, puerto: en, descripcion: habilita}
+      - {nombre: VALOR, acceso: w1c, puerto: valor, descripcion: valor del acumulador}
+      - {nombre: LATENCIA, acceso: ro, puerto: latencia, descripcion: latencia en ciclos}
+  - nombre: ESTADO
+    campos:
+      - {nombre: FIN, acceso: w1c, puerto: fin, descripcion: fin de ciclo}
+      - {nombre: Y, acceso: ro, puerto: y, descripcion: salida de la neurona}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: val
+      listo: "~llena"
+      ultimo: ult
+      usuario: primero
+      signo: false
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: ~lleno
+      pide: lee
+      latencia: LATENCIA
+      fifo: 16
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN]}
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "requant(acc, m0, desp)"}
+
+```

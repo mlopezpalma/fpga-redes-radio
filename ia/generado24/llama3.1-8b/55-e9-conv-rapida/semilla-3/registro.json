@@ -1,0 +1,82 @@
+{
+ "id": "55-e9-conv-rapida",
+ "capitulo": 55,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 50.4,
+   "tokens": 2839,
+   "tokens_prompt": 691,
+   "lineas": 322,
+   "objetivo": "cnn_rapida",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:111: Include file modelo.sv not found\ngenerado.v:110: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 46.9,
+   "tokens": 2499,
+   "tokens_prompt": 3603,
+   "lineas": 301,
+   "objetivo": "cnn_rapida",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:166: error: 'ventana_33a' has already been declared in this scope.\ngenerado.v:42:      : It was declared here as an instance name.\nmaxpool2.v:66: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 31.8,
+   "tokens": 1612,
+   "tokens_prompt": 6202,
+   "lineas": 204,
+   "objetivo": "cnn_rapida",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "maxpool2.v:66: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 32.8,
+   "tokens": 1615,
+   "tokens_prompt": 7874,
+   "lineas": 204,
+   "objetivo": "cnn_rapida",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "maxpool2.v:66: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

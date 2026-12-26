@@ -1,0 +1,138 @@
+{
+ "id": "02-e11-ram-lat1",
+ "capitulo": 2,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_ram.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 7.8,
+   "tokens": 393,
+   "tokens_prompt": 1664,
+   "lineas": 38,
+   "objetivo": "ram",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:32: error: rdata is not a valid l-value in ram.\ngenerado.v:15:      : rdata is declared here as wire.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 7.4,
+   "tokens": 410,
+   "tokens_prompt": 2146,
+   "lineas": 39,
+   "objetivo": "ram",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_ram/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.7
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 1026,
+    "senales": [
+     "rdata",
+     "rval"
+    ],
+    "tipo": "reset",
+    "prueba": "test_ram"
+   },
+   "errores_sim": "\", line 792, in to_unsigned\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_ram.lee_mientras_escribe (2/4)\nWARNING  cocotb.regression                  test_ram.lee_mientras_escribe failed\n                                                          File \"test_ram.py\", line 65, in lee_mientras_escribe\n                                                            assert errores == 0, f\"{errores} ciclos distintos del modelo\"\n                                                        AssertionError: 1 ciclos distintos del modelo\n                                                        assert 1 == 0\nINFO     cocotb.regression                  running test_ram.aleatoria (3/4)\nWARNING  cocotb.regression                  test_ram.aleatoria failed\n                                                          File \"test_ram.py\", line 77, in aleatoria\n                                                        AssertionError: 7691 ciclos distintos del modelo\n                                                        assert 7691 == 0\nINFO     cocotb.regression                  running test_ram.arranque (4/4)\nWARNING  cocotb.regression                  test_ram.arranque failed\n                                                          File \"test_ram.py\", line 89, in arranque\n                                                        AssertionError: 5 ciclos distintos del modelo\n                                                        assert 5 == 0\nINFO     cocotb.regression                  ***************************************************************************************\n                                                        ** test_ram.llena_y_lee            FAIL       10260.00           0.07     147128.13  **\n                                                        ** test_ram.lee_mientras_escribe   FAIL          81.00           0.00     120733.70  **\n                                                        ** test_ram.aleatoria              FAIL       60661.00           0.45     134710.79  **\n                                                        ** test_ram.arranque               FAIL          91.00           0.00      83723.66  **\n                                                        ***************************************************************************************",
+   "segundos_banco": 1.1,
+   "tipo_fallo": "reset",
+   "segundos_juez": 1.1
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 8.0,
+   "tokens": 424,
+   "tokens_prompt": 3001,
+   "lineas": 41,
+   "objetivo": "ram",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_ram/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.3
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 1026,
+    "senales": [
+     "rval"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_ram"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_ram.llena_y_lee failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_ram.py\", line 56, in llena_y_lee\n                                                            errores += dut.rdata.value.to_unsigned() != dato\n                                                          File \"handle.py\", line 461, in __getattr__\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: ram contains no child object named rdata. Did you mean: 'wdata'?\nINFO     cocotb.regression                  running test_ram.lee_mientras_escribe (2/4)\nWARNING  cocotb.regression                  test_ram.lee_mientras_escribe failed\n                                                          File \"test_ram.py\", line 65, in lee_mientras_escribe\nINFO     cocotb.regression                  running test_ram.aleatoria (3/4)\nWARNING  cocotb.regression                  test_ram.aleatoria failed\n                                                          File \"test_ram.py\", line 77, in aleatoria\nINFO     cocotb.regression                  running test_ram.arranque (4/4)\nWARNING  cocotb.regression                  test_ram.arranque failed\n                                                          File \"traza.py\", line 39, in captura\nINFO     cocotb.regression                  ***************************************************************************************\n                                                        ** test_ram.llena_y_lee            FAIL       10260.00           0.07     147730.60  **\n                                                        ** test_ram.lee_mientras_escribe   FAIL          40.00           0.00     126876.58  **\n                                                        ** test_ram.aleatoria              FAIL         680.00           0.01      50457.98  **\n                                                        ** test_ram.arranque               FAIL          10.00           0.00      49615.47  **\n                                                        ***************************************************************************************",
+   "segundos_banco": 0.7,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.7
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 8.5,
+   "tokens": 446,
+   "tokens_prompt": 3863,
+   "lineas": 43,
+   "objetivo": "ram",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_ram/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.3
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 1026,
+    "senales": [
+     "rval"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_ram"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_ram.llena_y_lee failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_ram.py\", line 56, in llena_y_lee\n                                                            errores += dut.rdata.value.to_unsigned() != dato\n                                                          File \"handle.py\", line 461, in __getattr__\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: ram contains no child object named rdata. Did you mean: 'wdata'?\nINFO     cocotb.regression                  running test_ram.lee_mientras_escribe (2/4)\nWARNING  cocotb.regression                  test_ram.lee_mientras_escribe failed\n                                                          File \"test_ram.py\", line 65, in lee_mientras_escribe\nINFO     cocotb.regression                  running test_ram.aleatoria (3/4)\nWARNING  cocotb.regression                  test_ram.aleatoria failed\n                                                          File \"test_ram.py\", line 77, in aleatoria\nINFO     cocotb.regression                  running test_ram.arranque (4/4)\nWARNING  cocotb.regression                  test_ram.arranque failed\n                                                          File \"traza.py\", line 39, in captura\nINFO     cocotb.regression                  ***************************************************************************************\n                                                        ** test_ram.llena_y_lee            FAIL       10260.00           0.07     140778.39  **\n                                                        ** test_ram.lee_mientras_escribe   FAIL          40.00           0.00     108268.46  **\n                                                        ** test_ram.aleatoria              FAIL         680.00           0.01      47100.47  **\n                                                        ** test_ram.arranque               FAIL          10.00           0.00      46896.17  **\n                                                        ***************************************************************************************",
+   "segundos_banco": 0.7,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.7
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

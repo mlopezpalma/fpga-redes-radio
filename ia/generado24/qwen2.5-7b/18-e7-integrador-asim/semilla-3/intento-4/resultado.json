@@ -1,0 +1,33 @@
+{
+ "intento": 4,
+ "segundos_generacion": 7.4,
+ "tokens": 375,
+ "tokens_prompt": 4131,
+ "lineas": 23,
+ "objetivo": "integrador_asim",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_integrador_asim/icarus": {
+   "pasan": 0,
+   "fallan": 5,
+   "segundos": 0.2
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 2,
+  "senales": [
+   "sat",
+   "y"
+  ],
+  "tipo": "reset",
+  "prueba": "test_integrador_asim"
+ },
+ "errores_sim": "ref[k][1]:\n                                                          File \"_logic_array.py\", line 806, in to_signed\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_integrador_asim.extremos (2/5)\nWARNING  cocotb.regression                  test_integrador_asim.extremos failed\n                                                          File \"test_integrador_asim.py\", line 58, in extremos\nINFO     cocotb.regression                  running test_integrador_asim.huecos_y_reset (3/5)\nWARNING  cocotb.regression                  test_integrador_asim.huecos_y_reset failed\n                                                          File \"test_integrador_asim.py\", line 67, in huecos_y_reset\nINFO     cocotb.regression                  running test_integrador_asim.aleatoria (4/5)\nWARNING  cocotb.regression                  test_integrador_asim.aleatoria failed\n                                                          File \"test_integrador_asim.py\", line 76, in aleatoria\nINFO     cocotb.regression                  running test_integrador_asim.frontera (5/5)\nWARNING  cocotb.regression                  test_integrador_asim.frontera failed\n                                                          File \"test_integrador_asim.py\", line 88, in frontera\nINFO     cocotb.regression                  *********************************************************************************************\n                                                        ** test_integrador_asim.saturacion       FAIL          20.00           0.00      40342.42  **\n                                                        ** test_integrador_asim.extremos         FAIL          30.00           0.00     108751.59  **\n                                                        ** test_integrador_asim.huecos_y_reset   FAIL          30.00           0.00      38295.54  **\n                                                        ** test_integrador_asim.aleatoria        FAIL          30.00           0.01       3723.06  **\n                                                        ** test_integrador_asim.frontera         FAIL          30.00           0.00     122303.69  **\n                                                        *********************************************************************************************",
+ "segundos_banco": 0.6,
+ "tipo_fallo": "reset"
+}

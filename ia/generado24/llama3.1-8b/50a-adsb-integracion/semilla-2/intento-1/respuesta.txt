@@ -1,0 +1,63 @@
+Aquí te dejo el código en C99 para Linux en la KV260 con la IP mapeada por `/dev/uio0` (mmap de su rango):
+```c
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+// Incluye la cabecera generada ip/sw/adsb.h
+#include "ip/sw/adsb.h"
+
+int adsb_inicia(uintptr_t base, unsigned umbral) {
+    // Comprueba el ID del periférico
+    if (ADSB_ID != adsb_comprueba(base)) return -1;
+
+    // Escribe UMBRAL con valor de entrada
+    adsb_pon_umbral_valor(base, umbral);
+
+    // Borra MSG y DESB
+    adsb_borra_estado_msg(base);
+    adsb_borra_estado_desb(base);
+
+    // Pone CTRL.IRQ_EN a 1
+    adsb_pon_ctrl_irq_en(base, ADSB_PON(ADSB_CTRL, 1));
+
+    return 0;
+}
+
+int adsb_atiende(uintptr_t base) {
+    // Si DESB está a 1 lo borra y devuelve -1
+    if (adsb_estado_desb(base)) {
+        adsb_borra_estado_desb(base);
+        return -1;
+    }
+
+    // Si MSG está a 1 lo borra y devuelve la OCUPACION del FIFO (mensajes que quedan por leer)
+    if (adsb_estado_msg(base)) {
+        adsb_borra_estado_msg(base);
+        return adsb_ocupacion_valor(base);
+    }
+
+    // Si no, devuelve 0
+    return 0;
+}
+
+int main() {
+    // Simula el mapa con un vector de tamaño ADSB_TAMANO
+    uint32_t base = (uintptr_t)malloc(ADSB_TAMANO);
+
+    // Inicializa los campos del periférico
+    adsb_inicia(base, ADSB_UMBRAL_RESET);
+
+    // Simula interrupciones y llama a adsb_atiende()
+    for (int i = 0; i < 10; i++) {
+        int result = adsb_atiende(base);
+        printf("Interrupción %d: resultado = %d\n", i, result);
+    }
+
+    // Liberar memoria
+    free(base);
+
+    return 0;
+}
+```
+Recuerda que debes compilar con `gcc -std=c99 -Wall -Werror contra hdl/50a-adsb/ip/sw/adsb.h adsb.c` y tener la cabecera generada `ip/sw/adsb.h` en el mismo directorio.

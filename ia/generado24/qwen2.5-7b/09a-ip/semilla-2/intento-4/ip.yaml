@@ -1,0 +1,37 @@
+nombre: arbitro
+titulo: Arbitro de turno rotatorio (N=4)
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: arb_ts
+  ficheros: [rtl/arbitro.v]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilitación}
+  - nombre: ESTADO
+    acceso: ro
+    campos:
+      - {nombre: GNT, bits: "[3:0]", acceso: ro, puerto: gnt, descripcion: Solicitudes servidas}
+flujos:
+  entrada:
+    - nombre: req
+      datos: req
+      valido: req_val
+      listo: "~req_rdy"
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.GNT], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: gnt_o, puerto: gnt_o, descripcion: Solicitudes servidas (salida), reposo: 0b1101}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {req: "15 + [0]*45"}
+      salidas: {gnt: "modelo.arbitro(req)"}

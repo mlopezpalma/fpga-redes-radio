@@ -1,0 +1,79 @@
+{
+ "id": "24a-sdram-ip",
+ "capitulo": 24,
+ "tipo": "ip",
+ "juez": "ip-yaml",
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "yaml",
+ "adjuntos": [
+  "herramientas/ip.py (cabecera: el formato de ip.yaml)",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 17.5,
+   "tokens": 609,
+   "tokens_prompt": 8615,
+   "espera_cerrojo": 0.0,
+   "lineas": 47,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml ilegible",
+   "errores": "  File \"parser.py\", line 549, in parse_flow_mapping_key\n    raise ParserError(\"while parsing a flow mapping\", self.marks[-1],\nyaml.parser.ParserError: while parsing a flow mapping\n  in \"<unicode string>\", line 46, column 63:\n     ... registros: {CTRL.EN: 1}, flujo: {pet_val: [1], pet_listo: [0]*30 ... \n                                         ^\nexpected ',' or '}', but got '<alias>'\n  in \"<unicode string>\", line 46, column 92:\n     ... o: {pet_val: [1], pet_listo: [0]*30 + [1]}, ciclos: 300, para: { ... \n                                         ^",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 13.2,
+   "tokens": 611,
+   "tokens_prompt": 9422,
+   "espera_cerrojo": 0.0,
+   "lineas": 54,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml ilegible",
+   "errores": "  File \"parser.py\", line 438, in parse_block_mapping_key\n    raise ParserError(\"while parsing a block mapping\", self.marks[-1],\nyaml.parser.ParserError: while parsing a block mapping\n  in \"<unicode string>\", line 50, column 11:\n              pet_val: [1]\n              ^\nexpected <block end>, but found '<alias>'\n  in \"<unicode string>\", line 51, column 25:\n              pet_listo: [0]*30 + [1]\n                            ^",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 13.4,
+   "tokens": 613,
+   "tokens_prompt": 10183,
+   "espera_cerrojo": 0.0,
+   "lineas": 54,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml ilegible",
+   "errores": "  File \"parser.py\", line 438, in parse_block_mapping_key\n    raise ParserError(\"while parsing a block mapping\", self.marks[-1],\nyaml.parser.ParserError: while parsing a block mapping\n  in \"<unicode string>\", line 51, column 13:\n              - pet_listo: [0]*30 + [1]\n                ^\nexpected <block end>, but found '<alias>'\n  in \"<unicode string>\", line 51, column 27:\n              - pet_listo: [0]*30 + [1]\n                              ^",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 15.2,
+   "tokens": 682,
+   "tokens_prompt": 10955,
+   "espera_cerrojo": 0.0,
+   "lineas": 54,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "24a-sdram: ERROR yosys no lee el núcleo: sdram_ctrl.v:6: ERROR:Can't find object for defparam `B`!",
+   "segundos_juez": 0.3
+  }
+ ],
+ "fin": true
+}

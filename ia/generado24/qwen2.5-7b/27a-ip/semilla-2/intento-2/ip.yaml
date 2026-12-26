@@ -1,0 +1,68 @@
+nombre: biquad
+titulo: Biquad
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: biquad_ts
+  ficheros: [rtl/biquad_ts.v]
+  datos: []
+  reloj: clk
+  reset: rst
+parametros:
+  W: {valor: 16, descripcion: bits de entrada y salida}
+  C: {valor: 18, descripcion: bits de los coeficientes}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el filtro}
+      - {nombre: MODE, bits: "1", acceso: rw, reset: 0, puerto: modo, descripcion: redondeo (0) o trunca (1)}
+      - {nombre: RE, bits: "2", acceso: rw, reset: 0, puerto: re, descripcion: realimentación del error}
+      - {nombre: SAT, bits: "3", acceso: w1c, reset: 0, puerto: sat, descripcion: satura (1) o no (0)}
+  - nombre: ESTADO
+    campos:
+      - {nombre: DESB, bits: "7-4", acceso: ro, puerto: desb, descripcion: desbordado}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: ...
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.DESB], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: salida de PWM, reposo: 1}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.biquad(x, coeficientes, CTRL.MODE, CTRL.SAT, CTRL.W, CTRL.C)"}
+    - nombre: resonador
+      programa: {CTRL.EN: 1, CTRL.MODE: 0, CTRL.RE: 1, CTRL.SAT: 0, coeficientes: [23846, 0, -23795, -1, 0]}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.biquad(x, coeficientes, CTRL.MODE, CTRL.SAT, CTRL.W, CTRL.C)"}
+    - nombre: truncando
+      programa: {CTRL.EN: 1, CTRL.MODE: 1, CTRL.RE: 1, CTRL.SAT: 0, coeficientes: [23846, 0, -23795, -1, 0]}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.biquad(x, coeficientes, CTRL.MODE, CTRL.SAT, CTRL.W, CTRL.C)"}
+    - nombre: vuelta
+      programa: {CTRL.EN: 1, CTRL.MODE: 0, CTRL.RE: 0, CTRL.SAT: 0, coeficientes: [23846, 0, -23795, -1, 0]}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.biquad(x, coeficientes, CTRL.MODE, CTRL.SAT, CTRL.W, CTRL.C)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}

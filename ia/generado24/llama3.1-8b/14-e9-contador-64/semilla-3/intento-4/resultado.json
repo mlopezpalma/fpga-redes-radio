@@ -1,0 +1,32 @@
+{
+ "intento": 4,
+ "segundos_generacion": 17.2,
+ "tokens": 898,
+ "tokens_prompt": 4931,
+ "lineas": 84,
+ "objetivo": "contador64_avalon",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_contador64/icarus": {
+   "pasan": 0,
+   "fallan": 2,
+   "segundos": 0.2
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 0,
+  "senales": [
+   "avs_waitrequest"
+  ],
+  "tipo": "reset",
+  "prueba": "test_contador64"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_contador64.atomica failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_contador64.py\", line 40, in atomica\n                                                            self.errores += d.avs_readdata.value.to_unsigned() != self.mod.readdata\n                                                          File \"_logic_array.py\", line 792, in to_unsigned\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_contador64.aleatoria (2/2)\nWARNING  cocotb.regression                  test_contador64.aleatoria failed\n                                                          File \"test_contador64.py\", line 70, in aleatoria\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_contador64.atomica        FAIL          35.00           0.00      57621.89  **\n                                                        ** test_contador64.aleatoria      FAIL          35.00           0.00     105997.97  **\n                                                        **************************************************************************************",
+ "segundos_banco": 0.6,
+ "tipo_fallo": "reset"
+}

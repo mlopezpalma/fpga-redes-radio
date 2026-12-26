@@ -1,0 +1,33 @@
+{
+ "intento": 1,
+ "segundos_generacion": 19.2,
+ "tokens": 1089,
+ "tokens_prompt": 404,
+ "lineas": 89,
+ "objetivo": "tmds_dec",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_tmds_dec/icarus": {
+   "pasan": 0,
+   "fallan": 2,
+   "segundos": 0.8
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 0,
+  "senales": [
+   "c",
+   "d"
+  ],
+  "tipo": "reset",
+  "prueba": "test_tmds_dec"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_tmds_dec.todos_los_caracteres failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_tmds_dec.py\", line 42, in todos_los_caracteres\n                                                            assert errores == 0, f\"{errores} salidas distintas de la entrada del codificador\"\n                                                        AssertionError: 2365 salidas distintas de la entrada del codificador\n                                                        assert 2365 == 0\nINFO     cocotb.regression                  running test_tmds_dec.aleatoria (2/2)\nWARNING  cocotb.regression                  test_tmds_dec.aleatoria failed\n                                                          File \"test_tmds_dec.py\", line 54, in aleatoria\n                                                        AssertionError: 10237 salidas distintas de la entrada del codificador\n                                                        assert 10237 == 0\nINFO     cocotb.regression                  ********************************************************************************************\n                                                        ** test_tmds_dec.todos_los_caracteres   FAIL       23835.00           0.12     197136.15  **\n                                                        ** test_tmds_dec.aleatoria              FAIL      100985.00           0.51     199027.73  **\n                                                        ********************************************************************************************",
+ "segundos_banco": 1.3,
+ "tipo_fallo": "reset"
+}

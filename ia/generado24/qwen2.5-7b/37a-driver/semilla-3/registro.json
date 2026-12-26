@@ -1,0 +1,78 @@
+{
+ "id": "37a-driver",
+ "capitulo": 37,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "hdl/37a-hamming/ip/sw/secded.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 7.4,
+   "tokens": 405,
+   "tokens_prompt": 1067,
+   "espera_cerrojo": 0.0,
+   "lineas": 30,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "16 |     volatile uint32_t *globs = &secded_simples, *doubles = &secded_dobles, *overflow = &secded_desbordes;\n      |                                 ^~~~~~~~~~~~~~\nsecded_irq.c:16:61: error: ‘secded_dobles’ undeclared (first use in this function)\n   16 |     volatile uint32_t *globs = &secded_simples, *doubles = &secded_dobles, *overflow = &secded_desbordes;\n      |                                                             ^~~~~~~~~~~~~\nsecded_irq.c:16:89: error: ‘secded_desbordes’ undeclared (first use in this function)\n   16 |     volatile uint32_t *globs = &secded_simples, *doubles = &secded_dobles, *overflow = &secded_desbordes;\n      |                                                                                         ^~~~~~~~~~~~~~~~\nsecded_irq.c:17:9: error: implicit declaration of function ‘SECDED_CAMPO’ [-Werror=implicit-function-declaration]\n   17 |     if (SECDED_CAMPO(estado, SECDED_ESTADO_SIMPLE_MSK)) (*globs)++;\n      |         ^~~~~~~~~~~~\nsecded_irq.c:17:30: error: ‘SECDED_ESTADO_SIMPLE_MSK’ undeclared (first use in this function)\n   17 |     if (SECDED_CAMPO(estado, SECDED_ESTADO_SIMPLE_MSK)) (*globs)++;\n      |                              ^~~~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c:18:30: error: ‘SECDED_ESTADO_DOBLE_MSK’ undeclared (first use in this function)\n   18 |     if (SECDED_CAMPO(estado, SECDED_ESTADO_DOBLE_MSK)) {\n      |                              ^~~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c:19:46: error: ‘SECDED_SINDROME_OFS’ undeclared (first use in this function)\n   19 |         uint32_t sindrome = SECDED_REG(base, SECDED_SINDROME_OFS);\n      |                                              ^~~~~~~~~~~~~~~~~~~\nsecded_irq.c:20:9: error: ‘secded_ultimo_sindrome’ undeclared (first use in this function)\n   20 |         secded_ultimo_sindrome = sindrome;\n      |         ^~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c:23:30: error: ‘SECDED_ESTADO_DESB_PAL_MSK’ undeclared (first use in this function)\n   23 |     if (SECDED_CAMPO(estado, SECDED_ESTADO_DESB_PAL_MSK) || SECDED_CAMPO(estado, SECDED_ESTADO_DESB_DEC_MSK)) {\n      |                              ^~~~~~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c:23:82: error: ‘SECDED_ESTADO_DESB_DEC_MSK’ undeclared (first use in this function)\n   23 |     if (SECDED_CAMPO(estado, SECDED_ESTADO_DESB_PAL_MSK) || SECDED_CAMPO(estado, SECDED_ESTADO_DESB_DEC_MSK)) {\n      |                                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 7.7,
+   "tokens": 417,
+   "tokens_prompt": 2224,
+   "espera_cerrojo": 0.0,
+   "lineas": 32,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "first use in this function)\n   14 |     uint32_t estado = SECDED_REG(base, SECDED_ESTADO_OFS);\n      |                                        ^~~~~~~~~~~~~~~~~\nsecded_irq.c:16:33: error: ‘secded_simples’ undeclared (first use in this function)\n   16 |     volatile uint32_t *globs = &secded_simples;\n      |                                 ^~~~~~~~~~~~~~\nsecded_irq.c:17:35: error: ‘secded_dobles’ undeclared (first use in this function)\n   17 |     volatile uint32_t *doubles = &secded_dobles;\n      |                                   ^~~~~~~~~~~~~\nsecded_irq.c:18:36: error: ‘secded_desbordes’ undeclared (first use in this function)\n   18 |     volatile uint32_t *overflow = &secded_desbordes;\n      |                                    ^~~~~~~~~~~~~~~~\nsecded_irq.c:19:9: error: implicit declaration of function ‘SECDED_CAMPO’ [-Werror=implicit-function-declaration]\n   19 |     if (SECDED_CAMPO(estado, SECDED_ESTADO_SIMPLE_MSK)) (*globs)++;\n      |         ^~~~~~~~~~~~\nsecded_irq.c:19:30: error: ‘SECDED_ESTADO_SIMPLE_MSK’ undeclared (first use in this function)\n   19 |     if (SECDED_CAMPO(estado, SECDED_ESTADO_SIMPLE_MSK)) (*globs)++;\n      |                              ^~~~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c:20:30: error: ‘SECDED_ESTADO_DOBLE_MSK’ undeclared (first use in this function)\n   20 |     if (SECDED_CAMPO(estado, SECDED_ESTADO_DOBLE_MSK)) {\n      |                              ^~~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c:21:46: error: ‘SECDED_SINDROME_OFS’ undeclared (first use in this function)\n   21 |         uint32_t sindrome = SECDED_REG(base, SECDED_SINDROME_OFS);\n      |                                              ^~~~~~~~~~~~~~~~~~~\nsecded_irq.c:22:9: error: ‘secded_ultimo_sindrome’ undeclared (first use in this function)\n   22 |         secded_ultimo_sindrome = sindrome;\n      |         ^~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c:25:30: error: ‘SECDED_ESTADO_DESB_PAL_MSK’ undeclared (first use in this function)\n   25 |     if (SECDED_CAMPO(estado, SECDED_ESTADO_DESB_PAL_MSK) || SECDED_CAMPO(estado, SECDED_ESTADO_DESB_DEC_MSK)) {\n      |                              ^~~~~~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c:25:82: error: ‘SECDED_ESTADO_DESB_DEC_MSK’ undeclared (first use in this function)\n   25 |     if (SECDED_CAMPO(estado, SECDED_ESTADO_DESB_PAL_MSK) || SECDED_CAMPO(estado, SECDED_ESTADO_DESB_DEC_MSK)) {\n      |                                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 8.0,
+   "tokens": 417,
+   "tokens_prompt": 3391,
+   "espera_cerrojo": 0.0,
+   "lineas": 32,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "first use in this function)\n   14 |     uint32_t estado = SECDED_REG(base, SECDED_ESTADO_OFS);\n      |                                        ^~~~~~~~~~~~~~~~~\nsecded_irq.c:16:33: error: ‘secded_simples’ undeclared (first use in this function)\n   16 |     volatile uint32_t *globs = &secded_simples;\n      |                                 ^~~~~~~~~~~~~~\nsecded_irq.c:17:35: error: ‘secded_dobles’ undeclared (first use in this function)\n   17 |     volatile uint32_t *doubles = &secded_dobles;\n      |                                   ^~~~~~~~~~~~~\nsecded_irq.c:18:36: error: ‘secded_desbordes’ undeclared (first use in this function)\n   18 |     volatile uint32_t *overflow = &secded_desbordes;\n      |                                    ^~~~~~~~~~~~~~~~\nsecded_irq.c:19:9: error: implicit declaration of function ‘SECDED_CAMPO’ [-Werror=implicit-function-declaration]\n   19 |     if (SECDED_CAMPO(estado, SECDED_ESTADO_SIMPLE_MSK)) (*globs)++;\n      |         ^~~~~~~~~~~~\nsecded_irq.c:19:30: error: ‘SECDED_ESTADO_SIMPLE_MSK’ undeclared (first use in this function)\n   19 |     if (SECDED_CAMPO(estado, SECDED_ESTADO_SIMPLE_MSK)) (*globs)++;\n      |                              ^~~~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c:20:30: error: ‘SECDED_ESTADO_DOBLE_MSK’ undeclared (first use in this function)\n   20 |     if (SECDED_CAMPO(estado, SECDED_ESTADO_DOBLE_MSK)) {\n      |                              ^~~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c:21:46: error: ‘SECDED_SINDROME_OFS’ undeclared (first use in this function)\n   21 |         uint32_t sindrome = SECDED_REG(base, SECDED_SINDROME_OFS);\n      |                                              ^~~~~~~~~~~~~~~~~~~\nsecded_irq.c:22:9: error: ‘secded_ultimo_sindrome’ undeclared (first use in this function)\n   22 |         secded_ultimo_sindrome = sindrome;\n      |         ^~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c:25:30: error: ‘SECDED_ESTADO_DESB_PAL_MSK’ undeclared (first use in this function)\n   25 |     if (SECDED_CAMPO(estado, SECDED_ESTADO_DESB_PAL_MSK) || SECDED_CAMPO(estado, SECDED_ESTADO_DESB_DEC_MSK)) {\n      |                              ^~~~~~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c:25:82: error: ‘SECDED_ESTADO_DESB_DEC_MSK’ undeclared (first use in this function)\n   25 |     if (SECDED_CAMPO(estado, SECDED_ESTADO_DESB_PAL_MSK) || SECDED_CAMPO(estado, SECDED_ESTADO_DESB_DEC_MSK)) {\n      |                                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 21.0,
+   "tokens": 1089,
+   "tokens_prompt": 4558,
+   "espera_cerrojo": 0.0,
+   "lineas": 42,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "TADO_DOBLE_MSK)) {\n      |                              ^~~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c:11:48: note: in definition of macro ‘SECDED_CAMPO’\n   11 | #define SECDED_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                                ^\nsecded_irq.c:31:46: error: ‘SECDED_SINDROME_OFS’ undeclared (first use in this function)\n   31 |         uint32_t sindrome = SECDED_REG(base, SECDED_SINDROME_OFS);\n      |                                              ^~~~~~~~~~~~~~~~~~~\nsecded_irq.c:35:30: error: ‘SECDED_ESTADO_DESB_PAL_MSK_MSK’ undeclared (first use in this function)\n   35 |     if (SECDED_CAMPO(estado, SECDED_ESTADO_DESB_PAL_MSK) || SECDED_CAMPO(estado, SECDED_ESTADO_DESB_DEC_MSK)) {\n      |                              ^~~~~~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c:11:36: note: in definition of macro ‘SECDED_CAMPO’\n   11 | #define SECDED_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                    ^\nsecded_irq.c:35:30: error: ‘SECDED_ESTADO_DESB_PAL_MSK_POS’ undeclared (first use in this function)\n   35 |     if (SECDED_CAMPO(estado, SECDED_ESTADO_DESB_PAL_MSK) || SECDED_CAMPO(estado, SECDED_ESTADO_DESB_DEC_MSK)) {\n      |                              ^~~~~~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c:11:48: note: in definition of macro ‘SECDED_CAMPO’\n   11 | #define SECDED_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                                ^\nsecded_irq.c:35:82: error: ‘SECDED_ESTADO_DESB_DEC_MSK_MSK’ undeclared (first use in this function)\n   35 |     if (SECDED_CAMPO(estado, SECDED_ESTADO_DESB_PAL_MSK) || SECDED_CAMPO(estado, SECDED_ESTADO_DESB_DEC_MSK)) {\n      |                                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c:11:36: note: in definition of macro ‘SECDED_CAMPO’\n   11 | #define SECDED_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                    ^\nsecded_irq.c:35:82: error: ‘SECDED_ESTADO_DESB_DEC_MSK_POS’ undeclared (first use in this function)\n   35 |     if (SECDED_CAMPO(estado, SECDED_ESTADO_DESB_PAL_MSK) || SECDED_CAMPO(estado, SECDED_ESTADO_DESB_DEC_MSK)) {\n      |                                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c:11:48: note: in definition of macro ‘SECDED_CAMPO’\n   11 | #define SECDED_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                                ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true
+}

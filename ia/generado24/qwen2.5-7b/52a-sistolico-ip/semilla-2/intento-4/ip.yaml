@@ -1,0 +1,48 @@
+nombre: sistolico
+titulo: Array Sistolico de Multiplicación Acumulada
+version: "1.0"
+nucleo:
+  modulo: systolic_array
+  ficheros: [rtl/systolic_array.v]
+  reloj: clk
+  reset: rst
+parametros:
+  N:     {valor: 4, descripcion: filas y columnas del array}
+  W:     {valor: 8, descripcion: bits de los elementos A[i][k] y B[k][j]}
+  ACC:   {valor: 24, descripcion: bits del acumulador C[i][j]}
+registros:
+  - nombre: CTRL
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita el array}
+  - nombre: ESTADO
+    campos:
+      - {nombre: C, bits: "15", acceso: ro, puerto: c_ultimo_ciclo, descripcion: Último ciclo con salida valída}
+      - {nombre: DESB, bits: "8", acceso: ro, puerto: desborde_fifo_salida, descripcion: Desbordamiento del FIFO de salida}
+flujos:
+  entrada:
+    - nombre: s_axis_ab
+      datos: [b_fila, a_col]
+      valido: ent_val
+      ultimo: ent_ult
+      usuario: ent_pri
+  salida:
+    - nombre: m_axis_c
+      datos: c
+      valido: sal_val
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.C, ESTADO.DESB], habilita: CTRL.EN}
+conduits:
+  - {nombre: a_col, puerto: a_col, reposo: 0}
+  - {nombre: b_fila, puerto: b_fila, reposo: 0}
+prueba:
+  parametros: {F_CLK: 100000000, N: 4, W: 8, ACC: 24}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {s_axis_ab: "[[0] * (N*W), [0] * (N*W)] + [[32767] * N, [0] * N]"}
+      salidas: {m_axis_c: "desempaqueta(modelo.producto(np.asarray(A, dtype=np.int128), np.asarray(B, dtype=np.int128)), N, ACC)"}
+  conduit:
+    - {nombre: a_col, programa: {PER: 5}, arranque: CTRL.EN, ciclos: 200, salidas: "{'c': [0] * (N*N*ACC)}"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {s_axis_ab: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}

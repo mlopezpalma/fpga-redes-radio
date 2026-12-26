@@ -1,0 +1,71 @@
+```yaml
+nombre: conmutador_axis
+titulo: Núcleo Conmutador AXI-Stream
+version: "1.0"
+modelo: modelo.py
+
+nucleo:
+  modulo: conmutador
+  ficheros: [rtl/conmutador.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 1}
+
+parametros:
+  M:     {valor: 4, descripcion: "Número de maestros"}
+  S:     {valor: 2, descripcion: "Número de esclavos"}
+  DW:    {valor: 16, descripcion: "Ancho de los flujos en bits"}
+
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: "Habilita el conmutador"}
+      - {nombre: F_COMPARTIDO, bits: "1", acceso: rw, reset: 0, puerto: compartido, descripcion: "Modo compartido"}
+      - {nombre: F_FIJA, bits: "2", acceso: rw, reset: 0, puerto: fija, descripcion: "Modo fijo"}
+
+flujos:
+  entrada:
+    - nombre: x
+      datos: s_tdata[63:0]
+      valido: s_tvalid[3:0]
+      listo: s_tready[3:0]
+      usuario: s_tdest[3:0]
+  salida:
+    - nombre: y
+      datos: m_tdata[31:0]
+      valido: m_tvalid[1:0]
+      listo: m_tready[1:0]
+      pide: lee
+      latencia: 1
+      fifo: 4
+      credito: x
+
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+
+conduits:
+  - {nombre: en, puerto: en, descripcion: "Habilita el conmutador", reposo: 0}
+  - {nombre: compartido, puerto: compartido, descripcion: "Modo compartido"}
+  - {nombre: fija, puerto: fija, descripcion: "Modo fijo"}
+
+prueba:
+  parametros: {F_CLK: 200000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: x0
+      programa: {CTRL.EN: 1}
+      entradas: {x_tdata[15:0]: "[32767] + [0]*45", s_tdest[3:0]: "0"}
+      salidas: {y_tdata[31:0]: "modelo.conmutador(x_tdata, 0)"}
+    - nombre: x1
+      programa: {CTRL.EN: 1}
+      entradas: {x_tdata[15:0]: "[32767] + [0]*45", s_tdest[3:0]: "1"}
+      salidas: {y_tdata[31:0]: "modelo.conmutador(x_tdata, 1)"}
+    - nombre: x2
+      programa: {CTRL.EN: 1}
+      entradas: {x_tdata[15:0]: "[32767] + [0]*45", s_tdest[3:0]: "2"}
+      salidas: {y_tdata[31:0]: "modelo.conmutador(x_tdata, 2)"}
+```

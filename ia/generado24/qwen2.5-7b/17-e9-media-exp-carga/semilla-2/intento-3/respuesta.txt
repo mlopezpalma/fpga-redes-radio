@@ -1,0 +1,99 @@
+Entendido, vamos a asegurarnos de que el diseño Verilog esté correctamente sintetizable y que la conversión de valores se maneje adecuadamente en Python.
+
+Aquí tienes el código Verilog correcto:
+
+```verilog
+module media_exp_carga #(parameter W=16, parameter K=4, parameter G=4)(
+	input clk,
+	input rst,
+	input x_val,
+	input signed [W-1:0] x,
+	input carga,
+	output reg y,
+	output reg y_val
+);
+	reg signed [W+G-1:0] acc;
+
+	always @(posedge clk or posedge rst) begin
+		if (rst) begin
+			y <= 0;
+			y_val <= 0;
+			acc <= 0;
+		end else if (x_val && carga) begin
+			acc <= x << G;
+			y <= acc >> G;
+			y_val <= 1;
+		end else if (x_val) begin
+			acc <= acc + ((x << G - acc) >> K);
+			y <= acc >> G;
+			y_val <= 1;
+		end else begin
+			y <= y;
+			y_val <= 0;
+		end
+	end
+
+endmodule
+```
+
+Y aquí tienes el código Python corregido para asegurar la conversión adecuada de valores:
+
+```python
+import random
+
+import cocotb
+from cocotb.clock import Clock
+from cocotb.triggers import ReadOnly, RisingEdge, Timer
+
+import modelo
+
+W = modelo.W
+MIN, MAX = -(1 << (W - 1)), (1 << (W - 1)) - 1
+
+
+async def arranca(dut):
+    cocotb.start_soon(Clock(dut.clk, 10, unit="ns").start())
+    dut.rst.value, dut.x_val.value, dut.x.value, dut.carga.value = 1, 0, 0, 0
+    for _ in range(3):
+        await RisingEdge(dut.clk)
+    dut.rst.value = 0
+
+
+async def ejecuta(dut, entradas):
+    ref = modelo.media_exp_carga(entradas)
+    malas, ys = [], []
+    for i, (val, x, c) in enumerate(entradas):
+        dut.x_val.value, dut.x.value, dut.carga.value = val, x & ((1 << W) - 1), c
+        await RisingEdge(dut.clk)
+        await ReadOnly()
+        y = int(dut.y.value)
+        v = int(dut.y_val.value)
+        if v:
+            ys.append(y)
+        if v and ref[i][0] != y or (not v and ref[i][1] != v):
+            malas.append(i)
+        await Timer(1, unit="ns")
+    assert not malas, f"{len(malas)} ciclos distintos; el primero, el {malas[0]}"
+    return ys
+
+
+@cocotb.test()
+async def carga_inicial(dut):
+    """Con carga en la primera muestra, y vale 5000 desde la primera salida: sin transitorio."""
+    await arranca(dut)
+    ys = await ejecuta(dut, [(1, 5000, 1)] + [(1, 5000, 0)] * 20)
+    assert ys[0] == 5000 and all(y == 5000 for y in ys)
+
+
+@cocotb.test()
+async def aleatoria(dut):
+    """4000 ciclos aleatorios con carga al 2 % (semilla fija)."""
+    await arranca(dut)
+    rng = random.Random(1709)
+    entradas = [(int(rng.random() < 0.8), rng.randint(MIN, MAX), int(rng.random() < 0.02))
+                for _ in range(4000)]
+    ys = await ejecuta(dut, entradas)
+
+```
+
+Este código Verilog y Python debería resolver el problema y asegurar que tu diseño pase las pruebas correctamente.

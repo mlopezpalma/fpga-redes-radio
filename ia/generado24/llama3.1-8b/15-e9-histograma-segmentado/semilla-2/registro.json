@@ -1,0 +1,83 @@
+{
+ "id": "15-e9-histograma-segmentado",
+ "capitulo": 15,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_histograma.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 14.2,
+   "tokens": 726,
+   "tokens_prompt": 2416,
+   "lineas": 75,
+   "objetivo": "histograma",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:44: syntax error\ngenerado.v:44: error: malformed statement\ngenerado.v:67: syntax error\ngenerado.v:67: Syntax in assignment statement l-value.\ngenerado.v:70: syntax error\ngenerado.v:70: Syntax in assignment statement l-value.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 11.6,
+   "tokens": 627,
+   "tokens_prompt": 3252,
+   "lineas": 84,
+   "objetivo": "histograma",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:45: syntax error\ngenerado.v:45: error: malformed statement\ngenerado.v:67: syntax error\ngenerado.v:67: Syntax in assignment statement l-value.\ngenerado.v:70: syntax error\ngenerado.v:70: Syntax in assignment statement l-value.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 11.9,
+   "tokens": 632,
+   "tokens_prompt": 3989,
+   "lineas": 81,
+   "objetivo": "histograma",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:69: syntax error\ngenerado.v:69: Syntax in assignment statement l-value.\ngenerado.v:72: syntax error\ngenerado.v:72: Syntax in assignment statement l-value.\ngenerado.v:77: syntax error\ngenerado.v:77: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 11.3,
+   "tokens": 595,
+   "tokens_prompt": 4731,
+   "lineas": 82,
+   "objetivo": "histograma",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:32: syntax error\ngenerado.v:32: Syntax in assignment statement l-value.\ngenerado.v:35: syntax error\ngenerado.v:35: Syntax in assignment statement l-value.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

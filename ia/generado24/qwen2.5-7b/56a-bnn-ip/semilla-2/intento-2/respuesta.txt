@@ -1,0 +1,51 @@
+```yaml
+nombre: bnn
+titulo: Red Binaria con XNOR y Umbral
+version: "1.0"
+nucleo:
+  modulo: bnn_ts
+  ficheros: [rtl/bnn_ts.v]
+  datos: [rtl/w.hex, rtl/t.hex]
+  reloj: clk
+  reset: rst
+parametros:
+  N0: {valor: 784, descripcion: entradas}
+  N1: {valor: 128, descripcion: neuronas ocultas}
+  N2: {valor: 10, descripcion: salidas}
+  S: {valor: 16, descripcion: bits por neurona y ciclo}
+  P: {valor: 8, descripcion: neuronas en paralelo}
+  BT: {valor: 10, descripcion: bits de los umbrales y contadores}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: ent_val, descripcion: habilita la red}
+  - nombre: RESULTADO
+    acceso: ro
+    puerto: val_sal
+    campos:
+      - {nombre: CLASE, bits: "3:0", acceso: ro, reset: 0, descripción: índice de clase ganadora}
+      - {nombre: PUNTO, bits: "9:4", acceso: ro, reset: 0, descripción: puntaje de la clase ganadora}
+flujos:
+  entrada:
+    - nombre: IMAGEN
+      datos: ent_dato
+      valido: ent_val
+      listo: listo
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.EN}
+conduits:
+  - {nombre: CLASE, puerto: clase, descripción: índice de la clase ganadora}
+prueba:
+  parametros: {N0: 784, N1: 128, N2: 10, S: 16, P: 8, BT: 10}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: IMPULSO
+      programa: {CTRL.EN: 1}
+      entradas: {IMAGEN: "[32767] + [0]*45"}
+      salidas: {CLASE: "modelo.red(ent_dato, w, t, ent_dato)[0]"}
+  conduit:
+    - {nombre: ONDA, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {IMAGEN: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

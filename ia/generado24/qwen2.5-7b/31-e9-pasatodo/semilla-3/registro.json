@@ -1,0 +1,82 @@
+{
+ "id": "31-e9-pasatodo",
+ "capitulo": 31,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 6.6,
+   "tokens": 382,
+   "tokens_prompt": 571,
+   "lineas": 46,
+   "objetivo": "pasatodo",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:43: error: No function named `max' found in this context (pasatodo.sat).\ngenerado.v:43: error: Unable to elaborate statement in function sat.\ngenerado.v:25: error: Too many arguments (2, expecting 1) in call to function.\ngenerado.v:30: error: Too many arguments (2, expecting 1) in call to function.\n4 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 7.1,
+   "tokens": 415,
+   "tokens_prompt": 1097,
+   "lineas": 50,
+   "objetivo": "pasatodo",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:43: syntax error\ngenerado.v:43: error: Syntax error between internal '}' and closing '}' of repeat concatenation.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 7.2,
+   "tokens": 413,
+   "tokens_prompt": 1592,
+   "lineas": 50,
+   "objetivo": "pasatodo",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:43: syntax error\ngenerado.v:43: error: Syntax error between internal '}' and closing '}' of repeat concatenation.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 7.4,
+   "tokens": 415,
+   "tokens_prompt": 2085,
+   "lineas": 50,
+   "objetivo": "pasatodo",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:25: error: Too many arguments (2, expecting 1) in call to function.\ngenerado.v:30: error: Too many arguments (2, expecting 1) in call to function.\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

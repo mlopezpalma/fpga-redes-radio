@@ -1,0 +1,77 @@
+nombre: extractor_cnn
+titulo: Extractor CNN de 55a
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: extractor_cnn_ts
+  ficheros: [rtl/extractor_cnn_ts.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {val_e: 0, sof_e: 0}
+parametros:
+  N:     {valor: 28, descripcion: anchura de la imagen}
+  F_CLK: {valor: 100000000, expone: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 1, puerto: en, descripcion: habilita}
+      - {nombre: IRQ_EN, bits: "1", acceso: w1c, puerto: irq_en, descripcion: habilita interrupción}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: conteo de píxeles por la cámara}
+flujos:
+  entrada:
+    - nombre: x
+      datos: [val_e, sof_e]
+      valido: val_x
+      listo: "~llena"
+      ultimo: sof_x
+      usuario: user_x
+      signo: true
+  salida:
+    - nombre: y
+      datos: [pix_s[7:0], sof_s, val_s]
+      valido: val_y
+      listo: "sin_listo"
+      pide: "pide"
+      latencia: 1
+      fifo: 32
+      credito: 8
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+prueba:
+  parametros:
+    F_CLK: 2000000
+  bucle:
+    rxd: txd
+  flujo:
+    - nombre: imagen
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*28*28"}
+      salidas: {y: "modelo.cnn(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.IRQ_EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+relojes:
+  - {nombre: wclk, puerto: wclk, reset: wrst, mhz: 150}
+nucleo.reloj: null
+flujos.salida[].relacion: "1:8"
+flujos.salida[].ultimo: "@cada 25"
+nativo: {bus: avalon, prefijo: avs_, latencia_lectura: 1, error: false, fuera_lee_cero: true}
+compuesta:
+  celdas: []
+  conexiones: []
+hls:
+  fuentes: [hls/extractor_cnn.cpp]
+  incluye: [hls/extractor_cnn.h]
+  funcion: extractor_cnn
+  argumentos:
+    - {nombre: x, tipo: "hls::stream<dato_t> &", interfaz: axis, sentido: entrada, signo: true}
+nucleo.anchos: {}
+flujos[].datos: [sal_re, sal_im]
+prueba.secuencia:
+  - {nombre: div, pasos: [{escribe: {DIVIDENDO: 1000}}, {espera: 10}, {lee: {COCIENTE: "1000 // 7"}}]}

@@ -1,0 +1,54 @@
+nombre: mac_doble
+titulo: MAC Doble
+version: "1.0"
+nucleo:
+  modulo: mac_doble_ts
+  ficheros: [rtl/mac_doble_ts.v]
+  datos: []
+  reloj: clk
+  reset: rst
+parametros:
+  NLOG: {valor: 10, descripcion: log2 del número de productos}
+  G:    {valor: 7,   descripcion: grupos por acumulador}
+  WA:   {expone: true, valor: $clog2(NLOG) + 16, descripcion: anchura de los acumuladores}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: activación}
+  - nombre: ESTADO
+    acceso: ro
+    puerto: estado
+    campos:
+      - {nombre: Y, bits: "15:8", acceso: ro, reset: 0, reset_val: 0, puerto: y2, descripcion: salida y2}
+      - {nombre: DESB, bits: "7:0", acceso: ro, reset: 0, reset_val: 0, puerto: w1c, descripcion: desbordamiento de w1}
+flujos:
+  entrada:
+    - nombre: x
+      datos: a
+      valido: val
+      listo: "~llena"
+      ultimo: ~ultimo
+      signo: true
+  salida:
+    - nombre: y
+      datos: {y2: "y[15:8]", y1: "y[7:0]"}
+      valido: val_sal
+      listo: "listo"
+      pide: lee
+      latencia: 1
+      fifo: 16
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.Y, ESTADO.DESB], habilita: CTRL.IRQ_EN}
+conduits:
+  - nombre: val_sal
+    puerto: val_sal
+prueba:
+  parametros: {F_CLK: 200000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {a: "[32767] + [0]*45"}
+      salidas: {y: "modelo.mac_doble(a, w1s, w2s, D, True)"}

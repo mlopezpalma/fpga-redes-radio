@@ -1,0 +1,44 @@
+nombre: mlp_hls4ml
+titulo: Red de 64-16-10 con pesos escritos por hls4ml
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: mlp_ts
+  ficheros: [rtl/hls/mlp_hls4ml.v, rtl/mlp_hls4ml.v]
+  datos: [rom0.hex, rom1.hex]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  BZ: {valor: 21}
+registros:
+- nombre: CTRL
+  descripcion: Control
+  campos:
+    - {nombre: EN, acceso: rw, puerto: en, descripcion: Habilitación}
+- {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: Cuenta de entradas}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: ~llena
+      signo: true
+  salida:
+    - nombre: z
+      datos: z
+      valido: z_val
+      pide: lee
+      fifo: 4
+      credito: x
+interrupciones:
+- {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+- {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}
+prueba:
+  parametros: {}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {z: "modelo.red(pix, {'W1': W1, 'b1': b1, 'W2': W2, 'b2': b2, 'desp_b1': desp_b1, 'desp_h': desp_h, 'bits_h': bits_h, 'desp_b2': desp_b2, 'frac_z': frac_z})"}

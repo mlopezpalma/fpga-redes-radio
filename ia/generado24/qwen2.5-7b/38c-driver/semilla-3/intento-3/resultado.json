@@ -1,0 +1,14 @@
+{
+ "intento": 3,
+ "segundos_generacion": 5.0,
+ "tokens": 256,
+ "tokens_prompt": 3163,
+ "espera_cerrojo": 0.0,
+ "lineas": 20,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "sin la cabecera",
+ "errores": "pwm_lazo.c: In function ‘pwm_inicia’:\npwm_lazo.c:4:20: error: implicit declaration of function ‘pwm_centrado_comprueba’ [-Werror=implicit-function-declaration]\n    4 |     if (per < 2 || pwm_centrado_comprueba(base) == -1) return -1;\n      |                    ^~~~~~~~~~~~~~~~~~~~~~\npwm_lazo.c:5:5: error: implicit declaration of function ‘pwm_centrado_pon_per_valor’ [-Werror=implicit-function-declaration]\n    5 |     pwm_centrado_pon_per_valor(base, per);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~\npwm_lazo.c:6:5: error: implicit declaration of function ‘pwm_centrado_pon_tm_valor’ [-Werror=implicit-function-declaration]\n    6 |     pwm_centrado_pon_tm_valor(base, tm);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~\npwm_lazo.c:7:5: error: implicit declaration of function ‘pwm_centrado_pon_ciclo_valor’ [-Werror=implicit-function-declaration]\n    7 |     pwm_centrado_pon_ciclo_valor(base, 0);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\npwm_lazo.c:8:5: error: implicit declaration of function ‘pwm_centrado_borra_estado_valle’ [-Werror=implicit-function-declaration]\n    8 |     pwm_centrado_borra_estado_valle(base);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\npwm_lazo.c:9:5: error: implicit declaration of function ‘pwm_centrado_pon_ctrl_en’ [-Werror=implicit-function-declaration]\n    9 |     pwm_centrado_pon_ctrl_en(base, 1);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~\npwm_lazo.c:10:5: error: implicit declaration of function ‘pwm_centrado_pon_ctrl_irq_en’ [-Werror=implicit-function-declaration]\n   10 |     pwm_centrado_pon_ctrl_irq_en(base, 1);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\npwm_lazo.c: In function ‘pwm_valle’:\npwm_lazo.c:15:35: error: ‘PWM_CENTRADO_PER_VALOR_POS’ undeclared (first use in this function)\n   15 |     uint32_t ciclo = (u + umax) * PWM_CENTRADO_PER_VALOR_POS / (2 * umax);\n      |                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~\npwm_lazo.c:15:35: note: each undeclared identifier is reported only once for each function it appears in\npwm_lazo.c:16:17: error: ‘PWM_CENTRADO_PER_VALOR_MSK’ undeclared (first use in this function)\n   16 |     if (ciclo > PWM_CENTRADO_PER_VALOR_MSK) ciclo = PWM_CENTRADO_PER_VALOR_MSK;\n      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

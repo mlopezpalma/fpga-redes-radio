@@ -1,0 +1,58 @@
+```yaml
+nombre: secded
+titulo: Código de Hamming SECDED (72,64)
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: secded_ts
+  ficheros: [rtl/secded_ts.v]
+parametros:
+  K: {valor: 64, descripcion: "Número de bits de dato"}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: "Habilita el codificador/decodificador"}
+  - nombre: ESTADO
+    acceso: ro
+    puerto: estado
+    campos:
+      - {nombre: SIMPLE, bits: "6", w1c: [FIN], reset: 0, descripcion: "Error simple (posición del error)"}
+      - {nombre: DOBLE, bits: "7", w1c: [FIN], reset: 0, descripcion: "Error doble"}
+      - {nombre: DESBORDO_COD, bits: "8", w1c: [FIN], reset: 0, descripcion: "Desbordamiento codificador"}
+      - {nombre: DESBORDO_DECO, bits: "9", w1c: [FIN], reset: 0, descripcion: "Desbordamiento decodificador"}
+  - nombre: SINDROME
+    acceso: ro
+    puerto: sindrome
+flujos:
+  entrada:
+    - nombre: cod
+      datos: dato[63:0]
+      valido: cod_val
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: dec
+      datos: corregido[63:0]
+      valido: dec_val_sal
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.DOBLE], habilita: CTRL.EN}
+conduits:
+  - {nombre: pal, puerto: pal[71:0]}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: sin_error
+      programa: {CTRL.EN: 1}
+      entradas: {cod: "[64*rep(0)] + [1*rep([1,0]*32)]"}
+      salidas: {dec: "modelo.decodifica(modelo.codifica(x))"}
+    - nombre: un_error
+      programa: {CTRL.EN: 1}
+      entradas: {cod: "[64*rep(0)] + [1*rep([1,0]*32)] + [1*rep([0,1])]"}
+      salidas: {dec: "modelo.decodifica(modelo.codifica(x), K=64)"}
+    - nombre: errores_multiples
+      programa: {CTRL.EN: 1}
+      entradas: {cod: "[600*rep(0)] + [32*rep([1,0]*32) + 8*rep([0,1]) + 16*rep([1,1])]"}
+      salidas: {dec: "modelo.decodifica(modelo.codifica(x), K=64)"}
+```

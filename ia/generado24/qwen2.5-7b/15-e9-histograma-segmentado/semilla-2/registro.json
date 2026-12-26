@@ -1,0 +1,155 @@
+{
+ "id": "15-e9-histograma-segmentado",
+ "capitulo": 15,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_histograma.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 6.5,
+   "tokens": 312,
+   "tokens_prompt": 2483,
+   "lineas": 32,
+   "objetivo": "histograma",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_histograma/icarus": {
+     "pasan": 0,
+     "fallan": 5,
+     "segundos": 0.6
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 2,
+    "senales": [
+     "cuenta"
+    ],
+    "tipo": "reset",
+    "prueba": "test_histograma"
+   },
+   "errores_sim": "                                   File \"test_histograma.py\", line 63, in muestra_constante\n                                                            raise ValueError(\n                                                        ValueError: 77 is not convertible to Logic\nINFO     cocotb.regression                  running test_histograma.lectura_y_muestra_a_la_vez (3/5)\nWARNING  cocotb.regression                  test_histograma.lectura_y_muestra_a_la_vez failed\n                                                          File \"test_histograma.py\", line 74, in lectura_y_muestra_a_la_vez\n                                                        ValueError: 9 is not convertible to Logic\nINFO     cocotb.regression                  running test_histograma.satura (4/5)\nWARNING  cocotb.regression                  test_histograma.satura failed\n                                                          File \"test_histograma.py\", line 83, in satura\n                                                        ValueError: 512 is not convertible to Logic\nINFO     cocotb.regression                  running test_histograma.aleatoria (5/5)\nWARNING  cocotb.regression                  test_histograma.aleatoria failed\n                                                          File \"test_histograma.py\", line 105, in aleatoria\n                                                        ValueError: 500 is not convertible to Logic\nINFO     cocotb.regression                  ****************************************************************************************************\n                                                        ** test_histograma.borra_al_arrancar            FAIL       10285.00           0.07     140143.68  **\n                                                        ** test_histograma.muestra_constante            FAIL       10276.00           0.07     143219.89  **\n                                                        ** test_histograma.lectura_y_muestra_a_la_vez   FAIL       10276.00           0.07     143821.09  **\n                                                        ** test_histograma.satura                       FAIL       10276.00           0.07     142345.12  **\n                                                        ** test_histograma.aleatoria                    FAIL       10276.00           0.11      95541.57  **\n                                                        ****************************************************************************************************",
+   "segundos_banco": 11.4,
+   "tipo_fallo": "reset",
+   "segundos_juez": 11.4
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 7.0,
+   "tokens": 377,
+   "tokens_prompt": 3309,
+   "lineas": 32,
+   "objetivo": "histograma",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_histograma/icarus": {
+     "pasan": 0,
+     "fallan": 5,
+     "segundos": 0.6
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 2,
+    "senales": [
+     "cuenta"
+    ],
+    "tipo": "reset",
+    "prueba": "test_histograma"
+   },
+   "errores_sim": "                                   File \"test_histograma.py\", line 63, in muestra_constante\n                                                            raise ValueError(\n                                                        ValueError: 77 is not convertible to Logic\nINFO     cocotb.regression                  running test_histograma.lectura_y_muestra_a_la_vez (3/5)\nWARNING  cocotb.regression                  test_histograma.lectura_y_muestra_a_la_vez failed\n                                                          File \"test_histograma.py\", line 74, in lectura_y_muestra_a_la_vez\n                                                        ValueError: 9 is not convertible to Logic\nINFO     cocotb.regression                  running test_histograma.satura (4/5)\nWARNING  cocotb.regression                  test_histograma.satura failed\n                                                          File \"test_histograma.py\", line 83, in satura\n                                                        ValueError: 512 is not convertible to Logic\nINFO     cocotb.regression                  running test_histograma.aleatoria (5/5)\nWARNING  cocotb.regression                  test_histograma.aleatoria failed\n                                                          File \"test_histograma.py\", line 105, in aleatoria\n                                                        ValueError: 500 is not convertible to Logic\nINFO     cocotb.regression                  ****************************************************************************************************\n                                                        ** test_histograma.borra_al_arrancar            FAIL       10285.00           0.07     141303.01  **\n                                                        ** test_histograma.muestra_constante            FAIL       10276.00           0.07     144273.37  **\n                                                        ** test_histograma.lectura_y_muestra_a_la_vez   FAIL       10276.00           0.07     146881.70  **\n                                                        ** test_histograma.satura                       FAIL       10276.00           0.07     146010.23  **\n                                                        ** test_histograma.aleatoria                    FAIL       10276.00           0.11      95924.56  **\n                                                        ****************************************************************************************************",
+   "segundos_banco": 2.4,
+   "tipo_fallo": "reset",
+   "segundos_juez": 2.4
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 10.7,
+   "tokens": 573,
+   "tokens_prompt": 4200,
+   "lineas": 36,
+   "objetivo": "histograma",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_histograma/icarus": {
+     "pasan": 0,
+     "fallan": 5,
+     "segundos": 0.6
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 2,
+    "senales": [
+     "cuenta"
+    ],
+    "tipo": "reset",
+    "prueba": "test_histograma"
+   },
+   "errores_sim": "                                   File \"test_histograma.py\", line 63, in muestra_constante\n                                                            raise ValueError(\n                                                        ValueError: 77 is not convertible to Logic\nINFO     cocotb.regression                  running test_histograma.lectura_y_muestra_a_la_vez (3/5)\nWARNING  cocotb.regression                  test_histograma.lectura_y_muestra_a_la_vez failed\n                                                          File \"test_histograma.py\", line 74, in lectura_y_muestra_a_la_vez\n                                                        ValueError: 9 is not convertible to Logic\nINFO     cocotb.regression                  running test_histograma.satura (4/5)\nWARNING  cocotb.regression                  test_histograma.satura failed\n                                                          File \"test_histograma.py\", line 83, in satura\n                                                        ValueError: 512 is not convertible to Logic\nINFO     cocotb.regression                  running test_histograma.aleatoria (5/5)\nWARNING  cocotb.regression                  test_histograma.aleatoria failed\n                                                          File \"test_histograma.py\", line 105, in aleatoria\n                                                        ValueError: 500 is not convertible to Logic\nINFO     cocotb.regression                  ****************************************************************************************************\n                                                        ** test_histograma.borra_al_arrancar            FAIL       10285.00           0.07     141556.91  **\n                                                        ** test_histograma.muestra_constante            FAIL       10276.00           0.07     145201.27  **\n                                                        ** test_histograma.lectura_y_muestra_a_la_vez   FAIL       10276.00           0.07     142910.20  **\n                                                        ** test_histograma.satura                       FAIL       10276.00           0.07     147682.72  **\n                                                        ** test_histograma.aleatoria                    FAIL       10276.00           0.11      96388.74  **\n                                                        ****************************************************************************************************",
+   "segundos_banco": 2.5,
+   "tipo_fallo": "reset",
+   "segundos_juez": 2.5
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 17.3,
+   "tokens": 907,
+   "tokens_prompt": 5287,
+   "lineas": 36,
+   "objetivo": "histograma",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_histograma/icarus": {
+     "pasan": 0,
+     "fallan": 5,
+     "segundos": 0.6
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 2,
+    "senales": [
+     "cuenta"
+    ],
+    "tipo": "reset",
+    "prueba": "test_histograma"
+   },
+   "errores_sim": "                                   File \"test_histograma.py\", line 63, in muestra_constante\n                                                            raise ValueError(\n                                                        ValueError: 77 is not convertible to Logic\nINFO     cocotb.regression                  running test_histograma.lectura_y_muestra_a_la_vez (3/5)\nWARNING  cocotb.regression                  test_histograma.lectura_y_muestra_a_la_vez failed\n                                                          File \"test_histograma.py\", line 74, in lectura_y_muestra_a_la_vez\n                                                        ValueError: 9 is not convertible to Logic\nINFO     cocotb.regression                  running test_histograma.satura (4/5)\nWARNING  cocotb.regression                  test_histograma.satura failed\n                                                          File \"test_histograma.py\", line 83, in satura\n                                                        ValueError: 512 is not convertible to Logic\nINFO     cocotb.regression                  running test_histograma.aleatoria (5/5)\nWARNING  cocotb.regression                  test_histograma.aleatoria failed\n                                                          File \"test_histograma.py\", line 105, in aleatoria\n                                                        ValueError: 500 is not convertible to Logic\nINFO     cocotb.regression                  ****************************************************************************************************\n                                                        ** test_histograma.borra_al_arrancar            FAIL       10285.00           0.08     135764.47  **\n                                                        ** test_histograma.muestra_constante            FAIL       10276.00           0.07     143748.41  **\n                                                        ** test_histograma.lectura_y_muestra_a_la_vez   FAIL       10276.00           0.07     147948.34  **\n                                                        ** test_histograma.satura                       FAIL       10276.00           0.07     147729.98  **\n                                                        ** test_histograma.aleatoria                    FAIL       10276.00           0.11      96797.19  **\n                                                        ****************************************************************************************************",
+   "segundos_banco": 2.4,
+   "tipo_fallo": "reset",
+   "segundos_juez": 2.4
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

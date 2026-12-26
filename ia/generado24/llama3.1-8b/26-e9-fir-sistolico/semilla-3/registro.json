@@ -1,0 +1,82 @@
+{
+ "id": "26-e9-fir-sistolico",
+ "capitulo": 26,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 12.0,
+   "tokens": 667,
+   "tokens_prompt": 904,
+   "lineas": 71,
+   "objetivo": "fir_sis",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:47: syntax error\ngenerado.v:47: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 12.6,
+   "tokens": 710,
+   "tokens_prompt": 1637,
+   "lineas": 81,
+   "objetivo": "fir_sis",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:56: syntax error\ngenerado.v:56: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 13.3,
+   "tokens": 735,
+   "tokens_prompt": 2413,
+   "lineas": 87,
+   "objetivo": "fir_sis",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:56: syntax error\ngenerado.v:56: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 12.5,
+   "tokens": 676,
+   "tokens_prompt": 3214,
+   "lineas": 82,
+   "objetivo": "fir_sis",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:28: error: Cannot assign to array linea. Did you forget a word index?\ngenerado.v:29: error: Cannot assign to array acc. Did you forget a word index?\ngenerado.v:66: error: x is not a valid l-value in fir_sis.\ngenerado.v:12:      : x is declared here as wire.\ngenerado.v:67: error: x_val is not a valid l-value in fir_sis.\ngenerado.v:13:      : x_val is declared here as wire.\n4 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

@@ -1,0 +1,14 @@
+{
+ "intento": 2,
+ "segundos_generacion": 8.7,
+ "tokens": 457,
+ "tokens_prompt": 2456,
+ "espera_cerrojo": 0.0,
+ "lineas": 39,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": "fir.c: In function ‘main’:\nfir.c:13:22: error: implicit declaration of function ‘strtoul’ [-Werror=implicit-function-declaration]\n   13 |     uintptr_t base = strtoul(argv[1], NULL, 16);\n      |                      ^~~~~~~\nfir.c:14:22: error: cast to pointer from integer of different size [-Werror=int-to-pointer-cast]\n   14 |     uint32_t *ctrl = (uint32_t *)FIR_HLS_REG(base, FIR_HLS_CTRL_OFS);\n      |                      ^\nfir.c:15:20: error: implicit declaration of function ‘FIR_HLS_GIE’; did you mean ‘FIR_HLS_REG’? [-Werror=implicit-function-declaration]\n   15 |     uint32_t gie = FIR_HLS_GIE(base);\n      |                    ^~~~~~~~~~~\n      |                    FIR_HLS_REG\nfir.c:16:20: error: implicit declaration of function ‘FIR_HLS_IER_AP_DONE’; did you mean ‘FIR_HLS_IER_AP_DONE_MSK’? [-Werror=implicit-function-declaration]\n   16 |     uint32_t ier = FIR_HLS_IER_AP_DONE(base);\n      |                    ^~~~~~~~~~~~~~~~~~~\n      |                    FIR_HLS_IER_AP_DONE_MSK\nfir.c:17:20: error: implicit declaration of function ‘FIR_HLS_ISR_AP_DONE’; did you mean ‘FIR_HLS_ISR_AP_DONE_POS’? [-Werror=implicit-function-declaration]\n   17 |     uint32_t isr = FIR_HLS_ISR_AP_DONE(base);\n      |                    ^~~~~~~~~~~~~~~~~~~\n      |                    FIR_HLS_ISR_AP_DONE_POS\nfir.c:31:9: error: implicit declaration of function ‘usleep’; did you mean ‘sleep’? [-Werror=implicit-function-declaration]\n   31 |         usleep(1000); // 1ms\n      |         ^~~~~~\n      |         sleep\nfir.c:17:14: error: unused variable ‘isr’ [-Werror=unused-variable]\n   17 |     uint32_t isr = FIR_HLS_ISR_AP_DONE(base);\n      |              ^~~\nfir.c:16:14: error: unused variable ‘ier’ [-Werror=unused-variable]\n   16 |     uint32_t ier = FIR_HLS_IER_AP_DONE(base);\n      |              ^~~\nfir.c:15:14: error: unused variable ‘gie’ [-Werror=unused-variable]\n   15 |     uint32_t gie = FIR_HLS_GIE(base);\n      |              ^~~\nfir.c:14:15: error: unused variable ‘ctrl’ [-Werror=unused-variable]\n   14 |     uint32_t *ctrl = (uint32_t *)FIR_HLS_REG(base, FIR_HLS_CTRL_OFS);\n      |               ^~~~\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

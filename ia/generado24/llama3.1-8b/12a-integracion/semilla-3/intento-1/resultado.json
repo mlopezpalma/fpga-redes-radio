@@ -1,0 +1,14 @@
+{
+ "intento": 1,
+ "segundos_generacion": 10.0,
+ "tokens": 544,
+ "tokens_prompt": 861,
+ "espera_cerrojo": 0.0,
+ "lineas": 58,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "C que no compila",
+ "errores": "autoprueba.c: In function ‘main’:\nautoprueba.c:11:21: error: implicit declaration of function ‘strcmp’ [-Werror=implicit-function-declaration]\n   11 |     if (argc > 1 && strcmp(argv[1], \"-s\") == 0) {\n      |                     ^~~~~~\nautoprueba.c:4:1: note: include ‘<string.h>’ or provide a declaration of ‘strcmp’\n    3 | #include \"carga.h\"\n  +++ |+#include <string.h>\n    4 | \nautoprueba.c:14:13: error: implicit declaration of function ‘usleep’ [-Werror=implicit-function-declaration]\n   14 |             usleep(10000); // espera un poco antes de seguir\n      |             ^~~~~~\nautoprueba.c:43:39: error: implicit declaration of function ‘strtoul’ [-Werror=implicit-function-declaration]\n   43 |             uint32_t valor_esperado = strtoul(argv[2], NULL, 16);\n      |                                       ^~~~~~~\nautoprueba.c:9:14: error: unused variable ‘valor’ [-Werror=unused-variable]\n    9 |     uint32_t valor;\n      |              ^~~~~\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

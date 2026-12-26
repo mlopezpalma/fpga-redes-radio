@@ -1,0 +1,76 @@
+El problema es que el formato de `datos` no está correcto. Debe ser una lista de pares `nombre, puerto`, pero en este caso se está pasando una lista de expresiones de Verilog.
+
+Aquí te dejo la corrección:
+
+```yaml
+nombre: estereo_sad
+titulo: Estereograma por SAD 3x3
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: estereo_sad
+  ficheros: [hdl/41a-estereo-sad/rtl/estereo_sad.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  ANCHO: {valor: 160, descripcion: anchura de la imagen}
+  BPP: {valor: 8, descripcion: bits por píxel}
+  D: {valor: 16, descripcion: desplazamiento máximo}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 1, puerto: en, descripcion: habilita el procesado}
+      - {nombre: IRQ_EN, bits: "1", acceso: w1c, reset: 0, puerto: irq_en, descripcion: habilita las interrupciones}
+  - nombre: CUENTA
+    desp: 0x08
+    descripcion: Cuenta de ciclos
+    campos:
+      - {nombre: VALOR, bits: "31:16", acceso: ro, puerto: valor, descripcion: cuenta de ciclos}
+flujos:
+  entrada:
+    - nombre: x
+      datos:
+        - nombre: izq_e
+          puerto: izq_e[7:0]
+          signo: true
+        - nombre: der_e
+          puerto: der_e[7:0]
+          signo: true
+      valido: val_e
+      listo: "~llena"
+      ultimo: "@cada 8"
+  salida:
+    - nombre: y
+      datos:
+        - nombre: disp_s
+          puerto: disp_s[3:0]
+        - nombre: sad_s
+          puerto: sad_s[11:0]
+      valido: val_s
+      listo: "~llena"
+      pide: lee
+      latencia: 10
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: izq_e, puerto: izq_e, descripcion: píxel izquierdo de la imagen}
+  - {nombre: der_e, puerto: der_e, descripcion: píxel derecho de la imagen}
+  - {nombre: val_e, puerto: val_e, descripcion: habilita el procesado del píxel}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: "modelo.estereo(x)"
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

@@ -1,0 +1,14 @@
+{
+ "intento": 2,
+ "segundos_generacion": 13.1,
+ "tokens": 727,
+ "tokens_prompt": 1969,
+ "espera_cerrojo": 0.0,
+ "lineas": 56,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": "|                                                       ^~~~~~~~~~~~~~~~~~~~~~~~~\nsw/udp_tx.h:47:45: note: in definition of macro ‘UDP_TX_PON’\n   47 | #define UDP_TX_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                             ^\nudp_tx_driver.c:48:55: error: ‘UDP_TX_ESTADO_OCUPADO_MSK_MSK’ undeclared (first use in this function); did you mean ‘UDP_TX_ESTADO_OCUPADO_MSK’?\n   48 |     UDP_TX_REG(base, UDP_TX_ESTADO_OFS) |= UDP_TX_PON(UDP_TX_ESTADO_OCUPADO_MSK, v);\n      |                                                       ^~~~~~~~~~~~~~~~~~~~~~~~~\nsw/udp_tx.h:47:56: note: in definition of macro ‘UDP_TX_PON’\n   47 | #define UDP_TX_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                        ^\nudp_tx_driver.c: At top level:\nudp_tx_driver.c:51:10: error: conflicting types for ‘udp_tx_pon_longitud_valor’; have ‘uint32_t(uintptr_t,  uint32_t)’ {aka ‘unsigned int(long unsigned int,  unsigned int)’}\n   51 | uint32_t udp_tx_pon_longitud_valor(uintptr_t base, uint32_t v) {\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~\nudp_tx_driver.c:26:5: note: previous implicit declaration of ‘udp_tx_pon_longitud_valor’ with type ‘int()’\n   26 |     udp_tx_pon_longitud_valor(base, longitud);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~\nIn file included from udp_tx_driver.c:1:\nudp_tx_driver.c: In function ‘udp_tx_pon_longitud_valor’:\nudp_tx_driver.c:53:57: error: ‘UDP_TX_LONGITUD_VALOR_MSK_POS’ undeclared (first use in this function); did you mean ‘UDP_TX_LONGITUD_VALOR_MSK’?\n   53 |     UDP_TX_REG(base, UDP_TX_LONGITUD_OFS) |= UDP_TX_PON(UDP_TX_LONGITUD_VALOR_MSK, v);\n      |                                                         ^~~~~~~~~~~~~~~~~~~~~~~~~\nsw/udp_tx.h:47:45: note: in definition of macro ‘UDP_TX_PON’\n   47 | #define UDP_TX_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                             ^\nudp_tx_driver.c:53:57: error: ‘UDP_TX_LONGITUD_VALOR_MSK_MSK’ undeclared (first use in this function); did you mean ‘UDP_TX_LONGITUD_VALOR_MSK’?\n   53 |     UDP_TX_REG(base, UDP_TX_LONGITUD_OFS) |= UDP_TX_PON(UDP_TX_LONGITUD_VALOR_MSK, v);\n      |                                                         ^~~~~~~~~~~~~~~~~~~~~~~~~\nsw/udp_tx.h:47:56: note: in definition of macro ‘UDP_TX_PON’\n   47 | #define UDP_TX_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                        ^\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

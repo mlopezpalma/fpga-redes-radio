@@ -1,0 +1,38 @@
+El error se debe a que el puerto `en` no existe en el archivo `barrido.v`. En su lugar, el puerto es llamado `CTRL_EN`.
+
+Aquí está el archivo `ip.yaml` completo y corregido:
+
+```yaml
+nombre: barrido
+titulo: Barrido de LEDs
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: barrido
+  ficheros: [rtl/barrido.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  DIV: {valor: 2700000, expone: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: CTRL.EN, descripcion: Habilita}
+  - {nombre: ESTADO, acceso: ro, puerto: estado, descripcion: Estado del barrido}
+interrupciones: []
+conduits:
+  - {nombre: boton, puerto: boton, descripcion: Entrada del botón}
+  - {nombre: led, puerto: led, descripcion: Salida de los LEDs}
+prueba:
+  parametros: {DIV: 4, M: 3}
+  bucle: {}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {boton: "[0]"}
+      salidas: {led: "modelo.barrido.boton", pausa: "modelo.barrido.pausa"}
+```

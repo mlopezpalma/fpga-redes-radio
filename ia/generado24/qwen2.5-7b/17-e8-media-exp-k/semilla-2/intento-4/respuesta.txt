@@ -1,0 +1,80 @@
+Entendido, parece que el problema persiste con la concatenación de bits en la línea donde se define `y`. Vamos a asegurarnos de que todas las operaciones bitacombinacionales estén correctamente definidas y que no haya problemas de ancho indeterminado.
+
+Aquí tienes el código completo corregido:
+
+```verilog
+module media_exp_k #(parameter W=16, parameter G=8, parameter KB=3) (
+    input wire clk,
+    input wire rst,
+    input wire x_val,
+    input wire [W-1:0] x,
+    input wire [KB-1:0] k,
+    output reg y_val,
+    output reg signed [W+G:0] y
+);
+    reg signed [W+G+1:0] acc;
+
+    always @(posedge clk) begin
+        if (rst) begin
+            acc <= 0;
+            y_val <= 0;
+        end else begin
+            if (x_val) begin
+                acc <= acc + ((x << G) - acc) >> k;
+            end
+            y_val <= 1'b1;
+            // Correcting the concatenation operation for y
+            y <= {y[W+G:W], (acc + (1 << (G-1))) >> G};
+            y_val <= 1'b0;
+        end
+    end
+
+endmodule
+```
+
+En esta versión, hemos asegurado que:
+
+1. `acc` tenga el ancho adecuado (`W+G+1` bits).
+2. La concatenación para `y` sea correcta.
+
+La línea donde se define `y` es crucial y debe ser:
+
+```verilog
+y <= {y[W+G:0], (acc + (1 << (G-1))) >> G};
+```
+
+Esto garantiza que `y` tenga el ancho adecuado (`W+G` bits) y se actualice correctamente en cada ciclo.
+
+Aquí está el código completo:
+
+```verilog
+module media_exp_k #(parameter W=16, parameter G=8, parameter KB=3) (
+    input wire clk,
+    input wire rst,
+    input wire x_val,
+    input wire [W-1:0] x,
+    input wire [KB-1:0] k,
+    output reg y_val,
+    output reg signed [W+G:0] y
+);
+    reg signed [W+G+1:0] acc;
+
+    always @(posedge clk) begin
+        if (rst) begin
+            acc <= 0;
+            y_val <= 0;
+        end else begin
+            if (x_val) begin
+                acc <= acc + ((x << G) - acc) >> k;
+            end
+            y_val <= 1'b1;
+            // Correcting the concatenation operation for y
+            y <= {y[W+G:0], (acc + (1 << (G-1))) >> G};
+            y_val <= 1'b0;
+        end
+    end
+
+endmodule
+```
+
+Este código debería resolver el problema de ancho indeterminado y pasar correctamente la compilación y simulación.

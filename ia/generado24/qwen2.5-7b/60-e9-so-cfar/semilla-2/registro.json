@@ -1,0 +1,82 @@
+{
+ "id": "60-e9-so-cfar",
+ "capitulo": 60,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 11.6,
+   "tokens": 687,
+   "tokens_prompt": 671,
+   "lineas": 77,
+   "objetivo": "cfar_so",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:28: error: Concatenation operand \"('sd2)*(G)\" has indefinite width.\ngenerado.v:69: error: No function named `min' found in this context (cfar_so.$unm_blk_3.loop_k).\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 14.5,
+   "tokens": 856,
+   "tokens_prompt": 1467,
+   "lineas": 81,
+   "objetivo": "cfar_so",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:28: error: Concatenation operand \"('sd2)*(G)\" has indefinite width.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 15.4,
+   "tokens": 883,
+   "tokens_prompt": 2400,
+   "lineas": 83,
+   "objetivo": "cfar_so",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:29: error: Concatenation operand \"('sd2)*(G)\" has indefinite width.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 15.5,
+   "tokens": 865,
+   "tokens_prompt": 3360,
+   "lineas": 83,
+   "objetivo": "cfar_so",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:29: error: Concatenation operand \"('sd2)*(G)\" has indefinite width.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

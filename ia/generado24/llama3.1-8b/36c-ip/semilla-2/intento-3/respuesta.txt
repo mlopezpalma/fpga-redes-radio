@@ -1,0 +1,59 @@
+El error indica que el fichero `prbs.v` no se encuentra en la ruta correcta. Comprueba si el fichero está ubicado en la carpeta `hdl/36c-prbs` y si es un archivo de Verilog (`*.v`). Si lo es, asegúrate de especificar la ruta completa a ese fichero.
+
+```yaml
+nombre: prbs7
+titulo: PRBS7
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: prbs
+  ficheros: [hdl/36c-prbs/prbs.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {CTRL.INYECTA: 1}
+parametros:
+  N:     {valor: 7, descripcion: tomas}
+  T:     {valor: 6, descripcion: tomos}
+  W:     {valor: 10, descripcion: bits por ciclo}
+registros:
+- nombre: CTRL
+  desp: 0x04
+  descripcion: Control
+  campos:
+    - {nombre: EN, bits: "0", acceso: w1c, reset: 0, puerto: en, descripcion: Habilita}
+    - {nombre: INYECTA, bits: "0", acceso: pulso, puerto: inyecta, descripcion: Inyectar primer bit}
+- {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: Cuenta de errores}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      ultimo: "@cada 10"
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones: []
+conduits:
+- {nombre: prbs_o, puerto: prbs_o, descripcion: ..., reposo: 1}
+prueba:
+  parametros: {}
+  bucle: {}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.prbs(x)"}
+conduit:
+  - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+interrupcion:
+  - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

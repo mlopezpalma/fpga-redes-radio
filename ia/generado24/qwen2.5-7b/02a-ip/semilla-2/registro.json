@@ -1,0 +1,79 @@
+{
+ "id": "02a-ip",
+ "capitulo": 2,
+ "tipo": "ip",
+ "juez": "ip-yaml",
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "yaml",
+ "adjuntos": [
+  "herramientas/ip.py (cabecera: el formato de ip.yaml)",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 12.7,
+   "tokens": 606,
+   "tokens_prompt": 3845,
+   "espera_cerrojo": 0.0,
+   "lineas": 62,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml ilegible",
+   "errores": "  File \"parser.py\", line 438, in parse_block_mapping_key\n    raise ParserError(\"while parsing a block mapping\", self.marks[-1],\nyaml.parser.ParserError: while parsing a block mapping\n  in \"<unicode string>\", line 41, column 7:\n        - nombre: producto_escalar\n          ^\nexpected <block end>, but found '<scalar>'\n  in \"<unicode string>\", line 43, column 11:\n            \"\"\"\n              ^",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 11.4,
+   "tokens": 603,
+   "tokens_prompt": 4589,
+   "espera_cerrojo": 0.0,
+   "lineas": 60,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "02a-mac: ERROR yosys no lee el núcleo: Warning: Selection \"mac_ts\" did not match any module.\nERROR: Module `mac_ts' not found!",
+   "segundos_juez": 0.3
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 11.4,
+   "tokens": 603,
+   "tokens_prompt": 5270,
+   "espera_cerrojo": 0.0,
+   "lineas": 60,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "02a-mac: ERROR yosys no lee el núcleo: Warning: Selection \"mac_ts\" did not match any module.\nERROR: Module `mac_ts' not found!",
+   "segundos_juez": 0.3
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 11.6,
+   "tokens": 603,
+   "tokens_prompt": 5951,
+   "espera_cerrojo": 0.0,
+   "lineas": 60,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "02a-mac: ERROR yosys no lee el núcleo: Warning: Selection \"mac_ts\" did not match any module.\nERROR: Module `mac_ts' not found!",
+   "segundos_juez": 0.3
+  }
+ ],
+ "fin": true
+}

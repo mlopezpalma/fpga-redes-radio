@@ -1,0 +1,110 @@
+```yaml
+nombre: clasificador-audio
+titulo: Clasificador de audio
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: clasificador
+  ficheros: [hdl/31c-clasificador/clasificador.v]
+  datos: [pesos1.hex, pesos2.hex, sesgos1.hex, sesgos2.hex, red.vh]
+  reloj: clk
+  reset: rst
+parametros:
+  LN: {valor: 9, descripcion: logaritmo de la cantidad de muestras en una trama}
+  W: {valor: 16, descripcion: anchura de las muestras}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el clasificador}
+      - {nombre: IRQ_EN, bits: "1", acceso: w1c, reset: 0, puerto: irq_en, descripcion: permite interrupciones}
+      - {nombre: TRAMA, bits: "2", acceso: w1c, reset: 0, puerto: trama, descripcion: indica el final de una trama}
+      - {nombre: DESB, bits: "3", acceso: w1c, reset: 0, puerto: desb, descripcion: indica un desborde en la salida}
+  - nombre: CUENTA
+    desp: 0x08
+    descripcion: Cuenta de muestras
+    campos:
+      - {nombre: VALOR, bits: "16", acceso: ro, puerto: valor, descripcion: muestra el número de muestras procesadas}
+  - nombre: CLASE
+    desp: 0x10
+    descripcion: Clase de la trama
+    campos:
+      - {nombre: VALOR, bits: "2", acceso: ro, puerto: valor, descripcion: indica la clase de la trama}
+  - nombre: PUNT
+    desp: 0x14
+    descripcion: Puntuación de la trama
+    campos:
+      - {nombre: VALOR, bits: "24", acceso: ro, puerto: valor, descripcion: muestra la puntuación de la trama}
+  - nombre: F0
+    desp: 0x18
+    descripcion: Rasgo A de la trama
+    campos:
+      - {nombre: VALOR, bits: "10", acceso: ro, puerto: valor, descripcion: muestra el rasgo A de la trama}
+  - nombre: F1
+    desp: 0x20
+    descripcion: Rasgo D de la trama
+    campos:
+      - {nombre: VALOR, bits: "10", acceso: ro, puerto: valor, descripcion: muestra el rasgo D de la trama}
+  - nombre: F2
+    desp: 0x28
+    descripcion: Rasgo Z de la trama
+    campos:
+      - {nombre: VALOR, bits: "10", acceso: ro, puerto: valor, descripcion: muestra el rasgo Z de la trama}
+  - nombre: F3
+    desp: 0x30
+    descripcion: Rasgo M de la trama
+    campos:
+      - {nombre: VALOR, bits: "10", acceso: ro, puerto: valor, descripcion: muestra el rasgo M de la trama}
+
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      ultimo: tlast
+      signo: true
+
+salida:
+  - nombre: y
+    datos: y
+    valido: y_val
+    listo: '~llena'
+    pide: lee
+    latencia: 1
+    fifo: 16
+    credito: x
+
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}
+
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.fir(x)"}
+
+conduits:
+  - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+interrupcion:
+  - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```
+
+Este archivo `ip.yaml` describe la IP del clasificador de audio. La IP tiene un núcleo llamado `clasificador` que se encuentra en el fichero `hdl/31c-clasificador/clasificador.v`. El núcleo lee los datos de entrada `x` y produce los datos de salida `y`.
+
+La IP tiene varios registros, incluyendo el registro `CTRL` que controla el funcionamiento del clasificador, el registro `CUENTA` que muestra el número de muestras procesadas, y los registros `CLASE`, `PUNT`, `F0`, `F1`, `F2` y `F3` que muestran los rasgos de la trama.
+
+La IP también tiene varios flujos de entrada y salida. El flujo de entrada es el flujo `x` que se utiliza para leer los datos de entrada del núcleo. El flujo de salida es el flujo `y` que se utiliza para producir los datos de salida del núcleo.
+
+La IP también tiene una interrupción que se activa cuando el clasificador termina de procesar una trama.
+
+En la sección de prueba, se define un bucle que simula la entrada de datos en el flujo `x` y lee los datos de salida en el flujo `y`. El bucle también simula la interrupción del clasificador cuando termina de procesar una trama.
+
+Finalmente, se definen dos conduits: uno para producir una señal de onda y otro para provocar una interrupción.

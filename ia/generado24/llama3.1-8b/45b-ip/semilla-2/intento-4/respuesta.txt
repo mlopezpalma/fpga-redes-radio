@@ -1,0 +1,80 @@
+El error se debe a que la IP no tiene configurada la sección `hls` para generar el código de Vitis HLS.
+
+Aquí te dejo el archivo `ip.yaml` corregido:
+
+```yaml
+nombre: fm_discriminador
+titulo: Discriminador de FM por arcotangente y deénfasis
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: fm_discriminador
+  ficheros: [hdl/45b-fm/fm_discriminador.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  W:     {valor: 16, descripcion: anchos de fase}
+  F:     {valor: 8, descripcion: anchos de frecuencia instantánea}
+  ALFA:  {valor: 5240, expone: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el discriminador}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: número de muestras procesadas}
+flujos:
+  entrada: 
+    - nombre: x
+      datos: [i_ent, q_ent]
+      valido: x_val
+      listo: "~llena"
+      ultimo: "@cada 4"
+      signo: true
+salida: 
+    - nombre: y
+      datos: [audio, frec]
+      valido: y_val
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: modulo_o, puerto: modulo_o, descripcion: ..., reposo: 1}   # reposo: valor de una entrada en el banco
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.fm(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+relojes:
+  - {nombre: wclk, puerto: wclk, reset: wrst, mhz: 150}
+nucleo.reloj: null
+flujos.salida[].relacion: "1:1"
+flujos.salida[].ultimo: "@cada 4"
+nativo: {bus: avalon, prefijo: avs_, latencia_lectura: 1, error: false, fuera_lee_cero: true}
+hls:
+  fuentes: [soluciones/43-e10-cordic-vector/hls/fm_discriminador.cpp]
+  incluye: [soluciones/43-e10-cordic-vector/hls/fm_discriminador.h]
+  funcion: fm_discriminador
+  argumentos: [{nombre: x, tipo: "hls::stream<dato_t> &", interfaz: axis, sentido: entrada, signo: true}]
+nucleo.anchos:
+  sal_k: "$clog2(W)"
+flujos[].datos: [sal_re, sal_im]
+flujos[].usuario: sal_k
+prueba.secuencia:
+  - {nombre: div, pasos: [{escribe: {DIVIDENDO: 1000}}, {espera: 10}, {lee: {COCIENTE: "1000 // 7"}}]}
+```
+
+Ahora debería pasar el juez.

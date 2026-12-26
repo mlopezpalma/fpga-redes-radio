@@ -1,0 +1,14 @@
+{
+ "intento": 3,
+ "segundos_generacion": 9.5,
+ "tokens": 492,
+ "tokens_prompt": 3231,
+ "espera_cerrojo": 0.0,
+ "lineas": 30,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": "In file included from div_driver.c:1:\ndiv_driver.c: In function ‘div_divide’:\ndiv_driver.c:18:53: error: ‘DIV_ESTADO_OCUPADO_POS_POS’ undeclared (first use in this function); did you mean ‘DIV_ESTADO_OCUPADO_POS’?\n   18 |         if (DIV_REG(base, DIV_ESTADO_OFS) & DIV_PON(DIV_ESTADO_OCUPADO_POS, 1) == 0 && iteraciones < 10000) {\n      |                                                     ^~~~~~~~~~~~~~~~~~~~~~\ndiv.h:37:42: note: in definition of macro ‘DIV_PON’\n   37 | #define DIV_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                          ^\ndiv_driver.c:18:53: note: each undeclared identifier is reported only once for each function it appears in\n   18 |         if (DIV_REG(base, DIV_ESTADO_OFS) & DIV_PON(DIV_ESTADO_OCUPADO_POS, 1) == 0 && iteraciones < 10000) {\n      |                                                     ^~~~~~~~~~~~~~~~~~~~~~\ndiv.h:37:42: note: in definition of macro ‘DIV_PON’\n   37 | #define DIV_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                          ^\ndiv_driver.c:18:53: error: ‘DIV_ESTADO_OCUPADO_POS_MSK’ undeclared (first use in this function); did you mean ‘DIV_ESTADO_OCUPADO_POS’?\n   18 |         if (DIV_REG(base, DIV_ESTADO_OFS) & DIV_PON(DIV_ESTADO_OCUPADO_POS, 1) == 0 && iteraciones < 10000) {\n      |                                                     ^~~~~~~~~~~~~~~~~~~~~~\ndiv.h:37:53: note: in definition of macro ‘DIV_PON’\n   37 | #define DIV_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                     ^\ndiv_driver.c:25:10: error: implicit declaration of function ‘DIV_COCIENTE_valor’; did you mean ‘DIV_COCIENTE_OFS’? [-Werror=implicit-function-declaration]\n   25 |     *q = DIV_COCIENTE_valor(base);\n      |          ^~~~~~~~~~~~~~~~~~\n      |          DIV_COCIENTE_OFS\ndiv_driver.c:26:10: error: implicit declaration of function ‘DIV_RESTO_valor’; did you mean ‘div_resto_valor’? [-Werror=implicit-function-declaration]\n   26 |     *r = DIV_RESTO_valor(base);\n      |          ^~~~~~~~~~~~~~~\n      |          div_resto_valor\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

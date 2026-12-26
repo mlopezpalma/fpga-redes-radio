@@ -1,0 +1,14 @@
+{
+ "intento": 1,
+ "segundos_generacion": 6.1,
+ "tokens": 327,
+ "tokens_prompt": 780,
+ "espera_cerrojo": 0.0,
+ "lineas": 20,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": "lora_trama.c: In function ‘lora_desempaqueta’:\nlora_trama.c:12:27: error: implicit declaration of function ‘lora_rx_CAMPO’; did you mean ‘LORA_RX_CAMPO’? [-Werror=implicit-function-declaration]\n   12 |         uint8_t simbolo = lora_rx_CAMPO(palabras[i], LORA_RX_SF_VALOR_MSK);\n      |                           ^~~~~~~~~~~~~\n      |                           LORA_RX_CAMPO\nlora_trama.c:13:69: error: left shift count >= width of type [-Werror=shift-count-overflow]\n   13 |         uint32_t pico = (palabras[i] >> LORA_RX_SF_VALOR_POS) & ((1 << 33) - 1);\n      |                                                                     ^~\nlora_trama.c:9:65: error: unused parameter ‘sf’ [-Werror=unused-parameter]\n    9 | int lora_desempaqueta(const uint64_t *palabras, int n, uint32_t sf, uint16_t *simbolos, uint64_t *picos, uint64_t umbral) {\n      |                                                        ~~~~~~~~~^~\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

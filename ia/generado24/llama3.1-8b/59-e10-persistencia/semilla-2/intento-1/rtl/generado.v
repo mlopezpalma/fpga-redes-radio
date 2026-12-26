@@ -1,0 +1,52 @@
+// Módulo persistencia
+module persistencia #(parameter K = 3) (
+  input  wire clk,
+  input  wire rst,
+  input  wire [1:0] val,
+  output reg [1:0] val_sal,
+  output wire alarma,
+  output wire [1:0] tipo
+);
+
+// Registros para la persistencia de tramas
+reg [K-1:0] n;
+reg [2:0] prev, clase;
+
+initial begin
+  n = 'd0;
+  prev = 'd0;
+  clase = val;
+end
+
+always @(posedge clk) begin
+  if (rst == 1'b1) begin
+    n <= 'd0;
+    prev <= 'd0;
+    clase <= val;
+  end else begin
+    // Incrementar o reiniciar el contador de tramas seguidas
+    if (val != prev) begin
+      n <= 1'd1;
+      prev <= val;
+    end else begin
+      n <= n + 1'd1;
+    end
+
+    // Alarma si se alcanza la ventana de K tramas seguidas con una anomalía
+    if (n == K && val != 'd0) begin
+      alarma <= 1'b1;
+      tipo <= val;
+    end else if (n == K && val == 'd0) begin
+      alarma <= 1'b0;
+      // Conservar el tipo de anomalía anterior
+      tipo <= prev[2:1];
+    end else begin
+      alarma <= 1'b0;
+    end
+
+    // Salida registrada del valor actual
+    val_sal <= clase;
+  end
+end
+
+endmodule

@@ -1,0 +1,78 @@
+```yaml
+nombre: motor_red
+titulo: Motor de Red Densa Programable
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: motor_red_ts
+  ficheros: [rtl/motor_red_ts.v]
+  datos: [rtl/motor_red_coef.hex]
+  reloj: clk
+  reset: rst
+parametros:
+  P: {valor: 8, descripcion: neuronas por palabra}
+  LP: {valor: 3, descripcion: palabras de pesos por ráfaga}
+  WA: {valor: 32, descripcion: anchos de los acumuladores de la última capa}
+  AA: {valor: 8, descripcion: bits de activaciones}
+  AB: {valor: 6, descripcion: bits de sesgos}
+  AD: {valor: 3, descripcion: bits de descriptores}
+  AF: {valor: 6, descripcion: bits de pesos y sesgos en la memoria externa}
+  T: {valor: 16, descripcion: palabras de rafaga máxima}
+  AM: {valor: 20, descripcion: anchos de los acumuladores}
+  NZ: {valor: 16, descripcion: logits como máximo}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el motor}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: cuenta de ciclos}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      ultimo: tlast
+      usuario: tuser
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.fir(x)"}
+
+relojes:
+  - {nombre: wclk, puerto: wclk, reset: wrst, mhz: 150}
+nucleo.reloj: null
+flujos.salida[].relacion: "16:1"
+flujos.salida[].ultimo: "@cada 4"
+
+nativo: {bus: avalon, prefijo: avs_, latencia_lectura: 1, error: false, fuera_lee_cero: true}
+
+hls:
+  fuentes: [hls/motor.cpp]
+  incluye: [hls/motor.h]
+  funcion: motor
+  argumentos:
+    - {nombre: x, tipo: "hls::stream<dato_t> &", interfaz: axis, sentido: entrada, signo: true}
+nucleo.anchos: {sal_k: "$clog2(N)"}
+flujos[].datos: [sal_re, sal_im]
+flujos[].usuario: sal_k
+prueba.secuencia:
+  - {nombre: div, pasos: [{escribe: {DIVIDENDO: 1000}}, {espera: 10}, {lee: {COCIENTE: "1000 // 7"}}]}
+```

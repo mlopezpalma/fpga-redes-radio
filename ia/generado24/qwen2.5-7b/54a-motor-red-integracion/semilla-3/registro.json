@@ -1,0 +1,79 @@
+{
+ "id": "54a-motor-red-integracion",
+ "capitulo": 54,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "ip/sw/motor.h",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 16.2,
+   "tokens": 741,
+   "tokens_prompt": 4422,
+   "espera_cerrojo": 0.0,
+   "lineas": 80,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "~~~~~~~~~~~~~~~\nmotor.c: In function ‘motor_estado_listo’:\nmotor.c:60:28: error: ‘MOTOR_ESTADO_OFS’ undeclared (first use in this function)\n   60 |     return MOTOR_REG(base, MOTOR_ESTADO_OFS) & MOTOR_ESTADO_LISTO_MSK;\n      |                            ^~~~~~~~~~~~~~~~\nmotor.c:60:48: error: ‘MOTOR_ESTADO_LISTO_MSK’ undeclared (first use in this function)\n   60 |     return MOTOR_REG(base, MOTOR_ESTADO_OFS) & MOTOR_ESTADO_LISTO_MSK;\n      |                                                ^~~~~~~~~~~~~~~~~~~~~~\nmotor.c: In function ‘motor_carga’:\nmotor.c:67:39: error: implicit declaration of function ‘MOTOR_CAMPO’; did you mean ‘MOTOR_TAMANO’? [-Werror=implicit-function-declaration]\n   67 |         motor_pon_cfg_dir_valor(base, MOTOR_CAMPO(dato[i], MOTOR_CFG_DIR_VALOR_MSK));\n      |                                       ^~~~~~~~~~~\n      |                                       MOTOR_TAMANO\nmotor.c:67:60: error: ‘MOTOR_CFG_DIR_VALOR_MSK’ undeclared (first use in this function)\n   67 |         motor_pon_cfg_dir_valor(base, MOTOR_CAMPO(dato[i], MOTOR_CFG_DIR_VALOR_MSK));\n      |                                                            ^~~~~~~~~~~~~~~~~~~~~~~\nmotor.c:68:61: error: ‘MOTOR_CFG_DATO_MSK’ undeclared (first use in this function)\n   68 |         motor_pon_cfg_dato_valor(base, MOTOR_CAMPO(dato[i], MOTOR_CFG_DATO_MSK));\n      |                                                             ^~~~~~~~~~~~~~~~~~\nmotor.c: In function ‘motor_comprueba’:\nmotor.c:9:1: error: control reaches end of non-void function [-Werror=return-type]\n    9 | }\n      | ^\nmotor.c: In function ‘motor_cfg_dir_valor’:\nmotor.c:13:1: error: control reaches end of non-void function [-Werror=return-type]\n   13 | }\n      | ^\nmotor.c: In function ‘motor_cfg_dato_valor’:\nmotor.c:21:1: error: control reaches end of non-void function [-Werror=return-type]\n   21 | }\n      | ^\nmotor.c: In function ‘motor_ctrl_irq_en’:\nmotor.c:34:1: error: control reaches end of non-void function [-Werror=return-type]\n   34 | }\n      | ^\nmotor.c: In function ‘motor_estado_res’:\nmotor.c:43:1: error: control reaches end of non-void function [-Werror=return-type]\n   43 | }\n      | ^\nmotor.c: In function ‘motor_estado_desb’:\nmotor.c:52:1: error: control reaches end of non-void function [-Werror=return-type]\n   52 | }\n      | ^\nmotor.c: In function ‘motor_estado_listo’:\nmotor.c:61:1: error: control reaches end of non-void function [-Werror=return-type]\n   61 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 16.4,
+   "tokens": 815,
+   "tokens_prompt": 5892,
+   "espera_cerrojo": 0.0,
+   "lineas": 85,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "MPO’\n    9 | #define MOTOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                   ^\nmotor.c:72:60: error: ‘MOTOR_CFG_DIR_VALOR_MSK_POS’ undeclared (first use in this function)\n   72 |         motor_pon_cfg_dir_valor(base, MOTOR_CAMPO(dato[i], MOTOR_CFG_DIR_VALOR_MSK));\n      |                                                            ^~~~~~~~~~~~~~~~~~~~~~~\nmotor.c:9:47: note: in definition of macro ‘MOTOR_CAMPO’\n    9 | #define MOTOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                               ^\nmotor.c:73:61: error: ‘MOTOR_CFG_DATO_MSK_MSK’ undeclared (first use in this function)\n   73 |         motor_pon_cfg_dato_valor(base, MOTOR_CAMPO(dato[i], MOTOR_CFG_DATO_MSK));\n      |                                                             ^~~~~~~~~~~~~~~~~~\nmotor.c:9:35: note: in definition of macro ‘MOTOR_CAMPO’\n    9 | #define MOTOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                   ^\nmotor.c:73:61: error: ‘MOTOR_CFG_DATO_MSK_POS’ undeclared (first use in this function)\n   73 |         motor_pon_cfg_dato_valor(base, MOTOR_CAMPO(dato[i], MOTOR_CFG_DATO_MSK));\n      |                                                             ^~~~~~~~~~~~~~~~~~\nmotor.c:9:47: note: in definition of macro ‘MOTOR_CAMPO’\n    9 | #define MOTOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                               ^\nmotor.c: In function ‘motor_comprueba’:\nmotor.c:14:1: error: control reaches end of non-void function [-Werror=return-type]\n   14 | }\n      | ^\nmotor.c: In function ‘motor_cfg_dir_valor’:\nmotor.c:18:1: error: control reaches end of non-void function [-Werror=return-type]\n   18 | }\n      | ^\nmotor.c: In function ‘motor_cfg_dato_valor’:\nmotor.c:26:1: error: control reaches end of non-void function [-Werror=return-type]\n   26 | }\n      | ^\nmotor.c: In function ‘motor_ctrl_irq_en’:\nmotor.c:39:1: error: control reaches end of non-void function [-Werror=return-type]\n   39 | }\n      | ^\nmotor.c: In function ‘motor_estado_res’:\nmotor.c:48:1: error: control reaches end of non-void function [-Werror=return-type]\n   48 | }\n      | ^\nmotor.c: In function ‘motor_estado_desb’:\nmotor.c:57:1: error: control reaches end of non-void function [-Werror=return-type]\n   57 | }\n      | ^\nmotor.c: In function ‘motor_estado_listo’:\nmotor.c:66:1: error: control reaches end of non-void function [-Werror=return-type]\n   66 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 18.1,
+   "tokens": 857,
+   "tokens_prompt": 7460,
+   "espera_cerrojo": 0.0,
+   "lineas": 85,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "MPO’\n    9 | #define MOTOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                   ^\nmotor.c:72:60: error: ‘MOTOR_CFG_DIR_VALOR_MSK_POS’ undeclared (first use in this function)\n   72 |         motor_pon_cfg_dir_valor(base, MOTOR_CAMPO(dato[i], MOTOR_CFG_DIR_VALOR_MSK));\n      |                                                            ^~~~~~~~~~~~~~~~~~~~~~~\nmotor.c:9:47: note: in definition of macro ‘MOTOR_CAMPO’\n    9 | #define MOTOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                               ^\nmotor.c:73:61: error: ‘MOTOR_CFG_DATO_MSK_MSK’ undeclared (first use in this function)\n   73 |         motor_pon_cfg_dato_valor(base, MOTOR_CAMPO(dato[i], MOTOR_CFG_DATO_MSK));\n      |                                                             ^~~~~~~~~~~~~~~~~~\nmotor.c:9:35: note: in definition of macro ‘MOTOR_CAMPO’\n    9 | #define MOTOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                   ^\nmotor.c:73:61: error: ‘MOTOR_CFG_DATO_MSK_POS’ undeclared (first use in this function)\n   73 |         motor_pon_cfg_dato_valor(base, MOTOR_CAMPO(dato[i], MOTOR_CFG_DATO_MSK));\n      |                                                             ^~~~~~~~~~~~~~~~~~\nmotor.c:9:47: note: in definition of macro ‘MOTOR_CAMPO’\n    9 | #define MOTOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                               ^\nmotor.c: In function ‘motor_comprueba’:\nmotor.c:14:1: error: control reaches end of non-void function [-Werror=return-type]\n   14 | }\n      | ^\nmotor.c: In function ‘motor_cfg_dir_valor’:\nmotor.c:18:1: error: control reaches end of non-void function [-Werror=return-type]\n   18 | }\n      | ^\nmotor.c: In function ‘motor_cfg_dato_valor’:\nmotor.c:26:1: error: control reaches end of non-void function [-Werror=return-type]\n   26 | }\n      | ^\nmotor.c: In function ‘motor_ctrl_irq_en’:\nmotor.c:39:1: error: control reaches end of non-void function [-Werror=return-type]\n   39 | }\n      | ^\nmotor.c: In function ‘motor_estado_res’:\nmotor.c:48:1: error: control reaches end of non-void function [-Werror=return-type]\n   48 | }\n      | ^\nmotor.c: In function ‘motor_estado_desb’:\nmotor.c:57:1: error: control reaches end of non-void function [-Werror=return-type]\n   57 | }\n      | ^\nmotor.c: In function ‘motor_estado_listo’:\nmotor.c:66:1: error: control reaches end of non-void function [-Werror=return-type]\n   66 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 19.2,
+   "tokens": 857,
+   "tokens_prompt": 9070,
+   "espera_cerrojo": 0.0,
+   "lineas": 85,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "MPO’\n    9 | #define MOTOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                   ^\nmotor.c:72:60: error: ‘MOTOR_CFG_DIR_VALOR_MSK_POS’ undeclared (first use in this function)\n   72 |         motor_pon_cfg_dir_valor(base, MOTOR_CAMPO(dato[i], MOTOR_CFG_DIR_VALOR_MSK));\n      |                                                            ^~~~~~~~~~~~~~~~~~~~~~~\nmotor.c:9:47: note: in definition of macro ‘MOTOR_CAMPO’\n    9 | #define MOTOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                               ^\nmotor.c:73:61: error: ‘MOTOR_CFG_DATO_MSK_MSK’ undeclared (first use in this function)\n   73 |         motor_pon_cfg_dato_valor(base, MOTOR_CAMPO(dato[i], MOTOR_CFG_DATO_MSK));\n      |                                                             ^~~~~~~~~~~~~~~~~~\nmotor.c:9:35: note: in definition of macro ‘MOTOR_CAMPO’\n    9 | #define MOTOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                   ^\nmotor.c:73:61: error: ‘MOTOR_CFG_DATO_MSK_POS’ undeclared (first use in this function)\n   73 |         motor_pon_cfg_dato_valor(base, MOTOR_CAMPO(dato[i], MOTOR_CFG_DATO_MSK));\n      |                                                             ^~~~~~~~~~~~~~~~~~\nmotor.c:9:47: note: in definition of macro ‘MOTOR_CAMPO’\n    9 | #define MOTOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                               ^\nmotor.c: In function ‘motor_comprueba’:\nmotor.c:14:1: error: control reaches end of non-void function [-Werror=return-type]\n   14 | }\n      | ^\nmotor.c: In function ‘motor_cfg_dir_valor’:\nmotor.c:18:1: error: control reaches end of non-void function [-Werror=return-type]\n   18 | }\n      | ^\nmotor.c: In function ‘motor_cfg_dato_valor’:\nmotor.c:26:1: error: control reaches end of non-void function [-Werror=return-type]\n   26 | }\n      | ^\nmotor.c: In function ‘motor_ctrl_irq_en’:\nmotor.c:39:1: error: control reaches end of non-void function [-Werror=return-type]\n   39 | }\n      | ^\nmotor.c: In function ‘motor_estado_res’:\nmotor.c:48:1: error: control reaches end of non-void function [-Werror=return-type]\n   48 | }\n      | ^\nmotor.c: In function ‘motor_estado_desb’:\nmotor.c:57:1: error: control reaches end of non-void function [-Werror=return-type]\n   57 | }\n      | ^\nmotor.c: In function ‘motor_estado_listo’:\nmotor.c:66:1: error: control reaches end of non-void function [-Werror=return-type]\n   66 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true
+}

@@ -1,0 +1,14 @@
+{
+ "intento": 4,
+ "segundos_generacion": 5.3,
+ "tokens": 262,
+ "tokens_prompt": 3810,
+ "espera_cerrojo": 0.0,
+ "lineas": 22,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": "cic_driver.c: In function ‘cic_ganancia’:\ncic_driver.c:13:14: error: unused variable ‘forma’ [-Werror=unused-variable]\n   13 |     uint32_t forma = CIC_REG(base, CIC_FORMA_OFS);\n      |              ^~~~~\nIn file included from cic_driver.c:1:\ncic_driver.c: In function ‘cic_pendientes’:\ncic_driver.c:20:30: error: ‘CIC_ESTADO_OCUPACION_MSK_POS’ undeclared (first use in this function); did you mean ‘CIC_ESTADO_OCUPACION_POS’?\n   20 |     return (estado & CIC_PON(CIC_ESTADO_OCUPACION_MSK, 1)) >> CIC_ESTADO_OCUPACION_POS;\n      |                              ^~~~~~~~~~~~~~~~~~~~~~~~\nsw/cic.h:33:42: note: in definition of macro ‘CIC_PON’\n   33 | #define CIC_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                          ^\ncic_driver.c:20:30: note: each undeclared identifier is reported only once for each function it appears in\n   20 |     return (estado & CIC_PON(CIC_ESTADO_OCUPACION_MSK, 1)) >> CIC_ESTADO_OCUPACION_POS;\n      |                              ^~~~~~~~~~~~~~~~~~~~~~~~\nsw/cic.h:33:42: note: in definition of macro ‘CIC_PON’\n   33 | #define CIC_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                          ^\ncic_driver.c:20:30: error: ‘CIC_ESTADO_OCUPACION_MSK_MSK’ undeclared (first use in this function); did you mean ‘CIC_ESTADO_OCUPACION_MSK’?\n   20 |     return (estado & CIC_PON(CIC_ESTADO_OCUPACION_MSK, 1)) >> CIC_ESTADO_OCUPACION_POS;\n      |                              ^~~~~~~~~~~~~~~~~~~~~~~~\nsw/cic.h:33:53: note: in definition of macro ‘CIC_PON’\n   33 | #define CIC_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                     ^\ncic_driver.c:21:1: error: control reaches end of non-void function [-Werror=return-type]\n   21 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

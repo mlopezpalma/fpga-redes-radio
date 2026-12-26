@@ -1,0 +1,37 @@
+```yaml
+nombre: prbs7
+titulo: PRBS 36c con N=7, T=6 y W=10
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: prbs_ts
+  ficheros: [rtl/prbs_ts.v]
+parametros:
+  N:     {valor: 7, descripcion: Grado del polinomio}
+  T:     {valor: 6, descripcion: Exponente del segundo término}
+  W:     {valor: 10, descripcion: Bits por ciclo}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: gen_en, descripcion: Inyecta (invierte el primer bit de la palabra)}
+      - {nombre: RST, bits: "1", acceso: w1c, pone: 1, puerto: rst_n, descripcion: Pone el núcleo en reset}
+flujos:
+  entrada:
+    - nombre: gen
+      datos: gen[9:0]
+      valido: gen_val
+      listo: "~llena"
+interrupciones:
+  - {nombre: irq, fuente: [ERR], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: chk, puerto: chk[9:0], descripcion: Comprobador autosincronizado con chk_val, chk[9:0], err_pal[9:0] y errores[31:0]}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1, CTRL.RST: 1}
+      entradas: {gen: "[31] + [0]*45"}
+      salidas: {chk: "comprueba([gen], N=N, T=T, W=W)"}
+```

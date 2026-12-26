@@ -1,0 +1,32 @@
+{
+ "intento": 3,
+ "segundos_generacion": 12.1,
+ "tokens": 671,
+ "tokens_prompt": 3637,
+ "lineas": 49,
+ "objetivo": "mac_sesgo",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": false,
+ "simulacion": {
+  "test_mac_sesgo/icarus": {
+   "pasan": 0,
+   "fallan": 2,
+   "segundos": 0.2
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 0,
+  "senales": [
+   "val_sal"
+  ],
+  "tipo": "reset",
+  "prueba": "test_mac_sesgo"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_mac_sesgo.dirigida failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_mac_sesgo.py\", line 63, in dirigida\n                                                            raise ValueError(\n                                                        ValueError: 3 is not convertible to Logic\nINFO     cocotb.regression                  running test_mac_sesgo.aleatoria (2/2)\nWARNING  cocotb.regression                  test_mac_sesgo.aleatoria failed\n                                                          File \"test_mac_sesgo.py\", line 74, in aleatoria\n                                                        ValueError: 10 is not convertible to Logic\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_mac_sesgo.dirigida        FAIL          20.00           0.00      36782.69  **\n                                                        ** test_mac_sesgo.aleatoria       FAIL          30.00           0.00     135282.59  **\n                                                        **************************************************************************************",
+ "segundos_banco": 1.9,
+ "tipo_fallo": "no sintetizable"
+}

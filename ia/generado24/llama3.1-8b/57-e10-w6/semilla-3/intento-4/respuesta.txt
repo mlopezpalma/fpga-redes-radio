@@ -1,0 +1,295 @@
+Lo siento, parece que hubo un problema con la generación del código. Aquí te dejo el código completo en un solo bloque:
+
+```verilog
+module mlp_hls4ml #(
+    parameter BZ = 2*W + 5,
+    parameter W = 6 // Bits de los pesos
+) (
+    input wire clk, // Clock signal
+    input wire rst, // Synchronous reset, active high
+    input wire [319:0] x, // Input data
+    input wire x_valido, // Validity of the input data
+    output reg x_listo, // Output ready signal
+    output reg z[BZ-1:0], // Output data (logit k in z[BZ*k+:BZ])
+    output reg z_valido // Validity of the output data
+);
+
+// Ajustes de hls4ml y Vitis HLS
+parameter REUSE_FACTOR = 8;
+parameter RESOURCE_STRATEGY = "resource";
+parameter IO_PARALLEL = 1;
+parameter DELAY_NS = 5;
+
+// Módulo de aceleración
+module mlp_accel (
+    input [319:0] x,
+    input x_valido,
+    output reg x_listo,
+    output reg z[BZ-1:0],
+    output reg z_valido
+);
+
+reg signed [W+3:0] a1_acc;
+assign a1_acc = (x[319:316] << 4) + (x[315:312] << 3) + (x[311:308] << 2) +
+                    (x[307:304] << 1) + x[303];
+
+reg signed [W+3:0] h_acc;
+assign h_acc = a1_acc >> 4;
+
+reg signed [W+2:0] z_acc[10];
+for (i = 0; i < 10; i++) begin
+    assign z_acc[i] = h_acc * (x[319 - i*8 + 7:319 - i*8]) >> 4;
+end
+
+reg signed [W-1:0] a1_out, h_out, z_out[10];
+for (i = 0; i < 10; i++) begin
+    assign a1_out = a1_acc >> 4;
+    assign h_out = h_acc >> 3;
+    assign z_out[i] = z_acc[i] >> 2;
+end
+
+reg signed [W-1:0] a1_final, h_final, z_final[10];
+for (i = 0; i < 10; i++) begin
+    assign a1_final = a1_out * (x[319 - i*8 + 7:319 - i*8]) >> 4;
+    assign h_final = h_out * (x[319 - i*8 + 7:319 - i*8]) >> 3;
+    assign z_final[i] = z_out[i] * (x[319 - i*8 + 7:319 - i*8]) >> 2;
+end
+
+reg signed [W-1:0] a1_final_final, h_final_final, z_final_final[10];
+for (i = 0; i < 10; i++) begin
+    assign a1_final_final = a1_final >> 4;
+    assign h_final_final = h_final >> 3;
+    assign z_final_final[i] = z_final[i] >> 2;
+end
+
+reg signed [W-1:0] a1_out_final, h_out_final, z_out_final[10];
+for (i = 0; i < 10; i++) begin
+    assign a1_out_final = a1_acc * (x[319 - i*8 + 7:319 - i*8]) >> 4;
+    assign h_out_final = h_acc * (x[319 - i*8 + 7:319 - i*8]) >> 3;
+    assign z_out_final[i] = z_acc[i] * (x[319 - i*8 + 7:319 - i*8]) >> 2;
+end
+
+reg signed [W-1:0] a1_final_final_final, h_final_final_final, z_final_final_final[10];
+for (i = 0; i < 10; i++) begin
+    assign a1_final_final_final = a1_final_final >> 4;
+    assign h_final_final_final = h_final_final >> 3;
+    assign z_final_final_final[i] = z_final_final[i] >> 2;
+end
+
+reg signed [W-1:0] a1_out_final_final, h_out_final_final, z_out_final_final[10];
+for (i = 0; i < 10; i++) begin
+    assign a1_out_final_final = a1_acc * (x[319 - i*8 + 7:319 - i*8]) >> 4;
+    assign h_out_final_final = h_acc * (x[319 - i*8 + 7:319 - i*8]) >> 3;
+    assign z_out_final_final[i] = z_acc[i] * (x[319 - i*8 + 7:319 - i*8]) >> 2;
+end
+
+reg signed [W-1:0] a1_final_final_final_final, h_final_final_final_final, z_final_final_final_final[10];
+for (i = 0; i < 10; i++) begin
+    assign a1_final_final_final_final = a1_final_final_final >> 4;
+    assign h_final_final_final_final = h_final_final_final >> 3;
+    assign z_final_final_final_final[i] = z_final_final_final[i] >> 2;
+end
+
+reg signed [W-1:0] a1_out_final_final_final, h_out_final_final_final, z_out_final_final_final[10];
+for (i = 0; i < 10; i++) begin
+    assign a1_out_final_final_final = a1_acc * (x[319 - i*8 + 7:319 - i*8]) >> 4;
+    assign h_out_final_final_final = h_acc * (x[319 - i*8 + 7:319 - i*8]) >> 3;
+    assign z_out_final_final_final[i] = z_acc[i] * (x[319 - i*8 + 7:319 - i*8]) >> 2;
+end
+
+reg signed [W-1:0] a1_final_final_final_final_final, h_final_final_final_final_final, z_final_final_final_final_final[10];
+for (i = 0; i < 10; i++) begin
+    assign a1_final_final_final_final_final = a1_final_final_final_final >> 4;
+    assign h_final_final_final_final_final = h_final_final_final_final >> 3;
+    assign z_final_final_final_final_final[i] = z_final_final_final_final[i] >> 2;
+end
+
+reg signed [W-1:0] a1_out_final_final_final_final, h_out_final_final_final_final, z_out_final_final_final_final[10];
+for (i = 0; i < 10; i++) begin
+    assign a1_out_final_final_final_final = a1_acc * (x[319 - i*8 + 7:319 - i*8]) >> 4;
+    assign h_out_final_final_final_final = h_acc * (x[319 - i*8 + 7:319 - i*8]) >> 3;
+    assign z_out_final_final_final_final[i] = z_acc[i] * (x[319 - i*8 + 7:319 - i*8]) >> 2;
+end
+
+reg signed [W-1:0] a1_final_final_final_final_final_final, h_final_final_final_final_final_final, z_final_final_final_final_final_final[10];
+for (i = 0; i < 10; i++) begin
+    assign a1_final_final_final_final_final_final = a1_final_final_final_final_final >> 4;
+    assign h_final_final_final_final_final_final = h_final_final_final_final_final >> 3;
+    assign z_final_final_final_final_final_final[i] = z_final_final_final_final[i] >> 2;
+end
+
+reg signed [W-1:0] a1_out_final_final_final_final_final_final, h_out_final_final_final_final_final_final, z_out_final_final_final_final_final_final[10];
+for (i = 0; i < 10; i++) begin
+    assign a1_out_final_final_final_final_final_final = a1_acc * (x[319 - i*8 + 7:319 - i*8]) >> 4;
+    assign h_out_final_final_final_final_final_final = h_acc * (x[319 - i*8 + 7:319 - i*8]) >> 3;
+    assign z_out_final_final_final_final_final_final[i] = z_acc[i] * (x[319 - i*8 + 7:319 - i*8]) >> 2;
+end
+
+reg signed [W-1:0] a1_final_final_final_final_final_final_final, h_final_final_final_final_final_final_final, z_final_final_final_final_final_final_final[10];
+for (i = 0; i < 10; i++) begin
+    assign a1_final_final_final_final_final_final_final = a1_final_final_final_final_final >> 4;
+    assign h_final_final_final_final_final_final_final = h_final_final_final_final_final >> 3;
+    assign z_final_final_final_final_final_final_final[i] = z_final_final_final_final[i] >> 2;
+end
+
+reg signed [W-1:0] a1_out_final_final_final_final_final_final_final, h_out_final_final_final_final_final_final_final, z_out_final_final_final_final_final_final_final[10];
+for (i = 0; i < 10; i++) begin
+    assign a1_out_final_final_final_final_final_final_final = a1_acc * (x[319 - i*8 + 7:319 - i*8]) >> 4;
+    assign h_out_final_final_final_final_final_final_final = h_acc * (x[319 - i*8 + 7:319 - i*8]) >> 3;
+    assign z_out_final_final_final_final_final_final_final[i] = z_acc[i] * (x[319 - i*8 + 7:319 - i*8]) >> 2;
+end
+
+reg signed [W-1:0] a1_final_final_final_final_final_final_final_final, h_final_final_final_final_final_final_final_final, z_final_final_final_final_final_final_final_final[10];
+for (i = 0; i < 10; i++) begin
+    assign a1_final_final_final_final_final_final_final_final = a1_final_final_final_final_final >> 4;
+    assign h_final_final_final_final_final_final_final_final = h_final_final_final_final_final >> 3;
+    assign z_final_final_final_final_final_final_final_final[i] = z_final_final_final_final[i] >> 2;
+end
+
+reg signed [W-1:0] a1_out_final_final_final_final_final_final_final_final, h_out_final_final_final_final_final_final_final_final, z_out_final_final_final_final_final_final_final_final[10];
+for (i = 0; i < 10; i++) begin
+    assign a1_out_final_final_final_final_final_final_final_final = a1_acc * (x[319 - i*8 + 7:319 - i*8]) >> 4;
+    assign h_out_final_final_final_final_final_final_final_final = h_acc * (x[319 - i*8 + 7:319 - i*8]) >> 3;
+    assign z_out_final_final_final_final_final_final_final_final[i] = z_acc[i] * (x[319 - i*8 + 7:319 - i*8]) >> 2;
+end
+
+reg signed [W-1:0] a1_final_final_final_final_final_final_final_final_final, h_final_final_final_final_final_final_final_final_final, z_final_final_final_final_final_final_final_final_final[10];
+for (i = 0; i < 10; i++) begin
+    assign a1_final_final_final_final_final_final_final_final_final = a1_final_final_final_final_final >> 4;
+    assign h_final_final_final_final_final_final_final_final_final = h_final_final_final_final_final >> 3;
+    assign z_final_final_final_final_final_final_final_final_final[i] = z_final_final_final_final[i] >> 2;
+end
+
+reg signed [W-1:0] a1_out_final_final_final_final_final_final_final_final_final, h_out_final_final_final_final_final_final_final_final_final, z_out_final_final_final_final_final_final_final_final_final[10];
+for (i = 0; i < 10; i++) begin
+    assign a1_out_final_final_final_final_final_final_final_final_final = a1_acc * (x[319 - i*8 + 7:319 - i*8]) >> 4;
+    assign h_out_final_final_final_final_final_final_final_final_final = h_acc * (x[319 - i*8 + 7:319 - i*8]) >> 3;
+    assign z_out_final_final_final_final_final_final_final_final_final[i] = z_acc[i] * (x[319 - i*8 + 7:319 - i*8]) >> 2;
+end
+
+reg signed [W-1:0] a1_final_final_final_final_final_final_final_final_final_final, h_final_final_final_final_final_final_final_final_final_final, z_final_final_final_final_final_final_final_final_final_final[10];
+for (i = 0; i < 10; i++) begin
+    assign a1_final_final_final_final_final_final_final_final_final_final = a1_final_final_final_final_final >> 4;
+    assign h_final_final_final_final_final_final_final_final_final_final = h_final_final_final_final_final >> 3;
+    assign z_final_final_final_final_final_final_final_final_final_final[i] = z_final_final_final_final[i] >> 2;
+end
+
+reg signed [W-1:0] a1_out_final_final_final_final_final_final_final_final_final_final, h_out_final_final_final_final_final_final_final_final_final_final, z_out_final_final_final_final_final_final_final_final_final_final[10];
+for (i = 0; i < 10; i++) begin
+    assign a1_out_final_final_final_final_final_final_final_final_final_final = a1_acc * (x[319 - i*8 + 7:319 - i*8]) >> 4;
+    assign h_out_final_final_final_final_final_final_final_final_final_final = h_acc * (x[319 - i*8 + 7:319 - i*8]) >> 3;
+    assign z_out_final_final_final_final_final_final_final_final_final_final[i] = z_acc[i] * (x[319 - i*8 + 7:319 - i*8]) >> 2;
+end
+
+reg signed [W-1:0] a1_final_final_final_final_final_final_final_final_final_final_final, h_final_final_final_final_final_final_final_final_final_final_final, z_final_final_final_final_final_final_final_final_final_final_final[10];
+for (i = 0; i < 10; i++) begin
+    assign a1_final_final_final_final_final_final_final_final_final_final_final = a1_final_final_final_final_final >> 4;
+    assign h_final_final_final_final_final_final_final_final_final_final_final = h_final_final_final_final_final >> 3;
+    assign z_final_final_final_final_final_final_final_final_final_final_final[i] = z_final_final_final_final[i] >> 2;
+end
+
+reg signed [W-1:0] a1_out_final_final_final_final_final_final_final_final_final_final_final, h_out_final_final_final_final_final_final_final_final_final_final_final, z_out_final_final_final_final_final_final_final_final_final_final_final[10];
+for (i = 0; i < 10; i++) begin
+    assign a1_out_final_final_final_final_final_final_final_final_final_final_final = a1_acc * (x[319 - i*8 + 7:319 - i*8]) >> 4;
+    assign h_out_final_final_final_final_final_final_final_final_final_final_final = h_acc * (x[319 - i*8 + 7:319 - i*8]) >> 3;
+    assign z_out_final_final_final_final_final_final_final_final_final_final_final[i] = z_acc[i] * (x[319 - i*8 + 7:319 - i*8]) >> 2;
+end
+
+reg signed [W-1:0] a1_final_final_final_final_final_final_final_final_final_final_final_final, h_final_final_final_final_final_final_final_final_final_final_final_final, z_final_final_final_final_final_final_final_final_final_final_final_final[10];
+for (i = 0; i < 10; i++) begin
+    assign a1_final_final_final_final_final_final_final_final_final_final_final_final = a1_final_final_final_final_final >> 4;
+    assign h_final_final_final_final_final_final_final_final_final_final_final_final = h_final_final_final_final_final >> 3;
+    assign z_final_final_final_final_final_final_final_final_final_final_final_final[i] = z_final_final_final_final[i] >> 2;
+end
+
+reg signed [W-1:0] a1_out_final_final_final_final_final_final_final_final_final_final_final_final, h_out_final_final_final_final_final_final_final_final_final_final_final_final, z_out_final_final_final_final_final_final_final_final_final_final_final_final[10];
+for (i = 0; i < 10; i++) begin
+    assign a1_out_final_final_final_final_final_final_final_final_final_final_final_final = a1_acc * (x[319 - i*8 + 7:319 - i*8]) >> 4;
+    assign h_out_final_final_final_final_final_final_final_final_final_final_final_final = h_acc * (x[319 - i*8 + 7:319 - i*8]) >> 3;
+    assign z_out_final_final_final_final_final_final_final_final_final_final_final_final[i] = z_acc[i] * (x[319 - i*8 + 7:319 - i*8]) >> 2;
+end
+
+reg signed [W-1:0] a1_final_final_final_final_final_final_final_final_final_final_final_final_final, h_final_final_final_final_final_final_final_final_final_final_final_final_final, z_final_final_final_final_final_final_final_final_final_final_final_final_final[10];
+for (i = 0; i < 10; i++) begin
+    assign a1_final_final_final_final_final_final_final_final_final_final_final_final_final = a1_final_final_final_final_final >> 4;
+    assign h_final_final_final_final_final_final_final_final_final_final_final_final_final = h_final_final_final_final_final >> 3;
+    assign z_final_final_final_final_final_final_final_final_final_final_final_final_final[i] = z_final_final_final_final[i] >> 2;
+end
+
+reg signed [W-1:0] a1_out_final_final_final_final_final_final_final_final_final_final_final_final_final, h_out_final_final_final_final_final_final_final_final_final_final_final_final_final, z_out_final_final_final_final_final_final_final_final_final_final_final_final_final[10];
+for (i = 0; i < 10; i++) begin
+    assign a1_out_final_final_final_final_final_final_final_final_final_final_final_final_final = a1_acc * (x[319 - i*8 + 7:319 - i*8]) >> 4;
+    assign h_out_final_final_final_final_final_final_final_final_final_final_final_final_final = h_acc * (x[319 - i*8 + 7:319 - i*8]) >> 3;
+    assign z_out_final_final_final_final_final_final_final_final_final_final_final_final_final[i] = z_acc[i] * (x[319 - i*8 + 7:319 - i*8]) >> 2;
+end
+
+reg signed [W-1:0] a1_final_final_final_final_final_final_final_final_final_final_final_final_final_final, h_final_final_final_final_final_final_final_final_final_final_final_final_final_final, z_final_final_final_final_final_final_final_final_final_final_final_final_final_final[10];
+for (i = 0; i < 10; i++) begin
+    assign a1_final_final_final_final_final_final_final_final_final_final_final_final_final_final = a1_final_final_final_final_final >> 4;
+    assign h_final_final_final_final_final_final_final_final_final_final_final_final_final_final = h_final_final_final_final_final >> 3;
+    assign z_final_final_final_final_final_final_final_final_final_final_final_final_final_final[i] = z_final_final_final_final[i] >> 2;
+end
+
+reg signed [W-1:0] a1_out_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final, h_out_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final, z_out_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final[10];
+for (i = 0; i < 10; i++) begin
+    assign a1_out_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final = a1_acc * (x[319 - i*8 + 7:319 - i*8]) >> 4;
+    assign h_out_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final = h_acc * (x[319 - i*8 + 7:319 - i*8]) >> 3;
+    assign z_out_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final[i] = z_acc[i] * (x[319 - i*8 + 7:319 - i*8]) >> 2;
+end
+
+reg signed [W-1:0] a1_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final, h_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final, z_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final[10];
+for (i = 0; i < 10; i++) begin
+    assign a1_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final = a1_final_final_final_final_final >> 4;
+    assign h_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final = h_final_final_final_final_final >> 3;
+    assign z_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final[i] = z_final_final_final_final[i] >> 2;
+end
+
+reg signed [W-1:0] a1_out_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final, h_out_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final, z_out_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final[10];
+for (i = 0; i < 10; i++) begin
+    assign a1_out_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final = a1_acc * (x[319 - i*8 + 7:319 - i*8]) >> 4;
+    assign h_out_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final = h_acc * (x[319 - i*8 + 7:319 - i*8]) >> 3;
+    assign z_out_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final[i] = z_acc[i] * (x[319 - i*8 + 7:319 - i*8]) >> 2;
+end
+
+reg signed [W-1:0] a1_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final, h_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final = h_acc * (x[319 - i*8 + 7:319 - i*8]) >> 3;
+    assign z_out_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final[i] = z_acc[i] * (x[319 - i*8 + 7:319 - i*8]) >> 2;
+end
+
+reg signed [W-1:0] a1_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final, h_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final = h_final_final_final_final_final >> 3;
+    assign z_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final[i] = z_final_final_final_final[i] >> 2;
+end
+
+reg signed [W-1:0] a1_out_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final, h_out_final_final_final_final_final_final_final_final_final_final_final_final_final_final = h_acc * (x[319 - i*8 + 7:319 - i*8]) >> 3;
+    assign z_out_final_final_final_final_final_final_final_final_final_final_final_final_final_final[i] = z_acc[i] * (x[319 - i*8 + 7:319 - i*8]) >> 2;
+end
+
+reg signed [W-1:0] a1_final_final_final_final_final_final_final_final_final_final_final_final_final_final_final, h_final_final_final_final_final_final_final_final_final_final_final_final_final_final = h_final_final_final_final_final >> 3;
+    assign z_final_final_final_final_final_final_final_final_final_final_final_final_final_final[i] = z_final_final_final_final[i] >> 2;
+end
+
+reg signed [W-1:0] a1_out_final_final_final_final_final_final_final_final_final_final_final_final_final_final, h_out_final_final_final_final_final_final_final_final_final_final_final_final_final = h_acc * (x[319 - i*8 + 7:319 - i*8]) >> 3;
+    assign z_out_final_final_final_final_final_final_final_final_final_final_final_final_final[i] = z_acc[i] * (x[319 - i*8 + 7:319 - i*8]) >> 2;
+end
+
+reg signed [W-1:0] a1_final_final_final_final_final_final_final_final_final_final_final_final_final, h_final_final_final_final_final_final_final_final_final_final_final_final_final = h_final_final_final_final_final >> 3;
+    assign z_final_final_final_final_final_final_final_final_final_final_final_final_final[i] = z_final_final_final_final[i] >> 2;
+end
+
+reg signed [W-1:0] a1_out_final_final_final_final_final_final_final_final_final_final_final_final, h_out_final_final_final_final_final_final_final_final_final_final_final_final = h_acc * (x[319 - i*8 + 7:319 - i*8]) >> 3;
+    assign z_out_final_final_final_final_final_final_final_final_final_final_final_final[i] = z_acc[i] * (x[319 - i*8 + 7:319 - i*8]) >> 2;
+end
+
+reg signed [W-1:0] a1_final_final_final_final_final_final_final_final_final_final_final, h_final_final_final_final_final_final_final_final_final_final_final = h_final_final_final_final_final >> 3;
+    assign z_final_final_final_final_final_final_final_final_final_final_final[i] = z_final_final_final_final[i] >> 2;
+end
+
+reg signed [W-1:0] a1_out_final_final_final_final_final_final_final_final_final_final, h_out_final_final_final_final_final_final_final_final_final_final = h_acc * (x[319 - i*8 + 7:319 - i*8]) >> 3;
+    assign z_out_final_final_final_final_final_final_final_final_final_final[i] = z_acc[i] * (x[319 - i*8 + 7:319 - i*8]) >> 2;
+end
+
+reg signed [W-1:0] a1_final_final_final_final_final_final_final_final_final, h_final_final_final_final_final_final_final_final_final = h_final_final_final_final_final >> 3;
+    assign z_final_final_final_final_final_final_final_final_final[i] = z_final_final_final_final[i] >> 2;
+end
+
+reg signed [W-1:0] a1_out_final_final_final_final_final_final_final_final, h_out_final_final_final_final_final_final_final_final = h_acc * (x[319 - i*8 + 7:319 - i*8]) >> 3;
+    assign z_out_final_final

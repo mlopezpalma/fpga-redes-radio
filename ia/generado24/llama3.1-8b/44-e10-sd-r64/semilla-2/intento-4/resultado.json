@@ -1,0 +1,32 @@
+{
+ "intento": 4,
+ "segundos_generacion": 10.9,
+ "tokens": 592,
+ "tokens_prompt": 2570,
+ "lineas": 52,
+ "objetivo": "sd_lvds_r64",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_sd_r64/icarus": {
+   "pasan": 0,
+   "fallan": 2,
+   "segundos": 0.2
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 3,
+  "senales": [
+   "fb"
+  ],
+  "lsb1": 1.0,
+  "prueba": "test_sd_r64"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_sd_r64.continua failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_sd_r64.py\", line 39, in continua\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: sd_lvds_r64 contains no child object named y\nINFO     cocotb.regression                  running test_sd_r64.aleatoria (2/2)\nWARNING  cocotb.regression                  test_sd_r64.aleatoria failed\n                                                          File \"test_sd_r64.py\", line 49, in aleatoria\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_sd_r64.continua           FAIL          40.00           0.00      66907.08  **\n                                                        ** test_sd_r64.aleatoria          FAIL          50.00           0.00     152015.41  **\n                                                        **************************************************************************************",
+ "segundos_banco": 0.6,
+ "tipo_fallo": "otro"
+}

@@ -1,0 +1,78 @@
+{
+ "id": "40a-driver",
+ "capitulo": 40,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "hdl/40a-complementario/ip/sw/complementario.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 4.0,
+   "tokens": 214,
+   "tokens_prompt": 794,
+   "espera_cerrojo": 0.0,
+   "lineas": 22,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "calibra.c: In function ‘complementario_calibra’:\ncalibra.c:12:9: error: implicit declaration of function ‘complementario_comprueba’; did you mean ‘complementario_calibra’? [-Werror=implicit-function-declaration]\n   12 |     if (complementario_comprueba(base) != COMPLEMENTARIO_ID_RESET) return INT32_MIN;\n      |         ^~~~~~~~~~~~~~~~~~~~~~~~\n      |         complementario_calibra\ncalibra.c:12:43: error: ‘COMPLEMENTARIO_ID_RESET’ undeclared (first use in this function)\n   12 |     if (complementario_comprueba(base) != COMPLEMENTARIO_ID_RESET) return INT32_MIN;\n      |                                           ^~~~~~~~~~~~~~~~~~~~~~~\ncalibra.c:12:43: note: each undeclared identifier is reported only once for each function it appears in\ncalibra.c:14:25: error: implicit declaration of function ‘complementario_b0_valor’; did you mean ‘complementario_calibra’? [-Werror=implicit-function-declaration]\n   14 |     uint32_t valor_b0 = complementario_b0_valor(base);\n      |                         ^~~~~~~~~~~~~~~~~~~~~~~\n      |                         complementario_calibra\ncalibra.c:18:5: error: implicit declaration of function ‘complementario_pon_b0_valor’ [-Werror=implicit-function-declaration]\n   18 |     complementario_pon_b0_valor(base, media);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 3.9,
+   "tokens": 214,
+   "tokens_prompt": 1403,
+   "espera_cerrojo": 0.0,
+   "lineas": 21,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "calibra.c: In function ‘complementario_calibra’:\ncalibra.c:12:9: error: implicit declaration of function ‘complementario_comprueba’; did you mean ‘complementario_calibra’? [-Werror=implicit-function-declaration]\n   12 |     if (complementario_comprueba(base) != COMPLEMENTARIO_ID_RESET) return INT32_MIN;\n      |         ^~~~~~~~~~~~~~~~~~~~~~~~\n      |         complementario_calibra\ncalibra.c:12:43: error: ‘COMPLEMENTARIO_ID_RESET’ undeclared (first use in this function)\n   12 |     if (complementario_comprueba(base) != COMPLEMENTARIO_ID_RESET) return INT32_MIN;\n      |                                           ^~~~~~~~~~~~~~~~~~~~~~~\ncalibra.c:12:43: note: each undeclared identifier is reported only once for each function it appears in\ncalibra.c:13:25: error: implicit declaration of function ‘complementario_b0_valor’; did you mean ‘complementario_calibra’? [-Werror=implicit-function-declaration]\n   13 |     uint32_t valor_b0 = complementario_b0_valor(base);\n      |                         ^~~~~~~~~~~~~~~~~~~~~~~\n      |                         complementario_calibra\ncalibra.c:17:5: error: implicit declaration of function ‘complementario_pon_b0_valor’ [-Werror=implicit-function-declaration]\n   17 |     complementario_pon_b0_valor(base, media);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 4.0,
+   "tokens": 214,
+   "tokens_prompt": 2012,
+   "espera_cerrojo": 0.0,
+   "lineas": 21,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "calibra.c: In function ‘complementario_calibra’:\ncalibra.c:12:9: error: implicit declaration of function ‘complementario_comprueba’; did you mean ‘complementario_calibra’? [-Werror=implicit-function-declaration]\n   12 |     if (complementario_comprueba(base) != COMPLEMENTARIO_ID_RESET) return INT32_MIN;\n      |         ^~~~~~~~~~~~~~~~~~~~~~~~\n      |         complementario_calibra\ncalibra.c:12:43: error: ‘COMPLEMENTARIO_ID_RESET’ undeclared (first use in this function)\n   12 |     if (complementario_comprueba(base) != COMPLEMENTARIO_ID_RESET) return INT32_MIN;\n      |                                           ^~~~~~~~~~~~~~~~~~~~~~~\ncalibra.c:12:43: note: each undeclared identifier is reported only once for each function it appears in\ncalibra.c:13:25: error: implicit declaration of function ‘complementario_b0_valor’; did you mean ‘complementario_calibra’? [-Werror=implicit-function-declaration]\n   13 |     uint32_t valor_b0 = complementario_b0_valor(base);\n      |                         ^~~~~~~~~~~~~~~~~~~~~~~\n      |                         complementario_calibra\ncalibra.c:17:5: error: implicit declaration of function ‘complementario_pon_b0_valor’ [-Werror=implicit-function-declaration]\n   17 |     complementario_pon_b0_valor(base, media);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 4.1,
+   "tokens": 214,
+   "tokens_prompt": 2621,
+   "espera_cerrojo": 0.0,
+   "lineas": 21,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "calibra.c: In function ‘complementario_calibra’:\ncalibra.c:12:9: error: implicit declaration of function ‘complementario_comprueba’; did you mean ‘complementario_calibra’? [-Werror=implicit-function-declaration]\n   12 |     if (complementario_comprueba(base) != COMPLEMENTARIO_ID_RESET) return INT32_MIN;\n      |         ^~~~~~~~~~~~~~~~~~~~~~~~\n      |         complementario_calibra\ncalibra.c:12:43: error: ‘COMPLEMENTARIO_ID_RESET’ undeclared (first use in this function)\n   12 |     if (complementario_comprueba(base) != COMPLEMENTARIO_ID_RESET) return INT32_MIN;\n      |                                           ^~~~~~~~~~~~~~~~~~~~~~~\ncalibra.c:12:43: note: each undeclared identifier is reported only once for each function it appears in\ncalibra.c:13:25: error: implicit declaration of function ‘complementario_b0_valor’; did you mean ‘complementario_calibra’? [-Werror=implicit-function-declaration]\n   13 |     uint32_t valor_b0 = complementario_b0_valor(base);\n      |                         ^~~~~~~~~~~~~~~~~~~~~~~\n      |                         complementario_calibra\ncalibra.c:17:5: error: implicit declaration of function ‘complementario_pon_b0_valor’ [-Werror=implicit-function-declaration]\n   17 |     complementario_pon_b0_valor(base, media);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true
+}

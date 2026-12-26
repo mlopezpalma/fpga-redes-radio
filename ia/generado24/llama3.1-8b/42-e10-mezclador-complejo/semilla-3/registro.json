@@ -1,0 +1,106 @@
+{
+ "id": "42-e10-mezclador-complejo",
+ "capitulo": 42,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 11.8,
+   "tokens": 671,
+   "tokens_prompt": 550,
+   "lineas": 32,
+   "objetivo": "mezclador_complejo",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:28: warning: yi_r[12+:12] is selecting after vector.\ngenerado.v:29: warning: yq_r[12+:12] is selecting after vector.\ngenerado.v:23: error: Unable to bind wire/reg/memory `R' in `mezclador_complejo'\ngenerado.v:24: error: Unable to bind wire/reg/memory `R' in `mezclador_complejo'\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 8.4,
+   "tokens": 472,
+   "tokens_prompt": 1368,
+   "lineas": 31,
+   "objetivo": "mezclador_complejo",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:27: warning: yi_r[12+:12] is selecting after vector.\ngenerado.v:28: warning: yq_r[12+:12] is selecting after vector.\ngenerado.v:22: error: Concatenation operand \"'sd1\" has indefinite width.\ngenerado.v:22: error: Concatenation operand \"'sd1\" has indefinite width.\ngenerado.v:22: error: Unable to bind wire/reg/memory `R' in `mezclador_complejo'\ngenerado.v:23: error: Concatenation operand \"'sd1\" has indefinite width.\ngenerado.v:23: error: Concatenation operand \"'sd1\" has indefinite width.\ngenerado.v:23: error: Unable to bind wire/reg/memory `R' in `mezclador_complejo'\n6 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 8.3,
+   "tokens": 456,
+   "tokens_prompt": 2067,
+   "lineas": 33,
+   "objetivo": "mezclador_complejo",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_mezclador_complejo/icarus": {
+     "pasan": 0,
+     "fallan": 3,
+     "segundos": 0.3
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_mezclador_complejo.tono_complejo failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_mezclador_complejo.py\", line 44, in tono_complejo\n                                                            raise ValueError(\n                                                        ValueError: Int value (268435456) out of range for assignment of 12-bit signal ('fcw')\nINFO     cocotb.regression                  running test_mezclador_complejo.extremos (2/3)\nWARNING  cocotb.regression                  test_mezclador_complejo.extremos failed\n                                                          File \"test_mezclador_complejo.py\", line 52, in extremos\n                                                        ValueError: Int value (33554432) out of range for assignment of 12-bit signal ('fcw')\nINFO     cocotb.regression                  running test_mezclador_complejo.aleatoria (3/3)\nWARNING  cocotb.regression                  test_mezclador_complejo.aleatoria failed\n                                                          File \"test_mezclador_complejo.py\", line 61, in aleatoria\n                                                        ValueError: Int value (3409431154) out of range for assignment of 12-bit signal ('fcw')\nINFO     cocotb.regression                  ***********************************************************************************************\n                                                        ** test_mezclador_complejo.tono_complejo   FAIL           0.00           0.00          0.00  **\n                                                        ** test_mezclador_complejo.extremos        FAIL           0.00           0.00          0.00  **\n                                                        ** test_mezclador_complejo.aleatoria       FAIL           0.00           0.00          0.00  **\n                                                        ***********************************************************************************************",
+   "segundos_banco": 0.7,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.7
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 8.2,
+   "tokens": 439,
+   "tokens_prompt": 2949,
+   "lineas": 33,
+   "objetivo": "mezclador_complejo",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_mezclador_complejo/icarus": {
+     "pasan": 0,
+     "fallan": 3,
+     "segundos": 0.3
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_mezclador_complejo.tono_complejo failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_mezclador_complejo.py\", line 44, in tono_complejo\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_mezclador_complejo.extremos (2/3)\nWARNING  cocotb.regression                  test_mezclador_complejo.extremos failed\n                                                          File \"test_mezclador_complejo.py\", line 52, in extremos\nINFO     cocotb.regression                  running test_mezclador_complejo.aleatoria (3/3)\nWARNING  cocotb.regression                  test_mezclador_complejo.aleatoria failed\n                                                          File \"test_mezclador_complejo.py\", line 61, in aleatoria\nINFO     cocotb.regression                  ***********************************************************************************************\n                                                        ** test_mezclador_complejo.tono_complejo   FAIL          80.00           0.00      63396.92  **\n                                                        ** test_mezclador_complejo.extremos        FAIL          90.00           0.00     144789.51  **\n                                                        ** test_mezclador_complejo.aleatoria       FAIL          90.00           0.00     111133.89  **\n                                                        ***********************************************************************************************",
+   "segundos_banco": 0.7,
+   "tipo_fallo": "reset",
+   "segundos_juez": 0.7
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

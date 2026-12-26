@@ -1,0 +1,79 @@
+{
+ "id": "51a-neurona-ip",
+ "capitulo": 51,
+ "tipo": "ip",
+ "juez": "ip-yaml",
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "yaml",
+ "adjuntos": [
+  "herramientas/ip.py (cabecera: el formato de ip.yaml)",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 14.0,
+   "tokens": 602,
+   "tokens_prompt": 5129,
+   "espera_cerrojo": 0.0,
+   "lineas": 58,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml ilegible",
+   "errores": "  File \"scanner.py\", line 577, in fetch_value\n    raise ScannerError(None, None,\nyaml.scanner.ScannerError: mapping values are not allowed here\n  in \"<unicode string>\", line 23, column 32:\n        puerto: estado, descripcion: Estado de la neurona\n                                   ^",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 11.8,
+   "tokens": 603,
+   "tokens_prompt": 5836,
+   "espera_cerrojo": 0.0,
+   "lineas": 59,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "51a-neurona: ERROR yosys no lee el núcleo: ERROR: File `neurona_ts.v' not found or is a directory",
+   "segundos_juez": 0.3
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 12.0,
+   "tokens": 603,
+   "tokens_prompt": 6512,
+   "espera_cerrojo": 0.0,
+   "lineas": 59,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "51a-neurona: ERROR yosys no lee el núcleo: ERROR: File `neurona_ts.v' not found or is a directory",
+   "segundos_juez": 0.3
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 12.2,
+   "tokens": 603,
+   "tokens_prompt": 7188,
+   "espera_cerrojo": 0.0,
+   "lineas": 59,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "51a-neurona: ERROR yosys no lee el núcleo: ERROR: File `neurona_ts.v' not found or is a directory",
+   "segundos_juez": 0.3
+  }
+ ],
+ "fin": true
+}

@@ -1,0 +1,61 @@
+El problema es que el fichero `cic.v` no existe en la ruta especificada. Debe ser el fichero de Verilog del núcleo, pero no está disponible.
+
+Sin embargo, podemos intentar leer el núcleo directamente desde el directorio `hdl/29a-cic`. Aquí está el fichero `ip.yaml` corregido:
+
+```yaml
+nombre: cic_dec
+titulo: CIC diezmador 16:1
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: cic_dec
+  ficheros: [hdl/29a-cic/cic_dec.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  R:     {valor: 16, descripcion: diezmado}
+  N:     {valor: 4, descripcion: etapas}
+  M:     {valor: 1, descripcion: retardo diferencial}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: ocupación del FIFO}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      ultimo: "@cada 4"
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.fir(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

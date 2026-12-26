@@ -1,0 +1,70 @@
+```yaml
+nombre: costas
+titulo: Lazo de Costas con NCO
+version: "1.0"
+modelo: modelo.py
+
+nucleo:
+  modulo: costas_ts
+  ficheros: [rtl/costas_ts.v]
+  datos: []
+  reloj: clk
+  reset: rst
+
+parametros:
+  W: {valor: 12, descripcion: bits de la entrada I y Q}
+  GP: {valor: 14, descripcion: ganancia proporcional}
+  GI: {valor: 8, descripcion: ganancia integral}
+
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el NCO}
+      - {nombre: QPSK, bits: "1", acceso: rw, reset: 0, puerto: qpsk, descripcion: modo QPSK (1) o BPSK (0)}
+  - nombre: FCW0
+    desp: 0x08
+    campos:
+      - {nombre: valor, bits: "31:0", acceso: rw, reset: 0, puerto: fcw0, descripcion: palabra de sintonía inicial}
+  - nombre: FREC
+    desp: 0x0c
+    campos:
+      - {nombre: valor, bits: "31:0", acceso: ro, reset: 0, puerto: frec, descripcion: frecuencia actual}
+
+flujos:
+  entrada:
+    - nombre: ent_i
+      datos: ent_i
+      valido: ent_i_val
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: sal_i
+      datos: sal_i
+      valido: sal_i_val
+      listo: "~vacia"
+      pide: lee
+      latencia: 1
+      fifo: 8
+      credito: ent_i
+
+conduits:
+  - {nombre: ent_q, puerto: ent_q, descripcion: entrada Q del NCO}
+  - {nombre: sal_q, puerto: sal_q, descripcion: salida Q del NCO}
+
+prueba:
+  parametros: {W: 12, GP: 14, GI: 8}
+  bucle: {}
+  flujo:
+    - nombre: bpsk
+      programa: {CTRL.EN: 1, FCW0: "0x00200000"}
+      entradas: {ent_i: "[700]*4000", ent_q: "[0]*4000"}
+      salidas: {sal_i: "modelo.ejecuta(entradas['ent_i'], entradas['ent_q'])[0]", sal_q: "modelo.ejecuta(entradas['ent_i'], entradas['ent_q'])[1]"}
+    - nombre: qpsk
+      programa: {CTRL.EN: 1, FCW0: "0xFFF00000", QPSK: 1}
+      entradas: {ent_i: "[700]*4000", ent_q: "[0]*4000"}
+      salidas: {sal_i: "modelo.ejecuta(entradas['ent_i'], entradas['ent_q'])[0]", sal_q: "modelo.ejecuta(entradas['ent_i'], entradas['ent_q'])[1]"}
+  interrupcion:
+    - nombre: irq
+      provoca: {registros: {CTRL.EN: 1}, flujo: {ent_i: [700], ent_q: [0]}, ciclos: 4000, para: {CTRL.EN: 0}}
+```

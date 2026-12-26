@@ -1,0 +1,43 @@
+ia failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/30-e9-i2s-ranura/semilla-3/intento-3/hdl/30-e9-i2s-ranura/tb/test_i2s_s.py", line 86, in rx_aleatoria
+                                                            _, rec, _ = await corre(dut, [(0, 0)] * 13, bits_rx=bits)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/30-e9-i2s-ranura/semilla-3/intento-3/hdl/30-e9-i2s-ranura/tb/test_i2s_s.py", line 36, in corre
+                                                            bclk, pide = int(dut.bclk.value), int(dut.pide.value)
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: i2s_s contains no child object named pide
+    70.00ns INFO     cocotb.regression                  running test_i2s_s.lazo_aleatorio (3/4)
+                                                            sd_out unido a sd_in: lo que sale vuelve igual, una trama después (semilla 25).
+   110.00ns WARNING  cocotb.regression                  test_i2s_s.lazo_aleatorio failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/30-e9-i2s-ranura/semilla-3/intento-3/hdl/30-e9-i2s-ranura/tb/test_i2s_s.py", line 98, in lazo_aleatorio
+                                                            per, rec, _ = await corre(dut, m, lazo=True)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/30-e9-i2s-ranura/semilla-3/intento-3/hdl/30-e9-i2s-ranura/tb/test_i2s_s.py", line 36, in corre
+                                                            bclk, pide = int(dut.bclk.value), int(dut.pide.value)
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: i2s_s contains no child object named pide
+   110.00ns INFO     cocotb.regression                  running test_i2s_s.arranque (4/4)
+                                                            Traza para el diagrama de tiempos: el cambio de lrck y el MSB un periodo después.
+   120.00ns WARNING  cocotb.regression                  test_i2s_s.arranque failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/30-e9-i2s-ranura/semilla-3/intento-3/herramientas/traza.py", line 39, in captura
+                                                            self.muestra()
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/30-e9-i2s-ranura/semilla-3/intento-3/herramientas/traza.py", line 26, in muestra
+                                                            v = getattr(self.dut, n).value
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: i2s_s contains no child object named pide
+   120.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_i2s_s.tx_dirigida         FAIL          30.00           0.00      58372.91  **
+                                                        ** test_i2s_s.rx_aleatoria        FAIL          40.00           0.00     100635.77  **
+                                                        ** test_i2s_s.lazo_aleatorio      FAIL          40.00           0.00     147723.56  **
+                                                        ** test_i2s_s.arranque            FAIL          10.00           0.00      40032.02  **
+                                                        **************************************************************************************
+                                                        ** TESTS=4 PASS=0 FAIL=4 SKIP=0                120.00           0.00      28071.55  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/qwen2.5-7b/30-e9-i2s-ranura/s3-k3/30-e9-i2s-ranura/icarus-test_i2s_s/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_i2s_s/icarus": {"pasan": 0, "fallan": 4, "segundos": 0.2}}}

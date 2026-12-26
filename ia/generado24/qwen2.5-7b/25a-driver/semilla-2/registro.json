@@ -1,0 +1,81 @@
+{
+ "id": "25a-driver",
+ "capitulo": 25,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "sw/sigma_delta.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 7.4,
+   "tokens": 412,
+   "tokens_prompt": 860,
+   "espera_cerrojo": 0.0,
+   "lineas": 44,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": true,
+   "a_mano": [
+    "0xFFFF"
+   ],
+   "pasa": false,
+   "tipo_fallo": "máscara o dirección a mano",
+   "errores": "Escribe a mano desplazamientos o máscaras que la cabecera ya define (0xFFFF): usa sus macros y funciones.",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 7.6,
+   "tokens": 439,
+   "tokens_prompt": 1338,
+   "espera_cerrojo": 0.0,
+   "lineas": 45,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "REG(base, SIGMA_DELTA_CTRL_OFS), SIGMA_DELTA_CTRL_EN);\n      |         ^~~~~~~~~~~~~~~\nsigma_delta_driver.c: In function ‘sigma_delta_pon_muestra_valor’:\nsigma_delta_driver.c:21:69: error: ‘SIGMA_DELTA_MUESTRA_VALOR’ undeclared (first use in this function); did you mean ‘SIGMA_DELTA_MUESTRA_VALOR_POS’?\n   21 |     SIGMA_DELTA_PON(SIGMA_DELTA_REG(base, SIGMA_DELTA_MUESTRA_OFS), SIGMA_DELTA_MUESTRA_VALOR);\n      |                                                                     ^~~~~~~~~~~~~~~~~~~~~~~~~\nsigma_delta.h:34:44: note: in definition of macro ‘SIGMA_DELTA_PON’\n   34 | #define SIGMA_DELTA_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                            ^\nsigma_delta_driver.c:21:66: error: pasting \")\" and \"_POS\" does not give a valid preprocessing token\n   21 |     SIGMA_DELTA_PON(SIGMA_DELTA_REG(base, SIGMA_DELTA_MUESTRA_OFS), SIGMA_DELTA_MUESTRA_VALOR);\n      |                                                                  ^\nsigma_delta.h:34:50: note: in definition of macro ‘SIGMA_DELTA_PON’\n   34 | #define SIGMA_DELTA_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                  ^\nsigma_delta.h:34:53: error: expected ‘)’ before ‘_POS’\n   34 | #define SIGMA_DELTA_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                ~                    ^~~~\nsigma_delta_driver.c:21:5: note: in expansion of macro ‘SIGMA_DELTA_PON’\n   21 |     SIGMA_DELTA_PON(SIGMA_DELTA_REG(base, SIGMA_DELTA_MUESTRA_OFS), SIGMA_DELTA_MUESTRA_VALOR);\n      |     ^~~~~~~~~~~~~~~\nsigma_delta_driver.c:21:66: error: pasting \")\" and \"_MSK\" does not give a valid preprocessing token\n   21 |     SIGMA_DELTA_PON(SIGMA_DELTA_REG(base, SIGMA_DELTA_MUESTRA_OFS), SIGMA_DELTA_MUESTRA_VALOR);\n      |                                                                  ^\nsigma_delta.h:34:61: note: in definition of macro ‘SIGMA_DELTA_PON’\n   34 | #define SIGMA_DELTA_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                             ^\nsigma_delta.h:34:64: error: expected ‘)’ before ‘_MSK’\n   34 | #define SIGMA_DELTA_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                               ~                                ^~~~\nsigma_delta_driver.c:21:5: note: in expansion of macro ‘SIGMA_DELTA_PON’\n   21 |     SIGMA_DELTA_PON(SIGMA_DELTA_REG(base, SIGMA_DELTA_MUESTRA_OFS), SIGMA_DELTA_MUESTRA_VALOR);\n      |     ^~~~~~~~~~~~~~~\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 8.5,
+   "tokens": 449,
+   "tokens_prompt": 2534,
+   "espera_cerrojo": 0.0,
+   "lineas": 45,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": " 13 |         SIGMA_DELTA_PON(SIGMA_DELTA_REG(base, SIGMA_DELTA_CTRL_OFS), SIGMA_DELTA_CTRL_EN_POS);\n      |         ^~~~~~~~~~~~~~~\nsigma_delta_driver.c:13:67: error: pasting \")\" and \"_MSK\" does not give a valid preprocessing token\n   13 |         SIGMA_DELTA_PON(SIGMA_DELTA_REG(base, SIGMA_DELTA_CTRL_OFS), SIGMA_DELTA_CTRL_EN_POS);\n      |                                                                   ^\nsigma_delta.h:34:61: note: in definition of macro ‘SIGMA_DELTA_PON’\n   34 | #define SIGMA_DELTA_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                             ^\nsigma_delta.h:34:64: error: expected ‘)’ before ‘_MSK’\n   34 | #define SIGMA_DELTA_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                               ~                                ^~~~\nsigma_delta_driver.c:13:9: note: in expansion of macro ‘SIGMA_DELTA_PON’\n   13 |         SIGMA_DELTA_PON(SIGMA_DELTA_REG(base, SIGMA_DELTA_CTRL_OFS), SIGMA_DELTA_CTRL_EN_POS);\n      |         ^~~~~~~~~~~~~~~\nsigma_delta.h:34:59: error: right-hand operand of comma expression has no effect [-Werror=unused-value]\n   34 | #define SIGMA_DELTA_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~\nsigma_delta_driver.c:13:9: note: in expansion of macro ‘SIGMA_DELTA_PON’\n   13 |         SIGMA_DELTA_PON(SIGMA_DELTA_REG(base, SIGMA_DELTA_CTRL_OFS), SIGMA_DELTA_CTRL_EN_POS);\n      |         ^~~~~~~~~~~~~~~\nsigma_delta_driver.c: In function ‘sigma_delta_pon_muestra_valor’:\nsigma_delta_driver.c:21:110: error: macro \"SIGMA_DELTA_PON\" passed 3 arguments, but takes just 2\n   21 |     SIGMA_DELTA_PON(SIGMA_DELTA_REG(base, SIGMA_DELTA_MUESTRA_OFS), SIGMA_DELTA_MUESTRA_VALOR_POS, v & 0xFFFF);\n      |                                                                                                              ^\nIn file included from sigma_delta_driver.c:1:\nsigma_delta.h:34: note: macro \"SIGMA_DELTA_PON\" defined here\n   34 | #define SIGMA_DELTA_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      | \nsigma_delta_driver.c:21:5: error: ‘SIGMA_DELTA_PON’ undeclared (first use in this function)\n   21 |     SIGMA_DELTA_PON(SIGMA_DELTA_REG(base, SIGMA_DELTA_MUESTRA_OFS), SIGMA_DELTA_MUESTRA_VALOR_POS, v & 0xFFFF);\n      |     ^~~~~~~~~~~~~~~\nsigma_delta_driver.c:21:5: note: each undeclared identifier is reported only once for each function it appears in\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 8.8,
+   "tokens": 452,
+   "tokens_prompt": 3732,
+   "espera_cerrojo": 0.0,
+   "lineas": 45,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "sigma_delta_driver.c: In function ‘sigma_delta_pon_ctrl_en’:\nsigma_delta_driver.c:13:96: error: macro \"SIGMA_DELTA_PON\" passed 3 arguments, but takes just 2\n   13 |         SIGMA_DELTA_PON(SIGMA_DELTA_REG(base, SIGMA_DELTA_CTRL_OFS), SIGMA_DELTA_CTRL_EN_POS, 1);\n      |                                                                                                ^\nIn file included from sigma_delta_driver.c:1:\nsigma_delta.h:34: note: macro \"SIGMA_DELTA_PON\" defined here\n   34 | #define SIGMA_DELTA_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      | \nsigma_delta_driver.c:13:9: error: ‘SIGMA_DELTA_PON’ undeclared (first use in this function)\n   13 |         SIGMA_DELTA_PON(SIGMA_DELTA_REG(base, SIGMA_DELTA_CTRL_OFS), SIGMA_DELTA_CTRL_EN_POS, 1);\n      |         ^~~~~~~~~~~~~~~\nsigma_delta_driver.c:13:9: note: each undeclared identifier is reported only once for each function it appears in\nsigma_delta_driver.c: In function ‘sigma_delta_pon_muestra_valor’:\nsigma_delta_driver.c:21:110: error: macro \"SIGMA_DELTA_PON\" passed 3 arguments, but takes just 2\n   21 |     SIGMA_DELTA_PON(SIGMA_DELTA_REG(base, SIGMA_DELTA_MUESTRA_OFS), SIGMA_DELTA_MUESTRA_VALOR_POS, v & 0xFFFF);\n      |                                                                                                              ^\nIn file included from sigma_delta_driver.c:1:\nsigma_delta.h:34: note: macro \"SIGMA_DELTA_PON\" defined here\n   34 | #define SIGMA_DELTA_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      | \nsigma_delta_driver.c:21:5: error: ‘SIGMA_DELTA_PON’ undeclared (first use in this function)\n   21 |     SIGMA_DELTA_PON(SIGMA_DELTA_REG(base, SIGMA_DELTA_MUESTRA_OFS), SIGMA_DELTA_MUESTRA_VALOR_POS, v & 0xFFFF);\n      |     ^~~~~~~~~~~~~~~\n",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true
+}

@@ -1,0 +1,78 @@
+{
+ "id": "46b-driver",
+ "capitulo": 46,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "hdl/46b-demod-qpsk/ip/sw/demod_qpsk.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 4.7,
+   "tokens": 254,
+   "tokens_prompt": 891,
+   "espera_cerrojo": 0.0,
+   "lineas": 20,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "ber.c: In function ‘demod_errores’:\nber.c:13:43: error: implicit declaration of function ‘DEMOD_QPSK_MUESTRAS_valor’; did you mean ‘DEMOD_QPSK_MUESTRAS_OFS’? [-Werror=implicit-function-declaration]\n   13 |         if (i >= retardo && i - retardo < DEMOD_QPSK_MUESTRAS_valor(base)) { // Saltar primeros retardo símbolos\n      |                                           ^~~~~~~~~~~~~~~~~~~~~~~~~\n      |                                           DEMOD_QPSK_MUESTRAS_OFS\nber.c:13:69: error: ‘base’ undeclared (first use in this function)\n   13 |         if (i >= retardo && i - retardo < DEMOD_QPSK_MUESTRAS_valor(base)) { // Saltar primeros retardo símbolos\n      |                                                                     ^~~~\nber.c:13:69: note: each undeclared identifier is reported only once for each function it appears in\nber.c:10:40: error: unused parameter ‘palabras’ [-Werror=unused-parameter]\n   10 | uint32_t demod_errores(const uint32_t *palabras, const uint8_t *tuser, const uint8_t *enviados, int n, int retardo) {\n      |                        ~~~~~~~~~~~~~~~~^~~~~~~~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 4.6,
+   "tokens": 253,
+   "tokens_prompt": 1507,
+   "espera_cerrojo": 0.0,
+   "lineas": 20,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "ber.c: In function ‘demod_errores’:\nber.c:13:69: error: ‘base’ undeclared (first use in this function)\n   13 |         if (i >= retardo && i - retardo < demod_qpsk_muestras_valor(base)) { // Saltar primeros retardo símbolos\n      |                                                                     ^~~~\nber.c:13:69: note: each undeclared identifier is reported only once for each function it appears in\nber.c:10:40: error: unused parameter ‘palabras’ [-Werror=unused-parameter]\n   10 | uint32_t demod_errores(const uint32_t *palabras, const uint8_t *tuser, const uint8_t *enviados, int n, int retardo) {\n      |                        ~~~~~~~~~~~~~~~~^~~~~~~~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 4.5,
+   "tokens": 244,
+   "tokens_prompt": 2002,
+   "espera_cerrojo": 0.0,
+   "lineas": 20,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "ber.c: In function ‘demod_errores’:\nber.c:13:69: error: ‘base’ undeclared (first use in this function)\n   13 |         if (i >= retardo && i - retardo < demod_qpsk_muestras_valor(base)) { // Saltar primeros retardo símbolos\n      |                                                                     ^~~~\nber.c:13:69: note: each undeclared identifier is reported only once for each function it appears in\n",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 4.6,
+   "tokens": 246,
+   "tokens_prompt": 2394,
+   "espera_cerrojo": 0.0,
+   "lineas": 20,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "ber.c: In function ‘demod_errores’:\nber.c:13:43: error: implicit declaration of function ‘DEMOD_QPSK_MUESTRAS_VALOR’; did you mean ‘DEMOD_QPSK_MUESTRAS_VALOR_POS’? [-Werror=implicit-function-declaration]\n   13 |         if (i >= retardo && i - retardo < DEMOD_QPSK_MUESTRAS_VALOR(base)) { // Saltar primeros retardo símbolos\n      |                                           ^~~~~~~~~~~~~~~~~~~~~~~~~\n      |                                           DEMOD_QPSK_MUESTRAS_VALOR_POS\nber.c:13:69: error: ‘base’ undeclared (first use in this function)\n   13 |         if (i >= retardo && i - retardo < DEMOD_QPSK_MUESTRAS_VALOR(base)) { // Saltar primeros retardo símbolos\n      |                                                                     ^~~~\nber.c:13:69: note: each undeclared identifier is reported only once for each function it appears in\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true
+}

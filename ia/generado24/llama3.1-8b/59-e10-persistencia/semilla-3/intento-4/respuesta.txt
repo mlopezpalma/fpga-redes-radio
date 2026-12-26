@@ -1,0 +1,58 @@
+El problema está en la lógica de la alarma. La alarma se activa cuando `n` llega a `K` con clase no 0, pero luego se desactiva inmediatamente porque el valor de `tipo` se conserva y sigue siendo igual a la clase anterior.
+
+Aquí te dejo el código corregido:
+
+```verilog
+module persistencia #(parameter K=3) (
+  input wire clk,
+  input wire rst,
+  input wire [1:0] val,
+  output reg [1:0] val_sal,
+  output reg alarma,
+  output reg [1:0] tipo
+);
+
+reg [1:0] clase;
+reg [1:0] prev_clase;
+reg [1:0] n;
+
+always @(posedge clk) begin
+  if (rst) begin
+    clase <= 'b00;
+    prev_clase <= 'b00;
+    n <= 'b00;
+    alarma <= 'b0;
+    tipo <= 'b00;
+  end else begin
+    prev_clase <= clase;
+    
+    // Incrementar el contador si la trama actual es igual a la anterior
+    if (clase == prev_clase) begin
+      n <= n + 1;
+    end else begin
+      n <= 'b01; // Resetear el contador
+    end
+    
+    // Activar la alarma si se repite una anomalía K tramas seguidas
+    if (n >= K && clase != prev_clase) begin
+      if (clase == 'b00) begin
+        alarma <= 'b0;
+        tipo <= tipo; // Conservar el valor de tipo en caso de que sea 0
+      end else begin
+        alarma <= 'b1;
+        tipo <= clase;
+      end
+    end
+    
+    clase <= val;
+  end
+end
+
+assign val_sal = clase;
+
+endmodule
+```
+
+En este código, si la trama actual es igual a la anterior, incrementa el contador `n`. Si se repite una anomalía K tramas seguidas, activa la alarma y conserva el tipo. Si se repiten K tramas normales seguidas, baja la alarma y conserva el tipo.
+
+La diferencia con el código anterior es que ahora se compara `prev_clase` en lugar de `'b00` cuando se repite una anomalía K tramas seguidas. Esto asegura que se active la alarma correctamente cuando se repita una anomalía K tramas seguidas.

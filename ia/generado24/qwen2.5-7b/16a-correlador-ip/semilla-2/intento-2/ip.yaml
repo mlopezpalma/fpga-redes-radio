@@ -1,0 +1,68 @@
+nombre: correlador
+titulo: Correlador de 16 bits por bloques
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: correlador_ts
+  ficheros: [rtl/correlador.v]
+  datos: [rtl/coef.hex]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  N:     {valor: 64, descripcion: muestras por bloque}
+  B:     {valor: 8, descripcion: bits de salida}
+  W:     {valor: 22, descripcion: bits del acumulador}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita el procesamiento}
+  - nombre: CUENTA
+    acceso: ro
+    puerto: cuenta
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: "listo"
+      pide: lee
+      latencia: 1
+      fifo: 32
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - nombre: onda
+    puerto: pwm_o
+    reposo: 0
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: patron
+      programa: {CTRL.EN: 1, x: "[3] + [0]*61"}
+      entradas: {x: "patron = [32767] + [0]*45"}
+      salidas: {y: "modelo.bloques(x)"}
+    - nombre: extremos
+      programa: {CTRL.EN: 1, x: "[65535, -65535] + [0]*62"}
+      entradas: {x: "extremos = [65535, -65535] + [0]*45"}
+      salidas: {y: "modelo.bloques(x)"}
+    - nombre: ruido
+      programa: {CTRL.EN: 1, x: "lfsr8(256)"}
+      entradas: {x: "ruido = lfsr8(256)"}
+      salidas: {y: "modelo.bloques(x)"}
+    - nombre: random
+      programa: {CTRL.EN: 1, x: "[random.randint(-32768, 32767) for _ in range(64)]"}
+      entradas: {x: "random = [random.randint(-32768, 32767) for _ in range(64)]"}
+      salidas: {y: "modelo.bloques(x)"}
+    - nombre: interrupcion
+      provoca: {registros: {CTRL.EN: 1}, flujo: {x: [90]}}
+      ciclos: 300
+      para: {CTRL.EN: 0}

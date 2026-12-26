@@ -1,0 +1,14 @@
+{
+ "intento": 4,
+ "segundos_generacion": 18.1,
+ "tokens": 865,
+ "tokens_prompt": 8144,
+ "espera_cerrojo": 0.0,
+ "lineas": 89,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "sin la cabecera",
+ "errores": "or_pon_cfg_dir_valor’? [-Werror=implicit-function-declaration]\n   33 |         motor_pon_cfg_dato_valor(base, dato[i]);\n      |         ^~~~~~~~~~~~~~~~~~~~~~~~\n      |         motor_pon_cfg_dir_valor\nmotor.c: In function ‘motor_borra_estado_desb’:\nmotor.c:40:21: error: ‘MOTOR_ESTADO_OFS’ undeclared (first use in this function)\n   40 |     MOTOR_REG(base, MOTOR_ESTADO_OFS) &= ~MOTOR_ESTADO_DESB_MSK;\n      |                     ^~~~~~~~~~~~~~~~\nmotor.c:40:43: error: ‘MOTOR_ESTADO_DESB_MSK’ undeclared (first use in this function)\n   40 |     MOTOR_REG(base, MOTOR_ESTADO_OFS) &= ~MOTOR_ESTADO_DESB_MSK;\n      |                                           ^~~~~~~~~~~~~~~~~~~~~\nmotor.c: In function ‘motor_espera’:\nmotor.c:44:9: error: implicit declaration of function ‘motor_estado_desb’; did you mean ‘motor_borra_estado_desb’? [-Werror=implicit-function-declaration]\n   44 |     if (motor_estado_desb(base)) {\n      |         ^~~~~~~~~~~~~~~~~\n      |         motor_borra_estado_desb\nmotor.c:48:12: error: implicit declaration of function ‘motor_estado_res’ [-Werror=implicit-function-declaration]\n   48 |     while (motor_estado_res(base) != RES) {}\n      |            ^~~~~~~~~~~~~~~~\nmotor.c:48:38: error: ‘RES’ undeclared (first use in this function)\n   48 |     while (motor_estado_res(base) != RES) {}\n      |                                      ^~~\nmotor.c: In function ‘main’:\nmotor.c:79:82: error: passing argument 6 of ‘mmap’ makes integer from pointer without a cast [-Werror=int-conversion]\n   79 |     void *base = mmap(NULL, MOTOR_TAMANO, PROT_READ | PROT_WRITE, MAP_SHARED, 0, \"/dev/uio0\");\n      |                                                                                  ^~~~~~~~~~~\n      |                                                                                  |\n      |                                                                                  char *\nIn file included from motor.c:5:\nmman.h:58:51: note: expected ‘__off_t’ {aka ‘long int’} but argument is of type ‘char *’\n   58 |                    int __flags, int __fd, __off_t __offset) __THROW;\n      |                                           ~~~~~~~~^~~~~~~~\nmotor.c: In function ‘motor_comprueba’:\nmotor.c:13:1: error: control reaches end of non-void function [-Werror=return-type]\n   13 | }\n      | ^\nmotor.c: In function ‘motor_cfg_dato_valor’:\nmotor.c:21:1: error: control reaches end of non-void function [-Werror=return-type]\n   21 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

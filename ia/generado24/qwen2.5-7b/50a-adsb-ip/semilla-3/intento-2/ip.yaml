@@ -1,0 +1,35 @@
+nombre: adsb_rx
+titulo: Receptor ADS-B
+version: "1.0"
+nucleo:
+  modulo: adsb_rx
+  ficheros: [rtl/adsb_rx.v]
+  reloj: clk
+  reset: rst
+parametros:
+  W: {valor: 12, descripcion: bits con signo de I y Q}
+  K: {valor: 4, descripcion: razón mínima entre la media de los pulsos y el silencio}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el receptor}
+      - {nombre: UMBRAL, bits: "12:8", acceso: rw, reset: 120, puerto: umbral, descripcion: umbral de detección}
+flujos:
+  entrada:
+    - nombre: i_in
+      datos: q_in[11:0], i_in[11:0]
+      valido: val_in
+      listo: "~llena"
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.EN}
+conduits:
+  - {nombre: msg_val, puerto: msg_val, descripcion: señal de validación del mensaje}
+prueba:
+  parametros: {W: 12, K: 4}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {i_in: "[32767] + [0]*45", q_in: "[32767] + [0]*45", val_in: "1"}
+      salidas: {msg: "modelo.adsb_rx(i_in, q_in)"}

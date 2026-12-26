@@ -1,0 +1,14 @@
+{
+ "intento": 2,
+ "segundos_generacion": 12.2,
+ "tokens": 675,
+ "tokens_prompt": 1813,
+ "espera_cerrojo": 0.0,
+ "lineas": 64,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "C que no compila",
+ "errores": "fir.c: In function ‘main’:\nfir.c:32:9: error: unknown type name ‘fd_set’\n   32 |         fd_set rfds;\n      |         ^~~~~~\nfir.c:33:24: error: storage size of ‘tv’ isn’t known\n   33 |         struct timeval tv;\n      |                        ^~\nfir.c:35:9: error: implicit declaration of function ‘FD_ZERO’ [-Werror=implicit-function-declaration]\n   35 |         FD_ZERO(&rfds);\n      |         ^~~~~~~\nfir.c:36:9: error: implicit declaration of function ‘FD_SET’ [-Werror=implicit-function-declaration]\n   36 |         FD_SET(STDIN_FILENO, &rfds); // Establecer el descriptor de entrada estándar\n      |         ^~~~~~\nfir.c:41:13: error: implicit declaration of function ‘select’ [-Werror=implicit-function-declaration]\n   41 |         if (select(STDIN_FILENO+1, &rfds, NULL, NULL, &tv) > 0) {\n      |             ^~~~~~\nfir.c:48:23: error: storage size of ‘pfd’ isn’t known\n   48 |         struct pollfd pfd;\n      |                       ^~~\nfir.c:50:22: error: ‘POLLIN’ undeclared (first use in this function)\n   50 |         pfd.events = POLLIN;\n      |                      ^~~~~~\nfir.c:50:22: note: each undeclared identifier is reported only once for each function it appears in\nfir.c:52:13: error: implicit declaration of function ‘poll’ [-Werror=implicit-function-declaration]\n   52 |         if (poll(&pfd, 1, 100) > 0) {\n      |             ^~~~\nfir.c:48:23: error: unused variable ‘pfd’ [-Werror=unused-variable]\n   48 |         struct pollfd pfd;\n      |                       ^~~\nfir.c:33:24: error: unused variable ‘tv’ [-Werror=unused-variable]\n   33 |         struct timeval tv;\n      |                        ^~\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

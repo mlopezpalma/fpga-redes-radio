@@ -1,0 +1,54 @@
+Aquí tienes el módulo biquad_df2t en Verilog-2005:
+```verilog
+module biquad_df2t (
+    input clk,
+    input rst,
+    input val_ent,
+    input [W-1:0] x,
+    input [C-1:0] b0, b1, b2, a1, a2,
+    input modo, sat,
+    output reg [C-1:0] val_sal,
+    output [W-1:0] y,
+    output desb
+);
+
+reg s1_s, s1_ns;
+reg s2_s, s2_ns;
+
+wire signo = (a1[C-2] | a2[C-2]);
+
+assign desb = (modo == 1) ? ((s1_s[C-2] & ~y[W-1]) | (s2_s[C-2] & ~y[W-1])) : 
+                ((sat == 1) ? (|s1_s[C-2:0]) | (|s2_s[C-2:0]) : (~&s1_s[C-2:0]) | (~&s2_s[C-2:0]));
+
+assign val_sal = {signo, s1_ns} + b0 * x;
+
+always @(posedge clk)
+    if (rst) begin
+        s1_s <= 0;
+        s2_s <= 0;
+    end else if (val_ent) begin
+        s1_s <= b1 * x - a1 * y + s2_s;
+        s2_s <= b2 * x - a2 * y;
+    end
+
+always @(posedge clk)
+    if (rst) begin
+        s1_ns <= 0;
+        s2_ns <= 0;
+    end else if (val_ent) begin
+        s1_ns <= b1 * x - a1 * {signo, y[W-1:0]} + s2_s;
+        s2_ns <= b2 * x - a2 * {signo, y[W-1:0]};
+    end
+
+always @(posedge clk)
+    if (rst) begin
+        val_sal <= 0;
+        y <= 0;
+    end else if (val_ent) begin
+        val_sal <= val_sal + b0 * x;
+        y <= s1_ns;
+    end
+
+endmodule
+```
+Este módulo tiene los puertos solicitados con la latencia de 3 ciclos. El estado `s2` se calcula en cada ciclo, pero no es necesario para el acumulador que es calculado en la siguiente instrucción.

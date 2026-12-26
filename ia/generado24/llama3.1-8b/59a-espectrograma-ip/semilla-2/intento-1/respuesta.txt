@@ -1,0 +1,51 @@
+```yaml
+nombre: espectrograma
+titulo: Espectrograma mel logarítmico de 256 muestras
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: espectrograma
+  ficheros: [../28a-fft/rtl/fft.v, rtl/espectrograma.v]
+  datos: [hann.hex, bandas.hex, w8.hex, w256.hex]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  N: {valor: 256, descripcion: muestras por trama}
+  F_CLK: {valor: 12000000, expone: true}
+registros:
+- nombre: CTRL
+  desp: 0x04
+  descripcion: Control
+  campos:
+    - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita}
+- {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: tramas completas}
+flujos:
+  entrada:
+    - nombre: x
+      datos: ent_x[15:0]
+      valido: ent_val
+      signo: true
+      ultimo: false
+  salida:
+    - nombre: y
+      datos: sal_b[3:0]
+      valido: ~llena
+      listo: @cada 1
+      pide: lee
+      latencia: 1
+      fifo: 32
+interrupciones:
+- {nombre: irq, fuente: [TRAMA | DESB], habilita: CTRL.IRQ_EN}
+conduits: []
+prueba:
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {}
+      salidas: {}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}}, ciclos: 1000, para: {CTRL.EN: 0}}
+```
+
+Nota: El fichero `hann.hex`, `bandas.hex` y `w8.hex` a `w256.hex` deben existir en el directorio `rtl`.

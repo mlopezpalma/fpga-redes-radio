@@ -1,0 +1,74 @@
+```yaml
+nombre: ddc                    # prefijo de módulos y ficheros (ddc_axi, ddc_avalon, ddc_wb); minúsculas
+titulo: DDC de 44a             # lo que ve el usuario en el catálogo
+version: "1.0"                 # mayor.menor: va en el registro ID y en la VLNV libro-fpga:libro:<n>_axi:<version>
+modelo: modelo.py              # opcional: el modelo de referencia (por defecto, modelo.py de la carpeta)
+nucleo:
+  modulo: ddc                   # módulo o entidad del núcleo
+  ficheros: [hdl/44a-ddc/hdl/44a-ddc]       # desde la carpeta del diseño; .vhd/.vhdl → VHDL-2008
+  datos: [rtl/ddc_comp.hex, rtl/tabla_cuarto.hex]    # opcional: ficheros que lee el núcleo ($readmemh, textio)
+  reloj: clk
+  reset: rst                   # o {puerto: rst_n, activo: bajo}; síncrono. Por defecto activo alto
+  habilita: CTRL.EN            # opcional: el núcleo está en reset mientras ese campo valga 0
+  fijos: {FCW: "0x40000000", puerto: 0}           # opcional: entradas del núcleo atadas a una constante
+parametros:
+  WX:     {valor: 12, descripcion: bits ADC}
+  WM:     {valor: 18, descripcion: bits I/Q mezclador}
+  R:      {valor: 16, descripcion: etapas CIC}
+  NC:     {valor: 4, descripcion: etapas CIC}
+  NF:     {valor: 21, descripcion: tomas compensador}
+  WA:     {valor: 36, descripcion: bits sumas FIR}
+  fcw:    {valor: "31", descripcion: bits palabra de sintonía}
+  x:      {valor: "12", descripcion: bits señal de entrada}
+registros:
+  - nombre: CTRL
+    desp: 0x04                 # opcional: si falta, el siguiente libre
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: ...}
+      - {nombre: FCW, bits: "32", acceso: ro, puerto: fcw, descripcion: palabra de sintonía}
+  - {nombre: ESTADO, acceso: ro, puerto: estado, descripcion: ...}   # sin campos: un campo VALOR
+parametros:
+  F_CLK: {valor: 100000000, expone: true}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x                 # puerto del núcleo (tdata; se rellena a múltiplo de 8 bits)
+      valido: x_val            # entrada del núcleo; vale tvalid & tready
+      listo: "~llena"          # salida del núcleo que es tready («~» la niega); sin listo, el núcleo no frena
+    - {nombre: y_i, datos: y_i, valido: y_val, signo: true}
+    - {nombre: y_q, datos: y_q, valido: y_val, signo: true}
+  salida:
+    - nombre: y
+      datos: y                 # puerto del núcleo
+      valido: y_val            # salida del núcleo
+      listo: "~llena"          # entrada del núcleo que recibe tready; sin listo, la IP pone un FIFO de «fifo» palabras
+      credito: x               # una salida por cada entrada de x: x se frena para que el FIFO no desborde
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - nombre: x
+    puerto: x                 # Puerto del núcleo que sale de la IP tal cual (patillas, señales de E/S)
+    descripcion: señal de entrada
+    reposo: 0
+prueba:
+  parametros: {F_CLK: 2000000}   # sustituyen a los de la IP en el banco (simulación más corta)
+  bucle: {rxd: txd}              # conduits unidos en el banco (entrada: salida)
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "-2048"}
+      salidas: {y_i: "0", y_q: "0"}
+    - nombre: tono
+      programa: {CTRL.EN: 1, FCW: fcw_de(26000000/100000000, F_CLK)}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y_i: "modelo.fir(x)", y_q: "0"}
+    - nombre: aleatorio
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[3072, 2047, 32767, 16384] + [0]*27"}
+      salidas: {y_i: "modelo.fir(x)", y_q: "0"}
+  conduit:
+    - {nombre: onda, programa: {CTRL.EN: 1}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 0}}, ciclos: 300, para: {CTRL.EN: 1}}
+```

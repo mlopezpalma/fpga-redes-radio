@@ -1,0 +1,43 @@
+ns WARNING  cocotb.regression                  test_i2s_s.rx_aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/30-e9-i2s-ranura/semilla-2/intento-2/hdl/30-e9-i2s-ranura/tb/test_i2s_s.py", line 86, in rx_aleatoria
+                                                            _, rec, _ = await corre(dut, [(0, 0)] * 13, bits_rx=bits)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/30-e9-i2s-ranura/semilla-2/intento-2/hdl/30-e9-i2s-ranura/tb/test_i2s_s.py", line 43, in corre
+                                                            sd_out = int(dut.sd_out.value)
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic.py", line 255, in __int__
+                                                            raise ValueError(f"Cannot convert {self!r} to int")
+                                                        ValueError: Cannot convert Logic('X') to int
+    70.00ns INFO     cocotb.regression                  running test_i2s_s.lazo_aleatorio (3/4)
+                                                            sd_out unido a sd_in: lo que sale vuelve igual, una trama después (semilla 25).
+   110.00ns WARNING  cocotb.regression                  test_i2s_s.lazo_aleatorio failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/30-e9-i2s-ranura/semilla-2/intento-2/hdl/30-e9-i2s-ranura/tb/test_i2s_s.py", line 98, in lazo_aleatorio
+                                                            per, rec, _ = await corre(dut, m, lazo=True)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/30-e9-i2s-ranura/semilla-2/intento-2/hdl/30-e9-i2s-ranura/tb/test_i2s_s.py", line 43, in corre
+                                                            sd_out = int(dut.sd_out.value)
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic.py", line 255, in __int__
+                                                            raise ValueError(f"Cannot convert {self!r} to int")
+                                                        ValueError: Cannot convert Logic('X') to int
+   110.00ns INFO     cocotb.regression                  running test_i2s_s.arranque (4/4)
+                                                            Traza para el diagrama de tiempos: el cambio de lrck y el MSB un periodo después.
+   150.00ns WARNING  cocotb.regression                  test_i2s_s.arranque failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/30-e9-i2s-ranura/semilla-2/intento-2/hdl/30-e9-i2s-ranura/tb/test_i2s_s.py", line 109, in arranque
+                                                            await corre(dut, [(0x4001, -0x4000), (0, 0)], reloj=False)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/30-e9-i2s-ranura/semilla-2/intento-2/hdl/30-e9-i2s-ranura/tb/test_i2s_s.py", line 43, in corre
+                                                            sd_out = int(dut.sd_out.value)
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic.py", line 255, in __int__
+                                                            raise ValueError(f"Cannot convert {self!r} to int")
+                                                        ValueError: Cannot convert Logic('X') to int
+   150.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_i2s_s.tx_dirigida         FAIL          30.00           0.00      47689.07  **
+                                                        ** test_i2s_s.rx_aleatoria        FAIL          40.00           0.00     102373.52  **
+                                                        ** test_i2s_s.lazo_aleatorio      FAIL          40.00           0.00     153019.25  **
+                                                        ** test_i2s_s.arranque            FAIL          40.00           0.00      99100.41  **
+                                                        **************************************************************************************
+                                                        ** TESTS=4 PASS=0 FAIL=4 SKIP=0                150.00           0.00      51600.97  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/llama3.1-8b/30-e9-i2s-ranura/s2-k2/30-e9-i2s-ranura/icarus-test_i2s_s/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_i2s_s/icarus": {"pasan": 0, "fallan": 4, "segundos": 0.2}}}

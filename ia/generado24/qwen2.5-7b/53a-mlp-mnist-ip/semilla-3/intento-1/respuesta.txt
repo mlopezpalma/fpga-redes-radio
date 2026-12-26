@@ -1,0 +1,45 @@
+```yaml
+nombre: mlp
+titulo: Red MLP con 784-32-10 en FPGA
+version: "1.0"
+nucleo:
+  modulo: red_mlp
+  ficheros: [rtl/red_mlp.v]
+  datos: [rtl/w1.hex, rtl/w2.hex, rtl/b1.hex, rtl/b2.hex, hdl/53a-mlp-mnist/red.vh]
+  reloj: clk
+  reset: rst
+parametros:
+  N0: {valor: 784, descripcion: Entradas}
+  N1: {valor: 32, descripcion: Neuronas ocultas}
+  N2: {valor: 10, descripcion: Salidas}
+  P: {valor: 8, descripcion: MAC en paralelo (neuronas por pasada)}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: ent_val, descripcion: Inicio de inferencia}
+  - nombre: RO
+    acceso: ro
+    puerto: listo
+    descripcion: Espera una imagen (tready)
+flujos:
+  entrada:
+    - nombre: img
+      datos: ent_dato
+      valido: ent_val
+      listo: ~llena
+interrupciones:
+  - {nombre: irq, fuente: [RO], habilita: CTRL.EN}
+conduits:
+  - {nombre: s_axis_img, puerto: img, descripcion: Flujo de entrada, no frena el núcleo}
+prueba:
+  parametros: {N0: 784, N1: 32, N2: 10, P: 8}
+  bucle: {}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {img: "[pandas.DataFrame.read_csv('data/mnist_test.csv').values]"}
+      salidas: {s_axis_img: "inferencia(img, n0=N0, n1=N1, n2=N2, p=P)"}
+  conduit:
+    - {nombre: out, programa: {}, arranque: CTRL.EN, ciclos: 500, salidas: "listo"}
+```

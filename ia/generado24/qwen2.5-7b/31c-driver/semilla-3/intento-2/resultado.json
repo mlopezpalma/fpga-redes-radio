@@ -1,0 +1,14 @@
+{
+ "intento": 2,
+ "segundos_generacion": 3.3,
+ "tokens": 187,
+ "tokens_prompt": 1673,
+ "espera_cerrojo": 0.0,
+ "lineas": 19,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": "In file included from clasificador_driver.c:2:\nclasificador_driver.c: In function ‘cl_irq’:\nclasificador_driver.c:14:67: error: ‘CLASIFICADOR_CLASE_VALOR_POS_MSK’ undeclared (first use in this function); did you mean ‘CLASIFICADOR_CLASE_VALOR_MSK’?\n   14 |     *cuenta += CLASIFICADOR_CAMPO(clasificador_clase_valor(base), CLASIFICADOR_CLASE_VALOR_POS) & 0x3;\n      |                                                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\nclasificador.h:59:42: note: in definition of macro ‘CLASIFICADOR_CAMPO’\n   59 | #define CLASIFICADOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                          ^\nclasificador_driver.c:14:67: note: each undeclared identifier is reported only once for each function it appears in\n   14 |     *cuenta += CLASIFICADOR_CAMPO(clasificador_clase_valor(base), CLASIFICADOR_CLASE_VALOR_POS) & 0x3;\n      |                                                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\nclasificador.h:59:42: note: in definition of macro ‘CLASIFICADOR_CAMPO’\n   59 | #define CLASIFICADOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                          ^\nclasificador_driver.c:14:67: error: ‘CLASIFICADOR_CLASE_VALOR_POS_POS’ undeclared (first use in this function); did you mean ‘CLASIFICADOR_CLASE_VALOR_POS’?\n   14 |     *cuenta += CLASIFICADOR_CAMPO(clasificador_clase_valor(base), CLASIFICADOR_CLASE_VALOR_POS) & 0x3;\n      |                                                                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\nclasificador.h:59:54: note: in definition of macro ‘CLASIFICADOR_CAMPO’\n   59 | #define CLASIFICADOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                                      ^\n",
+ "segundos_juez": 0.0
+}

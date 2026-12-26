@@ -1,0 +1,104 @@
+module acelerador_seg (
+    input clk,
+    input rst,
+    output reg wb_stall_o,
+    output reg wb_ack_o,
+    output [31:0] wb_dat_o,
+
+    // Wishbone B4 segmentado
+    input wb_cyc_i,
+    input wb_stb_i,
+    input wb_we_i,
+    input [2:0] wb_adr_i,
+    input [3:0] wb_sel_i,
+    input [31:0] wb_dat_i
+);
+
+reg [7:0] estado;
+reg [31:0] acumulador;
+reg [31:0] A, B;
+
+always @(posedge clk) begin
+    if (rst) begin
+        estado <= 8'd0;
+        acumulador <= 32'd0;
+        A <= 32'd0;
+        B <= 32'd0;
+        wb_stall_o <= 1'b0;
+        wb_ack_o <= 1'b0;
+    end else begin
+        case (estado)
+            8'h00: // IDLE
+                if (wb_cyc_i && wb_stb_i) begin
+                    wb_stall_o <= 1'b0;
+                    estado <= 8'h01; // CTRL
+                end
+            8'h01: // CTRL
+                if (wb_adr_i == 3'd1) begin
+                    wb_dat_o <= wb_dat_i; // CTRL
+                    estado <= 8'h02; // A
+                end else if (!wb_cyc_i || !wb_stb_i) begin
+                    wb_stall_o <= 1'b0;
+                    estado <= 8'h00;
+                end
+            8'h02: // A
+                if (wb_adr_i == 3'd2 && wb_we_i) begin
+                    A <= wb_dat_i; // A
+                    estado <= 8'h03; // B
+                end else if (!wb_cyc_i || !wb_stb_i) begin
+                    wb_stall_o <= 1'b0;
+                    estado <= 8'h00;
+                end
+            8'h03: // B
+                if (wb_adr_i == 3'd3 && wb_we_i) begin
+                    B <= wb_dat_i; // B
+                    acumulador <= A + B; // ACC
+                    estado <= 8'h04; // ACC
+                end else if (!wb_cyc_i || !wb_stb_i) begin
+                    wb_stall_o <= 1'b0;
+                    estado <= 8'h00;
+                end
+            8'h04: // ACC
+                if (wb_adr_i == 3'd4 && !wb_we_i) begin
+                    wb_dat_o <= acumulador; // ACC
+                    estado <= 8'h05; // N
+                end else if (!wb_cyc_i || !wb_stb_i) begin
+                    wb_stall_o <= 1'b0;
+                    estado <= 8'h00;
+                end
+            8'h05: // N
+                if (wb_adr_i == 3'd5 && !wb_we_i) begin
+                    wb_dat_o <= modelo.producto_escalar(A, B); // N
+                    estado <= 8'h06; // DESPL
+                end else if (!wb_cyc_i || !wb_stb_i) begin
+                    wb_stall_o <= 1'b0;
+                    estado <= 8'h00;
+                end
+            8'h06: // DESPL
+                if (wb_adr_i == 3'd6 && !wb_we_i) begin
+                    wb_dat_o <= modelo.con_signo(A + B); // RES
+                    estado <= 8'h07; // RES
+                end else if (!wb_cyc_i || !wb_stb_i) begin
+                    wb_stall_o <= 1'b0;
+                    estado <= 8'h00;
+                end
+            8'h07: // RES
+                if (wb_adr_i == 3'd7 && !wb_we_i) begin
+                    wb_dat_o <= modelo.con_signo(A + B); // RES
+                    estado <= 8'h00; // IDLE
+                end else if (!wb_cyc_i || !wb_stb_i) begin
+                    wb_stall_o <= 1'b0;
+                    estado <= 8'h00;
+                end
+            default: // IDLE
+                if (wb_adr_i == 3'd0 && wb_we_i) begin
+                    wb_dat_o <= wb_dat_i; // CTRL
+                    estado <= 8'h01; // CTRL
+                end else if (!wb_cyc_i || !wb_stb_i) begin
+                    wb_stall_o <= 1'b0;
+                    estado <= 8'h00;
+                end
+        endcase
+    end
+
+endmodule

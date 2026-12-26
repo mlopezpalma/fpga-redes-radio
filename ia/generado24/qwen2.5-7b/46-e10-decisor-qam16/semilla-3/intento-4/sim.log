@@ -1,0 +1,40 @@
+f))} decisiones distintas del modelo"
+                                                        AssertionError: 107 decisiones distintas del modelo
+                                                        assert False
+                                                         +  where False = <function array_equal at 0x760594598270>(array([ 0, 14, 15, 15, 14, 15, 15, 15, 15, 14, 14, 14, 15,  0,  0, 15,  0,\n        0,  0,  0, 15, 15, 15, 15,  0,  0, ... 15, 15, 14, 14, 14, 14, 15,\n       15, 14, 15, 15, 15, 15, 14, 14, 14, 14, 15, 15, 14, 15, 15, 15, 15,\n       14, 14]), array([10,  8,  9, 11,  9,  9,  8,  8, 11, 10, 10,  2,  0,  1,  3,  1,  1,\n        0,  0,  3,  2,  2,  6,  4,  5,  7, ... 12, 15, 14, 14, 10,  8,  9,\n       11,  9,  9,  8,  8, 11, 10, 10, 10,  8,  9, 11,  9,  9,  8,  8, 11,\n       10, 10]))
+                                                         +    where <function array_equal at 0x760594598270> = np.array_equal
+  1240.00ns INFO     cocotb.regression                  running test_decisor_qam16.aleatoria (2/3)
+                                                            4000 pares al azar (semilla 41) con tres umbrales.
+ 16280.00ns WARNING  cocotb.regression                  test_decisor_qam16.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/46-e10-decisor-qam16/semilla-3/intento-4/hdl/46-e10-decisor-qam16/tb/test_decisor_qam16.py", line 75, in aleatoria
+                                                            await decide(dut, z[0], z[1], u)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/46-e10-decisor-qam16/semilla-3/intento-4/hdl/46-e10-decisor-qam16/tb/test_decisor_qam16.py", line 56, in decide
+                                                            assert np.array_equal(d, ref), f"{int(np.sum(d != ref))} decisiones distintas del modelo"
+                                                        AssertionError: 1418 decisiones distintas del modelo
+                                                        assert False
+                                                         +  where False = <function array_equal at 0x760594598270>(array([ 0,  0,  0, ..., 15, 14, 14], shape=(1500,)), array([ 4,  0,  1, ..., 15, 15,  4], shape=(1500,)))
+                                                         +    where <function array_equal at 0x760594598270> = np.array_equal
+ 16280.00ns INFO     cocotb.regression                  running test_decisor_qam16.cadena (3/3)
+                                                            16-QAM de extremo a extremo: sin ruido no hay errores; con Eb/N0 = 10 dB, BER cerca de la teoría.
+ 46380.00ns WARNING  cocotb.regression                  test_decisor_qam16.cadena failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/46-e10-decisor-qam16/semilla-3/intento-4/hdl/46-e10-decisor-qam16/tb/test_decisor_qam16.py", line 86, in cadena
+                                                            d = await decide(dut, zi, zq, UMBRAL)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/46-e10-decisor-qam16/semilla-3/intento-4/hdl/46-e10-decisor-qam16/tb/test_decisor_qam16.py", line 56, in decide
+                                                            assert np.array_equal(d, ref), f"{int(np.sum(d != ref))} decisiones distintas del modelo"
+                                                        AssertionError: 2805 decisiones distintas del modelo
+                                                        assert False
+                                                         +  where False = <function array_equal at 0x760594598270>(array([ 0,  0, 14, ...,  0, 15, 15], shape=(3006,)), array([ 5, 15,  7, ...,  2,  2,  5], shape=(3006,)))
+                                                         +    where <function array_equal at 0x760594598270> = np.array_equal
+ 46380.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_decisor_qam16.bordes      FAIL        1240.00           0.01     124986.18  **
+                                                        ** test_decisor_qam16.aleatoria   FAIL       15040.00           0.11     134403.87  **
+                                                        ** test_decisor_qam16.cadena      FAIL       30100.00           0.21     146317.66  **
+                                                        **************************************************************************************
+                                                        ** TESTS=3 PASS=0 FAIL=3 SKIP=0              46380.00           0.33     141059.88  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/qwen2.5-7b/46-e10-decisor-qam16/s3-k4/46-e10-decisor-qam16/icarus-test_decisor_qam16/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_decisor_qam16/icarus": {"pasan": 0, "fallan": 3, "segundos": 0.6}}}

@@ -1,0 +1,125 @@
+{
+ "id": "02-e10-mac48",
+ "capitulo": 2,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_mac.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 9.6,
+   "tokens": 484,
+   "tokens_prompt": 2046,
+   "lineas": 41,
+   "objetivo": "mac",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:37: syntax error\ngenerado.v:37: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 6.9,
+   "tokens": 376,
+   "tokens_prompt": 2596,
+   "lineas": 45,
+   "objetivo": "mac",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_mac/icarus": {
+     "pasan": 0,
+     "fallan": 6,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "med {name}\")\n                                                        AttributeError: mac contains no child object named rst\nINFO     cocotb.regression                  running test_mac.extremos (2/6)\nWARNING  cocotb.regression                  test_mac.extremos failed\n                                                          File \"test_mac.py\", line 70, in extremos\nINFO     cocotb.regression                  running test_mac.desborda (3/6)\nWARNING  cocotb.regression                  test_mac.desborda failed\n                                                          File \"test_mac.py\", line 80, in desborda\nINFO     cocotb.regression                  running test_mac.aleatoria (4/6)\nWARNING  cocotb.regression                  test_mac.aleatoria failed\n                                                          File \"test_mac.py\", line 90, in aleatoria\nINFO     cocotb.regression                  running test_mac.reset_en_marcha (5/6)\nWARNING  cocotb.regression                  test_mac.reset_en_marcha failed\n                                                          File \"test_mac.py\", line 97, in reset_en_marcha\nINFO     cocotb.regression                  running test_mac.arranque (6/6)\nWARNING  cocotb.regression                  test_mac.arranque failed\n                                                          File \"test_mac.py\", line 110, in arranque\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_mac.producto_escalar      FAIL           0.00           0.00          0.00  **\n                                                        ** test_mac.extremos              FAIL           0.00           0.00          0.00  **\n                                                        ** test_mac.desborda              FAIL           0.00           0.00          0.00  **\n                                                        ** test_mac.aleatoria             FAIL           0.00           0.00          0.00  **\n                                                        ** test_mac.reset_en_marcha       FAIL           0.00           0.00          0.00  **\n                                                        ** test_mac.arranque              FAIL           0.00           0.00          0.00  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "no sintetizable",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 8.7,
+   "tokens": 460,
+   "tokens_prompt": 3461,
+   "lineas": 45,
+   "objetivo": "mac",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_mac/icarus": {
+     "pasan": 0,
+     "fallan": 6,
+     "segundos": 1.7
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "acc"
+    ],
+    "tipo": "reset",
+    "prueba": "test_mac"
+   },
+   "errores_sim": "tos del modelo\n                                                        assert 8192 == 0\nINFO     cocotb.regression                  running test_mac.aleatoria (4/6)\nWARNING  cocotb.regression                  test_mac.aleatoria failed\n                                                          File \"test_mac.py\", line 91, in aleatoria\n                                                        AssertionError: 4999 ciclos distintos del modelo\n                                                        assert 4999 == 0\nINFO     cocotb.regression                  running test_mac.reset_en_marcha (5/6)\nWARNING  cocotb.regression                  test_mac.reset_en_marcha failed\n                                                          File \"test_mac.py\", line 99, in reset_en_marcha\n                                                        AssertionError: 49 ciclos distintos del modelo\n                                                        assert 49 == 0\nINFO     cocotb.regression                  running test_mac.arranque (6/6)\nWARNING  cocotb.regression                  test_mac.arranque failed\n                                                          File \"test_mac.py\", line 113, in arranque\n                                                        AssertionError: 9 ciclos distintos del modelo\n                                                        assert 9 == 0\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_mac.producto_escalar      FAIL         211.00           0.00     114703.90  **\n                                                        ** test_mac.extremos              FAIL       81971.00           0.58     141919.81  **\n                                                        ** test_mac.desborda              FAIL       81981.00           0.57     145065.11  **\n                                                        ** test_mac.aleatoria             FAIL       50061.00           0.36     138648.09  **\n                                                        ** test_mac.reset_en_marcha       FAIL         561.00           0.00     143639.31  **\n                                                        ** test_mac.arranque              FAIL         151.00           0.00      97237.81  **\n                                                        **************************************************************************************",
+   "segundos_banco": 2.2,
+   "tipo_fallo": "no sintetizable",
+   "segundos_juez": 2.2
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 10.6,
+   "tokens": 542,
+   "tokens_prompt": 4380,
+   "lineas": 49,
+   "objetivo": "mac",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_mac/icarus": {
+     "pasan": 0,
+     "fallan": 6,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "med {name}\")\n                                                        AttributeError: mac contains no child object named rst\nINFO     cocotb.regression                  running test_mac.extremos (2/6)\nWARNING  cocotb.regression                  test_mac.extremos failed\n                                                          File \"test_mac.py\", line 70, in extremos\nINFO     cocotb.regression                  running test_mac.desborda (3/6)\nWARNING  cocotb.regression                  test_mac.desborda failed\n                                                          File \"test_mac.py\", line 80, in desborda\nINFO     cocotb.regression                  running test_mac.aleatoria (4/6)\nWARNING  cocotb.regression                  test_mac.aleatoria failed\n                                                          File \"test_mac.py\", line 90, in aleatoria\nINFO     cocotb.regression                  running test_mac.reset_en_marcha (5/6)\nWARNING  cocotb.regression                  test_mac.reset_en_marcha failed\n                                                          File \"test_mac.py\", line 97, in reset_en_marcha\nINFO     cocotb.regression                  running test_mac.arranque (6/6)\nWARNING  cocotb.regression                  test_mac.arranque failed\n                                                          File \"test_mac.py\", line 110, in arranque\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_mac.producto_escalar      FAIL           0.00           0.00          0.00  **\n                                                        ** test_mac.extremos              FAIL           0.00           0.00          0.00  **\n                                                        ** test_mac.desborda              FAIL           0.00           0.00          0.00  **\n                                                        ** test_mac.aleatoria             FAIL           0.00           0.00          0.00  **\n                                                        ** test_mac.reset_en_marcha       FAIL           0.00           0.00          0.00  **\n                                                        ** test_mac.arranque              FAIL           0.00           0.00          0.00  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "no sintetizable",
+   "segundos_juez": 0.6
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

@@ -1,0 +1,78 @@
+{
+ "id": "10a-integracion",
+ "capitulo": 10,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "ordena.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 9.2,
+   "tokens": 530,
+   "tokens_prompt": 675,
+   "espera_cerrojo": 0.0,
+   "lineas": 54,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "ordena.c: In function ‘main’:\nordena.c:9:18: error: expected expression before ‘/’ token\n    9 | #define BASE_MEM /dev/mem\n      |                  ^\nordena.c:13:19: note: in expansion of macro ‘BASE_MEM’\n   13 |     int fd = open(BASE_MEM, O_RDWR);\n      |                   ^~~~~~~~\nordena.c:13:14: error: too few arguments to function ‘open’\n   13 |     int fd = open(BASE_MEM, O_RDWR);\n      |              ^~~~\nIn file included from ordena.c:6:\nfcntl.h:181:12: note: declared here\n  181 | extern int open (const char *__file, int __oflag, ...) __nonnull ((1));\n      |            ^~~~\nordena.c:45:27: error: format ‘%llx’ expects argument of type ‘long long unsigned int’, but argument 2 has type ‘uint64_t’ {aka ‘long unsigned int’} [-Werror=format=]\n   45 |             printf(\"%016llx\\n\", buffer[i]);\n      |                     ~~~~~~^     ~~~~~~~~~\n      |                           |           |\n      |                           |           uint64_t {aka long unsigned int}\n      |                           long long unsigned int\n      |                     %016lx\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 8.8,
+   "tokens": 493,
+   "tokens_prompt": 1562,
+   "espera_cerrojo": 0.0,
+   "lineas": 53,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "ordena.c: In function ‘main’:\nordena.c:44:27: error: format ‘%llx’ expects argument of type ‘long long unsigned int’, but argument 2 has type ‘uint64_t’ {aka ‘long unsigned int’} [-Werror=format=]\n   44 |             printf(\"%016llx\\n\", buffer[i]);\n      |                     ~~~~~~^     ~~~~~~~~~\n      |                           |           |\n      |                           |           uint64_t {aka long unsigned int}\n      |                           long long unsigned int\n      |                     %016lx\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 9.1,
+   "tokens": 515,
+   "tokens_prompt": 2232,
+   "espera_cerrojo": 0.0,
+   "lineas": 53,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "ordena.c: In function ‘main’:\nordena.c:44:27: error: format ‘%llX’ expects argument of type ‘long long unsigned int’, but argument 2 has type ‘uint64_t’ {aka ‘long unsigned int’} [-Werror=format=]\n   44 |             printf(\"%016llX\\n\", buffer[i]);\n      |                     ~~~~~~^     ~~~~~~~~~\n      |                           |           |\n      |                           |           uint64_t {aka long unsigned int}\n      |                           long long unsigned int\n      |                     %016lX\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 9.3,
+   "tokens": 514,
+   "tokens_prompt": 2927,
+   "espera_cerrojo": 0.0,
+   "lineas": 53,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "ordena.c: In function ‘main’:\nordena.c:44:27: error: format ‘%llu’ expects argument of type ‘long long unsigned int’, but argument 2 has type ‘uint64_t’ {aka ‘long unsigned int’} [-Werror=format=]\n   44 |             printf(\"%016llu\\n\", buffer[i]);\n      |                     ~~~~~~^     ~~~~~~~~~\n      |                           |           |\n      |                           |           uint64_t {aka long unsigned int}\n      |                           long long unsigned int\n      |                     %016lu\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true
+}

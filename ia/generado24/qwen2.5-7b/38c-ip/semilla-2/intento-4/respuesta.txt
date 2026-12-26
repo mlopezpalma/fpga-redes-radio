@@ -1,0 +1,66 @@
+```yaml
+nombre: pwm_centrado
+titulo: PWM Centrado con Tiempo Muerto
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: pwm_centrado
+  ficheros: [rtl/pwm_centrado.v]
+  reloj: clk
+parametros:
+  W: {valor: 12, descripcion: anchura del contador}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el núcleo mientras valga 1}
+  - nombre: PER
+    acceso: rw
+    puerto: per
+    reset: 10
+    campos:
+      - {nombre: bits, bits: "12", access: rw, reset: 10, default: 10, descripcion: período en ciclos (≥2)}
+  - nombre: CICLO
+    acceso: rw
+    puerto: ciclo
+    reset: 0
+    campos:
+      - {nombre: bits, bits: "12", access: rw, reset: 0, default: 0, descripcion: ciclos altos a cada lado del valle}
+  - nombre: TM
+    acceso: rw
+    puerto: tm
+    reset: 8
+    campos:
+      - {nombre: bits, bits: "8", access: rw, reset: 8, default: 8, descripcion: tiempo muerto en ciclos (0-255)}
+flujos:
+  entrada:
+    - nombre: x
+      datos: per
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: salidas alto y bajo (medio puente), reposo: 1}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: onda
+      programa: {CTRL.EN: 1, PER: 10, CICLO: 3, TM: 2}
+      arranque: CTRL.EN
+      ciclos: 200
+      salidas: "{'pwm_o': [x for x in range(200)]}"
+    - nombre: onda
+      programa: {CTRL.EN: 1, PER: 50, CICLO: 25, TM: 3}
+      arranque: CTRL.EN
+      ciclos: 500
+      salidas: "{'pwm_o': [x for x in range(500)]}"
+    - nombre: onda
+      programa: {CTRL.EN: 1, PER: 50, CICLO: 50, TM: 3}
+      arranque: CTRL.EN
+      ciclos: 300
+      salidas: "{'pwm_o': [x for x in range(300)]}"
+    - nombre: irq
+      provoca: {registros: {CTRL.EN: 1}, flujo: {per: [90]}}
+      ciclos: 300
+      para: {CTRL.EN: 0}
+```

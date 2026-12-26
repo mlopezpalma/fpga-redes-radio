@@ -1,0 +1,32 @@
+{
+ "intento": 4,
+ "segundos_generacion": 9.3,
+ "tokens": 489,
+ "tokens_prompt": 3481,
+ "lineas": 52,
+ "objetivo": "correlador_binario",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_binario/icarus": {
+   "pasan": 0,
+   "fallan": 2,
+   "segundos": 0.4
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 0,
+  "senales": [
+   "y"
+  ],
+  "tipo": "reset",
+  "prueba": "test_binario"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_binario.extremos failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_binario.py\", line 39, in extremos\n                                                            assert [y for _, y in vistas] == modelo.bloques(xs)\n                                                        AssertionError: assert [-640, -640, -640, -640, -640, -640, ...] == [-1024, -8164, 8156]\n                                                         +  where [-1024, -8164, 8156] = <function bloques at 0x70bd04c61480>([-128, -128, -128, -128, -128, -128, ...])\nWARNING  cocotb.regression                  test_binario.aleatoria failed\n                                                          File \"test_binario.py\", line 49, in aleatoria\n                                                        AssertionError: assert [-5, -5, -5, -5, -5, -5, ...] == [-147, -858, 689, -1326, -519, -114, ...]\n                                                         +  where [-147, -858, 689, -1326, -519, -114, ...] = <function bloques at 0x70bd04c61480>([57, 112, 118, 17, 85, -12, ...])\n                                                        ** test_binario.extremos          FAIL        2045.00           0.01     149781.29  **\n                                                        ** test_binario.aleatoria         FAIL       25495.00           0.16     156286.33  **\n                                                        **************************************************************************************",
+ "segundos_banco": 0.7,
+ "tipo_fallo": "reset"
+}

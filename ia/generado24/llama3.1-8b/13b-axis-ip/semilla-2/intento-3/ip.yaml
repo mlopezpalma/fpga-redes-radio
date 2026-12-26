@@ -1,0 +1,53 @@
+nombre: ganancia
+titulo: Ganancia de 13 bits
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: axis_ganancia
+  ficheros: [rtl/axis_ganancia.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  W: {valor: 16, descripcion: anchos de datos}
+  SH: {valor: 8, descripcion: desplazamiento del signo}
+  MODO: {valor: 2, descripcion: modo de funcionamiento}
+registros:
+- nombre: CTRL
+  desp: 0x04
+  descripcion: Control
+  campos:
+    - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita la ganancia}
+    - {nombre: GANANCIA, bits: "16", acceso: rw, reset: 256, puerto: ganancia, descripcion: valor de la ganancia}
+flujos:
+  entrada:
+    - nombre: x
+      datos: s_axis_tdata[15:0]
+      valido: tvalid & tready
+      listo: "~llena"
+      ultimo: "@cada 4"
+      signo: true
+      reloj: clk
+  salida:
+    - nombre: y
+      datos: m_axis_tdata[15:0]
+      valido: m_axis_tvalid
+      listo: ...
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones: []
+conduits: []
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.ganancia(x, g)"}
+  conduit: []
+  interrupcion: []

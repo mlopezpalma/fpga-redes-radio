@@ -1,0 +1,49 @@
+nombre: producto_q
+titulo: Producto Q (16x15)
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: producto_q
+  ficheros: [rtl/producto_q.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  W:     {valor: 16, descripcion: anchos de a y b}
+  F:     {valor: 15, descripcion: exponenciador}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el núcleo}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: cuenta de ciclos desde que se puso a 1 CTRL.EN}
+conduits:
+  - {nombre: y, puerto: y, descripcion: salida del producto, con signo}
+flujos:
+  entrada:
+    - nombre: x
+      datos: a
+      valido: x_val
+      listo: "~llena"
+      ultimo: "@cada 1"
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      pide: lee
+      latencia: 2
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+prueba:
+  parametros: {}
+  bucle: {}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.producto(x)"}

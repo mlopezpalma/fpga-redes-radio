@@ -1,0 +1,48 @@
+ for object NULL
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_hilbert.impulso (1/3)
+    70.00ns WARNING  cocotb.regression                  test_hilbert.impulso failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/26-e10-fir-hilbert/semilla-3/intento-4/hdl/26-e10-fir-hilbert/tb/test_hilbert.py", line 25, in recoge
+                                                            ys.append(dut.y.value.to_signed())
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 806, in to_signed
+                                                            value = self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+    70.00ns INFO     cocotb.regression                  running test_hilbert.cuadratura (2/3)
+                                                            cos(2π·0,2·n) sale como sen(2π·0,2·(n − 15)): desfase de 90° tras el retardo de grupo (N − 1)/2.
+   150.00ns WARNING  cocotb.regression                  test_hilbert.cuadratura failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/26-e10-fir-hilbert/semilla-3/intento-4/hdl/26-e10-fir-hilbert/tb/test_hilbert.py", line 25, in recoge
+                                                            ys.append(dut.y.value.to_signed())
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 806, in to_signed
+                                                            value = self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+   150.00ns INFO     cocotb.regression                  running test_hilbert.aleatoria (3/3)
+                                                            2000 muestras al azar (semilla 2110) con un 25 % de huecos.
+   230.00ns WARNING  cocotb.regression                  test_hilbert.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/26-e10-fir-hilbert/semilla-3/intento-4/hdl/26-e10-fir-hilbert/tb/test_hilbert.py", line 25, in recoge
+                                                            ys.append(dut.y.value.to_signed())
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 806, in to_signed
+                                                            value = self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+   230.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_hilbert.impulso           FAIL          70.00           0.00      84569.04  **
+                                                        ** test_hilbert.cuadratura        FAIL          80.00           0.00     134019.07  **
+                                                        ** test_hilbert.aleatoria         FAIL          80.00           0.00      56729.02  **
+                                                        **************************************************************************************
+                                                        ** TESTS=3 PASS=0 FAIL=3 SKIP=0                230.00           0.00      60026.85  **
+                                                        **************************************************************************************
+Simulation started
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/llama3.1-8b/26-e10-fir-hilbert/s3-k4/26-e10-fir-hilbert/icarus-test_hilbert/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_hilbert/icarus": {"pasan": 0, "fallan": 3, "segundos": 0.2}}}

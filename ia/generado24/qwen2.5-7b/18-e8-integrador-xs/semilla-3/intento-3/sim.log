@@ -1,0 +1,43 @@
+ value = self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+    80.00ns INFO     cocotb.regression                  running test_integrador_xs.aleatoria (4/5)
+                                                            5000 ciclos aleatorios (semilla fija): x uniforme, resta al 50 %, validez al 80 %.
+   110.00ns WARNING  cocotb.regression                  test_integrador_xs.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/18-e8-integrador-xs/semilla-3/intento-3/hdl/18-e8-integrador-xs/tb/test_integrador_xs.py", line 75, in aleatoria
+                                                            await ejecuta(dut, ent)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/18-e8-integrador-xs/semilla-3/intento-3/hdl/18-e8-integrador-xs/tb/test_integrador_xs.py", line 33, in ejecuta
+                                                            if dut.y.value.to_signed() != ref[k][0] or int(dut.sat.value) != ref[k][1]:
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 806, in to_signed
+                                                            value = self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+   110.00ns INFO     cocotb.regression                  running test_integrador_xs.frontera (5/5)
+                                                            La suma cae justo en +LIM y en −LIM: no satura (sat = 0). Mata los mutantes «>=» y «<=» de la saturación.
+   140.00ns WARNING  cocotb.regression                  test_integrador_xs.frontera failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/18-e8-integrador-xs/semilla-3/intento-3/hdl/18-e8-integrador-xs/tb/test_integrador_xs.py", line 86, in frontera
+                                                            await ejecuta(dut, ent)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/18-e8-integrador-xs/semilla-3/intento-3/hdl/18-e8-integrador-xs/tb/test_integrador_xs.py", line 33, in ejecuta
+                                                            if dut.y.value.to_signed() != ref[k][0] or int(dut.sat.value) != ref[k][1]:
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 806, in to_signed
+                                                            value = self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+   140.00ns INFO     cocotb.regression                  *******************************************************************************************
+                                                        ** TEST                               STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *******************************************************************************************
+                                                        ** test_integrador_xs.saturacion       FAIL          20.00           0.00      39543.98  **
+                                                        ** test_integrador_xs.extremos         FAIL          30.00           0.00     107217.53  **
+                                                        ** test_integrador_xs.huecos_y_reset   FAIL          30.00           0.00      40385.22  **
+                                                        ** test_integrador_xs.aleatoria        FAIL          30.00           0.01       3698.50  **
+                                                        ** test_integrador_xs.frontera         FAIL          30.00           0.00     118359.52  **
+                                                        *******************************************************************************************
+                                                        ** TESTS=5 PASS=0 FAIL=5 SKIP=0                     140.00           0.01      12179.88  **
+                                                        *******************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/qwen2.5-7b/18-e8-integrador-xs/s3-k3/18-e8-integrador-xs/icarus-test_integrador_xs/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_integrador_xs/icarus": {"pasan": 0, "fallan": 5, "segundos": 0.2}}}

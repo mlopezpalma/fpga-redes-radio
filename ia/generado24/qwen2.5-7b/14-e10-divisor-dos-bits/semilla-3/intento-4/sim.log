@@ -1,0 +1,42 @@
+ite-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: divisor_dos_bits contains no child object named avs_waitrequest
+    15.00ns INFO     cocotb.regression                  running test_divisor.aleatoria (4/5)
+                                                            6000 ciclos de tráfico al azar (semilla 14): órdenes, huecos y byteenable.
+    20.00ns WARNING  cocotb.regression                  test_divisor.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/14-e10-divisor-dos-bits/semilla-3/intento-4/hdl/14-e10-divisor-dos-bits/tb/test_divisor.py", line 141, in aleatoria
+                                                            await h.reset()
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/14-e10-divisor-dos-bits/semilla-3/intento-4/hdl/14-e10-divisor-dos-bits/tb/test_divisor.py", line 48, in reset
+                                                            await self.ciclo(rst=1)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/14-e10-divisor-dos-bits/semilla-3/intento-4/hdl/14-e10-divisor-dos-bits/tb/test_divisor.py", line 37, in ciclo
+                                                            esp = int(d.avs_waitrequest.value)
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: divisor_dos_bits contains no child object named avs_waitrequest
+    20.00ns INFO     cocotb.regression                  running test_divisor.traza (5/5)
+                                                            Traza: dos escrituras, una lectura que espera y lecturas seguidas.
+    25.00ns WARNING  cocotb.regression                  test_divisor.traza failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/14-e10-divisor-dos-bits/semilla-3/intento-4/hdl/14-e10-divisor-dos-bits/tb/test_divisor.py", line 163, in traza
+                                                            await h.reset()
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/14-e10-divisor-dos-bits/semilla-3/intento-4/hdl/14-e10-divisor-dos-bits/tb/test_divisor.py", line 48, in reset
+                                                            await self.ciclo(rst=1)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/14-e10-divisor-dos-bits/semilla-3/intento-4/hdl/14-e10-divisor-dos-bits/tb/test_divisor.py", line 37, in ciclo
+                                                            esp = int(d.avs_waitrequest.value)
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: divisor_dos_bits contains no child object named avs_waitrequest
+    25.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_divisor.identificacion    FAIL           5.00           0.00      12310.03  **
+                                                        ** test_divisor.dirigidas         FAIL           5.00           0.00      36138.40  **
+                                                        ** test_divisor.espera_medida     FAIL           5.00           0.00      38756.39  **
+                                                        ** test_divisor.aleatoria         FAIL           5.00           0.00      37605.58  **
+                                                        ** test_divisor.traza             FAIL           5.00           0.00      34163.04  **
+                                                        **************************************************************************************
+                                                        ** TESTS=5 PASS=0 FAIL=5 SKIP=0                 25.00           0.02       1569.56  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/qwen2.5-7b/14-e10-divisor-dos-bits/s3-k4/14-e10-divisor-dos-bits/icarus-test_divisor/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_divisor/icarus": {"pasan": 0, "fallan": 5, "segundos": 0.2}}}

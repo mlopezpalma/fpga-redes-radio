@@ -1,0 +1,69 @@
+```yaml
+nombre: sdram_ctrl
+titulo: SDRAM SDR de 32 bits, 4 bancos, dirección de palabra de 21 bits
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: sdram_ctrl
+  ficheros: [rtl/sdram_ctrl.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  N:     {valor: 2048, descripcion: filas}
+  F_CLK: {valor: 166000000, expone: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita la memoria}
+      - {nombre: IRQ_EN, bits: "1", acceso: w1c, reset: 0, puerto: en, descripcion: habilitar interrupción}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      ultimo: "@cada 4"
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: ""
+      pide: lee
+      latencia: 1
+      fifo: 64
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: sd_a, puerto: sd_a, descripcion: controlador de memoria, reposo: 1}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: peticion
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*4096"}
+      salidas: {y: "modelo.orden(x)"}
+  conduit:
+    - {nombre: onda, programa: {F_CLK: 20000000}, arranque: CTRL.EN, ciclos: 120, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}}, ciclos: 300, para: {CTRL.EN: 0}}
+```
+
+Este archivo `ip.yaml` define la configuración de una IP llamada `sdram_ctrl` que controla una memoria SDRAM de 32 bits con 4 bancos y dirección de palabra de 21 bits. La IP tiene un reloj llamado `clk`, un reset llamado `rst` y habilita la memoria cuando el campo `CTRL.EN` es 1.
+
+La entrada del flujo de datos se llama `x` y tiene una longitud de 32 bits, mientras que la salida se llama `y` y también tiene una longitud de 32 bits. La IP tiene un FIFO de salida con una capacidad de 64 palabras y un crédito de lectura igual a la entrada.
+
+La prueba configurada utiliza el modelo de referencia `modelo.py` para simular la memoria SDRAM. La secuencia de peticiones se configura para leer 120 direcciones al azar en la memoria, con un 60% de escrituras. La interrupción se activa cuando el campo `CTRL.EN` es 1 y se desactiva cuando se llega a 300 ciclos.
+
+La configuración del flujo de datos utiliza el programa `peticion` que envía una petición al controlador de memoria con el campo `CTRL.EN` igual a 1. La salida se configura para leer el dato que la memoria pondrá en el ciclo CL+1 después de la petición.
+
+La configuración del conduit utiliza el programa `onda` que envía un impulso de 200 ciclos al controlador de memoria cuando el campo `CTRL.EN` es 1. La interrupción se activa cuando el campo `CTRL.EN` es 1 y se desactiva cuando se llega a 300 ciclos.
+
+Por último, la configuración del flujo de datos utiliza el programa `peticion` que envía una petición al controlador de memoria con el campo `CTRL.EN` igual a 1. La salida se configura para leer el dato que la memoria pondrá en el ciclo CL+1 después de la petición.

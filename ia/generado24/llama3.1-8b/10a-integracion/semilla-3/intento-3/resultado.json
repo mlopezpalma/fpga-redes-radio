@@ -1,0 +1,14 @@
+{
+ "intento": 3,
+ "segundos_generacion": 13.3,
+ "tokens": 707,
+ "tokens_prompt": 2678,
+ "espera_cerrojo": 0.0,
+ "lineas": 62,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "sin la cabecera",
+ "errores": "ordena.c: In function ‘main’:\nordena.c:36:25: error: expected expression before ‘/’ token\n   36 | #define BASE (uintptr_t)/dev/mem  // Definir la base como una constante\n      |                         ^\nordena.c:41:38: note: in expansion of macro ‘BASE’\n   41 |     int resultado = ordena_comprueba(BASE);\n      |                                      ^~~~\nordena.c:36:25: error: expected expression before ‘/’ token\n   36 | #define BASE (uintptr_t)/dev/mem  // Definir la base como una constante\n      |                         ^\nordena.c:48:39: note: in expansion of macro ‘BASE’\n   48 |     uint32_t forma_n = ordena_forma_n(BASE);\n      |                                       ^~~~\nordena.c:36:25: error: expected expression before ‘/’ token\n   36 | #define BASE (uintptr_t)/dev/mem  // Definir la base como una constante\n      |                         ^\nordena.c:49:39: note: in expansion of macro ‘BASE’\n   49 |     uint32_t forma_w = ordena_forma_w(BASE);\n      |                                       ^~~~\nordena.c:57:27: error: ‘ORDENA_ID_OFS_POS’ undeclared (first use in this function); did you mean ‘ORDENA_ID_OFS’?\n   57 |         b[i] = ORDENA_PON(ORDENA_ID_OFS, ORDENA_ID_RESET_VALUE);\n      |                           ^~~~~~~~~~~~~\nordena.c:24:45: note: in definition of macro ‘ORDENA_PON’\n   24 | #define ORDENA_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                             ^\nordena.c:57:27: note: each undeclared identifier is reported only once for each function it appears in\n   57 |         b[i] = ORDENA_PON(ORDENA_ID_OFS, ORDENA_ID_RESET_VALUE);\n      |                           ^~~~~~~~~~~~~\nordena.c:24:45: note: in definition of macro ‘ORDENA_PON’\n   24 | #define ORDENA_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                             ^\nordena.c:57:27: error: ‘ORDENA_ID_OFS_MSK’ undeclared (first use in this function); did you mean ‘ORDENA_ID_OFS’?\n   57 |         b[i] = ORDENA_PON(ORDENA_ID_OFS, ORDENA_ID_RESET_VALUE);\n      |                           ^~~~~~~~~~~~~\nordena.c:24:56: note: in definition of macro ‘ORDENA_PON’\n   24 | #define ORDENA_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                        ^\nordena.c:55:14: error: variable ‘b’ set but not used [-Werror=unused-but-set-variable]\n   55 |     uint64_t b[64];\n      |              ^\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

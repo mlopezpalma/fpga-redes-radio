@@ -1,0 +1,78 @@
+{
+ "id": "04a-integracion",
+ "capitulo": 4,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "ganancia_q.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 10.9,
+   "tokens": 587,
+   "tokens_prompt": 1071,
+   "espera_cerrojo": 0.0,
+   "lineas": 50,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "                  ~~~^     ~~~~\n      |                                                                    |     |\n      |                                                                    |     uintptr_t {aka long unsigned int}\n      |                                                                    unsigned int\n      |                                                                 %08lx\nganancia.c:17:9: error: incompatible implicit declaration of built-in function ‘printf’ [-Werror=builtin-declaration-mismatch]\n   17 |         printf(\"El modo de redondeo no está configurado correctamente\\n\");\n      |         ^~~~~~\nganancia.c:17:9: note: include ‘<stdio.h>’ or provide a declaration of ‘printf’\nganancia.c:22:46: error: bitwise comparison always evaluates to true [-Werror=tautological-compare]\n   22 |     if ((ctrl_sat & GANANCIA_Q_CTRL_SAT_MSK) != GANANCIA_Q_CTRL_SAT_POS) {\n      |                                              ^~\nganancia.c:23:9: error: incompatible implicit declaration of built-in function ‘printf’ [-Werror=builtin-declaration-mismatch]\n   23 |         printf(\"La saturación no está configurada correctamente\\n\");\n      |         ^~~~~~\nganancia.c:23:9: note: include ‘<stdio.h>’ or provide a declaration of ‘printf’\nganancia.c:29:9: error: incompatible implicit declaration of built-in function ‘printf’ [-Werror=builtin-declaration-mismatch]\n   29 |         printf(\"La ganancia no está configurada correctamente\\n\");\n      |         ^~~~~~\nganancia.c:29:9: note: include ‘<stdio.h>’ or provide a declaration of ‘printf’\nganancia.c:35:9: error: incompatible implicit declaration of built-in function ‘printf’ [-Werror=builtin-declaration-mismatch]\n   35 |         printf(\"La interrupción de desborde no está habilitada\\n\");\n      |         ^~~~~~\nganancia.c:35:9: note: include ‘<stdio.h>’ or provide a declaration of ‘printf’\nganancia.c:40:5: error: implicit declaration of function ‘sleep’ [-Werror=implicit-function-declaration]\n   40 |     sleep(1);\n      |     ^~~~~\nganancia.c:44:9: error: incompatible implicit declaration of built-in function ‘printf’ [-Werror=builtin-declaration-mismatch]\n   44 |         printf(\"No hay un desborde\\n\");\n      |         ^~~~~~\nganancia.c:44:9: note: include ‘<stdio.h>’ or provide a declaration of ‘printf’\nganancia.c:42:14: error: unused variable ‘estado’ [-Werror=unused-variable]\n   42 |     uint32_t estado = ganancia_q_estado_ocupacion(base);\n      |              ^~~~~~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 12.5,
+   "tokens": 676,
+   "tokens_prompt": 2292,
+   "espera_cerrojo": 0.0,
+   "lineas": 52,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "ganancia.c: In function ‘main’:\nganancia.c:11:22: error: implicit declaration of function ‘strtoul’ [-Werror=implicit-function-declaration]\n   11 |     uintptr_t base = strtoul(argv[1], NULL, 16);\n      |                      ^~~~~~~\nganancia.c:13:77: error: format ‘%x’ expects argument of type ‘unsigned int’, but argument 3 has type ‘uintptr_t’ {aka ‘long unsigned int’} [-Werror=format=]\n   13 |         fprintf(stderr, \"No hay un ganancia_q de esta versión en la base %08x\\n\", base);\n      |                                                                          ~~~^     ~~~~\n      |                                                                             |     |\n      |                                                                             |     uintptr_t {aka long unsigned int}\n      |                                                                             unsigned int\n      |                                                                          %08lx\nganancia.c:24:22: error: ‘Ganancia_Q_CTRL_SAT_MSK’ undeclared (first use in this function); did you mean ‘GANANCIA_Q_CTRL_SAT_MSK’?\n   24 |     if ((ctrl_sat & (Ganancia_Q_CTRL_SAT_MSK ^ GANANCIA_Q_CTRL_SAT_POS)) != 0) {\n      |                      ^~~~~~~~~~~~~~~~~~~~~~~\n      |                      GANANCIA_Q_CTRL_SAT_MSK\nganancia.c:24:22: note: each undeclared identifier is reported only once for each function it appears in\nganancia.c:42:5: error: implicit declaration of function ‘usleep’; did you mean ‘sleep’? [-Werror=implicit-function-declaration]\n   42 |     usleep(100000);\n      |     ^~~~~~\n      |     sleep\nganancia.c:44:14: error: unused variable ‘estado’ [-Werror=unused-variable]\n   44 |     uint32_t estado = ganancia_q_estado_ocupacion(base);\n      |              ^~~~~~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 11.6,
+   "tokens": 608,
+   "tokens_prompt": 3423,
+   "espera_cerrojo": 0.0,
+   "lineas": 53,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "ganancia.c: In function ‘main’:\nganancia.c:43:5: error: implicit declaration of function ‘usleep’; did you mean ‘sleep’? [-Werror=implicit-function-declaration]\n   43 |     usleep(100000);\n      |     ^~~~~~\n      |     sleep\nganancia.c:45:14: error: unused variable ‘estado’ [-Werror=unused-variable]\n   45 |     uint32_t estado = ganancia_q_estado_ocupacion(base);\n      |              ^~~~~~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 11.4,
+   "tokens": 600,
+   "tokens_prompt": 4192,
+   "espera_cerrojo": 0.0,
+   "lineas": 52,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "ganancia.c: In function ‘main’:\nganancia.c:43:5: error: implicit declaration of function ‘usleep’; did you mean ‘sleep’? [-Werror=implicit-function-declaration]\n   43 |     usleep(100000);\n      |     ^~~~~~\n      |     sleep\nganancia.c:45:14: error: unused variable ‘estado’ [-Werror=unused-variable]\n   45 |     uint32_t estado = ganancia_q_estado_ocupacion(base);\n      |              ^~~~~~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true
+}

@@ -1,0 +1,32 @@
+{
+ "intento": 1,
+ "segundos_generacion": 2.5,
+ "tokens": 129,
+ "tokens_prompt": 691,
+ "lineas": 17,
+ "objetivo": "divisor",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": false,
+ "simulacion": {
+  "test_divisor/icarus": {
+   "pasan": 0,
+   "fallan": 2,
+   "segundos": 0.2
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 0,
+  "senales": [
+   "led"
+  ],
+  "tipo": "reset",
+  "prueba": "test_divisor"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_divisor.periodo failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_divisor.py\", line 28, in periodo\n                                                            assert int(dut.led.value) == ref[k], f\"ciclo {k}\"\n                                                          File \"_logic.py\", line 255, in __int__\n                                                            raise ValueError(f\"Cannot convert {self!r} to int\")\n                                                        ValueError: Cannot convert Logic('X') to int\nINFO     cocotb.regression                  running test_divisor.aleatoria (2/2)\nWARNING  cocotb.regression                  test_divisor.aleatoria failed\n                                                          File \"test_divisor.py\", line 44, in aleatoria\n                                                            assert int(dut.led.value) == ref[k]\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_divisor.periodo           FAIL          30.00           0.00      71302.10  **\n                                                        ** test_divisor.aleatoria         FAIL          20.00           0.00     106760.05  **\n                                                        **************************************************************************************",
+ "segundos_banco": 0.5,
+ "tipo_fallo": "no sintetizable"
+}

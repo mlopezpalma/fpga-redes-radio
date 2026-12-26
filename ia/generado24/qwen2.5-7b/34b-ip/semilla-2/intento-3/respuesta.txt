@@ -1,0 +1,59 @@
+```yaml
+nombre: spi
+titulo: Controlador SPI Master
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: spi_master_ts
+  ficheros: [rtl/34b-spi.v]
+  reloj: clk
+  reset: rst
+parametros:
+  - {nombre: cpol, valor: 0, descripcion: Polímero de SCK}
+  - {nombre: cpha, valor: 0, descripcion: Fase de Dato}
+  - {nombre: div, valor: 50, descripcion: Divisor (medio periodo del SCK en ciclos)}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Activa el SPI}
+      - {nombre: MODO, bits: "2:1", acceso: rw, reset: 0b00, puerto: modo, descripcion: Modo de Operación (CPOL CPOL CPHA)}
+flujos:
+  entrada:
+    - nombre: tx
+      datos: tx_dato
+      valido: inicio
+      listo: "~ultimo"
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.LISTO], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: sck_o, puerto: sck, descripcion: Sinal de SCK}
+  - {nombre: mosi_o, puerto: mosi, descripcion: Sinal de MOSI}
+  - {nombre: cs_n_o, puerto: cs_n, descripcion: Sinal de CS_N}
+prueba:
+  parametros:
+    F_CLK: 2000000
+  bucle:
+    rxd: txd
+  flujo:
+    - nombre: tx_impulso
+      programa:
+        {CTRL.EN: 1,
+         inicio: "[8]*[255], [8]*[0]"}
+      entradas:
+        tx_dato: "[255]*4, [0]*4"
+      salidas:
+        rx_dato: "modelo.spi_master(tx_dato)"
+    - nombre: tx_onda
+      programa:
+        {PER: 10,
+         CTRL.EN: 1,
+         inicio: "<dict inicio: [8]*[255], rx_val: False, rx_dato: [0]>"}
+      salidas:
+        rx_dato: "modelo.spi_master(inicio)"
+    - nombre: interrupcion
+      provoca:
+        {registros: {CTRL.EN: 1},
+         flujo: {tx: "[90]"}}
+      para: {CTRL.EN: 0}
+```

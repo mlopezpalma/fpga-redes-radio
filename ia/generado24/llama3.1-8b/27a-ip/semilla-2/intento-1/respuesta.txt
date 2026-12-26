@@ -1,0 +1,67 @@
+```yaml
+nombre: biquad
+titulo: Filtro Biquad con coeficientes de 18 bits
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: biquad
+  ficheros: [hdl/27a-biquad/biquad.v]
+  datos: [hdl/27a-biquad/coef.hex]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  N:     {valor: 16, descripcion: tomas de entrada}
+  F_CLK: {valor: 100000000, expone: true}
+  W:      {valor: 16, descripcion: anchos de datos de entrada y salida}
+  C:      {valor: 18, descripcion: anchos de coeficientes}
+registros:
+- nombre: CTRL
+  desp: 0x04
+  descripcion: Control
+  campos:
+    - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita}
+    - {nombre: MODO, bits: "1:0", acceso: rw, reset: 0, puerto: modo, descripcion: modo de funcionamiento (redondeo o truncado)}
+    - {nombre: RE, bits: "2", acceso: w1c, reset: 0, puerto: re, descripcion: habilita la realimentación del error}
+    - {nombre: SAT, bits: "3", acceso: rw, reset: 1, puerto: sat, descripcion: habilita la saturación de salida}
+    - {nombre: IRQ_EN, bits: "4", acceso: w1c, reset: 0, puerto: irq_en, descripcion: habilita la interrupción}
+- nombre: ESTADO
+  desp: 0x08
+  descripcion: Estado actual
+  campos:
+    - {nombre: FIN, bits: "0", acceso: w1c, reset: 0, puerto: fin, descripcion: pone a 1 cuando el filtro ha terminado}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      ultimo: "@cada 4"
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: "~llena"
+      pide: lee
+      latencia: 3
+      fifo: 16
+      credito: x
+interrupciones:
+- {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+- {nombre: biquad_o, puerto: biquad_o, descripcion: salida del filtro, reposo: 0}
+prueba:
+  parametros: {}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: paso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*15"}
+      salidas: {y: "modelo.biquad(x, coef)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

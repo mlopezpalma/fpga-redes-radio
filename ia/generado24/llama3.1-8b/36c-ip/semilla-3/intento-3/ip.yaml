@@ -1,0 +1,53 @@
+nombre: prbs7
+titulo: PRBS7
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: prbs_ts
+  ficheros: [hdl/36c-prbs/prbs_ts.v]
+  datos: [hdl/36c-prbs/prbs_coef.hex]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  N:     {valor: 7, descripcion: tomas}
+  T:     {valor: 6, descripcion: tomos}
+  W:     {valor: 10, descripcion: bits por ciclo}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: ...}
+      - {nombre: IRYECTA, bits: "1", acceso: w1c, puerto: inyecta, descripcion: Invierte el primer bit de la palabra}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      ultimo: "@cada 10"
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: "~llena"
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+conduits:
+  - {nombre: gen, puerto: gen[9:0], descripcion: Una palabra por ciclo}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+prueba:
+  parametros: {F_CLK: 20000000}
+  bucle:
+    - {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: modelo.fir(x)}

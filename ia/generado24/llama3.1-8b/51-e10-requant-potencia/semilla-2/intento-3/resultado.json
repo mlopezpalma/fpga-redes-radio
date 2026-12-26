@@ -1,0 +1,33 @@
+{
+ "intento": 3,
+ "segundos_generacion": 11.9,
+ "tokens": 639,
+ "tokens_prompt": 2729,
+ "lineas": 66,
+ "objetivo": "neurona_pot2",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_neurona_pot2/icarus": {
+   "pasan": 0,
+   "fallan": 2,
+   "segundos": 0.3
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 6,
+  "senales": [
+   "val_sal"
+  ],
+  "tipo": "latencia",
+  "desfase": -3,
+  "prueba": "test_neurona_pot2"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_neurona_pot2.dirigida failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_neurona_pot2.py\", line 52, in dirigida\n                                                            assert sal == [modelo.neurona(xs, ws, b, desp) for xs, ws, b in neuronas]\n                                                        AssertionError: assert [0, 0, 0, 0, 0, 0, ...] == [28, 0, 255]\nINFO     cocotb.regression                  running test_neurona_pot2.aleatoria (2/2)\nWARNING  cocotb.regression                  test_neurona_pot2.aleatoria failed\n                                                          File \"test_neurona_pot2.py\", line 75, in aleatoria\n                                                            raise ValueError(\n                                                        ValueError: Int value (-57789) out of range for assignment of 16-bit signal ('sesgo')\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_neurona_pot2.dirigida     FAIL        8140.00           0.04     199887.70  **\n                                                        ** test_neurona_pot2.aleatoria    FAIL       14180.00           0.09     156383.79  **\n                                                        **************************************************************************************",
+ "segundos_banco": 0.7,
+ "tipo_fallo": "latencia"
+}

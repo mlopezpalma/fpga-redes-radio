@@ -1,0 +1,71 @@
+```yaml
+nombre: fir_hls
+titulo: FIR de 41 tomas con Vitis HLS
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: fir_ts
+  ficheros: [hls/fir.cpp]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  N: {valor: 41, descripcion: tomas}
+  F_CLK: {valor: 100000000, expone: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita}
+      - {nombre: AP_START, bits: "0", acceso: w1c, reset: 0, puerto: ap_start, descripcion: Inicia}
+      - {nombre: AP_DONE, bits: "0", acceso: ro, reset: 0, puerto: ap_done, descripcion: Fin de ciclo}
+      - {nombre: AP_IDLE, bits: "0", acceso: ro, reset: 0, puerto: ap_idle, descripcion: Espera}
+      - {nombre: AP_READY, bits: "0", acceso: ro, reset: 0, puerto: ap_ready, descripcion: Listo}
+      - {nombre: AUTO_RESTART, bits: "0", acceso: w1c, reset: 0, puerto: auto_restart, descripcion: Reinicia automáticamente}
+      - {nombre: GIE, bits: "0", acceso: rw, reset: 0, puerto: gie, descripcion: Interrupción global habilitada}
+      - {nombre: IER, bits: "0", acceso: w1c, reset: 0, puerto: ier, descripcion: Interrupción habilitada}
+      - {nombre: ISR, bits: "0", acceso: ro, reset: 0, puerto: isr, descripcion: Interrupción}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      ultimo: ~x_last
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: "~llena"
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.fir(x)"}
+hls:
+  fuentes: [hls/fir.cpp]
+  incluye: [hls/fir.h]
+  funcion: fir
+  argumentos:
+    - {nombre: x, tipo: "hls::stream<dato_t> &", interfaz: axis, sentido: entrada, signo: true}
+```
+
+```cpp
+void fir_hls(hls::stream<dato_t> &x, hls::stream<dato_t> &y) {
+    fir(x, y);
+}
+```

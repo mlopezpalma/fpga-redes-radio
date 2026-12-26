@@ -1,0 +1,52 @@
+El problema es que el núcleo `producto_q` no tiene un puerto llamado `CTRL.EN`. En su lugar, se espera que la señal de habilitación sea una entrada del núcleo que recibe un ciclo a 1 al escribir 1.
+
+Aquí está la corrección:
+
+```yaml
+nombre: producto_q
+titulo: Producto Q (16x15)
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: producto_q
+  ficheros: [rtl/producto_q.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: a
+  fijos: {puerto: 0}
+parametros:
+  W:     {valor: 16, descripcion: anchos de a y b}
+  F:     {valor: 15, descripcion: exponente del divisor}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el núcleo}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: cuenta de ciclos desde que se puso a 1 CTRL.EN}
+conduits:
+  - {nombre: y, puerto: y, descripcion: producto Q}
+flujos:
+  entrada:
+    - nombre: x
+      datos: a
+      valido: ~llena
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      pide: lee
+      latencia: 2
+      credito: x
+interrupciones: []
+prueba:
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.producto(x, x)"}
+```

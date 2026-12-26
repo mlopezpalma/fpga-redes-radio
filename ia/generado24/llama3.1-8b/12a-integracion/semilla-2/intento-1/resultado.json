@@ -1,0 +1,14 @@
+{
+ "intento": 1,
+ "segundos_generacion": 10.7,
+ "tokens": 593,
+ "tokens_prompt": 861,
+ "espera_cerrojo": 0.0,
+ "lineas": 60,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "C que no compila",
+ "errores": "of ‘printf’\nautoprueba.c:21:14: error: implicit declaration of function ‘open’ [-Werror=implicit-function-declaration]\n   21 |     int fd = open(\"/dev/uio0\", O_RDONLY);\n      |              ^~~~\nautoprueba.c:21:32: error: ‘O_RDONLY’ undeclared (first use in this function)\n   21 |     int fd = open(\"/dev/uio0\", O_RDONLY);\n      |                                ^~~~~~~~\nautoprueba.c:21:32: note: each undeclared identifier is reported only once for each function it appears in\nautoprueba.c:23:9: error: implicit declaration of function ‘perror’ [-Werror=implicit-function-declaration]\n   23 |         perror(\"Error al abrir el archivo\");\n      |         ^~~~~~\nautoprueba.c:27:5: error: unknown type name ‘ssize_t’\n   27 |     ssize_t bytes_leidos = read(fd, buffer, sizeof(buffer));\n      |     ^~~~~~~\nautoprueba.c:27:28: error: implicit declaration of function ‘read’ [-Werror=implicit-function-declaration]\n   27 |     ssize_t bytes_leidos = read(fd, buffer, sizeof(buffer));\n      |                            ^~~~\nautoprueba.c:30:9: error: implicit declaration of function ‘close’ [-Werror=implicit-function-declaration]\n   30 |         close(fd);\n      |         ^~~~~\nautoprueba.c:35:21: error: implicit declaration of function ‘strcmp’ [-Werror=implicit-function-declaration]\n   35 |     if (argc > 1 && strcmp(argv[1], \"-s\") == 0) {\n      |                     ^~~~~~\nautoprueba.c:2:1: note: include ‘<string.h>’ or provide a declaration of ‘strcmp’\n    1 | #include \"carga.h\"\n  +++ |+#include <string.h>\n    2 | \nautoprueba.c:38:13: error: incompatible implicit declaration of built-in function ‘printf’ [-Werror=builtin-declaration-mismatch]\n   38 |             printf(\"Error: La carga no ha finalizado\\n\");\n      |             ^~~~~~\nautoprueba.c:38:13: note: include ‘<stdio.h>’ or provide a declaration of ‘printf’\nautoprueba.c:50:9: error: incompatible implicit declaration of built-in function ‘printf’ [-Werror=builtin-declaration-mismatch]\n   50 |         printf(\"Error: La firma no coincide\\n\");\n      |         ^~~~~~\nautoprueba.c:50:9: note: include ‘<stdio.h>’ or provide a declaration of ‘printf’\nautoprueba.c:45:14: error: unused variable ‘firma_valor’ [-Werror=unused-variable]\n   45 |     uint32_t firma_valor = carga_firma_valor(base);\n      |              ^~~~~~~~~~~\nautoprueba.c:14:14: error: unused variable ‘ctrl_en’ [-Werror=unused-variable]\n   14 |     uint32_t ctrl_en = carga_ctrl_en(base);\n      |              ^~~~~~~\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

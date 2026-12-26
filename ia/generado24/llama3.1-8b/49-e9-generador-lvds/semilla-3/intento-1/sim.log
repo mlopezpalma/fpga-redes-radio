@@ -1,0 +1,39 @@
+                                                File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 792, in to_unsigned
+                                                            return self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+    12.00ns INFO     cocotb.regression                  running test_generador.r2 (2/3)
+  4825.00ns WARNING  cocotb.regression                  test_generador.r2 failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/49-e9-generador-lvds/semilla-3/intento-1/hdl/49-e9-generador-lvds/tb/test_generador.py", line 54, in r2
+                                                            await prueba(dut, 1, 99)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/49-e9-generador-lvds/semilla-3/intento-1/hdl/49-e9-generador-lvds/tb/test_generador.py", line 40, in prueba
+                                                            assert sal == ref, "el bus no es el de 49a"
+                                                        AssertionError: el bus no es el de 49a
+                                                        assert [(51, 47, 1, 0), (51, 47, 1, 0), (47, 48, 1, 0), (47, 48, 1, 0), (17, 47, 1, 1), (17, 47, 1, 1), ...] == [(19, 16, 1, 1), (45, 47, 1, 1), (57, 54, 0, 0), (39, 56, 0, 0), (61, 63, 1, 1), (30, 51, 1, 1), ...]
+  4825.00ns INFO     cocotb.regression                  running test_generador.aleatoria (3/3)
+                                                            Semilla 44: otro lote en 2R2T.
+  9638.00ns WARNING  cocotb.regression                  test_generador.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/49-e9-generador-lvds/semilla-3/intento-1/hdl/49-e9-generador-lvds/tb/test_generador.py", line 60, in aleatoria
+                                                            await prueba(dut, 1, 44)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/49-e9-generador-lvds/semilla-3/intento-1/hdl/49-e9-generador-lvds/tb/test_generador.py", line 40, in prueba
+                                                            assert sal == ref, "el bus no es el de 49a"
+                                                        AssertionError: el bus no es el de 49a
+                                                        assert [(54, 24, 1, 0), (54, 24, 1, 0), (26, 36, 1, 1), (26, 36, 1, 1), (28, 5, 1, 1), (28, 5, 1, 1), ...] == [(20, 46, 1, 1), (18, 59, 1, 1), (54, 16, 0, 0), (39, 37, 0, 0), (60, 5, 1, 1), (52, 4, 1, 1), ...]
+  9638.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_generador.r1              FAIL          12.00           0.00       7538.50  **
+                                                        ** test_generador.r2              FAIL        4813.00           0.09      54771.52  **
+                                                        ** test_generador.aleatoria       FAIL        4813.00           0.09      53121.77  **
+                                                        **************************************************************************************
+                                                        ** TESTS=3 PASS=0 FAIL=3 SKIP=0               9638.00           0.18      53157.70  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/llama3.1-8b/49-e9-generador-lvds/s3-k1/49-e9-generador-lvds/icarus-test_generador/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_generador/icarus": {"pasan": 0, "fallan": 3, "segundos": 0.4}}}
+/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/49-e9-generador-lvds/semilla-3/intento-1/hdl/49-e9-generador-lvds/rtl/generado.v:28: warning: ignoring out of bounds l-value array access muestras_i[2].
+/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/49-e9-generador-lvds/semilla-3/intento-1/hdl/49-e9-generador-lvds/rtl/generado.v:29: warning: ignoring out of bounds l-value array access muestras_q[2].
+/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/49-e9-generador-lvds/semilla-3/intento-1/hdl/49-e9-generador-lvds/rtl/generado.v:56: warning: ignoring out of bounds l-value array access muestras_i[2].
+/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/49-e9-generador-lvds/semilla-3/intento-1/hdl/49-e9-generador-lvds/rtl/generado.v:57: warning: ignoring out of bounds l-value array access muestras_q[2].

@@ -1,0 +1,71 @@
+nombre: svpwm
+titulo: SVPWM Controlador de Potencia
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: svpwm_ts
+  ficheros: [rtl/svpwm_ts.v]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  W: {valor: 16, descripcion: ancho de entrada}
+  B: {valor: 11, descripcion: ancho de salida}
+  C3: {valor: 56756, descripcion: constante para Clarke inversa}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilitar núcleo}
+  - nombre: ESTADO
+    campos:
+      - {nombre: PICO, w1c: 1, puerto: pico, acceso: rwc, reset: 0, descripcion: interrupción de picos}
+      - {nombre: FLOJO_FUERA, const: "3", acceso: ro, puerto: flujofuera, descripcion: flujo fuera de FIFO}
+      - {nombre: FLOJO_OCUPACION, const: "16", acceso: ro, puerto: flujocupacion, descripcion: ocupación del FIFO}
+flujos:
+  entrada:
+    - nombre: val_ent
+      datos: [valfa, vbeta]
+      signo: true
+      valido: valfa_val
+      listo: llena
+  salida:
+    - nombre: val_sal
+      datos: [ca, cb, cc]
+      pide: lee
+      latencia: 6
+      fifo: 16
+      credito: val_ent
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.PICO], habilita: CTRL.IRQ_EN}
+conduits:
+  - nombre: pwm_a
+    puerto: pwm_a
+    reposo: 0
+  - nombre: pwm_b
+    puerto: pwm_b
+    reposo: 0
+  - nombre: pwm_c
+    puerto: pwm_c
+    reposo: 0
+  - nombre: portadora
+    puerto: portadora
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {valfa: "[32767] + [0]*45", vbeta: "[-32768] + [0]*45"}
+      salidas: {ca: "comparaciones(valfa, vbeta)[0]", cb: "comparaciones(valfa, vbeta)[1]", cc: "comparaciones(valfa, vbeta)[2]"}
+  conduit:
+    - nombre: onda
+      programa: {PER: 10}
+      arranque: CTRL.EN
+      ciclos: 200
+      salidas: "<dict pwm_a: [0]*16 + [1]*8 + [0]*8, pwm_b: [0]*8 + [1]*8 + [0]*16, pwm_c: [1]*32, portadora: list(range(32)) + list(range(31, -1, -1))>"
+  interrupcion:
+    - nombre: irq
+      provoca: {registros: {CTRL.EN: 1}, flujo: {valfa: [90], vbeta: [-90]}}
+      ciclos: 300
+      para: {CTRL.EN: 0}

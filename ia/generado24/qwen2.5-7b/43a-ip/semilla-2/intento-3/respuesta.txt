@@ -1,0 +1,45 @@
+```yaml
+nombre: nco
+titulo: NCO con seno y coseno
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: nco_ts
+  ficheros: [rtl/nco_ts.v]
+  datos: [rtl/tabla_cuarto.hex]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  N: {valor: 32, descripcion: tomas}
+  P: {valor: 12, expone: true}
+  A: {valor: 16, expone: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el núcleo mientras valga 0}
+flujos:
+  entrada:
+    - nombre: fcw
+      datos: fcw
+      valido: fcw_val
+      listo: "~llena"
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: seno, puerto: seno, descripcion: salida del seno, reposo: 0}
+  - {nombre: coseno, puerto: coseno, descripcion: salida del coseno, reposo: 1}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {fcw: "[32767] + [0]*45"}
+      salidas: {seno: "np.sin(np.pi / (2 ** (P - 2)) * ((np.arange(1, 10) * fcw) % (2 ** N)))", coseno: "np.cos(np.pi / (2 ** (P - 2)) * ((np.arange(1, 10) * fcw) % (2 ** N)))"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {fcw: [32767]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

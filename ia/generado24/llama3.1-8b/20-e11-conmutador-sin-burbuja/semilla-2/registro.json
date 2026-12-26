@@ -1,0 +1,83 @@
+{
+ "id": "20-e11-conmutador-sin-burbuja",
+ "capitulo": 20,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_conmutador_sb.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 36.6,
+   "tokens": 1773,
+   "tokens_prompt": 4662,
+   "lineas": 180,
+   "objetivo": "conmutador_sb",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:115: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 43.0,
+   "tokens": 2131,
+   "tokens_prompt": 6494,
+   "lineas": 218,
+   "objetivo": "conmutador_sb",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:116: syntax error\ngenerado.v:101: error: Syntax error defining function.\ngenerado.v:217: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 44.9,
+   "tokens": 2132,
+   "tokens_prompt": 8706,
+   "lineas": 218,
+   "objetivo": "conmutador_sb",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:119: error: 'elige' has already been declared in this scope.\ngenerado.v:101:      : It was declared here as a function.\ngenerado.v:217: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 45.5,
+   "tokens": 2076,
+   "tokens_prompt": 10932,
+   "lineas": 215,
+   "objetivo": "conmutador_sb",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:117: error: 'elige' has already been declared in this scope.\ngenerado.v:100:      : It was declared here as a function.\ngenerado.v:214: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

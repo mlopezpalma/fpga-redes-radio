@@ -1,0 +1,81 @@
+nombre: fifo_sincrona
+titulo: FIFO síncrona de 16 palabras
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: fifo_sincrona
+  ficheros: [rtl/fifo_sincrona.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  W: {valor: 16, descripcion: palabras}
+  AW: {valor: 9, descripcion: anchos de palabra}
+registros:
+  - nombre: PROFUNDIDAD
+    desp: 0x00
+    descripcion: Profundidad (constante)
+    campos:
+      - nombre: VALOR
+        bits: "1 << AW"
+        acceso: ro
+        puerto: valor
+        descripcion: ...
+  - nombre: OCUPACION
+    desp: 0x04
+    descripcion: Ocupación
+    campos:
+      - nombre: VALOR
+        acceso: ro
+        puerto: ocupacion[AW-1:0]
+        descripcion: ...
+  - nombre: ESTADO
+    desp: 0x08
+    descripcion: Estado
+    campos:
+      - nombre: VACIA
+        acceso: ro
+        puerto: vacia
+        descripcion: ...
+      - nombre: LLENA
+        acceso: ro
+        puerto: llena
+        descripcion: ...
+      - nombre: SALIDA
+        acceso: ro
+        reloj: fifo
+        puerto: dout[10:8]
+        descripcion: ...
+flujos:
+  entrada:
+    - nombre: x
+      datos: din
+      valido: esc
+      listo: ~llena
+      ultimo: @fifo.ocupacion
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}
+prueba:
+  parametros: {}
+  bucle: {}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.fir(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}

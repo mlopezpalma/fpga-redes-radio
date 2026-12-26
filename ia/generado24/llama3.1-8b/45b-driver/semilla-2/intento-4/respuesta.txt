@@ -1,0 +1,24 @@
+El problema es que la variable `estado_desb` se está declarando pero no se está utilizando en ninguna parte del código.
+
+Aquí te dejo la versión corregida del fichero `fm_vigila.c`:
+```c
+#include "hdl/45b-fm/ip/sw/fm_discriminador.h"
+
+int fm_inicia(uintptr_t base) {
+    if (fm_discriminador_comprueba(base) == -1) {
+        return -1;
+    }
+    FM_DISCRIMINADOR_CAMPO(fm_discriminador_estado_desb(base), FM_DISCRIMINADOR_ESTADO_DESB_MSK);
+    return 0;
+}
+
+int fm_perdidas(uintptr_t base) {
+    uint32_t desb = fm_discriminador_estado_desb(base);
+    if (desb == 1) {
+        fm_discriminador_borra_estado_desb(base);
+        return 1;
+    }
+    return 0;
+}
+```
+En esta versión, he eliminado la declaración de la variable `estado_desb` y directamente llamé a la macro `FM_DISCRIMINADOR_CAMPO` con los argumentos necesarios.

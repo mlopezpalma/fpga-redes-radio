@@ -1,0 +1,14 @@
+{
+ "intento": 2,
+ "segundos_generacion": 6.0,
+ "tokens": 318,
+ "tokens_prompt": 1652,
+ "espera_cerrojo": 0.0,
+ "lineas": 19,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "C que no compila",
+ "errores": "In file included from fm_vigila.c:1:\nfm_vigila.c: In function ‘fm_inicia’:\nfm_vigila.c:7:87: error: ‘FM_DISCRIMINATOR_ESTADO_DESB_MSK’ undeclared (first use in this function); did you mean ‘FM_DISCRIMINADOR_ESTADO_DESB_MSK’?\n    7 |     uint32_t estado_desb = FM_DISCRIMINADOR_CAMPO(fm_discriminador_estado_desb(base), FM_DISCRIMINATOR_ESTADO_DESB);\n      |                                                                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\nfm_discriminador.h:24:46: note: in definition of macro ‘FM_DISCRIMINADOR_CAMPO’\n   24 | #define FM_DISCRIMINADOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                              ^\nfm_vigila.c:7:87: note: each undeclared identifier is reported only once for each function it appears in\n    7 |     uint32_t estado_desb = FM_DISCRIMINADOR_CAMPO(fm_discriminador_estado_desb(base), FM_DISCRIMINATOR_ESTADO_DESB);\n      |                                                                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\nfm_discriminador.h:24:46: note: in definition of macro ‘FM_DISCRIMINADOR_CAMPO’\n   24 | #define FM_DISCRIMINADOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                              ^\nfm_vigila.c:7:87: error: ‘FM_DISCRIMINATOR_ESTADO_DESB_POS’ undeclared (first use in this function); did you mean ‘FM_DISCRIMINADOR_ESTADO_DESB_POS’?\n    7 |     uint32_t estado_desb = FM_DISCRIMINADOR_CAMPO(fm_discriminador_estado_desb(base), FM_DISCRIMINATOR_ESTADO_DESB);\n      |                                                                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\nfm_discriminador.h:24:58: note: in definition of macro ‘FM_DISCRIMINADOR_CAMPO’\n   24 | #define FM_DISCRIMINADOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                                          ^\nfm_vigila.c:7:14: error: unused variable ‘estado_desb’ [-Werror=unused-variable]\n    7 |     uint32_t estado_desb = FM_DISCRIMINADOR_CAMPO(fm_discriminador_estado_desb(base), FM_DISCRIMINATOR_ESTADO_DESB);\n      |              ^~~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

@@ -1,0 +1,110 @@
+{
+ "id": "26a-ip",
+ "capitulo": 26,
+ "tipo": "ip",
+ "juez": "ip-envoltorio",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "herramientas/ip.py (cabecera: el formato de ip.yaml)"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 26.9,
+   "tokens": 1342,
+   "tokens_prompt": 3634,
+   "espera_cerrojo": 0.0,
+   "lineas": 150,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "banco": {
+    "axi": {
+     "pasan": 0,
+     "fallan": 0,
+     "casos": {},
+     "estado": null
+    }
+   },
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sintaxis",
+   "errores": "[axi] fir_axi.v:61: syntax error\nfir_axi.v:60: error: Invalid module instantiation\nTraceback (most recent call last):\n  File \"<string>\", line 7, in <module>\n  File \"runner.py\", line 471, in build\n    self._execute(cmds, cwd=self.cwd)\n  File \"runner.py\", line 723, in _execute\n    self._execute_cmds(cmds, cwd)\n  File \"runner.py\", line 744, in _execute_cmds\n    raise RuntimeError(\nRuntimeError: Command failed with return code: 2\n",
+   "segundos_juez": 0.5
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 18.4,
+   "tokens": 952,
+   "tokens_prompt": 5141,
+   "espera_cerrojo": 0.0,
+   "lineas": 117,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "banco": {
+    "axi": {
+     "pasan": 0,
+     "fallan": 0,
+     "casos": {},
+     "estado": null
+    }
+   },
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sintaxis",
+   "errores": "[axi] fir_axi.v:57: syntax error\nfir_axi.v:56: error: Invalid module instantiation\nfir_axi.v:103: error: 'fir_ts' has already been declared in this scope.\nfir_ts.v:3:      : It was declared here as a module.\nfir_axi.v:116: Module fir_ts was already declared here: fir_ts.v:3\n\nTraceback (most recent call last):\n  File \"<string>\", line 7, in <module>\n  File \"runner.py\", line 471, in build\n    self._execute(cmds, cwd=self.cwd)\n  File \"runner.py\", line 723, in _execute\n    self._execute_cmds(cmds, cwd)\n  File \"runner.py\", line 744, in _execute_cmds\n    raise RuntimeError(\nRuntimeError: Command failed with return code: 4\n",
+   "segundos_juez": 0.5
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 20.0,
+   "tokens": 1009,
+   "tokens_prompt": 6316,
+   "espera_cerrojo": 0.0,
+   "lineas": 129,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "banco": {
+    "axi": {
+     "pasan": 0,
+     "fallan": 0,
+     "casos": {},
+     "estado": null
+    }
+   },
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sintaxis",
+   "errores": "[axi] fir_axi.v:69: syntax error\nfir_axi.v:68: error: Invalid module instantiation\nfir_axi.v:115: error: 'fir_ts' has already been declared in this scope.\nfir_ts.v:3:      : It was declared here as a module.\nfir_axi.v:128: Module fir_ts was already declared here: fir_ts.v:3\n\nTraceback (most recent call last):\n  File \"<string>\", line 7, in <module>\n  File \"runner.py\", line 471, in build\n    self._execute(cmds, cwd=self.cwd)\n  File \"runner.py\", line 723, in _execute\n    self._execute_cmds(cmds, cwd)\n  File \"runner.py\", line 744, in _execute_cmds\n    raise RuntimeError(\nRuntimeError: Command failed with return code: 4\n",
+   "segundos_juez": 0.5
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 19.9,
+   "tokens": 984,
+   "tokens_prompt": 7548,
+   "espera_cerrojo": 0.0,
+   "lineas": 122,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "banco": {
+    "axi": {
+     "pasan": 0,
+     "fallan": 0,
+     "casos": {},
+     "estado": null
+    }
+   },
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sintaxis",
+   "errores": "[axi] fir_axi.v:22: syntax error\nfir_axi.v:21: error: Invalid module instantiation\nfir_axi.v:108: error: 'fir_ts' has already been declared in this scope.\nfir_ts.v:3:      : It was declared here as a module.\nfir_axi.v:121: Module fir_ts was already declared here: fir_ts.v:3\n\nTraceback (most recent call last):\n  File \"<string>\", line 7, in <module>\n  File \"runner.py\", line 471, in build\n    self._execute(cmds, cwd=self.cwd)\n  File \"runner.py\", line 723, in _execute\n    self._execute_cmds(cmds, cwd)\n  File \"runner.py\", line 744, in _execute_cmds\n    raise RuntimeError(\nRuntimeError: Command failed with return code: 4\n",
+   "segundos_juez": 0.5
+  }
+ ],
+ "fin": true
+}

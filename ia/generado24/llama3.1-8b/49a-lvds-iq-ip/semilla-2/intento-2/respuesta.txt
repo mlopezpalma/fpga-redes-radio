@@ -1,0 +1,52 @@
+```yaml
+nombre: lvds-iq
+titulo: Desentramador LVDS-IQ del AD9361
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: lvds_iq
+  ficheros: [rtl/lvds_iq.v]
+  datos: []
+  reloj: clk
+  reset: rst
+parametros:
+  N: {valor: 6, descripcion: bits por flanco}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: MODO2R, acceso: rw, puerto: modo2r, reset: 0, descripcion: modos de recepción}
+      - {nombre: EN, acceso: w1c, puerto: eng, descripcion: habilitado}
+      - {nombre: IRQ_EN, acceso: rw, puerto: CTRL.IRQ_EN, descripcion: interrupción por error o desborde}
+  - nombre: ESTADO
+    acceso: ro
+    campos:
+      - {nombre: ENG, acceso: ro, descripcion: habilitado}
+      - {nombre: ERR, acceso: w1c, descripcion: error}
+      - {nombre: DESB, acceso: w1c, descripcion: desborde}
+flujos:
+  entrada:
+    - nombre: x
+      datos: [lvds_iq_d_r[5:0], lvds_iq_d_f[5:0]]
+      valido: ~lvds_iq_valid
+      listo: '~llena'
+      usuario: ~lvds_iq_first
+  salida:
+    - nombre: y
+      datos: [i1, q1, i0, q0]
+      valido: val
+      pide: lee
+      latencia: LATENCIA
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.ERR, ESTADO.DESB], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: lvds_iq_d_r, puerto: lvds_iq_d_r[5:0]}
+  - {nombre: lvds_iq_d_f, puerto: lvds_iq_d_f[5:0]}
+  - {nombre: lvds_iq_fr_r, puerto: lvds_iq_fr_r}
+  - {nombre: lvds_iq_fr_f, puerto: lvds_iq_fr_f}
+prueba:
+  parametros: {LATENCIA: 3}
+```

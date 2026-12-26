@@ -1,0 +1,42 @@
+nombre: histograma
+titulo: Núcleo histograma (B=10, W=18)
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: histograma_ts
+  ficheros: [rtl/histograma.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  B: {valor: 10, descripcion: bits}
+  W: {valor: 18, expone: true, descripcion: width}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el núcleo}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: cuenta de la casilla leída}
+flujos:
+  entrada:
+    - nombre: x
+      datos: dato
+      valido: val
+      listo: "~llena"
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.LISTO], habilita: CTRL.EN}
+conduits:
+  - {nombre: dir, puerto: dir, descripcion: dirección leída, reposo: 0}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.histograma(x, B=10, W=18)[2]"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 300, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}

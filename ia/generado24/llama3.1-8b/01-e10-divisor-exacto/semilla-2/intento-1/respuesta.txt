@@ -1,0 +1,31 @@
+Aquí está el código en Verilog-2005 sintetizable:
+```verilog
+module divisor #(parameter M = 13500000, B = $clog2(M)) (
+    input clk,
+    input rst,
+    output reg led
+);
+
+reg [B-1:0] cuenta;
+
+always @(posedge clk) begin
+    if (rst) begin
+        cuenta <= 0;
+        led <= 0;
+    end else begin
+        cuenta <= cuenta + 1;
+        led <= ~led;
+        if (cuenta == M - 1)
+            cuenta <= 0;
+    end
+end
+
+endmodule
+```
+Este módulo `divisor` tiene como parámetros el valor de M y la cantidad de bits B necesarios para representarlo. El módulo tiene tres señales de entrada: `clk`, que es el reloj, `rst`, que es el reset, y una salida `led`.
+
+Dentro del módulo, hay un bloque `always` que se ejecuta en cada flanco de subida del reloj. Si el reset está activado, se pone la cuenta a 0 y el led a 0.
+
+Si el reset no está activado, la cuenta aumenta en 1 y el led se invierte. Si la cuenta llega a M-1, se vuelve a poner a 0.
+
+El módulo debería funcionar correctamente con el código de prueba proporcionado y pasar las pruebas.

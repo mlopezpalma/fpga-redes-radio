@@ -1,0 +1,82 @@
+{
+ "id": "46-e9-mod-qam16",
+ "capitulo": 46,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 13.2,
+   "tokens": 747,
+   "tokens_prompt": 582,
+   "lineas": 37,
+   "objetivo": "mod_qam16",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:19: syntax error\ngenerado.v:1: Errors in port declarations.\ngenerado.v:22: warning: implicit definition of wire 'y'.\ngenerado.v:28: syntax error\ngenerado.v:28: error: invalid port connection expression.\ngenerado.v:29: warning: implicit definition of wire 'y_i'.\ngenerado.v:29: warning: implicit definition of wire 'y_q'.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 9.2,
+   "tokens": 519,
+   "tokens_prompt": 1464,
+   "lineas": 35,
+   "objetivo": "mod_qam16",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:27: warning: implicit definition of wire 'y_i_q'.\ngenerado.v:25: error: Unknown module type: fir\ngenerado.v:12: error: Concatenation operand \"'sd3\" has indefinite width.\ngenerado.v:12: error: Concatenation operand \"'sd1\" has indefinite width.\ngenerado.v:12: error: Concatenation operand \"-('sd1)\" has indefinite width.\ngenerado.v:12: error: Concatenation operand \"-('sd3)\" has indefinite width.\n6 error(s) during elaboration.\n*** These modules were missing:\n        fir referenced 1 times.\n***\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 10.2,
+   "tokens": 567,
+   "tokens_prompt": 2164,
+   "lineas": 42,
+   "objetivo": "mod_qam16",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:33: warning: implicit definition of wire 'y_i_q'.\ngenerado.v:31: error: Unknown module type: fir\ngenerado.v:12: error: Concatenation operand \"'sd3\" has indefinite width.\ngenerado.v:12: error: Concatenation operand \"'sd1\" has indefinite width.\ngenerado.v:12: error: Concatenation operand \"-('sd1)\" has indefinite width.\ngenerado.v:12: error: Concatenation operand \"-('sd3)\" has indefinite width.\n6 error(s) during elaboration.\n*** These modules were missing:\n        fir referenced 1 times.\n***\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 14.1,
+   "tokens": 769,
+   "tokens_prompt": 2912,
+   "lineas": 67,
+   "objetivo": "mod_qam16",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:35: warning: implicit definition of wire 'y_i_q'.\ngenerado.v:55: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

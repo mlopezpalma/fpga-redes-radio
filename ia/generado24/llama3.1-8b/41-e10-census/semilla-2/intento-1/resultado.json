@@ -1,0 +1,32 @@
+{
+ "intento": 1,
+ "segundos_generacion": 30.1,
+ "tokens": 1671,
+ "tokens_prompt": 981,
+ "lineas": 68,
+ "objetivo": "estereo_census",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_census/icarus": {
+   "pasan": 0,
+   "fallan": 2,
+   "segundos": 5.6
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 3,
+  "senales": [
+   "val_s"
+  ],
+  "lsb1": 1.0,
+  "prueba": "test_census"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_census.brillo_distinto failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_census.py\", line 31, in recoge\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_census.aleatoria (2/2)\nWARNING  cocotb.regression                  test_census.aleatoria failed\n                                                          File \"test_census.py\", line 66, in aleatoria\n                                                            assert malos == 0, f\"{malos} salidas distintas\"\n                                                        AssertionError: 1261 salidas distintas\n                                                        assert 1261 == 0\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_census.brillo_distinto    FAIL          30.00           0.14        208.84  **\n                                                        ** test_census.aleatoria          FAIL       16180.00           5.21       3105.15  **\n                                                        **************************************************************************************",
+ "segundos_banco": 13.7,
+ "tipo_fallo": "reset"
+}

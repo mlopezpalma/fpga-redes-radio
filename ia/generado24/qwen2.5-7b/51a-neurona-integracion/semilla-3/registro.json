@@ -1,0 +1,78 @@
+{
+ "id": "51a-neurona-integracion",
+ "capitulo": 51,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "ip/sw/neurona.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 8.8,
+   "tokens": 485,
+   "tokens_prompt": 1184,
+   "espera_cerrojo": 0.0,
+   "lineas": 55,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "neurona.c: In function ‘main’:\nneurona.c:37:33: error: expected expression before ‘/’ token\n   37 |     uintptr_t base = (uintptr_t)/dev/uio0; // Simulación del mapa\n      |                                 ^\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 9.2,
+   "tokens": 529,
+   "tokens_prompt": 1769,
+   "espera_cerrojo": 0.0,
+   "lineas": 61,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "neurona.c: In function ‘main’:\nneurona.c:37:33: error: implicit declaration of function ‘mmap’ [-Werror=implicit-function-declaration]\n   37 |     uintptr_t base = (uintptr_t)mmap(NULL, NEURONA_TAMANO, PROT_READ | PROT_WRITE, MAP_SHARED, 3, 0); // Simulación del mapa\n      |                                 ^~~~\nneurona.c:37:60: error: ‘PROT_READ’ undeclared (first use in this function)\n   37 |     uintptr_t base = (uintptr_t)mmap(NULL, NEURONA_TAMANO, PROT_READ | PROT_WRITE, MAP_SHARED, 3, 0); // Simulación del mapa\n      |                                                            ^~~~~~~~~\nneurona.c:37:60: note: each undeclared identifier is reported only once for each function it appears in\nneurona.c:37:72: error: ‘PROT_WRITE’ undeclared (first use in this function)\n   37 |     uintptr_t base = (uintptr_t)mmap(NULL, NEURONA_TAMANO, PROT_READ | PROT_WRITE, MAP_SHARED, 3, 0); // Simulación del mapa\n      |                                                                        ^~~~~~~~~~\nneurona.c:37:84: error: ‘MAP_SHARED’ undeclared (first use in this function)\n   37 |     uintptr_t base = (uintptr_t)mmap(NULL, NEURONA_TAMANO, PROT_READ | PROT_WRITE, MAP_SHARED, 3, 0); // Simulación del mapa\n      |                                                                                    ^~~~~~~~~~\nneurona.c:57:5: error: implicit declaration of function ‘munmap’ [-Werror=implicit-function-declaration]\n   57 |     munmap((void*)base, NEURONA_TAMANO);\n      |     ^~~~~~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 10.0,
+   "tokens": 548,
+   "tokens_prompt": 2758,
+   "espera_cerrojo": 0.0,
+   "lineas": 61,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "neurona.c: In function ‘neurona_programa’:\nneurona.c:28:9: error: implicit declaration of function ‘neurona_pon_m0_valor’ [-Werror=implicit-function-declaration]\n   28 |         neurona_pon_m0_valor(base, m0);\n      |         ^~~~~~~~~~~~~~~~~~~~\nneurona.c:29:9: error: implicit declaration of function ‘neurona_pon_desp_valor’ [-Werror=implicit-function-declaration]\n   29 |         neurona_pon_desp_valor(base, desp);\n      |         ^~~~~~~~~~~~~~~~~~~~~~\nneurona.c: In function ‘main’:\nneurona.c:37:44: error: ‘NEURONA_TAMANO’ undeclared (first use in this function)\n   37 |     uintptr_t base = (uintptr_t)mmap(NULL, NEURONA_TAMANO, PROT_READ | PROT_WRITE, MAP_SHARED, 3, 0); // Simulación del mapa\n      |                                            ^~~~~~~~~~~~~~\nneurona.c:37:44: note: each undeclared identifier is reported only once for each function it appears in\nneurona.c:43:9: error: implicit declaration of function ‘neurona_comprueba’ [-Werror=implicit-function-declaration]\n   43 |     if (neurona_comprueba(base) != 0) {\n      |         ^~~~~~~~~~~~~~~~~\nneurona.c:51:16: error: implicit declaration of function ‘NEURONA_REG’ [-Werror=implicit-function-declaration]\n   51 |                NEURONA_REG(base, NEURONA_M0_OFS), NEURONA_REG(base, NEURONA_DESP_OFS));\n      |                ^~~~~~~~~~~\nneurona.c:51:34: error: ‘NEURONA_M0_OFS’ undeclared (first use in this function)\n   51 |                NEURONA_REG(base, NEURONA_M0_OFS), NEURONA_REG(base, NEURONA_DESP_OFS));\n      |                                  ^~~~~~~~~~~~~~\nneurona.c:51:69: error: ‘NEURONA_DESP_OFS’ undeclared (first use in this function)\n   51 |                NEURONA_REG(base, NEURONA_M0_OFS), NEURONA_REG(base, NEURONA_DESP_OFS));\n      |                                                                     ^~~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 12.3,
+   "tokens": 648,
+   "tokens_prompt": 3888,
+   "espera_cerrojo": 0.0,
+   "lineas": 68,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "neurona.c: In function ‘main’:\nneurona.c:42:44: error: ‘NEURONA_TAMANO’ undeclared (first use in this function)\n   42 |     uintptr_t base = (uintptr_t)mmap(NULL, NEURONA_TAMANO, PROT_READ | PROT_WRITE, MAP_SHARED, 3, 0); // Simulación del mapa\n      |                                            ^~~~~~~~~~~~~~\nneurona.c:42:44: note: each undeclared identifier is reported only once for each function it appears in\nneurona.c:55:23: error: implicit declaration of function ‘NEURONA_REG’ [-Werror=implicit-function-declaration]\n   55 |         uint32_t m0 = NEURONA_REG(base, NEURONA_M0_OFS);\n      |                       ^~~~~~~~~~~\nneurona.c:55:41: error: ‘NEURONA_M0_OFS’ undeclared (first use in this function)\n   55 |         uint32_t m0 = NEURONA_REG(base, NEURONA_M0_OFS);\n      |                                         ^~~~~~~~~~~~~~\nneurona.c:56:43: error: ‘NEURONA_DESP_OFS’ undeclared (first use in this function)\n   56 |         uint32_t desp = NEURONA_REG(base, NEURONA_DESP_OFS);\n      |                                           ^~~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.1
+  }
+ ],
+ "fin": true
+}

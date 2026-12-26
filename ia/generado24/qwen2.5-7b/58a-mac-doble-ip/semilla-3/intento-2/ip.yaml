@@ -1,0 +1,68 @@
+nombre: mac_doble
+titulo: MAC Doble con NLOG=10 y G=7
+version: "1.0"
+nucleo:
+  modulo: mac_doble_ts
+  ficheros: [rtl/mac_doble_ts.v]
+  datos: []
+  reloj: clk
+  reset: rst
+parametros:
+  NLOG: {valor: 10, descripcion: bits de logaritmo para anchura del acumulador}
+  G:    {valor: 7,   descripcion: productos por grupo}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: val_sal, bits: "1", acceso: w1c, reset: 0, puerto: val_sal, descripcion: "Validez de salida"}
+      - {nombre: primero, bits: "1", acceso: pulso, reset: 0, puerto: primero, descripcion: "Primer trío a procesar"}
+      - {nombre: ultimo,  bits: "1", acceso: pulso, reset: 0, puerto: ultimo,  descripcion: "Último trío a procesar"}
+      - {nombre: w1c,     bits: "8", acceso: rw,   reset: 0, puerto: w1c,    descripcion: "Control de entrada W1 (8 bits)"}
+      - {nombre: w2c,     bits: "8", acceso: rw,   reset: 0, puerto: w2c,    descripcion: "Control de entrada W2 (8 bits)"}
+      - {nombre: ac1c,    bits: "${WA}", acceso: pulso, reset: 0, puerto: acc1c,  descripcion: "Accumulador 1 (WA bits)"}
+      - {nombre: ac2c,    bits: "${WA}", acceso: pulso, reset: 0, puerto: acc2c,  descripcion: "Accumulador 2 (WA bits)"}
+  - nombre: ESTADO
+    campos:
+      - {nombre: Y, bits: "1", acceso: ro, puerto: y,              descripcion: "Salida Y1 (8 bits) en LSBs"}
+      - {nombre: Y2, bits: "1", acceso: ro, puerto: y2,            descripcion: "Salida Y2 (8 bits) en MSBs"}
+  - nombre: FLUJO
+    campos:
+      - {nombre: desp,     bits: "5", acceso: rw,   reset: 0, puerto: desp,   descripcion: "Desplazamiento de la activación a"}
+      - {nombre: relu,     bits: "1", acceso: rw,   reset: 0, puerto: relu,   descripcion: "Activación de ReLU"}
+
+flujos:
+  entrada:
+    - nombre: x
+      datos: {tdata: {w2c, w1c, a}, tvalid: val, tuser: primero, tlast: ultimo}
+      valido: val
+      listo: "~llena"
+interrupciones:
+  - {nombre: irq, fuente: [Y, DESB], habilita: CTRL.IRQ_EN}
+
+conduits:
+  - {nombre: w1c, puerto: w1c, descripcion: "Control de entrada W1 (8 bits)"}
+  - {nombre: w2c, puerto: w2c, descripcion: "Control de entrada W2 (8 bits)"}
+  - {nombre: acc1c, puerto: acc1c, descripcion: "Accumulador 1 (WA bits)"}
+  - {nombre: acc2c, puerto: acc2c, descripcion: "Accumulador 2 (WA bits)"}
+
+prueba:
+  parametros: 
+    NLOG: 10
+    G: 7
+    WA: 16 + ${NLOG}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.mac_doble(x, w1c, w2c, desp, relu)"}
+
+relojes:
+  - nombre: clk
+    puerto: clk
+    mhz: 100
+
+registros:
+  - nombre: WA
+    acceso: ro
+    valor: "${16 + ${NLOG}}"

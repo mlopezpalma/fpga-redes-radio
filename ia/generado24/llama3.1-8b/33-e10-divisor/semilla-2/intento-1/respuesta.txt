@@ -1,0 +1,68 @@
+Aquí tienes el código en Verilog-2005 para el módulo divisor:
+```verilog
+module divisor #(parameter WX = 24, WN = 15)
+(
+    input wire clk,
+    input wire rst,
+    input wire inicio,
+    input wire [WX-1:0] x,
+    input wire [WN-1:0] n,
+    output reg listo,
+    output reg [WX-1:0] q
+);
+
+reg [WX-1:0] acumulado;
+reg [WX:0] aux;
+
+always @(posedge clk)
+begin
+    if (rst)
+        begin
+            acumulado <= 0;
+            listo <= 0;
+            aux <= 0;
+        end
+    else if (inicio)
+        begin
+            listo <= 0;
+            acumulado <= x;
+            aux <= {1'b0, x};
+        end
+    else
+        begin
+            if (aux[WX] == 1'b1)
+                begin
+                    acumulado <= {acumulado[WX-1:0], n};
+                    aux <= {1'b0, aux[WN+WX-1:WN]};
+                end
+            else
+                begin
+                    if (acumulado < n)
+                        begin
+                            listo <= 0;
+                            acumulado <= acumulado + n;
+                            aux <= {aux[WX], aux[WX-1:0] + 1};
+                        end
+                    else
+                        begin
+                            listo <= 1;
+                            acumulado <= acumulado - n;
+                            aux <= {aux[WX], acumulado};
+                        end
+                end
+        end
+end
+
+assign q = (acumulado == 0) ? ({WX{1'b1}}) : acumulado;
+
+endmodule
+```
+Este módulo utiliza un registro `acumulado` para almacenar el resultado parcial del cociente y otro registro `aux` para almacenar la parte más alta del cociente. El bit de salida `listo` se establece en 1 cuando el ciclo de división ha terminado.
+
+El bloque `always @(posedge clk)` utiliza un bloque `if-else` para manejar los diferentes estados del módulo:
+
+* Si `rst` es 1, se inicializan los registros a cero.
+* Si `inicio` es 1, se toma el valor de `x` y `n`, y se establece `listo` a 0.
+* Si no hay un ciclo de inicio, se actualiza el registro `acumulado` según las reglas del algoritmo de división.
+
+El valor final del cociente se asigna a la salida `q` utilizando una condición `if-else`.

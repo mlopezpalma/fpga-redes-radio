@@ -1,0 +1,48 @@
+```yaml
+nombre: dvi_patron
+titulo: DVI Patrón con TMDS
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: dvi_patron
+  ficheros: [rtl/dvi_patron.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  H_ACT: {valor: 640, descripcion: Ancho de activación horizontal}
+  H_FP: {valor: 168, descripcion: Ancho del frente de pulso horizontal}
+  H_SYNC: {valor: 40, descripcion: Ancho del sincronismo horizontal}
+  H_BP: {valor: 92, descripcion: Ancho del final de pulso horizontal}
+  V_ACT: {valor: 480, descripcion: Alto de activación vertical}
+  V_FP: {valor: 31, descripcion: Alto del frente de pulso vertical}
+  V_SYNC: {valor: 10, descripcion: Alto del sincronismo vertical}
+  V_BP: {valor: 2, descripcion: Alto del final de pulso vertical}
+  H_POL: {valor: 0, descripcion: Polos horizontales (0 para negativo, 1 para positivo)}
+  V_POL: {valor: 0, descripcion: Polos verticales (0 para negativo, 1 para positivo)}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita el núcleo}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: Contador de patrones}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: sel, puerto: sel[1:0], descripcion: Selección del patrón, reposo: "2'b00"}
+prueba:
+  parametros: {F_CLK: 25000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.salidas(16, sel[1:0], H_ACT=640, V_ACT=480)"}
+```

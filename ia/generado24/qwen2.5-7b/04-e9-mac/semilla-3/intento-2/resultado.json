@@ -1,0 +1,33 @@
+{
+ "intento": 2,
+ "segundos_generacion": 7.0,
+ "tokens": 390,
+ "tokens_prompt": 1883,
+ "lineas": 37,
+ "objetivo": "mac",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_mac/icarus": {
+   "pasan": 0,
+   "fallan": 2,
+   "segundos": 0.2
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 157,
+  "senales": [
+   "val_sal"
+  ],
+  "tipo": "latencia",
+  "desfase": -2,
+  "prueba": "test_mac"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_mac.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_mac.py\", line 25, in recoge\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_mac.saturacion (2/2)\nWARNING  cocotb.regression                  test_mac.saturacion failed\n                                                          File \"test_mac.py\", line 56, in saturacion\n                                                            assert salidas == esperadas, [(s, e) for s, e in zip(salidas, esperadas) if s != e][:3]\n                                                        AssertionError: [((-16390, True), (32767, True)), ((-16390, True), (24576, False))]\n                                                        assert [(-16390, True), (-16390, True)] == [(32767, True), (24576, False)]\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_mac.aleatoria             FAIL        1570.00           0.05      34787.60  **\n                                                        ** test_mac.saturacion            FAIL        3320.00           0.02     168231.33  **\n                                                        **************************************************************************************",
+ "segundos_banco": 0.8,
+ "tipo_fallo": "latencia"
+}

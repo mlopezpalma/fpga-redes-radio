@@ -1,0 +1,66 @@
+nombre: mlp_mnist
+titulo: Red neuronal de 784-32-10
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: mlp_ts
+  ficheros: [rtl/mlp.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  N0: {valor: 784, descripcion: entradas}
+  N1: {valor: 32, descripcion: neuronas ocultas}
+  N2: {valor: 10, descripcion: salidas}
+  P: {valor: 8, descripcion: MAC en paralelo}
+  WA: {valor: 32, expone: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 1, puerto: en, descripcion: habilita}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: contadores de píxeles y neuronas}
+flujos:
+  entrada:
+    - nombre: x
+      datos: ent_dato
+      valido: ent_val
+      listo: "~llena"
+      ultimo: tlast
+      usuario: tuser
+      signo: true
+  salida:
+    - nombre: y
+      datos: {punt, clase}
+      valido: val_sal
+      listo: listo
+      pide: lee
+      latencia: 1
+      fifo: 4
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.red(x)"}
+compuesta:
+  celdas: []
+  conexiones: []
+hls:
+  fuentes: []
+  incluye: []
+  funcion: mlp
+  argumentos:
+    - {nombre: x, tipo: "hls::stream<dato_t> &", interfaz: axis, sentido: entrada, signo: true}
+nucleo.anchos:
+  datos: [sal_re, sal_im]
+flujos[].usuario: sal_k

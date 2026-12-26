@@ -1,0 +1,41 @@
+estra(dut, *c)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/38-e10-pid-tustin/semilla-3/intento-4/hdl/38-e10-pid-tustin/tb/test_tustin.py", line 44, in muestra
+                                                            assert int(dut.val.value) == 1, "val no sube a la latencia esperada"
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: pid_tustin contains no child object named val
+    80.00ns INFO     cocotb.regression                  running test_tustin.aleatoria (2/3)
+                                                            Semilla 33: 1500 muestras con entradas, ganancias y separación entre muestras al azar.
+   160.00ns WARNING  cocotb.regression                  test_tustin.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/38-e10-pid-tustin/semilla-3/intento-4/hdl/38-e10-pid-tustin/tb/test_tustin.py", line 99, in aleatoria
+                                                            hw = await muestra(dut, ref, med, kp, ki, kd, aw, hueco=rng.randrange(0, 3))
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/38-e10-pid-tustin/semilla-3/intento-4/hdl/38-e10-pid-tustin/tb/test_tustin.py", line 44, in muestra
+                                                            assert int(dut.val.value) == 1, "val no sube a la latencia esperada"
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: pid_tustin contains no child object named val
+   160.00ns INFO     cocotb.regression                  running test_tustin.lazo_cerrado (3/3)
+                                                            Tres pares de ganancias con el motor de planta.py; física: la media final es la referencia.
+   270.00ns WARNING  cocotb.regression                  test_tustin.lazo_cerrado failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/38-e10-pid-tustin/semilla-3/intento-4/hdl/38-e10-pid-tustin/tb/test_tustin.py", line 110, in lazo_cerrado
+                                                            r = await lazo(dut, Kp, KiT / 2, 0.0, 200, 80)   # ki = Ki·T/2
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/38-e10-pid-tustin/semilla-3/intento-4/hdl/38-e10-pid-tustin/tb/test_tustin.py", line 66, in lazo
+                                                            hw = await muestra(dut, ref, med, kp, ki, kd, aw)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/38-e10-pid-tustin/semilla-3/intento-4/hdl/38-e10-pid-tustin/tb/test_tustin.py", line 44, in muestra
+                                                            assert int(dut.val.value) == 1, "val no sube a la latencia esperada"
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: pid_tustin contains no child object named val
+   270.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_tustin.escalones          FAIL          80.00           0.00      91789.43  **
+                                                        ** test_tustin.aleatoria          FAIL          80.00           0.00     163180.71  **
+                                                        ** test_tustin.lazo_cerrado       FAIL         110.00           0.00     132401.39  **
+                                                        **************************************************************************************
+                                                        ** TESTS=3 PASS=0 FAIL=3 SKIP=0                270.00           0.00      58125.47  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/llama3.1-8b/38-e10-pid-tustin/s3-k4/38-e10-pid-tustin/icarus-test_tustin/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_tustin/icarus": {"pasan": 0, "fallan": 3, "segundos": 0.5}}}

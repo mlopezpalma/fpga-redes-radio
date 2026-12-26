@@ -1,0 +1,58 @@
+nombre: neurona
+titulo: Neurona cuantizada con MAC (BX=8, BW=8, NLOG=8, BM=16)
+version: "1.0"
+nucleo:
+  modulo: neurona_ts
+  ficheros: [rtl/neurona_ts.v]
+  datos: []
+  reloj: clk
+  reset: rst
+parametros:
+  BX: {valor: 8, descripcion: Ancho x sin signo}
+  BW: {valor: 8, descripcion: Ancho w con signo}
+  NLOG: {valor: 8, descripcion: Ancho del logaritmo en el acumulador}
+  BM: {valor: 16, descripcion: Ancho de m0}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Activa la neurona}
+  - nombre: ESTADO
+    acceso: ro
+    puerto: estado
+    descripcion: Estado de la neurona
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      signo: false
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: "cada 5"
+      pide: lee
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - nombre: m0
+    puerto: m0
+    descripcion: Control de requantización
+  - nombre: desp
+    puerto: desp
+    descripcion: Desplazamiento para requantización
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[255] + [0]*45"}
+      salidas: {y: "modelo.neurona(x, w, b, m0, desp, BX)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}

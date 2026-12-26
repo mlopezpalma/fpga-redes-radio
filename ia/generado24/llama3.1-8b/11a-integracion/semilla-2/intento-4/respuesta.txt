@@ -1,0 +1,46 @@
+El problema se debe a que la función `FIR_HLS_PON` está siendo utilizada de manera incorrecta, ya que tiene una sintaxis de macro que no coincide con su implementación.
+
+Aquí te dejo el código corregido:
+```c
+#include <stdio.h>
+#include <stdint.h>
+#include <fcntl.h>
+#include <unistd.h>
+#include "fir_hls.h"
+
+int main(int argc, char **argv) {
+    if (argc != 2) {
+        printf("Uso: %s <base_hex>\n", argv[0]);
+        return 1;
+    }
+
+    uintptr_t base = strtoul(argv[1], NULL, 16);
+    fir_hls_pon_ctrl_auto_restart(base, 1);
+
+    // Dispara AP_START
+    fir_hls_dispara_ctrl_ap_start(base);
+
+    // Habilita la interrupción de fin (GIE y IER.AP_DONE)
+    fir_hls_pon_gie_gie(base, 1);
+    FIR_HLS_PON(FIR_HLS_IER_AP_DONE_MSK, 1)(base);
+
+    // Espera AP_DONE
+    while (!fir_hls_isr_ap_done(base)) {
+        usleep(1000); // 1ms
+    }
+
+    // Borra AP_DONE
+    fir_hls_borra_isr_ap_done(base);
+
+    return 0;
+}
+
+#define FIR_HLS_PON(c, x) ((c##_MSK & (uint32_t)(x)) |= (((uint32_t)(x)) << c##_POS))
+
+uint32_t FIR_HLS_CTRL(uintptr_t base) {
+    return *(volatile uint32_t *)((uintptr_t)(base) + FIR_HLS_CTRL_OFS);
+}
+```
+En este código, he eliminado la función `FIR_HLS_PON` y en su lugar utilizo la macro `FIR_HLS_PON` de manera correcta.
+
+Recuerda que debes compilar con `gcc -std=c99 -Wall -Wextra -Werror -c fir.c fir_hls.h`.

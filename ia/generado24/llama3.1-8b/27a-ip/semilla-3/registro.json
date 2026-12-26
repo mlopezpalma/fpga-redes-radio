@@ -1,0 +1,79 @@
+{
+ "id": "27a-ip",
+ "capitulo": 27,
+ "tipo": "ip",
+ "juez": "ip-yaml",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "yaml",
+ "adjuntos": [
+  "herramientas/ip.py (cabecera: el formato de ip.yaml)",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 15.9,
+   "tokens": 725,
+   "tokens_prompt": 4439,
+   "espera_cerrojo": 0.0,
+   "lineas": 62,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml ilegible",
+   "errores": "  File \"parser.py\", line 392, in parse_block_sequence_entry\n    raise ParserError(\"while parsing a block collection\", self.marks[-1],\nyaml.parser.ParserError: while parsing a block collection\n  in \"<unicode string>\", line 18, column 3:\n      - nombre: CTRL\n      ^\nexpected <block end>, but found '<block mapping start>'\n  in \"<unicode string>\", line 27, column 5:\n        campos:\n        ^",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 14.0,
+   "tokens": 727,
+   "tokens_prompt": 5298,
+   "espera_cerrojo": 0.0,
+   "lineas": 65,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml ilegible",
+   "errores": "  File \"scanner.py\", line 291, in stale_possible_simple_keys\n    raise ScannerError(\"while scanning a simple key\", key.mark,\nyaml.scanner.ScannerError: while scanning a simple key\n  in \"<unicode string>\", line 44, column 7:\n          listo:~\n          ^\ncould not find expected ':'\n  in \"<unicode string>\", line 45, column 7:\n          pide: lee\n          ^",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 14.4,
+   "tokens": 733,
+   "tokens_prompt": 6153,
+   "espera_cerrojo": 0.0,
+   "lineas": 65,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml ilegible",
+   "errores": "  File \"parser.py\", line 549, in parse_flow_mapping_key\n    raise ParserError(\"while parsing a flow mapping\", self.marks[-1],\nyaml.parser.ParserError: while parsing a flow mapping\n  in \"<unicode string>\", line 60, column 16:\n          salidas: {y: modelo.biquad([i for i in ra ... \n                   ^\nexpected ',' or '}', but got '['\n  in \"<unicode string>\", line 60, column 34:\n          salidas: {y: modelo.biquad([i for i in range(16)], (65536,  ... \n                                     ^",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 14.8,
+   "tokens": 738,
+   "tokens_prompt": 7054,
+   "espera_cerrojo": 0.0,
+   "lineas": 65,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml ilegible",
+   "errores": "  File \"parser.py\", line 549, in parse_flow_mapping_key\n    raise ParserError(\"while parsing a flow mapping\", self.marks[-1],\nyaml.parser.ParserError: while parsing a flow mapping\n  in \"<unicode string>\", line 60, column 16:\n          salidas: {\"y\": modelo.biquad([i for i in  ... \n                   ^\nexpected ',' or '}', but got '['\n  in \"<unicode string>\", line 60, column 36:\n          salidas: {\"y\": modelo.biquad([i for i in range(16)], (65536,  ... \n                                       ^",
+   "segundos_juez": 0.1
+  }
+ ],
+ "fin": true
+}

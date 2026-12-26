@@ -1,0 +1,55 @@
+```yaml
+nombre: cic_dec
+titulo: Diezmador CIC Decimador 16:1
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: cic_dec
+  ficheros: [rtl/cic_dec.v]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  R:     {valor: 16, descripcion: Diezmado}
+  N:     {valor: 4, descripcion: Etapas}
+  M:     {valor: 1, descripcion: Retardo diferencial}
+  WIN:   {valor: 16, descripcion: Bits de entrada}
+  WOUT:  {valor: 16, descripcion: Bits de salida}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita el diezmador}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: Contador de estado}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: "x_val"
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: Salida PWM de prueba, reposo: 1}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.cic(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

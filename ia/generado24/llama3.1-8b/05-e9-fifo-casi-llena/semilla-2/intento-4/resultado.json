@@ -1,0 +1,32 @@
+{
+ "intento": 4,
+ "segundos_generacion": 10.9,
+ "tokens": 566,
+ "tokens_prompt": 5190,
+ "lineas": 53,
+ "objetivo": "fifo_casi_llena",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_fifo_casi_llena/icarus": {
+   "pasan": 0,
+   "fallan": 4,
+   "segundos": 0.6
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 0,
+  "senales": [
+   "llena"
+  ],
+  "lsb1": 1.0,
+  "prueba": "test_fifo_casi_llena"
+ },
+ "errores_sim": "sert not [(0, (0, 1, 1, 1, 0, 0), (None, 0, 0, 0, 1, 0)), (1, (0, 1, 1, 1, 0, 0), (0, 1, 0, 0, 1, 0)), (2, (0, 1, 1, 1, 0, 0), ...0), (2, 1, 0, 0, 1, 0)), (4, (0, 1, 1, 1, 0, 0), (3, 1, 0, 0, 1, 0)), (5, (0, 1, 1, 1, 0, 0), (4, 1, 0, 0, 1, 0)), ...]\nINFO     cocotb.regression                  running test_fifo_casi_llena.aleatoria (3/4)\nWARNING  cocotb.regression                  test_fifo_casi_llena.aleatoria failed\n                                                          File \"test_fifo_casi_llena.py\", line 60, in aleatoria\n                                                        AssertionError: 5925 ciclos distintos del modelo, el primero (1, (None, 0, 0, 0, 2, 0), (None, 0, 0, 0, 1, 0))\n                                                        assert not [(1, (None, 0, 0, 0, 2, 0), (None, 0, 0, 0, 1, 0)), (2, (None, 0, 0, 0, 3, 0), (None, 0, 0, 0, 1, 0)), (3, (0, 1, 0, 0..., 1, 0, 0)), (5, (None, 0, 0, 0, 4, 0), (None, 0, 0, 0, 1, 0)), (6, (None, 0, 0, 0, 5, 0), (None, 0, 0, 0, 2, 0)), ...]\nINFO     cocotb.regression                  running test_fifo_casi_llena.umbral (4/4)\nWARNING  cocotb.regression                  test_fifo_casi_llena.umbral failed\n                                                          File \"test_fifo_casi_llena.py\", line 68, in umbral\n                                                        AssertionError: 2 ciclos distintos del modelo, el primero (13, (1, 1, 0, 0, 13, 1), (0, 1, 0, 0, 12, 1))\n                                                        assert not [(13, (1, 1, 0, 0, 13, 1), (0, 1, 0, 0, 12, 1)), (14, (0, 1, 0, 0, 12, 1), (1, 1, 0, 0, 11, 0))]\nINFO     cocotb.regression                  **********************************************************************************************\n                                                        ** test_fifo_casi_llena.llenar_y_vaciar   FAIL         415.00           0.00     114194.11  **\n                                                        ** test_fifo_casi_llena.a_la_vez          FAIL         525.00           0.00     116762.83  **\n                                                        ** test_fifo_casi_llena.aleatoria         FAIL       60015.00           0.45     134107.19  **\n                                                        ** test_fifo_casi_llena.umbral            FAIL         165.00           0.00     129766.76  **\n                                                        **********************************************************************************************",
+ "segundos_banco": 1.1,
+ "tipo_fallo": "otro"
+}

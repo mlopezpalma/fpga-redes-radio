@@ -1,0 +1,14 @@
+{
+ "intento": 3,
+ "segundos_generacion": 15.1,
+ "tokens": 786,
+ "tokens_prompt": 4059,
+ "espera_cerrojo": 0.0,
+ "lineas": 62,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": "K’ undeclared (first use in this function); did you mean ‘PWM_CMP2_VALOR_POS’?\n   47 |             PWM_REG(base, PWM_CMP2_OFS) = PWM_CAMPO(PWM_CTRL_MSK, PWM_CMP2_VALOR_POS) | (milisamas << PWM_CMP2_VALOR_POS);\n      |                                                                   ^~~~~~~~~~~~~~~~~~\npwm.h:62:33: note: in definition of macro ‘PWM_CAMPO’\n   62 | #define PWM_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                 ^\npwm_driver.c:47:67: error: ‘PWM_CMP2_VALOR_POS_POS’ undeclared (first use in this function); did you mean ‘PWM_CMP2_VALOR_POS’?\n   47 |             PWM_REG(base, PWM_CMP2_OFS) = PWM_CAMPO(PWM_CTRL_MSK, PWM_CMP2_VALOR_POS) | (milisamas << PWM_CMP2_VALOR_POS);\n      |                                                                   ^~~~~~~~~~~~~~~~~~\npwm.h:62:45: note: in definition of macro ‘PWM_CAMPO’\n   62 | #define PWM_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                             ^\npwm_driver.c:47:90: error: ‘milisamas’ undeclared (first use in this function); did you mean ‘milisimas’?\n   47 |             PWM_REG(base, PWM_CMP2_OFS) = PWM_CAMPO(PWM_CTRL_MSK, PWM_CMP2_VALOR_POS) | (milisamas << PWM_CMP2_VALOR_POS);\n      |                                                                                          ^~~~~~~~~\n      |                                                                                          milisimas\nIn file included from pwm_driver.c:1:\npwm_driver.c:50:67: error: ‘PWM_CMP3_VALOR_POS_MSK’ undeclared (first use in this function); did you mean ‘PWM_CMP3_VALOR_POS’?\n   50 |             PWM_REG(base, PWM_CMP3_OFS) = PWM_CAMPO(PWM_CTRL_MSK, PWM_CMP3_VALOR_POS) | (milisimas << PWM_CMP3_VALOR_POS);\n      |                                                                   ^~~~~~~~~~~~~~~~~~\npwm.h:62:33: note: in definition of macro ‘PWM_CAMPO’\n   62 | #define PWM_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                 ^\npwm_driver.c:50:67: error: ‘PWM_CMP3_VALOR_POS_POS’ undeclared (first use in this function); did you mean ‘PWM_CMP3_VALOR_POS’?\n   50 |             PWM_REG(base, PWM_CMP3_OFS) = PWM_CAMPO(PWM_CTRL_MSK, PWM_CMP3_VALOR_POS) | (milisimas << PWM_CMP3_VALOR_POS);\n      |                                                                   ^~~~~~~~~~~~~~~~~~\npwm.h:62:45: note: in definition of macro ‘PWM_CAMPO’\n   62 | #define PWM_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                             ^\n",
+ "segundos_juez": 0.0
+}

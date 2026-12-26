@@ -1,0 +1,68 @@
+nombre: ddc
+titulo: DDC (Direct Down Conversion)
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: ddc_comp
+  ficheros: [rtl/ddc_comp.v]
+  datos: [rtl/ddc_comp.hex, rtl/tabla_cuarto.hex]
+  reloj: clk
+  reset: rst
+parametros:
+  WX: {valor: 12, descripcion: bits ADC}
+  WM: {valor: 18, descripcion: bits I/Q}
+  R: {valor: 16, descripcion: etapas CIC}
+  NC: {valor: 4, descripcion: tomas FIR}
+  NF: {valor: 21, descripcion: coeficientes FIR}
+  WA: {valor: 36, descripcion: bits sumas FIR}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 1, puerto: en, descripcion: control}
+  - nombre: ESTADO
+    acceso: ro
+    campos:
+      - {nombre: FIN, bits: "31:28", acceso: ro, reset: 0, puerto: fin, descripcion: ocupación}
+      - {nombre: DESBORDE, bits: "7:0", acceso: ro, reset: 0, puerto: desbordado, descripcion: desborde}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: y
+      datos: [y_i, y_q]
+      valido: y_val
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.DESBORDE], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: fcw, puerto: fcw, descripcion: palabra de sintonía, reposo: 0x40000000}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: entrada
+      programa: {CTRL.EN: 1, fcw: "[32767] + [0]*45"}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.ddc(x, fcw)"}
+    - nombre: limite
+      programa: {CTRL.EN: 1, x_val: "[1]*20 + [0]*20 + [-1]*20"}
+      entradas: {x: "[2047] + [0]*20 + [-2048]*20"}
+      salidas: {y: "modelo.ddc(x, fcw)"}
+    - nombre: azar
+      programa: {CTRL.EN: 1, x_val: "random(32767) % 2048", y_val: "random(32767) % 2048"}
+      entradas: {x: "[random]*3072"}
+      salidas: {y: "modelo.ddc(x, fcw)"}
+relojes:
+  - {nombre: wclk, puerto: wclk, reset: wrst, mhz: 150}
+nucleo.reloj: clk
+flujos.salida[].relacion: "16:1"
+prueba.secuencia:
+  - {escribe: {CTRL.EN: 1}, esperar: 10, lee: {ESTADO.FIN: "1"}}

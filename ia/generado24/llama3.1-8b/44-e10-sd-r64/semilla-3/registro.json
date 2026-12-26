@@ -1,0 +1,100 @@
+{
+ "id": "44-e10-sd-r64",
+ "capitulo": 44,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 12.8,
+   "tokens": 726,
+   "tokens_prompt": 465,
+   "lineas": 73,
+   "objetivo": "sd_lvds_r64",
+   "compila": false,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/44-e10-sd-r64/semilla-3/intento-1/hdl/44-e10-sd-r64/rtl/generado.v:66: warning: implicit definition of wire 'salida_bits'.",
+   "pasa": false,
+   "errores_sim": "generado.v:24: warning: implicit definition of wire 'y'.\ngenerado.v:32: warning: implicit definition of wire 'tension_esperada'.\ngenerado.v:66: warning: implicit definition of wire 'salida_bits'.\ngenerado.v:28: error: Unknown module type: SD_modelo_tension\ngenerado.v:59: error: Unknown module type: SD_modelo_salida\n3 error(s) during elaboration.\n*** These modules were missing:\n        SD_modelo_salida referenced 1 times.\n        SD_modelo_tension referenced 1 times.\n***\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 15.7,
+   "tokens": 887,
+   "tokens_prompt": 1361,
+   "lineas": 110,
+   "objetivo": "sd_lvds_r64",
+   "compila": false,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/44-e10-sd-r64/semilla-3/intento-2/hdl/44-e10-sd-r64/rtl/generado.v:79: warning: implicit definition of wire 'salida_bits'.",
+   "pasa": false,
+   "errores_sim": "generado.v:24: warning: implicit definition of wire 'y'.\ngenerado.v:51: warning: implicit definition of wire 'tension_esperada'.\ngenerado.v:79: warning: implicit definition of wire 'salida_bits'.\ngenerado.v:47: error: Unknown module type: SD_modelo_tension\ngenerado.v:75: error: Unknown module type: SD_modelo_salida\n3 error(s) during elaboration.\n*** These modules were missing:\n        SD_modelo_salida referenced 1 times.\n        SD_modelo_tension referenced 1 times.\n***\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 15.9,
+   "tokens": 879,
+   "tokens_prompt": 2418,
+   "lineas": 110,
+   "objetivo": "sd_lvds_r64",
+   "compila": false,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/44-e10-sd-r64/semilla-3/intento-3/hdl/44-e10-sd-r64/rtl/generado.v:106: warning: implicit definition of wire 'salida_bits'.",
+   "pasa": false,
+   "errores_sim": "generado.v:63: warning: implicit definition of wire 'y'.\ngenerado.v:71: warning: implicit definition of wire 'tension_esperada'.\ngenerado.v:106: warning: implicit definition of wire 'salida_bits'.\ngenerado.v:67: error: Unknown module type: SD_modelo_tension\ngenerado.v:102: error: Unknown module type: SD_modelo_salida\n3 error(s) during elaboration.\n*** These modules were missing:\n        SD_modelo_salida referenced 1 times.\n        SD_modelo_tension referenced 1 times.\n***\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 13.7,
+   "tokens": 727,
+   "tokens_prompt": 3467,
+   "lineas": 75,
+   "objetivo": "sd_lvds_r64",
+   "compila": true,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/44-e10-sd-r64/semilla-3/intento-4/hdl/44-e10-sd-r64/rtl/generado.v:72: warning: implicit definition of wire 'salida_bits'.\n/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/44-e10-sd-r64/semilla-3/intento-4/hdl/44-e10-sd-r64/rtl/generado.v:33: warning: Port 3 (comp) of sd_lvds expects 1 bits, got 2.\n/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/44-e10-sd-r64/semilla-3/intento-4/hdl/44-e10-sd-r64/rtl/generado.v:33: warning: Port 5 (y) of sd_lvds expects 16 bits, got 12.",
+   "sintetizable": true,
+   "simulacion": {
+    "test_sd_r64/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 4,
+    "senales": [
+     "fb"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_sd_r64"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_sd_r64.continua failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_sd_r64.py\", line 39, in continua\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_sd_r64.aleatoria (2/2)\nWARNING  cocotb.regression                  test_sd_r64.aleatoria failed\n                                                          File \"test_sd_r64.py\", line 49, in aleatoria\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_sd_r64.continua           FAIL          30.00           0.00      55810.22  **\n                                                        ** test_sd_r64.aleatoria          FAIL          40.00           0.00     141061.61  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "reset",
+   "segundos_juez": 0.6
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

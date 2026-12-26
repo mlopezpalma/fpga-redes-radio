@@ -1,0 +1,32 @@
+{
+ "intento": 4,
+ "segundos_generacion": 10.9,
+ "tokens": 587,
+ "tokens_prompt": 3491,
+ "lineas": 59,
+ "objetivo": "sigmoide",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_sigmoide/icarus": {
+   "pasan": 0,
+   "fallan": 2,
+   "segundos": 0.9
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 3,
+  "senales": [
+   "val_sal"
+  ],
+  "tipo": "reset",
+  "prueba": "test_sigmoide"
+ },
+ "errores_sim": "                                                            Las 4096 entradas; error máximo ≤ h²/(48√3) + 1/512 + 2^-16 con h = 1.\nWARNING  cocotb.regression                  test_sigmoide.todas failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_sigmoide.py\", line 50, in todas\n                                                            assert sal == [modelo.sigmoide(a) for a in entradas]\n                                                        AssertionError: assert [0, 0, 0, 0, 0, 0] == [0, 0, 0, 0, 0, 0, ...]\nINFO     cocotb.regression                  running test_sigmoide.aleatoria (2/2)\nWARNING  cocotb.regression                  test_sigmoide.aleatoria failed\n                                                          File \"test_sigmoide.py\", line 60, in aleatoria\n                                                        AssertionError: assert [0, 0, 0, 0, 0, 0] == [1, 254, 0, 87, 11, 0, ...]\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_sigmoide.todas            FAIL      123000.00           0.54     226142.57  **\n                                                        ** test_sigmoide.aleatoria        FAIL       30130.00           0.14     214818.47  **\n                                                        **************************************************************************************",
+ "segundos_banco": 1.3,
+ "tipo_fallo": "reset"
+}

@@ -1,0 +1,38 @@
+```yaml
+nombre: arbitro
+titulo: Arbitro de turno rotatorio
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: arbitro_ts
+  ficheros: [rtl/arbitro.v]
+parametros:
+  N:     {valor: 4, descripcion: tomas}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita el núcleo}
+  - nombre: ESTADO
+    acceso: ro
+    campos:
+      - {nombre: GNT, bits: "{N-1:0}", acceso: r, puerto: gnt, descripcion: Bit asignado a cada peticionario}
+flujos:
+  entrada:
+    - nombre: req
+      datos: req
+      valido: req_val
+      listo: "~llena"
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.GNT], habilita: CTRL.EN}
+conduits:
+  - {nombre: gnt_o, puerto: gnt_o, descripcion: Salida del bit asignado a cada peticionario, reposo: 0}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {req: "[32767] + [0]*45"}
+      salidas: {gnt: "modelo.arbitro(req)"}
+```

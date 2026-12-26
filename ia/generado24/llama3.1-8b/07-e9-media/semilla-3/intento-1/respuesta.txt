@@ -1,0 +1,40 @@
+Aquí te dejo la implementación en SystemVerilog sintetizable:
+```verilog
+module media_ventana #(parameter W=12, parameter N=8, parameter ARQ=2)
+(
+    input clk,
+    input rst,
+    input ent_val,
+    input signed [W-1:0] x,
+    output reg sal_val,
+    output signed [W-1:0] y
+);
+
+// Instancia de suma_ventana
+suma_ventana #(W, N, ARQ) suma (
+    .clk(clk),
+    .rst(rst),
+    .ent_val(ent_val),
+    .x(x),
+    .sal_val(suma.sal_val),
+    .y(suma.y)
+);
+
+// Calcula la media de ventana
+always @(posedge clk)
+begin
+    if (rst || !ent_val)
+        sal_val <= 0;
+    else
+    begin
+        // Desplaza aritméticamente y registra
+        y <= {((suma.y + N/2) >> ARQ), {(ARQ{1'b0})}};
+        sal_val <= 1;
+    end
+end
+
+endmodule
+```
+Este módulo `media_ventana` toma los parámetros `W`, `N` y `ARQ` como parámetros de diseño. Utiliza la instancia de `suma_ventana` para calcular la suma del conjunto de muestras, y luego calcula la media desplazada aritméticamente con un desplazamiento de `log2(N)` bits.
+
+Es importante destacar que el módulo `media_ventana` utiliza una señal de reloj (`clk`) para sincronizar las operaciones. La señal `sal_val` se establece a 1 en cada ciclo en que se calcula la media, y el valor de la media se almacena en la salida `y`.

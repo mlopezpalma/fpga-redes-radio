@@ -1,0 +1,51 @@
+```yaml
+nombre: 40a-complementario
+titulo: Complementario de primer orden con sesgo
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: 40a_complementario
+  ficheros: [rtl/40a_complementario.v]
+parametros:
+  K: {valor: 8, descripcion: "Nº de bits para el sesgo"}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: "Habilita la entrada"}
+      - {nombre: REDONDEAR, bits: "1", acceso: rw, reset: 1, puerto: redondear, descripcion: "Redondear o truncar el desplazamiento"}
+flujos:
+  entrada:
+    - nombre: wz
+      datos: [val_ent]
+      valido: val_ent.val
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: theta
+      datos: val_sal
+      valido: val_sal.val
+      listo: "1"
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.EN}
+conduits:
+  - {nombre: b0, puerto: b0, descripcion: "Sesgo del giróscopo", reposo: 0}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: entrada
+      programa: 
+        - {CTRL.EN: 1, b0: [0]*7 + [300]*8 + [0]*7}
+      entradas: 
+        - {wz: "[500] * 1500" + "[0]*250", b0: "b0"}
+      salidas: 
+        - {theta: "modelo.paso(w, z, b0) for w, z in zip(val_ent.val, val_sal.val)"}
+  interrupcion:
+    - nombre: irq
+      provoca: 
+        - {registros: {CTRL.EN: 1}, flujo: {wz: [90]}, ciclos: 300, para: {CTRL.EN: 0}}
+relojes:
+  - {nombre: wclk, puerto: wclk, reset: wrst, mhz: 150}
+nativo: {bus: avalon, prefijo: avs_, latencia_lectura: 1, error: false, fuera_lee_cero: true}
+```

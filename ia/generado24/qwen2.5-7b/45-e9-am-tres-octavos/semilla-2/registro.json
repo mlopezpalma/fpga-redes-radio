@@ -1,0 +1,100 @@
+{
+ "id": "45-e9-am-tres-octavos",
+ "capitulo": 45,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 6.3,
+   "tokens": 373,
+   "tokens_prompt": 634,
+   "lineas": 43,
+   "objetivo": "am_tres_octavos",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:21: error: audio Unable to assign to unresolved wires.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 7.0,
+   "tokens": 424,
+   "tokens_prompt": 1078,
+   "lineas": 51,
+   "objetivo": "am_tres_octavos",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:20: error: env_sal Unable to assign to unresolved wires.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 8.7,
+   "tokens": 516,
+   "tokens_prompt": 1574,
+   "lineas": 51,
+   "objetivo": "am_tres_octavos",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:20: error: env_sal Unable to assign to unresolved wires.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 9.2,
+   "tokens": 538,
+   "tokens_prompt": 2162,
+   "lineas": 43,
+   "objetivo": "am_tres_octavos",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_am_tres_octavos/icarus": {
+     "pasan": 0,
+     "fallan": 3,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 6,
+    "senales": [
+     "val_sal"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_am_tres_octavos"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_am_tres_octavos.angulos failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_am_tres_octavos.py\", line 36, in recoge\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_am_tres_octavos.tono_am (2/3)\nWARNING  cocotb.regression                  test_am_tres_octavos.tono_am failed\nINFO     cocotb.regression                  running test_am_tres_octavos.aleatoria (3/3)\nWARNING  cocotb.regression                  test_am_tres_octavos.aleatoria failed\nINFO     cocotb.regression                  ****************************************************************************************\n                                                        ** test_am_tres_octavos.angulos     FAIL          30.00           0.00      39922.76  **\n                                                        ** test_am_tres_octavos.tono_am     FAIL          60.00           0.00      36764.91  **\n                                                        ** test_am_tres_octavos.aleatoria   FAIL          50.00           0.00      15456.48  **\n                                                        ****************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "reset",
+   "segundos_juez": 0.6
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

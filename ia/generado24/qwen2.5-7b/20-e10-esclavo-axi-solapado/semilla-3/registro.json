@@ -1,0 +1,131 @@
+{
+ "id": "20-e10-esclavo-axi-solapado",
+ "capitulo": 20,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_axi_mem_solapado.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 7.8,
+   "tokens": 292,
+   "tokens_prompt": 4702,
+   "lineas": 32,
+   "objetivo": "axi_mem_solapado",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_axi_mem_solapado/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_axi_mem_solapado.rafagas failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_axi_mem_solapado.py\", line 77, in rafagas\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: axi_mem_solapado contains no child object named awvalid. Did you mean: 'wvalid'?\nINFO     cocotb.regression                  running test_axi_mem_solapado.errores (2/4)\nWARNING  cocotb.regression                  test_axi_mem_solapado.errores failed\n                                                          File \"test_axi_mem_solapado.py\", line 94, in errores\n                                                            m, mon = await arranca(dut)\nINFO     cocotb.regression                  running test_axi_mem_solapado.aleatoria (3/4)\nWARNING  cocotb.regression                  test_axi_mem_solapado.aleatoria failed\n                                                          File \"test_axi_mem_solapado.py\", line 131, in aleatoria\nINFO     cocotb.regression                  running test_axi_mem_solapado.caudal (4/4)\nWARNING  cocotb.regression                  test_axi_mem_solapado.caudal failed\n                                                          File \"test_axi_mem_solapado.py\", line 170, in caudal\nINFO     cocotb.regression                  *****************************************************************************************\n                                                        ** test_axi_mem_solapado.rafagas     FAIL           0.00           0.00          0.00  **\n                                                        ** test_axi_mem_solapado.errores     FAIL           0.00           0.00          0.00  **\n                                                        ** test_axi_mem_solapado.aleatoria   FAIL           0.00           0.00          0.00  **\n                                                        ** test_axi_mem_solapado.caudal      FAIL           0.00           0.00          0.00  **\n                                                        *****************************************************************************************",
+   "segundos_banco": 2.0,
+   "tipo_fallo": "otro",
+   "segundos_juez": 2.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 15.1,
+   "tokens": 768,
+   "tokens_prompt": 5493,
+   "lineas": 75,
+   "objetivo": "axi_mem_solapado",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_axi_mem_solapado/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_axi_mem_solapado.rafagas failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_axi_mem_solapado.py\", line 77, in rafagas\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: axi_mem_solapado contains no child object named awvalid. Did you mean: 'wvalid'?\nINFO     cocotb.regression                  running test_axi_mem_solapado.errores (2/4)\nWARNING  cocotb.regression                  test_axi_mem_solapado.errores failed\n                                                          File \"test_axi_mem_solapado.py\", line 94, in errores\n                                                            m, mon = await arranca(dut)\nINFO     cocotb.regression                  running test_axi_mem_solapado.aleatoria (3/4)\nWARNING  cocotb.regression                  test_axi_mem_solapado.aleatoria failed\n                                                          File \"test_axi_mem_solapado.py\", line 131, in aleatoria\nINFO     cocotb.regression                  running test_axi_mem_solapado.caudal (4/4)\nWARNING  cocotb.regression                  test_axi_mem_solapado.caudal failed\n                                                          File \"test_axi_mem_solapado.py\", line 170, in caudal\nINFO     cocotb.regression                  *****************************************************************************************\n                                                        ** test_axi_mem_solapado.rafagas     FAIL           0.00           0.00          0.00  **\n                                                        ** test_axi_mem_solapado.errores     FAIL           0.00           0.00          0.00  **\n                                                        ** test_axi_mem_solapado.aleatoria   FAIL           0.00           0.00          0.00  **\n                                                        ** test_axi_mem_solapado.caudal      FAIL           0.00           0.00          0.00  **\n                                                        *****************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 23.0,
+   "tokens": 1140,
+   "tokens_prompt": 6760,
+   "lineas": 114,
+   "objetivo": "axi_mem_solapado",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_axi_mem_solapado/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_axi_mem_solapado.rafagas failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_axi_mem_solapado.py\", line 77, in rafagas\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: axi_mem_solapado contains no child object named awvalid. Did you mean: 'wvalid'?\nINFO     cocotb.regression                  running test_axi_mem_solapado.errores (2/4)\nWARNING  cocotb.regression                  test_axi_mem_solapado.errores failed\n                                                          File \"test_axi_mem_solapado.py\", line 94, in errores\n                                                            m, mon = await arranca(dut)\nINFO     cocotb.regression                  running test_axi_mem_solapado.aleatoria (3/4)\nWARNING  cocotb.regression                  test_axi_mem_solapado.aleatoria failed\n                                                          File \"test_axi_mem_solapado.py\", line 131, in aleatoria\nINFO     cocotb.regression                  running test_axi_mem_solapado.caudal (4/4)\nWARNING  cocotb.regression                  test_axi_mem_solapado.caudal failed\n                                                          File \"test_axi_mem_solapado.py\", line 170, in caudal\nINFO     cocotb.regression                  *****************************************************************************************\n                                                        ** test_axi_mem_solapado.rafagas     FAIL           0.00           0.00          0.00  **\n                                                        ** test_axi_mem_solapado.errores     FAIL           0.00           0.00          0.00  **\n                                                        ** test_axi_mem_solapado.aleatoria   FAIL           0.00           0.00          0.00  **\n                                                        ** test_axi_mem_solapado.caudal      FAIL           0.00           0.00          0.00  **\n                                                        *****************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 26.4,
+   "tokens": 1253,
+   "tokens_prompt": 8399,
+   "lineas": 114,
+   "objetivo": "axi_mem_solapado",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_axi_mem_solapado/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_axi_mem_solapado.rafagas failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_axi_mem_solapado.py\", line 77, in rafagas\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: axi_mem_solapado contains no child object named awvalid. Did you mean: 'wvalid'?\nINFO     cocotb.regression                  running test_axi_mem_solapado.errores (2/4)\nWARNING  cocotb.regression                  test_axi_mem_solapado.errores failed\n                                                          File \"test_axi_mem_solapado.py\", line 94, in errores\n                                                            m, mon = await arranca(dut)\nINFO     cocotb.regression                  running test_axi_mem_solapado.aleatoria (3/4)\nWARNING  cocotb.regression                  test_axi_mem_solapado.aleatoria failed\n                                                          File \"test_axi_mem_solapado.py\", line 131, in aleatoria\nINFO     cocotb.regression                  running test_axi_mem_solapado.caudal (4/4)\nWARNING  cocotb.regression                  test_axi_mem_solapado.caudal failed\n                                                          File \"test_axi_mem_solapado.py\", line 170, in caudal\nINFO     cocotb.regression                  *****************************************************************************************\n                                                        ** test_axi_mem_solapado.rafagas     FAIL           0.00           0.00          0.00  **\n                                                        ** test_axi_mem_solapado.errores     FAIL           0.00           0.00          0.00  **\n                                                        ** test_axi_mem_solapado.aleatoria   FAIL           0.00           0.00          0.00  **\n                                                        ** test_axi_mem_solapado.caudal      FAIL           0.00           0.00          0.00  **\n                                                        *****************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.6
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

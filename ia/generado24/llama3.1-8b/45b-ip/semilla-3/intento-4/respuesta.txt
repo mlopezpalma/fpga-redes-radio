@@ -1,0 +1,85 @@
+```yaml
+nombre: fm_discriminador
+titulo: Discriminador de FM por arcotangente y deénfasis
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: fm_discriminador
+  ficheros: [hdl/45b-fm/fm_discriminador.v]
+  datos: []
+  reloj: clk
+  reset: rst_n
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  W:     {valor: 16, descripcion: anchos de la diferencia de fases}
+  F:     {valor: 8, descripcion: anchos de la frecuencia instantánea}
+  ALFA:  {valor: 5240, expone: true}   # expone: parámetro de la IP (solo si no cambia anchos de puertos}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: conteo de muestras}
+  - {nombre: VAL_ENT, acceso: ro, puerto: val_ent, descripcion: entrada de muestra IQ}
+  - {nombre: Q_ENT, acceso: ro, puerto: q_ent, descripcion: componente imaginario de la entrada}
+  - {nombre: I_ENT, acceso: ro, puerto: i_ent, descripcion: componente real de la entrada}
+  - {nombre: VAL_SAL, acceso: w1c, puerto: val_sal, descripcion: salida de frecuencia instantánea}
+  - {nombre: FREC, acceso: w1c, puerto: frec, descripcion: frecuencia instantánea}
+  - {nombre: MODULO, acceso: ro, puerto: modulo, descripcion: diferencia en bits de la fase del CORDIC}
+conduits:
+  - {nombre: iq_o, puerto: iq_o, descripcion: flujo de entrada de muestras IQ}
+prueba:
+  parametros: {F_CLK: 240000}
+  bucle: {}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {iq: "[32767] + [0]*16"}
+      salidas: {'frec': 'envuelve(fm(muestras, f=F)[i][0], w=W)', 
+                'audio': 'envuelve(fm(muestras, f=F)[i][1], w=W)', 
+                'modulo': 'envuelve(fm(muestras, f=F)[i][2], w=18)'}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 2000}
+interrupciones:
+  - {nombre: irq, provoca: {registros: {CTRL.EN: 1}}, ciclos: 300}
+nativo: {bus: avalon, prefijo: avs_, latencia_lectura: 1}
+
+flujos:
+  entrada:
+    - nombre: iq
+      datos: iq_o
+      valido: ~llena
+      listo: '~llena'
+      ultimo: '~last'
+      signo: true
+
+salidas:
+  - {nombre: a, datos: [audio, frec], pide: lee}
+  - {nombre: modulo, datos: modulo, tuser: true}
+
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+
+relojes:
+  - {nombre: wclk, puerto: wclk, reset: wrst, mhz: 150}
+nucleo.reloj: null
+flujos.salida[].relacion: "1:4"
+
+compuesta:
+  celdas: []
+  conexiones: []
+
+hls:
+  fuentes: []
+  incluye: []
+  funcion: fm_discriminador
+
+parametros:
+  F_CLK: {valor: 240000, expone: true}
+
+flujos.salida[].ultimo: "~last"
+
+interrupciones[].borra: false
+```

@@ -1,0 +1,87 @@
+```yaml
+nombre: cfar
+titulo: Detector de ocupación CFAR de 128 puntos
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: cfar_ts
+  ficheros: [rtl/cfar_ts.v]
+  datos: [rtl/cfar_coef.hex]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  N: {valor: 128, descripcion: puntos de la FFT}
+  WP: {valor: 35, descripcion: bits de la potencia acumulada}
+  H: {valor: 4, descripcion: celdas de referencia a cada lado}
+  G: {valor: 2, descripcion: celdas de guarda a cada lado}
+  FT: {valor: 8, descripcion: bits fraccionarios del umbral}
+  TQ: {valor: 87, descripcion: umbral, t = TQ/2^FT ≈ 0.34 (Pfa por bin ≈ 1e-3 con M=8 y 2H=8)}
+  KMIN: {valor: 1, descripcion: índice mínimo del bin}
+  KMAX: {valor: 63, descripcion: índice máximo del bin}
+  CB: {valor: 4, descripcion: bins por canal}
+  C: {valor: 15, descripcion: canales de fs/32 con N=128}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el CFAR}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: conteo de ciclos del barrido}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      ultimo: ...
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: ...
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: ocupado, puerto: ocupado, descripcion: el canal está ocupado, reposo: 0}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.cfar(x)"}
+interrupcion:
+  - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+relojes:
+  - {nombre: wclk, puerto: wclk, reset: wrst, mhz: 150}
+nucleo.reloj: null
+flujos.salida[].relacion: "1:1"
+flujos.salida[].ultimo: "@cada 1"
+nativo:
+  bus: avalon
+  prefijo: avs_
+  latencia_lectura: 1
+  error: false
+  fuera_lee_cero: true
+compuesta:
+  celdas: []
+conexiones: []
+hls:
+  fuentes: [hls/cfar.cpp]
+  incluye: [hls/cfar.h]
+  funcion: cfar
+  argumentos:
+    - {nombre: x, tipo: "hls::stream<dato_t> &", interfaz: axis, sentido: entrada, signo: true}
+nucleo.anchos: {}
+flujos[].datos: []
+flujos[].usuario: ""
+prueba.secuencia:
+  - {nombre: div, pasos: [{escribe: {DIVIDENDO: 1000}}, {espera: 10}, {lee: {COCIENTE: "1000 // 7"}}]}
+```

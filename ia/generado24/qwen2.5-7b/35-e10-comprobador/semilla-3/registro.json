@@ -1,0 +1,128 @@
+{
+ "id": "35-e10-comprobador",
+ "capitulo": 35,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 4.5,
+   "tokens": 267,
+   "tokens_prompt": 226,
+   "lineas": 33,
+   "objetivo": "comprueba_fcs",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_comprueba/icarus": {
+     "pasan": 0,
+     "fallan": 1,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_comprueba.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_comprueba.py\", line 37, in aleatoria\n                                                            assert int(dut.fin.value) == 1, \"falta el pulso de fin\"\n                                                          File \"handle.py\", line 461, in __getattr__\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: comprueba_fcs contains no child object named fin\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_comprueba.aleatoria       FAIL        1136.00           0.01     157614.91  **\n                                                        **************************************************************************************",
+   "segundos_banco": 2.5,
+   "tipo_fallo": "otro",
+   "segundos_juez": 2.5
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 6.0,
+   "tokens": 351,
+   "tokens_prompt": 705,
+   "lineas": 33,
+   "objetivo": "comprueba_fcs",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_comprueba/icarus": {
+     "pasan": 0,
+     "fallan": 1,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_comprueba.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_comprueba.py\", line 37, in aleatoria\n                                                            assert int(dut.fin.value) == 1, \"falta el pulso de fin\"\n                                                          File \"handle.py\", line 461, in __getattr__\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: comprueba_fcs contains no child object named fin\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_comprueba.aleatoria       FAIL        1136.00           0.01     146496.02  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 8.0,
+   "tokens": 463,
+   "tokens_prompt": 1268,
+   "lineas": 33,
+   "objetivo": "comprueba_fcs",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_comprueba/icarus": {
+     "pasan": 0,
+     "fallan": 1,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_comprueba.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_comprueba.py\", line 37, in aleatoria\n                                                            assert int(dut.fin.value) == 1, \"falta el pulso de fin\"\n                                                          File \"handle.py\", line 461, in __getattr__\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: comprueba_fcs contains no child object named fin\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_comprueba.aleatoria       FAIL        1136.00           0.01     155346.82  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 14.7,
+   "tokens": 833,
+   "tokens_prompt": 1943,
+   "lineas": 72,
+   "objetivo": "comprueba_fcs",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_comprueba/icarus": {
+     "pasan": 0,
+     "fallan": 1,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_comprueba.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_comprueba.py\", line 37, in aleatoria\n                                                            assert int(dut.fin.value) == 1, \"falta el pulso de fin\"\n                                                          File \"handle.py\", line 461, in __getattr__\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: comprueba_fcs contains no child object named fin\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_comprueba.aleatoria       FAIL        1136.00           0.01     155124.54  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "no sintetizable",
+   "segundos_juez": 0.6
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

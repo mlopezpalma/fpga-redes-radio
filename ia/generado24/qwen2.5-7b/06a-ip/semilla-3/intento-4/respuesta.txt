@@ -1,0 +1,42 @@
+```yaml
+nombre: barrido
+titulo: Barrido de LEDs con pulsador y pausa
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: barrido_ts
+  ficheros: [rtl/barrido.v]
+parametros:
+  N_LED: {valor: 6, descripcion: número de LEDs}
+  DIV: {valor: 2700000, expone: true, descripcion: divisor del reloj}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita el núcleo}
+  - {nombre: ESTADO, acceso: ro, puerto: led, bits: "7", descripcion: Estado de los LEDs}
+  - {nombre: PAUSA, acceso: ro, bits: "8", descripcion: Pausa (1 = pausa)}
+flujos:
+  entrada:
+    - nombre: x
+      datos: boton
+      valido: rst
+      listo: "~llena"
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.PAUSA], habilita: CTRL.EN}
+conduits:
+  - {nombre: pwm_o, puerto: led_o, descripcion: Salida PWM para LEDs, reposo: 1}
+prueba:
+  parametros: {DIV: 4, M: 3}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {boton: "[1] + [0]*45"}
+      salidas: {led_o: "modelo.barrido(boton, rst=0)[0]"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict led_o: [1]*5 + [0]*5>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {boton: [1]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

@@ -1,0 +1,72 @@
+```yaml
+nombre: dvi_patron
+titulo: DVI patrón de píxeles
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: dvi_patron
+  ficheros: [../32a-vga-timing/rtl/vga_timing.v, ../32b-tmds/rtl/tmds.v, rtl/patron.v, rtl/dvi_patron.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  H_ACT: {valor: 640, expone: true}
+  V_ACT: {valor: 480, expone: true}
+  H_FP: {valor: 16, expone: false}
+  H_SYNC: {valor: 96, expone: false}
+  H_BP: {valor: 48, expone: false}
+  V_FP: {valor: 10, expone: false}
+  V_SYNC: {valor: 2, expone: false}
+  V_BP: {valor: 31, expone: false}
+  H_POL: {valor: 1, expone: false}
+  V_POL: {valor: 0, expone: false}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita}
+      - {nombre: IRQ_EN, bits: "1", acceso: w1c, puerto: en, descripcion: Interrupción}
+      - {nombre: PATRON, bits: "2:0", acceso: rw, puerto: patrón, descripcion: Patrón de píxeles}
+  - nombre: CUENTA
+    desp: 0x08
+    descripcion: Contador
+    campos:
+      - {nombre: VALOR, bits: "31:0", acceso: ro, puerto: valor, descripcion: Valor del contador}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      ultimo: tlast
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: ~llena
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: tmds0, puerto: tmds0, descripcion: Canal 0 de TMDS}
+  - {nombre: tmds1, puerto: tmds1, descripcion: Canal 1 de TMDS}
+  - {nombre: tmds2, puerto: tmds2, descripcion: Canal 2 de TMDS}
+prueba:
+  parametros:
+    F_CLK: 2000000
+  bucle:
+    - {nombre: div, pasos: [{escribe: {DIVIDENDO: 1000}}, {espera: 10}, {lee: {COCIENTE: "1000 // 7"}}]}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.fir(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+```

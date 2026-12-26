@@ -1,0 +1,32 @@
+{
+ "intento": 4,
+ "segundos_generacion": 27.7,
+ "tokens": 1411,
+ "tokens_prompt": 6036,
+ "lineas": 131,
+ "objetivo": "acelerador_seg",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_segmentado/icarus": {
+   "pasan": 0,
+   "fallan": 2,
+   "segundos": 0.2
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 4,
+  "senales": [
+   "wb_ack_o"
+  ],
+  "lsb1": 1.0,
+  "prueba": "test_segmentado"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_segmentado.una_por_ciclo failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_segmentado.py\", line 61, in una_por_ciclo\n                                                            assert ciclos < 10 * len(peticiones) + 10\n                                                        AssertionError: assert 650 < ((10 * 64) + 10)\n                                                         +  where 64 = len([(2, 1, 2958143789), (3, 1, 2283663054), (2, 1, 197713019), (3, 1, 1103350677), (2, 1, 1106362493), (3, 1, 3747891888), ...])\nWARNING  cocotb.regression                  test_segmentado.aleatoria failed\n                                                          File \"test_segmentado.py\", line 81, in aleatoria\n                                                        AssertionError: assert 120 < ((10 * 11) + 10)\n                                                         +  where 11 = len([(2, 0, 2196840128), (4, 0, 1690218514), (6, 1, 2511293541), (3, 1, 462429816), (5, 0, 1768953233), (6, 1, 3584189128), ...])\n                                                        ** test_segmentado.una_por_ciclo   FAIL        6531.00           0.04     163656.79  **\n                                                        ** test_segmentado.aleatoria       FAIL        1241.00           0.01     168729.97  **\n                                                        ***************************************************************************************",
+ "segundos_banco": 0.6,
+ "tipo_fallo": "otro"
+}

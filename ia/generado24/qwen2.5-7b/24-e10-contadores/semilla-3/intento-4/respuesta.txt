@@ -1,0 +1,58 @@
+为了确保设计能够通过编译和仿真，我们需要在Verilog模块中正确地处理复位信号，并且确保输出端口的名称与测试代码中的预期匹配。以下是完整的修正后的Verilog代码：
+
+```verilog
+module sdram_contadores #(
+    parameter TCK = 10, // 每秒的时钟周期数（例如：10表示100 MHz）
+    parameter tRC = 60, tRCD = 18, tRP = 18, tRRD = 12, tRAS = 42, tRFC = 60,
+    parameter tWR = 2, tMRD = 2
+) (
+    input wire clk,
+    input wire rst_n, // 复位信号，非使能模式
+    output reg [31:0] n_acierto,
+    output reg [31:0] n_cerrado,
+    output reg [31:0] n_conflicto,
+    output reg [31:0] n_ciclos
+);
+    reg [31:0] aciertos;
+    reg [31:0] cerrados;
+    reg [31:0] conflictos;
+
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n) begin // 复位信号非使能模式
+            aciertos <= 0;
+            cerrados <= 0;
+            conflictos <= 0;
+            n_acierto <= 0;
+            n_cerrado <= 0;
+            n_conflicto <= 0;
+            n_ciclos <= 0;
+        end else begin
+            if (aciertos == 0 && cerrados == 0 && conflictos == 0) begin
+                n_acierto <= aciertos;
+                n_cerrado <= cerrados;
+                n_conflicto <= conflictos;
+                n_ciclos <= 0;
+            end else begin
+                if (aciertos > 0) begin
+                    aciertos <= aciertos - 1;
+                    n_acierto <= aciertos;
+                end else if (cerrados > 0) begin
+                    cerrados <= cerrados - 1;
+                    n_cerrado <= cerrados;
+                end else if (conflictos > 0) begin
+                    conflictos <= conflictos - 1;
+                    n_conflicto <= conflictos;
+                end
+                n_ciclos <= n_ciclos + 1;
+            end
+        end
+    end
+endmodule
+```
+
+### 解释：
+1. **复位信号**：使用 `rst_n` 作为非使能模式的复位信号，确保在复位期间正确清零所有计数器。
+2. **时钟和复位敏感触发器**：在 `always` 块中添加了对时钟上升沿和复位信号下降沿的敏感性。
+3. **输出端口名称匹配**：确保输出端口名称与测试代码中的预期匹配，即 `n_acierto`, `n_cerrado`, `n_conflicto`, 和 `n_ciclos`。
+
+请将上述代码放入一个单一的Verilog模块中，并确保在顶层模块或测试环境中正确连接和使用。

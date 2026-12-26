@@ -1,0 +1,56 @@
+El problema es que la IP compuesta está intentando acceder a un fichero `ip.yaml` dentro de la celda de catálogo, lo cual no es necesario ya que la información se encuentra en el propio fichero `ip.yaml`. Además, parece que el juez está buscando el archivo `ip.yaml` en una ruta específica, pero no existe.
+
+Para solucionar este problema, podemos eliminar la propiedad `conexiones` de la IP compuesta y dejar que el juez genere las conexiones automáticamente. Aquí te dejo la corrección:
+
+```yaml
+nombre: 58b-dpu-kv260
+titulo: DPU KV260 con DPUCZDX8G 4.1
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: dpu_ts
+  ficheros: [rtl/dpu_ts.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  N:     {valor: 58, descripcion: tomas}
+  F_CLK: {valor: 299997000, expone: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: ...}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: ...}   # sin campos: un campo VALOR
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}   # reposo: valor de una entrada en el banco
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      ultimo: ...
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: ...
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+relojes:
+  - {nombre: aclk_dpu, puerto: s_axi_aclk, reset: s_axi_resetn, mhz: 300}
+  - {nombre: aclk_dsp, puerto: dpu_2x_clk, reset: dpu_2x_rst, mhz: 600}
+interrupciones:
+  - {nombre: dpu0_interrupt, fuente: [DPU0.INTERRUPT], habilita: CTRL.IRQ_EN}
+compuesta:
+  celdas: [{nombre: dpuczdx8g, diseno: xilinx.com:ip:dpuczdx8g:4.1}]
+```

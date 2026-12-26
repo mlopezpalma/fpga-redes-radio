@@ -1,0 +1,56 @@
+nombre: media_exp
+titulo: Media exponencial con signo
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: media_exp
+  ficheros: [rtl/media_exp.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  W:     {valor: 16, descripcion: anchos de x y y}
+  K:     {valor: 4, descripcion: constante del algoritmo}
+  G:     {valor: 4, descripcion: potencia de 2 para la exponenciación}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 1, puerto: en, descripcion: habilita el núcleo}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: conteo de flancos}
+  - nombre: FIFO
+    desp: 0x08
+    descripcion: Estado del FIFO
+    campos:
+      - {nombre: LLENA, bits: "1", acceso: ro, reset: 0, puerto: None, descripcion: si el FIFO está lleno}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      ultimo: "@cada 256" # tlast generado cada 256 muestras
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+- {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+- {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}
+prueba:
+  parametros: {F_CLK: 100000000}
+  bucle: {}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.media_exp(x)"}
+flujos.salida[].relacion: "1:1" # crédito 1:1, no diezmador ni interpolador

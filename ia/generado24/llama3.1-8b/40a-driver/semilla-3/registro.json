@@ -1,0 +1,78 @@
+{
+ "id": "40a-driver",
+ "capitulo": 40,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "hdl/40a-complementario/ip/sw/complementario.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 6.0,
+   "tokens": 321,
+   "tokens_prompt": 756,
+   "espera_cerrojo": 0.0,
+   "lineas": 21,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "In file included from calibra.c:1:\ncalibra.c: In function ‘complementario_calibra’:\ncalibra.c:17:58: error: ‘COMPLEMENTARIO_B0_VALOR_POS_POS’ undeclared (first use in this function); did you mean ‘COMPLEMENTARIO_B0_VALOR_POS’?\n   17 |     complementario_pon_b0_valor(base, COMPLEMENTARIO_PON(COMPLEMENTARIO_B0_VALOR_POS, media));\n      |                                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~\ncomplementario.h:30:53: note: in definition of macro ‘COMPLEMENTARIO_PON’\n   30 | #define COMPLEMENTARIO_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                     ^\ncalibra.c:17:58: note: each undeclared identifier is reported only once for each function it appears in\n   17 |     complementario_pon_b0_valor(base, COMPLEMENTARIO_PON(COMPLEMENTARIO_B0_VALOR_POS, media));\n      |                                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~\ncomplementario.h:30:53: note: in definition of macro ‘COMPLEMENTARIO_PON’\n   30 | #define COMPLEMENTARIO_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                     ^\ncalibra.c:17:58: error: ‘COMPLEMENTARIO_B0_VALOR_POS_MSK’ undeclared (first use in this function); did you mean ‘COMPLEMENTARIO_B0_VALOR_POS’?\n   17 |     complementario_pon_b0_valor(base, COMPLEMENTARIO_PON(COMPLEMENTARIO_B0_VALOR_POS, media));\n      |                                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~\ncomplementario.h:30:64: note: in definition of macro ‘COMPLEMENTARIO_PON’\n   30 | #define COMPLEMENTARIO_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                                ^\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 6.9,
+   "tokens": 374,
+   "tokens_prompt": 1549,
+   "espera_cerrojo": 0.0,
+   "lineas": 21,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "In file included from calibra.c:1:\ncalibra.c: In function ‘complementario_calibra’:\ncalibra.c:17:58: error: ‘COMPLEMENTARIO_B0_VALOR_POS_POS’ undeclared (first use in this function); did you mean ‘COMPLEMENTARIO_B0_VALOR_POS’?\n   17 |     complementario_pon_b0_valor(base, COMPLEMENTARIO_PON(COMPLEMENTARIO_B0_VALOR_POS, COMPLEMENTARIO_B0_VALOR_MSK));\n      |                                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~\ncomplementario.h:30:53: note: in definition of macro ‘COMPLEMENTARIO_PON’\n   30 | #define COMPLEMENTARIO_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                     ^\ncalibra.c:17:58: note: each undeclared identifier is reported only once for each function it appears in\n   17 |     complementario_pon_b0_valor(base, COMPLEMENTARIO_PON(COMPLEMENTARIO_B0_VALOR_POS, COMPLEMENTARIO_B0_VALOR_MSK));\n      |                                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~\ncomplementario.h:30:53: note: in definition of macro ‘COMPLEMENTARIO_PON’\n   30 | #define COMPLEMENTARIO_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                     ^\ncalibra.c:17:58: error: ‘COMPLEMENTARIO_B0_VALOR_POS_MSK’ undeclared (first use in this function); did you mean ‘COMPLEMENTARIO_B0_VALOR_POS’?\n   17 |     complementario_pon_b0_valor(base, COMPLEMENTARIO_PON(COMPLEMENTARIO_B0_VALOR_POS, COMPLEMENTARIO_B0_VALOR_MSK));\n      |                                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~\ncomplementario.h:30:64: note: in definition of macro ‘COMPLEMENTARIO_PON’\n   30 | #define COMPLEMENTARIO_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                                ^\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 8.0,
+   "tokens": 428,
+   "tokens_prompt": 2416,
+   "espera_cerrojo": 0.0,
+   "lineas": 21,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "In file included from calibra.c:1:\ncalibra.c: In function ‘complementario_calibra’:\ncalibra.c:17:58: error: ‘COMPLEMENTARIO_B0_VALOR_POS_POS’ undeclared (first use in this function); did you mean ‘COMPLEMENTARIO_B0_VALOR_POS’?\n   17 |     complementario_pon_b0_valor(base, COMPLEMENTARIO_PON(COMPLEMENTARIO_B0_VALOR_POS, media));\n      |                                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~\ncomplementario.h:30:53: note: in definition of macro ‘COMPLEMENTARIO_PON’\n   30 | #define COMPLEMENTARIO_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                     ^\ncalibra.c:17:58: note: each undeclared identifier is reported only once for each function it appears in\n   17 |     complementario_pon_b0_valor(base, COMPLEMENTARIO_PON(COMPLEMENTARIO_B0_VALOR_POS, media));\n      |                                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~\ncomplementario.h:30:53: note: in definition of macro ‘COMPLEMENTARIO_PON’\n   30 | #define COMPLEMENTARIO_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                     ^\ncalibra.c:17:58: error: ‘COMPLEMENTARIO_B0_VALOR_POS_MSK’ undeclared (first use in this function); did you mean ‘COMPLEMENTARIO_B0_VALOR_POS’?\n   17 |     complementario_pon_b0_valor(base, COMPLEMENTARIO_PON(COMPLEMENTARIO_B0_VALOR_POS, media));\n      |                                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~\ncomplementario.h:30:64: note: in definition of macro ‘COMPLEMENTARIO_PON’\n   30 | #define COMPLEMENTARIO_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                                ^\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 7.8,
+   "tokens": 405,
+   "tokens_prompt": 3316,
+   "espera_cerrojo": 0.0,
+   "lineas": 21,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "In file included from calibra.c:1:\ncalibra.c: In function ‘complementario_calibra’:\ncalibra.c:17:58: error: ‘COMPLEMENTARIO_B0_VALOR_POS_POS’ undeclared (first use in this function); did you mean ‘COMPLEMENTARIO_B0_VALOR_POS’?\n   17 |     complementario_pon_b0_valor(base, COMPLEMENTARIO_PON(COMPLEMENTARIO_B0_VALOR_POS, COMPLEMENTARIO_B0_VALOR_MSK));\n      |                                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~\ncomplementario.h:30:53: note: in definition of macro ‘COMPLEMENTARIO_PON’\n   30 | #define COMPLEMENTARIO_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                     ^\ncalibra.c:17:58: note: each undeclared identifier is reported only once for each function it appears in\n   17 |     complementario_pon_b0_valor(base, COMPLEMENTARIO_PON(COMPLEMENTARIO_B0_VALOR_POS, COMPLEMENTARIO_B0_VALOR_MSK));\n      |                                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~\ncomplementario.h:30:53: note: in definition of macro ‘COMPLEMENTARIO_PON’\n   30 | #define COMPLEMENTARIO_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                     ^\ncalibra.c:17:58: error: ‘COMPLEMENTARIO_B0_VALOR_POS_MSK’ undeclared (first use in this function); did you mean ‘COMPLEMENTARIO_B0_VALOR_POS’?\n   17 |     complementario_pon_b0_valor(base, COMPLEMENTARIO_PON(COMPLEMENTARIO_B0_VALOR_POS, COMPLEMENTARIO_B0_VALOR_MSK));\n      |                                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~\ncomplementario.h:30:64: note: in definition of macro ‘COMPLEMENTARIO_PON’\n   30 | #define COMPLEMENTARIO_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                                ^\n",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true
+}

@@ -1,0 +1,79 @@
+{
+ "id": "11a-integracion",
+ "capitulo": 11,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "fir_hls.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 10.2,
+   "tokens": 546,
+   "tokens_prompt": 1146,
+   "espera_cerrojo": 0.0,
+   "lineas": 43,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "fir.c: In function ‘main’:\nfir.c:31:13: error: ‘UIO’ undeclared (first use in this function)\n   31 |         if (UIO) { // UIO para esperar un evento de dispositivo\n      |             ^~~\nfir.c:31:13: note: each undeclared identifier is reported only once for each function it appears in\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 12.2,
+   "tokens": 675,
+   "tokens_prompt": 1813,
+   "espera_cerrojo": 0.0,
+   "lineas": 64,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "fir.c: In function ‘main’:\nfir.c:32:9: error: unknown type name ‘fd_set’\n   32 |         fd_set rfds;\n      |         ^~~~~~\nfir.c:33:24: error: storage size of ‘tv’ isn’t known\n   33 |         struct timeval tv;\n      |                        ^~\nfir.c:35:9: error: implicit declaration of function ‘FD_ZERO’ [-Werror=implicit-function-declaration]\n   35 |         FD_ZERO(&rfds);\n      |         ^~~~~~~\nfir.c:36:9: error: implicit declaration of function ‘FD_SET’ [-Werror=implicit-function-declaration]\n   36 |         FD_SET(STDIN_FILENO, &rfds); // Establecer el descriptor de entrada estándar\n      |         ^~~~~~\nfir.c:41:13: error: implicit declaration of function ‘select’ [-Werror=implicit-function-declaration]\n   41 |         if (select(STDIN_FILENO+1, &rfds, NULL, NULL, &tv) > 0) {\n      |             ^~~~~~\nfir.c:48:23: error: storage size of ‘pfd’ isn’t known\n   48 |         struct pollfd pfd;\n      |                       ^~~\nfir.c:50:22: error: ‘POLLIN’ undeclared (first use in this function)\n   50 |         pfd.events = POLLIN;\n      |                      ^~~~~~\nfir.c:50:22: note: each undeclared identifier is reported only once for each function it appears in\nfir.c:52:13: error: implicit declaration of function ‘poll’ [-Werror=implicit-function-declaration]\n   52 |         if (poll(&pfd, 1, 100) > 0) {\n      |             ^~~~\nfir.c:48:23: error: unused variable ‘pfd’ [-Werror=unused-variable]\n   48 |         struct pollfd pfd;\n      |                       ^~~\nfir.c:33:24: error: unused variable ‘tv’ [-Werror=unused-variable]\n   33 |         struct timeval tv;\n      |                        ^~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 13.4,
+   "tokens": 711,
+   "tokens_prompt": 3004,
+   "espera_cerrojo": 0.0,
+   "lineas": 66,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "fir.c: In function ‘main’:\nfir.c:17:10: error: implicit declaration of function ‘fir_hls_comprueba’ [-Werror=implicit-function-declaration]\n   17 |     if (!fir_hls_comprueba(base)) {\n      |          ^~~~~~~~~~~~~~~~~\nfir.c:23:5: error: implicit declaration of function ‘fir_hls_pon_ctrl_auto_restart’ [-Werror=implicit-function-declaration]\n   23 |     fir_hls_pon_ctrl_auto_restart(base, 1);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nfir.c:26:5: error: implicit declaration of function ‘fir_hls_dispara_ctrl_ap_start’ [-Werror=implicit-function-declaration]\n   26 |     fir_hls_dispara_ctrl_ap_start(base);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nfir.c:29:5: error: implicit declaration of function ‘fir_hls_pon_gie_gie’ [-Werror=implicit-function-declaration]\n   29 |     fir_hls_pon_gie_gie(base, 1);\n      |     ^~~~~~~~~~~~~~~~~~~\nfir.c:30:5: error: implicit declaration of function ‘fir_hls_pon_ier_ap_done’ [-Werror=implicit-function-declaration]\n   30 |     fir_hls_pon_ier_ap_done(base, 1);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~\nfir.c:33:13: error: implicit declaration of function ‘fir_hls_ctrl_ap_done’ [-Werror=implicit-function-declaration]\n   33 |     while (!fir_hls_ctrl_ap_done(base)) {\n      |             ^~~~~~~~~~~~~~~~~~~~\nfir.c:62:5: error: implicit declaration of function ‘fir_hls_borra_isr_ap_done’ [-Werror=implicit-function-declaration]\n   62 |     fir_hls_borra_isr_ap_done(base);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 13.0,
+   "tokens": 672,
+   "tokens_prompt": 4163,
+   "espera_cerrojo": 0.0,
+   "lineas": 67,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": true,
+   "a_mano": [],
+   "pasa": true,
+   "tipo_fallo": null,
+   "errores": "",
+   "segundos_juez": 0.1
+  }
+ ],
+ "fin": true
+}

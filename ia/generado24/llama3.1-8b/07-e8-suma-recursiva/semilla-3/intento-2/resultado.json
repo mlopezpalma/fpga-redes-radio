@@ -1,0 +1,38 @@
+{
+ "intento": 2,
+ "segundos_generacion": 6.2,
+ "tokens": 336,
+ "tokens_prompt": 2077,
+ "lineas": 31,
+ "objetivo": "suma_recursiva",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_suma_recursiva/icarus": {
+   "pasan": 0,
+   "fallan": 4,
+   "segundos": 0.4
+  },
+  "test_n5/icarus": {
+   "pasan": 0,
+   "fallan": 3,
+   "segundos": 0.4
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 2,
+  "senales": [
+   "sal_val"
+  ],
+  "tipo": "latencia",
+  "desfase": 1,
+  "prueba": "test_suma_recursiva"
+ },
+ "errores_sim": " 12288), (6, 14336), ...])\nWARNING  cocotb.regression                  test_suma_recursiva.aleatoria failed\n                                                          File \"test_suma_recursiva.py\", line 87, in aleatoria\n                                                        AssertionError: 3002 salidas, el modelo da 2122\n                                                        assert 3002 == 2122\n                                                         +  where 3002 = len([(1, 5216), (2, 8035), (3, 10303), (4, 10303), (5, 11552), (6, 15316), ...])\nWARNING  cocotb.regression                  test_suma_recursiva.arranque failed\n                                                          File \"test_suma_recursiva.py\", line 96, in arranque\n                                                        AssertionError: 16 salidas, el modelo da 14\n                                                        assert 16 == 14\n                                                         +  where 16 = len([(2, 50), (3, 50), (4, 50), (5, 60), (6, 70), (7, 80), ...])\n                                                        ** test_suma_recursiva.escalon     FAIL         241.00           0.00     116682.50  **\n                                                        ** test_suma_recursiva.extremos    FAIL         371.00           0.00     149538.28  **\n                                                        ** test_suma_recursiva.aleatoria   FAIL       30051.00           0.19     154482.91  **\n                                                        ** test_suma_recursiva.arranque    FAIL         201.00           0.00     102147.28  **\n                                                        ***************************************************************************************\n                                                         +  where 3002 = len([(1, 1399), (2, 2103), (3, 2702), (4, 2702), (5, 3047), (6, 4051), ...])\n                                                         +  where 22 = len([(1, 1024), (2, 1536), (3, 2048), (4, 2560), (5, 3072), (6, 3584), ...])\n                                                        ** test_suma_recursiva.aleatoria   FAIL       30041.00           0.20     151646.95  **\n                                                        ** test_suma_recursiva.escalon     FAIL         251.00           0.00     142298.56  **\n                                                        ** test_suma_recursiva.extremos    FAIL         251.00           0.00     140739.01  **",
+ "segundos_banco": 1.1,
+ "tipo_fallo": "latencia"
+}

@@ -1,0 +1,81 @@
+{
+ "id": "23b-can-integracion",
+ "capitulo": 23,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "can.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 7.1,
+   "tokens": 367,
+   "tokens_prompt": 1527,
+   "espera_cerrojo": 0.0,
+   "lineas": 29,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "can_driver.c: In function ‘can_recibe’:\ncan_driver.c:24:20: error: too many arguments to function ‘can_rx_datos_alto_valor’\n   24 |         datos[i] = can_rx_datos_alto_valor(base, byte) >> 8 * (i % 4);\n      |                    ^~~~~~~~~~~~~~~~~~~~~~~\nIn file included from can_driver.c:2:\ncan.h:96:10: note: declared here\n   96 | uint32_t can_rx_datos_alto_valor(uintptr_t base);\n      |          ^~~~~~~~~~~~~~~~~~~~~~~\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 6.5,
+   "tokens": 359,
+   "tokens_prompt": 2060,
+   "espera_cerrojo": 0.0,
+   "lineas": 29,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": true,
+   "a_mano": [
+    "0x7FF"
+   ],
+   "pasa": false,
+   "tipo_fallo": "máscara o dirección a mano",
+   "errores": "Escribe a mano desplazamientos o máscaras que la cabecera ya define (0x7FF): usa sus macros y funciones.",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 6.9,
+   "tokens": 380,
+   "tokens_prompt": 2487,
+   "espera_cerrojo": 0.0,
+   "lineas": 30,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "can_driver.c: In function ‘can_envia’:\ncan_driver.c:11:65: error: ‘CAN_TX_DATOS_ALTO_VALOR_MSK’ undeclared (first use in this function); did you mean ‘CAN_TX_DATOS_ALTO_OFS’?\n   11 |             can_pon_tx_datos_alto_valor(base, (byte << 8 * i) & CAN_TX_DATOS_ALTO_VALOR_MSK);\n      |                                                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~\n      |                                                                 CAN_TX_DATOS_ALTO_OFS\ncan_driver.c:11:65: note: each undeclared identifier is reported only once for each function it appears in\ncan_driver.c:13:71: error: ‘CAN_TX_DATOS_BAJO_VALOR_MSK’ undeclared (first use in this function); did you mean ‘CAN_TX_DATOS_BAJO_OFS’?\n   13 |             can_pon_tx_datos_bajo_valor(base, (byte << 8 * (i - 4)) & CAN_TX_DATOS_BAJO_VALOR_MSK);\n      |                                                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~\n      |                                                                       CAN_TX_DATOS_BAJO_OFS\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 7.1,
+   "tokens": 380,
+   "tokens_prompt": 3154,
+   "espera_cerrojo": 0.0,
+   "lineas": 30,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "can_driver.c: In function ‘can_envia’:\ncan_driver.c:11:65: error: ‘CAN_TX_DATOS_ALTO_VALOR_MSK’ undeclared (first use in this function); did you mean ‘CAN_TX_DATOS_ALTO_OFS’?\n   11 |             can_pon_tx_datos_alto_valor(base, (byte << 8 * i) & CAN_TX_DATOS_ALTO_VALOR_MSK);\n      |                                                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~\n      |                                                                 CAN_TX_DATOS_ALTO_OFS\ncan_driver.c:11:65: note: each undeclared identifier is reported only once for each function it appears in\ncan_driver.c:13:71: error: ‘CAN_TX_DATOS_BAJO_VALOR_MSK’ undeclared (first use in this function); did you mean ‘CAN_TX_DATOS_BAJO_OFS’?\n   13 |             can_pon_tx_datos_bajo_valor(base, (byte << 8 * (i - 4)) & CAN_TX_DATOS_BAJO_VALOR_MSK);\n      |                                                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~\n      |                                                                       CAN_TX_DATOS_BAJO_OFS\n",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true
+}

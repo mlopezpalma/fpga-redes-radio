@@ -1,0 +1,83 @@
+{
+ "id": "19-e9-acumulador-saturado",
+ "capitulo": 19,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_sat.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 24.2,
+   "tokens": 1306,
+   "tokens_prompt": 1806,
+   "lineas": 123,
+   "objetivo": "acelerador_sat",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:45: syntax error\ngenerado.v:53: error: Syntax error in task/function port declaration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 21.8,
+   "tokens": 1186,
+   "tokens_prompt": 3183,
+   "lineas": 131,
+   "objetivo": "acelerador_sat",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:45: syntax error\ngenerado.v:53: error: Syntax error in task/function port declaration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 24.5,
+   "tokens": 1296,
+   "tokens_prompt": 4440,
+   "lineas": 139,
+   "objetivo": "acelerador_sat",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:45: syntax error\ngenerado.v:53: error: Syntax error in task/function port declaration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 24.0,
+   "tokens": 1231,
+   "tokens_prompt": 5807,
+   "lineas": 130,
+   "objetivo": "acelerador_sat",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:44: syntax error\ngenerado.v:52: error: Syntax error in task/function port declaration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

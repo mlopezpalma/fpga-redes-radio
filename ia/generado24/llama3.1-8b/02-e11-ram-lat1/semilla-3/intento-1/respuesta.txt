@@ -1,0 +1,43 @@
+Aquí tienes el módulo `ram` en Verilog-2005 sintetizable:
+
+```verilog
+module ram(
+  input  wire clk,
+  input  wire rst,
+
+  output reg [15:0] rval,
+  output reg [15:0] rdata,
+
+  input  wire we,
+  input  wire [9:0] waddr,
+  input  wire [15:0] wdata,
+
+  input  wire re,
+  input  wire [9:0] raddr
+);
+
+reg [15:0] mem[1023:0];
+
+initial begin
+  for (int i = 0; i < 1024; i++) begin
+    mem[i] = 16'd0;
+  end
+end
+
+always @(posedge clk) begin
+  if (rst) rval <= 16'd0;
+
+  if (we && !(re && waddr == raddr)) begin
+    mem[waddr] <= wdata;
+  end
+
+  if (re) begin
+    rval <= mem[raddr];
+    rdata <= mem[raddr];
+  end
+end
+
+endmodule
+```
+
+Este módulo simula una RAM de doble puerto con latencia de un ciclo. La memoria se inicializa vacía en el inicio del sistema y cada registro tiene valor cero. Si se escribe `waddr` mientras no se está leyendo la misma dirección, se actualiza el contenido de esa posición de memoria con el valor `wdata`. Si se lee una posición de memoria que ha sido escrita recientemente, se devuelve el dato anterior escrito en esa posición.

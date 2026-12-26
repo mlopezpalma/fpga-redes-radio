@@ -1,0 +1,14 @@
+{
+ "intento": 3,
+ "segundos_generacion": 18.5,
+ "tokens": 971,
+ "tokens_prompt": 4010,
+ "espera_cerrojo": 0.0,
+ "lineas": 93,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "sin la cabecera",
+ "errores": "on)\n   56 |     uint32_t n0 = BNN_FORMA_N0_POS < 8 ? (BNN_REG(base, BNN_FORMA_OFS) & BNN_FORMA_N0_MSK) : 0;\n      |                   ^~~~~~~~~~~~~~~~\nbnn.c:56:57: error: ‘BNN_FORMA_OFS’ undeclared (first use in this function)\n   56 |     uint32_t n0 = BNN_FORMA_N0_POS < 8 ? (BNN_REG(base, BNN_FORMA_OFS) & BNN_FORMA_N0_MSK) : 0;\n      |                                                         ^~~~~~~~~~~~~\nbnn.c:12:50: note: in definition of macro ‘BNN_REG’\n   12 |     (*(volatile uint32_t *)((uintptr_t)(base) + (ofs)))\n      |                                                  ^~~\nbnn.c:56:74: error: ‘BNN_FORMA_N0_MSK’ undeclared (first use in this function)\n   56 |     uint32_t n0 = BNN_FORMA_N0_POS < 8 ? (BNN_REG(base, BNN_FORMA_OFS) & BNN_FORMA_N0_MSK) : 0;\n      |                                                                          ^~~~~~~~~~~~~~~~\nbnn.c:57:19: error: ‘BNN_FORMA_N1_POS’ undeclared (first use in this function)\n   57 |     uint32_t n1 = BNN_FORMA_N1_POS < 8 ? ((BNN_REG(base, BNN_FORMA_OFS) >> BNN_FORMA_N1_POS) & BNN_FORMA_N1_MSK) : 0;\n      |                   ^~~~~~~~~~~~~~~~\nbnn.c:57:96: error: ‘BNN_FORMA_N1_MSK’ undeclared (first use in this function)\n   57 |     uint32_t n1 = BNN_FORMA_N1_POS < 8 ? ((BNN_REG(base, BNN_FORMA_OFS) >> BNN_FORMA_N1_POS) & BNN_FORMA_N1_MSK) : 0;\n      |                                                                                                ^~~~~~~~~~~~~~~~\nbnn.c:58:19: error: ‘BNN_FORMA_N2_POS’ undeclared (first use in this function)\n   58 |     uint32_t n2 = BNN_FORMA_N2_POS < 8 ? ((BNN_REG(base, BNN_FORMA_OFS) >> BNN_FORMA_N2_POS) & BNN_FORMA_N2_MSK) : 0;\n      |                   ^~~~~~~~~~~~~~~~\nbnn.c:58:96: error: ‘BNN_FORMA_N2_MSK’ undeclared (first use in this function)\n   58 |     uint32_t n2 = BNN_FORMA_N2_POS < 8 ? ((BNN_REG(base, BNN_FORMA_OFS) >> BNN_FORMA_N2_POS) & BNN_FORMA_N2_MSK) : 0;\n      |                                                                                                ^~~~~~~~~~~~~~~~\nbnn.c: In function ‘main’:\nbnn.c:70:22: error: initialization of ‘uintptr_t’ {aka ‘long unsigned int’} from ‘void *’ makes integer from pointer without a cast [-Werror=int-conversion]\n   70 |     uintptr_t base = mmap(NULL, BNN_TAMANO, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);\n      |                      ^~~~\nbnn.c:71:14: error: comparison between pointer and integer [-Werror]\n   71 |     if (base == MAP_FAILED) {\n      |              ^~\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

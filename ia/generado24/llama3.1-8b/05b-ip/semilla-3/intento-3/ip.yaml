@@ -1,0 +1,65 @@
+nombre: fifo_sincrona
+titulo: FIFO síncrona de 16 palabras
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: fifo_sincrona
+  ficheros: [rtl/fifo_sincrona.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  W:     {valor: 16, descripcion: profundidad de la FIFO}
+  AW:    {valor: 9, descripcion: anchura del puerto de escritura}
+registros:
+  - nombre: PROFUNDIDAD
+    desp: 0x00
+    descripcion: Profundidad
+    campos: []
+  - nombre: OCUPACION
+    desp: 0x02
+    acceso: ro
+    puerto: ocupacion
+    descripcion: Ocupación de la FIFO
+  - nombre: ESTADO
+    desp: 0x04
+    acceso: ro
+    campos:
+      - {nombre: VACIA, bits: "0", reset: 1}
+      - {nombre: LLENA, bits: "1", reset: 0}
+  - nombre: SALIDA
+    desp: 0x08
+    acceso: ro
+    puerto: dout
+    descripcion: Salida de la FIFO
+flujos:
+  entrada:
+    - nombre: x
+      datos: din
+      valido: esc
+      listo: ~llena
+      ultimo: false # se ha quitado tlast porque no existe en el núcleo
+      signo: true
+  salida:
+    - nombre: y
+      datos: dout # se ha cambiado a dout para que coincida con la salida del núcleo
+      valido: y_val
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones: []
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*16"}
+      salidas: {y: "modelo.fir(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}

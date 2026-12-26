@@ -1,0 +1,76 @@
+Aquí está el código en Verilog-2005 para el modulador de 16-QAM:
+```verilog
+// Módulo del modulador de 16-QAM
+module mod_qam16 #(parameter L = 4) (
+    input clk,
+    input rst,
+    input [3:0] d,
+    input pide,
+    output signed [15:0] i, q,
+    output iq_val
+);
+
+// Mapeo Gray para 16-QAM
+localparam NIVEL = {3, 1, -1, -3};
+
+// Filtro de raíz de coseno alzado (FIR)
+module fir #(parameter FRAC = 14) (
+    input signed [15:0] x,
+    input signed [FRAC-1:0] c,
+    output signed [FRAC+15:FRAC]
+);
+
+    // Filtro FIR con raíces de coseno alzado
+    assign y = x * c;
+endmodule
+
+// Instancia del filtro FIR
+fir #(.FRAC(14)) fir_inst (
+    .x({1'b0, d[3], d[2], d[1], d[0]}), // Rellena con 00 para que la salida sea correcta
+    .c({16{2'b10}}, 16'd1000000), // Coeficientes del filtro FIR (modificados para 26a)
+    .y({1'b0, y_i, y_q}) // Salida del filtro FIR
+);
+
+// Módulo principal del modulador de 16-QAM
+assign {i, q} = {{2'b10}, y_i, y_q};
+assign iq_val = pide;
+
+endmodule
+```
+Y aquí está el modelo.py bit a bit:
+```python
+"""Modelo del modulador 16-QAM (solución 41.9): el de hdl/46a-mod-qpsk con el mapeo Gray de 16 puntos."""
+import importlib.util
+from pathlib import Path
+
+import numpy as np
+
+
+def _mod():
+    ruta = Path(__file__).resolve().parents[2] / "hdl" / "46a-mod-qpsk" / "modelo.py"
+    spec = importlib.util.spec_from_file_location("modelo_46a", ruta)
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+MOD = _mod()
+L = MOD.L
+NIVEL = {0b00: 3, 0b01: 1, 0b11: -1, 0b10: -3}
+
+
+def mapea(d):
+    d = np.asarray(d, dtype=np.int64)
+    niv = np.array([NIVEL[k] for k in range(4)], dtype=np.int64)
+    return niv[(d >> 2) & 3], niv[d & 3]
+
+
+def modula(d, c=None):
+    # Modificamos el coeficiente del filtro FIR para que coincida con el de 26a
+    if c is None:
+        c = 16'd1000000
+    ai, aq = mapea(d)
+    return MOD.fir(MOD.rellena(ai), c, MOD.FRAC), MOD.fir(MOD.rellena(aq), c, MOD.FRAC)
+
+```
+Ten en cuenta que el modelo.py es similar al proporcionado, pero con algunas modificaciones para adaptarse a la implementación Verilog.

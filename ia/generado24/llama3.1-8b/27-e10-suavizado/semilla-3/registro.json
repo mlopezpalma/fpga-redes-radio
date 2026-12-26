@@ -1,0 +1,103 @@
+{
+ "id": "27-e10-suavizado",
+ "capitulo": 27,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 6.4,
+   "tokens": 359,
+   "tokens_prompt": 417,
+   "lineas": 23,
+   "objetivo": "suavizado",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_suavizado/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_suavizado.escalon failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_suavizado.py\", line 47, in escalon\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: suavizado contains no child object named x\nINFO     cocotb.regression                  running test_suavizado.aleatoria (2/2)\nWARNING  cocotb.regression                  test_suavizado.aleatoria failed\n                                                          File \"test_suavizado.py\", line 57, in aleatoria\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_suavizado.escalon         FAIL           0.00           0.00          0.00  **\n                                                        ** test_suavizado.aleatoria       FAIL           0.00           0.00          0.00  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 5.8,
+   "tokens": 325,
+   "tokens_prompt": 1021,
+   "lineas": 25,
+   "objetivo": "suavizado",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {},
+   "tiempo_agotado": true,
+   "pasa": false,
+   "errores_sim": "el simulador no termina",
+   "segundos_banco": 120.2,
+   "tipo_fallo": "latencia",
+   "segundos_juez": 120.2
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 7.0,
+   "tokens": 392,
+   "tokens_prompt": 1399,
+   "lineas": 35,
+   "objetivo": "suavizado",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {},
+   "tiempo_agotado": true,
+   "pasa": false,
+   "errores_sim": "el simulador no termina",
+   "segundos_banco": 120.2,
+   "tipo_fallo": "latencia",
+   "segundos_juez": 120.2
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 6.6,
+   "tokens": 366,
+   "tokens_prompt": 1844,
+   "lineas": 35,
+   "objetivo": "suavizado",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {},
+   "tiempo_agotado": true,
+   "pasa": false,
+   "errores_sim": "el simulador no termina",
+   "segundos_banco": 120.2,
+   "tipo_fallo": "latencia",
+   "segundos_juez": 120.2
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

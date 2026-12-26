@@ -1,0 +1,65 @@
+El problema se debe a que la condición `rx_fin & (pid_complemento == rx_dato[7:4])` no está siendo evaluada correctamente.
+
+La condición `rx_pid_ok` debe ser igual a 1 cuando los 4 bits altos del primer byte del paquete son el complemento de los 4 bajos. Sin embargo, en la actual implementación, la condición se evalúa solo cuando `rx_fin` es igual a 1.
+
+Para solucionar este problema, podemos utilizar un bloque de siempre para calcular la condición `rx_pid_ok` y almacenarla en una variable de registro. Luego, podemos utilizar esta variable para evaluar la condición en el ciclo siguiente.
+
+Aquí te dejo el código corregido:
+```verilog
+module usb_pid(
+    input clk,
+    input rst,
+    input [1:0] dp_i,
+    input dn_i,
+    output reg rx_val,
+    output reg [7:0] rx_dato,
+    output reg rx_fin,
+    output reg rx_crc16_ok,
+    output reg rx_crc5_ok,
+    output reg rx_err,
+    output reg rx_pid_ok
+);
+
+// Instancia del módulo usb_linea
+usb_linea linea(
+    .clk(clk),
+    .rst(rst),
+    .dp_i(dp_i),
+    .dn_i(dn_i),
+    .rx_val(rx_val),
+    .rx_dato(rx_dato),
+    .rx_fin(rx_fin),
+    .rx_crc16_ok(rx_crc16_ok),
+    .rx_crc5_ok(rx_crc5_ok),
+    .rx_err(rx_err)
+);
+
+// Compara el PID recibido con su complemento
+reg [7:0] pid_complemento;
+always @(posedge clk) begin
+    if (rst) pid_complemento <= 8'b0;
+    else pid_complemento <= ~rx_dato[3:0];
+end
+
+// Almacena la condición rx_pid_ok en una variable de registro
+reg [1:0] pid_ok_reg;
+always @(posedge clk) begin
+    if (rst) pid_ok_reg <= 2'b00;
+    else begin
+        if (rx_fin & (pid_complemento == rx_dato[7:4])) begin
+            pid_ok_reg <= 2'b01;
+        end
+        else begin
+            pid_ok_reg <= 2'b00;
+        end
+    end
+end
+
+// Utiliza la variable de registro para evaluar la condición rx_pid_ok
+assign rx_pid_ok = pid_ok_reg[0];
+
+endmodule
+```
+En este código, se ha agregado un bloque de siempre para calcular la condición `rx_pid_ok` y almacenarla en una variable de registro `pid_ok_reg`. Luego, se utiliza esta variable para evaluar la condición en el ciclo siguiente. La condición `rx_pid_ok` debe ser igual a 1 cuando los 4 bits altos del primer byte del paquete son el complemento de los 4 bajos.
+
+Espero que esto solucione el problema. ¡Si tienes alguna pregunta o necesitas más ayuda, no dudes en preguntar!

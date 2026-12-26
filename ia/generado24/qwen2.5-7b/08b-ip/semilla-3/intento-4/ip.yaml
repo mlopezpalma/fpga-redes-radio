@@ -1,0 +1,55 @@
+nombre: producto_q
+titulo: Producto Q
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: producto_q
+  ficheros: [rtl/producto_q.v]
+  reloj: clk
+parametros:
+  W: {valor: 16, descripcion: anchos de entrada y salida}
+  F: {valor: 15, expone: true, descripcion: bits fraccionales}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el núcleo mientras vale 1}
+  - {nombre: A, acceso: rw, reset: 0, puerto: a, descripcion: entrada A (con signo)}
+  - {nombre: B, acceso: rw, reset: 0, puerto: b, descripcion: entrada B (con signo)}
+  - {nombre: E, acceso: ro, puerto: e, descripcion: salida E (con signo, registrada)}
+flujos:
+  entrada:
+    - nombre: x
+      datos: a
+      valido: en
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: y
+      datos: e
+      valido: y_val
+      listo: ...
+interrupciones:
+  - {nombre: irq, fuente: [CTRL.EN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: onda, puerto: en, descripcion: señal de pulso para habilitar el núcleo, reposo: 0}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "producto(x.a, x.b, W=16, F=15)"}
+    - nombre: empate
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32768]*9 + [0]*45"}
+      salidas: {y: "producto(x.a, x.b, W=16, F=15)"}
+    - nombre: saturación
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32768]*9 + [0]*45"}
+      salidas: {y: "producto(x.a, x.b, W=16, F=15)"}
+    - nombre: negativos
+      programa: {CTRL.EN: 1}
+      entradas: {x: "-[32768]*9 + [-0]*45"}
+      salidas: {y: "producto(x.a, x.b, W=16, F=15)"}

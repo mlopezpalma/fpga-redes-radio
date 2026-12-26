@@ -1,0 +1,66 @@
+El problema es que la IP está esperando un reloj `wclk` sincronizado con el reloj del dominio `wclk`, pero el núcleo no tiene ese puerto.
+
+Aquí está el fichero `ip.yaml` corregido:
+
+```yaml
+nombre: coma_fija
+titulo: Coma fija de 16 bits
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: coma_fija
+  ficheros: [rtl/coma_fija.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  WA: {valor: 16, descripcion: ancho de entrada a}
+  FA: {valor: 15, descripcion: fraccionarios de entrada a}
+  WB: {valor: 16, descripcion: ancho de entrada b}
+  FB: {valor: 15, descripcion: fraccionarios de entrada b}
+  WO: {valor: 16, descripcion: ancho de salida y}
+  FO: {valor: 15, descripcion: fraccionarios de salida y}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el núcleo}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: conteo de ciclos}
+flujos:
+  entrada:
+    - nombre: x
+      datos: a
+      valido: x_val
+      listo: "~llena"
+      ultimo: tlast
+      signo: true
+      reloj: clk
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: tready
+      pide: lee
+      latencia: 3
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.DESB], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.multiplica(x, b, WA=16, FA=15, WB=16, FB=15, WO=16, FO=15)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

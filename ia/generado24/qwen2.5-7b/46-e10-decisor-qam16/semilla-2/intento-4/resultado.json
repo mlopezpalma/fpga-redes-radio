@@ -1,0 +1,33 @@
+{
+ "intento": 4,
+ "segundos_generacion": 6.5,
+ "tokens": 360,
+ "tokens_prompt": 2190,
+ "lineas": 35,
+ "objetivo": "decisor_qam16",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_decisor_qam16/icarus": {
+   "pasan": 0,
+   "fallan": 3,
+   "segundos": 0.6
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 3,
+  "senales": [
+   "d_val"
+  ],
+  "tipo": "latencia",
+  "desfase": -1,
+  "prueba": "test_decisor_qam16"
+ },
+ "errores_sim": "ecisor_qam16.bordes failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_decisor_qam16.py\", line 66, in bordes\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_decisor_qam16.aleatoria (2/3)\nWARNING  cocotb.regression                  test_decisor_qam16.aleatoria failed\n                                                          File \"test_decisor_qam16.py\", line 75, in aleatoria\n                                                            assert np.array_equal(d, ref), f\"{int(np.sum(d != ref))} decisiones distintas del modelo\"\n                                                        AssertionError: 1408 decisiones distintas del modelo\n                                                        assert False\n                                                         +  where False = <function array_equal at 0x795620688ab0>(array([ 0,  0,  0, ..., 12, 12, 12], shape=(1500,)), array([ 4,  0,  1, ..., 15, 15,  4], shape=(1500,)))\n                                                            16-QAM de extremo a extremo: sin ruido no hay errores; con Eb/N0 = 10 dB, BER cerca de la teoría.\nWARNING  cocotb.regression                  test_decisor_qam16.cadena failed\n                                                          File \"test_decisor_qam16.py\", line 86, in cadena\n                                                        AssertionError: 2824 decisiones distintas del modelo\n                                                         +  where False = <function array_equal at 0x795620688ab0>(array([ 0,  0, 15, ...,  0, 12, 12], shape=(3006,)), array([ 5, 15,  7, ...,  2,  2,  5], shape=(3006,)))\n                                                        ** test_decisor_qam16.bordes      FAIL          40.00           0.00      59047.30  **\n                                                        ** test_decisor_qam16.aleatoria   FAIL       15040.00           0.11     135820.42  **\n                                                        ** test_decisor_qam16.cadena      FAIL       30100.00           0.21     144412.75  **\n                                                        **************************************************************************************",
+ "segundos_banco": 1.0,
+ "tipo_fallo": "latencia"
+}

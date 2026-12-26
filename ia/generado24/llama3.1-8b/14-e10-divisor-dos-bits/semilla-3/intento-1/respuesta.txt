@@ -1,0 +1,78 @@
+Aquí está el código en Verilog-2005 sintetizable para el divisor de dos bits:
+```verilog
+module divisor_dos_bits #(
+  parameter W = 32
+) (
+  input clk,
+  input rst,
+  output reg ocupado,
+  output [W-1:0] cociente,
+  output [W-1:0] resto,
+  output waitrequest,
+  input [2:0] avs_address,
+  input avs_read,
+  input avs_write,
+  input [31:0] avs_writedata,
+  input [3:0] avs_byteenable,
+  output reg readdata
+);
+
+reg [W-1:0] dividendo, divisor;
+reg [W-1:0] q, r;
+reg [W-1:0] tray;
+
+always @(posedge clk) begin
+  if (rst) begin
+    ocupado <= 0;
+    cociente <= 2**W - 1;
+    resto <= 0;
+    dividendo <= 0;
+    divisor <= 0;
+    q <= 0;
+    r <= 0;
+    tray <= 0;
+  end else if (avs_address == 3) begin
+    ocupado <= 1;
+    cociente <= 0;
+    resto <= 0;
+    divisor <= avs_writedata & avs_byteenable;
+    q <= dividendo;
+    r <= 0;
+    tray <= 0;
+  end else if (avs_address == 4 && avs_read) begin
+    readdata <= cociente;
+  end else if (avs_address == 5 && avs_read) begin
+    readdata <= resto;
+  end else if (ocupado && avs_address != 3) begin
+    ocupado <= 1;
+    r <= (r << 1) | q[W-1];
+    q <= (q << 1) | (r >= divisor);
+    r <= ((r - divisor) & ((1 << W) - 1)) if (r >= divisor) else r;
+    cociente <= q;
+    resto <= r;
+  end
+end
+
+always @(*) begin
+  waitrequest = ocupado && avs_address in {2, 3, 4, 5} && !(avs_read || avs_write);
+end
+
+endmodule
+```
+Este módulo tiene los siguientes componentes:
+
+* `divisor_dos_bits`: el nombre del módulo.
+* `W`: un parámetro que indica la anchura de los registros (32 bits por defecto).
+* `clk`, `rst`: entradas que indican el reloj y el reset del sistema, respectivamente.
+* `ocupado`, `cociente`, `resto`: salidas que muestran el estado actual de la división.
+* `waitrequest`: una salida que indica si se está esperando a que termine la operación de división.
+* `avs_address`, `avs_read`, `avs_write`, `avs_writedata`, `avs_byteenable`, `readdata`: entradas que corresponden al agente Avalon-MM.
+
+El módulo tiene dos bloques de código:
+
+1. El bloque `always @(posedge clk)` es un bloque de sincronización que se ejecuta en cada flanco de subida del reloj (`clk`). Aquí se actualizan los valores de las salidas y se procesa la lógica de la división.
+2. El bloque `always @(*)` es un bloque combinacional que se ejecuta en cada ciclo de tiempo. Aquí se calcula el valor de la salida `waitrequest`.
+
+El módulo utiliza registros para almacenar los valores intermedios de la división, como `dividendo`, `divisor`, `q` y `r`. La lógica de la división se implementa utilizando operaciones bit a bit.
+
+Espero que esto te ayude. ¡Si tienes alguna pregunta o necesitas más ayuda, no dudes en preguntar!

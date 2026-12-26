@@ -1,0 +1,45 @@
+nombre: espectrograma
+titulo: Espectrograma Mel Logarítmico
+version: "1.0"
+nucleo:
+  modulo: espectrograma_ts
+  ficheros: [rtl/espectrograma_ts.v]
+  datos: [rtl/hann.hex, rtl/bandas.hex, rtl/tablas_pkg.vhd]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  N:     {valor: 256, descripcion: puntos de la FFT y muestras por trama}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Inicia el procesamiento}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: Contador de tramas}
+flujos:
+  entrada:
+    - nombre: x
+      datos: ent_x
+      valido: ent_val
+      signo: true
+  salida:
+    - nombre: l
+      datos: sal_l
+      valido: sal_val
+      pide: lee
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: rst_nucleo, puerto: rst_nucleo, descripcion: Reset del núcleo}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {l: "modelo.espectrograma(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}

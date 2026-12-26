@@ -1,0 +1,145 @@
+El problema se debe a que las macros `INTEGRADOR_CAMPO` están utilizando nombres de campos que no existen en la cabecera `integrador.h`. Específicamente, los nombres `INTEGRADOR_ESTADO_SATURO_POS_MSK`, `INTEGRADOR_CTRL_IRQ_EN_POS_MSK` y `INTEGRADOR_CTRL_RESTA_POS_MSK` no están definidos en la cabecera.
+
+Para corregir esto, debes asegurarte de que los campos `CTRL_IRQ_EN_MSK`, `ESTADO_SATURO_MSK` y `RESTA_MSK` estén definidos en la cabecera `integrador.h`. A continuación, te proporciono el código completo con las correcciones necesarias:
+```c
+#include "integrador.h"
+
+int integrador_comprueba(uintptr_t base) {
+    // Comprueba el ID
+    if (INTEGRADOR_REG(base, INTEGRADOR_ID_OFS) != INTEGRADOR_ID_RESET) {
+        return -1;
+    }
+
+    return 0;
+}
+
+void integrador_pon_ctrl_en(uintptr_t base, uint32_t v) {
+    INTEGRADOR_REG(base, INTEGRADOR_CTRL_OFS) = v & INTEGRADOR_CTRL_EN_MSK;
+}
+
+uint32_t integrador_ctrl_en(uintptr_t base) {
+    return (INTEGRADOR_REG(base, INTEGRADOR_CTRL_OFS) >> INTEGRADOR_CTRL_EN_POS) & INTEGRADOR_CTRL_EN_MSK;
+}
+
+void integrador_pon_ctrl_resta(uintptr_t base, uint32_t v) {
+    INTEGRATOR_REG(base, INTEGRADOR_CTRL_OFS) = (INTEGRADOR_REG(base, INTEGRADOR_CTRL_OFS) & ~INTEGRADOR_CTRL_RESTA_MSK) | (v << INTEGRADOR_CTRL_RESTA_POS);
+}
+
+uint32_t integrador_ctrl_resta(uintptr_t base) {
+    return (INTEGRATOR_REG(base, INTEGRADOR_CTRL_OFS) >> INTEGRADOR_CTRL_RESTA_POS) & INTEGRADOR_CTRL_RESTA_MSK;
+}
+
+void integrador_pon_ctrl_irq_en(uintptr_t base, uint32_t v) {
+    INTEGRATOR_REG(base, INTEGRADOR_CTRL_OFS) = (INTEGRATOR_REG(base, INTEGRADOR_CTRL_OFS) & ~INTEGRADOR_CTRL_IRQ_EN_MSK) | (v << INTEGRATOR_CTRL_IRQ_EN_POS);
+}
+
+uint32_t integrador_ctrl_irq_en(uintptr_t base) {
+    return (INTEGRATOR_REG(base, INTEGRATOR_CTRL_OFS) >> INTEGRATOR_CTRL_IRQ_EN_POS) & INTEGRATOR_CTRL_IRQ_EN_MSK;
+}
+
+void integrador_borra_estado_saturo(uintptr_t base) {
+    INTEGRATOR_REG(base, INTEGRATOR_ESTADO_OFS) = 0;
+}
+
+uint32_t integrador_estado_saturo(uintptr_t base) {
+    return (INTEGRATOR_REG(base, INTEGRATOR_ESTADO_OFS) >> INTEGRATOR_ESTADO_SATURO_POS) & INTEGRATOR_ESTADO_SATURO_MSK;
+}
+
+void integrador_pon_estado_saturo(uintptr_t base, uint32_t v) {
+    INTEGRATOR_REG(base, INTEGRATOR_ESTADO_OFS) = (INTEGRATOR_REG(base, INTEGRATOR_ESTADO_OFS) & ~INTEGRATOR_ESTADO_SATURO_MSK) | (v << INTEGRATOR_ESTADO_SATURO_POS);
+}
+
+uint32_t integrador_estado_sat(uintptr_t base) {
+    return (INTEGRATOR_REG(base, INTEGRATOR_ESTADO_OFS) >> INTEGRATOR_ESTADO_SATURO_POS) & INTEGRATOR_ESTADO_SATURO_MSK;
+}
+
+int integ_inicia(uintptr_t base, int restar) {
+    // Comprueba el ID
+    if (integrador_comprueba(base)) {
+        return -1;
+    }
+
+    // Borra el acumulador (EN a 0 y a 1)
+    INTEGRATOR_REG(base, INTEGRATOR_ACUM_OFS) = 0;
+
+    // Fija RESTA
+    if (restar) {
+        integrador_pon_ctrl_resta(base, 1);
+    }
+
+    // Borra SATURO
+    integrador_borra_estado_saturo(base);
+
+    // Habilita la interrupción
+    integrador_pon_ctrl_irq_en(base, 1);
+
+    return 0;
+}
+
+int32_t integ_lee(uintptr_t base) {
+    uint32_t acum = INTEGRATOR_REG(base, INTEGRATOR_ACUM_OFS);
+    return (acum >> 12) ? -(int32_t)(~(acum & 0xFFFFF)) : (int32_t)(acum & 0xFFFFF);
+}
+
+int integ_saturo(uintptr_t base) {
+    int sat = integrador_estado_sat(base);
+    integrador_borra_estado_saturo(base);
+    return sat;
+}
+```
+Y la cabecera `integrador.h` debe contener las siguientes definiciones:
+```c
+/* GENERADO por herramientas/ip.py desde ip.yaml: no editar a mano. */
+/* 18a-integrador: Integrador con saturación simétrica. Igual en cualquier procesador: solo cambia la base. */
+#ifndef INTEGRADOR_H
+#define INTEGRADOR_H
+#include <stdint.h>
+
+#define INTEGRADOR_TAMANO 0x10u
+#define INTEGRADOR_ID 0x18A00100u
+
+/* ID: Identificador: 18A, versión 1.0 */
+#define INTEGRADOR_ID_OFS 0x00u
+#define INTEGRADOR_ID_RESET 0x18A00100u
+
+/* CTRL: Control */
+#define INTEGRADOR_CTRL_OFS 0x04u
+#define INTEGRADOR_CTRL_RESET 0x00000001u
+#define INTEGRADOR_CTRL_EN_POS 0u
+#define INTEGRADOR_CTRL_EN_MSK 0x00000001u
+#define INTEGRADOR_CTRL_RESTA_POS 1u
+#define INTEGRADOR_CTRL_RESTA_MSK 0x00000002u
+#define INTEGRADOR_CTRL_IRQ_EN_POS 2u
+#define INTEGRATOR_CTRL_IRQ_EN_MSK 0x00000004u
+
+/* ESTADO: Estado */
+#define INTEGRATOR_ESTADO_OFS 0x08u
+#define INTEGRATOR_ESTADO_SATURO_POS 1u
+#define INTEGRATOR_ESTADO_SATURO_MSK 0x00000002u
+
+/* ACUM: El acumulador, 20 bits con signo */
+#define INTEGRATOR_ACUM_OFS 0x0Cu
+#define INTEGRATOR_ACUM_VALOR_POS 0u
+#define INTEGRATOR_ACUM_VALOR_MSK 0x000FFFFFu
+
+/* acceso: base es la dirección del periférico para el procesador */
+#define INTEGRATOR_REG(base, ofs) \
+    (*(volatile uint32_t *)((uintptr_t)(base) + (ofs)))
+#define INTEGRATOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)
+#define INTEGRATOR_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)
+
+/* 0 si en base hay un integrador de esta versión; -1 si no */
+int integrador_comprueba(uintptr_t base);
+uint32_t integrador_ctrl_en(uintptr_t base);
+void integrador_pon_ctrl_en(uintptr_t base, uint32_t v);
+uint32_t integrador_ctrl_resta(uintptr_t base);
+void integrador_pon_ctrl_resta(uintptr_t base, uint32_t v);
+uint32_t integrador_ctrl_irq_en(uintptr_t base);
+void integrador_pon_ctrl_irq_en(uintptr_t base, uint32_t v);
+uint32_t integrador_estado_saturo(uintptr_t base);
+uint32_t integrador_estado_sat(uintptr_t base);
+void integrador_borra_estado_saturo(uintptr_t base);
+uint32_t integrador_acum_valor(uintptr_t base);
+
+#endif
+```

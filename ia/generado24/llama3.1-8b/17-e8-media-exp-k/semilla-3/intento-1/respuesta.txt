@@ -1,0 +1,40 @@
+Aquí te dejo el código en Verilog-2005 sintetizable para la media exponencial de 17a con K elegido en cada muestra:
+```verilog
+module media_exp_k(
+    input clk,
+    input rst,
+    input [W-1:0] x,
+    input x_val,
+    input [KB-1:0] k,
+    output reg [W+G-1:0] y,
+    output reg y_val
+);
+
+reg [W+G-1:0] acc;
+reg v1;
+
+always @(posedge clk) begin
+    if (rst) begin
+        acc <= 0;
+        v1 <= 0;
+        y <= 0;
+        y_val <= 0;
+    end else begin
+        // Actualizar la media exponencial
+        if (x_val) begin
+            acc <= acc + (((x << G) - acc) >> k);
+        end
+
+        // Redondear hacia abajo a W+G bits
+        y <= (acc + (1 << (G - 1))) >> G;
+
+        // Actualizar la validez
+        v1 <= x_val;
+    end
+end
+
+endmodule
+```
+Este módulo utiliza un conjunto de registros para almacenar la media exponencial actual, la validez actual y el resultado final. El análisis se realiza en cada ciclo de reloj, tomando en cuenta la entrada `x`, la válida `x_val` y la entrada `k`. El resultado final es una señal de salida `y` con W+G bits.
+
+Recuerda que este código debería ser sintetizado para generar un circuito digital FPGA.

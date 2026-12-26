@@ -1,0 +1,54 @@
+El error de simulación sugiere que hay un problema con la forma en que se realiza la multiplicación y la suma en el módulo Verilog. El problema podría estar relacionado con cómo se manejan los datos de entrada y la operación de multiplicación. Vamos a corregir esto:
+
+1. Asegurémonos de que `x` e `w` sean correctamente manejados como enteros.
+2. Usaremos una multiplicación bit por bit en lugar de un producto directo.
+3. Ajustaremos la lógica para asegurar que el resultado sea correcto.
+
+Aquí está el código corregido:
+
+```verilog
+module neurona_pot2 #(parameter BX=8, parameter BW=8, parameter NLOG=8, parameter WA=BX+BW+NLOG+1) (
+    input wire clk,
+    input wire rst,
+    input wire val,
+    input wire primero,
+    input wire ultimo,
+    input wire [BX-1:0] x,
+    input wire [BW-1:0] w,
+    input wire [WA-1:0] sesgo,
+    input wire [5:0] desp,
+    output reg [BX-1:0] y,
+    output reg val_sal
+);
+    reg [WA-1:0] acc;
+    reg [7:0] t;
+
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
+            acc <= 0;
+            t <= 0;
+            y <= 0;
+            val_sal <= 0;
+        end else if (val & primero & ~ultimo) begin
+            // Perform the multiplication and addition
+            acc = sesgo + (x * w);
+            // Right shift by (desp - 1)
+            t <= {acc[WA-1:BW] >> (desp - 1)};
+            // Floor division by 2^desp and add 1/2
+            y <= ((t + 1) >> 1);
+            val_sal <= 0;
+        end else if (~primero & ~ultimo) begin
+            y <= y;
+            val_sal <= 1;
+        end else if (~primero & ultimo) begin
+            y <= t;
+            val_sal <= 1;
+        end
+    end
+
+endmodule
+```
+
+Asegúrate de que `x * w` se interprete correctamente como una operación bit a bit. En Verilog, la multiplicación automática de dos números de bits no es directa, por lo que podrías necesitar implementar una función personalizada para la multiplicación si es necesario. Sin embargo, en este caso, simplemente asegurémonos de que `x` y `w` se manejen correctamente.
+
+Si aún tienes problemas, asegúrate de que los datos de entrada sean manejados correctamente y que las operaciones bit a bit estén implementadas correctamente.

@@ -1,0 +1,44 @@
+O     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_corrector.un_bit (1/2)
+     0.00ns WARNING  gpi                                VPI: Not able to map type vpiNamedBegin(33) to object.
+     0.00ns WARNING  gpi                                Unable to create $ivl_for_loop0 via any registered implementation
+     0.00ns WARNING  gpi                                VPI: Not able to map type vpiNamedBegin(33) to object.
+     0.00ns WARNING  gpi                                Unable to create $ivl_for_loop2 via any registered implementation
+     0.00ns WARNING  gpi                                VPI: Not able to map type vpiNamedBegin(33) to object.
+     0.00ns WARNING  gpi                                Unable to create $ivl_for_loop3 via any registered implementation
+     0.00ns WARNING  gpi                                VPI: Not able to map type vpiNamedBegin(33) to object.
+     0.00ns WARNING  gpi                                Unable to create $ivl_for_loop4 via any registered implementation
+     0.00ns WARNING  cocotb.regression                  test_corrector.un_bit failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/50-e9-corrector/semilla-3/intento-3/hdl/50-e9-corrector/tb/test_corrector.py", line 44, in un_bit
+                                                            await prueba(dut, casos)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/50-e9-corrector/semilla-3/intento-3/hdl/50-e9-corrector/tb/test_corrector.py", line 19, in prueba
+                                                            dut.val.value = 0
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: corrector contains no child object named val
+     0.00ns INFO     cocotb.regression                  running test_corrector.aleatoria (2/2)
+                                                            Semilla 45: mensajes válidos con 0, 1 o 2 bits cambiados; con dos, el modelo dice qué hacer.
+     0.00ns WARNING  cocotb.regression                  test_corrector.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/50-e9-corrector/semilla-3/intento-3/hdl/50-e9-corrector/tb/test_corrector.py", line 66, in aleatoria
+                                                            await prueba(dut, casos)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/50-e9-corrector/semilla-3/intento-3/hdl/50-e9-corrector/tb/test_corrector.py", line 19, in prueba
+                                                            dut.val.value = 0
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: corrector contains no child object named val
+     0.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_corrector.un_bit          FAIL           0.00           0.00          0.00  **
+                                                        ** test_corrector.aleatoria       FAIL           0.00           0.01          0.00  **
+                                                        **************************************************************************************
+                                                        ** TESTS=2 PASS=0 FAIL=2 SKIP=0                  0.00           0.01          0.08  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/llama3.1-8b/50-e9-corrector/s3-k3/50-e9-corrector/icarus-test_corrector/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_corrector/icarus": {"pasan": 0, "fallan": 2, "segundos": 0.2}}}
+/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/50-e9-corrector/semilla-3/intento-3/hdl/50-e9-corrector/rtl/generado.v:24: warning: extra digits given for sized hex constant.
+/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/50-e9-corrector/semilla-3/intento-3/hdl/50-e9-corrector/rtl/generado.v:24: warning: Numeric constant truncated to 24 bits.

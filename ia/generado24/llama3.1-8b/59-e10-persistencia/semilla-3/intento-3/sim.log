@@ -1,0 +1,42 @@
+6_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.10.19 interpreter at /home/manuel/.venvs/fpga/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798238133
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_persistencia.golpe_y_vibracion (1/2)
+                                                            Un golpe suelto no dispara; tres vibraciones seguidas sí; tres normales la apagan.
+   155.00ns WARNING  cocotb.regression                  test_persistencia.golpe_y_vibracion failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/59-e10-persistencia/semilla-3/intento-3/hdl/59-e10-persistencia/tb/test_persistencia.py", line 35, in golpe_y_vibracion
+                                                            sal = await ejecuta(dut, [0, 0, 1, 0, 0, 2, 2, 2, 2, 0, 0, 0, 0])
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/59-e10-persistencia/semilla-3/intento-3/hdl/59-e10-persistencia/tb/test_persistencia.py", line 28, in ejecuta
+                                                            assert sal == modelo.persistencia(clases), "distinto del modelo"
+                                                        AssertionError: distinto del modelo
+                                                        assert [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), ...] == [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), ...]
+                                                         +  where [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), ...] = <function persistencia at 0x706c8f6e17e0>([0, 0, 1, 0, 0, 2, ...])
+                                                         +    where <function persistencia at 0x706c8f6e17e0> = modelo.persistencia
+   155.00ns INFO     cocotb.regression                  running test_persistencia.aleatoria (2/2)
+                                                            Trescientas clases al azar, en rachas, con un 30 % de ciclos vacíos (semilla 53).
+  4300.00ns WARNING  cocotb.regression                  test_persistencia.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/59-e10-persistencia/semilla-3/intento-3/hdl/59-e10-persistencia/tb/test_persistencia.py", line 46, in aleatoria
+                                                            await ejecuta(dut, c[:300], rng)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/59-e10-persistencia/semilla-3/intento-3/hdl/59-e10-persistencia/tb/test_persistencia.py", line 28, in ejecuta
+                                                            assert sal == modelo.persistencia(clases), "distinto del modelo"
+                                                        AssertionError: distinto del modelo
+                                                        assert [(0, 0), (0, 0), (0, 0), (1, 1), (1, 1), (1, 1), ...] == [(0, 0), (0, 0), (1, 1), (1, 1), (1, 1), (1, 1), ...]
+                                                         +  where [(0, 0), (0, 0), (1, 1), (1, 1), (1, 1), (1, 1), ...] = <function persistencia at 0x706c8f6e17e0>([1, 1, 1, 1, 3, 3, ...])
+                                                         +    where <function persistencia at 0x706c8f6e17e0> = modelo.persistencia
+  4300.00ns INFO     cocotb.regression                  *********************************************************************************************
+                                                        ** TEST                                 STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *********************************************************************************************
+                                                        ** test_persistencia.golpe_y_vibracion   FAIL         155.00           0.00     117067.54  **
+                                                        ** test_persistencia.aleatoria           FAIL        4145.00           0.02     185093.01  **
+                                                        *********************************************************************************************
+                                                        ** TESTS=2 PASS=0 FAIL=2 SKIP=0                      4300.00           0.02     175702.96  **
+                                                        *********************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/llama3.1-8b/59-e10-persistencia/s3-k3/59-e10-persistencia/icarus-test_persistencia/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_persistencia/icarus": {"pasan": 0, "fallan": 2, "segundos": 0.2}}}

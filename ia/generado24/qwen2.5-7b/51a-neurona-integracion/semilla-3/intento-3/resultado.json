@@ -1,0 +1,14 @@
+{
+ "intento": 3,
+ "segundos_generacion": 10.0,
+ "tokens": 548,
+ "tokens_prompt": 2758,
+ "espera_cerrojo": 0.0,
+ "lineas": 61,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "sin la cabecera",
+ "errores": "neurona.c: In function ‘neurona_programa’:\nneurona.c:28:9: error: implicit declaration of function ‘neurona_pon_m0_valor’ [-Werror=implicit-function-declaration]\n   28 |         neurona_pon_m0_valor(base, m0);\n      |         ^~~~~~~~~~~~~~~~~~~~\nneurona.c:29:9: error: implicit declaration of function ‘neurona_pon_desp_valor’ [-Werror=implicit-function-declaration]\n   29 |         neurona_pon_desp_valor(base, desp);\n      |         ^~~~~~~~~~~~~~~~~~~~~~\nneurona.c: In function ‘main’:\nneurona.c:37:44: error: ‘NEURONA_TAMANO’ undeclared (first use in this function)\n   37 |     uintptr_t base = (uintptr_t)mmap(NULL, NEURONA_TAMANO, PROT_READ | PROT_WRITE, MAP_SHARED, 3, 0); // Simulación del mapa\n      |                                            ^~~~~~~~~~~~~~\nneurona.c:37:44: note: each undeclared identifier is reported only once for each function it appears in\nneurona.c:43:9: error: implicit declaration of function ‘neurona_comprueba’ [-Werror=implicit-function-declaration]\n   43 |     if (neurona_comprueba(base) != 0) {\n      |         ^~~~~~~~~~~~~~~~~\nneurona.c:51:16: error: implicit declaration of function ‘NEURONA_REG’ [-Werror=implicit-function-declaration]\n   51 |                NEURONA_REG(base, NEURONA_M0_OFS), NEURONA_REG(base, NEURONA_DESP_OFS));\n      |                ^~~~~~~~~~~\nneurona.c:51:34: error: ‘NEURONA_M0_OFS’ undeclared (first use in this function)\n   51 |                NEURONA_REG(base, NEURONA_M0_OFS), NEURONA_REG(base, NEURONA_DESP_OFS));\n      |                                  ^~~~~~~~~~~~~~\nneurona.c:51:69: error: ‘NEURONA_DESP_OFS’ undeclared (first use in this function)\n   51 |                NEURONA_REG(base, NEURONA_M0_OFS), NEURONA_REG(base, NEURONA_DESP_OFS));\n      |                                                                     ^~~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

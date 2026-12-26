@@ -1,0 +1,90 @@
+Aquí te dejo el código en Verilog-2005 sintetizable para el correlador de 16a con detector de umbral registrado:
+```verilog
+// Correlador de 16a con detector de umbral registrado
+module correlador_umbral(
+    input  wire clk, rst,
+    input  wire val,
+    input  signed [B-1:0] x,
+    output reg y,
+    output reg det,
+    output reg listo
+);
+
+parameter LN = 6;
+parameter B = 8;
+parameter W = 2*B+LN;
+parameter UMBRAL = 259416;
+
+// Coeficientes del correlador en ROM síncrona
+reg signed [W-1:0] c[W];
+initial begin
+    $readmemh("coef.hex", c);
+end
+
+// Registros de estado
+reg bloque_actual = 0;
+reg listo_anterior = 0;
+
+always @(posedge clk) begin
+    if (rst) begin
+        bloque_actual <= 0;
+        y <= 0;
+        det <= 0;
+        listo <= 0;
+        listo_anterior <= 0;
+    end else begin
+        if (val && ~bloque_actual) begin
+            // Leer coeficientes del ROM síncrona
+            c[W-1] = c[B-1];
+            y <= 0;
+            det <= 0;
+            bloque_actual <= 1;
+            listo <= 0;
+        end else if (val && bloque_actual) begin
+            // Procesar la muestra actual
+            y <= y + c[B-1]*x;
+            det <= det + (y > UMBRAL);
+            bloque_actual <= bloque_actual + 1;
+            listo <= det;
+            listo_anterior <= listo;
+        end else if (~val && bloque_actual) begin
+            // Final del bloque actual
+            y <= 0;
+            det <= 0;
+            bloque_actual <= 0;
+            listo <= 0;
+            listo_anterior <= 0;
+        end
+    end
+end
+
+// Salida de la suma del bloque
+assign y = {W{y[W-1]}}[LN-1:0];
+
+endmodule
+```
+Este código define el módulo `correlador_umbral` que implementa el correlador de 16a con detector de umbral registrado. El módulo tiene los siguientes parámetros:
+
+* `LN`: Largo del bloque (6 en este caso)
+* `B`: Ancho de la muestra (8 en este caso)
+* `W`: Ancho total del correlador (2*B+LN en este caso)
+* `UMBRAL`: Umbral para el detector de umbral (259416 en este caso)
+
+El módulo tiene los siguientes puertos:
+
+* `clk` y `rst`: Síncrono y reseteo
+* `val`: Entrada de valor (1 si hay una muestra válida, 0 en otro caso)
+* `x`: Entrada de la muestra actual con signo
+* `y`: Salida de la suma del bloque actual
+* `det`: Salida del detector de umbral (1 si la suma del bloque supera el umbral, 0 en otro caso)
+* `listo`: Salida de listo (1 cuando se completa un bloque)
+
+El módulo utiliza una ROM síncrona para leer los coeficientes del correlador. Los coeficientes son leídos desde un archivo llamado `coef.hex` que debe estar disponible en el directorio actual.
+
+El módulo utiliza varios registros de estado para mantener la información sobre el bloque actual y el detector de umbral. El registro `bloque_actual` indica si se está procesando una muestra válida o no, mientras que el registro `listo_anterior` indica si se completó un bloque en el ciclo anterior.
+
+El módulo utiliza un bucle `always @(posedge clk)` para actualizar los registros de estado y las salidas del módulo en función de la entrada de valor (`val`) y la muestra actual (`x`). El bucle utiliza varias condiciones para determinar qué acción realizar en función de la entrada de valor y el estado actual del bloque.
+
+Finalmente, el módulo asigna la salida de la suma del bloque a un registro llamado `y` que tiene un ancho de `LN`. La salida del detector de umbral se asigna a un registro llamado `det` que es una función booleana que devuelve 1 si la suma del bloque supera el umbral y 0 en otro caso. La salida de listo se asigna a un registro llamado `listo` que indica cuando se completa un bloque.
+
+Espero que esto te ayude. ¡Si tienes alguna pregunta o necesitas más ayuda, no dudes en preguntar!

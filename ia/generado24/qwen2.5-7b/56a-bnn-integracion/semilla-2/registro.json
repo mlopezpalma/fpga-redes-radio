@@ -1,0 +1,78 @@
+{
+ "id": "56a-bnn-integracion",
+ "capitulo": 56,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "ip/sw/bnn.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 11.2,
+   "tokens": 627,
+   "tokens_prompt": 1133,
+   "espera_cerrojo": 0.0,
+   "lineas": 75,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "bnn.c: In function ‘bnn_espera’:\nbnn.c:14:21: error: storage size of ‘start’ isn’t known\n   14 |     struct timespec start, now;\n      |                     ^~~~~\nbnn.c:14:28: error: storage size of ‘now’ isn’t known\n   14 |     struct timespec start, now;\n      |                            ^~~\nbnn.c:16:5: error: implicit declaration of function ‘clock_gettime’ [-Werror=implicit-function-declaration]\n   16 |     clock_gettime(CLOCK_REALTIME, &start);\n      |     ^~~~~~~~~~~~~\nbnn.c:16:19: error: ‘CLOCK_REALTIME’ undeclared (first use in this function)\n   16 |     clock_gettime(CLOCK_REALTIME, &start);\n      |                   ^~~~~~~~~~~~~~\nbnn.c:16:19: note: each undeclared identifier is reported only once for each function it appears in\nbnn.c:18:9: error: implicit declaration of function ‘nanosleep’ [-Werror=implicit-function-declaration]\n   18 |         nanosleep(&now, &now); // Sleep for 1ms\n      |         ^~~~~~~~~\nbnn.c:14:28: error: unused variable ‘now’ [-Werror=unused-variable]\n   14 |     struct timespec start, now;\n      |                            ^~~\nbnn.c:14:21: error: unused variable ‘start’ [-Werror=unused-variable]\n   14 |     struct timespec start, now;\n      |                     ^~~~~\nbnn.c: In function ‘main’:\nbnn.c:52:22: error: initialization of ‘uintptr_t’ {aka ‘long unsigned int’} from ‘void *’ makes integer from pointer without a cast [-Werror=int-conversion]\n   52 |     uintptr_t base = mmap(NULL, BNN_TAMANO, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);\n      |                      ^~~~\nbnn.c:53:14: error: comparison between pointer and integer [-Werror]\n   53 |     if (base == MAP_FAILED) {\n      |              ^~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 16.1,
+   "tokens": 894,
+   "tokens_prompt": 2305,
+   "espera_cerrojo": 0.0,
+   "lineas": 93,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "~~~~~~~~~~~~~\nbnn.c:39:34: error: ‘BNN_OCUPACION_OFS’ undeclared (first use in this function)\n   39 |             return BNN_REG(base, BNN_OCUPACION_OFS) & BNN_OCUPACION_VALOR_MSK;\n      |                                  ^~~~~~~~~~~~~~~~~\nbnn.c:12:50: note: in definition of macro ‘BNN_REG’\n   12 |     (*(volatile uint32_t *)((uintptr_t)(base) + (ofs)))\n      |                                                  ^~~\nbnn.c:39:55: error: ‘BNN_OCUPACION_VALOR_MSK’ undeclared (first use in this function)\n   39 |             return BNN_REG(base, BNN_OCUPACION_OFS) & BNN_OCUPACION_VALOR_MSK;\n      |                                                       ^~~~~~~~~~~~~~~~~~~~~~~\nbnn.c:33:28: error: unused variable ‘now’ [-Werror=unused-variable]\n   33 |     struct timespec start, now;\n      |                            ^~~\nbnn.c:33:21: error: unused variable ‘start’ [-Werror=unused-variable]\n   33 |     struct timespec start, now;\n      |                     ^~~~~\nbnn.c: In function ‘imprime_forma’:\nbnn.c:56:19: error: ‘BNN_FORMA_N0_MSK’ undeclared (first use in this function)\n   56 |     uint32_t n0 = BNN_FORMA_N0_MSK & BNN_REG(base, BNN_FORMA_OFS);\n      |                   ^~~~~~~~~~~~~~~~\nbnn.c:56:52: error: ‘BNN_FORMA_OFS’ undeclared (first use in this function)\n   56 |     uint32_t n0 = BNN_FORMA_N0_MSK & BNN_REG(base, BNN_FORMA_OFS);\n      |                                                    ^~~~~~~~~~~~~\nbnn.c:12:50: note: in definition of macro ‘BNN_REG’\n   12 |     (*(volatile uint32_t *)((uintptr_t)(base) + (ofs)))\n      |                                                  ^~~\nbnn.c:57:20: error: ‘BNN_FORMA_N1_MSK’ undeclared (first use in this function)\n   57 |     uint32_t n1 = (BNN_FORMA_N1_MSK & BNN_REG(base, BNN_FORMA_OFS)) >> 16;\n      |                    ^~~~~~~~~~~~~~~~\nbnn.c:58:20: error: ‘BNN_FORMA_N2_MSK’ undeclared (first use in this function)\n   58 |     uint32_t n2 = (BNN_FORMA_N2_MSK & BNN_REG(base, BNN_FORMA_OFS)) >> 24;\n      |                    ^~~~~~~~~~~~~~~~\nbnn.c: In function ‘main’:\nbnn.c:70:22: error: initialization of ‘uintptr_t’ {aka ‘long unsigned int’} from ‘void *’ makes integer from pointer without a cast [-Werror=int-conversion]\n   70 |     uintptr_t base = mmap(NULL, BNN_TAMANO, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);\n      |                      ^~~~\nbnn.c:71:14: error: comparison between pointer and integer [-Werror]\n   71 |     if (base == MAP_FAILED) {\n      |              ^~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 18.5,
+   "tokens": 971,
+   "tokens_prompt": 4010,
+   "espera_cerrojo": 0.0,
+   "lineas": 93,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "on)\n   56 |     uint32_t n0 = BNN_FORMA_N0_POS < 8 ? (BNN_REG(base, BNN_FORMA_OFS) & BNN_FORMA_N0_MSK) : 0;\n      |                   ^~~~~~~~~~~~~~~~\nbnn.c:56:57: error: ‘BNN_FORMA_OFS’ undeclared (first use in this function)\n   56 |     uint32_t n0 = BNN_FORMA_N0_POS < 8 ? (BNN_REG(base, BNN_FORMA_OFS) & BNN_FORMA_N0_MSK) : 0;\n      |                                                         ^~~~~~~~~~~~~\nbnn.c:12:50: note: in definition of macro ‘BNN_REG’\n   12 |     (*(volatile uint32_t *)((uintptr_t)(base) + (ofs)))\n      |                                                  ^~~\nbnn.c:56:74: error: ‘BNN_FORMA_N0_MSK’ undeclared (first use in this function)\n   56 |     uint32_t n0 = BNN_FORMA_N0_POS < 8 ? (BNN_REG(base, BNN_FORMA_OFS) & BNN_FORMA_N0_MSK) : 0;\n      |                                                                          ^~~~~~~~~~~~~~~~\nbnn.c:57:19: error: ‘BNN_FORMA_N1_POS’ undeclared (first use in this function)\n   57 |     uint32_t n1 = BNN_FORMA_N1_POS < 8 ? ((BNN_REG(base, BNN_FORMA_OFS) >> BNN_FORMA_N1_POS) & BNN_FORMA_N1_MSK) : 0;\n      |                   ^~~~~~~~~~~~~~~~\nbnn.c:57:96: error: ‘BNN_FORMA_N1_MSK’ undeclared (first use in this function)\n   57 |     uint32_t n1 = BNN_FORMA_N1_POS < 8 ? ((BNN_REG(base, BNN_FORMA_OFS) >> BNN_FORMA_N1_POS) & BNN_FORMA_N1_MSK) : 0;\n      |                                                                                                ^~~~~~~~~~~~~~~~\nbnn.c:58:19: error: ‘BNN_FORMA_N2_POS’ undeclared (first use in this function)\n   58 |     uint32_t n2 = BNN_FORMA_N2_POS < 8 ? ((BNN_REG(base, BNN_FORMA_OFS) >> BNN_FORMA_N2_POS) & BNN_FORMA_N2_MSK) : 0;\n      |                   ^~~~~~~~~~~~~~~~\nbnn.c:58:96: error: ‘BNN_FORMA_N2_MSK’ undeclared (first use in this function)\n   58 |     uint32_t n2 = BNN_FORMA_N2_POS < 8 ? ((BNN_REG(base, BNN_FORMA_OFS) >> BNN_FORMA_N2_POS) & BNN_FORMA_N2_MSK) : 0;\n      |                                                                                                ^~~~~~~~~~~~~~~~\nbnn.c: In function ‘main’:\nbnn.c:70:22: error: initialization of ‘uintptr_t’ {aka ‘long unsigned int’} from ‘void *’ makes integer from pointer without a cast [-Werror=int-conversion]\n   70 |     uintptr_t base = mmap(NULL, BNN_TAMANO, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);\n      |                      ^~~~\nbnn.c:71:14: error: comparison between pointer and integer [-Werror]\n   71 |     if (base == MAP_FAILED) {\n      |              ^~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 20.1,
+   "tokens": 1008,
+   "tokens_prompt": 5835,
+   "espera_cerrojo": 0.0,
+   "lineas": 93,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "on)\n   56 |     uint32_t n0 = BNN_FORMA_N0_POS < 8 ? (BNN_REG(base, BNN_FORMA_OFS) & BNN_FORMA_N0_MSK) : 0;\n      |                   ^~~~~~~~~~~~~~~~\nbnn.c:56:57: error: ‘BNN_FORMA_OFS’ undeclared (first use in this function)\n   56 |     uint32_t n0 = BNN_FORMA_N0_POS < 8 ? (BNN_REG(base, BNN_FORMA_OFS) & BNN_FORMA_N0_MSK) : 0;\n      |                                                         ^~~~~~~~~~~~~\nbnn.c:12:50: note: in definition of macro ‘BNN_REG’\n   12 |     (*(volatile uint32_t *)((uintptr_t)(base) + (ofs)))\n      |                                                  ^~~\nbnn.c:56:74: error: ‘BNN_FORMA_N0_MSK’ undeclared (first use in this function)\n   56 |     uint32_t n0 = BNN_FORMA_N0_POS < 8 ? (BNN_REG(base, BNN_FORMA_OFS) & BNN_FORMA_N0_MSK) : 0;\n      |                                                                          ^~~~~~~~~~~~~~~~\nbnn.c:57:19: error: ‘BNN_FORMA_N1_POS’ undeclared (first use in this function)\n   57 |     uint32_t n1 = BNN_FORMA_N1_POS < 8 ? ((BNN_REG(base, BNN_FORMA_OFS) >> BNN_FORMA_N1_POS) & BNN_FORMA_N1_MSK) : 0;\n      |                   ^~~~~~~~~~~~~~~~\nbnn.c:57:96: error: ‘BNN_FORMA_N1_MSK’ undeclared (first use in this function)\n   57 |     uint32_t n1 = BNN_FORMA_N1_POS < 8 ? ((BNN_REG(base, BNN_FORMA_OFS) >> BNN_FORMA_N1_POS) & BNN_FORMA_N1_MSK) : 0;\n      |                                                                                                ^~~~~~~~~~~~~~~~\nbnn.c:58:19: error: ‘BNN_FORMA_N2_POS’ undeclared (first use in this function)\n   58 |     uint32_t n2 = BNN_FORMA_N2_POS < 8 ? ((BNN_REG(base, BNN_FORMA_OFS) >> BNN_FORMA_N2_POS) & BNN_FORMA_N2_MSK) : 0;\n      |                   ^~~~~~~~~~~~~~~~\nbnn.c:58:96: error: ‘BNN_FORMA_N2_MSK’ undeclared (first use in this function)\n   58 |     uint32_t n2 = BNN_FORMA_N2_POS < 8 ? ((BNN_REG(base, BNN_FORMA_OFS) >> BNN_FORMA_N2_POS) & BNN_FORMA_N2_MSK) : 0;\n      |                                                                                                ^~~~~~~~~~~~~~~~\nbnn.c: In function ‘main’:\nbnn.c:70:22: error: initialization of ‘uintptr_t’ {aka ‘long unsigned int’} from ‘void *’ makes integer from pointer without a cast [-Werror=int-conversion]\n   70 |     uintptr_t base = mmap(NULL, BNN_TAMANO, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);\n      |                      ^~~~\nbnn.c:71:14: error: comparison between pointer and integer [-Werror]\n   71 |     if (base == MAP_FAILED) {\n      |              ^~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.1
+  }
+ ],
+ "fin": true
+}

@@ -1,0 +1,166 @@
+{
+ "id": "59-e9-vad",
+ "capitulo": 59,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 6.2,
+   "tokens": 354,
+   "tokens_prompt": 489,
+   "lineas": 43,
+   "objetivo": "vad",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_vad/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.4
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 18,
+    "senales": [
+     "s",
+     "val_sal",
+     "voz"
+    ],
+    "tipo": "anchura",
+    "evento": 10,
+    "prueba": "test_vad"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_vad.rafaga failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_vad.py\", line 56, in rafaga\n                                                            assert sal == modelo.vad(tramas), \"distinto del modelo\"\n                                                        AssertionError: distinto del modelo\n                                                        assert [] == [(0, 344), (0, 385), (0, 404), (0, 370), (0, 348), (1, 655), ...]\n                                                         +  where [(0, 344), (0, 385), (0, 404), (0, 370), (0, 348), (1, 655), ...] = <function vad at 0x74e56dbcd6c0>([[12, 0, 0, 16, 25, 0, ...], [16, 16, 20, 8, 16, 12, ...], [0, 20, 30, 16, 0, 36, ...], [26, 12, 29, 22, 18, 0, ...], [24, 12, 20, 16, 0, 8, ...], [0, 8, 20, 20, 50, 179, ...], ...])\nWARNING  cocotb.regression                  test_vad.aleatoria failed\n                                                          File \"test_vad.py\", line 66, in aleatoria\n                                                        assert [] == [(1, 1402), (1, 1196), (1, 1436), (1, 1100), (1, 854), (1, 2184), ...]\n                                                         +  where [(1, 1402), (1, 1196), (1, 1436), (1, 1100), (1, 854), (1, 2184), ...] = <function vad at 0x74e56dbcd6c0>([[13, 247, 33, 232, 2, 22, ...], [126, 9, 28, 30, 176, 14, ...], [11, 154, 216, 193, 64, 25, ...], [41, 34, 23, 131, 30, 21, ...], [12, 20, 134, 194, 37, 18, ...], [29, 148, 195, 243, 246, 208, ...], ...])\n                                                        ** test_vad.rafaga                FAIL        3245.00           0.03      96716.96  **\n                                                        ** test_vad.aleatoria             FAIL        8955.00           0.04     214022.46  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.7,
+   "tipo_fallo": "anchura",
+   "segundos_juez": 0.7
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 6.5,
+   "tokens": 354,
+   "tokens_prompt": 1651,
+   "lineas": 43,
+   "objetivo": "vad",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_vad/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.4
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 18,
+    "senales": [
+     "s",
+     "val_sal",
+     "voz"
+    ],
+    "tipo": "anchura",
+    "evento": 10,
+    "prueba": "test_vad"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_vad.rafaga failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_vad.py\", line 56, in rafaga\n                                                            assert sal == modelo.vad(tramas), \"distinto del modelo\"\n                                                        AssertionError: distinto del modelo\n                                                        assert [] == [(0, 344), (0, 385), (0, 404), (0, 370), (0, 348), (1, 655), ...]\n                                                         +  where [(0, 344), (0, 385), (0, 404), (0, 370), (0, 348), (1, 655), ...] = <function vad at 0x70b668f396c0>([[12, 0, 0, 16, 25, 0, ...], [16, 16, 20, 8, 16, 12, ...], [0, 20, 30, 16, 0, 36, ...], [26, 12, 29, 22, 18, 0, ...], [24, 12, 20, 16, 0, 8, ...], [0, 8, 20, 20, 50, 179, ...], ...])\nWARNING  cocotb.regression                  test_vad.aleatoria failed\n                                                          File \"test_vad.py\", line 66, in aleatoria\n                                                        assert [] == [(1, 1402), (1, 1196), (1, 1436), (1, 1100), (1, 854), (1, 2184), ...]\n                                                         +  where [(1, 1402), (1, 1196), (1, 1436), (1, 1100), (1, 854), (1, 2184), ...] = <function vad at 0x70b668f396c0>([[13, 247, 33, 232, 2, 22, ...], [126, 9, 28, 30, 176, 14, ...], [11, 154, 216, 193, 64, 25, ...], [41, 34, 23, 131, 30, 21, ...], [12, 20, 134, 194, 37, 18, ...], [29, 148, 195, 243, 246, 208, ...], ...])\n                                                        ** test_vad.rafaga                FAIL        3245.00           0.03      94299.87  **\n                                                        ** test_vad.aleatoria             FAIL        8955.00           0.04     206334.78  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.7,
+   "tipo_fallo": "anchura",
+   "segundos_juez": 0.7
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 6.7,
+   "tokens": 354,
+   "tokens_prompt": 2817,
+   "lineas": 43,
+   "objetivo": "vad",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_vad/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.4
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 18,
+    "senales": [
+     "s",
+     "val_sal",
+     "voz"
+    ],
+    "tipo": "anchura",
+    "evento": 10,
+    "prueba": "test_vad"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_vad.rafaga failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_vad.py\", line 56, in rafaga\n                                                            assert sal == modelo.vad(tramas), \"distinto del modelo\"\n                                                        AssertionError: distinto del modelo\n                                                        assert [] == [(0, 344), (0, 385), (0, 404), (0, 370), (0, 348), (1, 655), ...]\n                                                         +  where [(0, 344), (0, 385), (0, 404), (0, 370), (0, 348), (1, 655), ...] = <function vad at 0x740244c356c0>([[12, 0, 0, 16, 25, 0, ...], [16, 16, 20, 8, 16, 12, ...], [0, 20, 30, 16, 0, 36, ...], [26, 12, 29, 22, 18, 0, ...], [24, 12, 20, 16, 0, 8, ...], [0, 8, 20, 20, 50, 179, ...], ...])\nWARNING  cocotb.regression                  test_vad.aleatoria failed\n                                                          File \"test_vad.py\", line 66, in aleatoria\n                                                        assert [] == [(1, 1402), (1, 1196), (1, 1436), (1, 1100), (1, 854), (1, 2184), ...]\n                                                         +  where [(1, 1402), (1, 1196), (1, 1436), (1, 1100), (1, 854), (1, 2184), ...] = <function vad at 0x740244c356c0>([[13, 247, 33, 232, 2, 22, ...], [126, 9, 28, 30, 176, 14, ...], [11, 154, 216, 193, 64, 25, ...], [41, 34, 23, 131, 30, 21, ...], [12, 20, 134, 194, 37, 18, ...], [29, 148, 195, 243, 246, 208, ...], ...])\n                                                        ** test_vad.rafaga                FAIL        3245.00           0.03      99151.54  **\n                                                        ** test_vad.aleatoria             FAIL        8955.00           0.04     216111.48  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.7,
+   "tipo_fallo": "anchura",
+   "segundos_juez": 0.7
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 7.0,
+   "tokens": 354,
+   "tokens_prompt": 3983,
+   "lineas": 43,
+   "objetivo": "vad",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_vad/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.4
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 18,
+    "senales": [
+     "s",
+     "val_sal",
+     "voz"
+    ],
+    "tipo": "anchura",
+    "evento": 10,
+    "prueba": "test_vad"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_vad.rafaga failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_vad.py\", line 56, in rafaga\n                                                            assert sal == modelo.vad(tramas), \"distinto del modelo\"\n                                                        AssertionError: distinto del modelo\n                                                        assert [] == [(0, 344), (0, 385), (0, 404), (0, 370), (0, 348), (1, 655), ...]\n                                                         +  where [(0, 344), (0, 385), (0, 404), (0, 370), (0, 348), (1, 655), ...] = <function vad at 0x7bcfa35396c0>([[12, 0, 0, 16, 25, 0, ...], [16, 16, 20, 8, 16, 12, ...], [0, 20, 30, 16, 0, 36, ...], [26, 12, 29, 22, 18, 0, ...], [24, 12, 20, 16, 0, 8, ...], [0, 8, 20, 20, 50, 179, ...], ...])\nWARNING  cocotb.regression                  test_vad.aleatoria failed\n                                                          File \"test_vad.py\", line 66, in aleatoria\n                                                        assert [] == [(1, 1402), (1, 1196), (1, 1436), (1, 1100), (1, 854), (1, 2184), ...]\n                                                         +  where [(1, 1402), (1, 1196), (1, 1436), (1, 1100), (1, 854), (1, 2184), ...] = <function vad at 0x7bcfa35396c0>([[13, 247, 33, 232, 2, 22, ...], [126, 9, 28, 30, 176, 14, ...], [11, 154, 216, 193, 64, 25, ...], [41, 34, 23, 131, 30, 21, ...], [12, 20, 134, 194, 37, 18, ...], [29, 148, 195, 243, 246, 208, ...], ...])\n                                                        ** test_vad.rafaga                FAIL        3245.00           0.03      96676.42  **\n                                                        ** test_vad.aleatoria             FAIL        8955.00           0.04     212680.14  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.7,
+   "tipo_fallo": "anchura",
+   "segundos_juez": 0.7
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

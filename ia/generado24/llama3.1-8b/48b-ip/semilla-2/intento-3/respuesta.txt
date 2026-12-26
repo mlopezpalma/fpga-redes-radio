@@ -1,0 +1,73 @@
+```yaml
+nombre: lora_rx
+titulo: Receptor de LoRa con FFT de 28 bits
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: lora_rx
+  ficheros: [hdl/48b-lora/lora_rx.v, hdl/28a-fft/rtl/fft.v, rtl/chirp.v]
+  datos: [rtl/chirp_sf7.hex, rtl/w8.hex, rtl/w16.hex, rtl/w32.hex, rtl/w64.hex, rtl/w128.hex]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos:
+    - puerto: SF
+      valor: 7
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 1}
+      - {nombre: IRQ_EN, bits: "0", acceso: w1c, reset: 0}
+  - nombre: CUENTA
+    acceso: ro
+    puerto: cuenta
+    descripcion: Contador de símbolos
+flujos:
+  entrada:
+    - nombre: x
+      datos: [ent_re, ent_im]
+      valido: x_val
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: y
+      datos: [sim, pico]
+      valido: y_val
+      listo: "0"
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: "modelo.demodula(x)"
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+relojes:
+  - nombre: wclk
+    puerto: wclk
+    reset: wrst
+    mhz: 150
+nucleo.reloj: null
+flujos.salida[].relacion: "16:1"
+flujos.salida[].ultimo: "@cada 4"
+nativo:
+  bus: avalon
+  prefijo: avs_
+  latencia_lectura: 1
+  error: false
+  fuera_lee_cero: true
+```

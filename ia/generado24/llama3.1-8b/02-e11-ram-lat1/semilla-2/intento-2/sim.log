@@ -1,0 +1,46 @@
+lf._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+ 10260.00ns INFO     cocotb.regression                  running test_ram.lee_mientras_escribe (2/4)
+                                                            Leer y escribir la misma dirección en el mismo ciclo da el dato anterior.
+ 10341.00ns WARNING  cocotb.regression                  test_ram.lee_mientras_escribe failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/02-e11-ram-lat1/semilla-2/intento-2/hdl/02-e11-ram-lat1/tb/test_ram.py", line 65, in lee_mientras_escribe
+                                                            await ejecuta(dut, ent)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/02-e11-ram-lat1/semilla-2/intento-2/hdl/02-e11-ram-lat1/tb/test_ram.py", line 45, in ejecuta
+                                                            assert errores == 0, f"{errores} ciclos distintos del modelo"
+                                                        AssertionError: 1 ciclos distintos del modelo
+                                                        assert 1 == 0
+ 10341.00ns INFO     cocotb.regression                  running test_ram.aleatoria (3/4)
+                                                            6000 ciclos al azar (semilla 2) sobre 64 direcciones, para que haya muchas coincidencias.
+ 71002.00ns WARNING  cocotb.regression                  test_ram.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/02-e11-ram-lat1/semilla-2/intento-2/hdl/02-e11-ram-lat1/tb/test_ram.py", line 77, in aleatoria
+                                                            await ejecuta(dut, ent, hecho)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/02-e11-ram-lat1/semilla-2/intento-2/hdl/02-e11-ram-lat1/tb/test_ram.py", line 45, in ejecuta
+                                                            assert errores == 0, f"{errores} ciclos distintos del modelo"
+                                                        AssertionError: 7691 ciclos distintos del modelo
+                                                        assert 7691 == 0
+ 71002.00ns INFO     cocotb.regression                  running test_ram.arranque (4/4)
+                                                            Traza del diagrama de tiempos: tres escrituras y su lectura.
+ 71093.00ns WARNING  cocotb.regression                  test_ram.arranque failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/02-e11-ram-lat1/semilla-2/intento-2/hdl/02-e11-ram-lat1/tb/test_ram.py", line 89, in arranque
+                                                            await ejecuta(dut, ent)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/02-e11-ram-lat1/semilla-2/intento-2/hdl/02-e11-ram-lat1/tb/test_ram.py", line 45, in ejecuta
+                                                            assert errores == 0, f"{errores} ciclos distintos del modelo"
+                                                        AssertionError: 5 ciclos distintos del modelo
+                                                        assert 5 == 0
+ 71093.00ns INFO     cocotb.regression                  ***************************************************************************************
+                                                        ** TEST                           STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***************************************************************************************
+                                                        ** test_ram.llena_y_lee            FAIL       10260.00           0.07     147128.13  **
+                                                        ** test_ram.lee_mientras_escribe   FAIL          81.00           0.00     120733.70  **
+                                                        ** test_ram.aleatoria              FAIL       60661.00           0.45     134710.79  **
+                                                        ** test_ram.arranque               FAIL          91.00           0.00      83723.66  **
+                                                        ***************************************************************************************
+                                                        ** TESTS=4 PASS=0 FAIL=4 SKIP=0               71093.00           0.52     135820.19  **
+                                                        ***************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/llama3.1-8b/02-e11-ram-lat1/s2-k2/02-e11-ram-lat1/icarus-test_ram/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_ram/icarus": {"pasan": 0, "fallan": 4, "segundos": 0.7}}}

@@ -1,0 +1,82 @@
+{
+ "id": "29-e10-cic-interp",
+ "capitulo": 29,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 10.4,
+   "tokens": 611,
+   "tokens_prompt": 713,
+   "lineas": 64,
+   "objetivo": "cic_int",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:60: error: Unable to bind wire/reg/memory `envuelle' in `cic_int.envuelve'\ngenerado.v:60: error: Unable to elaborate condition expression.\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 10.5,
+   "tokens": 622,
+   "tokens_prompt": 1420,
+   "lineas": 66,
+   "objetivo": "cic_int",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:62: error: Concatenation operand \"'sd1\" has indefinite width.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 23.9,
+   "tokens": 1384,
+   "tokens_prompt": 2117,
+   "lineas": 66,
+   "objetivo": "cic_int",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:62: error: Concatenation operand \"'sd1\" has indefinite width.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 27.4,
+   "tokens": 1512,
+   "tokens_prompt": 3576,
+   "lineas": 66,
+   "objetivo": "cic_int",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:62: error: Concatenation operand \"'sd1\" has indefinite width.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

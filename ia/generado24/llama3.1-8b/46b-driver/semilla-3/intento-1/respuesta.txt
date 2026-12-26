@@ -1,0 +1,34 @@
+Aquí te dejo el fichero `ber.c` que implementa las funciones solicitadas:
+```c
+#include "demod_qpsk.h"
+
+int demod_inicia(uintptr_t base, uint32_t l) {
+    if (l != demod_qpsk_muestras_valor(base)) {
+        return -1;
+    }
+    int resultado = demod_qpsk_comprueba(base);
+    if (resultado == -1) {
+        return -1;
+    }
+    return 0;
+}
+
+uint32_t demod_errores(const uint32_t *palabras, const uint8_t *tuser, 
+                       const uint8_t *enviados, int n, int retardo) {
+    uint32_t errores = 0;
+    for (int i = retardo; i < n; i++) {
+        uint32_t palabra = palabras[i];
+        uint8_t tuser_symb = demod_qpsk_CAMPO(palabra, DEMOD_QPSK_TUSER);
+        uint8_t enviados_symb = enviados[(i - retardo) % (n / 2)];
+        if ((tuser_symb ^ enviados_symb) & 0x03u) {
+            errores++;
+        }
+    }
+    return errores;
+}
+```
+He utilizado el preprocesador para incluir la cabecera `demod_qpsk.h` y he implementado las dos funciones solicitadas. La función `demod_inicia` verifica si la cantidad de muestras en el periférico coincide con la pasada como argumento, y si el demodulador está presente en la base. Si todo funciona correctamente, devuelve 0; de lo contrario, devuelve -1.
+
+La función `demod_errores` cuenta los errores entre el símbolo decidido por el demodulador y el símbolos enviado `retardo` posiciones antes. Utiliza un bucle para recorrer las palabras del array `palabras`, y para cada palabra, calcula el valor de `tuser_symb` y `enviados_symb` utilizando la macro `demod_qpsk_CAMPO`. Si el bitwise XOR entre estos dos valores es distinto de cero, incrementa el contador de errores. Finalmente, devuelve el número total de errores.
+
+Espero que esto sea lo que estabas buscando. ¡Si tienes alguna pregunta o necesitas más ayuda, no dudes en preguntar!

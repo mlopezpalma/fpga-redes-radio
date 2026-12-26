@@ -1,0 +1,80 @@
+{
+ "id": "11a-ip",
+ "capitulo": 11,
+ "tipo": "ip",
+ "juez": "ip-hls",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "hls_ip",
+ "adjuntos": [
+  "herramientas/ip.py (cabecera: el formato de ip.yaml)",
+  "hls/fir.cpp",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 18.9,
+   "tokens": 868,
+   "tokens_prompt": 4542,
+   "espera_cerrojo": 0.0,
+   "lineas": 58,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "11a-fir-hls: ERROR Vitis HLS falla (1): /ia24/ip/llama3.1-8b/11a-ip/s3-k1/.construccion/ip/11a-fir-hls/hls/prj/sol'.\nERROR: [HLS 207-3339] no matching function for call to 'fir' (fir_hls_hls.cpp:8:2)\n11a-fir-hls: ERROR falta lo que da Vitis HLS: ejecuta herramientas/ip.py hdl/11a-fir-hls --hls",
+   "segundos_juez": 3.6
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 17.1,
+   "tokens": 870,
+   "tokens_prompt": 5571,
+   "espera_cerrojo": 0.0,
+   "lineas": 58,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "11a-fir-hls: ERROR Vitis HLS falla (1): Creating and opening solution '/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ip/llama3.1-8b/11a-ip/s3-k2/.construccion/ip/11a-fir-hls/hls/prj/sol'.\nERROR: [HLS 207-3776] use of undeclared identifier 'fir_hls' (fir_hls_hls.cpp:8:2)\n11a-fir-hls: ERROR falta lo que da Vitis HLS: ejecuta herramientas/ip.py hdl/11a-fir-hls --hls",
+   "segundos_juez": 3.6
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 17.4,
+   "tokens": 868,
+   "tokens_prompt": 6633,
+   "espera_cerrojo": 0.0,
+   "lineas": 58,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "11a-fir-hls: ERROR Vitis HLS falla (1): /ia24/ip/llama3.1-8b/11a-ip/s3-k3/.construccion/ip/11a-fir-hls/hls/prj/sol'.\nERROR: [HLS 207-3339] no matching function for call to 'fir' (fir_hls_hls.cpp:8:2)\n11a-fir-hls: ERROR falta lo que da Vitis HLS: ejecuta herramientas/ip.py hdl/11a-fir-hls --hls",
+   "segundos_juez": 3.6
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 17.4,
+   "tokens": 845,
+   "tokens_prompt": 7662,
+   "espera_cerrojo": 0.0,
+   "lineas": 58,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "11a-fir-hls: ERROR Vitis HLS falla (1): ion/ia24/ip/llama3.1-8b/11a-ip/s3-k4/.construccion/ip/11a-fir-hls/hls/prj/sol'.\nERROR: [HLS 207-3339] no matching function for call to 'fir' (fir_hls_hls.cpp:8:2)\n11a-fir-hls: ERROR falta lo que da Vitis HLS: ejecuta herramientas/ip.py hdl/11a-fir-hls --hls",
+   "segundos_juez": 3.6
+  }
+ ],
+ "fin": true
+}

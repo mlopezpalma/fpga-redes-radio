@@ -1,0 +1,76 @@
+Aquí te dejo el módulo `media2` en Verilog-2005:
+```verilog
+module media2 #(
+  parameter ANCHO = 26,
+  parameter C = 4
+) (
+  input clk,
+  input rst,
+  input val_e,
+  input sof_e,
+  input [8*C-1:0] pix_e,
+  output reg val_s,
+  output reg sof_s,
+  output reg [8*C-1:0] pix_s
+);
+
+// Memoria de media línea
+reg [(ANCHO+3)*C-1:0][7:0] memoria_media;
+
+always @(posedge clk) begin
+  if (rst) begin
+    // Reset a cero
+    for (int i = 0; i < ANCHO*C; i++) begin
+      memoria_media[i] <= '0;
+    end
+  end else begin
+    // Actualiza la memoria de media línea
+    if (val_e) begin
+      // Línea par, suma horizontal
+      if ((pix_e[9:0] + pix_e[11:2]) != 0) begin
+        for (int i = 0; i < ANCHO*C; i++) begin
+          memoria_media[i] <= memoria_media[i] + {pix_e[8*i+7:C-1], pix_e[8*i+C-1]};
+        end
+      end
+    end
+  end
+end
+
+// Procesa los píxeles de entrada
+always @(posedge clk) begin
+  if (rst) begin
+    // Reset a cero
+    val_s <= '0;
+    sof_s <= '0;
+    pix_s <= '0;
+  end else begin
+    // Verifica si se trata del primer píxel de la imagen
+    if (sof_e) begin
+      sof_s <= 1;
+    end
+
+    // Calcula el valor medio para cada canal
+    if (val_e) begin
+      val_s <= '1;
+
+      for (int i = 0; i < C; i++) begin
+        pix_s[8*i+C-1] <= memoria_media[(ANCHO+3)*i + ANCHO-2][7];
+        pix_s[8*i+C-2] <= memoria_media[(ANCHO+3)*i + ANCHO-2][6];
+        // ...
+      end
+
+      for (int i = 0; i < C; i++) begin
+        // Calcula el valor medio para cada canal
+        pix_s[8*i+C-1] <= (pix_e[8*C-1-i*8] + memoria_media[(ANCHO+3)*i + ANCHO-2][7] + 2) >> 2;
+        pix_s[8*i+C-2] <= (pix_e[8*C-2-i*8] + memoria_media[(ANCHO+3)*i + ANCHO-2][6] + 2) >> 2;
+        // ...
+      end
+    end
+  end
+end
+
+endmodule
+```
+Este módulo utiliza una memoria de media línea para almacenar la suma horizontal de las líneas pares. Cuando se procesan los píxeles de entrada, se verifica si se trata del primer píxel de la imagen y se calcula el valor medio para cada canal utilizando la suma horizontal almacenada en la memoria de media línea.
+
+Espero que esto te ayude a resolver el ejercicio. Recuerda que debes verificar el funcionamiento del módulo con pruebas exhaustivas y utilizar herramientas como Cocotb para probar su funcionalidad.

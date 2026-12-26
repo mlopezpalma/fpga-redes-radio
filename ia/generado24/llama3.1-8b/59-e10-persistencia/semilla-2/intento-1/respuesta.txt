@@ -1,0 +1,56 @@
+Aquí está el código en Verilog-2005 que implementa la persistencia de tramas con una ventana de K=3:
+```verilog
+// Módulo persistencia
+module persistencia #(parameter K = 3) (
+  input  wire clk,
+  input  wire rst,
+  input  wire [1:0] val,
+  output reg [1:0] val_sal,
+  output wire alarma,
+  output wire [1:0] tipo
+);
+
+// Registros para la persistencia de tramas
+reg [K-1:0] n;
+reg [2:0] prev, clase;
+
+initial begin
+  n = 'd0;
+  prev = 'd0;
+  clase = val;
+end
+
+always @(posedge clk) begin
+  if (rst == 1'b1) begin
+    n <= 'd0;
+    prev <= 'd0;
+    clase <= val;
+  end else begin
+    // Incrementar o reiniciar el contador de tramas seguidas
+    if (val != prev) begin
+      n <= 1'd1;
+      prev <= val;
+    end else begin
+      n <= n + 1'd1;
+    end
+
+    // Alarma si se alcanza la ventana de K tramas seguidas con una anomalía
+    if (n == K && val != 'd0) begin
+      alarma <= 1'b1;
+      tipo <= val;
+    end else if (n == K && val == 'd0) begin
+      alarma <= 1'b0;
+      // Conservar el tipo de anomalía anterior
+      tipo <= prev[2:1];
+    end else begin
+      alarma <= 1'b0;
+    end
+
+    // Salida registrada del valor actual
+    val_sal <= clase;
+  end
+end
+
+endmodule
+```
+Este código define un módulo llamado `persistencia` con los parámetros `K` (la ventana de tramas seguidas) y las entradas y salidas especificadas en el problema. El comportamiento del módulo se describe mediante una combinación de lógica combinatoria y registros sincronizados por el reloj (`clk`). El registro `n` cuenta la cantidad de tramas seguidas con la misma clase, mientras que los registros `prev` y `clase` almacenan la clase previa y actual, respectivamente. La salida `alarma` se activa cuando se alcanza la ventana de K tramas seguidas con una anomalía, y el tipo de anomalía se conserva en la salida `tipo`.

@@ -1,0 +1,53 @@
+```yaml
+nombre: demod_qpsk
+titulo: Demodulador QPSK de 46b
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: demod_qpsk
+  ficheros: [hdl/46b-demod-qpsk/demod_qpsk.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  L: {valor: 4, descripcion: muestras}
+  FASE: {valor: 0, descripcion: fase de la decisión}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: contador de símbolos}
+flujos:
+  entrada:
+    - nombre: iq
+      datos: [i, q]
+      valido: x_val
+      listo: "~llena"
+      ultimo: "@cada 4"
+      signo: true
+  salida:
+    - nombre: z
+      datos: [zi, zq]
+      valido: y_val
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: iq
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: d, puerto: d, descripcion: decisión QPSK, reposo: 2}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {iq: "[32767] + [0]*45"}
+      salidas: {z: "modelo.demod(iq[0], iq[1])"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

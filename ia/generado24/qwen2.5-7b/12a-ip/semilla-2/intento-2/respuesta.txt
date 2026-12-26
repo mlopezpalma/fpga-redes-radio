@@ -1,0 +1,52 @@
+```yaml
+nombre: carga
+titulo: Carga de 41 tomas
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: carga_ts
+  ficheros: [rtl/carga.v]
+parametros:
+  K:     {valor: 16, descripcion: unidades}
+  W:     {valor: 16, expone: true, descripcion: bits por palabra}
+  CICLOS: {valor: 65536, descripcion: ciclos de prueba}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el núcleo}
+  - nombre: ESTADO
+    campos:
+      - {nombre: FIN, bits: "15:16", acceso: w1c, reset: 0, puerto: fin, descripcion: parada con la firma final}
+      - {nombre: PARADA, bits: "31:32", acceso: ro, reset: 0, puerto: parada, descripcion: estado de parada}
+  - nombre: FIRMA
+    campos:
+      - {nombre: VALOR, bits: "W-1:0", acceso: ro, reset: 0, puerto: firma, descripcion: la firma actual}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+  salida:
+    - nombre: firma
+      datos: y
+      valido: y_val
+conduits:
+  - {nombre: fin, puerto: fin, descripcion: señal de parada}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.carga(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

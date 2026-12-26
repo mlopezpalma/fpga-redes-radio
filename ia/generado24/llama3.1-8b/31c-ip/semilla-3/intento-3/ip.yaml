@@ -1,0 +1,61 @@
+nombre: 31c_clasificador
+titulo: Clasificador de audio con red densa 4-8-4
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: clasificador
+  ficheros: [hdl/31c_clasificador/hdl/31c_clasificador.v]
+  datos: [pesos1.hex, pesos2.hex, sesgos1.hex, sesgos2.hex, red.vh]
+  reloj: clk
+  reset: rst_n
+  habilita: CTRL.IRQ_EN
+  fijos: {puerto: 0}
+parametros:
+  LN:     {valor: 9, descripcion: tomas por trama}
+  W:      {valor: 16, descripcion: anchura de las muestras en bits}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 1, puerto: en, descripcion: habilita}
+      - {nombre: IRQ_EN, bits: "1", acceso: w1c, puerto: en, descripcion: interrupción}
+      - {nombre: ESTADO, bits: "3:0", acceso: ro, puerto: estado, descripcion: trama o desborde}
+  - nombre: CUENTA
+    desp: 0x08
+    descripcion: Cuenta de muestras
+    campos:
+      - {nombre: VALOR, bits: "31:0", acceso: w1c, puerto: valor, descripcion: cuenta de muestras}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: tready
+      ultimo: tlast
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      pide: lee
+      latencia: 1
+      fifo: 4
+      credito: x
+  conduits:
+    - {nombre: val_sal, puerto: val_sal, descripcion: valor de la trama}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: clase, puerto: clase, descripcion: clase de la trama, reposo: 0}
+prueba:
+  parametros: {F_CLK: 10000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.Clasificador(x).muestra(32767)"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+nativo: {bus: axi4, prefijo: clasif_, latencia_lectura: 2, error: false}

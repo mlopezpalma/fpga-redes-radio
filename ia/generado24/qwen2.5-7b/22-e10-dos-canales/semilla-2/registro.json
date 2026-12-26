@@ -1,0 +1,107 @@
+{
+ "id": "22-e10-dos-canales",
+ "capitulo": 22,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_captura.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 21.9,
+   "tokens": 1008,
+   "tokens_prompt": 5650,
+   "lineas": 111,
+   "objetivo": "captura_adc",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:73: error: Unable to bind wire/reg/memory `m_axis_tready' in `captura_adc'\ngenerado.v:73: error: Unable to elaborate condition expression.\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 20.6,
+   "tokens": 1055,
+   "tokens_prompt": 6754,
+   "lineas": 113,
+   "objetivo": "captura_adc",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:75: error: Unable to bind wire/reg/memory `m_axis_tready' in `captura_adc'\ngenerado.v:75: error: Unable to elaborate condition expression.\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 23.8,
+   "tokens": 1178,
+   "tokens_prompt": 7905,
+   "lineas": 114,
+   "objetivo": "captura_adc",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_captura/icarus": {
+     "pasan": 0,
+     "fallan": 5,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "    File \"test_captura.py\", line 120, in reset_e_id\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: captura_adc contains no child object named s_axi_lite_awvalid. Did you mean: 's_axi_lite_arvalid'?\nINFO     cocotb.regression                  running test_captura.adc_y_tramas (2/5)\nWARNING  cocotb.regression                  test_captura.adc_y_tramas failed\n                                                          File \"test_captura.py\", line 136, in adc_y_tramas\nINFO     cocotb.regression                  running test_captura.perdidas_e_interrupcion (3/5)\nWARNING  cocotb.regression                  test_captura.perdidas_e_interrupcion failed\n                                                          File \"test_captura.py\", line 154, in perdidas_e_interrupcion\nINFO     cocotb.regression                  running test_captura.dos_canales (4/5)\nWARNING  cocotb.regression                  test_captura.dos_canales failed\n                                                          File \"test_captura.py\", line 176, in dos_canales\nINFO     cocotb.regression                  running test_captura.aleatoria (5/5)\nWARNING  cocotb.regression                  test_captura.aleatoria failed\n                                                          File \"test_captura.py\", line 198, in aleatoria\nINFO     cocotb.regression                  **********************************************************************************************\n                                                        ** test_captura.reset_e_id                FAIL           0.00           0.00          0.00  **\n                                                        ** test_captura.adc_y_tramas              FAIL           0.00           0.00          0.00  **\n                                                        ** test_captura.perdidas_e_interrupcion   FAIL           0.00           0.00          0.00  **\n                                                        ** test_captura.dos_canales               FAIL           0.00           0.00          0.00  **\n                                                        ** test_captura.aleatoria                 FAIL           0.00           0.00          0.00  **\n                                                        **********************************************************************************************",
+   "segundos_banco": 1.7,
+   "tipo_fallo": "otro",
+   "segundos_juez": 1.7
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 40.2,
+   "tokens": 1889,
+   "tokens_prompt": 9630,
+   "lineas": 152,
+   "objetivo": "captura_adc",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_captura/icarus": {
+     "pasan": 0,
+     "fallan": 5,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "    File \"test_captura.py\", line 120, in reset_e_id\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: captura_adc contains no child object named s_axi_lite_awvalid. Did you mean: 's_axi_lite_arvalid'?\nINFO     cocotb.regression                  running test_captura.adc_y_tramas (2/5)\nWARNING  cocotb.regression                  test_captura.adc_y_tramas failed\n                                                          File \"test_captura.py\", line 136, in adc_y_tramas\nINFO     cocotb.regression                  running test_captura.perdidas_e_interrupcion (3/5)\nWARNING  cocotb.regression                  test_captura.perdidas_e_interrupcion failed\n                                                          File \"test_captura.py\", line 154, in perdidas_e_interrupcion\nINFO     cocotb.regression                  running test_captura.dos_canales (4/5)\nWARNING  cocotb.regression                  test_captura.dos_canales failed\n                                                          File \"test_captura.py\", line 176, in dos_canales\nINFO     cocotb.regression                  running test_captura.aleatoria (5/5)\nWARNING  cocotb.regression                  test_captura.aleatoria failed\n                                                          File \"test_captura.py\", line 198, in aleatoria\nINFO     cocotb.regression                  **********************************************************************************************\n                                                        ** test_captura.reset_e_id                FAIL           0.00           0.00          0.00  **\n                                                        ** test_captura.adc_y_tramas              FAIL           0.00           0.00          0.00  **\n                                                        ** test_captura.perdidas_e_interrupcion   FAIL           0.00           0.00          0.00  **\n                                                        ** test_captura.dos_canales               FAIL           0.00           0.00          0.00  **\n                                                        ** test_captura.aleatoria                 FAIL           0.00           0.00          0.00  **\n                                                        **********************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.6
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

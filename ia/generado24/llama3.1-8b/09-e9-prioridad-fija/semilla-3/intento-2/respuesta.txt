@@ -1,0 +1,32 @@
+El problema se debe a que la salida `gnt` no está siendo registrada correctamente. Aquí tienes el código corregido:
+```verilog
+module prioridad #(parameter N = 4) (
+    input   clk, 
+    input   rst,
+    input [N-1:0] req,
+    output reg [N-1:0] gnt
+);
+
+reg [N-1:0] peticion_anterior;
+always @(posedge clk)
+begin
+    if (rst)
+        begin
+            gnt <= 0;
+            peticion_anterior <= 0;
+        end
+    else
+    begin
+        // Buscar el índice más bajo que pide
+        for (int i = N-1; i >= 0; i--)
+            if (req[i])
+                gnt <= (1 << i);
+        peticion_anterior <= req;
+    end
+end
+
+endmodule
+```
+El cambio principal es la adición de una línea para registrar `peticion_anterior` en cada flanco del reloj, y también se ha agregado un condicional para que el reset también actualice `peticion_anterior` a cero. De esta manera, siempre se mantiene el estado anterior de las peticiones, lo que permite la correcta simulación de los escenarios aleatorios en el testbench.
+
+Este código debería pasar correctamente y cumplir con todos los requisitos del problema.

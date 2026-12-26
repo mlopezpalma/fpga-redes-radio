@@ -1,0 +1,62 @@
+El problema se debe a que el fichero `w256.hex` no existe en la carpeta raíz del proyecto.
+
+Aquí te muestro el archivo `ip.yaml` corregido:
+
+```yaml
+nombre: fft_256
+titulo: FFT radix-2 SDF de N = 256 puntos, W = 16 bits
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: fft_ts
+  ficheros: [fft.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  N:     {valor: 256, descripcion: tomas}
+  W:     {valor: 16, descripcion: anchos de datos}
+  ESCALA: {valor: -1, expone: true}
+  INVERSA: {valor: 0}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita}
+      - {nombre: FIN, bits: "0", acceso: ro, puerto: fin, descripcion: fin}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: contador de ciclos}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      ultimo: "@cada 256"
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      pide: lee
+      latencia: 2 * N + 3 * (N.bit_length() - 1) + 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [CTRL.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: re_o, puerto: re_o, descripcion: ..., reposo: 1}
+  - {nombre: im_o, puerto: im_o, descripcion: ..., reposo: 0}
+prueba:
+  parametros: {F_CLK: 100000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: trama
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*255"}
+      salidas: {y: "modelo.fft(x)"}
+secuencia:
+  - {nombre: div, pasos: [{escribe: {DIVIDENDO: 1000}}, {espera: 10}, {lee: {COCIENTE: "1000 // 7"}}]}
+```

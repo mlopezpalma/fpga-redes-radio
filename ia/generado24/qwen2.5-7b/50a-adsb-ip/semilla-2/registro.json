@@ -1,0 +1,79 @@
+{
+ "id": "50a-adsb-ip",
+ "capitulo": 50,
+ "tipo": "ip",
+ "juez": "ip-yaml",
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "yaml",
+ "adjuntos": [
+  "herramientas/ip.py (cabecera: el formato de ip.yaml)",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 16.1,
+   "tokens": 629,
+   "tokens_prompt": 6833,
+   "espera_cerrojo": 0.0,
+   "lineas": 56,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml ilegible",
+   "errores": "  File \"scanner.py\", line 258, in fetch_more_tokens\n    raise ScannerError(\"while scanning for the next token\", None,\nyaml.scanner.ScannerError: while scanning for the next token\nfound character '@' that cannot start any token\n  in \"<unicode string>\", line 20, column 68:\n     ...  acceso: w1c, reset: 0, ligado: @m_axis_msg.desborde, descripcio ... \n                                         ^",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 13.1,
+   "tokens": 626,
+   "tokens_prompt": 7600,
+   "espera_cerrojo": 0.0,
+   "lineas": 56,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "50a-adsb: ERROR yosys no lee el núcleo: ERROR: File `adsb_rx.v' not found or is a directory",
+   "segundos_juez": 0.3
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 13.1,
+   "tokens": 630,
+   "tokens_prompt": 8298,
+   "espera_cerrojo": 0.0,
+   "lineas": 57,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "50a-adsb: ERROR yosys no lee el núcleo: ERROR: File `adsb_rx.v' not found or is a directory",
+   "segundos_juez": 0.3
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 13.5,
+   "tokens": 636,
+   "tokens_prompt": 9000,
+   "espera_cerrojo": 0.0,
+   "lineas": 58,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "50a-adsb: ERROR yosys no lee el núcleo: ERROR: File `adsb_rx.v' not found or is a directory",
+   "segundos_juez": 0.3
+  }
+ ],
+ "fin": true
+}

@@ -1,0 +1,51 @@
+```yaml
+nombre: mlp_mnist
+titulo: Red MLP para MNIST en FPGA
+version: "1.0"
+nucleo:
+  modulo: red_mlp
+  ficheros: [rtl/red_mlp.v]
+  datos: [rtl/w1.hex, rtl/w2.hex, rtl/b1.hex, rtl/b2.hex, doc/red.vh]
+  reloj: clk
+  reset: rst
+parametros:
+  N0:     {valor: 784, descripcion: entradas}
+  N1:     {valor: 32, descripcion: neuronas ocultas}
+  N2:     {valor: 10, descripcion: salidas}
+  P:      {valor: 8, descripcion: MAC en paralelo (neuronas por pasada)}
+  WA:     {valor: 32, descripcion: bits del acumulador y de los sesgos}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: ent_val, descripcion: Inicia la inferencia}
+      - {nombre: IRQ_EN, bits: "1", acceso: rw, reset: 0, puerto: CTRL.IRQ_EN, descripcion: Habilita las interrupciones}
+flujos:
+  entrada:
+    - nombre: img
+      datos: ent_dato
+      valido: ent_val
+      listo: listo
+      signo: false
+  salida:
+    - nombre: res
+      datos: {punt: 31 downto 0, clase: 3 downto 0}
+      valido: val_sal
+      listo: ~llena
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: clk, puerto: clk, descripcion: Reloj del sistema}
+  - {nombre: rst_n, puerto: rst_n, reposo: 1, descripcion: Reset síncrono (activo bajo)}
+prueba:
+  parametros: {WA: 32}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: inferencia
+      programa:
+        - {CTRL.EN: 1}
+        - ent_val: [palabras_imagen([p * 8 + k for k in range(8)]) for p in range(N0)]
+        - ent_val: []
+      entradas: {}
+      salidas: {val_sal: "red_mlp.clase", punt: "red_mlp.punt"}
+```

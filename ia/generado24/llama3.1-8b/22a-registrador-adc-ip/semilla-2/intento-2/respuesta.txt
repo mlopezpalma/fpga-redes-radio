@@ -1,0 +1,80 @@
+```yaml
+nombre: 22a-registrador-adc
+titulo: Registrador de ADC con SPI
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: captura_adc
+  ficheros: [rtl/captura_regs.v, rtl/captura_spi.v, rtl/captura_adc.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  F_CLK: {valor: 100000000, expone: true}
+registros:
+  - nombre: ID
+    desp: 0x00
+    descripcion: Identificador de la IP
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control del registrador
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0}
+      - {nombre: PATRON, bits: "1", acceso: w1c, reset: 0}
+      - {nombre: IRQ_EN, bits: "2", acceso: w1c, reset: 0}
+  - nombre: DIVISOR
+    desp: 0x08
+    descripcion: Divisor del reloj de la ADC
+    campos:
+      - {nombre: VALOR, bits: "8", acceso: ro}
+  - nombre: PERIODO
+    desp: 0x0C
+    descripcion: Período de la ADC
+    campos:
+      - {nombre: VALOR, bits: "24", acceso: ro}
+  - nombre: LONGITUD
+    desp: 0x10
+    descripcion: Longitud del registro de muestras
+    campos:
+      - {nombre: VALOR, bits: "16", acceso: ro}
+  - nombre: ESTADO
+    desp: 0x14
+    descripcion: Estado del registrador
+    campos:
+      - {nombre: PERDIDA, bits: "0", acceso: w1c, reset: 0}
+  - nombre: MUESTRAS
+    desp: 0x18
+    descripcion: Número de muestras en el registro
+    campos:
+      - {nombre: VALOR, bits: "32", acceso: ro}
+  - nombre: PERDIDAS
+    desp: 0x1C
+    descripcion: Número de pérdidas en la ADC
+    campos:
+      - {nombre: VALOR, bits: "32", acceso: ro}
+flujos:
+  entrada:
+    - nombre: x
+      datos: sdo
+      valido: tvalid & tready
+      listo: "~llena"
+      ultimo: "@cada 8"
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.PERDIDA], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: adc_cs_n, puerto: adc_cs_n, descripcion: CS_N de la ADC}
+  - {nombre: adc_sclk, puerto: adc_sclk, descripcion: SCLK de la ADC}
+  - {nombre: adc_sdo, puerto: adc_sdo, descripcion: Dato de salida de la ADC}
+prueba:
+  parametros: {}
+  bucle: {}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.fir(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+nativo: {bus: axi4lite, prefijo: s_axi_lite_, latencia_lectura: 1, error: true, fuera_lee_cero: true}
+```

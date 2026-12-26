@@ -1,0 +1,79 @@
+{
+ "id": "58a-mac-doble-ip",
+ "capitulo": 58,
+ "tipo": "ip",
+ "juez": "ip-yaml",
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "yaml",
+ "adjuntos": [
+  "herramientas/ip.py (cabecera: el formato de ip.yaml)",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 21.3,
+   "tokens": 980,
+   "tokens_prompt": 5029,
+   "espera_cerrojo": 0.0,
+   "lineas": 66,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml ilegible",
+   "errores": "  File \"parser.py\", line 549, in parse_flow_mapping_key\n    raise ParserError(\"while parsing a flow mapping\", self.marks[-1],\nyaml.parser.ParserError: while parsing a flow mapping\n  in \"<unicode string>\", line 49, column 15:\n      parametros: {NLOG: 10, G: 7, WA: 16 + ${NLOG}}\n                  ^\nexpected ',' or '}', but got '{'\n  in \"<unicode string>\", line 49, column 42:\n     ... ros: {NLOG: 10, G: 7, WA: 16 + ${NLOG}}\n                                         ^",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 19.5,
+   "tokens": 983,
+   "tokens_prompt": 6190,
+   "espera_cerrojo": 0.0,
+   "lineas": 69,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "58a-mac-doble: ERROR yosys no lee el núcleo: ERROR: File `mac_doble_ts.v' not found or is a directory",
+   "segundos_juez": 0.3
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 20.0,
+   "tokens": 974,
+   "tokens_prompt": 7247,
+   "espera_cerrojo": 0.0,
+   "lineas": 72,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "58a-mac-doble: ERROR yosys no lee el núcleo: ERROR: File `mac_doble_ts.v' not found or is a directory",
+   "segundos_juez": 0.3
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 20.4,
+   "tokens": 974,
+   "tokens_prompt": 8295,
+   "espera_cerrojo": 0.0,
+   "lineas": 72,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "58a-mac-doble: ERROR yosys no lee el núcleo: ERROR: File `mac_doble_ts.v' not found or is a directory",
+   "segundos_juez": 0.3
+  }
+ ],
+ "fin": true
+}

@@ -1,0 +1,36 @@
+nombre: carga
+titulo: Carga de polinomio
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: carga
+  ficheros: [rtl/carga.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {clk: 100000000}
+parametros:
+  K:     {valor: 16, descripcion: unidades}
+  W:     {valor: 16, descripcion: anchos de los biestables}
+  CICLOS: {valor: 65536, expone: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita la carga}
+  - {nombre: ESTADO, acceso: ro, puerto: estado, descripcion: estado de la carga}
+  - {nombre: FIRMA, acceso: ro, puerto: firma, descripcion: biestable con la firma}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: fin, puerto: fin, descripcion: señal de fin de carga}
+prueba:
+  parametros: {K: 4, CICLOS: 300}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.firma_final(x)"}

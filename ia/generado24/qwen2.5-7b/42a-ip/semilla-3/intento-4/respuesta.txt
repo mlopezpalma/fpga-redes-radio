@@ -1,0 +1,49 @@
+```yaml
+nombre: mezclador_iq
+titulo: Mezclador IQ
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: mezclador_iq
+  ficheros: [rtl/mezclador_iq.v]
+  reloj: clk
+  reset: rst
+parametros:
+  W: {valor: 12, descripcion: bits de la muestra}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita el núcleo mientras valga 0}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      signo: true
+  salida:
+    - nombre: i
+      datos: i
+      valido: i_val
+      listo: "~llena"
+    - nombre: q
+      datos: q
+      valido: q_val
+      listo: "~llena"
+conduits:
+  - {nombre: x, puerto: x, descripcion: Entrada de muestra, reposo: 1500}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: mezcla
+      programa: 
+        CTRL.EN: 1
+      entradas: 
+        x: "[32767] + [0]*45"
+      salidas: 
+        i: "mezcla(x, 0x01234567)[0]"
+        q: "mezcla(x, 0x01234567)[1]"
+interrupciones:
+  - {nombre: irq, fuente: [CTRL.EN], habilita: CTRL.IRQ_EN}
+```

@@ -1,0 +1,42 @@
+El problema está en la forma en que se están utilizando las macros `ORDENA_PON`. La macro `ORDENA_PON` espera dos argumentos: el nombre de una constante definida en la cabecera (como `ORDENA_ID_OFS`) y un valor a empaquetar.
+
+Sin embargo, en los lugares donde está siendo utilizada la macro `ORDENA_PON`, se están pasando valores como `forma_n` o `forma_w` que no son nombres de constantes definidas en la cabecera. Esto está causando el error.
+
+Además, la macro `ORDENA_PON` espera que las constantes definidas en la cabecera tengan un sufijo `_POS` y `_MSK`, pero en algunos lugares se están utilizando solo los nombres sin estos sufijos.
+
+Aquí te dejo el código corregido:
+```c
+#include "ordena.h"
+
+int main() {
+    uintptr_t base = (uintptr_t)/dev/mem;
+    if (ordena_comprueba(base) == 0) {
+        printf("No hay un ordena de esta versión en la base dada\n");
+        return 1;
+    }
+
+    uint32_t forma_n = ordena_forma_n(base);
+    uint32_t forma_w = ordena_forma_w(base);
+
+    for (int i = 0; i < ORDENA_FORMA_N_MSK; i++) {
+        printf("Byte %d: %08x\n", i, ORDENA_REG(base, ORDENA_FORMA_OFS + i));
+    }
+
+    uint64_t b[64];
+    for (int i = 0; i < 64; i++) {
+        b[i] = ORDENA_PON(ORDENA_ID_OFS, ORDENA_ID_RESET) |
+               ORDENA_PON(ORDENA_FORMA_N_POS, forma_n) & ORDENA_FORMA_N_MSK |
+               ORDENA_PON(ORDENA_FORMA_W_POS, forma_w) & ORDENA_FORMA_W_MSK;
+    }
+
+    // Para evitar el error de variable no utilizada
+    for (int i = 0; i < 64; i++) {
+        printf("b[%d] = %016llx\n", i, b[i]);
+    }
+
+    return 0;
+}
+```
+He cambiado la forma en que se están utilizando las macros `ORDENA_PON` para que solo se pasen el nombre de la constante y el valor a empaquetar. También he agregado los máscaras correspondientes para asegurarme de que solo se empaqueten los bits correctos.
+
+Además, he agregado un bucle para imprimir los valores del array `b` para evitar el error de variable no utilizada.

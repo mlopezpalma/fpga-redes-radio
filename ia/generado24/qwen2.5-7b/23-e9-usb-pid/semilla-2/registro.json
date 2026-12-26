@@ -1,0 +1,82 @@
+{
+ "id": "23-e9-usb-pid",
+ "capitulo": 23,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_usb_pid.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 7.9,
+   "tokens": 453,
+   "tokens_prompt": 924,
+   "lineas": 63,
+   "objetivo": "usb_pid",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:20: warning: parameter PER not found in usb_pid.u_usb_linea.\ngenerado.v:21: error: port ``dp'' is not a port of u_usb_linea.\ngenerado.v:21: error: port ``dn'' is not a port of u_usb_linea.\ngenerado.v:21: error: port ``dp'' is not a port of u_usb_linea.\ngenerado.v:21: error: port ``dn'' is not a port of u_usb_linea.\ngenerado.v:21: warning: Instantiating module usb_linea with dangling input port 3 (tx_val) floating.\ngenerado.v:21: warning: Instantiating module usb_linea with dangling input port 4 (tx_dato) floating.\ngenerado.v:21: warning: Instantiating module usb_linea with dangling input port 5 (tx_ultimo) floating.\ngenerado.v:21: warning: Instantiating module usb_linea with dangling input port 6 (tx_crc16) floating.\ngenerado.v:21: warning: Instantiating module usb_linea with dangling input port 11 (dp_i) floating.\ngenerado.v:21: warning: Instantiating module usb_linea with dangling input port 12 (dn_i) floating.\ngenerado.v:53: error: part select rx_dato[28:31] is out of order.\ngenerado.v:53: error: part select rx_dato[0:3] is out of order.\n6 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 7.8,
+   "tokens": 443,
+   "tokens_prompt": 1762,
+   "lineas": 62,
+   "objetivo": "usb_pid",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:21: warning: parameter PER not found in usb_pid.u_usb_linea.\ngenerado.v:22: error: port ``dp'' is not a port of u_usb_linea.\ngenerado.v:22: error: port ``dn'' is not a port of u_usb_linea.\ngenerado.v:22: warning: Instantiating module usb_linea with dangling input port 3 (tx_val) floating.\ngenerado.v:22: warning: Instantiating module usb_linea with dangling input port 4 (tx_dato) floating.\ngenerado.v:22: warning: Instantiating module usb_linea with dangling input port 5 (tx_ultimo) floating.\ngenerado.v:22: warning: Instantiating module usb_linea with dangling input port 6 (tx_crc16) floating.\ngenerado.v:22: warning: Instantiating module usb_linea with dangling input port 11 (dp_i) floating.\ngenerado.v:22: warning: Instantiating module usb_linea with dangling input port 12 (dn_i) floating.\ngenerado.v:52: warning: Part select [31:28] is selecting after the vector rx_dato[7:0].\ngenerado.v:52:        : Replacing the out of bound bits with 'bx.\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 12.3,
+   "tokens": 696,
+   "tokens_prompt": 2545,
+   "lineas": 66,
+   "objetivo": "usb_pid",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:21: warning: parameter PER not found in usb_pid.u_usb_linea.\ngenerado.v:22: error: port ``dp'' is not a port of u_usb_linea.\ngenerado.v:22: error: port ``dn'' is not a port of u_usb_linea.\ngenerado.v:22: warning: Instantiating module usb_linea with dangling input port 3 (tx_val) floating.\ngenerado.v:22: warning: Instantiating module usb_linea with dangling input port 4 (tx_dato) floating.\ngenerado.v:22: warning: Instantiating module usb_linea with dangling input port 5 (tx_ultimo) floating.\ngenerado.v:22: warning: Instantiating module usb_linea with dangling input port 6 (tx_crc16) floating.\ngenerado.v:22: warning: Instantiating module usb_linea with dangling input port 11 (dp_i) floating.\ngenerado.v:22: warning: Instantiating module usb_linea with dangling input port 12 (dn_i) floating.\ngenerado.v:41: error: rx_val Unable to assign to unresolved wires.\ngenerado.v:42: error: rx_dato Unable to assign to unresolved wires.\ngenerado.v:43: error: rx_fin Unable to assign to unresolved wires.\ngenerado.v:44: error: rx_crc16_ok Unable to assign to unresolved wires.\ngenerado.v:45: error: rx_crc5_ok Unable to assign to unresolved wires.\ngenerado.v:46: error: rx_err Unable to assign to unresolved wires.\ngenerado.v:50: error: rx_dato Unable to assign to unresolved wires.\ngenerado.v:51: error: rx_fin Unable to assign to unresolved wires.\ngenerado.v:52: error: rx_crc16_ok Unable to assign to unresolved wires.\ngenerado.v:53: error: rx_crc5_ok Unable to assign to unresolved wires.\ngenerado.v:54: error: rx_err Unable to assign to unresolved wires.\ngenerado.v:56: warning: Part select [31:28] is selecting after the vector rx_dato[7:0].\ngenerado.v:56:        : Replacing the out of bound bits with 'bx.\n13 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 12.9,
+   "tokens": 699,
+   "tokens_prompt": 3792,
+   "lineas": 64,
+   "objetivo": "usb_pid",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:19: warning: parameter PER not found in usb_pid.u_usb_linea.\ngenerado.v:20: error: port ``dp'' is not a port of u_usb_linea.\ngenerado.v:20: error: port ``dn'' is not a port of u_usb_linea.\ngenerado.v:20: warning: Instantiating module usb_linea with dangling input port 3 (tx_val) floating.\ngenerado.v:20: warning: Instantiating module usb_linea with dangling input port 4 (tx_dato) floating.\ngenerado.v:20: warning: Instantiating module usb_linea with dangling input port 5 (tx_ultimo) floating.\ngenerado.v:20: warning: Instantiating module usb_linea with dangling input port 6 (tx_crc16) floating.\ngenerado.v:20: warning: Instantiating module usb_linea with dangling input port 11 (dp_i) floating.\ngenerado.v:20: warning: Instantiating module usb_linea with dangling input port 12 (dn_i) floating.\ngenerado.v:39: error: rx_val Unable to assign to unresolved wires.\ngenerado.v:40: error: rx_dato Unable to assign to unresolved wires.\ngenerado.v:41: error: rx_fin Unable to assign to unresolved wires.\ngenerado.v:42: error: rx_crc16_ok Unable to assign to unresolved wires.\ngenerado.v:43: error: rx_crc5_ok Unable to assign to unresolved wires.\ngenerado.v:44: error: rx_err Unable to assign to unresolved wires.\ngenerado.v:48: error: rx_dato Unable to assign to unresolved wires.\ngenerado.v:49: error: rx_fin Unable to assign to unresolved wires.\ngenerado.v:50: error: rx_crc16_ok Unable to assign to unresolved wires.\ngenerado.v:51: error: rx_crc5_ok Unable to assign to unresolved wires.\ngenerado.v:52: error: rx_err Unable to assign to unresolved wires.\ngenerado.v:54: warning: Part select [31:28] is selecting after the vector rx_dato[7:0].\ngenerado.v:54:        : Replacing the out of bound bits with 'bx.\n13 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

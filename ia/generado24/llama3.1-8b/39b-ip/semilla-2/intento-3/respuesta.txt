@@ -1,0 +1,72 @@
+Lo siento mucho. El problema es que el nombre de la IP debe estar en minúsculas y no contener números ni guiones.
+
+Aquí te dejo la versión corregida:
+
+```yaml
+nombre: 39svpwm
+titulo: SVPWM de tres ramas con flujo de datos y señalización de interrupción
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: svpwm
+  ficheros: [hdl/39b-svpwm/svpwm.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  W:     {valor: 16, descripcion: Anchura de la señal de Vdc}
+  B:     {valor: 11, descripcion: Anchura de las ramas y del portador}
+  C3:    {valor: 56756, descripcion: Valor para el cálculo de los tiempos}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita el núcleo}
+      - {nombre: IRQ_EN, bits: "1", acceso: w1c, reset: 0, puerto: , descripcion: Habilita la interrupción}
+  - nombre: ESTADO
+    desp: 0x08
+    descripcion: Estado de la rama
+    campos:
+      - {nombre: PICO, bits: "0", acceso: ro, puerto: pico, descripcion: Señalización de pico en la rama}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: Contador del desborde del FIFO}
+flujos:
+  entrada:
+    - nombre: x
+      datos: [valfa, vbeta]
+      valido: x_val
+      listo: "~llena"
+      ultimo: "@cada 4"
+      signo: true
+  salida:
+    - nombre: y
+      datos: [ca, cb, cc]
+      valido: y_val
+      listo: "CTRL.EN"
+      pide: lee
+      latencia: LATENCIA
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.PICO], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_a, puerto: pwm_a, descripcion: PWM de la rama A}
+  - {nombre: pwm_b, puerto: pwm_b, descripcion: PWM de la rama B}
+  - {nombre: pwm_c, puerto: pwm_c, descripcion: PWM de la rama C}
+  - {nombre: portadora, puerto: portadora, descripcion: Portador de la señal}
+  - {nombre: pico, puerto: pico, descripcion: Señalización de pico en la rama}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: "modelo.comparaciones(x)"
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

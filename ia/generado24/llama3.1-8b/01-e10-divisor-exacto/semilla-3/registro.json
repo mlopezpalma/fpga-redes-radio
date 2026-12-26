@@ -1,0 +1,79 @@
+{
+ "id": "01-e10-divisor-exacto",
+ "capitulo": 1,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_divisor.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 5.1,
+   "tokens": 274,
+   "tokens_prompt": 672,
+   "lineas": 26,
+   "objetivo": "divisor",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_divisor/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_divisor.periodo failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_divisor.py\", line 28, in periodo\n                                                            assert int(dut.led.value) == ref[k], f\"ciclo {k}\"\n                                                        AssertionError: ciclo 0\n                                                        assert 1 == 0\n                                                         +  where 1 = int(Logic('1'))\nWARNING  cocotb.regression                  test_divisor.aleatoria failed\n                                                          File \"test_divisor.py\", line 44, in aleatoria\n                                                            assert int(dut.led.value) == ref[k]\n                                                        AssertionError: assert 1 == 0\n                                                        ** test_divisor.periodo           FAIL          30.00           0.00      62883.59  **\n                                                        ** test_divisor.aleatoria         FAIL          20.00           0.00      88597.49  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.5,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.5
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 4.8,
+   "tokens": 264,
+   "tokens_prompt": 1193,
+   "lineas": 26,
+   "objetivo": "divisor",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_divisor/icarus": {
+     "pasan": 2,
+     "fallan": 0,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": true,
+   "errores_sim": "",
+   "segundos_banco": 0.6,
+   "tipo_fallo": null,
+   "ecp5": {
+    "recursos": null,
+    "fmax_mhz": null,
+    "error": "omitida en el experimento de ia24"
+   },
+   "segundos_juez": 0.6
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

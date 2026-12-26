@@ -1,0 +1,33 @@
+{
+ "intento": 4,
+ "segundos_generacion": 5.9,
+ "tokens": 335,
+ "tokens_prompt": 1606,
+ "lineas": 41,
+ "objetivo": "corrige_iq",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_corrige/icarus": {
+   "pasan": 0,
+   "fallan": 2,
+   "segundos": 0.3
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 3,
+  "senales": [
+   "val_o"
+  ],
+  "tipo": "latencia",
+  "desfase": -1,
+  "prueba": "test_corrige"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_corrige.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_corrige.py\", line 41, in aleatoria\n                                                            assert await ejecuta(dut, ms, cambia, retrasa, rng) == modelo.corrige(ms, cambia, retrasa)\n                                                        AssertionError: assert [(0, 1564), (0, 568), (0, 525), (0, -1178), (0, -1725), (0, 1320), ...] == [(0, 1564), (-1345, 568), (-927, 525), (-1364, -1178), (871, -1725), (1787, 1320), ...]\n                                                         +  where [(0, 1564), (-1345, 568), (-927, 525), (-1364, -1178), (871, -1725), (1787, 1320), ...] = <function corrige at 0x771bc7de13f0>([(-1345, 1564), (-927, 568), (-1364, 525), (871, -1178), (1787, -1725), (1494, 1320), ...], 0, 1)\nWARNING  cocotb.regression                  test_corrige.desfase failed\n                                                          File \"test_corrige.py\", line 53, in desfase\n                                                            assert sal[1:] == list(zip(i[1:-1], q[1:-1]))\n                                                        AssertionError: assert [(0, 852), (0, 1541), (0, 1937), (0, 1965), (0, 1618), (0, 964), ...] == [(1810, 852), (1275, 1541), (497, 1937), (-375, 1965), (-1176, 1618), (-1753, 964), ...]\n                                                         +  where [(1810, 852), (1275, 1541), (497, 1937), (-375, 1965), (-1176, 1618), (-1753, 964), ...] = list(<zip object at 0x771bc8007840>)\n                                                        ** test_corrige.aleatoria         FAIL        3945.00           0.07      53700.84  **\n                                                        ** test_corrige.desfase           FAIL        2809.00           0.04      63979.35  **\n                                                        **************************************************************************************",
+ "segundos_banco": 0.7,
+ "tipo_fallo": "latencia"
+}

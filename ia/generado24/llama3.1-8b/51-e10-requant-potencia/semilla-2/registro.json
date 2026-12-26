@@ -1,0 +1,120 @@
+{
+ "id": "51-e10-requant-potencia",
+ "capitulo": 51,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 9.6,
+   "tokens": 547,
+   "tokens_prompt": 435,
+   "lineas": 66,
+   "objetivo": "neurona_pot2",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:15: error: Unable to bind parameter `NLOG' in `neurona_pot2'\ngenerado.v:15: error: Dimensions must be constant.\ngenerado.v:15       : This MSB expression violates the rule: (NLOG)-('sd1)\ngenerado.v:9: error: Unable to bind parameter `WA' in `neurona_pot2'\ngenerado.v:9: error: Dimensions must be constant.\ngenerado.v:9       : This MSB expression violates the rule: (WA)-('sd1)\ngenerado.v:16: error: Unable to bind parameter `WA' in `neurona_pot2'\ngenerado.v:16: error: Dimensions must be constant.\ngenerado.v:16       : This MSB expression violates the rule: ((WA)+('sd2))-('sd1)\ngenerado.v:8: error: Unable to bind parameter `BW' in `neurona_pot2'\ngenerado.v:8: error: Dimensions must be constant.\ngenerado.v:8       : This MSB expression violates the rule: (BW)-('sd1)\ngenerado.v:7: error: Unable to bind parameter `BX' in `neurona_pot2'\ngenerado.v:7: error: Dimensions must be constant.\ngenerado.v:7       : This MSB expression violates the rule: (BX)-('sd1)\ngenerado.v:11: error: Unable to bind parameter `BX' in `neurona_pot2'\ngenerado.v:11: error: Dimensions must be constant.\ngenerado.v:11       : This MSB expression violates the rule: (BX)-('sd1)\ngenerado.v:56: warning: Constant bit select [31] is after vector acc[0:0].\ngenerado.v:56:        : Replacing select with a constant 1'bx.\ngenerado.v:57: warning: Constant bit select [30] is after vector acc[0:0].\ngenerado.v:57:        : Replacing select with a constant 1'bx.\ngenerado.v:58: warning: Constant bit select [29] is after vector acc[0:0].\ngenerado.v:58:        : Replacing select with a constant 1'bx.\ngenerado.v:59: warning: Constant bit select [28] is after vector acc[0:0].\ngenerado.v:59:        : Replacing select with a constant 1'bx.\n12 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 10.7,
+   "tokens": 591,
+   "tokens_prompt": 1558,
+   "lineas": 66,
+   "objetivo": "neurona_pot2",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:15: error: Unable to bind parameter `NLOG' in `neurona_pot2'\ngenerado.v:15: error: Dimensions must be constant.\ngenerado.v:15       : This MSB expression violates the rule: (NLOG)-('sd1)\ngenerado.v:9: error: Unable to bind parameter `WA' in `neurona_pot2'\ngenerado.v:9: error: Dimensions must be constant.\ngenerado.v:9       : This MSB expression violates the rule: ((WA)+('sd1))-('sd1)\ngenerado.v:16: error: Unable to bind parameter `WA' in `neurona_pot2'\ngenerado.v:16: error: Dimensions must be constant.\ngenerado.v:16       : This MSB expression violates the rule: ((WA)+('sd2))-('sd1)\ngenerado.v:8: error: Unable to bind parameter `BW' in `neurona_pot2'\ngenerado.v:8: error: Dimensions must be constant.\ngenerado.v:8       : This MSB expression violates the rule: (BW)-('sd1)\ngenerado.v:7: error: Unable to bind parameter `BX' in `neurona_pot2'\ngenerado.v:7: error: Dimensions must be constant.\ngenerado.v:7       : This MSB expression violates the rule: (BX)-('sd1)\ngenerado.v:11: error: Unable to bind parameter `BX' in `neurona_pot2'\ngenerado.v:11: error: Dimensions must be constant.\ngenerado.v:11       : This MSB expression violates the rule: (BX)-('sd1)\ngenerado.v:56: warning: Constant bit select [31] is after vector acc[0:0].\ngenerado.v:56:        : Replacing select with a constant 1'bx.\ngenerado.v:57: warning: Constant bit select [30] is after vector acc[0:0].\ngenerado.v:57:        : Replacing select with a constant 1'bx.\ngenerado.v:58: warning: Constant bit select [29] is after vector acc[0:0].\ngenerado.v:58:        : Replacing select with a constant 1'bx.\ngenerado.v:59: warning: Constant bit select [28] is after vector acc[0:0].\ngenerado.v:59:        : Replacing select with a constant 1'bx.\n12 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 11.9,
+   "tokens": 639,
+   "tokens_prompt": 2729,
+   "lineas": 66,
+   "objetivo": "neurona_pot2",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_neurona_pot2/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.3
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 6,
+    "senales": [
+     "val_sal"
+    ],
+    "tipo": "latencia",
+    "desfase": -3,
+    "prueba": "test_neurona_pot2"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_neurona_pot2.dirigida failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_neurona_pot2.py\", line 52, in dirigida\n                                                            assert sal == [modelo.neurona(xs, ws, b, desp) for xs, ws, b in neuronas]\n                                                        AssertionError: assert [0, 0, 0, 0, 0, 0, ...] == [28, 0, 255]\nINFO     cocotb.regression                  running test_neurona_pot2.aleatoria (2/2)\nWARNING  cocotb.regression                  test_neurona_pot2.aleatoria failed\n                                                          File \"test_neurona_pot2.py\", line 75, in aleatoria\n                                                            raise ValueError(\n                                                        ValueError: Int value (-57789) out of range for assignment of 16-bit signal ('sesgo')\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_neurona_pot2.dirigida     FAIL        8140.00           0.04     199887.70  **\n                                                        ** test_neurona_pot2.aleatoria    FAIL       14180.00           0.09     156383.79  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.7,
+   "tipo_fallo": "latencia",
+   "segundos_juez": 0.7
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 13.4,
+   "tokens": 712,
+   "tokens_prompt": 3689,
+   "lineas": 74,
+   "objetivo": "neurona_pot2",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_neurona_pot2/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.3
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 6,
+    "senales": [
+     "val_sal"
+    ],
+    "tipo": "latencia",
+    "desfase": -3,
+    "prueba": "test_neurona_pot2"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_neurona_pot2.dirigida failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_neurona_pot2.py\", line 52, in dirigida\n                                                            assert sal == [modelo.neurona(xs, ws, b, desp) for xs, ws, b in neuronas]\n                                                        AssertionError: assert [0, 0, 0, 0, 0, 0, ...] == [28, 0, 255]\nINFO     cocotb.regression                  running test_neurona_pot2.aleatoria (2/2)\nWARNING  cocotb.regression                  test_neurona_pot2.aleatoria failed\n                                                          File \"test_neurona_pot2.py\", line 75, in aleatoria\n                                                            raise ValueError(\n                                                        ValueError: Int value (-57789) out of range for assignment of 16-bit signal ('sesgo')\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_neurona_pot2.dirigida     FAIL        8140.00           0.04     197846.60  **\n                                                        ** test_neurona_pot2.aleatoria    FAIL       14180.00           0.09     155865.81  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.7,
+   "tipo_fallo": "latencia",
+   "segundos_juez": 0.7
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

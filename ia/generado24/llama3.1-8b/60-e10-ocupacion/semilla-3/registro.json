@@ -1,0 +1,136 @@
+{
+ "id": "60-e10-ocupacion",
+ "capitulo": 60,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 12.9,
+   "tokens": 736,
+   "tokens_prompt": 410,
+   "lineas": 63,
+   "objetivo": "ocupacion",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:26: error: Cannot assign to array cnt. Did you forget a word index?\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 12.5,
+   "tokens": 709,
+   "tokens_prompt": 1221,
+   "lineas": 65,
+   "objetivo": "ocupacion",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_ocupacion/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "sal_val"
+    ],
+    "tipo": "reset",
+    "prueba": "test_ocupacion"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_ocupacion.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_ocupacion.py\", line 25, in recoge\n                                                            raise ValueError(f\"Cannot convert {self!r} to bool\")\n                                                        ValueError: Cannot convert Logic('X') to bool\nINFO     cocotb.regression                  running test_ocupacion.extremos (2/2)\nWARNING  cocotb.regression                  test_ocupacion.extremos failed\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_ocupacion.aleatoria       FAIL          30.00           0.00      15338.83  **\n                                                        ** test_ocupacion.extremos        FAIL          40.00           0.00     136552.32  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.5,
+   "tipo_fallo": "reset",
+   "segundos_juez": 0.5
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 12.1,
+   "tokens": 642,
+   "tokens_prompt": 2157,
+   "lineas": 65,
+   "objetivo": "ocupacion",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_ocupacion/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "sal_val"
+    ],
+    "tipo": "reset",
+    "prueba": "test_ocupacion"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_ocupacion.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_ocupacion.py\", line 25, in recoge\n                                                            raise ValueError(f\"Cannot convert {self!r} to bool\")\n                                                        ValueError: Cannot convert Logic('X') to bool\nINFO     cocotb.regression                  running test_ocupacion.extremos (2/2)\nWARNING  cocotb.regression                  test_ocupacion.extremos failed\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_ocupacion.aleatoria       FAIL          30.00           0.00      15290.25  **\n                                                        ** test_ocupacion.extremos        FAIL          40.00           0.00     131916.99  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "reset",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 12.7,
+   "tokens": 677,
+   "tokens_prompt": 3026,
+   "lineas": 65,
+   "objetivo": "ocupacion",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_ocupacion/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "sal_val"
+    ],
+    "tipo": "reset",
+    "prueba": "test_ocupacion"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_ocupacion.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_ocupacion.py\", line 25, in recoge\n                                                            raise ValueError(f\"Cannot convert {self!r} to bool\")\n                                                        ValueError: Cannot convert Logic('X') to bool\nINFO     cocotb.regression                  running test_ocupacion.extremos (2/2)\nWARNING  cocotb.regression                  test_ocupacion.extremos failed\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_ocupacion.aleatoria       FAIL          30.00           0.00      15474.96  **\n                                                        ** test_ocupacion.extremos        FAIL          40.00           0.00     134599.92  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "reset",
+   "segundos_juez": 0.6
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

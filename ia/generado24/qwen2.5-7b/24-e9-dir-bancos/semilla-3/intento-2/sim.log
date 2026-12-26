@@ -1,0 +1,45 @@
+red implementation
+     0.00ns WARNING  gpi                                VPI: Not able to map type vpiNamedBegin(33) to object.
+     0.00ns WARNING  gpi                                Unable to create $ivl_for_loop1 via any registered implementation
+     0.00ns WARNING  cocotb.regression                  test_e9.dirigida failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/24-e9-dir-bancos/semilla-3/intento-2/hdl/24-e9-dir-bancos/tb/test_e9.py", line 20, in dirigida
+                                                            await b.arranca()
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/24-e9-dir-bancos/semilla-3/intento-2/hdl/24a-sdram/tb/banco_sdram.py", line 38, in arranca
+                                                            d.rst.value = 1
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: sdram_bancos contains no child object named rst
+     0.00ns INFO     cocotb.regression                  running test_e9.secuencial (2/3)
+                                                            4096 lecturas consecutivas: ahora recorren los cuatro bancos a la vez.
+     0.00ns WARNING  cocotb.regression                  test_e9.secuencial failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/24-e9-dir-bancos/semilla-3/intento-2/hdl/24-e9-dir-bancos/tb/test_e9.py", line 33, in secuencial
+                                                            await b.arranca()
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/24-e9-dir-bancos/semilla-3/intento-2/hdl/24a-sdram/tb/banco_sdram.py", line 38, in arranca
+                                                            d.rst.value = 1
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: sdram_bancos contains no child object named rst
+     0.00ns INFO     cocotb.regression                  running test_e9.aleatoria (3/3)
+                                                            3000 accesos al azar con semilla 23 y 2000 lecturas al azar seguidas.
+     0.00ns WARNING  cocotb.regression                  test_e9.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/24-e9-dir-bancos/semilla-3/intento-2/hdl/24-e9-dir-bancos/tb/test_e9.py", line 46, in aleatoria
+                                                            await b.arranca()
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/24-e9-dir-bancos/semilla-3/intento-2/hdl/24a-sdram/tb/banco_sdram.py", line 38, in arranca
+                                                            d.rst.value = 1
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: sdram_bancos contains no child object named rst
+     0.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_e9.dirigida               FAIL           0.00           0.00          0.00  **
+                                                        ** test_e9.secuencial             FAIL           0.00           0.00          0.00  **
+                                                        ** test_e9.aleatoria              FAIL           0.00           0.00          0.00  **
+                                                        **************************************************************************************
+                                                        ** TESTS=3 PASS=0 FAIL=3 SKIP=0                  0.00           0.00          0.87  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/qwen2.5-7b/24-e9-dir-bancos/s3-k2/24-e9-dir-bancos/icarus-test_e9/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_e9/icarus": {"pasan": 0, "fallan": 3, "segundos": 0.2}}}

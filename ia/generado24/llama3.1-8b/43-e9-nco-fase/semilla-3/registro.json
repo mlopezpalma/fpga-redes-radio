@@ -1,0 +1,101 @@
+{
+ "id": "43-e9-nco-fase",
+ "capitulo": 43,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 20.2,
+   "tokens": 1148,
+   "tokens_prompt": 624,
+   "lineas": 100,
+   "objetivo": "nco_fase",
+   "compila": false,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/43-e9-nco-fase/semilla-3/intento-1/hdl/43-e9-nco-fase/rtl/generado.v:47: warning: Numeric constant truncated to 1 bits.\n/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/43-e9-nco-fase/semilla-3/intento-1/hdl/43-e9-nco-fase/rtl/generado.v:86: warning: Numeric constant truncated to 1 bits.",
+   "pasa": false,
+   "errores_sim": "generado.v:47: warning: extra digits given for sized binary constant.\ngenerado.v:47: warning: Numeric constant truncated to 1 bits.\ngenerado.v:86: warning: extra digits given for sized binary constant.\ngenerado.v:86: warning: Numeric constant truncated to 1 bits.\ngenerado.v:79: warning: Constant bit select [22] is after vector fase_truncada[10:0].\ngenerado.v:79:        : Replacing select with a constant 1'bx.\ngenerado.v:21: error: part select fase[22:32] is out of order.\ngenerado.v:26: warning: returning 'bx for out of bounds array access tabla_cuarto[3].\ngenerado.v:27: warning: returning 'bx for out of bounds array access tabla_cuarto[3].\ngenerado.v:28: warning: returning 'bx for out of bounds array access tabla_cuarto[3].\ngenerado.v:29: warning: returning 'bx for out of bounds array access tabla_cuarto[3].\ngenerado.v:35: error: seno is not a valid l-value in nco_fase.\ngenerado.v:6:      : seno is declared here as wire.\ngenerado.v:36: error: coseno is not a valid l-value in nco_fase.\ngenerado.v:7:      : coseno is declared here as wire.\ngenerado.v:38: warning: Constant bit select [22] is after vector fase_truncada[10:0].\ngenerado.v:38:        : Replacing select with a constant 1'bx.\ngenerado.v:40: error: seno is not a valid l-value in nco_fase.\ngenerado.v:6:      : seno is declared here as wire.\ngenerado.v:41: error: coseno is not a valid l-value in nco_fase.\ngenerado.v:7:      : coseno is declared here as wire.\ngenerado.v:44: error: seno is not a valid l-value in nco_fase.\ngenerado.v:6:      : seno is declared here as wire.\ngenerado.v:45: error: coseno is not a valid l-value in nco_fase.\ngenerado.v:7:      : coseno is declared here as wire.\ngenerado.v:48: error: seno is not a valid l-value in nco_fase.\ngenerado.v:6:      : seno is declared here as wire.\ngenerado.v:49: error: coseno is not a valid l-value in nco_fase.\ngenerado.v:7:      : coseno is declared here as wire.\ngenerado.v:52: error: seno is not a valid l-value in nco_fase.\ngenerado.v:6:      : seno is declared here as wire.\ngenerado.v:53: error: coseno is not a valid l-value in nco_fase.\ngenerado.v:7:      : coseno is declared here as wire.\n11 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 13.5,
+   "tokens": 728,
+   "tokens_prompt": 2477,
+   "lineas": 73,
+   "objetivo": "nco_fase",
+   "compila": false,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/43-e9-nco-fase/semilla-3/intento-2/hdl/43-e9-nco-fase/rtl/generado.v:59: warning: Numeric constant truncated to 1 bits.",
+   "pasa": false,
+   "errores_sim": "generado.v:59: warning: extra digits given for sized binary constant.\ngenerado.v:59: warning: Numeric constant truncated to 1 bits.\ngenerado.v:52: warning: Constant bit select [22] is after vector fase_truncada[10:0].\ngenerado.v:52:        : Replacing select with a constant 1'bx.\ngenerado.v:21: error: part select fase[22:32] is out of order.\ngenerado.v:26: warning: returning 'bx for out of bounds array access tabla_cuarto[3].\ngenerado.v:27: warning: returning 'bx for out of bounds array access tabla_cuarto[3].\ngenerado.v:28: warning: returning 'bx for out of bounds array access tabla_cuarto[3].\ngenerado.v:29: warning: returning 'bx for out of bounds array access tabla_cuarto[3].\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 25.1,
+   "tokens": 1351,
+   "tokens_prompt": 3453,
+   "lineas": 66,
+   "objetivo": "nco_fase",
+   "compila": true,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/43-e9-nco-fase/semilla-3/intento-3/hdl/43-e9-nco-fase/rtl/generado.v:52: warning: Numeric constant truncated to 1 bits.",
+   "sintetizable": true,
+   "simulacion": {
+    "test_nco_fase/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.3
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 2,
+    "senales": [
+     "coseno",
+     "seno"
+    ],
+    "lsb1": 0.0,
+    "prueba": "test_nco_fase"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_nco_fase.desfases failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_nco_fase.py\", line 37, in desfases\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_nco_fase.cuarto_de_vuelta (2/2)\nWARNING  cocotb.regression                  test_nco_fase.cuarto_de_vuelta failed\n                                                          File \"test_nco_fase.py\", line 45, in cuarto_de_vuelta\nINFO     cocotb.regression                  ****************************************************************************************\n                                                        ** test_nco_fase.desfases           FAIL          60.00           0.00      94225.99  **\n                                                        ** test_nco_fase.cuarto_de_vuelta   FAIL          70.00           0.00     209407.79  **\n                                                        ****************************************************************************************",
+   "segundos_banco": 1.8,
+   "tipo_fallo": "reset",
+   "segundos_juez": 1.8
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 15.0,
+   "tokens": 775,
+   "tokens_prompt": 5069,
+   "lineas": 74,
+   "objetivo": "nco_fase",
+   "compila": false,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/43-e9-nco-fase/semilla-3/intento-4/hdl/43-e9-nco-fase/rtl/generado.v:60: warning: Numeric constant truncated to 1 bits.",
+   "pasa": false,
+   "errores_sim": "generado.v:60: warning: extra digits given for sized binary constant.\ngenerado.v:60: warning: Numeric constant truncated to 1 bits.\ngenerado.v:53: warning: Constant bit select [22] is after vector fase_truncada[10:0].\ngenerado.v:53:        : Replacing select with a constant 1'bx.\ngenerado.v:21: error: part select fase[22:32] is out of order.\ngenerado.v:26: warning: returning 'bx for out of bounds array access tabla_cuarto[3].\ngenerado.v:27: warning: returning 'bx for out of bounds array access tabla_cuarto[3].\ngenerado.v:28: warning: returning 'bx for out of bounds array access tabla_cuarto[3].\ngenerado.v:29: warning: returning 'bx for out of bounds array access tabla_cuarto[3].\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

@@ -1,0 +1,65 @@
+```yaml
+nombre: demod_qpsk
+titulo: Demodulador QPSK con FIR de 46b
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: demod_qpsk
+  ficheros: [rtl/46b-demod-qpsk.v]
+  datos: [rtl/rrc_rx.hex]
+  reloj: clk
+  reset: rst
+parametros:
+  L: {valor: 4, descripcion: número de muestras}
+  FASE: {valor: 0, descripcion: fase del pico de la cascada (mod L)}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 1, puerto: en, descripcion: habilita el demodulador}
+  - nombre: ESTADO
+    acceso: ro
+    puerto: estado, descripcion: ocupación y desborde del FIFO de salida
+flujos:
+  entrada:
+    - nombre: x
+      datos: [i, q]
+      valido: i_val | q_val
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: z
+      datos: [zi, zq]
+      valido: d_val
+      listo: ...
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: i, puerto: i, descripcion: entrada de datos I, reposo: 0}
+  - {nombre: q, puerto: q, descripcion: entrada de datos Q, reposo: 0}
+prueba:
+  parametros: {L: 4, FASE: 0}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: simbolos_sin_ruido
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[600] * [32767] + [0]*45"}
+      salidas: {z: "MODEL.demod(x[::4], x[1::4])"}
+    - nombre: simbolos_con_ruido
+      programa: {CTRL.EN: 1, FASE: 0}
+      entradas: {x: "[600] * [32767] + [0]*45"}
+      salidas: {
+        z: "MODEL.demod(MODEL.canal(x[::4], x[1::4], 4, rng)[0], MODEL.canal(x[::4], x[1::4], 4, rng)[1])",
+        d: "z[2::3]"
+      }
+nucleo.anchos:
+  sal_zi: "$clog2(L)"
+  sal_zq: "$clog2(L)"
+  d_val: "2"
+prueba.secuencia:
+  - {nombre: inicializar, pasos: [{escribe: {CTRL.EN: 1}}, {espera: 10}, {lee: {ESTADO.OCCUPATION: 16}}]}
+```

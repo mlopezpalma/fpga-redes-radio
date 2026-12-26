@@ -1,0 +1,100 @@
+{
+ "id": "37-e9-viterbi-k5",
+ "capitulo": 37,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 8.3,
+   "tokens": 474,
+   "tokens_prompt": 663,
+   "lineas": 57,
+   "objetivo": "viterbi_k5",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:34: error: Cannot assign to array metricas. Did you forget a word index?\ngenerado.v:35: error: Cannot assign to array rutas. Did you forget a word index?\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 8.9,
+   "tokens": 517,
+   "tokens_prompt": 1237,
+   "lineas": 58,
+   "objetivo": "viterbi_k5",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:35: error: Cannot assign to array rutas. Did you forget a word index?\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 9.9,
+   "tokens": 565,
+   "tokens_prompt": 1831,
+   "lineas": 54,
+   "objetivo": "viterbi_k5",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:35: error: cannot perform a part select on array rutas.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 10.0,
+   "tokens": 559,
+   "tokens_prompt": 2469,
+   "lineas": 56,
+   "objetivo": "viterbi_k5",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_viterbi_k5/icarus": {
+     "pasan": 0,
+     "fallan": 1,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "ocupado"
+    ],
+    "tipo": "reset",
+    "prueba": "test_viterbi_k5"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_viterbi_k5.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_viterbi_k5.py\", line 47, in aleatoria\n                                                            assert [b for _, b in reversed(sal)] == info\n                                                        AssertionError: assert [] == [0, 1, 0, 0, 0, 1, ...]\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_viterbi_k5.aleatoria      FAIL        1771.00           0.01     235989.38  **\n                                                        **************************************************************************************",
+   "segundos_banco": 4.4,
+   "tipo_fallo": "reset",
+   "segundos_juez": 4.4
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

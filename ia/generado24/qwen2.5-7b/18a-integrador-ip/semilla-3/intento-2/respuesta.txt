@@ -1,0 +1,53 @@
+```yaml
+nombre: integrador
+titulo: Integrador con suma o resta y saturación simétrica
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: integrador_ts
+  ficheros: [rtl/integrador.v]
+  reloj: clk
+  reset: rst
+parametros:
+  W:     {valor: 16, descripcion: bits del dato}
+  A:     {valor: 20, descripcion: bits de la saturación}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 1, puerto: en, descripcion: Habilita el núcleo}
+      - {nombre: RESTA, bits: "1", acceso: w1c, reset: 0, puerto: resta, descripcion: Resta si 1}
+  - nombre: ESTADO
+    campos:
+      - {nombre: SAT, bits: "20", acceso: ro, puerto: sat, descripcion: Saturación}
+  - nombre: ACUM
+    acceso: ro
+    puerto: y
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.SAT], habilita: CTRL.EN}
+conduits:
+  - {nombre: en, puerto: en, descripcion: Habilitación del núcleo, reposo: 1}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.integrador(x, W, A)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista}"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

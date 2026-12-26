@@ -1,0 +1,112 @@
+Aquí está el módulo complementario_k en Verilog-2005:
+```verilog
+module complementario_k(
+    input clk,
+    input rst,
+    input signed [15:0] val_ent,
+    input [3:0] k,
+    output signed [15:0] w,
+    output signed [15:0] b0,
+    output signed [31:0] z,
+    output signed [31:0] val_sal,
+    output signed [31:0] theta
+);
+
+reg signed [31:0] th;
+reg signed [15:0] thp, e;
+
+always @(posedge clk)
+if (rst)
+th <= 0;
+
+always @(posedge clk)
+begin
+    thp = th + ((val_ent - b0) << 16);
+    e = (z << 16) - thp;
+end
+
+always @(posedge clk)
+begin
+    if (e >= 0)
+        th <= thp + (1 << (k[3:0] - 1));
+    else
+        th <= thp - (1 << (k[3:0] - 1));
+
+    val_sal <= ajusta(th >> 16, 32);
+    theta <= ajusta(theta + (th >> 16), 32);
+end
+
+always @(posedge clk)
+begin
+    if (k[3:0] > 4'd15 || k[3:0] < 4'd1)
+        $error("k fuera de rango");
+end
+
+function signed [31:0] ajusta(input signed [31:0] v, input integer bits);
+    begin
+        v &= (1 << bits) - 1;
+        if (v >> (bits - 1))
+            v -= (1 << bits);
+        return v;
+    end
+endfunction
+
+endmodule
+```
+Y aquí está el modelo.py bit a bit:
+```python
+import numpy as np
+
+class Complementario:
+    def __init__(self, k):
+        self.th = 0
+        self.k = k
+
+    def paso(self, w, z, b0):
+        thp = self.th + ((w - b0) << 16)
+        e = (z << 16) - thp
+        if e >= 0:
+            self.th += (1 << (self.k - 1))
+        else:
+            self.th -= (1 << (self.k - 1))
+
+        val_sal = self.th >> 16
+        theta = self.theta + val_sal
+
+        return val_sal, theta
+
+    def ajusta(self, v, bits=48):
+        v &= (1 << bits) - 1
+        if v >> (bits - 1):
+            v -= (1 << bits)
+        return v
+
+# Crear un objeto Complementario con k = 2 y k = 8
+k_2 = Complementario(2)
+k_8 = Complementario(8)
+
+# Generar 4000 muestras de entrada
+t = np.arange(4000)
+w = np.sin(t * 2 * np.pi / 16) + 128
+z = np.sin(t * 2 * np.pi / 32) + 128
+b0 = 128
+
+# Simular el filtro para k = 2 y k = 8
+val_sal_2, theta_2 = [], []
+val_sal_8, theta_8 = [], []
+
+for i in range(4000):
+    val_sal_2.append(k_2.paso(w[i], z[i], b0)[0])
+    theta_2.append(k_2.paso(w[i], z[i], b0)[1])
+
+    val_sal_8.append(k_8.paso(w[i], z[i], b0)[0])
+    theta_8.append(k_8.paso(w[i], z[i], b0)[1])
+
+# Calcular los tiempos de subida de un escalón para k = 2 y k = 8
+tiempo_subida_2 = np.argmax(val_sal_2)
+tiempo_subida_8 = np.argmax(val_sal_8)
+
+print(f"Tiempo de subida para k = 2: {tiempo_subida_2}")
+print(f"Tiempo de subida para k = 8: {tiempo_subida_8}")
+```
+Nota que el modelo.py utiliza numpy para generar las señales de entrada y calcular los tiempos de subida. El módulo complementario_k en Verilog-2005 se puede sintetizar con herramientas como ISE o Vivado, y luego se puede conectar a un simulador para probar su comportamiento.

@@ -1,0 +1,82 @@
+{
+ "id": "42-e10-mezclador-complejo",
+ "capitulo": 42,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 20.0,
+   "tokens": 1144,
+   "tokens_prompt": 550,
+   "lineas": 82,
+   "objetivo": "mezclador_complejo",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:23: warning: implicit definition of wire 'c'.\ngenerado.v:24: warning: implicit definition of wire 's'.\ngenerado.v:19: error: Unknown module type: nco_nco\n2 error(s) during elaboration.\n*** These modules were missing:\n        nco_nco referenced 1 times.\n***\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 29.6,
+   "tokens": 1650,
+   "tokens_prompt": 1812,
+   "lineas": 143,
+   "objetivo": "mezclador_complejo",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:109: syntax error\ngenerado.v:109: error: malformed statement\ngenerado.v:111: syntax error\ngenerado.v:113: Syntax in assignment statement l-value.\ngenerado.v:116: syntax error\ngenerado.v:118: error: invalid module item.\ngenerado.v:119: syntax error\ngenerado.v:119: error: Invalid module instantiation\ngenerado.v:120: error: Invalid module instantiation\ngenerado.v:124: error: invalid module item.\ngenerado.v:125: syntax error\ngenerado.v:125: error: Invalid module instantiation\ngenerado.v:130: error: 'nco_nco' has already been declared in this scope.\ngenerado.v:86:      : It was declared here as a module.\ngenerado.v:142: Module nco_nco was already declared here: generado.v:86\n\nnco.v:50: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 24.8,
+   "tokens": 1327,
+   "tokens_prompt": 3709,
+   "lineas": 99,
+   "objetivo": "mezclador_complejo",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:38: syntax error\ngenerado.v:38: error: malformed statement\ngenerado.v:40: syntax error\ngenerado.v:42: Syntax in assignment statement l-value.\ngenerado.v:45: syntax error\ngenerado.v:47: error: invalid module item.\ngenerado.v:48: syntax error\ngenerado.v:48: error: Invalid module instantiation\ngenerado.v:49: error: Invalid module instantiation\ngenerado.v:53: error: invalid module item.\ngenerado.v:55: syntax error\ngenerado.v:55: error: Invalid module instantiation\ngenerado.v:56: error: Invalid module instantiation\ngenerado.v:69: warning: implicit definition of wire 'c'.\ngenerado.v:70: warning: implicit definition of wire 's'.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 25.9,
+   "tokens": 1342,
+   "tokens_prompt": 5253,
+   "lineas": 101,
+   "objetivo": "mezclador_complejo",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:38: syntax error\ngenerado.v:38: error: malformed statement\ngenerado.v:40: syntax error\ngenerado.v:42: Syntax in assignment statement l-value.\ngenerado.v:45: syntax error\ngenerado.v:47: error: invalid module item.\ngenerado.v:48: syntax error\ngenerado.v:48: error: Invalid module instantiation\ngenerado.v:49: error: Invalid module instantiation\ngenerado.v:53: error: invalid module item.\ngenerado.v:55: syntax error\ngenerado.v:55: error: Invalid module instantiation\ngenerado.v:56: error: Invalid module instantiation\ngenerado.v:69: warning: implicit definition of wire 'c'.\ngenerado.v:70: warning: implicit definition of wire 's'.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

@@ -1,0 +1,82 @@
+{
+ "id": "36-e10-prbs31",
+ "capitulo": 36,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 17.3,
+   "tokens": 989,
+   "tokens_prompt": 382,
+   "lineas": 111,
+   "objetivo": "prbs31",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:53: syntax error\ngenerado.v:53: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 16.3,
+   "tokens": 916,
+   "tokens_prompt": 1436,
+   "lineas": 112,
+   "objetivo": "prbs31",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:54: syntax error\ngenerado.v:54: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 16.8,
+   "tokens": 929,
+   "tokens_prompt": 2418,
+   "lineas": 109,
+   "objetivo": "prbs31",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:51: syntax error\ngenerado.v:51: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 12.1,
+   "tokens": 653,
+   "tokens_prompt": 3413,
+   "lineas": 76,
+   "objetivo": "prbs31",
+   "compila": false,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/36-e10-prbs31/semilla-3/intento-4/hdl/36-e10-prbs31/rtl/generado.v:18: warning: Port 8 (err_pal) of prbs expects 31 bits, got 16.\n/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/36-e10-prbs31/semilla-3/intento-4/hdl/36-e10-prbs31/rtl/generado.v:18: warning: Port 9 (errores) of prbs expects 28 bits, got 32.",
+   "pasa": false,
+   "errores_sim": "generado.v:59: warning: Part select [29:0] is selecting after the vector estado[27:0].\ngenerado.v:59:        : Replacing the out of bound bits with 'bx.\ngenerado.v:64: error: err_pal is not a valid l-value in prbs31.u_prbs.\ngenerado.v:44:      : err_pal is declared here as wire.\ngenerado.v:65: error: errores is not a valid l-value in prbs31.u_prbs.\ngenerado.v:45:      : errores is declared here as wire.\ngenerado.v:71: error: chk is not a valid l-value in prbs31.u_prbs.\ngenerado.v:43:      : chk is declared here as wire.\ngenerado.v:18: warning: Port 8 (err_pal) of prbs expects 31 bits, got 16.\ngenerado.v:18:        : Padding 15 high bits of the port.\ngenerado.v:18: warning: Port 9 (errores) of prbs expects 28 bits, got 32.\ngenerado.v:18:        : Padding 4 high bits of the expression.\n3 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

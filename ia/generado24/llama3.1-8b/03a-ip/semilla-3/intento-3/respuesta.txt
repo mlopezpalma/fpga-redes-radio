@@ -1,0 +1,71 @@
+El error se debe a que el puerto `llena` no existe en el módulo `horner`. En su lugar, debemos usar el flujo de salida `x` para leer el valor válido del núcleo.
+
+Aquí está el archivo `ip.yaml` corregido:
+
+```yaml
+nombre: horner
+titulo: Horner de 16 bits con 4 etapas
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: horner
+  ficheros: [rtl/horner.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {x: 0}
+parametros:
+  W:     {valor: 16, descripcion: anchos de los puertos}
+  F:     {valor: 15, descripcion: desplazamiento de cada producto}
+  ETAPAS: {valor: 4, descripcion: número de etapas}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita}
+      - {nombre: IRQ_EN, bits: "1", acceso: w1c, reset: 0, puerto: en, descripcion: habilita interrupción}
+  - {nombre: ESTADO, acceso: ro, puerto: estado, descripcion: Estado del núcleo}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: Cuenta de ciclos}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: ~tlast
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: ~llena
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: clk_o, puerto: clk_o}
+prueba:
+  parametros: {}
+  bucle: {}
+  flujo:
+    - nombre: coseno
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: "{a_q(horner(x, (10000, 5000, 2000, 1000, 500)), F=F, W=W)}"
+    - nombre: extremos
+      programa: {}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: "{a_q(horner(x, (32767, -32768, 32767, -32768, 0)), F=F, W=W)}"
+    - nombre: aleatorio
+      programa: {}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: "{a_q(horner(x, (random.randint(-32768, 32767) for _ in range(5)), F=F, W=W))}"
+  conduit:
+    - {nombre: onda, programa: {ETAPAS: 4}, arranque: CTRL.EN, ciclos: 200}
+  interrupcion:
+    - {nombre: irq, provoca: {CTRL.EN: 1}, ciclos: 300, para: {CTRL.EN: 0}}
+```

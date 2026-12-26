@@ -1,0 +1,111 @@
+Aquí te dejo el módulo `fm_producto` en Verilog-2005 y el modelo `modelo.py` correspondiente:
+```verilog
+// fm_producto.v
+
+module fm_producto (
+  input clk,
+  input rst,
+  input [W-1:0] i_ent, q_ent,
+  output signed [W+1:0] val_sal,
+  output signed [W+1:0] frec
+);
+
+reg signed [W-1:0] i_reg, q_reg;
+reg signed [W-1:0] i_reg2, q_reg2;
+
+always @(posedge clk) begin
+  if (rst) begin
+    i_reg <= 'b0;
+    q_reg <= 'b0;
+    i_reg2 <= 'b0;
+    q_reg2 <= 'b0;
+  end else begin
+    i_reg <= i_ent;
+    q_reg <= q_ent;
+  end
+end
+
+always @(posedge clk) begin
+  if (rst) begin
+    i_reg2 <= 'b0;
+    q_reg2 <= 'b0;
+  end else begin
+    i_reg2 <= i_reg;
+    q_reg2 <= q_reg;
+  end
+end
+
+reg signed [W+1:0] producto;
+
+always @(posedge clk) begin
+  if (rst) begin
+    producto <= 'b0;
+  end else begin
+    producto <= ((i_reg * q_reg - q_reg2 * i_reg2) >> (W-1));
+  end
+end
+
+reg signed [W+1:0] frec_sal;
+
+always @(posedge clk) begin
+  if (rst) begin
+    frec_sal <= 'b0;
+  end else begin
+    frec_sal <= producto;
+  end
+end
+
+assign val_sal = producto >> (W-1);
+assign frec = frec_sal;
+
+endmodule
+```
+```python
+# modelo.py
+
+"""Modelo del ejercicio 40.10: discriminador de FM por producto cruzado.
+
+c[n] = I[n-1]·Q[n] - Q[n-1]·I[n] = |z|²·sen Δφ: la versión discreta de la
+derivada de la fase, sin arcotangente ni división (pide amplitud constante).
+Bit a bit igual que rtl/fm_producto.v; la salida es c >> (W-1).
+"""
+
+import numpy as np
+
+class Modelo:
+    def __init__(self, W=16):
+        self.W = W
+        self.tamaño_muestras = 1000  # tamaño de las muestras en segundos
+
+    def latencia(self):
+        return 3
+
+    def producto(self, muestras):
+        i1 = q1 = 0
+        sal = []
+        for i, q in muestras:
+            sal.append((i1 * q - q1 * i) >> (self.W-1))
+            i1, q1 = i, q
+        return np.array(sal)
+
+    def generar_muestras(self):
+        t = np.linspace(0, self.tamaño_muestras, 1000)
+        f_portadora = 10e3  # frecuencia de la portadora en Hz
+        A = 2**15  # amplitud constante
+        phi = 2 * np.pi * f_portadora * t + np.random.uniform(-np.pi, np.pi, size=len(t))
+        i = A * np.cos(phi)
+        q = A * np.sin(phi)
+        return i, q
+
+    def calcular_frecuencia(self):
+        muestras_i, muestras_q = self.generar_muestras()
+        producto_salida = self.producto(zip(muestras_i[:-1], muestras_q[1:]))
+        frecuencia_salida = producto_salida >> (self.W-1)
+        return frecuencia_salida
+
+# ejemplo de uso
+modelo = Modelo(W=16)
+frecuencia_calculada = modelo.calcular_frecuencia()
+print(frecuencia_calculada)
+```
+El módulo `fm_producto` tiene tres etapas: la primera calcula los valores de `i_reg` y `q_reg`, que son almacenados en registros; la segunda calcula el producto cruzado entre las dos últimas muestras de `i` y `q`; y la tercera asigna el resultado del producto cruzado a los puertos de salida `val_sal` y `frec`. El modelo `modelo.py` genera muestras aleatorias para los valores de `i` y `q`, calcula el producto cruzado entre las dos últimas muestras, y asigna el resultado al puerto de salida `frec`.

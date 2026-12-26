@@ -1,0 +1,26 @@
+El problema es que la macro `FM_DISCRIMINADOR_CAMPO` está intentando acceder a las constantes definidas en el archivo de cabecera, pero como no están declaradas explícitamente en ese contexto, se produce un error.
+
+Aquí te dejo la versión corregida del fichero `fm_vigila.c`:
+```c
+#include "hdl/45b-fm/ip/sw/fm_discriminador.h"
+
+int fm_inicia(uintptr_t base) {
+    if (fm_discriminador_comprueba(base) == -1) {
+        return -1;
+    }
+    uint32_t estado_desb = FM_DISCRIMINADOR_CAMPO(fm_discriminador_estado_desb(base), FM_DISCRIMINATOR_ESTADO_DESB);
+    return 0;
+}
+
+int fm_perdidas(uintptr_t base) {
+    uint32_t desb = fm_discriminador_estado_desb(base);
+    if (desb == 1) {
+        fm_discriminador_borra_estado_desb(base);
+        return 1;
+    }
+    return 0;
+}
+```
+En esta versión, he eliminado la llamada a `FM_DISCRIMINADOR_CAMPO` directamente desde el código y la he reemplazado por una llamada explícita a `fm_discriminador_estado_desb(base)` y luego he aplicado la macro para acceder al campo deseado.
+
+Espero que esto resuelva los problemas.

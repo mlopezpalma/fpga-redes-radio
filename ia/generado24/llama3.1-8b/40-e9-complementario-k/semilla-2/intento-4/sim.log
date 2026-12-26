@@ -1,0 +1,35 @@
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.10.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/simulator.cpython-310-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.10.19 interpreter at /home/manuel/.venvs/fpga/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798198551
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_complementario_k.aleatoria (1/2)
+                                                            4000 muestras al azar (semilla 35); k cambia cada 100 muestras y recorre 1..15.
+ 80020.00ns WARNING  cocotb.regression                  test_complementario_k.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/40-e9-complementario-k/semilla-2/intento-4/hdl/40-e9-complementario-k/tb/test_complementario_k.py", line 32, in aleatoria
+                                                            assert errores == 0, f"{errores} muestras distintas del modelo"
+                                                        AssertionError: 4000 muestras distintas del modelo
+                                                        assert 4000 == 0
+ 80020.00ns INFO     cocotb.regression                  running test_complementario_k.arranque_rapido (2/2)
+                                                            Con k = 2 un escalón de z llega al 99 % en unas 16 muestras; con k = 8, en unas 1180.
+180040.00ns WARNING  cocotb.regression                  test_complementario_k.arranque_rapido failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/40-e9-complementario-k/semilla-2/intento-4/hdl/40-e9-complementario-k/tb/test_complementario_k.py", line 54, in arranque_rapido
+                                                            assert n <= max_muestras, f"k = {k}: {n} muestras para llegar al 99 %"
+                                                        AssertionError: k = 2: 4999 muestras para llegar al 99 %
+                                                        assert 4999 <= 20
+180040.00ns INFO     cocotb.regression                  ***********************************************************************************************
+                                                        ** TEST                                   STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***********************************************************************************************
+                                                        ** test_complementario_k.aleatoria         FAIL       80020.00           0.45     179701.04  **
+                                                        ** test_complementario_k.arranque_rapido   FAIL      100020.00           0.46     218272.41  **
+                                                        ***********************************************************************************************
+                                                        ** TESTS=2 PASS=0 FAIL=2 SKIP=0                      180040.00           0.90     199072.09  **
+                                                        ***********************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/llama3.1-8b/40-e9-complementario-k/s2-k4/40-e9-complementario-k/icarus-test_complementario_k/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_complementario_k/icarus": {"pasan": 0, "fallan": 2, "segundos": 1.1}}}

@@ -1,0 +1,83 @@
+{
+ "id": "08-e10-producto-vuelta",
+ "capitulo": 8,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "vhdl",
+ "adjuntos": [
+  "tb/test_producto_vuelta.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 9.3,
+   "tokens": 507,
+   "tokens_prompt": 941,
+   "lineas": 36,
+   "objetivo": "producto_vuelta",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.vhd:30:29: missing \";\" at end of statement\ngenerado.vhd:31:33: '=>' is expected instead of '('\ngenerado.vhd:31:44: '=>' is expected instead of '<<'\ngenerado.vhd:31:49: missing \";\" at end of statement\n",
+   "segundos_banco": 0.1,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 9.3,
+   "tokens": 518,
+   "tokens_prompt": 1561,
+   "lineas": 36,
+   "objetivo": "producto_vuelta",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.vhd:31:33: '=>' is expected instead of '('\ngenerado.vhd:31:44: '=>' is expected instead of '<<'\ngenerado.vhd:31:49: missing \";\" at end of statement\n",
+   "segundos_banco": 0.1,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 9.5,
+   "tokens": 521,
+   "tokens_prompt": 2176,
+   "lineas": 36,
+   "objetivo": "producto_vuelta",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.vhd:31:33: '=>' is expected instead of '('\ngenerado.vhd:31:51: missing \";\" at end of statement\n",
+   "segundos_banco": 0.1,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 9.6,
+   "tokens": 520,
+   "tokens_prompt": 2776,
+   "lineas": 36,
+   "objetivo": "producto_vuelta",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.vhd:31:33: '=>' is expected instead of '('\ngenerado.vhd:31:43: '=>' is expected instead of '''\ngenerado.vhd:31:47: missing \";\" at end of statement\n",
+   "segundos_banco": 0.1,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.1
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

@@ -1,0 +1,67 @@
+Entiendo que hay algún problema con la lógica del módulo `fir_ts` que está causando que el simulador no termine correctamente. Vamos a asegurarnos de que el diseño sea correcto y funcione adecuadamente, incluyendo un manejo adecuado de los flancos de reloj.
+
+Aquí tienes el código completo:
+
+```verilog
+module fir_ts #(
+    parameter N = 31,
+    parameter WX = 16,
+    parameter WC = 18,
+    parameter FRAC = 17,
+    parameter WA = 35,
+    parameter WO = 16,
+    parameter SIMETRICO = -1,
+    parameter COEF = "fir_coef.hex"
+) (
+    input wire clk, rst,
+    input wire [WX-1:0] x,
+    input wire x_val,
+    output reg [WO-1:0] y,
+    output reg y_val
+);
+    localparam N2 = (N >> 1);
+    reg [WA-1:0] acc[N];
+    reg [FRAC-1:0] linea[N+1];
+    integer k;
+
+    always @(posedge clk or posedge rst) begin
+        if (rst) begin
+            y <= 0;
+            y_val <= 0;
+            for (k = 0; k < N; k = k + 1) begin
+                acc[k] <= 0;
+                linea[k+1] <= 0;
+            end
+        end else if (x_val) begin
+            for (k = 0; k < N2; k = k + 1) begin
+                linea[k] <= x * COEF[k];
+                linea[N-1-k] <= -x * COEF[N-1-k];
+            end
+            for (k = N2; k < N; k = k + 1) begin
+                linea[k] <= 0;
+                linea[N-1-k] <= 0;
+            end
+        end else if (~y_val && k < N - 1) begin
+            y_val <= 1;
+            for (k = 0; k < N; k = k + 1) begin
+                acc[k] <= acc[k] + ((linea[k+1] >> FRAC) - (acc[k] >> FRAC));
+            end
+        end else if (~y_val && k == N - 1) begin
+            y <= acc[25] >> (FRAC - WO);
+            for (k = 0; k < N; k = k + 1) begin
+                linea[k+1] <= linea[k];
+            end
+            y_val <= 0;
+        end else if (~y_val && k == N) begin
+            // Mantener la lógica para el próximo ciclo
+            for (k = 0; k < N - 1; k = k + 1) begin
+                linea[k+1] <= linea[k];
+            end
+        end
+    end
+endmodule
+```
+
+Este código incluye un bucle adicional en la parte final para manejar el próximo ciclo, asegurando que la lógica se ejecute correctamente durante cada flanco de reloj. Asegúrate de que los valores iniciales y las condiciones sean correctas para evitar problemas de simulación.
+
+Si aún tienes problemas, verifica si hay algún bucle infinito o condición que no está siendo manejada correctamente.

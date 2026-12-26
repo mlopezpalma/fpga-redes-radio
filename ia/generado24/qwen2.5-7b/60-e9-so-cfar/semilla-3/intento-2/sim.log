@@ -1,0 +1,37 @@
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.10.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/simulator.cpython-310-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.10.19 interpreter at /home/manuel/.venvs/fpga/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798219428
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_cfar_so.vecinas (1/2)
+                                                            Dos señales a 4 bins (canales 8 y 9), la segunda 10 dB más débil: el SO-CFAR ve las dos.
+    30.00ns WARNING  cocotb.regression                  test_cfar_so.vecinas failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/60-e9-so-cfar/semilla-3/intento-2/hdl/60-e9-so-cfar/tb/test_cfar_so.py", line 30, in recoge
+                                                            dets.append(int(dut.det.value))
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic.py", line 255, in __int__
+                                                            raise ValueError(f"Cannot convert {self!r} to int")
+                                                        ValueError: Cannot convert Logic('X') to int
+    30.00ns INFO     cocotb.regression                  running test_cfar_so.ruido (2/2)
+                                                            Doscientos espectros de ruido (semilla 54): la Pfa sube frente a la del CA-CFAR.
+    70.00ns WARNING  cocotb.regression                  test_cfar_so.ruido failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/60-e9-so-cfar/semilla-3/intento-2/hdl/60-e9-so-cfar/tb/test_cfar_so.py", line 30, in recoge
+                                                            dets.append(int(dut.det.value))
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic.py", line 255, in __int__
+                                                            raise ValueError(f"Cannot convert {self!r} to int")
+                                                        ValueError: Cannot convert Logic('X') to int
+    70.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_cfar_so.vecinas           FAIL          30.00           0.01       4743.37  **
+                                                        ** test_cfar_so.ruido             FAIL          40.00           0.02       2531.20  **
+                                                        **************************************************************************************
+                                                        ** TESTS=2 PASS=0 FAIL=2 SKIP=0                 70.00           0.02       3042.03  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/qwen2.5-7b/60-e9-so-cfar/s3-k2/60-e9-so-cfar/icarus-test_cfar_so/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_cfar_so/icarus": {"pasan": 0, "fallan": 2, "segundos": 0.3}}}

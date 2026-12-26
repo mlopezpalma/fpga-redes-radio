@@ -1,0 +1,14 @@
+{
+ "intento": 3,
+ "segundos_generacion": 8.7,
+ "tokens": 468,
+ "tokens_prompt": 3079,
+ "espera_cerrojo": 0.0,
+ "lineas": 43,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "sin la cabecera",
+ "errores": "fir.c: In function ‘main’:\nfir.c:13:22: error: implicit declaration of function ‘strtoul’; did you mean ‘strtok’? [-Werror=implicit-function-declaration]\n   13 |     uintptr_t base = strtoul(argv[1], NULL, 16);\n      |                      ^~~~~~~\n      |                      strtok\nfir.c:16:9: error: implicit declaration of function ‘fir_hls_comprueba’ [-Werror=implicit-function-declaration]\n   16 |     if (fir_hls_comprueba(base) == -1) {\n      |         ^~~~~~~~~~~~~~~~~\nfir.c:22:5: error: implicit declaration of function ‘fir_hls_pon_gie_gie’ [-Werror=implicit-function-declaration]\n   22 |     fir_hls_pon_gie_gie(base, 0x00000001);\n      |     ^~~~~~~~~~~~~~~~~~~\nfir.c:25:5: error: implicit declaration of function ‘fir_hls_pon_ier_ap_done’ [-Werror=implicit-function-declaration]\n   25 |     fir_hls_pon_ier_ap_done(base, 0x00000001);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~\nfir.c:28:5: error: implicit declaration of function ‘fir_hls_pon_ctrl_auto_restart’ [-Werror=implicit-function-declaration]\n   28 |     fir_hls_pon_ctrl_auto_restart(base, 0x00000080);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nfir.c:31:5: error: implicit declaration of function ‘fir_hls_dispara_ctrl_ap_start’ [-Werror=implicit-function-declaration]\n   31 |     fir_hls_dispara_ctrl_ap_start(base);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nfir.c:34:12: error: implicit declaration of function ‘fir_hls_isr_ap_done’ [-Werror=implicit-function-declaration]\n   34 |     while (fir_hls_isr_ap_done(base) == 0) {\n      |            ^~~~~~~~~~~~~~~~~~~\nfir.c:39:5: error: implicit declaration of function ‘fir_hls_borra_isr_ap_done’ [-Werror=implicit-function-declaration]\n   39 |     fir_hls_borra_isr_ap_done(base);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

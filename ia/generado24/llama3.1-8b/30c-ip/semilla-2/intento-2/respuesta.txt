@@ -1,0 +1,56 @@
+```yaml
+nombre: 30c-sonometro
+titulo: Sonómetro de 30c
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: sonometro
+  ficheros: [hdl/30c-sonometro/rtl/sonometro.v]
+  datos: [hdl/30c-sonometro/rtl/log2_tabla.hex]
+  reloj: clk
+  reset: rst_n
+  habilita: CTRL.IRQ_EN
+parametros:
+  N:     {valor: 16, descripcion: muestras}
+  K:     {valor: 12, expone: true}
+  T:     {valor: 6}
+  F:     {valor: 8}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: ...}
+      - {nombre: IRQ_EN, bits: "1", acceso: w1c, puerto: irq_en, descripcion: ...}
+      - {nombre: NUEVO, bits: "1", acceso: w1c, puerto: nuevo, descripcion: ...}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: ...}
+  - {nombre: ESTADO, acceso: ro, puerto: estado, descripcion: ...}
+  - {nombre: NIVEL_VAL, acceso: ro, puerto: nivel_val, descripcion: ...}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      pide: lee
+      latencia: 1
+      fifo: 4
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 0}
+prueba:
+  parametros: {F_CLK: 10000000}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*15"}
+      salidas: {y: "modelo.fir(x)"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.IRQ_EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.IRQ_EN: 0}}
+```

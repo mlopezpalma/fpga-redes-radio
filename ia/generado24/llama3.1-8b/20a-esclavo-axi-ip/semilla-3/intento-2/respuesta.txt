@@ -1,0 +1,55 @@
+```yaml
+nombre: 20a-esclavo-axi
+titulo: Esclavo AXI4 completo con memoria de 256 palabras de 32 bits
+version: "1.0"
+modelo:
+nucleo:
+  modulo: axi_mem
+  ficheros: [rtl/axi_mem.v]
+  datos: [rtl/coef.hex, rtl/mem.hex]
+  reloj: clk
+  reset: rst
+parametros:
+  DW: {valor: 32}
+  AW: {valor: 10}
+  IDW: {valor: 4}
+  PAL: {valor: 256}
+registros:
+  - nombre: M0
+    desp: 0x00
+    descripcion: Palabra 0 de la memoria
+    campos:
+      - {nombre: VALOR, bits: "31:0", acceso: ro, puerto: m0, reset: 0, descripcion: Valor de la palabra}
+  - nombre: M1
+    desp: 0x04
+    descripcion: Palabra 1 de la memoria
+    campos:
+      - {nombre: VALOR, bits: "31:0", acceso: ro, puerto: m1, reset: 0, descripcion: Valor de la palabra}
+  - nombre: M255
+    desp: 0x200
+    descripcion: Palabra 255 de la memoria
+    campos:
+      - {nombre: VALOR, bits: "31:0", acceso: ro, puerto: m255, reset: 0, descripcion: Valor de la palabra}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      ultimo: "@cada 4"
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+nativo:
+  bus: axi4
+  prefijo: a_
+  latencia_lectura: 1
+  error: false
+  fuera_lee_cero: true
+```

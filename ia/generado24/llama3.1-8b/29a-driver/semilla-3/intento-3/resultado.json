@@ -1,0 +1,14 @@
+{
+ "intento": 3,
+ "segundos_generacion": 5.8,
+ "tokens": 298,
+ "tokens_prompt": 2764,
+ "espera_cerrojo": 0.0,
+ "lineas": 23,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": "cic_driver.c: In function ‘cic_ganancia’:\ncic_driver.c:16:36: error: implicit declaration of function ‘pow’ [-Werror=implicit-function-declaration]\n   16 |     return (double)r * (double)m / pow(2.0, (double)n);\n      |                                    ^~~\ncic_driver.c:2:1: note: include ‘<math.h>’ or provide a declaration of ‘pow’\n    1 | #include \"sw/cic.h\"\n  +++ |+#include <math.h>\n    2 | \ncic_driver.c:16:36: error: incompatible implicit declaration of built-in function ‘pow’ [-Werror=builtin-declaration-mismatch]\n   16 |     return (double)r * (double)m / pow(2.0, (double)n);\n      |                                    ^~~\ncic_driver.c:16:36: note: include ‘<math.h>’ or provide a declaration of ‘pow’\ncic_driver.c:11:14: error: unused variable ‘forma’ [-Werror=unused-variable]\n   11 |     uint32_t forma = CIC_REG(base, CIC_FORMA_OFS);\n      |              ^~~~~\nIn file included from cic_driver.c:1:\ncic_driver.c: In function ‘cic_pendientes’:\ncic_driver.c:21:30: error: ‘CIC_ESTADO_OCUPACION_POS_MSK’ undeclared (first use in this function); did you mean ‘CIC_ESTADO_OCUPACION_POS’?\n   21 |     return CIC_CAMPO(estado, CIC_ESTADO_OCUPACION_POS);\n      |                              ^~~~~~~~~~~~~~~~~~~~~~~~\nsw/cic.h:32:33: note: in definition of macro ‘CIC_CAMPO’\n   32 | #define CIC_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                 ^\ncic_driver.c:21:30: note: each undeclared identifier is reported only once for each function it appears in\n   21 |     return CIC_CAMPO(estado, CIC_ESTADO_OCUPACION_POS);\n      |                              ^~~~~~~~~~~~~~~~~~~~~~~~\nsw/cic.h:32:33: note: in definition of macro ‘CIC_CAMPO’\n   32 | #define CIC_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                 ^\ncic_driver.c:21:30: error: ‘CIC_ESTADO_OCUPACION_POS_POS’ undeclared (first use in this function); did you mean ‘CIC_ESTADO_OCUPACION_POS’?\n   21 |     return CIC_CAMPO(estado, CIC_ESTADO_OCUPACION_POS);\n      |                              ^~~~~~~~~~~~~~~~~~~~~~~~\nsw/cic.h:32:45: note: in definition of macro ‘CIC_CAMPO’\n   32 | #define CIC_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                             ^\ncic_driver.c:22:1: error: control reaches end of non-void function [-Werror=return-type]\n   22 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

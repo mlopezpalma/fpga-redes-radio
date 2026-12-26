@@ -1,0 +1,38 @@
+```yaml
+nombre: ordenacion
+titulo: Ordenación por ciclo
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: ordenacion_ts
+  ficheros: [rtl/ordenacion.v]
+parametros:
+  N: {valor: 8, descripcion: números a ordenar}
+  W: {valor: 8, descripcion: ancho de los números en bits}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: ent_val, descripcion: Iniciar ordenación}
+flujos:
+  entrada:
+    - nombre: x
+      datos: ent
+      valido: ent_val
+      listo: "~llena"
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.EN}
+conduits:
+  - {nombre: sal, puerto: sal, descripcion: Salida ordenada, reposo: 0x00}
+prueba:
+  parametros: {F_CLK: 100000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: ceros
+      programa: {CTRL.EN: 1}
+      entradas: {ent: "[256]*[0] + [3000]*[1]"}
+      salidas: {sal: "modelordena(ent)"}
+conduits:
+  - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {ent: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

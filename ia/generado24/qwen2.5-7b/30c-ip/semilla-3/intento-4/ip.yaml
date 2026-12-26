@@ -1,0 +1,89 @@
+nombre: sonometro
+titulo: Sonómetro de 30c
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: sonometro_ts
+  ficheros: [rtl/sonometro_ts.v]
+  datos: [rtl/log2_tabla.hex]
+  reloj: clk
+  reset: rst
+parametros:
+  W: {valor: 16, descripcion: "Ancho en bits de las muestras"}
+  K: {valor: 12, expone: true, descripcion: "Expuesto, ancho en bits de la ventana"}
+  T: {valor: 6, expone: true, descripcion: "Expuesto, tamaño en bits de la tabla logarítmica"}
+  F: {valor: 8, expone: true, descripcion: "Expuesto, número de bits fraccionarios de la tabla logarítmica"}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: "Habilita el procesamiento"}
+      - {nombre: IRQ_EN, bits: "1", acceso: rw, reset: 1, puerto: irq_en, descripcion: "Habilita las interrupciones"}
+  - nombre: ESTADO
+    acceso: ro
+    puerto: estado
+    campos:
+      - {nombre: FIN, bits: "0", acceso: w1c, pone: fin, reset: 0, descripcion: "Fin de la ventana procesada"}
+      - {nombre: DESB, bits: "1", acceso: w1c, pone: desb, reset: 0, descripcion: "Desborde del FIFO de salida"}
+  - nombre: NIVEL
+    acceso: ro
+    puerto: nivel_val
+    campos:
+      - {nombre: VALOR, bits: "$clog2(K)", acceso: const, valor: "nivel_val", descripcion: "Nivel medido en 1/16 dBFS"}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      signo: true
+      relacion: "1:$clog2(K)"
+  salida:
+    - nombre: nivel
+      datos: nivel
+      valido: nivel_val
+      pide: lee
+      latencia: 1
+      fifo: 4
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.DESB], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: en, puerto: en, descripcion: "Habilita el procesamiento", reposo: 0}
+prueba:
+  parametros: {F_CLK: 200000000, W: 16, K: 12, T: 6, F: 8}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: tono_0
+      programa: 
+        - {CTRL.EN: 1}
+        - {x: "[0]*32768 + [-32768]*45"}
+        - {espera: 1000000}
+        - {CTRL.EN: 0}
+    - nombre: tono_neg20
+      programa:
+        - {CTRL.EN: 1}
+        - {x: "[-32768]*[32768] + [0]*45"}
+        - {espera: 1000000}
+        - {CTRL.EN: 0}
+    - nombre: tono_neg40
+      programa:
+        - {CTRL.EN: 1}
+        - {x: "[-32768]*[16384] + [0]*45"}
+        - {espera: 1000000}
+        - {CTRL.EN: 0}
+    - nombre: ruido
+      programa:
+        - {CTRL.EN: 1}
+        - {x: "[randint(-32768, 32767)]*50000"}
+        - {espera: 1000000}
+        - {CTRL.EN: 0}
+    - nombre: modelo
+      programa:
+        - {y: "modelo.niveles(x)"}
+  interrupcion:
+    - nombre: irq
+      provoca: 
+        - {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}
+      ciclos: 300
+      para: {CTRL.EN: 0}

@@ -1,0 +1,42 @@
+{
+ "id": "32-e10-svga",
+ "capitulo": 32,
+ "tipo": "ejercicio",
+ "juez": "parametros",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "parametros",
+ "adjuntos": [
+  "fpga.yaml"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 1.6,
+   "tokens": 78,
+   "tokens_prompt": 388,
+   "espera_cerrojo": 0.0,
+   "lineas": 12,
+   "compila": true,
+   "pasa": true,
+   "tipo_fallo": null,
+   "simulacion": {
+    "test_svga/icarus": {
+     "pasan": 1,
+     "fallan": 0,
+     "segundos": 61.6
+    }
+   },
+   "errores": "",
+   "segundos_juez": 61.8
+  }
+ ],
+ "fin": true
+}

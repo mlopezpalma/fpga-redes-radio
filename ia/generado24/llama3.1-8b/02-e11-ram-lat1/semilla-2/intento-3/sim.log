@@ -1,0 +1,43 @@
+lee_mientras_escribe failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/02-e11-ram-lat1/semilla-2/intento-3/hdl/02-e11-ram-lat1/tb/test_ram.py", line 65, in lee_mientras_escribe
+                                                            await ejecuta(dut, ent)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/02-e11-ram-lat1/semilla-2/intento-3/hdl/02-e11-ram-lat1/tb/test_ram.py", line 42, in ejecuta
+                                                            errores += dut.rdata.value.to_unsigned() != dato
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: ram contains no child object named rdata. Did you mean: 'wdata'?
+ 10300.00ns INFO     cocotb.regression                  running test_ram.aleatoria (3/4)
+                                                            6000 ciclos al azar (semilla 2) sobre 64 direcciones, para que haya muchas coincidencias.
+ 10980.00ns WARNING  cocotb.regression                  test_ram.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/02-e11-ram-lat1/semilla-2/intento-3/hdl/02-e11-ram-lat1/tb/test_ram.py", line 77, in aleatoria
+                                                            await ejecuta(dut, ent, hecho)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/02-e11-ram-lat1/semilla-2/intento-3/hdl/02-e11-ram-lat1/tb/test_ram.py", line 42, in ejecuta
+                                                            errores += dut.rdata.value.to_unsigned() != dato
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: ram contains no child object named rdata. Did you mean: 'wdata'?
+ 10980.00ns INFO     cocotb.regression                  running test_ram.arranque (4/4)
+                                                            Traza del diagrama de tiempos: tres escrituras y su lectura.
+ 10990.00ns WARNING  cocotb.regression                  test_ram.arranque failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/02-e11-ram-lat1/semilla-2/intento-3/herramientas/traza.py", line 39, in captura
+                                                            self.muestra()
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/02-e11-ram-lat1/semilla-2/intento-3/herramientas/traza.py", line 26, in muestra
+                                                            v = getattr(self.dut, n).value
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 461, in __getattr__
+                                                            raise AttributeError(f"{self._path} contains no child object named {name}")
+                                                        AttributeError: ram contains no child object named rdata. Did you mean: 'wdata'?
+ 10990.00ns INFO     cocotb.regression                  ***************************************************************************************
+                                                        ** TEST                           STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***************************************************************************************
+                                                        ** test_ram.llena_y_lee            FAIL       10260.00           0.07     147730.60  **
+                                                        ** test_ram.lee_mientras_escribe   FAIL          40.00           0.00     126876.58  **
+                                                        ** test_ram.aleatoria              FAIL         680.00           0.01      50457.98  **
+                                                        ** test_ram.arranque               FAIL          10.00           0.00      49615.47  **
+                                                        ***************************************************************************************
+                                                        ** TESTS=4 PASS=0 FAIL=4 SKIP=0               10990.00           0.09     125375.85  **
+                                                        ***************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/llama3.1-8b/02-e11-ram-lat1/s2-k3/02-e11-ram-lat1/icarus-test_ram/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_ram/icarus": {"pasan": 0, "fallan": 4, "segundos": 0.3}}}

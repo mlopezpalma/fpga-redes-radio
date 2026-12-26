@@ -1,0 +1,14 @@
+{
+ "intento": 1,
+ "segundos_generacion": 9.2,
+ "tokens": 523,
+ "tokens_prompt": 907,
+ "espera_cerrojo": 0.0,
+ "lineas": 61,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": "autoprueba.c: In function ‘main’:\nautoprueba.c:16:16: error: implicit declaration of function ‘CARGA_ESTADO_FIN’; did you mean ‘CARGA_ESTADO_OFS’? [-Werror=implicit-function-declaration]\n   16 |         while (CARGA_ESTADO_FIN(uintptr_t(base)) == 0) {\n      |                ^~~~~~~~~~~~~~~~\n      |                CARGA_ESTADO_OFS\nautoprueba.c:16:33: error: expected expression before ‘uintptr_t’\n   16 |         while (CARGA_ESTADO_FIN(uintptr_t(base)) == 0) {\n      |                                 ^~~~~~~~~\nautoprueba.c:17:13: error: implicit declaration of function ‘usleep’; did you mean ‘sleep’? [-Werror=implicit-function-declaration]\n   17 |             usleep(1000); // Espera un microsegundo\n      |             ^~~~~~\n      |             sleep\nautoprueba.c:38:63: error: ‘errno’ undeclared (first use in this function)\n   38 |         while (read(fd, &esperada, sizeof(uint32_t)) == -1 && errno != EINTR) {\n      |                                                               ^~~~~\nautoprueba.c:7:1: note: ‘errno’ is defined in header ‘<errno.h>’; did you forget to ‘#include <errno.h>’?\n    6 | #include \"carga.h\"\n  +++ |+#include <errno.h>\n    7 | \nautoprueba.c:38:63: note: each undeclared identifier is reported only once for each function it appears in\n   38 |         while (read(fd, &esperada, sizeof(uint32_t)) == -1 && errno != EINTR) {\n      |                                                               ^~~~~\nautoprueba.c:38:72: error: ‘EINTR’ undeclared (first use in this function)\n   38 |         while (read(fd, &esperada, sizeof(uint32_t)) == -1 && errno != EINTR) {\n      |                                                                        ^~~~~\nautoprueba.c:49:13: error: implicit declaration of function ‘CARGA_FIRMA_valor’; did you mean ‘carga_firma_valor’? [-Werror=implicit-function-declaration]\n   49 |         if (CARGA_FIRMA_valor(base) == esperada) {\n      |             ^~~~~~~~~~~~~~~~~\n      |             carga_firma_valor\nautoprueba.c:49:37: error: comparison of integer expressions of different signedness: ‘int’ and ‘uint32_t’ {aka ‘unsigned int’} [-Werror=sign-compare]\n   49 |         if (CARGA_FIRMA_valor(base) == esperada) {\n      |                                     ^~\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

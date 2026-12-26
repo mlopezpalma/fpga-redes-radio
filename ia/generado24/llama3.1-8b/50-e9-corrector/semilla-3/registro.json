@@ -1,0 +1,118 @@
+{
+ "id": "50-e9-corrector",
+ "capitulo": 50,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 13.7,
+   "tokens": 760,
+   "tokens_prompt": 648,
+   "lineas": 79,
+   "objetivo": "corrector",
+   "compila": false,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/50-e9-corrector/semilla-3/intento-1/hdl/50-e9-corrector/rtl/generado.v:77: warning: Numeric constant truncated to 24 bits.",
+   "pasa": false,
+   "errores_sim": "generado.v:31: warning: implicit definition of wire 'snd_rom'.\ngenerado.v:77: warning: extra digits given for sized hex constant.\ngenerado.v:77: warning: Numeric constant truncated to 24 bits.\ngenerado.v:18: error: tabla[i] is not a valid l-value in corrector.$ivl_for_loop0.\ngenerado.v:14:      : tabla[i] is declared here as wire.\ngenerado.v:20: error: tabla[i][i] is not a valid l-value in corrector.$ivl_for_loop0.\ngenerado.v:14:      : tabla[i][i] is declared here as wire.\ngenerado.v:22: error: tabla[i] is not a valid l-value in corrector.$ivl_for_loop0.$ivl_for_loop1.\ngenerado.v:14:      : tabla[i] is declared here as wire.\ngenerado.v:24: error: tabla[i] is not a valid l-value in corrector.$ivl_for_loop0.\ngenerado.v:14:      : tabla[i] is declared here as wire.\n4 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 12.9,
+   "tokens": 707,
+   "tokens_prompt": 1696,
+   "lineas": 68,
+   "objetivo": "corrector",
+   "compila": true,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/50-e9-corrector/semilla-3/intento-2/hdl/50-e9-corrector/rtl/generado.v:24: warning: Numeric constant truncated to 24 bits.",
+   "sintetizable": true,
+   "simulacion": {
+    "test_corrector/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_corrector.un_bit failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_corrector.py\", line 44, in un_bit\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: corrector contains no child object named val\nINFO     cocotb.regression                  running test_corrector.aleatoria (2/2)\nWARNING  cocotb.regression                  test_corrector.aleatoria failed\n                                                          File \"test_corrector.py\", line 66, in aleatoria\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_corrector.un_bit          FAIL           0.00           0.00          0.00  **\n                                                        ** test_corrector.aleatoria       FAIL           0.00           0.01          0.00  **\n                                                        **************************************************************************************",
+   "segundos_banco": 3.3,
+   "tipo_fallo": "otro",
+   "segundos_juez": 3.3
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 12.7,
+   "tokens": 685,
+   "tokens_prompt": 2638,
+   "lineas": 68,
+   "objetivo": "corrector",
+   "compila": true,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/50-e9-corrector/semilla-3/intento-3/hdl/50-e9-corrector/rtl/generado.v:24: warning: Numeric constant truncated to 24 bits.",
+   "sintetizable": true,
+   "simulacion": {
+    "test_corrector/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_corrector.un_bit failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_corrector.py\", line 44, in un_bit\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: corrector contains no child object named val\nINFO     cocotb.regression                  running test_corrector.aleatoria (2/2)\nWARNING  cocotb.regression                  test_corrector.aleatoria failed\n                                                          File \"test_corrector.py\", line 66, in aleatoria\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_corrector.un_bit          FAIL           0.00           0.00          0.00  **\n                                                        ** test_corrector.aleatoria       FAIL           0.00           0.01          0.00  **\n                                                        **************************************************************************************",
+   "segundos_banco": 3.3,
+   "tipo_fallo": "otro",
+   "segundos_juez": 3.3
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 27.3,
+   "tokens": 1445,
+   "tokens_prompt": 3558,
+   "lineas": 71,
+   "objetivo": "corrector",
+   "compila": true,
+   "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/50-e9-corrector/semilla-3/intento-4/hdl/50-e9-corrector/rtl/generado.v:25: warning: Numeric constant truncated to 24 bits.",
+   "sintetizable": true,
+   "simulacion": {
+    "test_corrector/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_corrector.un_bit failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_corrector.py\", line 44, in un_bit\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: corrector contains no child object named val\nINFO     cocotb.regression                  running test_corrector.aleatoria (2/2)\nWARNING  cocotb.regression                  test_corrector.aleatoria failed\n                                                          File \"test_corrector.py\", line 66, in aleatoria\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_corrector.un_bit          FAIL           0.00           0.00          0.00  **\n                                                        ** test_corrector.aleatoria       FAIL           0.00           0.01          0.00  **\n                                                        **************************************************************************************",
+   "segundos_banco": 3.3,
+   "tipo_fallo": "otro",
+   "segundos_juez": 3.3
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

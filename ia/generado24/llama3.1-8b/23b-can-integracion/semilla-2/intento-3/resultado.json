@@ -1,0 +1,14 @@
+{
+ "intento": 3,
+ "segundos_generacion": 29.9,
+ "tokens": 1588,
+ "tokens_prompt": 4160,
+ "espera_cerrojo": 0.0,
+ "lineas": 143,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "sin la cabecera",
+ "errores": "can_driver.c: In function ‘can_envia’:\ncan_driver.c:102:85: error: macro \"CAN_PON\" passed 3 arguments, but takes just 2\n  102 |     CAN_REG(base, CAN_CTRL_OFS) |= CAN_PON(CAN_CTRL_ENVIA_POS, CAN_CTRL_ENVIA_MSK, 1);\n      |                                                                                     ^\ncan_driver.c:68: note: macro \"CAN_PON\" defined here\n   68 | #define CAN_PON(c, x) (((uint32_t)(x) << (c##_POS)) & (c##_MSK))\n      | \ncan_driver.c:102:36: error: ‘CAN_PON’ undeclared (first use in this function)\n  102 |     CAN_REG(base, CAN_CTRL_OFS) |= CAN_PON(CAN_CTRL_ENVIA_POS, CAN_CTRL_ENVIA_MSK, 1);\n      |                                    ^~~~~~~\ncan_driver.c:102:36: note: each undeclared identifier is reported only once for each function it appears in\n",
+ "segundos_juez": 0.0
+}

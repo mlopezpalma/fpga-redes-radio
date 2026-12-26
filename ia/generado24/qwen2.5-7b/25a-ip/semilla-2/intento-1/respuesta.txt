@@ -1,0 +1,43 @@
+```yaml
+nombre: sigma_delta
+titulo: Sigma Delta Modulator
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: sigma_delta_ts
+  ficheros: [rtl/sigma_delta_ts.v]
+parametros:
+  W:     {valor: 16, descripcion: bits de la representación}
+  ORDEN: {valor: 2, expone: true, descripcion: orden del modulador (1 o 2)}
+  G:     {valor: 5, descripcion: bits adicionales en los integradores}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el núcleo}
+  - nombre: MUESTRA
+    acceso: rw
+    puerto: muestra, descripcion: muestra de entrada x[n]
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: MUESTRA, programa: {CTRL.EN: 1}, arranque: 0, ciclos: 200, salidas: "<dict puerto: lista>"}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.sigma_delta(x, W=16, ORDEN=2, G=5)"}
+```

@@ -1,0 +1,14 @@
+{
+ "intento": 4,
+ "segundos_generacion": 15.4,
+ "tokens": 815,
+ "tokens_prompt": 4116,
+ "espera_cerrojo": 0.0,
+ "lineas": 77,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "sin la cabecera",
+ "errores": "IR_HLS_REG(base, FIR_HLS_ISR_OFS), FIR_HLS_ISR_AP_DONE_POS) & FIR_HLS_ISR_AP_DONE_MSK;\n      |                                            ^~~~~~~~~~~~~~~\nfir.c:18:62: error: ‘FIR_HLS_ISR_AP_DONE_POS’ undeclared (first use in this function)\n   18 |     return FIR_HLS_CAMPO(FIR_HLS_REG(base, FIR_HLS_ISR_OFS), FIR_HLS_ISR_AP_DONE_POS) & FIR_HLS_ISR_AP_DONE_MSK;\n      |                                                              ^~~~~~~~~~~~~~~~~~~~~~~\nfir.c:18:89: error: ‘FIR_HLS_ISR_AP_DONE_MSK’ undeclared (first use in this function)\n   18 |     return FIR_HLS_CAMPO(FIR_HLS_REG(base, FIR_HLS_ISR_OFS), FIR_HLS_ISR_AP_DONE_POS) & FIR_HLS_ISR_AP_DONE_MSK;\n      |                                                                                         ^~~~~~~~~~~~~~~~~~~~~~~\nfir.c: In function ‘fir_hls_borra_isr_ap_done’:\nfir.c:22:38: error: ‘FIR_HLS_ISR_OFS’ undeclared (first use in this function)\n   22 |     uint32_t isr = FIR_HLS_REG(base, FIR_HLS_ISR_OFS);\n      |                                      ^~~~~~~~~~~~~~~\nfir.c:23:49: error: ‘FIR_HLS_ISR_AP_DONE_MSK’ undeclared (first use in this function)\n   23 |     FIR_HLS_REG(base, FIR_HLS_ISR_OFS) = (isr | FIR_HLS_ISR_AP_DONE_MSK);\n      |                                                 ^~~~~~~~~~~~~~~~~~~~~~~\nfir.c: In function ‘fir_hls_pon_gie_gie’:\nfir.c:27:38: error: ‘FIR_HLS_GIE_OFS’ undeclared (first use in this function)\n   27 |     uint32_t gie = FIR_HLS_REG(base, FIR_HLS_GIE_OFS);\n      |                                      ^~~~~~~~~~~~~~~\nfir.c: In function ‘fir_hls_pon_ier_ap_done’:\nfir.c:32:38: error: ‘FIR_HLS_IER_OFS’ undeclared (first use in this function)\n   32 |     uint32_t ier = FIR_HLS_REG(base, FIR_HLS_IER_OFS);\n      |                                      ^~~~~~~~~~~~~~~\nfir.c: In function ‘fir_hls_pon_ctrl_auto_restart’:\nfir.c:37:39: error: ‘FIR_HLS_CTRL_OFS’ undeclared (first use in this function)\n   37 |     uint32_t ctrl = FIR_HLS_REG(base, FIR_HLS_CTRL_OFS);\n      |                                       ^~~~~~~~~~~~~~~~\nfir.c: In function ‘main’:\nfir.c:47:22: error: implicit declaration of function ‘strtoul’; did you mean ‘strtok’? [-Werror=implicit-function-declaration]\n   47 |     uintptr_t base = strtoul(argv[1], NULL, 16);\n      |                      ^~~~~~~\n      |                      strtok\nfir.c: In function ‘fir_hls_isr_ap_done’:\nfir.c:19:1: error: control reaches end of non-void function [-Werror=return-type]\n   19 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

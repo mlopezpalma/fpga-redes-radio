@@ -1,0 +1,33 @@
+{
+ "intento": 4,
+ "segundos_generacion": 5.1,
+ "tokens": 291,
+ "tokens_prompt": 1567,
+ "lineas": 32,
+ "objetivo": "decisor_qam16",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_decisor_qam16/icarus": {
+   "pasan": 0,
+   "fallan": 3,
+   "segundos": 0.6
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 3,
+  "senales": [
+   "d_val"
+  ],
+  "tipo": "latencia",
+  "desfase": -1,
+  "prueba": "test_decisor_qam16"
+ },
+ "errores_sim": "           AssertionError: 107 decisiones distintas del modelo\n                                                        assert False\n                                                         +  where False = <function array_equal at 0x760594598270>(array([ 0, 14, 15, 15, 14, 15, 15, 15, 15, 14, 14, 14, 15,  0,  0, 15,  0,\\n        0,  0,  0, 15, 15, 15, 15,  0,  0, ... 15, 15, 14, 14, 14, 14, 15,\\n       15, 14, 15, 15, 15, 15, 14, 14, 14, 14, 15, 15, 14, 15, 15, 15, 15,\\n       14, 14]), array([10,  8,  9, 11,  9,  9,  8,  8, 11, 10, 10,  2,  0,  1,  3,  1,  1,\\n        0,  0,  3,  2,  2,  6,  4,  5,  7, ... 12, 15, 14, 14, 10,  8,  9,\\n       11,  9,  9,  8,  8, 11, 10, 10, 10,  8,  9, 11,  9,  9,  8,  8, 11,\\n       10, 10]))\nWARNING  cocotb.regression                  test_decisor_qam16.aleatoria failed\n                                                          File \"test_decisor_qam16.py\", line 75, in aleatoria\n                                                        AssertionError: 1418 decisiones distintas del modelo\n                                                         +  where False = <function array_equal at 0x760594598270>(array([ 0,  0,  0, ..., 15, 14, 14], shape=(1500,)), array([ 4,  0,  1, ..., 15, 15,  4], shape=(1500,)))\n                                                            16-QAM de extremo a extremo: sin ruido no hay errores; con Eb/N0 = 10 dB, BER cerca de la teoría.\nWARNING  cocotb.regression                  test_decisor_qam16.cadena failed\n                                                          File \"test_decisor_qam16.py\", line 86, in cadena\n                                                        AssertionError: 2805 decisiones distintas del modelo\n                                                         +  where False = <function array_equal at 0x760594598270>(array([ 0,  0, 14, ...,  0, 15, 15], shape=(3006,)), array([ 5, 15,  7, ...,  2,  2,  5], shape=(3006,)))\n                                                        ** test_decisor_qam16.bordes      FAIL        1240.00           0.01     124986.18  **\n                                                        ** test_decisor_qam16.aleatoria   FAIL       15040.00           0.11     134403.87  **\n                                                        ** test_decisor_qam16.cadena      FAIL       30100.00           0.21     146317.66  **\n                                                        **************************************************************************************",
+ "segundos_banco": 1.0,
+ "tipo_fallo": "latencia"
+}

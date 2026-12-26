@@ -1,0 +1,14 @@
+{
+ "intento": 2,
+ "segundos_generacion": 3.2,
+ "tokens": 168,
+ "tokens_prompt": 1651,
+ "espera_cerrojo": 0.0,
+ "lineas": 15,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": "sintonia.c: In function ‘mezclador_sintoniza’:\nsintonia.c:8:13: error: comparison of unsigned expression in ‘< 0’ is always false [-Werror=type-limits]\n    8 |     if (fcw < 0) fcw += (1 << 32); // Convertir a complemento a dos\n      |             ^\nsintonia.c:8:28: error: left shift count >= width of type [-Werror=shift-count-overflow]\n    8 |     if (fcw < 0) fcw += (1 << 32); // Convertir a complemento a dos\n      |                            ^~\nIn file included from sintonia.c:2:\nsintonia.c:11:53: error: ‘MEZCLADOR_IQ_CTRL_EN_MSK_POS’ undeclared (first use in this function); did you mean ‘MEZCLADOR_IQ_CTRL_EN_MSK’?\n   11 |     mezclador_iq_pon_ctrl_en(base, MEZCLADOR_IQ_PON(MEZCLADOR_IQ_CTRL_EN_MSK, 1));\n      |                                                     ^~~~~~~~~~~~~~~~~~~~~~~~\nmezclador_iq.h:26:51: note: in definition of macro ‘MEZCLADOR_IQ_PON’\n   26 | #define MEZCLADOR_IQ_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                   ^\nsintonia.c:11:53: note: each undeclared identifier is reported only once for each function it appears in\n   11 |     mezclador_iq_pon_ctrl_en(base, MEZCLADOR_IQ_PON(MEZCLADOR_IQ_CTRL_EN_MSK, 1));\n      |                                                     ^~~~~~~~~~~~~~~~~~~~~~~~\nmezclador_iq.h:26:51: note: in definition of macro ‘MEZCLADOR_IQ_PON’\n   26 | #define MEZCLADOR_IQ_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                   ^\nsintonia.c:11:53: error: ‘MEZCLADOR_IQ_CTRL_EN_MSK_MSK’ undeclared (first use in this function); did you mean ‘MEZCLADOR_IQ_CTRL_EN_MSK’?\n   11 |     mezclador_iq_pon_ctrl_en(base, MEZCLADOR_IQ_PON(MEZCLADOR_IQ_CTRL_EN_MSK, 1));\n      |                                                     ^~~~~~~~~~~~~~~~~~~~~~~~\nmezclador_iq.h:26:62: note: in definition of macro ‘MEZCLADOR_IQ_PON’\n   26 | #define MEZCLADOR_IQ_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                              ^\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

@@ -1,0 +1,14 @@
+{
+ "intento": 2,
+ "segundos_generacion": 13.2,
+ "tokens": 723,
+ "tokens_prompt": 2454,
+ "espera_cerrojo": 0.0,
+ "lineas": 74,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": "producto.c: In function ‘main’:\nproducto.c:38:9: error: implicit declaration of function ‘close’; did you mean ‘fclose’? [-Werror=implicit-function-declaration]\n   38 |         close(fd);\n      |         ^~~~~\n      |         fclose\nproducto.c:43:19: error: implicit declaration of function ‘producto_q_reg’; did you mean ‘producto_q15’? [-Werror=implicit-function-declaration]\n   43 |     uint32_t id = producto_q_reg(mmap_base + PRODUCTO_Q_ID_OFS);\n      |                   ^~~~~~~~~~~~~~\n      |                   producto_q15\nproducto.c:60:43: error: passing argument 1 of ‘producto_q_y_valor’ makes integer from pointer without a cast [-Werror=int-conversion]\n   60 |         uint32_t y_h = producto_q_y_valor(mmap_base);\n      |                                           ^~~~~~~~~\n      |                                           |\n      |                                           void *\nIn file included from producto.c:7:\nproducto_q.h:58:39: note: expected ‘uintptr_t’ {aka ‘long unsigned int’} but argument is of type ‘void *’\n   58 | uint32_t producto_q_y_valor(uintptr_t base);\n      |                             ~~~~~~~~~~^~~~\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

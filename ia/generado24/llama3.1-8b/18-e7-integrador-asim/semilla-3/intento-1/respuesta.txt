@@ -1,0 +1,41 @@
+Aquí tienes el código en Verilog-2005 sintetizable para el integrador asimétrico:
+```verilog
+module integrador_asim #(parameter W=16, A=20)(
+  input clk,
+  input rst,
+  input x_val,
+  input [W-1:0] x,
+  input resta,
+  output signed [A-1:0] y,
+  output sat
+);
+
+reg signed [A-1:0] s;
+reg signed [A-1:0] y_prev;
+
+always @(posedge clk) begin
+  if (rst) begin
+    y <= 0;
+    sat <= 0;
+  end else begin
+    if (x_val) begin
+      s = y - x if (resta) ? y + x;
+      y <= min(max(s, -(1 << (A-1))), (1 << (A-1)) - 1);
+      sat <= (s > (1 << (A-1)) - 1 || s < -(1 << (A-1)));
+    end
+  end
+end
+
+assign y = y_prev;
+
+always @(posedge clk) begin
+  y_prev <= y;
+end
+
+endmodule
+```
+Este código define un módulo llamado `integrador_asim` con los puertos solicitados. El bloque `always @(posedge clk)` es el que realiza la lógica del integrador asimétrico, donde se calcula el valor actual de `y` y `sat` en función de `x_val`, `resta` y `x`.
+
+La asignación de `y` a `y_prev` en el bloque `assign` permite que `y` sea visible fuera del módulo.
+
+El resto del código es simplemente la implementación de los bloques `always` para sincronizar el valor actual de `y` con el valor previo.

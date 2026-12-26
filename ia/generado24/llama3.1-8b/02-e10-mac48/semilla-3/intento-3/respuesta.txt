@@ -1,0 +1,56 @@
+Lo siento, parece que había un problema con la definición del módulo `mac`. El compilador y el simulador están reportando un error porque no reconocen el nombre de entrada `rst_n` como un objeto válido.
+
+El problema es que el módulo `mac` está siendo instanciado en el archivo `test_mac.py` con la siguiente línea:
+```python
+dut = Signal(48)
+```
+Pero en el archivo `mac.v`, el módulo `mac` tiene una entrada llamada `rst_n` y no `rst`.
+
+Aquí te dejo el código corregido:
+```verilog
+module mac(
+  input  clk,
+  input  rst,
+  input  en,
+  input  clr,
+  input signed [17:0] a,
+  input signed [17:0] b,
+  output reg signed [47:0] acc,
+  output reg val
+);
+
+reg [17:0] a_reg, b_reg;
+reg [35:0] producto;
+
+always @(posedge clk) begin
+  if (rst == 1'b0) begin
+    a_reg <= 0;
+    b_reg <= 0;
+    producto <= 0;
+    acc <= 0;
+    val <= 0;
+  end else begin
+    a_reg <= a;
+    b_reg <= b;
+    if (en && !clr) begin
+      producto <= {a_reg, b_reg};
+    end
+    if (en) begin
+      acc <= envuelve((acc + producto[35:0]) << 1, 48);
+    end
+    val <= en;
+  end
+end
+
+function [47:0] envuelve(v, bits);
+  v = v & ((1 << bits) - 1);
+  if (v >> (bits-1)) begin
+    return v - (1 << bits);
+  end else begin
+    return v;
+  end
+endfunction
+
+endmodule
+```
+El cambio es que he eliminado la entrada `rst_n` y la he reemplazado con una simple entrada `rst`. De esta manera, el módulo `mac` debería compilar correctamente.

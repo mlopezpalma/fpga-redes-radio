@@ -1,0 +1,68 @@
+{
+ "id": "35a-driver",
+ "capitulo": 35,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "sw/udp_tx.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 10.9,
+   "tokens": 594,
+   "tokens_prompt": 1062,
+   "espera_cerrojo": 0.0,
+   "lineas": 33,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": true,
+   "a_mano": [
+    "0x0003F00"
+   ],
+   "pasa": false,
+   "tipo_fallo": "máscara o dirección a mano",
+   "errores": "Escribe a mano desplazamientos o máscaras que la cabecera ya define (0x0003F00): usa sus macros y funciones.",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 8.9,
+   "tokens": 482,
+   "tokens_prompt": 1726,
+   "espera_cerrojo": 0.0,
+   "lineas": 37,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "udp_tx_driver.c: In function ‘udp_envia’:\nudp_tx_driver.c:29:9: error: implicit declaration of function ‘udp_tx_pon_carga_escribe’; did you mean ‘udp_tx_dispara_carga_escribe’? [-Werror=implicit-function-declaration]\n   29 |         udp_tx_pon_carga_escribe(base, (i == longitud - 1) ? UDP_TX_CARGA_ESCRIBE_MSK : 0);\n      |         ^~~~~~~~~~~~~~~~~~~~~~~~\n      |         udp_tx_dispara_carga_escribe\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 10.1,
+   "tokens": 550,
+   "tokens_prompt": 2375,
+   "espera_cerrojo": 0.0,
+   "lineas": 41,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": true,
+   "a_mano": [],
+   "pasa": true,
+   "tipo_fallo": null,
+   "errores": "",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true
+}

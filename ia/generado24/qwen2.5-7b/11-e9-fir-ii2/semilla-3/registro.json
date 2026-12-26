@@ -1,0 +1,157 @@
+{
+ "id": "11-e9-fir-ii2",
+ "capitulo": 11,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "hls",
+ "adjuntos": [
+  "fir_coef.h",
+  "fir_tb.cpp",
+  "tb/test_fir.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 9.2,
+   "tokens": 438,
+   "tokens_prompt": 2683,
+   "lineas": 45,
+   "objetivo": "fir",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_fir/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 9.6
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 7,
+    "senales": [
+     "x_listo"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_fir"
+   },
+   "errores_sim": "                   File \"test_fir.py\", line 63, in impulso\n                                                            assert len(ys) == len(xs), f\"salen {len(ys)} muestras de {len(xs)}\"\n                                                        AssertionError: salen 14 muestras de 21\n                                                        assert 14 == 21\n                                                         +  where 14 = len([1, 1, 1, 1, 1, 1, ...])\nWARNING  cocotb.regression                  test_fir.saturacion failed\n                                                          File \"test_fir.py\", line 72, in saturacion\n                                                        AssertionError: salen 113 muestras de 120\n                                                        assert 113 == 120\n                                                         +  where 113 = len([1, 0, 1, 0, 1, 0, ...])\nWARNING  cocotb.regression                  test_fir.aleatoria failed\n                                                          File \"test_fir.py\", line 82, in aleatoria\n                                                        AssertionError: salen 2993 muestras de 3000\n                                                        assert 2993 == 3000\n                                                         +  where 2993 = len([0, 1, 1, 1, 0, 1, ...])\nWARNING  cocotb.regression                  test_fir.caudal failed\n                                                          File \"test_fir.py\", line 100, in caudal\n                                                        AssertionError: salen 201 muestras de 208\n                                                        assert 201 == 208\n                                                         +  where 201 = len([1, 1, 1, 1, 1, 1, ...])\n                                                        ** test_fir.impulso               FAIL       10435.00           0.07     144286.57  **\n                                                        ** test_fir.saturacion            FAIL       50035.00           0.34     146302.15  **\n                                                        ** test_fir.aleatoria             FAIL     1202035.00           8.43     142626.38  **\n                                                        ** test_fir.caudal                FAIL       85235.00           0.59     144495.58  **\n                                                        **************************************************************************************",
+   "segundos_banco": 24.5,
+   "tipo_fallo": "latencia",
+   "segundos_juez": 24.5
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 7.8,
+   "tokens": 408,
+   "tokens_prompt": 3709,
+   "lineas": 43,
+   "objetivo": "fir",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_fir/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 8.7
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 7,
+    "senales": [
+     "x_listo"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_fir"
+   },
+   "errores_sim": "                                                     assert 16 == 21\n                                                         +  where 16 = len([32767, 32767, 32767, 32767, 32767, 32767, ...])\nWARNING  cocotb.regression                  test_fir.saturacion failed\n                                                          File \"test_fir.py\", line 72, in saturacion\n                                                        AssertionError: salen 113 muestras de 120\n                                                        assert 113 == 120\n                                                         +  where 113 = len([32767, -2, 32765, -4, 32763, -6, ...])\nWARNING  cocotb.regression                  test_fir.aleatoria failed\n                                                          File \"test_fir.py\", line 82, in aleatoria\n                                                        AssertionError: salen 2993 muestras de 3000\n                                                        assert 2993 == 3000\n                                                         +  where 2993 = len([26526, -10745, 15709, 7831, -734, 28857, ...])\nWARNING  cocotb.regression                  test_fir.caudal failed\n                                                          File \"test_fir.py\", line 100, in caudal\n                                                            assert not malas, f\"{len(malas)} muestras distintas del modelo; la primera, la {malas[0]}\"\n                                                        AssertionError: 189 muestras distintas del modelo; la primera, la 0\n                                                        assert not [0, 1, 2, 3, 4, 5, ...]\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_fir.impulso               FAIL       10435.00           0.07     151129.83  **\n                                                        ** test_fir.saturacion            FAIL       50035.00           0.33     151542.85  **\n                                                        ** test_fir.aleatoria             FAIL     1202035.00           8.08     148789.95  **\n                                                        ** test_fir.caudal                FAIL        3415.00           0.03     107808.50  **\n                                                        **************************************************************************************",
+   "segundos_banco": 21.5,
+   "tipo_fallo": "latencia",
+   "segundos_juez": 21.5
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 8.2,
+   "tokens": 414,
+   "tokens_prompt": 4728,
+   "lineas": 44,
+   "objetivo": "fir",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_fir/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 9.9
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 7,
+    "senales": [
+     "x_listo"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_fir"
+   },
+   "errores_sim": "so\n                                                            assert len(ys) == len(xs), f\"salen {len(ys)} muestras de {len(xs)}\"\n                                                        AssertionError: salen 12 muestras de 21\n                                                        assert 12 == 21\n                                                         +  where 12 = len([32767, 0, 0, 0, 0, 0, ...])\nWARNING  cocotb.regression                  test_fir.saturacion failed\n                                                          File \"test_fir.py\", line 72, in saturacion\n                                                        AssertionError: salen 111 muestras de 120\n                                                        assert 111 == 120\n                                                         +  where 111 = len([32767, 32767, 32767, 32767, 32767, 32767, ...])\nWARNING  cocotb.regression                  test_fir.aleatoria failed\n                                                          File \"test_fir.py\", line 82, in aleatoria\n                                                        AssertionError: salen 2991 muestras de 3000\n                                                        assert 2991 == 3000\n                                                         +  where 2991 = len([26526, 28265, 26454, -7878, -8565, 29591, ...])\nWARNING  cocotb.regression                  test_fir.caudal failed\n                                                          File \"test_fir.py\", line 100, in caudal\n                                                        AssertionError: salen 199 muestras de 208\n                                                        assert 199 == 208\n                                                         +  where 199 = len([32767, 0, 0, 0, 0, 0, ...])\n                                                        ** test_fir.impulso               FAIL       10435.00           0.07     141494.11  **\n                                                        ** test_fir.saturacion            FAIL       50035.00           0.35     143697.35  **\n                                                        ** test_fir.aleatoria             FAIL     1202035.00           8.70     138113.68  **\n                                                        ** test_fir.caudal                FAIL       85235.00           0.60     141601.13  **\n                                                        **************************************************************************************",
+   "segundos_banco": 22.8,
+   "tipo_fallo": "latencia",
+   "segundos_juez": 22.8
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 8.4,
+   "tokens": 414,
+   "tokens_prompt": 5769,
+   "lineas": 44,
+   "objetivo": "fir",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_fir/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 9.9
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 7,
+    "senales": [
+     "x_listo"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_fir"
+   },
+   "errores_sim": "so\n                                                            assert len(ys) == len(xs), f\"salen {len(ys)} muestras de {len(xs)}\"\n                                                        AssertionError: salen 12 muestras de 21\n                                                        assert 12 == 21\n                                                         +  where 12 = len([32767, 0, 0, 0, 0, 0, ...])\nWARNING  cocotb.regression                  test_fir.saturacion failed\n                                                          File \"test_fir.py\", line 72, in saturacion\n                                                        AssertionError: salen 111 muestras de 120\n                                                        assert 111 == 120\n                                                         +  where 111 = len([32767, 32767, 32767, 32767, 32767, 32767, ...])\nWARNING  cocotb.regression                  test_fir.aleatoria failed\n                                                          File \"test_fir.py\", line 82, in aleatoria\n                                                        AssertionError: salen 2991 muestras de 3000\n                                                        assert 2991 == 3000\n                                                         +  where 2991 = len([26526, 28265, 26454, -7878, -8565, 29591, ...])\nWARNING  cocotb.regression                  test_fir.caudal failed\n                                                          File \"test_fir.py\", line 100, in caudal\n                                                        AssertionError: salen 199 muestras de 208\n                                                        assert 199 == 208\n                                                         +  where 199 = len([32767, 0, 0, 0, 0, 0, ...])\n                                                        ** test_fir.impulso               FAIL       10435.00           0.08     138734.57  **\n                                                        ** test_fir.saturacion            FAIL       50035.00           0.36     139172.77  **\n                                                        ** test_fir.aleatoria             FAIL     1202035.00           8.67     138699.15  **\n                                                        ** test_fir.caudal                FAIL       85235.00           0.61     140228.90  **\n                                                        **************************************************************************************",
+   "segundos_banco": 22.8,
+   "tipo_fallo": "latencia",
+   "segundos_juez": 22.8
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

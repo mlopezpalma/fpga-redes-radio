@@ -1,0 +1,32 @@
+{
+ "intento": 3,
+ "segundos_generacion": 7.0,
+ "tokens": 403,
+ "tokens_prompt": 1893,
+ "lineas": 38,
+ "objetivo": "generador_lvds",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_generador/icarus": {
+   "pasan": 0,
+   "fallan": 3,
+   "segundos": 0.2
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 0,
+  "senales": [
+   "toma"
+  ],
+  "lsb1": 1.0,
+  "prueba": "test_generador"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_generador.r1 failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_generador.py\", line 49, in r1\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: generador_lvds contains no child object named fr_r\nINFO     cocotb.regression                  running test_generador.r2 (2/3)\nWARNING  cocotb.regression                  test_generador.r2 failed\n                                                          File \"test_generador.py\", line 54, in r2\nINFO     cocotb.regression                  running test_generador.aleatoria (3/3)\nWARNING  cocotb.regression                  test_generador.aleatoria failed\n                                                          File \"test_generador.py\", line 60, in aleatoria\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_generador.r1              FAIL          12.00           0.00       6715.53  **\n                                                        ** test_generador.r2              FAIL          16.00           0.00      15309.89  **\n                                                        ** test_generador.aleatoria       FAIL          16.00           0.00      16520.08  **\n                                                        **************************************************************************************",
+ "segundos_banco": 0.6,
+ "tipo_fallo": "signo"
+}

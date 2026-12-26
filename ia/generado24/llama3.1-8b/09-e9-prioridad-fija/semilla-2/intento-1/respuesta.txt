@@ -1,0 +1,28 @@
+Aquí está el código en Verilog-2005 sintetizable:
+```verilog
+module prioridad #(
+  parameter N = 4
+) (
+  input clk,
+  input rst, // activo alto
+  input [N-1:0] req,
+  output reg [N-1:0] gnt
+);
+
+reg [N-1:0] gnt_reg;
+
+always @ (posedge clk)
+  if (rst)
+    gnt <= 0;
+  else
+    gnt <= req & -req;
+
+assign gnt_reg = gnt;
+
+endmodule
+```
+Este módulo utiliza una técnica llamada "asignación de registro" para registrar la salida `gnt` en un registro interno `gnt_reg`, que se puede acceder desde el exterior del módulo. El registro `gnt_reg` es sincronizado con el reloj `clk` y se actualiza cada vez que cambia la salida `gnt`.
+
+El comportamiento deseado se logra mediante la expresión `(req & -req)`, que selecciona solo el bit más bajo de la petición `req` que sea igual a 1. Si no hay ninguna petición activa, la salida `gnt` es 0.
+
+La propiedad P4 (equidad) no se cumple porque en este diseño, si todos los bits de la petición `req` son iguales a 1, la salida `gnt` será el bit más bajo de `req`, lo que significa que solo uno de los solicitantes recibirá permiso.

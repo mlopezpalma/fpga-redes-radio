@@ -1,0 +1,63 @@
+```yaml
+nombre: lora_rx
+titulo: Núcleo de Recepción LoRa
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: lora_rx
+  ficheros: [rtl/lora_rx.v]
+  datos: [rtl/chirp_sf7.hex, rtl/w8.hex, rtl/w128.hex]
+  reloj: clk
+  reset: rst
+parametros:
+  SF: {valor: 7, descripcion: "Superfrecuencia"}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 1, puerto: ent_val, descripcion: "Habilita el procesamiento"}
+  - nombre: ESTADO
+    acceso: ro
+    puerto: ocupacion
+    campos:
+      - {nombre: Ocupacion, bits: "9-0", acceso: ro, reset: 0, puerto: ocupacion, descripcion: "Ocupación del FIFO de salida"}
+      - {nombre: Desbordado, bits: "10", acceso: ro, w1c: 1, reset: 0, puerto: desborde, descripcion: "Desbordamiento del FIFO de salida"}
+flujos:
+  entrada:
+    - nombre: x
+      datos: [ent_re, ent_im]
+      valido: ent_val
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: sim
+      datos: "sim[6:0], pico[32:0]"
+      valido: sim_val
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.Desbordado], habilita: CTRL.IRQ_EN}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: chirps
+      programa:
+        CTRL.EN: 1
+        ent_re: "[32767] + [0]*45"
+        ent_im: "[-32767] + [0]*45"
+      entradas: {x: "[0, 1, 64, 127, 5, 99] * (0, -32768) + [0]*45"}
+      salidas: {sim: "modelo.demodula(x)[0]"}
+    - nombre: ruido
+      programa:
+        CTRL.EN: 1
+        ent_re: "[random.randint(-5000, 5000)] * (64 + 128) + [0]*3"
+        ent_im: "[random.randint(-5000, 5000)] * (64 + 128) + [0]*3"
+      entradas: {x: "modelo.con_ruido([0, 1, 64, 127, 5, 99], -5, 0)"}
+      salidas: {sim: "modelo.demodula(x)[0]"}
+conduits:
+  - {nombre: clk, puerto: clk, descripcion: "Reloj del sistema", reposo: 0}
+  - {nombre: rst_n, puerto: ~rst, activo: bajo, descripcion: "Reset síncrono activo bajo"}
+```

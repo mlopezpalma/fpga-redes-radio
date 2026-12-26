@@ -1,0 +1,68 @@
+```yaml
+nombre: conmutador_axis
+titulo: Conmutador AXI4-Stream
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: conmutador
+  ficheros: [rtl/conmutador.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  M: {valor: 4, descripcion: canales de entrada}
+  S: {valor: 2, descripcion: canales de salida}
+  DW: {valor: 16, descripcion: anchos de datos y TUSER}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el conmutador}
+      - {nombre: COMPARTIDO, bits: "1", acceso: rw, reset: 0, puerto: compartido, descripcion: modo compartido}
+      - {nombre: FIJA, bits: "2", acceso: rw, reset: 0, puerto: fija, descripcion: asignación de destino fija}
+  - nombre: ESTADO
+    campos:
+      - {nombre: FIN, bits: "31:24", acceso: ro, puerto: fin, descripcion: paquetes servidos por canal}
+      - {nombre: ESPERA, bits: "23:0", acceso: ro, puerto: espera, descripcion: esperas desde validación}
+flujos:
+  entrada:
+    - nombre: x
+      datos: s_tdata[63:0]
+      valido: s_tvalid[3:0]
+      listo: ~s_tready[3:0]
+      ultimo: s_tlast[3:0]
+      signo: true
+  salida:
+    - nombre: y
+      datos: m_tdata[31:0]
+      valido: m_tvalid[1:0]
+      listo: m_tready[1:0]
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - nombre: s_tready[0]
+    puerto: s_tready[3]
+  - nombre: s_tready[1]
+    puerto: s_tready[2]
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: prueba_x
+      programa: 
+        - {CTRL.EN: 1, M: 4, S: 2, DW: 16}
+        - {en: 1, x: [32767] + [0]*45, y: "x[15:0]"}
+    - nombre: prueba_y
+      programa: 
+        - {CTRL.EN: 1}
+        - {x: "[32767] + [0]*45", y: "x[15:0]"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

@@ -1,0 +1,78 @@
+{
+ "id": "15a-histograma-integracion",
+ "capitulo": 15,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "histograma.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 18.3,
+   "tokens": 1056,
+   "tokens_prompt": 1026,
+   "espera_cerrojo": 0.0,
+   "lineas": 85,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "a_driver.c:79:26: error: ‘HISTOGRAMA_DIR_OFS’ undeclared (first use in this function); did you mean ‘HISTOGRAMA_ID’?\n   79 |     HISTOGRAMA_REG(base, HISTOGRAMA_DIR_OFS) = (HISTOGRAMA_REG(base, HISTOGRAMA_DIR_OFS) & ~HISTOGRAMA_DIR_VALOR_MSK) | ((v << 0) & HISTOGRAMA_DIR_VALOR_MSK);\n      |                          ^~~~~~~~~~~~~~~~~~\n      |                          HISTOGRAMA_ID\nhistograma_driver.c:79:93: error: ‘HISTOGRAMA_DIR_VALOR_MSK’ undeclared (first use in this function)\n   79 |     HISTOGRAMA_REG(base, HISTOGRAMA_DIR_OFS) = (HISTOGRAMA_REG(base, HISTOGRAMA_DIR_OFS) & ~HISTOGRAMA_DIR_VALOR_MSK) | ((v << 0) & HISTOGRAMA_DIR_VALOR_MSK);\n      |                                                                                             ^~~~~~~~~~~~~~~~~~~~~~~~\nhistograma_driver.c: In function ‘histograma_cuenta_valor’:\nhistograma_driver.c:83:34: error: ‘HISTOGRAMA_CUENTA_OFS’ undeclared (first use in this function)\n   83 |     return (HISTOGRAMA_REG(base, HISTOGRAMA_CUENTA_OFS) >> 2) & HISTOGRAMA_CASILLAS_VALOR_MSK;\n      |                                  ^~~~~~~~~~~~~~~~~~~~~\nhistograma_driver.c:83:65: error: ‘HISTOGRAMA_CASILLAS_VALOR_MSK’ undeclared (first use in this function)\n   83 |     return (HISTOGRAMA_REG(base, HISTOGRAMA_CUENTA_OFS) >> 2) & HISTOGRAMA_CASILLAS_VALOR_MSK;\n      |                                                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nhistograma_driver.c: In function ‘histograma_comprueba’:\nhistograma_driver.c:50:1: error: control reaches end of non-void function [-Werror=return-type]\n   50 | }\n      | ^\nhistograma_driver.c: In function ‘histograma_ctrl_en’:\nhistograma_driver.c:54:1: error: control reaches end of non-void function [-Werror=return-type]\n   54 | }\n      | ^\nhistograma_driver.c: In function ‘histograma_estado_listo’:\nhistograma_driver.c:68:1: error: control reaches end of non-void function [-Werror=return-type]\n   68 | }\n      | ^\nhistograma_driver.c: In function ‘histograma_casillas_valor’:\nhistograma_driver.c:72:1: error: control reaches end of non-void function [-Werror=return-type]\n   72 | }\n      | ^\nhistograma_driver.c: In function ‘histograma_dir_valor’:\nhistograma_driver.c:76:1: error: control reaches end of non-void function [-Werror=return-type]\n   76 | }\n      | ^\nhistograma_driver.c: In function ‘histograma_cuenta_valor’:\nhistograma_driver.c:84:1: error: control reaches end of non-void function [-Werror=return-type]\n   84 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 19.4,
+   "tokens": 1056,
+   "tokens_prompt": 2893,
+   "espera_cerrojo": 0.0,
+   "lineas": 85,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "a_driver.c:79:26: error: ‘HISTOGRAMA_DIR_OFS’ undeclared (first use in this function); did you mean ‘HISTOGRAMA_ID’?\n   79 |     HISTOGRAMA_REG(base, HISTOGRAMA_DIR_OFS) = (HISTOGRAMA_REG(base, HISTOGRAMA_DIR_OFS) & ~HISTOGRAMA_DIR_VALOR_MSK) | ((v << 0) & HISTOGRAMA_DIR_VALOR_MSK);\n      |                          ^~~~~~~~~~~~~~~~~~\n      |                          HISTOGRAMA_ID\nhistograma_driver.c:79:93: error: ‘HISTOGRAMA_DIR_VALOR_MSK’ undeclared (first use in this function)\n   79 |     HISTOGRAMA_REG(base, HISTOGRAMA_DIR_OFS) = (HISTOGRAMA_REG(base, HISTOGRAMA_DIR_OFS) & ~HISTOGRAMA_DIR_VALOR_MSK) | ((v << 0) & HISTOGRAMA_DIR_VALOR_MSK);\n      |                                                                                             ^~~~~~~~~~~~~~~~~~~~~~~~\nhistograma_driver.c: In function ‘histograma_cuenta_valor’:\nhistograma_driver.c:83:34: error: ‘HISTOGRAMA_CUENTA_OFS’ undeclared (first use in this function)\n   83 |     return (HISTOGRAMA_REG(base, HISTOGRAMA_CUENTA_OFS) >> 2) & HISTOGRAMA_CASILLAS_VALOR_MSK;\n      |                                  ^~~~~~~~~~~~~~~~~~~~~\nhistograma_driver.c:83:65: error: ‘HISTOGRAMA_CASILLAS_VALOR_MSK’ undeclared (first use in this function)\n   83 |     return (HISTOGRAMA_REG(base, HISTOGRAMA_CUENTA_OFS) >> 2) & HISTOGRAMA_CASILLAS_VALOR_MSK;\n      |                                                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nhistograma_driver.c: In function ‘histograma_comprueba’:\nhistograma_driver.c:50:1: error: control reaches end of non-void function [-Werror=return-type]\n   50 | }\n      | ^\nhistograma_driver.c: In function ‘histograma_ctrl_en’:\nhistograma_driver.c:54:1: error: control reaches end of non-void function [-Werror=return-type]\n   54 | }\n      | ^\nhistograma_driver.c: In function ‘histograma_estado_listo’:\nhistograma_driver.c:68:1: error: control reaches end of non-void function [-Werror=return-type]\n   68 | }\n      | ^\nhistograma_driver.c: In function ‘histograma_casillas_valor’:\nhistograma_driver.c:72:1: error: control reaches end of non-void function [-Werror=return-type]\n   72 | }\n      | ^\nhistograma_driver.c: In function ‘histograma_dir_valor’:\nhistograma_driver.c:76:1: error: control reaches end of non-void function [-Werror=return-type]\n   76 | }\n      | ^\nhistograma_driver.c: In function ‘histograma_cuenta_valor’:\nhistograma_driver.c:84:1: error: control reaches end of non-void function [-Werror=return-type]\n   84 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 20.7,
+   "tokens": 1056,
+   "tokens_prompt": 4760,
+   "espera_cerrojo": 0.0,
+   "lineas": 85,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "a_driver.c:79:26: error: ‘HISTOGRAMA_DIR_OFS’ undeclared (first use in this function); did you mean ‘HISTOGRAMA_ID’?\n   79 |     HISTOGRAMA_REG(base, HISTOGRAMA_DIR_OFS) = (HISTOGRAMA_REG(base, HISTOGRAMA_DIR_OFS) & ~HISTOGRAMA_DIR_VALOR_MSK) | ((v << 0) & HISTOGRAMA_DIR_VALOR_MSK);\n      |                          ^~~~~~~~~~~~~~~~~~\n      |                          HISTOGRAMA_ID\nhistograma_driver.c:79:93: error: ‘HISTOGRAMA_DIR_VALOR_MSK’ undeclared (first use in this function)\n   79 |     HISTOGRAMA_REG(base, HISTOGRAMA_DIR_OFS) = (HISTOGRAMA_REG(base, HISTOGRAMA_DIR_OFS) & ~HISTOGRAMA_DIR_VALOR_MSK) | ((v << 0) & HISTOGRAMA_DIR_VALOR_MSK);\n      |                                                                                             ^~~~~~~~~~~~~~~~~~~~~~~~\nhistograma_driver.c: In function ‘histograma_cuenta_valor’:\nhistograma_driver.c:83:34: error: ‘HISTOGRAMA_CUENTA_OFS’ undeclared (first use in this function)\n   83 |     return (HISTOGRAMA_REG(base, HISTOGRAMA_CUENTA_OFS) >> 2) & HISTOGRAMA_CASILLAS_VALOR_MSK;\n      |                                  ^~~~~~~~~~~~~~~~~~~~~\nhistograma_driver.c:83:65: error: ‘HISTOGRAMA_CASILLAS_VALOR_MSK’ undeclared (first use in this function)\n   83 |     return (HISTOGRAMA_REG(base, HISTOGRAMA_CUENTA_OFS) >> 2) & HISTOGRAMA_CASILLAS_VALOR_MSK;\n      |                                                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nhistograma_driver.c: In function ‘histograma_comprueba’:\nhistograma_driver.c:50:1: error: control reaches end of non-void function [-Werror=return-type]\n   50 | }\n      | ^\nhistograma_driver.c: In function ‘histograma_ctrl_en’:\nhistograma_driver.c:54:1: error: control reaches end of non-void function [-Werror=return-type]\n   54 | }\n      | ^\nhistograma_driver.c: In function ‘histograma_estado_listo’:\nhistograma_driver.c:68:1: error: control reaches end of non-void function [-Werror=return-type]\n   68 | }\n      | ^\nhistograma_driver.c: In function ‘histograma_casillas_valor’:\nhistograma_driver.c:72:1: error: control reaches end of non-void function [-Werror=return-type]\n   72 | }\n      | ^\nhistograma_driver.c: In function ‘histograma_dir_valor’:\nhistograma_driver.c:76:1: error: control reaches end of non-void function [-Werror=return-type]\n   76 | }\n      | ^\nhistograma_driver.c: In function ‘histograma_cuenta_valor’:\nhistograma_driver.c:84:1: error: control reaches end of non-void function [-Werror=return-type]\n   84 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 21.8,
+   "tokens": 1056,
+   "tokens_prompt": 6627,
+   "espera_cerrojo": 0.0,
+   "lineas": 85,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "a_driver.c:79:26: error: ‘HISTOGRAMA_DIR_OFS’ undeclared (first use in this function); did you mean ‘HISTOGRAMA_ID’?\n   79 |     HISTOGRAMA_REG(base, HISTOGRAMA_DIR_OFS) = (HISTOGRAMA_REG(base, HISTOGRAMA_DIR_OFS) & ~HISTOGRAMA_DIR_VALOR_MSK) | ((v << 0) & HISTOGRAMA_DIR_VALOR_MSK);\n      |                          ^~~~~~~~~~~~~~~~~~\n      |                          HISTOGRAMA_ID\nhistograma_driver.c:79:93: error: ‘HISTOGRAMA_DIR_VALOR_MSK’ undeclared (first use in this function)\n   79 |     HISTOGRAMA_REG(base, HISTOGRAMA_DIR_OFS) = (HISTOGRAMA_REG(base, HISTOGRAMA_DIR_OFS) & ~HISTOGRAMA_DIR_VALOR_MSK) | ((v << 0) & HISTOGRAMA_DIR_VALOR_MSK);\n      |                                                                                             ^~~~~~~~~~~~~~~~~~~~~~~~\nhistograma_driver.c: In function ‘histograma_cuenta_valor’:\nhistograma_driver.c:83:34: error: ‘HISTOGRAMA_CUENTA_OFS’ undeclared (first use in this function)\n   83 |     return (HISTOGRAMA_REG(base, HISTOGRAMA_CUENTA_OFS) >> 2) & HISTOGRAMA_CASILLAS_VALOR_MSK;\n      |                                  ^~~~~~~~~~~~~~~~~~~~~\nhistograma_driver.c:83:65: error: ‘HISTOGRAMA_CASILLAS_VALOR_MSK’ undeclared (first use in this function)\n   83 |     return (HISTOGRAMA_REG(base, HISTOGRAMA_CUENTA_OFS) >> 2) & HISTOGRAMA_CASILLAS_VALOR_MSK;\n      |                                                                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nhistograma_driver.c: In function ‘histograma_comprueba’:\nhistograma_driver.c:50:1: error: control reaches end of non-void function [-Werror=return-type]\n   50 | }\n      | ^\nhistograma_driver.c: In function ‘histograma_ctrl_en’:\nhistograma_driver.c:54:1: error: control reaches end of non-void function [-Werror=return-type]\n   54 | }\n      | ^\nhistograma_driver.c: In function ‘histograma_estado_listo’:\nhistograma_driver.c:68:1: error: control reaches end of non-void function [-Werror=return-type]\n   68 | }\n      | ^\nhistograma_driver.c: In function ‘histograma_casillas_valor’:\nhistograma_driver.c:72:1: error: control reaches end of non-void function [-Werror=return-type]\n   72 | }\n      | ^\nhistograma_driver.c: In function ‘histograma_dir_valor’:\nhistograma_driver.c:76:1: error: control reaches end of non-void function [-Werror=return-type]\n   76 | }\n      | ^\nhistograma_driver.c: In function ‘histograma_cuenta_valor’:\nhistograma_driver.c:84:1: error: control reaches end of non-void function [-Werror=return-type]\n   84 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true
+}

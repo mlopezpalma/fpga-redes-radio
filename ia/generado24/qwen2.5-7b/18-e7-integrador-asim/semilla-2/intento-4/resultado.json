@@ -1,0 +1,32 @@
+{
+ "intento": 4,
+ "segundos_generacion": 16.1,
+ "tokens": 838,
+ "tokens_prompt": 5290,
+ "lineas": 37,
+ "objetivo": "integrador_asim",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_integrador_asim/icarus": {
+   "pasan": 0,
+   "fallan": 5,
+   "segundos": 0.6
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 2,
+  "senales": [
+   "y"
+  ],
+  "lsb1": 0.0,
+  "prueba": "test_integrador_asim"
+ },
+ "errores_sim": "                      AssertionError: 147 ciclos distintos; el primero, el 0: esperaba (-32768, 0), entrada (0, 1, 0, -32768)\nINFO     cocotb.regression                  running test_integrador_asim.huecos_y_reset (3/5)\nWARNING  cocotb.regression                  test_integrador_asim.huecos_y_reset failed\n                                                          File \"test_integrador_asim.py\", line 67, in huecos_y_reset\n                                                        AssertionError: 299 ciclos distintos; el primero, el 0: esperaba (-11083, 0), entrada (0, 1, 1, 11083)\nINFO     cocotb.regression                  running test_integrador_asim.aleatoria (4/5)\nWARNING  cocotb.regression                  test_integrador_asim.aleatoria failed\n                                                          File \"test_integrador_asim.py\", line 76, in aleatoria\n                                                        AssertionError: 5000 ciclos distintos; el primero, el 0: esperaba (29805, 0), entrada (0, 1, 1, -29805)\nINFO     cocotb.regression                  running test_integrador_asim.frontera (5/5)\nWARNING  cocotb.regression                  test_integrador_asim.frontera failed\n                                                          File \"test_integrador_asim.py\", line 88, in frontera\n                                                        AssertionError: 42 ciclos distintos; el primero, el 0: esperaba (32767, 0), entrada (0, 1, 0, 32767)\nINFO     cocotb.regression                  *********************************************************************************************\n                                                        ** test_integrador_asim.saturacion       FAIL         751.00           0.01     123264.17  **\n                                                        ** test_integrador_asim.extremos         FAIL        1531.00           0.01     142065.52  **\n                                                        ** test_integrador_asim.huecos_y_reset   FAIL        3021.00           0.02     141567.01  **\n                                                        ** test_integrador_asim.aleatoria        FAIL       50021.00           0.35     141491.30  **\n                                                        ** test_integrador_asim.frontera         FAIL         451.00           0.00     141835.94  **\n                                                        *********************************************************************************************",
+ "segundos_banco": 1.0,
+ "tipo_fallo": "otro"
+}

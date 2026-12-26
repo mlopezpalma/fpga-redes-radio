@@ -1,0 +1,56 @@
+nombre: sonometro
+titulo: Sonómetro de 30c
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: sonometro
+  ficheros: [hdl/30c-sonometro]
+  datos: [rtl/log2_tabla.hex]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.IRQ_EN
+parametros:
+  N: {valor: 16, descripcion: muestras}
+  K: {valor: 12, expone: true}
+  T: {valor: 6}
+  F: {valor: 8}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: conteo de muestras}
+  - {nombre: NIVEL, acceso: ro, puerto: nivel, descripcion: nivel de la ventana actual}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      ultimo: "@cada 4"
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: nivel_o, puerto: nivel_o, descripcion: ..., reposo: 0}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.fir(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}

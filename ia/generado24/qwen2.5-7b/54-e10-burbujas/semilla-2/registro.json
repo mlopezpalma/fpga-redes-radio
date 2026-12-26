@@ -1,0 +1,94 @@
+{
+ "id": "54-e10-burbujas",
+ "capitulo": 54,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 9.4,
+   "tokens": 559,
+   "tokens_prompt": 549,
+   "lineas": 64,
+   "objetivo": "motor_burbujas",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:1: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 10.2,
+   "tokens": 603,
+   "tokens_prompt": 1167,
+   "lineas": 68,
+   "objetivo": "motor_burbujas",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:8: error: Unable to bind parameter `L_LIM' in `motor_burbujas'\ngenerado.v:8: error: Dimensions must be constant.\ngenerado.v:8       : This MSB expression violates the rule: (L_LIM)+('sd7)\ngenerado.v:29: warning: Constant bit select [39] is after vector ciclos[0:0].\ngenerado.v:29:        : Replacing select with a constant 1'bx.\ngenerado.v:37: warning: Constant bit select [38] is after vector ciclos[0:0].\ngenerado.v:37:        : Replacing select with a constant 1'bx.\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 11.2,
+   "tokens": 646,
+   "tokens_prompt": 1978,
+   "lineas": 67,
+   "objetivo": "motor_burbujas",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:20: error: Could not find variable ``ciclos'' in ``motor_burbujas''\ngenerado.v:24: error: Unable to bind wire/reg/memory `latencia_memoria' in `motor_burbujas'\ngenerado.v:24: error: Unable to elaborate this case expression.\ngenerado.v:53: error: Could not find variable ``ciclos'' in ``motor_burbujas''\ngenerado.v:55: error: Could not find variable ``ciclos'' in ``motor_burbujas''\ngenerado.v:61: error: Could not find variable ``latencia_memoria'' in ``motor_burbujas''\ngenerado.v:63: error: Could not find variable ``latencia_memoria'' in ``motor_burbujas''\n6 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 12.1,
+   "tokens": 679,
+   "tokens_prompt": 2855,
+   "lineas": 71,
+   "objetivo": "motor_burbujas",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_burbujas/icarus": {
+     "pasan": 0,
+     "fallan": 1,
+     "segundos": 0.4
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_burbujas.burbujas failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_burbujas.py\", line 17, in burbujas\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: motor_burbujas contains no child object named clk\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_burbujas.burbujas         FAIL           0.00           0.03          0.00  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.7,
+   "tipo_fallo": "no sintetizable",
+   "segundos_juez": 0.7
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

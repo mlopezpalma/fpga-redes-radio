@@ -1,0 +1,51 @@
+{
+ "id": "16a-correlador-integracion",
+ "capitulo": 16,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "correlador.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 8.4,
+   "tokens": 462,
+   "tokens_prompt": 1032,
+   "espera_cerrojo": 0.0,
+   "lineas": 47,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "correlador_driver.c: In function ‘corr_inicia’:\ncorrelador_driver.c:12:9: error: implicit declaration of function ‘CORRELADOR_pon_ctrl_en’; did you mean ‘correlador_pon_ctrl_en’? [-Werror=implicit-function-declaration]\n   12 |         CORRELADOR_pon_ctrl_en(base, ctrl);\n      |         ^~~~~~~~~~~~~~~~~~~~~~\n      |         correlador_pon_ctrl_en\ncorrelador_driver.c:20:5: error: implicit declaration of function ‘CORRELADOR_borra_estado_bloque’; did you mean ‘correlador_borra_estado_bloque’? [-Werror=implicit-function-declaration]\n   20 |     CORRELADOR_borra_estado_bloque(base);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n      |     correlador_borra_estado_bloque\ncorrelador_driver.c:21:5: error: implicit declaration of function ‘CORRELADOR_borra_estado_desb’; did you mean ‘correlador_borra_estado_desb’? [-Werror=implicit-function-declaration]\n   21 |     CORRELADOR_borra_estado_desb(base);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\n      |     correlador_borra_estado_desb\ncorrelador_driver.c:25:5: error: implicit declaration of function ‘CORRELADOR_pon_ctrl_irq_en’; did you mean ‘correlador_pon_ctrl_irq_en’? [-Werror=implicit-function-declaration]\n   25 |     CORRELADOR_pon_ctrl_irq_en(base, irq_en);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~\n      |     correlador_pon_ctrl_irq_en\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 8.3,
+   "tokens": 456,
+   "tokens_prompt": 1903,
+   "espera_cerrojo": 0.0,
+   "lineas": 47,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": true,
+   "a_mano": [],
+   "pasa": true,
+   "tipo_fallo": null,
+   "errores": "",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true
+}

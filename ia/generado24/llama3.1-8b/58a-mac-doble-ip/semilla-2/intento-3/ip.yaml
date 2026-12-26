@@ -1,0 +1,60 @@
+nombre: mac_doble
+titulo: Doble producto escalar de 27 bits
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: mac_doble_ts
+  ficheros: [rtl/mac_doble_ts.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  NLOG: {valor: 10, descripcion: logaritmo de la cantidad de productos}
+  G: {valor: 7, expone: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 1, puerto: en, descripcion: habilita el circuito}
+      - {nombre: WA, bits: $clog2(16 + NLOG), acceso: ro, puerto: wa, descripcion: anchos de los acumuladores}
+      - {nombre: RELU, bits: "0", acceso: w1c, reset: 0, puerto: relu, descripcion: habilita la función de activación}
+      - {nombre: FIN, bits: "0", acceso: w1c, reset: 0, puerto: fin, descripcion: interrupción al final del producto escalar}
+flujos:
+  entrada:
+    - nombre: x
+      datos: [a]
+      valido: val
+      listo: "~llena"
+      ultimo: tlast
+      signo: true
+      relacion: "1:4"
+  salida:
+    - nombre: y
+      datos: [y2, y1]
+      valido: y_val
+      listo: "m_axis_y.ready"
+      pide: lee
+      latencia: LATENCIA
+      fifo: 16
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: w1o, puerto: w1_o, descripcion: peso 1 del trío, reposo: 0}
+  - {nombre: w2o, puerto: w2_o, descripcion: peso 2 del trío, reposo: 0}
+  - {nombre: a_o, puerto: a_o, descripcion: activación del trío, reposo: 0}
+prueba:
+  parametros:
+    F_CLK: 100000000
+  bucle:
+    - {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "requant(mac_doble(x, w1s, w2s), D, CTRL.RELU)"}
+  conduit:
+    - {nombre: onda, programa: {CTRL.EN: 1}, arranque: CTRL.EN, ciclos: LATENCIA*200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 0}}, ciclos: LATENCIA*300, para: {CTRL.EN: 1}}

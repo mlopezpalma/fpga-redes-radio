@@ -1,0 +1,82 @@
+{
+ "id": "60-e10-ocupacion",
+ "capitulo": 60,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 14.1,
+   "tokens": 797,
+   "tokens_prompt": 410,
+   "lineas": 75,
+   "objetivo": "ocupacion",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:17: sorry: I do not know how to elaborate assignment patterns using old method.\ngenerado.v:17:      : Expression is: '{default_reg}\ngenerado.v:17: assert: elab_expr.cc:255: failed assertion 0\n",
+   "segundos_banco": 1.1,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 1.1
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 13.4,
+   "tokens": 752,
+   "tokens_prompt": 1309,
+   "lineas": 75,
+   "objetivo": "ocupacion",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:17: syntax error\ngenerado.v:17: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 13.5,
+   "tokens": 745,
+   "tokens_prompt": 2127,
+   "lineas": 77,
+   "objetivo": "ocupacion",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:19: syntax error\ngenerado.v:19: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 13.8,
+   "tokens": 749,
+   "tokens_prompt": 2938,
+   "lineas": 79,
+   "objetivo": "ocupacion",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:20: syntax error\ngenerado.v:20: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

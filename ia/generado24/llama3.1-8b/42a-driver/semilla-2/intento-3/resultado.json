@@ -1,0 +1,14 @@
+{
+ "intento": 3,
+ "segundos_generacion": 4.5,
+ "tokens": 239,
+ "tokens_prompt": 2220,
+ "espera_cerrojo": 0.0,
+ "lineas": 19,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "C que no compila",
+ "errores": "sintonia.c: In function ‘mezclador_sintoniza’:\nsintonia.c:6:47: error: implicit declaration of function ‘fabs’ [-Werror=implicit-function-declaration]\n    6 |     if (mezclador_iq_comprueba(base) == -1 || fabs(f_hz) >= fs_hz / 2.0) {\n      |                                               ^~~~\nsintonia.c:4:1: note: include ‘<math.h>’ or provide a declaration of ‘fabs’\n    3 | #include <stdlib.h>\n  +++ |+#include <math.h>\n    4 | \nsintonia.c:6:47: error: incompatible implicit declaration of built-in function ‘fabs’ [-Werror=builtin-declaration-mismatch]\n    6 |     if (mezclador_iq_comprueba(base) == -1 || fabs(f_hz) >= fs_hz / 2.0) {\n      |                                               ^~~~\nsintonia.c:6:47: note: include ‘<math.h>’ or provide a declaration of ‘fabs’\nsintonia.c:10:31: error: implicit declaration of function ‘round’ [-Werror=implicit-function-declaration]\n   10 |     uint32_t fcw = (uint32_t)(round(f_hz / fs_hz * (double)1e9));\n      |                               ^~~~~\nsintonia.c:10:31: note: include ‘<math.h>’ or provide a declaration of ‘round’\nsintonia.c:10:31: error: incompatible implicit declaration of built-in function ‘round’ [-Werror=builtin-declaration-mismatch]\nsintonia.c:10:31: note: include ‘<math.h>’ or provide a declaration of ‘round’\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

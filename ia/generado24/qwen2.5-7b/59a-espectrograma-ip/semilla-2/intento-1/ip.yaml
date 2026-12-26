@@ -1,0 +1,54 @@
+nombre: espectrograma
+titulo: Espectrograma Mel Logarítmico con FFT
+version: "1.0"
+nucleo:
+  modulo: espectrograma_ts
+  ficheros:
+    - rtl/espectrograma_ts.v
+  datos:
+    - hex/hann.hex
+    - hex/bandas.hex
+    - hex/w8.hex
+    - hex/w256.hex
+  reloj: clk
+  reset: rst
+parametros:
+  N: {valor: 256, descripcion: Puntos de la FFT}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita el procesamiento}
+  - nombre: ESTADO
+    acceso: ro
+    campos:
+      - {nombre: TRAMA, bits: "15,14", acceso: ro, ligado: @<flujo>.ocupacion, reset: 0, puerto: trama_o, descripcion: Indica si hay una trama en proceso}
+      - {nombre: DESB, bits: "13,12", acceso: ro, ligado: @<flujo>.desborde, reset: 0, puerto: desb_o, descripcion: Indica un desborde en el FIFO de salida}
+flujos:
+  entrada:
+    - nombre: x
+      datos: ent_x
+      valido: ent_val
+      signo: true
+  salida:
+    - nombre: l
+      datos: sal_l
+      valido: sal_val
+      pide: lee
+      credito: ent_x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.DESB], habilita: CTRL.IRQ_EN}
+conduits:
+  - nombre: rst_nucleo
+    puerto: rst_n
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {ent_x: "[32767] + [0]*45"}
+      salidas: {sal_l: "modelo.espectrograma(ent_x)"}
+conduits:
+  - nombre: rst_nucleo
+    puerto: rst_n

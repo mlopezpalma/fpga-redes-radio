@@ -1,0 +1,158 @@
+{
+ "id": "59-e10-persistencia",
+ "capitulo": 59,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 7.6,
+   "tokens": 435,
+   "tokens_prompt": 442,
+   "lineas": 40,
+   "objetivo": "persistencia",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_persistencia/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 10,
+    "senales": [
+     "alarma",
+     "tipo"
+    ],
+    "lsb1": 0.667,
+    "prueba": "test_persistencia"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_persistencia.golpe_y_vibracion failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_persistencia.py\", line 35, in golpe_y_vibracion\n                                                            assert sal == modelo.persistencia(clases), \"distinto del modelo\"\n                                                        AssertionError: distinto del modelo\n                                                        assert [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), ...] == [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), ...]\n                                                         +  where [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), ...] = <function persistencia at 0x73a00f3357e0>([0, 0, 1, 0, 0, 2, ...])\nWARNING  cocotb.regression                  test_persistencia.aleatoria failed\n                                                          File \"test_persistencia.py\", line 46, in aleatoria\n                                                        assert [(0, 0), (0, 0), (0, 0), (1, 1), (1, 1), (1, 1), ...] == [(0, 0), (0, 0), (1, 1), (1, 1), (1, 1), (1, 1), ...]\n                                                         +  where [(0, 0), (0, 0), (1, 1), (1, 1), (1, 1), (1, 1), ...] = <function persistencia at 0x73a00f3357e0>([1, 1, 1, 1, 3, 3, ...])\n                                                        ** test_persistencia.golpe_y_vibracion   FAIL         155.00           0.00     118068.34  **\n                                                        ** test_persistencia.aleatoria           FAIL        4145.00           0.02     185458.21  **\n                                                        *********************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 9.0,
+   "tokens": 496,
+   "tokens_prompt": 1416,
+   "lineas": 48,
+   "objetivo": "persistencia",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_persistencia/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 10,
+    "senales": [
+     "alarma",
+     "tipo"
+    ],
+    "lsb1": 0.667,
+    "prueba": "test_persistencia"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_persistencia.golpe_y_vibracion failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_persistencia.py\", line 35, in golpe_y_vibracion\n                                                            assert sal == modelo.persistencia(clases), \"distinto del modelo\"\n                                                        AssertionError: distinto del modelo\n                                                        assert [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), ...] == [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), ...]\n                                                         +  where [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), ...] = <function persistencia at 0x727c2a8e17e0>([0, 0, 1, 0, 0, 2, ...])\nWARNING  cocotb.regression                  test_persistencia.aleatoria failed\n                                                          File \"test_persistencia.py\", line 46, in aleatoria\n                                                        assert [(0, 0), (0, 0), (0, 0), (1, 1), (1, 1), (1, 1), ...] == [(0, 0), (0, 0), (1, 1), (1, 1), (1, 1), (1, 1), ...]\n                                                         +  where [(0, 0), (0, 0), (1, 1), (1, 1), (1, 1), (1, 1), ...] = <function persistencia at 0x727c2a8e17e0>([1, 1, 1, 1, 3, 3, ...])\n                                                        ** test_persistencia.golpe_y_vibracion   FAIL         155.00           0.00     116046.80  **\n                                                        ** test_persistencia.aleatoria           FAIL        4145.00           0.02     189795.00  **\n                                                        *********************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 10.4,
+   "tokens": 559,
+   "tokens_prompt": 2454,
+   "lineas": 48,
+   "objetivo": "persistencia",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_persistencia/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 10,
+    "senales": [
+     "alarma",
+     "tipo"
+    ],
+    "lsb1": 0.655,
+    "prueba": "test_persistencia"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_persistencia.golpe_y_vibracion failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_persistencia.py\", line 35, in golpe_y_vibracion\n                                                            assert sal == modelo.persistencia(clases), \"distinto del modelo\"\n                                                        AssertionError: distinto del modelo\n                                                        assert [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), ...] == [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), ...]\n                                                         +  where [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), ...] = <function persistencia at 0x706c8f6e17e0>([0, 0, 1, 0, 0, 2, ...])\nWARNING  cocotb.regression                  test_persistencia.aleatoria failed\n                                                          File \"test_persistencia.py\", line 46, in aleatoria\n                                                        assert [(0, 0), (0, 0), (0, 0), (1, 1), (1, 1), (1, 1), ...] == [(0, 0), (0, 0), (1, 1), (1, 1), (1, 1), (1, 1), ...]\n                                                         +  where [(0, 0), (0, 0), (1, 1), (1, 1), (1, 1), (1, 1), ...] = <function persistencia at 0x706c8f6e17e0>([1, 1, 1, 1, 3, 3, ...])\n                                                        ** test_persistencia.golpe_y_vibracion   FAIL         155.00           0.00     117067.54  **\n                                                        ** test_persistencia.aleatoria           FAIL        4145.00           0.02     185093.01  **\n                                                        *********************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 10.3,
+   "tokens": 541,
+   "tokens_prompt": 3555,
+   "lineas": 49,
+   "objetivo": "persistencia",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_persistencia/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 10,
+    "senales": [
+     "alarma",
+     "tipo"
+    ],
+    "lsb1": 0.753,
+    "prueba": "test_persistencia"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_persistencia.golpe_y_vibracion failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_persistencia.py\", line 35, in golpe_y_vibracion\n                                                            assert sal == modelo.persistencia(clases), \"distinto del modelo\"\n                                                        AssertionError: distinto del modelo\n                                                        assert [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), ...] == [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), ...]\n                                                         +  where [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), ...] = <function persistencia at 0x7c87fa3517e0>([0, 0, 1, 0, 0, 2, ...])\nWARNING  cocotb.regression                  test_persistencia.aleatoria failed\n                                                          File \"test_persistencia.py\", line 46, in aleatoria\n                                                        assert [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), ...] == [(0, 0), (0, 0), (1, 1), (1, 1), (1, 1), (1, 1), ...]\n                                                         +  where [(0, 0), (0, 0), (1, 1), (1, 1), (1, 1), (1, 1), ...] = <function persistencia at 0x7c87fa3517e0>([1, 1, 1, 1, 3, 3, ...])\n                                                        ** test_persistencia.golpe_y_vibracion   FAIL         155.00           0.00     118045.14  **\n                                                        ** test_persistencia.aleatoria           FAIL        4145.00           0.02     189388.41  **\n                                                        *********************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.6
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

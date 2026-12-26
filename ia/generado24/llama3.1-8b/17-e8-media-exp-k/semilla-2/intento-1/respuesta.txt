@@ -1,0 +1,66 @@
+Aquí te dejo el código en Verilog-2005 sintetizable para la media exponencial de 17a con K elegido en cada muestra:
+```verilog
+module media_exp_k (
+    input clk,
+    input rst_n, // Síncrono negado
+    input x_val,
+    input [W-1:0] x,
+    input [KB-1:0] k,
+    output reg [W+G+1:0] acc,
+    output reg [W-1:0] y,
+    output reg y_val
+);
+
+reg [LATENCIA-1:0] acc_reg;
+reg [W-1:0] y_reg;
+
+always @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+        acc <= 0;
+        y <= 0;
+        y_val <= 0;
+    end else begin
+        if (x_val) begin
+            acc <= acc + (((x << G) - acc) >> k);
+            y <= (acc + (1 << (G - 1))) >> G;
+        end
+    end
+end
+
+assign acc_reg = acc;
+assign y_reg = y;
+
+always @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+        acc_reg <= 0;
+        y_reg <= 0;
+    end else begin
+        if (x_val) begin
+            acc_reg <= acc_reg + (((x << G) - acc_reg) >> k);
+            y_reg <= (acc_reg + (1 << (G - 1))) >> G;
+        end
+    end
+end
+
+always @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+        y_val <= 0;
+    end else begin
+        y_val <= y_reg;
+    end
+end
+
+endmodule
+```
+Este módulo tiene los siguientes componentes:
+
+* `media_exp_k`: el módulo principal que implementa la media exponencial de 17a con K elegido en cada muestra.
+* `acc`, `y` y `y_val`: las salidas del módulo, que representan la acumulación, el valor de la media exponencial y la validez, respectivamente.
+* `k`: la entrada del módulo que representa el valor de K elegido en cada muestra.
+* `x_val`, `x` y `rst_n`: las entradas del módulo que representan la validez de la señal de entrada, la señal de entrada y el reloj negado, respectivamente.
+
+El módulo utiliza un registro de latencia de 2 ciclos para implementar la media exponencial. La salida `y` se actualiza en cada ciclo cuando `x_val` es 1, y la salida `acc` se actualiza también en cada ciclo.
+
+La validez `y_val` se actualiza solo cuando `x_val` es 1 y la señal de entrada `x` ha cambiado. Esto se hace para evitar que la validez sea actualizada innecesariamente cuando la señal de entrada no cambia.
+
+El módulo también incluye un bloque de sincronización para asegurarse de que las salidas se actualicen solo en los ciclos donde `x_val` es 1.

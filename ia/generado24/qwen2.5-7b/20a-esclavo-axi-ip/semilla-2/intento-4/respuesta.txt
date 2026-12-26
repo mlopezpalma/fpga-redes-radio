@@ -1,0 +1,31 @@
+```yaml
+nombre: 20a_esclavo_axi
+titulo: Esclavo AXI4 Paso Directo
+version: "1.0"
+nucleo:
+  modulo: axi_mem
+  ficheros: [rtl/axi_mem.v]
+registros:
+  - nombre: STATUS
+    desp: 0x04
+    campos:
+      - {nombre: READY, bits: "0", acceso: ro, reset: 1, puerto: ready, descripcion: "Estado de la IP"}
+flujos:
+  entrada:
+    - nombre: AXI_DATA
+      datos: data
+      valido: valid
+      listo: accept
+interrupciones:
+  - {nombre: irq, fuente: [STATUS.READY], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: axi_clk, puerto: aclk, descripcion: "Reloj del bus AXI", reposo: 100000000}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: lectura
+      programa: {CTRL.EN: 1, data: [8'hC0, 8'h31, 8'h42, 8'h53]}
+      entradas: {data: "[8'h5A]*256"}
+      salidas: {AXI_DATA: "modelo.axi_mem(data)"}
+```

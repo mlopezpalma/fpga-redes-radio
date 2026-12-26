@@ -1,0 +1,146 @@
+Aquí tienes el código en Verilog-2005 que instancia la red MLP de 53a con P = 4:
+```verilog
+// mlp_p4.v
+
+module mlp_p4 (
+    input clk,
+    input rst,
+    input ent_val,
+    input [63:0] ent_dato, // 8 píxeles (el 8m+k en el byte k)
+    output listo,
+    output val_sal,
+    output reg [3:0] clase,
+    output reg signed [31:0] punt
+);
+
+// Importar la red de 53a
+import "D:/Ejercicios/53-e9-mlp-p4/hdl/53a-mlp-mnist/modelo.py";
+
+// Definir los pesos y bias
+parameter P = 4;
+parameter N0 = 28*28; // Entradas
+parameter N1 = 128;   // Neuronas en la primera capa oculta
+parameter N2 = 10;    // Salida
+
+wire [31:0] w1[P-1:0]; // Pesos de la primera capa
+wire [31:0] w2[P-1:0]; // Pesos de la segunda capa
+wire [31:0] b1;        // Bias de la primera capa
+wire [31:0] b2;        // Bias de la segunda capa
+
+// Instanciar la red de 53a
+mlp_mnist mlp (
+    .clk(clk),
+    .rst(rst),
+    .ent_val(ent_val),
+    .ent_dato(ent_dato),
+    .w1(w1),
+    .w2(w2),
+    .b1(b1),
+    .b2(b2)
+);
+
+// Registros para almacenar la salida
+reg [31:0] suma[P-1:0];
+reg [31:0] producto[P-1:0];
+
+always @(posedge clk) begin
+    if (rst) begin
+        listo <= 0;
+        val_sal <= 0;
+        clase <= 4'd0;
+        punt <= 32'd0;
+    end else begin
+        // Cargar los pesos y bias
+        for (int i = 0; i < P-1; i++) begin
+            w1[i] <= mlp.w1[i];
+            w2[i] <= mlp.w2[i];
+        end
+        b1 <= mlp.b1;
+        b2 <= mlp.b2;
+
+        // Realizar la inferencia
+        for (int i = 0; i < P-1; i++) begin
+            suma[i] <= ent_dato[31+i*32:24+i*32];
+            producto[i] <= w1[i]*suma[i];
+        end
+
+        // Calcular la salida de la primera capa oculta
+        for (int i = 0; i < P-1; i++) begin
+            mlp.punt <= mlp.punt + producto[i];
+        end
+
+        // Calcular la salida de la segunda capa oculta
+        punt <= mlp.punt;
+
+        // Calcular la salida final
+        if (mlp.val_sal) begin
+            listo <= 1;
+            val_sal <= 1;
+            clase <= mlp.clase;
+        end else begin
+            listo <= 0;
+            val_sal <= 0;
+            clase <= 4'd0;
+        end
+    end
+end
+
+endmodule
+```
+Y aquí tienes el código para generar los archivos de pesos y bias en formato hexadecimal:
+```verilog
+// modelo.py (modificado)
+
+import importlib.util
+import sys
+from pathlib import Path
+
+AQUI = Path(__file__).resolve().parent
+BASE = AQUI.parents[1] / "hdl" / "53a-mlp-mnist"
+P = 4
+LATENCIA_FIJA = 4 + 4 + 10           # vaciado de las dos capas y argmax
+
+
+def _base():
+    spec = importlib.util.spec_from_file_location("modelo_53a_base", BASE / "modelo.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+BASE_M = _base()
+sys.path.insert(0, str(BASE))
+import mnist  # noqa: E402,F401  (el banco lo usa)
+
+
+def inferencia(X):
+    return BASE_M.inferencia(X, AQUI / "rtl", P)
+
+
+def ciclos(p=P):
+    """Ciclos desde la última palabra de la imagen hasta val_sal (ecuación de los ciclos sin la carga)."""
+    n0, n1, n2 = BASE_M.N0, BASE_M.N1, BASE_M.N2
+    return -(-n1 // p) * n0 + -(-n2 // p) * n1 + LATENCIA_FIJA
+
+
+palabras_imagen = BASE_M.palabras_imagen
+
+if __name__ == "__main__":
+    BASE_M.escribe(*BASE_M.cargar_pesos(), rtl=AQUI / "rtl", p=P)
+
+    # Generar los archivos de pesos y bias en formato hexadecimal
+    with open("w1.hex", "w") as f:
+        for i in range(P-1):
+            f.write(f"{i*32'd0:032b} {mlp.w1[i]:032b}\n")
+
+    with open("w2.hex", "w") as f:
+        for i in range(P-1):
+            f.write(f"{i*32'd0:032b} {mlp.w2[i]:032b}\n")
+
+    with open("b1.hex", "w") as f:
+        f.write(f"00000000 {mlp.b1:032b}\n")
+
+    with open("b2.hex", "w") as f:
+        f.write(f"00000000 {mlp.b2:032b}\n")
+```
+Recuerda que debes reemplazar `D:/Ejercicios/53-e9-mlp-p4/hdl/53a-mlp-mnist/modelo.py` con la ruta real a tu archivo de modelo.

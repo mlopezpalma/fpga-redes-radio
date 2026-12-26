@@ -1,0 +1,83 @@
+{
+ "id": "20-e11-conmutador-sin-burbuja",
+ "capitulo": 20,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_conmutador_sb.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 18.6,
+   "tokens": 887,
+   "tokens_prompt": 4709,
+   "lineas": 102,
+   "objetivo": "conmutador_sb",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": " A reference to a wire or reg (`k') is not allowed in a constant expression.\ngenerado.v:69: error: Part select expressions must be constant.\ngenerado.v:69:      : This lsb expression violates the rule: (k)*(DW)\ngenerado.v:69: error: A reference to a wire or reg (`k') is not allowed in a constant expression.\ngenerado.v:69: error: Part select expressions must be constant.\ngenerado.v:69:      : This msb expression violates the rule: (((k)+('sd1))*(DW))-('sd1)\ngenerado.v:69: error: A reference to a wire or reg (`k') is not allowed in a constant expression.\ngenerado.v:69: error: Part select expressions must be constant.\ngenerado.v:69:      : This lsb expression violates the rule: (k)*(DW)\ngenerado.v:69: error: A reference to a wire or reg (`k') is not allowed in a constant expression.\ngenerado.v:69: error: Part select expressions must be constant.\ngenerado.v:69:      : This msb expression violates the rule: (((k)+('sd1))*(DW))-('sd1)\ngenerado.v:73: error: A reference to a wire or reg (`m_tid') is not allowed in a constant expression.\ngenerado.v:73: error: Array index expressions must be constant here.\ngenerado.v:79: error: A reference to a wire or reg (`dest[i]') is not allowed in a constant expression.\ngenerado.v:79: error: Part select expressions must be constant.\ngenerado.v:79:      : This lsb expression violates the rule: (dest[i])*(DW)\ngenerado.v:79: error: A reference to a wire or reg (`dest[i]') is not allowed in a constant expression.\ngenerado.v:79: error: Part select expressions must be constant.\ngenerado.v:79:      : This msb expression violates the rule: (((dest[i])+('sd1))*(DW))-('sd1)\ngenerado.v:79: error: A reference to a wire or reg (`dest[i]') is not allowed in a constant expression.\ngenerado.v:79: error: Part select expressions must be constant.\ngenerado.v:79:      : This lsb expression violates the rule: (dest[i])*(DW)\ngenerado.v:79: error: A reference to a wire or reg (`dest[i]') is not allowed in a constant expression.\ngenerado.v:79: error: Part select expressions must be constant.\ngenerado.v:79:      : This msb expression violates the rule: (((dest[i])+('sd1))*(DW))-('sd1)\ngenerado.v:84: error: A reference to a wire or reg (`m_tid') is not allowed in a constant expression.\ngenerado.v:84: error: Array index expressions must be constant here.\ngenerado.v:94: error: A reference to a wire or reg (`m_tid') is not allowed in a constant expression.\ngenerado.v:94: error: Array index expressions must be constant here.\n29 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 22.7,
+   "tokens": 1135,
+   "tokens_prompt": 6551,
+   "lineas": 105,
+   "objetivo": "conmutador_sb",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": " a valid l-value in conmutador_sb.$ivl_for_loop2.\ngenerado.v:15:      : valid[i] is declared here as wire.\ngenerado.v:49: error: dest[i] is not a valid l-value in conmutador_sb.$ivl_for_loop2.\ngenerado.v:16:      : dest[i] is declared here as wire.\ngenerado.v:50: error: last[i] is not a valid l-value in conmutador_sb.$ivl_for_loop2.\ngenerado.v:17:      : last[i] is declared here as wire.\ngenerado.v:53: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:53: error: Part select expressions must be constant.\ngenerado.v:53:      : This lsb expression violates the rule: (i)*(DW)\ngenerado.v:53: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:53: error: Part select expressions must be constant.\ngenerado.v:53:      : This msb expression violates the rule: (((i)+('sd1))*(DW))-('sd1)\ngenerado.v:53: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:53: error: Part select expressions must be constant.\ngenerado.v:53:      : This lsb expression violates the rule: (i)*(DW)\ngenerado.v:53: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:53: error: Part select expressions must be constant.\ngenerado.v:53:      : This msb expression violates the rule: (((i)+('sd1))*(DW))-('sd1)\ngenerado.v:62: error: No function named `any' found in this context (conmutador_sb).\ngenerado.v:62: error: Unable to elaborate condition expression.\ngenerado.v:92: error: A reference to a wire or reg (`k') is not allowed in a constant expression.\ngenerado.v:92: error: Part select expressions must be constant.\ngenerado.v:92:      : This lsb expression violates the rule: (k)*(DW)\ngenerado.v:92: error: A reference to a wire or reg (`k') is not allowed in a constant expression.\ngenerado.v:92: error: Part select expressions must be constant.\ngenerado.v:92:      : This msb expression violates the rule: (((k)+('sd1))*(DW))-('sd1)\ngenerado.v:92: error: A reference to a wire or reg (`k') is not allowed in a constant expression.\ngenerado.v:92: error: Part select expressions must be constant.\ngenerado.v:92:      : This lsb expression violates the rule: (k)*(DW)\ngenerado.v:92: error: A reference to a wire or reg (`k') is not allowed in a constant expression.\ngenerado.v:92: error: Part select expressions must be constant.\ngenerado.v:92:      : This msb expression violates the rule: (((k)+('sd1))*(DW))-('sd1)\n21 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 26.8,
+   "tokens": 1288,
+   "tokens_prompt": 8477,
+   "lineas": 115,
+   "objetivo": "conmutador_sb",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": ": last['sd1] is not a valid l-value in conmutador_sb.\ngenerado.v:17:      : last['sd1] is declared here as wire.\ngenerado.v:56: error: last['sd2] is not a valid l-value in conmutador_sb.\ngenerado.v:17:      : last['sd2] is declared here as wire.\ngenerado.v:57: error: last['sd3] is not a valid l-value in conmutador_sb.\ngenerado.v:17:      : last['sd3] is declared here as wire.\ngenerado.v:63: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:63: error: Part select expressions must be constant.\ngenerado.v:63:      : This lsb expression violates the rule: (i)*(DW)\ngenerado.v:63: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:63: error: Part select expressions must be constant.\ngenerado.v:63:      : This msb expression violates the rule: (((i)+('sd1))*(DW))-('sd1)\ngenerado.v:63: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:63: error: Part select expressions must be constant.\ngenerado.v:63:      : This lsb expression violates the rule: (i)*(DW)\ngenerado.v:63: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:63: error: Part select expressions must be constant.\ngenerado.v:63:      : This msb expression violates the rule: (((i)+('sd1))*(DW))-('sd1)\ngenerado.v:72: error: No function named `any' found in this context (conmutador_sb).\ngenerado.v:72: error: Unable to elaborate condition expression.\ngenerado.v:102: error: A reference to a wire or reg (`k') is not allowed in a constant expression.\ngenerado.v:102: error: Part select expressions must be constant.\ngenerado.v:102:      : This lsb expression violates the rule: (k)*(DW)\ngenerado.v:102: error: A reference to a wire or reg (`k') is not allowed in a constant expression.\ngenerado.v:102: error: Part select expressions must be constant.\ngenerado.v:102:      : This msb expression violates the rule: (((k)+('sd1))*(DW))-('sd1)\ngenerado.v:102: error: A reference to a wire or reg (`k') is not allowed in a constant expression.\ngenerado.v:102: error: Part select expressions must be constant.\ngenerado.v:102:      : This lsb expression violates the rule: (k)*(DW)\ngenerado.v:102: error: A reference to a wire or reg (`k') is not allowed in a constant expression.\ngenerado.v:102: error: Part select expressions must be constant.\ngenerado.v:102:      : This msb expression violates the rule: (((k)+('sd1))*(DW))-('sd1)\n30 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 32.8,
+   "tokens": 1474,
+   "tokens_prompt": 10976,
+   "lineas": 132,
+   "objetivo": "conmutador_sb",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "alue in conmutador_sb.$ivl_for_loop4.\ngenerado.v:15:      : valid[i] is declared here as wire.\ngenerado.v:76: error: dest[i] is not a valid l-value in conmutador_sb.$ivl_for_loop4.\ngenerado.v:16:      : dest[i] is declared here as wire.\ngenerado.v:77: error: last[i] is not a valid l-value in conmutador_sb.$ivl_for_loop4.\ngenerado.v:17:      : last[i] is declared here as wire.\ngenerado.v:80: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:80: error: Part select expressions must be constant.\ngenerado.v:80:      : This lsb expression violates the rule: (i)*(DW)\ngenerado.v:80: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:80: error: Part select expressions must be constant.\ngenerado.v:80:      : This msb expression violates the rule: (((i)+('sd1))*(DW))-('sd1)\ngenerado.v:80: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:80: error: Part select expressions must be constant.\ngenerado.v:80:      : This lsb expression violates the rule: (i)*(DW)\ngenerado.v:80: error: A reference to a wire or reg (`i') is not allowed in a constant expression.\ngenerado.v:80: error: Part select expressions must be constant.\ngenerado.v:80:      : This msb expression violates the rule: (((i)+('sd1))*(DW))-('sd1)\ngenerado.v:89: error: No function named `any' found in this context (conmutador_sb).\ngenerado.v:89: error: Unable to elaborate condition expression.\ngenerado.v:119: error: A reference to a wire or reg (`k') is not allowed in a constant expression.\ngenerado.v:119: error: Part select expressions must be constant.\ngenerado.v:119:      : This lsb expression violates the rule: (k)*(DW)\ngenerado.v:119: error: A reference to a wire or reg (`k') is not allowed in a constant expression.\ngenerado.v:119: error: Part select expressions must be constant.\ngenerado.v:119:      : This msb expression violates the rule: (((k)+('sd1))*(DW))-('sd1)\ngenerado.v:119: error: A reference to a wire or reg (`k') is not allowed in a constant expression.\ngenerado.v:119: error: Part select expressions must be constant.\ngenerado.v:119:      : This lsb expression violates the rule: (k)*(DW)\ngenerado.v:119: error: A reference to a wire or reg (`k') is not allowed in a constant expression.\ngenerado.v:119: error: Part select expressions must be constant.\ngenerado.v:119:      : This msb expression violates the rule: (((k)+('sd1))*(DW))-('sd1)\n41 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

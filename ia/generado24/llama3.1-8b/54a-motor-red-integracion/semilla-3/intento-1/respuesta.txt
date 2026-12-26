@@ -1,0 +1,46 @@
+Aquí tienes el código C completo:
+```c
+#include <stdint.h>
+#include "motor.h"
+
+int motor_carga(uintptr_t base, const uint16_t *dir, const uint32_t *dato, int n) {
+    if (motor_comprueba(base) != MOTOR_ID_RESET)
+        return -1;
+    for (int i = 0; i < n; i++) {
+        motor_pon_cfg_dir_valor(base, dir[i]);
+        motor_pon_cfg_dato_valor(base, dato[i]);
+        motor_dispara_ctrl_we(base);
+    }
+    return n;
+}
+
+int motor_espera(uintptr_t base) {
+    while (motor_estado_res(base)) {
+        if (motor_estado_desb(base))
+            return -1;
+        motor_borra_estado_res(base);
+    }
+    return 0;
+}
+```
+Y aquí tienes el main de prueba:
+```c
+#include <stdio.h>
+#include "motor.h"
+
+int main() {
+    uintptr_t base = 0x10000000; // dirección del periférico
+    uint16_t dir[] = {0x1234, 0x5678}; // direcciones de configuración
+    uint32_t dato[] = {0x01a2b3c4d5e6f, 0x0123456789abcdef}; // datos de configuración
+    int n = 2; // número de palabras a escribir
+
+    motor_carga(base, dir, dato, n);
+    printf("Escribiendo %d palabras en el motor...\n", n);
+
+    motor_espera(base);
+    printf("El motor está listo.\n");
+
+    return 0;
+}
+```
+Recuerda que tienes que compilar con `gcc -std=c99 -Wall -Werror` y copiar la cabecera generada `motor.h` a tu carpeta de trabajo.

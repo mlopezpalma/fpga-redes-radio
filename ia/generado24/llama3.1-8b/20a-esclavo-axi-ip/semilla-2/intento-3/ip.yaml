@@ -1,0 +1,69 @@
+nombre: 20a-esclavo-axi
+titulo: Esclavo AXI4 completo
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: axi_mem
+  ficheros: [rtl/axi_mem.v]
+  datos: []
+  reloj: clk
+  reset: rst_n
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  DW:     {valor: 32, descripcion: anchura de dato}
+  AW:     {valor: 10, descripcion: anchura de escritura}
+  IDW:    {valor: 4, descripcion: anchura de identificador}
+  PAL:    {valor: 256, descripcion: profundidad de memoria}
+registros:
+  - nombre: CTRL
+    desp: 0x00
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: w1c, reset: 0, puerto: en, descripcion: habilita la escritura}
+      - {nombre: RW, bits: "0", acceso: ro, reset: 0, puerto: rw, descripcion: modo lectura/escritura}
+      - {nombre: IRQ_EN, bits: "0", acceso: w1c, reset: 0, puerto: irq_en, descripcion: habilita la interrupción}
+  - nombre: CUENTA
+    desp: 0x04
+    descripcion: Cuenta
+    campos:
+      - {nombre: VALOR, bits: "32'h00000000", acceso: ro, reset: 0, puerto: valor, descripcion: valor de la cuenta}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      ultimo: tlast
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: "~llena"
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [CTRL.IRQ], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}
+prueba:
+  parametros: {}
+  bucle: {}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.fir(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+nativo:
+  bus: axi
+  prefijo: 
+  latencia_lectura: 1
+  error: false
+  fuera_lee_cero: true

@@ -1,0 +1,82 @@
+{
+ "id": "44-e10-sd-r64",
+ "capitulo": 44,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 6.3,
+   "tokens": 370,
+   "tokens_prompt": 493,
+   "lineas": 47,
+   "objetivo": "sd_lvds_r64",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:34: warning: implicit definition of wire 'SD_Bucle'.\ngenerado.v:35: warning: implicit definition of wire 'SD_tension_esperada'.\ngenerado.v:10: error: Unable to bind parameter `WOUT' in `sd_lvds_r64'\ngenerado.v:10: error: Dimensions must be constant.\ngenerado.v:10       : This MSB expression violates the rule: (WOUT)-('sd1)\ngenerado.v:35: error: No function named `tension_esperada' found in this context (sd_lvds_r64).\ngenerado.v:35: error: Unable to elaborate r-value: tension_esperada((('sd64)*('sd64))/(('sd2)**('sd2)))\ngenerado.v:25: error: Unable to bind wire/reg/memory `R' in `sd_lvds_r64'\ngenerado.v:25: error: Unable to bind wire/reg/memory `R' in `sd_lvds_r64'\ngenerado.v:25: error: Unable to bind wire/reg/memory `N' in `sd_lvds_r64'\ngenerado.v:39: error: No function named `SD.salida' found in this context (sd_lvds_r64).\ngenerado.v:44: error: No function named `SD.tension' found in this context (sd_lvds_r64).\nElaboration failed\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 7.9,
+   "tokens": 463,
+   "tokens_prompt": 1225,
+   "lineas": 52,
+   "objetivo": "sd_lvds_r64",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:48: warning: implicit definition of wire 'SD_Bucle'.\ngenerado.v:49: warning: implicit definition of wire 'SD_tension_esperada'.\ngenerado.v:49: error: No function named `tension_esperada' found in this context (sd_lvds_r64).\ngenerado.v:49: error: Unable to elaborate r-value: tension_esperada(((R)*(R))/(('sd2)**(N)))\ngenerado.v:39: error: No function named `SD.salida' found in this context (sd_lvds_r64).\ngenerado.v:44: error: No function named `SD.tension' found in this context (sd_lvds_r64).\nElaboration failed\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 8.5,
+   "tokens": 490,
+   "tokens_prompt": 1897,
+   "lineas": 52,
+   "objetivo": "sd_lvds_r64",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:48: warning: implicit definition of wire 'SD_Bucle'.\ngenerado.v:49: warning: implicit definition of wire 'SD_tension_esperada'.\ngenerado.v:49: error: No function named `tension_esperada' found in this context (sd_lvds_r64).\ngenerado.v:49: error: Unable to elaborate r-value: tension_esperada(((R)*(R))/(('sd2)**(N)))\ngenerado.v:39: error: No function named `SD.salida' found in this context (sd_lvds_r64).\ngenerado.v:44: error: No function named `SD.tension' found in this context (sd_lvds_r64).\nElaboration failed\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 10.6,
+   "tokens": 600,
+   "tokens_prompt": 2597,
+   "lineas": 52,
+   "objetivo": "sd_lvds_r64",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:48: warning: implicit definition of wire 'SD_Bucle'.\ngenerado.v:49: warning: implicit definition of wire 'SD_tension_esperada'.\ngenerado.v:49: error: No function named `tension_esperada' found in this context (sd_lvds_r64).\ngenerado.v:49: error: Unable to elaborate r-value: tension_esperada(((R)*(R))/(('sd2)**(N)))\ngenerado.v:39: error: No function named `SD.salida' found in this context (sd_lvds_r64).\ngenerado.v:44: error: No function named `SD.tension' found in this context (sd_lvds_r64).\nElaboration failed\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

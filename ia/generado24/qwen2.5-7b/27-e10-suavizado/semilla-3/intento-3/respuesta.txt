@@ -1,0 +1,45 @@
+Entendido, vamos a asegurarnos de que el diseño sea correcto y funcione correctamente tanto en simulación como en implementación.
+
+```verilog
+module suavizado #(parameter W=16, parameter K=4) (
+    input wire clk,
+    input wire rst,
+    input wire val_ent,
+    input wire [W-1:0] x,
+    output reg [W-1:0] y,
+    output reg val_sal
+);
+
+reg [W+K-1:0] s;
+
+always @(posedge clk or posedge rst) begin
+    if (rst)
+        s <= 0;
+    else if (val_ent)
+        s <= s + x - (s >> K);
+end
+
+assign y = (s + (1 << (K - 1))) >> K;
+assign val_sal = val_ent;
+
+endmodule
+```
+
+Este código implementa el filtro de un polo sin usar multiplicadores, con un estado de `W+K` bits y la salida redondeada al más cercano. Asegurémonos de que todos los componentes estén correctamente definidos.
+
+### Explicación:
+1. **Parámetros**: `W` es el número de bits del valor de entrada y salida, y `K` es el factor de suavizado.
+2. **Registros y Variables**:
+   - `s`: Es un registro de `W+K` bits que almacena el estado intermedio.
+   - `y`: Es la salida del filtro, con signo y `W` bits.
+3. **Bloque Always**: Actualiza el valor de `s` cada vez que se detecta una transición en `clk` o `rst`.
+4. **Asignaciones**:
+   - `y` es calculado utilizando el estado intermedio `s` y el redondeo bit a bit.
+   - `val_sal` es igual a `val_ent`.
+
+Este diseño debería funcionar sin problemas en simulación y implementación.
+
+### Nota Adicional
+Si aún estás teniendo problemas, asegúrate de que tu entorno de simulación y sintetización reconozca correctamente los parámetros y la sintaxis Verilog. También puedes agregar algunos `initial` o `always @(posedge clk)` bloques para inicializar y verificar el estado inicial del diseño durante la simulación.
+
+Si necesitas más ayuda con la simulación o el banco de pruebas, por favor avísame.

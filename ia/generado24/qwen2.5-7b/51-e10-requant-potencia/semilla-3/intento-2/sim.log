@@ -1,0 +1,36 @@
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.10.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/simulator.cpython-310-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.10.19 interpreter at /home/manuel/.venvs/fpga/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798216978
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_neurona_pot2.dirigida (1/2)
+  8140.00ns WARNING  cocotb.regression                  test_neurona_pot2.dirigida failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/51-e10-requant-potencia/semilla-3/intento-2/hdl/51-e10-requant-potencia/tb/test_neurona_pot2.py", line 52, in dirigida
+                                                            s = await compara(dut, [([10, 20, 30, 40], [1, -2, 3, 4], 6),
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/51-e10-requant-potencia/semilla-3/intento-2/hdl/51-e10-requant-potencia/tb/test_neurona_pot2.py", line 44, in compara
+                                                            assert sal == [modelo.neurona(xs, ws, b, desp) for xs, ws, b in neuronas]
+                                                        AssertionError: assert [0, 0, 0, 0, 0, 0, ...] == [28, 0, 255]
+  8140.00ns INFO     cocotb.regression                  running test_neurona_pot2.aleatoria (2/2)
+                                                            Tres capas al azar (semilla 46) con huecos del 20 %.
+ 59370.00ns WARNING  cocotb.regression                  test_neurona_pot2.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/51-e10-requant-potencia/semilla-3/intento-2/hdl/51-e10-requant-potencia/tb/test_neurona_pot2.py", line 75, in aleatoria
+                                                            await compara(dut, neuronas, desp, rng)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/51-e10-requant-potencia/semilla-3/intento-2/hdl/51-e10-requant-potencia/tb/test_neurona_pot2.py", line 44, in compara
+                                                            assert sal == [modelo.neurona(xs, ws, b, desp) for xs, ws, b in neuronas]
+                                                        AssertionError: assert [252, 252, 252, 250, 250, 250, ...] == [255, 255, 255, 0, 0, 0, ...]
+ 59370.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_neurona_pot2.dirigida     FAIL        8140.00           0.04     184691.64  **
+                                                        ** test_neurona_pot2.aleatoria    FAIL       51230.00           0.28     184873.54  **
+                                                        **************************************************************************************
+                                                        ** TESTS=2 PASS=0 FAIL=2 SKIP=0              59370.00           0.32     184371.54  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/qwen2.5-7b/51-e10-requant-potencia/s3-k2/51-e10-requant-potencia/icarus-test_neurona_pot2/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_neurona_pot2/icarus": {"pasan": 0, "fallan": 2, "segundos": 0.5}}}

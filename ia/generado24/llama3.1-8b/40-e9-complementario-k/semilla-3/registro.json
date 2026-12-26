@@ -1,0 +1,112 @@
+{
+ "id": "40-e9-complementario-k",
+ "capitulo": 40,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 14.7,
+   "tokens": 751,
+   "tokens_prompt": 559,
+   "lineas": 35,
+   "objetivo": "complementario_k",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_complementario_k/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_complementario_k.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_complementario_k.py\", line 14, in aleatoria\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: complementario_k contains no child object named val_ent\nINFO     cocotb.regression                  running test_complementario_k.arranque_rapido (2/2)\nWARNING  cocotb.regression                  test_complementario_k.arranque_rapido failed\n                                                          File \"test_complementario_k.py\", line 40, in arranque_rapido\nINFO     cocotb.regression                  ***********************************************************************************************\n                                                        ** test_complementario_k.aleatoria         FAIL           0.00           0.00          0.00  **\n                                                        ** test_complementario_k.arranque_rapido   FAIL           0.00           0.00          0.00  **\n                                                        ***********************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 12.9,
+   "tokens": 716,
+   "tokens_prompt": 1576,
+   "lineas": 36,
+   "objetivo": "complementario_k",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_complementario_k/icarus": {
+     "pasan": 1,
+     "fallan": 1,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "theta"
+    ],
+    "tipo": "reset",
+    "prueba": "test_complementario_k"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_complementario_k.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_complementario_k.py\", line 30, in aleatoria\n                                                            errores += dut.theta.value.to_signed() != m.paso(w, z, b0, k)\n                                                          File \"_logic_array.py\", line 806, in to_signed\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_complementario_k.arranque_rapido (2/2)\n                                                        ** test_complementario_k.aleatoria         FAIL          30.00           0.00      53857.64  **\n                                                        ** test_complementario_k.arranque_rapido   PASS         120.00           0.00     194226.60  **",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "reset",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 14.5,
+   "tokens": 786,
+   "tokens_prompt": 2532,
+   "lineas": 41,
+   "objetivo": "complementario_k",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:37: syntax error\ngenerado.v:37: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 14.5,
+   "tokens": 776,
+   "tokens_prompt": 3384,
+   "lineas": 41,
+   "objetivo": "complementario_k",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:18: syntax error\ngenerado.v:18: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

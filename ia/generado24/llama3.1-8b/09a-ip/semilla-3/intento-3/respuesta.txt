@@ -1,0 +1,52 @@
+El error se debe a que el núcleo no tiene el puerto `llena`. En lugar de eso, podemos utilizar la propiedad `listo` para determinar si el flujo está lleno o no.
+
+Aquí está la corrección:
+
+```yaml
+nombre: arbitro
+titulo: Árbitro de turno rotatorio
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: arbitro
+  ficheros: [rtl/arbitro.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {req: 11}
+parametros:
+  N:     {valor: 4, descripcion: tomas}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: conteo de peticiones}
+flujos:
+  entrada:
+    - nombre: x
+      datos: req
+      valido: req         # Utilizamos el valor directo del flujo req para determinar si es válido o no
+      listo: req           # Utilizamos la propiedad listo para determinar si el flujo está lleno o no
+      ultimo: "@cada 4"
+      signo: true
+  salida:
+    - nombre: y
+      datos: gnt
+      valido: y_val
+      listo: "~llena"     # Si se utiliza ~, entonces la propiedad listo es lógica negada
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: req, puerto: req, descripcion: peticiones, reposo: 11}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: paso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[15] + [0]*3"}
+      salidas: {y: "modelo.Arbitro(N=4).paso(req=x)"}
+```

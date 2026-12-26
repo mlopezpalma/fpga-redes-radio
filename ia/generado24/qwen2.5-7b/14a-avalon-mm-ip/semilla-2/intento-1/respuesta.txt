@@ -1,0 +1,65 @@
+```yaml
+nombre: divisor_avalon
+titulo: Núcleo Divisor Avalon-MM
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: divisor_avalon
+  ficheros: [rtl/divisor_avalon.v]
+parametros:
+  W: {valor: 32, descripcion: Ancho de palabra}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: OCUPADO, bits: "0", acceso: rw, reset: 0, puerto: ocupo, descripcion: Ocupado}
+      - {nombre: POR_CERO, bits: "1", acceso: rw, reset: 0, puerto: por_cero, descripcion: Por cero}
+  - nombre: DIVIDENDO
+    acceso: rw
+    puerto: dividendo
+  - nombre: DIVISOR
+    acceso: rw
+    puerto: divisor
+  - nombre: COCIENTE
+    acceso: ro
+    puerto: cociente
+  - nombre: RESTO
+    acceso: ro
+    puerto: resto
+flujos:
+  entrada:
+    - nombre: x
+      datos: dividendo
+      valido: ocupo
+      listo: por_cero
+      signo: true
+  salida:
+    - nombre: y
+      datos: cociente
+      valido: acepta_r
+interrupciones:
+  - {nombre: irq, fuente: [OCUPADO], habilita: OCUPADO}
+conduits:
+  - {nombre: ocupo, puerto: ocupo, descripcion: Ocupado, reposo: 0}
+prueba:
+  parametros: {F_CLK: 100000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: div
+      programa: {OCUPADO: 1}
+      entradas: {x: "1000"}
+      salidas: {y: "cociente == 1000 // 7"}
+    - nombre: div_max
+      programa: {OCUPADO: 1}
+      entradas: {x: "2**32 - 1"}
+      salidas: {y: "cociente == (2**32 - 1) // 7"}
+    - nombre: div_zero
+      programa: {OCUPADO: 1, OCUPADO: 0}
+      entradas: {x: "2**32 - 1", divisor: 0}
+      salidas: {y: "cociente == (2**32 - 1) // 0"}
+nativo:
+  bus: avalon
+  prefijo: avs_
+  latencia_lectura: 1
+  fuera_lee_cero: true
+```

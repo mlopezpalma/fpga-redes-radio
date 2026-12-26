@@ -1,0 +1,78 @@
+{
+ "id": "37a-driver",
+ "capitulo": 37,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "hdl/37a-hamming/ip/sw/secded.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 9.6,
+   "tokens": 511,
+   "tokens_prompt": 1010,
+   "espera_cerrojo": 0.0,
+   "lineas": 42,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "    |                              ^~~~~~~~~~~~~~~~~~~~~~~~\nsecded.h:38:36: note: in definition of macro ‘SECDED_CAMPO’\n   38 | #define SECDED_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                    ^\nsecded_irq.c:24:30: error: ‘SECDED_ESTADO_SIMPLE_POS_POS’ undeclared (first use in this function); did you mean ‘SECDED_ESTADO_SIMPLE_POS’?\n   24 |     if (SECDED_CAMPO(estado, SECDED_ESTADO_SIMPLE_POS)) {\n      |                              ^~~~~~~~~~~~~~~~~~~~~~~~\nsecded.h:38:48: note: in definition of macro ‘SECDED_CAMPO’\n   38 | #define SECDED_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                                ^\nsecded_irq.c:27:30: error: ‘SECDED_ESTADO_DOBLE_POS_MSK’ undeclared (first use in this function); did you mean ‘SECDED_ESTADO_DOBLE_POS’?\n   27 |     if (SECDED_CAMPO(estado, SECDED_ESTADO_DOBLE_POS)) {\n      |                              ^~~~~~~~~~~~~~~~~~~~~~~\nsecded.h:38:36: note: in definition of macro ‘SECDED_CAMPO’\n   38 | #define SECDED_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                    ^\nsecded_irq.c:27:30: error: ‘SECDED_ESTADO_DOBLE_POS_POS’ undeclared (first use in this function); did you mean ‘SECDED_ESTADO_DOBLE_POS’?\n   27 |     if (SECDED_CAMPO(estado, SECDED_ESTADO_DOBLE_POS)) {\n      |                              ^~~~~~~~~~~~~~~~~~~~~~~\nsecded.h:38:48: note: in definition of macro ‘SECDED_CAMPO’\n   38 | #define SECDED_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                                ^\nsecded_irq.c:30:30: error: ‘SECDED_ESTADO_DESB_PAL_POS_MSK’ undeclared (first use in this function); did you mean ‘SECDED_ESTADO_DESB_PAL_POS’?\n   30 |     if (SECDED_CAMPO(estado, SECDED_ESTADO_DESB_PAL_POS)) {\n      |                              ^~~~~~~~~~~~~~~~~~~~~~~~~~\nsecded.h:38:36: note: in definition of macro ‘SECDED_CAMPO’\n   38 | #define SECDED_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                    ^\nsecded_irq.c:30:30: error: ‘SECDED_ESTADO_DESB_PAL_POS_POS’ undeclared (first use in this function); did you mean ‘SECDED_ESTADO_DESB_PAL_POS’?\n   30 |     if (SECDED_CAMPO(estado, SECDED_ESTADO_DESB_PAL_POS)) {\n      |                              ^~~~~~~~~~~~~~~~~~~~~~~~~~\nsecded.h:38:48: note: in definition of macro ‘SECDED_CAMPO’\n   38 | #define SECDED_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                                ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 10.0,
+   "tokens": 528,
+   "tokens_prompt": 2282,
+   "espera_cerrojo": 0.0,
+   "lineas": 42,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "undeclared (first use in this function); did you mean ‘SECDED_CTRL_IRQ_EN_POS’?\n    9 |     SECDED_REG(base, SECDED_CTRL_OFS) |= SECDED_PON(SECDED_CTRL_IRQ_EN_POS, 1);\n      |                                                     ^~~~~~~~~~~~~~~~~~~~~~\nsecded.h:39:45: note: in definition of macro ‘SECDED_PON’\n   39 | #define SECDED_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                             ^\nsecded_irq.c:9:53: note: each undeclared identifier is reported only once for each function it appears in\n    9 |     SECDED_REG(base, SECDED_CTRL_OFS) |= SECDED_PON(SECDED_CTRL_IRQ_EN_POS, 1);\n      |                                                     ^~~~~~~~~~~~~~~~~~~~~~\nsecded.h:39:45: note: in definition of macro ‘SECDED_PON’\n   39 | #define SECDED_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                             ^\nsecded_irq.c:9:53: error: ‘SECDED_CTRL_IRQ_EN_POS_MSK’ undeclared (first use in this function); did you mean ‘SECDED_CTRL_IRQ_EN_POS’?\n    9 |     SECDED_REG(base, SECDED_CTRL_OFS) |= SECDED_PON(SECDED_CTRL_IRQ_EN_POS, 1);\n      |                                                     ^~~~~~~~~~~~~~~~~~~~~~\nsecded.h:39:56: note: in definition of macro ‘SECDED_PON’\n   39 | #define SECDED_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                        ^\nsecded_irq.c: In function ‘secded_atiende’:\nsecded_irq.c:16:41: error: initialization of ‘volatile uint32_t *’ {aka ‘volatile unsigned int *’} from incompatible pointer type ‘volatile uint32_t **’ {aka ‘volatile unsigned int **’} [-Werror=incompatible-pointer-types]\n   16 |     volatile uint32_t *secded_simples = &secded_simples;\n      |                                         ^\nsecded_irq.c:17:40: error: initialization of ‘volatile uint32_t *’ {aka ‘volatile unsigned int *’} from incompatible pointer type ‘volatile uint32_t **’ {aka ‘volatile unsigned int **’} [-Werror=incompatible-pointer-types]\n   17 |     volatile uint32_t *secded_dobles = &secded_dobles;\n      |                                        ^\nsecded_irq.c:18:43: error: initialization of ‘volatile uint32_t *’ {aka ‘volatile unsigned int *’} from incompatible pointer type ‘volatile uint32_t **’ {aka ‘volatile unsigned int **’} [-Werror=incompatible-pointer-types]\n   18 |     volatile uint32_t *secded_desbordes = &secded_desbordes;\n      |                                           ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 10.5,
+   "tokens": 539,
+   "tokens_prompt": 3514,
+   "espera_cerrojo": 0.0,
+   "lineas": 42,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "secded_irq.c: In function ‘secded_inicia’:\nsecded_irq.c:9:5: error: implicit declaration of function ‘SECDED_CTRL_IRQ_EN’; did you mean ‘SECDED_CTRL_IRQ_EN_POS’? [-Werror=implicit-function-declaration]\n    9 |     SECDED_CTRL_IRQ_EN(base) |= 1 << SECDED_CTRL_IRQ_EN_POS;\n      |     ^~~~~~~~~~~~~~~~~~\n      |     SECDED_CTRL_IRQ_EN_POS\nsecded_irq.c:9:30: error: lvalue required as left operand of assignment\n    9 |     SECDED_CTRL_IRQ_EN(base) |= 1 << SECDED_CTRL_IRQ_EN_POS;\n      |                              ^~\nsecded_irq.c: In function ‘secded_atiende’:\nsecded_irq.c:16:41: error: initialization of ‘volatile uint32_t *’ {aka ‘volatile unsigned int *’} from incompatible pointer type ‘volatile uint32_t **’ {aka ‘volatile unsigned int **’} [-Werror=incompatible-pointer-types]\n   16 |     volatile uint32_t *secded_simples = &secded_simples;\n      |                                         ^\nsecded_irq.c:17:40: error: initialization of ‘volatile uint32_t *’ {aka ‘volatile unsigned int *’} from incompatible pointer type ‘volatile uint32_t **’ {aka ‘volatile unsigned int **’} [-Werror=incompatible-pointer-types]\n   17 |     volatile uint32_t *secded_dobles = &secded_dobles;\n      |                                        ^\nsecded_irq.c:18:43: error: initialization of ‘volatile uint32_t *’ {aka ‘volatile unsigned int *’} from incompatible pointer type ‘volatile uint32_t **’ {aka ‘volatile unsigned int **’} [-Werror=incompatible-pointer-types]\n   18 |     volatile uint32_t *secded_desbordes = &secded_desbordes;\n      |                                           ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 6.4,
+   "tokens": 317,
+   "tokens_prompt": 4528,
+   "espera_cerrojo": 0.0,
+   "lineas": 27,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "secded_irq.c: In function ‘secded_atiende’:\nsecded_irq.c:15:7: error: ‘secded_simples’ undeclared (first use in this function)\n   15 |     (*secded_simples)++;\n      |       ^~~~~~~~~~~~~~\nsecded_irq.c:15:7: note: each undeclared identifier is reported only once for each function it appears in\nsecded_irq.c:17:11: error: ‘secded_dobles’ undeclared (first use in this function)\n   17 |         (*secded_dobles)++;\n      |           ^~~~~~~~~~~~~\nsecded_irq.c:21:11: error: ‘secded_desbordes’ undeclared (first use in this function)\n   21 |         (*secded_desbordes)++;\n      |           ^~~~~~~~~~~~~~~~\n",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true
+}

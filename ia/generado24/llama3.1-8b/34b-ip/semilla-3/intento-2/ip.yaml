@@ -1,0 +1,63 @@
+nombre: spi
+titulo: SPI maestro
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: 34b-spi
+  ficheros: [hdl/34b-spi]
+  datos: []
+  reloj: clk
+  reset: rst_n
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  MODO: {valor: 1, descripcion: modo CPOL y CPHA}
+  DIV: {valor: 50, expone: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 1, puerto: en, descripcion: habilita el SPI}
+      - {nombre: CS_N, bits: "0", acceso: w1c, reset: 1, puerto: cs_n, descripcion: baja la señal de selección}
+registros:
+  - nombre: ESTADO
+    acceso: ro
+    puerto: estado
+    descripcion: estado del SPI
+      campos:
+        - {nombre: LISTO, bits: "0", acceso: ro, reset: 1, puerto: listo, descripcion: se ha completado una palabra}
+flujos:
+  entrada:
+    - nombre: x
+      datos: tx_dato[7:0]
+      valido: inicio
+      listo: "~llena"
+      ultimo: cs_n
+      signo: false
+      cpol: CTRL.MODO
+      cpha: CTRL.MODO
+      div: DIV
+  salida:
+    - nombre: y
+      datos: rx_dato[7:0]
+      valido: y_val
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.LISTO], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: sck, puerto: sck, descripcion: señal de reloj del SPI}
+  - {nombre: mosi, puerto: mosi, descripcion: salida de datos}
+  - {nombre: miso, puerto: miso, descripcion: entrada de datos}
+  - {nombre: cs_n, puerto: cs_n, descripcion: señal de selección}
+prueba:
+  parametros: {F_CLK: 10000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.fir(x)"}

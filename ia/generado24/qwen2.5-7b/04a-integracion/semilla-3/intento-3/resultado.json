@@ -1,0 +1,14 @@
+{
+ "intento": 3,
+ "segundos_generacion": 10.4,
+ "tokens": 570,
+ "tokens_prompt": 2695,
+ "espera_cerrojo": 0.0,
+ "lineas": 56,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": "   |                                                                    ^\nganancia_q.h:41:60: note: in definition of macro ‘GANANCIA_Q_PON’\n   41 | #define GANANCIA_Q_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                            ^\nganancia_q.h:41:63: error: expected ‘)’ before ‘_MSK’\n   41 | #define GANANCIA_Q_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                              ~                                ^~~~\nganancia.c:31:18: note: in expansion of macro ‘GANANCIA_Q_PON’\n   31 |     uint32_t b = GANANCIA_Q_PON(GANANCIA_Q_B(base, GANANCIA_Q_B_OFS), 0x7FFF);\n      |                  ^~~~~~~~~~~~~~\nganancia.c:38:81: error: pasting \")\" and \"_POS\" does not give a valid preprocessing token\n   38 |     uint32_t ctrl_irq = GANANCIA_Q_PON(GANANCIA_Q_CTRL(base, GANANCIA_Q_CTRL_OFS), 0x8);\n      |                                                                                 ^\nganancia_q.h:41:49: note: in definition of macro ‘GANANCIA_Q_PON’\n   41 | #define GANANCIA_Q_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                 ^\nganancia_q.h:41:52: error: expected ‘)’ before ‘_POS’\n   41 | #define GANANCIA_Q_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                               ~                    ^~~~\nganancia.c:38:25: note: in expansion of macro ‘GANANCIA_Q_PON’\n   38 |     uint32_t ctrl_irq = GANANCIA_Q_PON(GANANCIA_Q_CTRL(base, GANANCIA_Q_CTRL_OFS), 0x8);\n      |                         ^~~~~~~~~~~~~~\nganancia.c:38:81: error: pasting \")\" and \"_MSK\" does not give a valid preprocessing token\n   38 |     uint32_t ctrl_irq = GANANCIA_Q_PON(GANANCIA_Q_CTRL(base, GANANCIA_Q_CTRL_OFS), 0x8);\n      |                                                                                 ^\nganancia_q.h:41:60: note: in definition of macro ‘GANANCIA_Q_PON’\n   41 | #define GANANCIA_Q_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                            ^\nganancia_q.h:41:63: error: expected ‘)’ before ‘_MSK’\n   41 | #define GANANCIA_Q_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                              ~                                ^~~~\nganancia.c:38:25: note: in expansion of macro ‘GANANCIA_Q_PON’\n   38 |     uint32_t ctrl_irq = GANANCIA_Q_PON(GANANCIA_Q_CTRL(base, GANANCIA_Q_CTRL_OFS), 0x8);\n      |                         ^~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

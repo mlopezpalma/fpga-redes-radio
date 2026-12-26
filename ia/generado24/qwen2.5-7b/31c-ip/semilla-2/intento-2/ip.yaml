@@ -1,0 +1,51 @@
+nombre: clasificador
+titulo: Clasificador de Tramas de Audio
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: clasificador_ts
+  ficheros: [rtl/31c-clasificador.v]
+  datos: [rtl/pesos1.hex, rtl/pesos2.hex, rtl/sesgos1.hex, rtl/sesgos2.hex, rtl/red.vh]
+  reloj: clk
+  reset: rst
+  fijos: {puerto: 0}
+parametros:
+  W:     {valor: 16, descripcion: bits de los datos}
+  LN:    {valor: 9, descripcion: log2 del tamaño de trama}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el clasificador}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: contador de tramas}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: y
+      datos: clase
+      valido: y_val
+      pide: lee
+      latencia: 1
+      fifo: 4
+      credito: false
+conduits:
+  - {nombre: IRQ, puerto: irq}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo_clasificador.f(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}

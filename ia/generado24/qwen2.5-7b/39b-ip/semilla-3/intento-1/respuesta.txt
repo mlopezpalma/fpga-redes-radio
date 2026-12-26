@@ -1,0 +1,70 @@
+```yaml
+nombre: svpwm
+titulo: SVPWM de 39b-svpwm
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: svpwm_ts
+  ficheros: [rtl/svpwm_ts.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  W: {valor: 16, descripcion: ancho de valfa y vbeta}
+  B: {valor: 11, expone: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el núcleo mientras valga 1}
+  - nombre: ESTADO
+    campos:
+      - {nombre: PICO, bits: "5-6", acceso: w1c, pone: pico, reset: 0, puerto: pico, descripcion: se pone a 1 y se borra un ciclo después de que el FIFO desborde}
+      - {nombre: F娱乐平台中断请求, bits: "7", acceso: w1c, pone: irq, reset: 0, puerto: irq, habilita: CTRL.IRQ_EN, descripcion: se pone a 1 y se borra un ciclo después de que el FIFO desborde}
+      - {nombre: FIFODesbordamiento, bits: "8", acceso: ro, puerto: desborde_fif, reset: 0, descripcion: 1 si el FIFO desborda}
+      - {nombre: FIFOUbicacion, bits: "9-31", acceso: ro, puerto: ocupacion_fifo, reset: 0, descripcion: número de palabras en el FIFO (útil solo para depuración)}
+flujos:
+  entrada:
+    - nombre: val_ent
+      datos: [valfa, vbeta]
+      valido: vala_valido | valb_valido
+      listo: "1"
+      signo: true
+  salida:
+    - nombre: val_sal
+      datos: [ca, cb, cc]
+      pide: lee
+      latencia: 6
+      fifo: 16
+      credito: vala_creadito | valb_creadito
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIFODesbordamiento], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_a, puerto: pwm_o[0]}
+  - {nombre: pwm_b, puerto: pwm_o[1]}
+  - {nombre: pwm_c, puerto: pwm_o[2]}
+  - {nombre: portadora, puerto: portadora}
+prueba:
+  parametros: {W: 16, B: 11}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: 
+        {CTRL.EN: 1}
+      entradas: {valfa: "[32767] + [0]*45", vbeta: "[-32768] + [0]*45"}
+      salidas: {ca: "comparaciones(vala, valb)[0]", cb: "comparaciones(vala, valb)[1]", cc: "comparaciones(vala, valb)[2]"}
+  conduit:
+    - nombre: onda
+      programa: 
+        {PER: 10}
+      arranque: CTRL.EN
+      ciclos: 200
+      salidas: "<dict puerto: lista>"
+  interrupcion:
+    - nombre: irq
+      provoca: 
+        {registros: {CTRL.EN: 1}, flujo: {vala_valido: [90], valb_valido: [90]}}
+      ciclos: 300
+      para: {CTRL.EN: 0}
+```

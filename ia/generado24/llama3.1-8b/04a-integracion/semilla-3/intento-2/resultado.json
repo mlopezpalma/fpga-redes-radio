@@ -1,0 +1,14 @@
+{
+ "intento": 2,
+ "segundos_generacion": 12.5,
+ "tokens": 676,
+ "tokens_prompt": 2292,
+ "espera_cerrojo": 0.0,
+ "lineas": 52,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": "ganancia.c: In function ‘main’:\nganancia.c:11:22: error: implicit declaration of function ‘strtoul’ [-Werror=implicit-function-declaration]\n   11 |     uintptr_t base = strtoul(argv[1], NULL, 16);\n      |                      ^~~~~~~\nganancia.c:13:77: error: format ‘%x’ expects argument of type ‘unsigned int’, but argument 3 has type ‘uintptr_t’ {aka ‘long unsigned int’} [-Werror=format=]\n   13 |         fprintf(stderr, \"No hay un ganancia_q de esta versión en la base %08x\\n\", base);\n      |                                                                          ~~~^     ~~~~\n      |                                                                             |     |\n      |                                                                             |     uintptr_t {aka long unsigned int}\n      |                                                                             unsigned int\n      |                                                                          %08lx\nganancia.c:24:22: error: ‘Ganancia_Q_CTRL_SAT_MSK’ undeclared (first use in this function); did you mean ‘GANANCIA_Q_CTRL_SAT_MSK’?\n   24 |     if ((ctrl_sat & (Ganancia_Q_CTRL_SAT_MSK ^ GANANCIA_Q_CTRL_SAT_POS)) != 0) {\n      |                      ^~~~~~~~~~~~~~~~~~~~~~~\n      |                      GANANCIA_Q_CTRL_SAT_MSK\nganancia.c:24:22: note: each undeclared identifier is reported only once for each function it appears in\nganancia.c:42:5: error: implicit declaration of function ‘usleep’; did you mean ‘sleep’? [-Werror=implicit-function-declaration]\n   42 |     usleep(100000);\n      |     ^~~~~~\n      |     sleep\nganancia.c:44:14: error: unused variable ‘estado’ [-Werror=unused-variable]\n   44 |     uint32_t estado = ganancia_q_estado_ocupacion(base);\n      |              ^~~~~~\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

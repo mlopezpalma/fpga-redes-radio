@@ -1,0 +1,118 @@
+{
+ "id": "59-e9-vad",
+ "capitulo": 59,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 8.5,
+   "tokens": 476,
+   "tokens_prompt": 474,
+   "lineas": 35,
+   "objetivo": "vad",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:25: error: s is not a valid l-value in vad.\ngenerado.v:9:      : s is declared here as wire.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 7.6,
+   "tokens": 431,
+   "tokens_prompt": 1037,
+   "lineas": 36,
+   "objetivo": "vad",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:22: error: s is not a valid l-value in vad.\ngenerado.v:9:      : s is declared here as wire.\ngenerado.v:26: error: s is not a valid l-value in vad.\ngenerado.v:9:      : s is declared here as wire.\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 7.4,
+   "tokens": 415,
+   "tokens_prompt": 1588,
+   "lineas": 36,
+   "objetivo": "vad",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_vad/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.4
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "val_sal"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_vad"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_vad.rafaga failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_vad.py\", line 56, in rafaga\n                                                            assert sal == modelo.vad(tramas), \"distinto del modelo\"\n                                                        AssertionError: distinto del modelo\n                                                        assert [(0, 12)] == [(0, 344), (0, 385), (0, 404), (0, 370), (0, 348), (1, 655), ...]\n                                                         +  where [(0, 344), (0, 385), (0, 404), (0, 370), (0, 348), (1, 655), ...] = <function vad at 0x7218da4156c0>([[12, 0, 0, 16, 25, 0, ...], [16, 16, 20, 8, 16, 12, ...], [0, 20, 30, 16, 0, 36, ...], [26, 12, 29, 22, 18, 0, ...], [24, 12, 20, 16, 0, 8, ...], [0, 8, 20, 20, 50, 179, ...], ...])\nWARNING  cocotb.regression                  test_vad.aleatoria failed\n                                                          File \"test_vad.py\", line 66, in aleatoria\n                                                        assert [(0, 39)] == [(1, 1402), (1, 1196), (1, 1436), (1, 1100), (1, 854), (1, 2184), ...]\n                                                         +  where [(1, 1402), (1, 1196), (1, 1436), (1, 1100), (1, 854), (1, 2184), ...] = <function vad at 0x7218da4156c0>([[13, 247, 33, 232, 2, 22, ...], [126, 9, 28, 30, 176, 14, ...], [11, 154, 216, 193, 64, 25, ...], [41, 34, 23, 131, 30, 21, ...], [12, 20, 134, 194, 37, 18, ...], [29, 148, 195, 243, 246, 208, ...], ...])\n                                                        ** test_vad.rafaga                FAIL        3245.00           0.03     102082.47  **\n                                                        ** test_vad.aleatoria             FAIL        8955.00           0.04     216968.84  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.7,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.7
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 9.3,
+   "tokens": 495,
+   "tokens_prompt": 2673,
+   "lineas": 40,
+   "objetivo": "vad",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_vad/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.4
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "val_sal"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_vad"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_vad.rafaga failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_vad.py\", line 56, in rafaga\n                                                            assert sal == modelo.vad(tramas), \"distinto del modelo\"\n                                                        AssertionError: distinto del modelo\n                                                        assert [(0, 12)] == [(0, 344), (0, 385), (0, 404), (0, 370), (0, 348), (1, 655), ...]\n                                                         +  where [(0, 344), (0, 385), (0, 404), (0, 370), (0, 348), (1, 655), ...] = <function vad at 0x767b2f5cd6c0>([[12, 0, 0, 16, 25, 0, ...], [16, 16, 20, 8, 16, 12, ...], [0, 20, 30, 16, 0, 36, ...], [26, 12, 29, 22, 18, 0, ...], [24, 12, 20, 16, 0, 8, ...], [0, 8, 20, 20, 50, 179, ...], ...])\nWARNING  cocotb.regression                  test_vad.aleatoria failed\n                                                          File \"test_vad.py\", line 66, in aleatoria\n                                                        assert [(0, 0)] == [(1, 1402), (1, 1196), (1, 1436), (1, 1100), (1, 854), (1, 2184), ...]\n                                                         +  where [(1, 1402), (1, 1196), (1, 1436), (1, 1100), (1, 854), (1, 2184), ...] = <function vad at 0x767b2f5cd6c0>([[13, 247, 33, 232, 2, 22, ...], [126, 9, 28, 30, 176, 14, ...], [11, 154, 216, 193, 64, 25, ...], [41, 34, 23, 131, 30, 21, ...], [12, 20, 134, 194, 37, 18, ...], [29, 148, 195, 243, 246, 208, ...], ...])\n                                                        ** test_vad.rafaga                FAIL        3245.00           0.03     100698.30  **\n                                                        ** test_vad.aleatoria             FAIL        8955.00           0.04     218932.01  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.7,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.7
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

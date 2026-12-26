@@ -1,0 +1,44 @@
+ges/cocotb/types/_logic.py", line 136, in __new__
+                                                            raise ValueError(
+                                                        ValueError: 9 is not convertible to Logic
+ 30837.00ns INFO     cocotb.regression                  running test_histograma.satura (4/5)
+                                                            2^W + 10 muestras en la misma casilla: la cuenta se queda en 2^W − 1.
+ 41113.00ns WARNING  cocotb.regression                  test_histograma.satura failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/15-e9-histograma-segmentado/semilla-2/intento-1/hdl/15-e9-histograma-segmentado/tb/test_histograma.py", line 83, in satura
+                                                            dut.val.value, dut.dato.value = 1, 512
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 883, in value
+                                                            return self._set_value(value, _GPISetAction.DEPOSIT)
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 1143, in _set_value
+                                                            value_ = str(Logic(value))
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic.py", line 136, in __new__
+                                                            raise ValueError(
+                                                        ValueError: 512 is not convertible to Logic
+ 41113.00ns INFO     cocotb.regression                  running test_histograma.aleatoria (5/5)
+                                                            6000 ciclos al azar (semilla 15): muestras de una gaussiana estrecha (muchos choques), consultas y huecos.
+ 51389.00ns WARNING  cocotb.regression                  test_histograma.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/15-e9-histograma-segmentado/semilla-2/intento-1/hdl/15-e9-histograma-segmentado/tb/test_histograma.py", line 105, in aleatoria
+                                                            await ejecuta(dut, ent, est)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/15-e9-histograma-segmentado/semilla-2/intento-1/hdl/15-e9-histograma-segmentado/tb/test_histograma.py", line 28, in ejecuta
+                                                            dut.rst.value, dut.val.value, dut.dato.value = rst, val, dato
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 883, in value
+                                                            return self._set_value(value, _GPISetAction.DEPOSIT)
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 1143, in _set_value
+                                                            value_ = str(Logic(value))
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic.py", line 136, in __new__
+                                                            raise ValueError(
+                                                        ValueError: 500 is not convertible to Logic
+ 51389.00ns INFO     cocotb.regression                  ****************************************************************************************************
+                                                        ** TEST                                        STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ****************************************************************************************************
+                                                        ** test_histograma.borra_al_arrancar            FAIL       10285.00           0.07     140143.68  **
+                                                        ** test_histograma.muestra_constante            FAIL       10276.00           0.07     143219.89  **
+                                                        ** test_histograma.lectura_y_muestra_a_la_vez   FAIL       10276.00           0.07     143821.09  **
+                                                        ** test_histograma.satura                       FAIL       10276.00           0.07     142345.12  **
+                                                        ** test_histograma.aleatoria                    FAIL       10276.00           0.11      95541.57  **
+                                                        ****************************************************************************************************
+                                                        ** TESTS=5 PASS=0 FAIL=5 SKIP=0                            51389.00           0.40     127959.94  **
+                                                        ****************************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/qwen2.5-7b/15-e9-histograma-segmentado/s2-k1/15-e9-histograma-segmentado/icarus-test_histograma/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_histograma/icarus": {"pasan": 0, "fallan": 5, "segundos": 0.6}}}

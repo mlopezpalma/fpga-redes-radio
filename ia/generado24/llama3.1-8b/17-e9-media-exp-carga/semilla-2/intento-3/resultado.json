@@ -1,0 +1,26 @@
+{
+ "intento": 3,
+ "segundos_generacion": 6.3,
+ "tokens": 335,
+ "tokens_prompt": 2330,
+ "lineas": 41,
+ "objetivo": "media_exp_carga",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_media_exp_carga/icarus": {
+   "pasan": 0,
+   "fallan": 2,
+   "segundos": 0.4
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": false
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_media_exp_carga.carga_inicial failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_media_exp_carga.py\", line 43, in carga_inicial\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_media_exp_carga.aleatoria (2/2)\nWARNING  cocotb.regression                  test_media_exp_carga.aleatoria failed\n                                                          File \"test_media_exp_carga.py\", line 52, in aleatoria\n                                                            assert not malas, f\"{len(malas)} ciclos distintos; el primero, el {malas[0]}\"\n                                                        AssertionError: 3162 ciclos distintos; el primero, el 2\n                                                        assert not [2, 6, 7, 8, 9, 10, ...]\nINFO     cocotb.regression                  ********************************************************************************************\n                                                        ** test_media_exp_carga.carga_inicial   FAIL          40.00           0.00      66566.82  **\n                                                        ** test_media_exp_carga.aleatoria       FAIL       40031.00           0.27     146370.15  **\n                                                        ********************************************************************************************",
+ "segundos_banco": 0.8,
+ "tipo_fallo": "reset"
+}

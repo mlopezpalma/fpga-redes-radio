@@ -1,0 +1,43 @@
+hdl/07-e8-suma-recursiva/tb/test_suma_recursiva.py", line 87, in aleatoria
+                                                            await compara(dut, ent)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/07-e8-suma-recursiva/semilla-3/intento-2/hdl/07-e8-suma-recursiva/tb/test_suma_recursiva.py", line 58, in compara
+                                                            assert len(salidas) == len(ref), f"{len(salidas)} salidas, el modelo da {len(ref)}"
+                                                        AssertionError: 3002 salidas, el modelo da 2122
+                                                        assert 3002 == 2122
+                                                         +  where 3002 = len([(1, 1399), (2, 2103), (3, 2702), (4, 2702), (5, 3047), (6, 4051), ...])
+                                                         +  and   2122 = len([-204, -618, -938, -1332, -956, -772, ...])
+ 30041.00ns INFO     cocotb.regression                  running test_suma_recursiva.escalon (2/3)
+                                                            Un escalón de amplitud 100: la suma sube 100 por muestra hasta N·100.
+ 30292.00ns WARNING  cocotb.regression                  test_suma_recursiva.escalon failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/07-e8-suma-recursiva/semilla-3/intento-2/hdl/07-e8-suma-recursiva/tb/test_suma_recursiva.py", line 69, in escalon
+                                                            await compara(dut, [(1, 100)] * 20)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/07-e8-suma-recursiva/semilla-3/intento-2/hdl/07-e8-suma-recursiva/tb/test_suma_recursiva.py", line 58, in compara
+                                                            assert len(salidas) == len(ref), f"{len(salidas)} salidas, el modelo da {len(ref)}"
+                                                        AssertionError: 22 salidas, el modelo da 20
+                                                        assert 22 == 20
+                                                         +  where 22 = len([(1, 200), (2, 300), (3, 400), (4, 500), (5, 600), (6, 700), ...])
+                                                         +  and   20 = len([100, 200, 300, 400, 500, 500, ...])
+ 30292.00ns INFO     cocotb.regression                  running test_suma_recursiva.extremos (3/3)
+                                                            Todas las muestras al mínimo y luego al máximo: la suma llega a ±N·2^(W-1) sin desbordar.
+ 30543.00ns WARNING  cocotb.regression                  test_suma_recursiva.extremos failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/07-e8-suma-recursiva/semilla-3/intento-2/hdl/07-e8-suma-recursiva/tb/test_suma_recursiva.py", line 77, in extremos
+                                                            await compara(dut, [(1, lo)] * (2 * N) + [(1, hi)] * (2 * N))
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/07-e8-suma-recursiva/semilla-3/intento-2/hdl/07-e8-suma-recursiva/tb/test_suma_recursiva.py", line 58, in compara
+                                                            assert len(salidas) == len(ref), f"{len(salidas)} salidas, el modelo da {len(ref)}"
+                                                        AssertionError: 22 salidas, el modelo da 20
+                                                        assert 22 == 20
+                                                         +  where 22 = len([(1, 1024), (2, 1536), (3, 2048), (4, 2560), (5, 3072), (6, 3584), ...])
+                                                         +  and   20 = len([-512, -1024, -1536, -2048, -2560, -2560, ...])
+ 30543.00ns INFO     cocotb.regression                  ***************************************************************************************
+                                                        ** TEST                           STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ***************************************************************************************
+                                                        ** test_suma_recursiva.aleatoria   FAIL       30041.00           0.20     151646.95  **
+                                                        ** test_suma_recursiva.escalon     FAIL         251.00           0.00     142298.56  **
+                                                        ** test_suma_recursiva.extremos    FAIL         251.00           0.00     140739.01  **
+                                                        ***************************************************************************************
+                                                        ** TESTS=3 PASS=0 FAIL=3 SKIP=0               30543.00           0.20     150688.53  **
+                                                        ***************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/llama3.1-8b/07-e8-suma-recursiva/s3-k2/07-e8-suma-recursiva/icarus-test_n5/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_suma_recursiva/icarus": {"pasan": 0, "fallan": 4, "segundos": 0.4}, "test_n5/icarus": {"pasan": 0, "fallan": 3, "segundos": 0.4}}}

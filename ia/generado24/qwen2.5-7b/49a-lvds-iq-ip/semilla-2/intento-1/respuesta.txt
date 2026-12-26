@@ -1,0 +1,60 @@
+```yaml
+nombre: lvds_iq
+titulo: Desentramador LVDS I&Q
+version: "1.0"
+nucleo:
+  modulo: lvds_iq
+  ficheros: [rtl/lvds_iq.v]
+  datos: []
+  reloj: clk
+  reset: rst
+parametros:
+  modo2r: {valor: 0, descripcion: Modo 1R1T (0) o 2R2T (1)}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: MODO2R, bits: "7", acceso: rw, reset: 0, puerto: modo2r, descripcion: Modo de operación}
+flujos:
+  entrada:
+    - nombre: d
+      datos: d_r[5:0], d_f[5:0]
+      valido: fr_r, fr_f
+      listo: null
+      signo: true
+  salida:
+    - nombre: i0q0i1q1
+      datos: i0[11:0], q0[11:0], i1[11:0], q1[11:0]
+      valido: val
+      listo: null
+      pide: lee
+      latencia: 1
+      fifo: 16
+interrupciones:
+  - {nombre: IRQ, fuente: [ERR, DESB], habilita: CTRL.IRQ_EN}
+conduits:
+  - nombre: MODEO2R
+    puerto: modo2r
+prueba:
+  parametros: {F_CLK: 100000000}
+  bucle: null
+  flujo:
+    - nombre: entramado
+      programa: |
+        for i in range(5):
+          yield d_r, 3 + (i % 2) * 4, 0, 1 if i < 4 else 0
+          yield d_f, 6 + (i // 2) * 4, 0, 1 if i < 4 else 0
+      entradas: {d_r: "range(32768)", d_f: "[0]*5"}
+      salidas: {i0q0i1q1: "modelo.lvds_iq(d_r, d_f)"}
+  conduit:
+    - nombre: val
+      programa: {CTRL.EN: 1}
+      arranque: null
+      ciclos: 200
+      salidas: "<dict n_val: [True]*5>"
+  interrupcion:
+    - nombre: IRQ
+      provoca: {registros: {CTRL.EN: 1}, flujo: {d_r: "[32768] + [0]*45"}}
+      ciclos: 300
+      para: {CTRL.EN: 0}
+```

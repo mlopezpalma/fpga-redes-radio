@@ -1,0 +1,14 @@
+{
+ "intento": 2,
+ "segundos_generacion": 6.7,
+ "tokens": 371,
+ "tokens_prompt": 1699,
+ "espera_cerrojo": 0.0,
+ "lineas": 27,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": "In file included from ber.c:1:\nber.c: In function ‘demod_errores’:\nber.c:19:56: error: ‘DEMOD_QPSK_TUSER_MSK’ undeclared (first use in this function)\n   19 |         uint8_t tuser_symb = DEMOD_QPSK_CAMPO(palabra, DEMOD_QPSK_TUSER);\n      |                                                        ^~~~~~~~~~~~~~~~\ndemod_qpsk.h:30:40: note: in definition of macro ‘DEMOD_QPSK_CAMPO’\n   30 | #define DEMOD_QPSK_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                        ^\nber.c:19:56: note: each undeclared identifier is reported only once for each function it appears in\n   19 |         uint8_t tuser_symb = DEMOD_QPSK_CAMPO(palabra, DEMOD_QPSK_TUSER);\n      |                                                        ^~~~~~~~~~~~~~~~\ndemod_qpsk.h:30:40: note: in definition of macro ‘DEMOD_QPSK_CAMPO’\n   30 | #define DEMOD_QPSK_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                        ^\nber.c:19:56: error: ‘DEMOD_QPSK_TUSER_POS’ undeclared (first use in this function); did you mean ‘DEMOD_QPSK_CAMPO’?\n   19 |         uint8_t tuser_symb = DEMOD_QPSK_CAMPO(palabra, DEMOD_QPSK_TUSER);\n      |                                                        ^~~~~~~~~~~~~~~~\ndemod_qpsk.h:30:52: note: in definition of macro ‘DEMOD_QPSK_CAMPO’\n   30 | #define DEMOD_QPSK_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                                    ^\nber.c:14:65: error: unused parameter ‘tuser’ [-Werror=unused-parameter]\n   14 | uint32_t demod_errores(const uint32_t *palabras, const uint8_t *tuser,\n      |                                                  ~~~~~~~~~~~~~~~^~~~~\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

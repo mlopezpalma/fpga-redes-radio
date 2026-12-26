@@ -1,0 +1,101 @@
+{
+ "id": "38-e9-filtro-cuadratura",
+ "capitulo": 38,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 9.6,
+   "tokens": 551,
+   "tokens_prompt": 843,
+   "lineas": 70,
+   "objetivo": "cuadratura_filtro",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:43: syntax error\ngenerado.v:43: error: Syntax error between internal '}' and closing '}' of repeat concatenation.\ngenerado.v:44: syntax error\ngenerado.v:44: error: Syntax error between internal '}' and closing '}' of repeat concatenation.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 9.6,
+   "tokens": 557,
+   "tokens_prompt": 1508,
+   "lineas": 75,
+   "objetivo": "cuadratura_filtro",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_filtro/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 1,
+    "senales": [
+     "err",
+     "pos"
+    ],
+    "tipo": "reset",
+    "prueba": "test_filtro"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_filtro.ruido failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_filtro.py\", line 48, in ruido\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_filtro.aleatoria (2/2)\nWARNING  cocotb.regression                  test_filtro.aleatoria failed\n                                                          File \"test_filtro.py\", line 60, in aleatoria\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_filtro.ruido              FAIL          10.00           0.01        903.17  **\n                                                        ** test_filtro.aleatoria          FAIL          10.00           0.00       5455.17  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "reset",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 28.2,
+   "tokens": 1573,
+   "tokens_prompt": 2310,
+   "lineas": 77,
+   "objetivo": "cuadratura_filtro",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:67: syntax error\ngenerado.v:67: Syntax in assignment statement l-value.\ngenerado.v:68: syntax error\ngenerado.v:68: Syntax in assignment statement l-value.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 29.4,
+   "tokens": 1572,
+   "tokens_prompt": 3977,
+   "lineas": 77,
+   "objetivo": "cuadratura_filtro",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:67: syntax error\ngenerado.v:67: Syntax in assignment statement l-value.\ngenerado.v:68: syntax error\ngenerado.v:68: Syntax in assignment statement l-value.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

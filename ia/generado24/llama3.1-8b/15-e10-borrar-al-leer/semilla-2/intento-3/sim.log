@@ -1,0 +1,43 @@
+ned() != cuenta
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 792, in to_unsigned
+                                                            return self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+ 44840.00ns INFO     cocotb.regression                  running test_histograma.satura (5/6)
+                                                            2^W + 10 muestras en la misma casilla: la cuenta se queda en 2^W − 1.
+ 55116.00ns WARNING  cocotb.regression                  test_histograma.satura failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/15-e10-borrar-al-leer/semilla-2/intento-3/hdl/15-e10-borrar-al-leer/tb/test_histograma.py", line 92, in satura
+                                                            await ejecuta(dut, borrado(), est)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/15-e10-borrar-al-leer/semilla-2/intento-3/hdl/15-e10-borrar-al-leer/tb/test_histograma.py", line 37, in ejecuta
+                                                            assert errores == 0, f"{errores} ciclos distintos del modelo"
+                                                        AssertionError: 3 ciclos distintos del modelo
+                                                        assert 3 == 0
+ 55116.00ns INFO     cocotb.regression                  running test_histograma.aleatoria (6/6)
+                                                            6000 ciclos al azar (semilla 15): muestras de una gaussiana estrecha (muchos choques), consultas y huecos.
+ 66021.01ns WARNING  cocotb.regression                  test_histograma.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/15-e10-borrar-al-leer/semilla-2/intento-3/hdl/15-e10-borrar-al-leer/tb/test_histograma.py", line 115, in aleatoria
+                                                            await ejecuta(dut, ent, est)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/15-e10-borrar-al-leer/semilla-2/intento-3/hdl/15-e10-borrar-al-leer/tb/test_histograma.py", line 35, in ejecuta
+                                                            errores += dut.cuenta.value.to_unsigned() != cuenta
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 792, in to_unsigned
+                                                            return self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+ 66021.01ns INFO     cocotb.regression                  ****************************************************************************************************
+                                                        ** TEST                                        STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ****************************************************************************************************
+                                                        ** test_histograma.borra_al_arrancar            FAIL       10295.00           0.08     132955.57  **
+                                                        ** test_histograma.lee_y_borra                  FAIL       10545.00           0.07     143829.45  **
+                                                        ** test_histograma.muestra_constante            FAIL       13695.00           0.10     143199.91  **
+                                                        ** test_histograma.lectura_y_muestra_a_la_vez   FAIL       10305.00           0.07     143006.67  **
+                                                        ** test_histograma.satura                       FAIL       10276.00           0.07     141298.03  **
+                                                        ** test_histograma.aleatoria                    FAIL       10905.00           0.12      90808.14  **
+                                                        ****************************************************************************************************
+                                                        ** TESTS=6 PASS=0 FAIL=6 SKIP=0                            66021.01           0.51     128490.16  **
+                                                        ****************************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/llama3.1-8b/15-e10-borrar-al-leer/s2-k3/15-e10-borrar-al-leer/icarus-test_histograma/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_histograma/icarus": {"pasan": 0, "fallan": 6, "segundos": 0.7}}}

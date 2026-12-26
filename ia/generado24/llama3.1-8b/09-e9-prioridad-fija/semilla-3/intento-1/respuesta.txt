@@ -1,0 +1,33 @@
+Aquí tienes el código en Verilog-2005 sintetizable:
+```verilog
+module prioridad #(parameter N = 4) (
+    input   clk, 
+    input   rst,
+    input [N-1:0] req,
+    output reg [N-1:0] gnt
+);
+
+reg [N-1:0] peticion_anterior;
+always @(posedge clk)
+begin
+    if (rst)
+        gnt <= 0;
+    else
+    begin
+        // Buscar el índice más bajo que pide
+        for (int i = N-1; i >= 0; i--)
+            if (req[i])
+                gnt <= (1 << i);
+    end
+end
+
+endmodule
+```
+Este módulo tiene los siguientes componentes:
+
+*   `clk`: el reloj del sistema, que es un input.
+*   `rst`: el reset del sistema, que es un input. Cuando se activa a alto, se pone la salida `gnt` a cero.
+*   `req`: una palabra de `N` bits que representan las peticiones de los diferentes usuarios, que es un input. Cada bit indica si el usuario correspondiente está solicitando acceso o no.
+*   `gnt`: una palabra de `N` bits que representa la respuesta del árbitro, que es un output. Solo un bit se puede poner a 1 en cada flanco, y siempre se pone a 0 cuando se activa el reset.
+
+El módulo tiene una única regla de combinación lógica que evalúa las peticiones actuales y anteriores para decidir qué usuario debe ser atendido. Si ningún usuario está pidiendo acceso, la salida `gnt` se pone a cero.

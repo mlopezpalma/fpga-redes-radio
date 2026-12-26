@@ -1,0 +1,110 @@
+{
+ "id": "26-e10-fir-hilbert",
+ "capitulo": 26,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 8.9,
+   "tokens": 504,
+   "tokens_prompt": 931,
+   "lineas": 53,
+   "objetivo": "fir_ts",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_hilbert/icarus": {
+     "pasan": 0,
+     "fallan": 3,
+     "segundos": 0.4
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 6,
+    "senales": [
+     "y",
+     "y_val"
+    ],
+    "lsb1": 0.571,
+    "prueba": "test_hilbert"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_hilbert.impulso failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_hilbert.py\", line 47, in impulso\n                                                            assert ys == modelo.fir(xs), \"salida distinta del modelo\"\n                                                        AssertionError: salida distinta del modelo\n                                                        assert [0, 0, 0, 0, 0, 0, ...] == [-137, 0, -304, 0, -617, 0, ...]\n                                                         +  where [-137, 0, -304, 0, -617, 0, ...] = <function fir at 0x700bfcd517e0>([32767, 0, 0, 0, 0, 0, ...])\nWARNING  cocotb.regression                  test_hilbert.cuadratura failed\n                                                          File \"test_hilbert.py\", line 56, in cuadratura\n                                                        assert [0, 0, 0, 0, 0, 0, ...] == [-84, -26, -118, 11, -252, -50, ...]\n                                                         +  where [-84, -26, -118, 11, -252, -50, ...] = <function fir at 0x700bfcd517e0>([20000, 6180, -16180, -16180, 6180, 20000, ...])\nWARNING  cocotb.regression                  test_hilbert.aleatoria failed\n                                                          File \"test_hilbert.py\", line 66, in aleatoria\n                                                        assert [0, 0, 0, 0, 0, 0, ...] == [75, 13, 31, -104, 84, -330, ...]\n                                                         +  where [75, 13, 31, -104, 84, -330, ...] = <function fir at 0x700bfcd517e0>([-17879, -2988, 32156, 31305, -11004, 22678, ...])\n                                                        ** test_hilbert.impulso           FAIL         840.00           0.01     143129.45  **\n                                                        ** test_hilbert.cuadratura        FAIL        6030.00           0.04     163337.56  **\n                                                        ** test_hilbert.aleatoria         FAIL       27085.00           0.20     133665.23  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.9,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.9
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 9.3,
+   "tokens": 512,
+   "tokens_prompt": 2157,
+   "lineas": 53,
+   "objetivo": "fir_ts",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {},
+   "tiempo_agotado": true,
+   "pasa": false,
+   "errores_sim": "el simulador no termina",
+   "segundos_banco": 120.3,
+   "tipo_fallo": "latencia",
+   "segundos_juez": 120.3
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 13.1,
+   "tokens": 731,
+   "tokens_prompt": 2722,
+   "lineas": 58,
+   "objetivo": "fir_ts",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {},
+   "tiempo_agotado": true,
+   "pasa": false,
+   "errores_sim": "el simulador no termina",
+   "segundos_banco": 120.3,
+   "tipo_fallo": "latencia",
+   "segundos_juez": 120.3
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 13.7,
+   "tokens": 746,
+   "tokens_prompt": 3506,
+   "lineas": 58,
+   "objetivo": "fir_ts",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {},
+   "tiempo_agotado": true,
+   "pasa": false,
+   "errores_sim": "el simulador no termina",
+   "segundos_banco": 120.3,
+   "tipo_fallo": "latencia",
+   "segundos_juez": 120.3
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

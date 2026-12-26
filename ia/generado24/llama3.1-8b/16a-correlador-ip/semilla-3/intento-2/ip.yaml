@@ -1,0 +1,74 @@
+nombre: correlador
+titulo: Correlador de 16 muestras
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: correlador
+  ficheros: [rtl/correlador.v]
+  datos: [rtl/coef.hex]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  LN: {valor: 6, descripcion: Longitud del bloque}
+  B: {valor: 8, descripcion: Bits de cada muestra}
+  W: {valor: 22, descripcion: Anchos del acumulador}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita el correlador}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: Conteo de bloques}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      ultimo: tlast
+      signo: true
+      reloj: wclk
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: ""
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+      reloj: wclk
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.fir(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+relojes:
+  - {nombre: wclk, puerto: wclk, reset: wrst, mhz: 150}
+nucleo.reloj: null
+flujos.salida[].relacion: "1:1"
+flujos.salida[].ultimo: "@cada 1"
+nativo: {bus: avalon, prefijo: avs_, latencia_lectura: 1, error: false, fuera_lee_cero: true}
+compuesta: []
+hls:
+  fuentes: [hls/correlador.cpp]
+  incluye: [hls/correlador.h]
+  funcion: correlador
+  argumentos: [{nombre: x, tipo: "hls::stream<dato_t> &", interfaz: axis, sentido: entrada, signo: true}]
+nucleo.anchos: {sal_k: "$clog2(LN)"}
+flujos[].datos: [sal_re, sal_im]
+flujos[].usuario: sal_k
+prueba.secuencia:
+  - {nombre: div, pasos: [{escribe: {DIVIDENDO: 1000}}, {espera: 10}, {lee: {COCIENTE: "1000 // 7"}}]}

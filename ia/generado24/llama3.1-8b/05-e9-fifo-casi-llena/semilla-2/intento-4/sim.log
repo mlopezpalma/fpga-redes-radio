@@ -1,0 +1,37 @@
+                            await compara(dut, ent)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/05-e9-fifo-casi-llena/semilla-2/intento-4/hdl/05-e9-fifo-casi-llena/tb/test_fifo_casi_llena.py", line 35, in compara
+                                                            assert not errores, f"{len(errores)} ciclos distintos del modelo, el primero {errores[0]}"
+                                                        AssertionError: 51 ciclos distintos del modelo, el primero (0, (0, 1, 1, 1, 0, 0), (None, 0, 0, 0, 1, 0))
+                                                        assert not [(0, (0, 1, 1, 1, 0, 0), (None, 0, 0, 0, 1, 0)), (1, (0, 1, 1, 1, 0, 0), (0, 1, 0, 0, 1, 0)), (2, (0, 1, 1, 1, 0, 0), ...0), (2, 1, 0, 0, 1, 0)), (4, (0, 1, 1, 1, 0, 0), (3, 1, 0, 0, 1, 0)), (5, (0, 1, 1, 1, 0, 0), (4, 1, 0, 0, 1, 0)), ...]
+   940.00ns INFO     cocotb.regression                  running test_fifo_casi_llena.aleatoria (3/4)
+                                                            6000 ciclos con probabilidades de escritura y lectura cambiantes (semilla 5).
+ 60955.00ns WARNING  cocotb.regression                  test_fifo_casi_llena.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/05-e9-fifo-casi-llena/semilla-2/intento-4/hdl/05-e9-fifo-casi-llena/tb/test_fifo_casi_llena.py", line 60, in aleatoria
+                                                            await compara(dut, ent)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/05-e9-fifo-casi-llena/semilla-2/intento-4/hdl/05-e9-fifo-casi-llena/tb/test_fifo_casi_llena.py", line 35, in compara
+                                                            assert not errores, f"{len(errores)} ciclos distintos del modelo, el primero {errores[0]}"
+                                                        AssertionError: 5925 ciclos distintos del modelo, el primero (1, (None, 0, 0, 0, 2, 0), (None, 0, 0, 0, 1, 0))
+                                                        assert not [(1, (None, 0, 0, 0, 2, 0), (None, 0, 0, 0, 1, 0)), (2, (None, 0, 0, 0, 3, 0), (None, 0, 0, 0, 1, 0)), (3, (0, 1, 0, 0..., 1, 0, 0)), (5, (None, 0, 0, 0, 4, 0), (None, 0, 0, 0, 1, 0)), (6, (None, 0, 0, 0, 5, 0), (None, 0, 0, 0, 2, 0)), ...]
+ 60955.00ns INFO     cocotb.regression                  running test_fifo_casi_llena.umbral (4/4)
+                                                            casi_llena sube con la duodécima palabra y baja cuando la ocupación vuelve a 11.
+ 61120.00ns WARNING  cocotb.regression                  test_fifo_casi_llena.umbral failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/05-e9-fifo-casi-llena/semilla-2/intento-4/hdl/05-e9-fifo-casi-llena/tb/test_fifo_casi_llena.py", line 68, in umbral
+                                                            await compara(dut, ent)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/05-e9-fifo-casi-llena/semilla-2/intento-4/hdl/05-e9-fifo-casi-llena/tb/test_fifo_casi_llena.py", line 35, in compara
+                                                            assert not errores, f"{len(errores)} ciclos distintos del modelo, el primero {errores[0]}"
+                                                        AssertionError: 2 ciclos distintos del modelo, el primero (13, (1, 1, 0, 0, 13, 1), (0, 1, 0, 0, 12, 1))
+                                                        assert not [(13, (1, 1, 0, 0, 13, 1), (0, 1, 0, 0, 12, 1)), (14, (0, 1, 0, 0, 12, 1), (1, 1, 0, 0, 11, 0))]
+ 61120.00ns INFO     cocotb.regression                  **********************************************************************************************
+                                                        ** TEST                                  STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **********************************************************************************************
+                                                        ** test_fifo_casi_llena.llenar_y_vaciar   FAIL         415.00           0.00     114194.11  **
+                                                        ** test_fifo_casi_llena.a_la_vez          FAIL         525.00           0.00     116762.83  **
+                                                        ** test_fifo_casi_llena.aleatoria         FAIL       60015.00           0.45     134107.19  **
+                                                        ** test_fifo_casi_llena.umbral            FAIL         165.00           0.00     129766.76  **
+                                                        **********************************************************************************************
+                                                        ** TESTS=4 PASS=0 FAIL=4 SKIP=0                      61120.00           0.46     133380.24  **
+                                                        **********************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/llama3.1-8b/05-e9-fifo-casi-llena/s2-k4/05-e9-fifo-casi-llena/icarus-test_fifo_casi_llena/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_fifo_casi_llena/icarus": {"pasan": 0, "fallan": 4, "segundos": 0.6}}}

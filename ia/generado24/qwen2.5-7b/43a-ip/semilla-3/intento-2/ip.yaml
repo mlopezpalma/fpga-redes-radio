@@ -1,0 +1,51 @@
+nombre: nco
+titulo: NCO de 32 tomas
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: nco_ts
+  ficheros: [rtl/nco_ts.v]
+  datos: [rtl/tabla_cuarto.hex]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  N:     {valor: 32, descripcion: tomas}
+  P:     {valor: 12, expone: true}
+  A:     {valor: 16, expone: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita el núcleo mientras valga 0}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: Contador interno}
+flujos:
+  entrada:
+    - nombre: fcw
+      datos: fcw
+      valido: fcw_val
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: seno
+      datos: seno
+      valido: seno_val
+      listo: "~llena"
+      credito: fcw
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: seno_o, puerto: seno_o, descripcion: Salida del seno, reposo: 0}
+  - {nombre: coseno_o, puerto: coseno_o, descripcion: Salida del coseno, reposo: 0}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {fcw: "[32767] + [0]*45"}
+      salidas: {seno: "modelo.nco(fcw, 1)[0]", coseno: "modelo.nco(fcw, 1)[1]"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista}"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {fcw: [0x01234567]}}, ciclos: 600, para: {CTRL.EN: 0}}

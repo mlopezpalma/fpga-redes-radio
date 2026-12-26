@@ -1,0 +1,41 @@
+ibpython3.10.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/simulator.cpython-310-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.10.19 interpreter at /home/manuel/.venvs/fpga/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798211429
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_umbral.patron_y_ruido (1/2)
+                                                            Patrón (det = 1), ruido del LFSR (det = 0) y patrón de nuevo.
+  4605.00ns WARNING  cocotb.regression                  test_umbral.patron_y_ruido failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/16-e8-correlador-umbral/semilla-3/intento-3/hdl/16-e8-correlador-umbral/tb/test_umbral.py", line 39, in patron_y_ruido
+                                                            await ejecuta(dut, c * 2 + modelo.lfsr8(4 * modelo.N) + c)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/16-e8-correlador-umbral/semilla-3/intento-3/hdl/16-e8-correlador-umbral/tb/test_umbral.py", line 31, in ejecuta
+                                                            assert [(y, d) for _, y, d in vistas] == modelo.bloques(xs)
+                                                        AssertionError: assert [] == [(518832, 1), (518832, 1), (69355, 0), (-17956, 0), (37581, 0), (-38905, 0), ...]
+                                                         +  where [(518832, 1), (518832, 1), (69355, 0), (-17956, 0), (37581, 0), (-38905, 0), ...] = <function bloques at 0x774d72751630>([120, 120, 118, 108, 85, 40, ...])
+                                                         +    where <function bloques at 0x774d72751630> = modelo.bloques
+  4605.00ns INFO     cocotb.regression                  running test_umbral.aleatoria (2/2)
+                                                            Bloques al azar con semilla 16, mezclados con el patrón escalado, y huecos.
+ 30820.00ns WARNING  cocotb.regression                  test_umbral.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/16-e8-correlador-umbral/semilla-3/intento-3/hdl/16-e8-correlador-umbral/tb/test_umbral.py", line 53, in aleatoria
+                                                            await ejecuta(dut, xs, huecos=0.25, rng=rng)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/16-e8-correlador-umbral/semilla-3/intento-3/hdl/16-e8-correlador-umbral/tb/test_umbral.py", line 31, in ejecuta
+                                                            assert [(y, d) for _, y, d in vistas] == modelo.bloques(xs)
+                                                        AssertionError: assert [] == [(507437, 1), (87142, 0), (518464, 1), (-47762, 0), (25988, 0), (85950, 0), ...]
+                                                         +  where [(507437, 1), (87142, 0), (518464, 1), (-47762, 0), (25988, 0), (85950, 0), ...] = <function bloques at 0x774d72751630>([118, 126, 112, 116, 65, 46, ...])
+                                                         +    where <function bloques at 0x774d72751630> = modelo.bloques
+ 30820.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_umbral.patron_y_ruido     FAIL        4605.00           0.03     173526.54  **
+                                                        ** test_umbral.aleatoria          FAIL       26215.00           0.14     183474.59  **
+                                                        **************************************************************************************
+                                                        ** TESTS=2 PASS=0 FAIL=2 SKIP=0              30820.00           0.17     180984.96  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/qwen2.5-7b/16-e8-correlador-umbral/s3-k3/16-e8-correlador-umbral/icarus-test_umbral/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_umbral/icarus": {"pasan": 0, "fallan": 2, "segundos": 0.3}}}

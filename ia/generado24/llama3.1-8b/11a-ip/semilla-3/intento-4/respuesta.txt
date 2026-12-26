@@ -1,0 +1,94 @@
+```yaml
+nombre: fir_hls
+titulo: FIR de 41 tomas en HLS
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: fir_ts
+  ficheros: [hls/fir.cpp, hls/fir.h]
+  datos: [hls/fir_coef.hex]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  N:     {valor: 41, descripcion: tomas}
+  F_CLK: {valor: 100000000, expone: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: Cuenta de muestras procesadas}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      ultimo: tlast
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: ~lleno
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: "modelo.fir(x)"
+hls:
+  fuentes: [hls/fir.cpp]
+  incluye: [hls/fir.h]
+  funcion: fir
+  argumentos:
+    - {nombre: x, tipo: "hls::stream<dato_t> &", interfaz: axis, sentido: entrada, signo: true}
+```
+
+```cpp
+void fir_hls(hls::stream<dato_t> &x, hls::stream<dato_t> &y) {
+  fir(x, y);
+}
+
+// FIR de 16 tomas en flujo: una muestra por ciclo (II = 1)
+#include "fir.h"
+#include "fir_coef.h"
+
+static dato_t redondea(acc_t acc) {
+    acc_t r = (acc + (1 << 14)) >> 15;          // redondeo al más cercano
+    if (r > 32767) return 32767;                // saturación a 16 bits
+    if (r < -32768) return -32768;
+    return r;
+}
+
+void fir(hls::stream<dato_t> &x, hls::stream<dato_t> &y) {
+#pragma HLS INTERFACE mode=axis port=x
+#pragma HLS INTERFACE mode=axis port=y
+#pragma HLS INTERFACE mode=ap_ctrl_none port=return
+  static dato_t linea[N];                     // línea de retardo
+#pragma HLS ARRAY_PARTITION variable=linea type=complete
+  dato_t m = x.read();
+  acc_t acc = 0;
+desplaza:
+  for (int k = N - 1; k > 0; k--)
+    linea[k] = linea[k - 1];
+  linea[0] = m;
+suma:
+  for (int k = 0; k < N; k++)
+    acc += linea[k] * COEF[k];
+  y.write(redondea(acc));
+}
+```

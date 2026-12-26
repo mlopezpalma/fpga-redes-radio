@@ -1,0 +1,14 @@
+{
+ "intento": 1,
+ "segundos_generacion": 8.5,
+ "tokens": 463,
+ "tokens_prompt": 971,
+ "espera_cerrojo": 0.0,
+ "lineas": 34,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": "ID_POS’ undeclared (first use in this function); did you mean ‘CORRELADOR_CTRL_EN_POS’?\n    5 |     if (CORRELADOR_CAMPO(ctrl, CORRELADOR_CTRL_ID) != CORRELADOR_ID_RESET) {\n      |                                ^~~~~~~~~~~~~~~~~~\ncorrelador.h:40:52: note: in definition of macro ‘CORRELADOR_CAMPO’\n   40 | #define CORRELADOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                                    ^\ncorrelador_driver.c:8:29: error: ‘CORRELADOR_CTRL_EN_POS_POS’ undeclared (first use in this function); did you mean ‘CORRELADOR_CTRL_EN_POS’?\n    8 |     ctrl &= ~CORRELADOR_PON(CORRELADOR_CTRL_EN_POS, 0);\n      |                             ^~~~~~~~~~~~~~~~~~~~~~\ncorrelador.h:41:49: note: in definition of macro ‘CORRELADOR_PON’\n   41 | #define CORRELADOR_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                 ^\ncorrelador_driver.c:8:29: error: ‘CORRELADOR_CTRL_EN_POS_MSK’ undeclared (first use in this function); did you mean ‘CORRELADOR_CTRL_EN_POS’?\n    8 |     ctrl &= ~CORRELADOR_PON(CORRELADOR_CTRL_EN_POS, 0);\n      |                             ^~~~~~~~~~~~~~~~~~~~~~\ncorrelador.h:41:60: note: in definition of macro ‘CORRELADOR_PON’\n   41 | #define CORRELADOR_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                            ^\ncorrelador_driver.c: In function ‘corr_atiende’:\ncorrelador_driver.c:20:32: error: ‘CORRELADOR_CTRL_EN_POS_MSK’ undeclared (first use in this function); did you mean ‘CORRELADOR_CTRL_EN_POS’?\n   20 |     if (CORRELADOR_CAMPO(ctrl, CORRELADOR_CTRL_EN_POS)) {\n      |                                ^~~~~~~~~~~~~~~~~~~~~~\ncorrelador.h:40:40: note: in definition of macro ‘CORRELADOR_CAMPO’\n   40 | #define CORRELADOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                        ^\ncorrelador_driver.c:20:32: error: ‘CORRELADOR_CTRL_EN_POS_POS’ undeclared (first use in this function); did you mean ‘CORRELADOR_CTRL_EN_POS’?\n   20 |     if (CORRELADOR_CAMPO(ctrl, CORRELADOR_CTRL_EN_POS)) {\n      |                                ^~~~~~~~~~~~~~~~~~~~~~\ncorrelador.h:40:52: note: in definition of macro ‘CORRELADOR_CAMPO’\n   40 | #define CORRELADOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                                    ^\ncorrelador_driver.c:33:1: error: control reaches end of non-void function [-Werror=return-type]\n   33 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

@@ -1,0 +1,113 @@
+{
+ "id": "16-e8-correlador-umbral",
+ "capitulo": 16,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_umbral.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 16.4,
+   "tokens": 906,
+   "tokens_prompt": 1130,
+   "lineas": 106,
+   "objetivo": "correlador_umbral",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:101: warning: implicit definition of wire 'y'.\ngenerado.v:102: warning: implicit definition of wire 'det'.\ngenerado.v:103: warning: implicit definition of wire 'listo'.\ngenerado.v:1: error: Port clk (1) of module correlador_umbral has no direction declaration.\ngenerado.v:1: error: Port rst (2) of module correlador_umbral has no direction declaration.\ngenerado.v:1: error: Port val (3) of module correlador_umbral is not declared within module.\ngenerado.v:1: error: Port x (4) of module correlador_umbral is not declared within module.\ngenerado.v:1: error: Port y (5) of module correlador_umbral has no direction declaration.\ngenerado.v:1: error: Port det (6) of module correlador_umbral has no direction declaration.\ngenerado.v:1: error: Port listo (7) of module correlador_umbral has no direction declaration.\ngenerado.v:2: error: signal clk in module correlador_umbral is not a port.\ngenerado.v:2:      : Are you missing an input/output/inout declaration?\ngenerado.v:3: error: signal rst in module correlador_umbral is not a port.\ngenerado.v:3:      : Are you missing an input/output/inout declaration?\ngenerado.v:4: error: no wire/reg val in module correlador_umbral.\ngenerado.v:5: error: no wire/reg x in module correlador_umbral.\ngenerado.v:6: error: signal y in module correlador_umbral is not a port.\ngenerado.v:6:      : Are you missing an input/output/inout declaration?\ngenerado.v:7: error: signal det in module correlador_umbral is not a port.\ngenerado.v:7:      : Are you missing an input/output/inout declaration?\ngenerado.v:8: error: signal listo in module correlador_umbral is not a port.\ngenerado.v:8:      : Are you missing an input/output/inout declaration?\n14 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 8.5,
+   "tokens": 453,
+   "tokens_prompt": 2541,
+   "lineas": 62,
+   "objetivo": "correlador_umbral",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {},
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "sim.vvp: Program not runnable, 1 errors.\nRESULTADO {\"simulacion\": {}, \"error\": \"RuntimeError: Command failed with return code: 1\"}\ngenerado.v:24: Error: $readmemh() is a system task, it cannot be called as a function.",
+   "segundos_banco": 0.4,
+   "tipo_fallo": "no sintetizable",
+   "segundos_juez": 0.4
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 8.7,
+   "tokens": 474,
+   "tokens_prompt": 3102,
+   "lineas": 64,
+   "objetivo": "correlador_umbral",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_umbral/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_umbral.patron_y_ruido failed\n                                                        cocotb.regression.SimFailure: cocotb expected it would shut down the simulation, but the simulation ended prematurely. This could be due to an assertion failure or a call to an exit routine in the HDL, or due to the simulator running out of events to process (is your clock running?).\nWARNING  cocotb.regression                  test_umbral.aleatoria failed\n                                                        ** test_umbral.patron_y_ruido     FAIL           0.00           0.00          0.00  **\n                                                        ** test_umbral.aleatoria          FAIL           0.00           0.00           nan  **\n                                                        **************************************************************************************\nERROR: generado.v:26: $fread's first argument must be a reg or memory.\nRESULTADO {\"simulacion\": {\"test_umbral/icarus\": {\"pasan\": 0, \"fallan\": 2, \"segundos\": 0.2}}}",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "no sintetizable",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 8.2,
+   "tokens": 435,
+   "tokens_prompt": 3836,
+   "lineas": 62,
+   "objetivo": "correlador_umbral",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_umbral/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_umbral.patron_y_ruido failed\n                                                        cocotb.regression.SimFailure: cocotb expected it would shut down the simulation, but the simulation ended prematurely. This could be due to an assertion failure or a call to an exit routine in the HDL, or due to the simulator running out of events to process (is your clock running?).\nWARNING  cocotb.regression                  test_umbral.aleatoria failed\n                                                        ** test_umbral.patron_y_ruido     FAIL           0.00           0.00          0.00  **\n                                                        ** test_umbral.aleatoria          FAIL           0.00           0.00           nan  **\n                                                        **************************************************************************************\nERROR: generado.v:24: $readmemh's second argument must be a memory.\nRESULTADO {\"simulacion\": {\"test_umbral/icarus\": {\"pasan\": 0, \"fallan\": 2, \"segundos\": 0.2}}}",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "no sintetizable",
+   "segundos_juez": 0.6
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

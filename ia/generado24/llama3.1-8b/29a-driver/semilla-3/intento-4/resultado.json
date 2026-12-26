@@ -1,0 +1,14 @@
+{
+ "intento": 4,
+ "segundos_generacion": 6.1,
+ "tokens": 307,
+ "tokens_prompt": 3796,
+ "espera_cerrojo": 0.0,
+ "lineas": 24,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": "cic_driver.c: In function ‘cic_ganancia’:\ncic_driver.c:12:14: error: unused variable ‘forma’ [-Werror=unused-variable]\n   12 |     uint32_t forma = CIC_REG(base, CIC_FORMA_OFS);\n      |              ^~~~~\nIn file included from cic_driver.c:1:\ncic_driver.c: In function ‘cic_pendientes’:\ncic_driver.c:22:30: error: ‘CIC_ESTADO_OCUPACION_POS_MSK’ undeclared (first use in this function); did you mean ‘CIC_ESTADO_OCUPACION_POS’?\n   22 |     return CIC_CAMPO(estado, CIC_ESTADO_OCUPACION_POS);\n      |                              ^~~~~~~~~~~~~~~~~~~~~~~~\nsw/cic.h:32:33: note: in definition of macro ‘CIC_CAMPO’\n   32 | #define CIC_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                 ^\ncic_driver.c:22:30: note: each undeclared identifier is reported only once for each function it appears in\n   22 |     return CIC_CAMPO(estado, CIC_ESTADO_OCUPACION_POS);\n      |                              ^~~~~~~~~~~~~~~~~~~~~~~~\nsw/cic.h:32:33: note: in definition of macro ‘CIC_CAMPO’\n   32 | #define CIC_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                 ^\ncic_driver.c:22:30: error: ‘CIC_ESTADO_OCUPACION_POS_POS’ undeclared (first use in this function); did you mean ‘CIC_ESTADO_OCUPACION_POS’?\n   22 |     return CIC_CAMPO(estado, CIC_ESTADO_OCUPACION_POS);\n      |                              ^~~~~~~~~~~~~~~~~~~~~~~~\nsw/cic.h:32:45: note: in definition of macro ‘CIC_CAMPO’\n   32 | #define CIC_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                             ^\ncic_driver.c:23:1: error: control reaches end of non-void function [-Werror=return-type]\n   23 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

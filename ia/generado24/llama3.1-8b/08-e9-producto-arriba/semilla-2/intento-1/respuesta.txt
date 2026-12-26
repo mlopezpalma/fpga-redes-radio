@@ -1,0 +1,99 @@
+Aquí te dejo la entidad `producto_arriba` en VHDL-2008 y su versión equivalente en Verilog-2005:
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC;
+use IEEE.NUMERIC_STD.ALL;
+
+entity producto_arriba is
+    Generic (
+        W : positive := 16; -- Ancho del resultado
+        F : positive := 15 -- Número de bits de redondeo
+    );
+    Port (
+        clk : in STD_LOGIC;
+        rst : in STD_LOGIC;
+        a   : in SIGNED(W-1 downto 0); -- Primer operando (signed)
+        b   : in SIGNED(W-1 downto 0); -- Segundo operando (signed)
+        y   : out SIGNED(W-1 downto 0)  -- Resultado (signed, registrado)
+    );
+end producto_arriba;
+
+architecture Behavioral of producto_arriba is
+    signal r : SIGNED(W-1 downto 0);
+begin
+    process(clk)
+    begin
+        if rising_edge(clk) then
+            if rst = '1' then
+                y <= (others => '0');
+            else
+                -- Redondeo hacia arriba
+                r <= (a * b + (1 << F)) >> F;
+                -- Saturación a W bits
+                y <= satura(r, W);
+            end if;
+        end if;
+    end process;
+end Behavioral;
+
+function satura(q : in SIGNED; w : in positive) return SIGNED is
+begin
+    if q < -(1 << (w-1)) then
+        return -(1 << (w-1));
+    elsif q > (1 << (w-1))-1 then
+        return (1 << (w-1))-1;
+    else
+        return q;
+    end if;
+end satura;
+
+```
+
+```verilog
+module producto_arriba(
+    clk,
+    rst,
+    a,
+    b,
+    y
+);
+parameter W = 16; // Ancho del resultado
+parameter F = 15; // Número de bits de redondeo
+
+input  clk;
+input  rst;
+input [W-1:0] a; // Primer operando (signed)
+input [W-1:0] b; // Segundo operando (signed)
+output reg [W-1:0] y; // Resultado (signed, registrado)
+
+reg [W-1:0] r;
+
+always @(posedge clk)
+begin
+    if (rst == 1'b1)
+        y <= '0;
+    else
+    begin
+        // Redondeo hacia arriba
+        r = a * b + (1 << F);
+        r = r >> F;
+        // Saturación a W bits
+        y = satura(r, W);
+    end
+end
+
+function [W-1:0] satura(q, w);
+input q; // Valor a saturar
+input w; // Ancho del resultado
+begin
+    if (q < -(1 << (w-1)))
+        satura = -(1 << (w-1));
+    else if (q > (1 << (w-1))-1)
+        satura = (1 << (w-1))-1;
+    else
+        satura = q;
+end
+
+endmodule
+```
+Espero que esto te ayude a resolver el ejercicio. Recuerda que debes probar la implementación con GHDL e Icarus para asegurarte de que funciona correctamente.

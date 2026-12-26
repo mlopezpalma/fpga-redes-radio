@@ -1,0 +1,59 @@
+```yaml
+nombre: 20b_conmutador_axis
+titulo: Conmutador de 4 maestros y 2 esclavos en AXI-Stream
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: conmutador
+  ficheros: [rtl/conmutador.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.COMPARTIDO
+  fijos: {CTRL.FIJA: 1}
+parametros:
+  M:     {valor: 4, descripcion: Maestros}
+  S:     {valor: 2, descripcion: Esclavos}
+  DW:    {valor: 16, descripcion: Anchura de datos en bits}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 1, puerto: en, descripcion: Habilita}
+      - {nombre: COMPARTIDO, bits: "0", acceso: rw, reset: 1, puerto: compartido, descripcion: Modo compartido}
+      - {nombre: FIJA, bits: "0", acceso: rw, reset: 0, puerto: fija, descripcion: Modo fijo}
+interrupciones:
+  - {nombre: irq, fuente: [CTRL.FIN], habilita: CTRL.IRQ_EN}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x_tdata[31:0]
+      valido: x_tvalid[3:0]
+      listo: "~llena"
+      ultimo: "@cada 4"
+      signo: true
+  salida:
+    - nombre: y
+      datos: y_tdata[31:0]
+      valido: y_tvalid[1:0]
+      listo: "y_ready"
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: ..., reposo: 1}
+prueba:
+  parametros: {}
+  bucle: {}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.fir(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

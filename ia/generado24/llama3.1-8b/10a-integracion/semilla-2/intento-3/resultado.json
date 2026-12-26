@@ -1,0 +1,14 @@
+{
+ "intento": 3,
+ "segundos_generacion": 10.9,
+ "tokens": 573,
+ "tokens_prompt": 2960,
+ "espera_cerrojo": 0.0,
+ "lineas": 31,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": "             ORDENA_PON(ORDENA_FORMA_N_POS, forma_n) & ORDENA_FORMA_N_MSK |\n      |                           ^~~~~~~~~~~~~~~~~~\nordena.h:26:45: note: in definition of macro ‘ORDENA_PON’\n   26 | #define ORDENA_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                             ^\nordena.c:20:27: error: ‘ORDENA_FORMA_N_POS_MSK’ undeclared (first use in this function); did you mean ‘ORDENA_FORMA_N_POS’?\n   20 |                ORDENA_PON(ORDENA_FORMA_N_POS, forma_n) & ORDENA_FORMA_N_MSK |\n      |                           ^~~~~~~~~~~~~~~~~~\nordena.h:26:56: note: in definition of macro ‘ORDENA_PON’\n   26 | #define ORDENA_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                        ^\nordena.c:21:27: error: ‘ORDENA_FORMA_W_POS_POS’ undeclared (first use in this function); did you mean ‘ORDENA_FORMA_W_POS’?\n   21 |                ORDENA_PON(ORDENA_FORMA_W_POS, forma_w) & ORDENA_FORMA_W_MSK;\n      |                           ^~~~~~~~~~~~~~~~~~\nordena.h:26:45: note: in definition of macro ‘ORDENA_PON’\n   26 | #define ORDENA_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                             ^\nordena.c:21:27: error: ‘ORDENA_FORMA_W_POS_MSK’ undeclared (first use in this function); did you mean ‘ORDENA_FORMA_W_POS’?\n   21 |                ORDENA_PON(ORDENA_FORMA_W_POS, forma_w) & ORDENA_FORMA_W_MSK;\n      |                           ^~~~~~~~~~~~~~~~~~\nordena.h:26:56: note: in definition of macro ‘ORDENA_PON’\n   26 | #define ORDENA_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                        ^\nordena.c:26:9: error: incompatible implicit declaration of built-in function ‘printf’ [-Werror=builtin-declaration-mismatch]\n   26 |         printf(\"b[%d] = %016llx\\n\", i, b[i]);\n      |         ^~~~~~\nordena.c:26:9: note: include ‘<stdio.h>’ or provide a declaration of ‘printf’\nordena.c:26:31: error: format ‘%llx’ expects argument of type ‘long long unsigned int’, but argument 3 has type ‘uint64_t’ {aka ‘long unsigned int’} [-Werror=format=]\n   26 |         printf(\"b[%d] = %016llx\\n\", i, b[i]);\n      |                         ~~~~~~^        ~~~~\n      |                               |         |\n      |                               |         uint64_t {aka long unsigned int}\n      |                               long long unsigned int\n      |                         %016lx\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

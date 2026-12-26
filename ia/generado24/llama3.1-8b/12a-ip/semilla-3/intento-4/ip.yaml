@@ -1,0 +1,35 @@
+nombre: carga
+titulo: Carga de 16 bits con ciclos de 65536
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: carga_ts
+  ficheros: [rtl/carga.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  K:     {valor: 16, descripcion: unidades}
+  W:     {valor: 16, descripcion: anchos de bits}
+  CICLOS: {valor: 65536, expone: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: rst_en, descripcion: habilita}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: cuenta de ciclos}
+  - {nombre: FIN, acceso: w1c, puerto: fin, descripcion: fin}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: firma, puerto: firma, descripcion: la firma de salida}
+prueba:
+  parametros: {K: 4, CICLOS: 300}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.firma_final(K=K, ciclos=CICLOS)"}

@@ -1,0 +1,52 @@
+nombre: 58b-dpu-kv260
+titulo: DPU con DPUCZDX8G 4.1 en KV260
+version: "1.0"
+modelo:
+nucleo:
+  datos: []
+  reloj: aclk_dpu
+  reset: dpu/s_axi_aresetn
+  habilita: DPU_CTRL_ENABLE
+parametros:
+  C_AXI_ID_WIDTH: {valor: 32, descripcion: "ID bus width"}
+  C_AXI_AWUSER_WIDTH: {valor: 1, descripcion: "AW user bus width"}
+  C_AXI_ARUSER_WIDTH: {valor: 1, descripcion: "AR user bus width"}
+  C_AXI_WUSER_WIDTH: {valor: 1, descripcion: "W user bus width"}
+  C_AXI_BUSER_WIDTH: {valor: 1, descripcion: "B user bus width"}
+  C_AXI_RUSER_WIDTH: {valor: 1, descripcion: "R user bus width"}
+  C_S_AXI_DATA_WIDTH: {valor: 512, descripcion: "Data bus width"}
+  C_S_AXI_ADDR_WIDTH: {valor: 32, descripcion: "Address bus width"}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: ENABLE, bits: "0", acceso: rw, reset: 0, puerto: enable, descripcion: "Enable DPU"}
+  - {nombre: AXI_HP0_FPD, acceso: ro, puerto: s_axi_hp0_fpd, descripcion: "AXI HP0 FPD"}
+  - {nombre: AXI_HP1_FPD, acceso: ro, puerto: s_axi_hp1_fpd, descripcion: "AXI HP1 FPD"}
+  - {nombre: AXI_HPC0_FPD, acceso: ro, puerto: s_axi_hpc0_fpd, descripcion: "AXI HPC0 FPD"}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      ultimo: tlast
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: "tready"
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [DPU_CTRL_IRQ], habilita: DPU_CTRL_ENABLE}
+relojes:
+  - {nombre: aclk_dpu, puerto: s_axi_aclk, reset: dpu/s_axi_aresetn, mhz: 300}
+  - {nombre: aclk_dsp, puerto: dpu_2x_clk, reset: dsp_reset, mhz: 600}
+compuesta:
+  celdas: []
+conexiones: [[dpu/S_AXI, s_axi_hp0_fpd], [dpu/S_AXI, s_axi_hp1_fpd], [dpu/S_AXI, s_axi_hpc0_fpd]]

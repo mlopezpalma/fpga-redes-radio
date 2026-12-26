@@ -1,0 +1,32 @@
+{
+ "intento": 2,
+ "segundos_generacion": 14.1,
+ "tokens": 802,
+ "tokens_prompt": 1350,
+ "lineas": 79,
+ "objetivo": "quita_cp",
+ "compila": true,
+ "avisos_anchura": "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/48-e9-quita-cp/semilla-2/intento-2/hdl/48-e9-quita-cp/rtl/generado.v:53: warning: Port 3 (ent_val) of fft64 expects 16 bits, got 1.\n/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/48-e9-quita-cp/semilla-2/intento-2/hdl/48-e9-quita-cp/rtl/generado.v:53: warning: Port 4 (ent_re) of fft64 expects 16 bits, got 1.",
+ "sintetizable": true,
+ "simulacion": {
+  "test_quita_cp/icarus": {
+   "pasan": 0,
+   "fallan": 1,
+   "segundos": 0.3
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 20,
+  "senales": [
+   "sal_k"
+  ],
+  "lsb1": 0.0,
+  "prueba": "test_quita_cp"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_quita_cp.desde_48a failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_quita_cp.py\", line 49, in desde_48a\n                                                            assert np.array_equal(Yr[s], r) and np.array_equal(Yi[s], i), f\"símbolo {s} distinto\"\n                                                        AssertionError: símbolo 0 distinto\n                                                        assert (False)\n                                                         +  where False = <function array_equal at 0x7ddf32f792f0>(array([  4096,   1028,  -9244,  -6468, -10252,  -6156,  -2964, -10556,\\n        -7660,  -9868, -22784,  30504, -31176, ...  4752,   5484,  -3700,   -116,   1084,  -6116,\\n        -7144,  -7144,  -6476,  -2692,    572,    900,   3368,    968]), array([   0, -256, -256, -256, -256, -256, -256,  362, -256, -256, -256,\\n       -256,  256, -256, -256, -256,  256,  2...56,  256, -256, -256,  256,  256, -256, -256,  256,  256,\\n       -256, -256,  362,  256,  256,  256,  256, -256, -256]))\n                                                        ** test_quita_cp.desde_48a        FAIL        5145.00           0.04     132425.03  **\n                                                        **************************************************************************************",
+ "segundos_banco": 0.7,
+ "tipo_fallo": "otro"
+}

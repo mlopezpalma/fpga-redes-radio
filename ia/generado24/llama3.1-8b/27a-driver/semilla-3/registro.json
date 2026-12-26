@@ -1,0 +1,65 @@
+{
+ "id": "27a-driver",
+ "capitulo": 27,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "sw/biquad.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 19.0,
+   "tokens": 1026,
+   "tokens_prompt": 1430,
+   "espera_cerrojo": 0.0,
+   "lineas": 81,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": " c##_POS)\n      |                                                ^\nbiquad_driver.c: In function ‘biquad_estado_desb’:\nbiquad_driver.c:40:62: error: ‘BIQUAD_ESTADO_DESB_POS_MSK’ undeclared (first use in this function); did you mean ‘BIQUAD_ESTADO_DESB_POS’?\n   40 |     return BIQUAD_CAMPO(BIQUAD_REG(base, BIQUAD_ESTADO_OFS), BIQUAD_ESTADO_DESB_POS);\n      |                                                              ^~~~~~~~~~~~~~~~~~~~~~\nsw/biquad.h:60:36: note: in definition of macro ‘BIQUAD_CAMPO’\n   60 | #define BIQUAD_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                    ^\nbiquad_driver.c:40:62: error: ‘BIQUAD_ESTADO_DESB_POS_POS’ undeclared (first use in this function); did you mean ‘BIQUAD_ESTADO_DESB_POS’?\n   40 |     return BIQUAD_CAMPO(BIQUAD_REG(base, BIQUAD_ESTADO_OFS), BIQUAD_ESTADO_DESB_POS);\n      |                                                              ^~~~~~~~~~~~~~~~~~~~~~\nsw/biquad.h:60:48: note: in definition of macro ‘BIQUAD_CAMPO’\n   60 | #define BIQUAD_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                                ^\nbiquad_driver.c: In function ‘bq_coef’:\nbiquad_driver.c:54:41: error: invalid operands to binary >> (have ‘double’ and ‘int’)\n   54 |         valor = (c * 65536.0 + 32768.0) >> 16;\n      |                 ~~~~~~~~~~~~~~~~~~~~~~~ ^~\n      |                              |\n      |                              double\nbiquad_driver.c: At top level:\nbiquad_driver.c:63:18: error: expected ‘)’ before ‘const’\n   63 | void bq_pon(base, const double b[3], const double a[3]) {\n      |                  ^~~~~~\n      |                  )\nbiquad_driver.c: In function ‘biquad_ctrl_modo’:\nbiquad_driver.c:9:1: error: control reaches end of non-void function [-Werror=return-type]\n    9 | }\n      | ^\nbiquad_driver.c: In function ‘biquad_ctrl_re’:\nbiquad_driver.c:17:1: error: control reaches end of non-void function [-Werror=return-type]\n   17 | }\n      | ^\nbiquad_driver.c: In function ‘biquad_ctrl_sat’:\nbiquad_driver.c:25:1: error: control reaches end of non-void function [-Werror=return-type]\n   25 | }\n      | ^\nbiquad_driver.c: In function ‘biquad_ctrl_irq_en’:\nbiquad_driver.c:33:1: error: control reaches end of non-void function [-Werror=return-type]\n   33 | }\n      | ^\nbiquad_driver.c: In function ‘biquad_estado_desb’:\nbiquad_driver.c:41:1: error: control reaches end of non-void function [-Werror=return-type]\n   41 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 19.3,
+   "tokens": 1019,
+   "tokens_prompt": 3223,
+   "espera_cerrojo": 0.0,
+   "lineas": 81,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "                             ^~~~~~~~~~~~~~~~~~~~~~\nsw/biquad.h:60:48: note: in definition of macro ‘BIQUAD_CAMPO’\n   60 | #define BIQUAD_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                                ^\nbiquad_driver.c: In function ‘biquad_estado_desb’:\nbiquad_driver.c:40:62: error: ‘BIQUAD_ESTADO_DESB_POS_MSK’ undeclared (first use in this function); did you mean ‘BIQUAD_ESTADO_DESB_POS’?\n   40 |     return BIQUAD_CAMPO(BIQUAD_REG(base, BIQUAD_ESTADO_OFS), BIQUAD_ESTADO_DESB_POS);\n      |                                                              ^~~~~~~~~~~~~~~~~~~~~~\nsw/biquad.h:60:36: note: in definition of macro ‘BIQUAD_CAMPO’\n   60 | #define BIQUAD_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                    ^\nbiquad_driver.c:40:62: error: ‘BIQUAD_ESTADO_DESB_POS_POS’ undeclared (first use in this function); did you mean ‘BIQUAD_ESTADO_DESB_POS’?\n   40 |     return BIQUAD_CAMPO(BIQUAD_REG(base, BIQUAD_ESTADO_OFS), BIQUAD_ESTADO_DESB_POS);\n      |                                                              ^~~~~~~~~~~~~~~~~~~~~~\nsw/biquad.h:60:48: note: in definition of macro ‘BIQUAD_CAMPO’\n   60 | #define BIQUAD_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                                ^\nbiquad_driver.c: In function ‘bq_coef’:\nbiquad_driver.c:54:52: error: invalid operands to binary >> (have ‘double’ and ‘int’)\n   54 |         valor = (uint32_t)((c * 65536.0 + 32768.0) >> 16);\n      |                            ~~~~~~~~~~~~~~~~~~~~~~~ ^~\n      |                                         |\n      |                                         double\nbiquad_driver.c: In function ‘biquad_ctrl_modo’:\nbiquad_driver.c:9:1: error: control reaches end of non-void function [-Werror=return-type]\n    9 | }\n      | ^\nbiquad_driver.c: In function ‘biquad_ctrl_re’:\nbiquad_driver.c:17:1: error: control reaches end of non-void function [-Werror=return-type]\n   17 | }\n      | ^\nbiquad_driver.c: In function ‘biquad_ctrl_sat’:\nbiquad_driver.c:25:1: error: control reaches end of non-void function [-Werror=return-type]\n   25 | }\n      | ^\nbiquad_driver.c: In function ‘biquad_ctrl_irq_en’:\nbiquad_driver.c:33:1: error: control reaches end of non-void function [-Werror=return-type]\n   33 | }\n      | ^\nbiquad_driver.c: In function ‘biquad_estado_desb’:\nbiquad_driver.c:41:1: error: control reaches end of non-void function [-Werror=return-type]\n   41 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 20.8,
+   "tokens": 1054,
+   "tokens_prompt": 5002,
+   "espera_cerrojo": 0.0,
+   "lineas": 81,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": true,
+   "a_mano": [],
+   "pasa": true,
+   "tipo_fallo": null,
+   "errores": "",
+   "segundos_juez": 0.1
+  }
+ ],
+ "fin": true
+}

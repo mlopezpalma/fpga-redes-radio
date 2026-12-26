@@ -1,0 +1,46 @@
+```yaml
+nombre: suma_ventana
+titulo: Suma de Ventana
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: suma_ventana
+  ficheros: [rtl/suma_ventana.sv]
+parametros:
+  W: {valor: 12, descripcion: bits}
+  N: {valor: 8, descripcion: muestras}
+  ARQ: {valor: 2, descripcion: arquitectura}
+registros:
+  - nombre: FORMA
+    desp: 0x04
+    campos:
+      - {nombre: W, bits: "7", acceso: rw, reset: 16#0C, puerto: W, descripcion: Bits de x}
+      - {nombre: N, bits: "7", acceso: rw, reset: 16#08, puerto: N, descripcion: Muestras de la ventana}
+      - {nombre: ARQ, bits: "1", acceso: rw, reset: 16#02, puerto: ARQ, descripcion: Arquitectura (2)}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: ent_val
+      listo: sal_val
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: "~llena"
+interrupciones:
+  - {nombre: irq, fuente: [FORMA.ARQ], habilita: FORMA.IRQ_EN}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: escalón
+      programa: {FORMA.W: 16#0C, FORMA.N: 16#08, FORMA.ARG: 16#02, CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.suma_ventana(x, N=8)"}
+    - nombre: aleatorio
+      programa: {CTRL.EN: 1}
+      entradas: {x: "random.randint(-32768, 32767) for _ in range(3000)"}
+      salidas: {y: "modelo.suma_ventana(x, N=8)"}
+```

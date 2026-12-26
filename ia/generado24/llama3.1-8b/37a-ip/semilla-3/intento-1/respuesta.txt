@@ -1,0 +1,88 @@
+```yaml
+nombre: secded
+titulo: Código de Hamming extendido SECDED (bit a bit)
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: secded_ts
+  ficheros: [hdl/37a-hamming/secded_ts.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {}
+parametros:
+  K: {valor: 64, descripcion: bits de dato}
+  R: {valor: 7, descripcion: paridades de Hamming}
+  N: {valor: 72, descripcion: bits totales}
+registros:
+- nombre: CTRL
+  desp: 0x04
+  descripcion: Control
+  campos:
+    - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el núcleo}
+    - {nombre: IRQ_EN, bits: "1", acceso: rw, reset: 0, puerto: en, descripcion: habilita la interrupción}
+- nombre: ESTADO
+  desp: 0x08
+  descripcion: Estado del proceso de corrección y detección de errores
+  campos:
+    - {nombre: SIMPLE, bits: "1", acceso: w1c, reset: 0, puerto: , descripcion: un error simple en la posición S}
+    - {nombre: DOBLE, bits: "2", acceso: w1c, reset: 0, puerto: , descripcion: un error doble o múltiple}
+- nombre: CUENTA
+  desp: 0x10
+  descripcion: Contador de errores detectados
+  campos:
+    - {nombre: VALOR, bits: "31:0", acceso: ro, reset: 0, puerto: , descripcion: cantidad de errores detectados}
+- nombre: SINDROME
+  desp: 0x20
+  descripcion: Síndrome calculado por el decodificador
+  campos:
+    - {nombre: VALOR, bits: "6:0", acceso: ro, reset: 0, puerto: , descripcion: síndrome calculado}
+- nombre: DESBORDE
+  desp: 0x30
+  descripcion: Indica si se ha producido un desborde en el FIFO de salida
+  campos:
+    - {nombre: VALOR, bits: "1", acceso: w1c, reset: 0, puerto: , descripcion: desborde en el FIFO de salida}
+flujos:
+  entrada:
+    - nombre: x
+      datos: dato[63:0]
+      valido: cod_val
+      listo: ~llena
+      ultimo: @2
+      signo: true
+  salida:
+    - nombre: y
+      datos: pal[71:0]
+      valido: dec_val_sal
+      listo: ~llena
+      fifo: 16
+      credito: x
+interrupciones:
+- {nombre: irq, fuente: [ESTADO.DOBLE], habilita: CTRL.IRQ_EN}
+conduits:
+- {nombre: cod_o, puerto: cod_o, descripcion: salida del codificador}
+- {nombre: dec_o, puerto: dec_o, descripcion: salida del decodificador}
+prueba:
+  parametros: {}
+  bucle: {}
+  flujo:
+    - nombre: sin_errores
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[0]*64"}
+      salidas: {y: "modelo.codifica(x)"}
+    - nombre: error_simple
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*63", dec_val_sal: 1}
+      salidas: {y: "modelo.decodifica(x, K=64)[0]"}
+    - nombre: errores_varios
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*63", dec_val_sal: [1, 2]}
+      salidas: {y: "modelo.decodifica(x, K=64)[0]"}
+    - nombre: errores_600
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*63", dec_val_sal: [1, 2]}
+      salidas: {y: "modelo.decodifica(x, K=64)[0]"}
+  conduit:
+    - {nombre: irq, programa: {CTRL.IRQ_EN: 1}, arranque: CTRL.EN, ciclos: 300, para: {CTRL.IRQ_EN: 0}}
+```

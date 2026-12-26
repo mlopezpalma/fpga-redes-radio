@@ -1,0 +1,49 @@
+Entiendo que el problema persiste debido a errores de tipo o lógica. Vamos a corregir el diseño del histograma para asegurarnos de que todos los valores se manejen correctamente y que las operaciones se realicen según lo especificado.
+
+Aquí está el código completo en Verilog:
+
+```verilog
+module histograma #(parameter B=10, parameter W=18) (input clk, rst, val, dato, lee, dir, output reg [W-1:0] cuenta, output reg val_cuenta, output reg listo);
+
+    // BRAM para almacenar el histograma
+    reg [B-1:0][W-1:0] mem;
+    // Registro intermedio
+    reg [B-1:0] ptr;
+    reg borrando;
+
+    always @(posedge clk) begin
+        if (rst) begin
+            ptr <= 0;
+            borrando <= 1;
+            listo <= 0;
+            val_cuenta <= 0;
+        end else if (borrando) begin
+            // Borrado de la memoria en cada ciclo hasta que se complete
+            ptr <= ptr + 1;
+            if (ptr == (1 << B) - 1) begin
+                borrando <= 0;
+                listo <= 1;
+            end
+        end else if (val && dir < 2**B) begin
+            // Actualización del histograma
+            mem[dir] <= dato > 2**(W-1) ? 2**(W-1) : dato + mem[dir];
+            val_cuenta <= 1;
+            ptr <= dir;
+        end else if (lee && ptr < 2**B) begin
+            // Lectura del histograma
+            listo <= 3;
+            val_cuenta <= mem[ptr];
+            ptr <= ptr + 1;
+        end
+    end
+
+endmodule
+```
+
+Este código incluye las siguientes correcciones:
+
+1. **Inicialización y Borrado**: Se inicializa `ptr` a 0 y `borrando` a 1 al reset (`rst`). Durante el borrado, se incrementa `ptr` hasta que se alcanza el límite de la memoria.
+2. **Actualización del Histograma**: Si `val` es 1 y `dir` está dentro del rango, se actualiza la casilla correspondiente en `mem`.
+3. **Lectura del Histograma**: Si `lee` es 1 y `ptr` está dentro del rango, se lee el valor de la casilla correspondiente en `mem`.
+
+Este diseño debería cumplir con las especificaciones del problema y pasar los tests proporcionados.

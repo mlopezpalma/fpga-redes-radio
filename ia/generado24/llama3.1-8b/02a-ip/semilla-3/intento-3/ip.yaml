@@ -1,0 +1,56 @@
+nombre: mac
+titulo: MAC (16 bits x 16 bits)
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: mac
+  ficheros: [rtl/mac.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  WA:     {valor: 16, descripcion: anchos de a y b}
+  WB:     {valor: 16, descripcion: anchos de a y b}
+  WACC:   {valor: 40, descripcion: anchos de acc}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el núcleo}
+      - {nombre: CLR, bits: "1", acceso: w1c, reset: 0, puerto: clr, descripcion: pone a 1 la entrada de nueva suma}
+  - nombre: ESTADO
+    acceso: ro
+    campos:
+      - {nombre: OCUPACION, bits: "2", acceso: const, valor: LATENCIA, puerto: acc.ocupacion, descripcion: ocupación en ciclos del registro ACC}
+      - {nombre: FIN, bits: "0", acceso: w1c, reset: 0, puerto: fin, descripcion: pone a 1 la salida de fin de suma}
+flujos:
+  entrada:
+    - nombre: ab
+      datos: [a, b] # a en los bits bajos
+      valido: {reloj: clk, tvalid: en_val, tready: "~llena"}
+      listo: "~llena"
+      ultimo: clr
+      signo: true
+  salida:
+    - nombre: acc
+      datos: acc
+      valido: val
+      pide: lee
+      latencia: LATENCIA
+      fifo: 16
+      credito: ab
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: clr_o, puerto: clr_o, descripcion: ..., reposo: 1}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: producto_escalar
+      programa: {CTRL.EN: 1}
+      entradas: {ab: "[32767] + [0]*45"}
+      salidas: {"modelo.mac(ab)": "producto_escalar(ab)"}

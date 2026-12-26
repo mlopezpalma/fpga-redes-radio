@@ -1,0 +1,46 @@
+```yaml
+nombre: dvi_patron
+titulo: Núcleo DVI con Patrón
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: dvi_patron
+  ficheros: [rtl/dvi_patron.v]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  H_ACT: {valor: 640, descripcion: Ancho de la activación horizontal}
+  H_FP: {valor: 168, descripcion: Ancho del front porch horizontal}
+  H_SYNC: {valor: 40, descripcion: Ancho del sincronismo horizontal}
+  H_BP: {valor: 92, descripcion: Ancho del back porch horizontal}
+  V_ACT: {valor: 480, descripcion: Alto de la activación vertical}
+  V_FP: {valor: 31, descripcion: Alto del front porch vertical}
+  V_SYNC: {valor: 16, descripcion: Alto del sincronismo vertical}
+  V_BP: {valor: 25, descripcion: Alto del back porch vertical}
+  H_POL: {valor: 0, descripcion: Polos horizontales (0: negativo, 1: positivo)}
+  V_POL: {valor: 0, descripcion: Polos verticales (0: negativo, 1: positivo)}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita el núcleo}
+conduits:
+  - {nombre: sel, puerto: sel[1:0], descripcion: Elegir patrón (0-3)}
+flujos:
+  entrada:
+    - nombre: tmds_in
+      datos: tmds_in[9:0]
+      valido: tmds_in_val
+      listo: "~tmds_in_ready"
+interrupciones:
+  - {nombre: irq, fuente: [CTRL.EN], habilita: CTRL.IRQ_EN}
+prueba:
+  parametros: {H_ACT: 640, H_FP: 168, H_SYNC: 40, H_BP: 92, V_ACT: 480, V_FP: 31, V_SYNC: 16, V_BP: 25, H_POL: 0, V_POL: 0}
+  bucle: {tmds_in: tmds_out}
+  flujo:
+    - nombre: test
+      programa: {CTRL.EN: 1}
+      entradas: {tmds_in: "[639]*25 + [640]*1000 + [639]*25"}
+      salidas: {tmds_out: "salidas(16, sel[1:0], H_ACT=640, V_ACT=480, H_FP=168, H_SYNC=40, H_BP=92, V_FP=31, V_SYNC=16, V_BP=25, H_POL=0, V_POL=0)"}
+```

@@ -1,0 +1,63 @@
+```yaml
+nombre: fft
+titulo: FFT radix-2 SDF de N = 256 puntos
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: fft_ts
+  ficheros: [rtl/fft_ts.v]
+  datos: [rtl/w8.hex, rtl/w16.hex, rtl/w32.hex, rtl/w64.hex, rtl/w128.hex, rtl/w256.hex, rtl/w512.hex, rtl/w1024.hex, rtl/w2048.hex, rtl/w4096.hex]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos:
+    - puerto: 0
+      valor: 1
+parametros:
+  N: {valor: 256, descripcion: puntos}
+  W: {valor: 16, descripcion: bits de los datos complejos}
+  ESCALA: {valor: -1, descripcion: escala de los factores de giro}
+  INVERSA: {valor: 0, descripcion: transformada inversa}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el procesamiento}
+      - {nombre: IRQ_EN, bits: "1", acceso: w1c, reset: 0, puerto: irq_en, descripcion: activa la interrupción}
+      - {nombre: FIN, bits: "1", acceso: ro, reset: 0, puerto: fin, descripcion: señal de finalización del procesamiento}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: ~llena
+      ultimo: "@cada N"
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: tready
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: clk, puerto: clk, descripcion: reloj del núcleo}
+prueba:
+  bucle:
+    rxd: txd
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*255"}
+      salidas: {y: "modelo.fht(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+relojes:
+  - {nombre: wclk, puerto: wclk, reset: wrst, mhz: 150}
+
+```

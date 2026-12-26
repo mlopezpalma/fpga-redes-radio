@@ -1,0 +1,158 @@
+{
+ "id": "49-e9-generador-lvds",
+ "capitulo": 49,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 14.8,
+   "tokens": 842,
+   "tokens_prompt": 546,
+   "lineas": 64,
+   "objetivo": "generador_lvds",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_generador/icarus": {
+     "pasan": 0,
+     "fallan": 3,
+     "segundos": 0.4
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "toma"
+    ],
+    "tipo": "latencia",
+    "desfase": -3,
+    "prueba": "test_generador"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_generador.r1 failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_generador.py\", line 49, in r1\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_generador.r2 (2/3)\nWARNING  cocotb.regression                  test_generador.r2 failed\n                                                          File \"test_generador.py\", line 54, in r2\n                                                            assert sal == ref, \"el bus no es el de 49a\"\n                                                        AssertionError: el bus no es el de 49a\n                                                        assert [(51, 47, 1, 0), (51, 47, 1, 0), (47, 48, 1, 0), (47, 48, 1, 0), (17, 47, 1, 1), (17, 47, 1, 1), ...] == [(19, 16, 1, 1), (45, 47, 1, 1), (57, 54, 0, 0), (39, 56, 0, 0), (61, 63, 1, 1), (30, 51, 1, 1), ...]\nINFO     cocotb.regression                  running test_generador.aleatoria (3/3)\nWARNING  cocotb.regression                  test_generador.aleatoria failed\n                                                          File \"test_generador.py\", line 60, in aleatoria\n                                                        assert [(54, 24, 1, 0), (54, 24, 1, 0), (26, 36, 1, 1), (26, 36, 1, 1), (28, 5, 1, 1), (28, 5, 1, 1), ...] == [(20, 46, 1, 1), (18, 59, 1, 1), (54, 16, 0, 0), (39, 37, 0, 0), (60, 5, 1, 1), (52, 4, 1, 1), ...]\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_generador.r1              FAIL          12.00           0.00       7538.50  **\n                                                        ** test_generador.r2              FAIL        4813.00           0.09      54771.52  **\n                                                        ** test_generador.aleatoria       FAIL        4813.00           0.09      53121.77  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.7,
+   "tipo_fallo": "latencia",
+   "segundos_juez": 0.7
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 12.5,
+   "tokens": 679,
+   "tokens_prompt": 2031,
+   "lineas": 64,
+   "objetivo": "generador_lvds",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_generador/icarus": {
+     "pasan": 0,
+     "fallan": 3,
+     "segundos": 0.4
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "toma"
+    ],
+    "tipo": "latencia",
+    "desfase": -3,
+    "prueba": "test_generador"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_generador.r1 failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_generador.py\", line 49, in r1\n                                                            assert sal == ref, \"el bus no es el de 49a\"\n                                                        AssertionError: el bus no es el de 49a\n                                                        assert [(0, 7, 1, 1), (0, 7, 1, 1), (12, 7, 0, 0), (12, 7, 0, 0), (8, 15, 1, 1), (8, 15, 1, 1), ...] == [(27, 15, 1, 1), (16, 50, 0, 0), (55, 32, 1, 1), (52, 52, 0, 0), (42, 10, 1, 1), (22, 48, 0, 0), ...]\nINFO     cocotb.regression                  running test_generador.r2 (2/3)\nWARNING  cocotb.regression                  test_generador.r2 failed\n                                                          File \"test_generador.py\", line 54, in r2\n                                                        assert [(12, 0, 1, 1), (12, 0, 1, 1), (15, 4, 0, 1), (15, 4, 0, 1), (8, 10, 1, 1), (8, 10, 1, 1), ...] == [(19, 16, 1, 1), (45, 47, 1, 1), (57, 54, 0, 0), (39, 56, 0, 0), (61, 63, 1, 1), (30, 51, 1, 1), ...]\nINFO     cocotb.regression                  running test_generador.aleatoria (3/3)\nWARNING  cocotb.regression                  test_generador.aleatoria failed\n                                                          File \"test_generador.py\", line 60, in aleatoria\n                                                        assert [(9, 1, 0, 0), (9, 1, 0, 0), (14, 9, 0, 1), (14, 9, 0, 1), (15, 11, 1, 0), (15, 11, 1, 0), ...] == [(20, 46, 1, 1), (18, 59, 1, 1), (54, 16, 0, 0), (39, 37, 0, 0), (60, 5, 1, 1), (52, 4, 1, 1), ...]\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_generador.r1              FAIL        2409.00           0.05      53295.49  **\n                                                        ** test_generador.r2              FAIL        4813.00           0.09      55429.31  **\n                                                        ** test_generador.aleatoria       FAIL        4813.00           0.09      54084.91  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.8,
+   "tipo_fallo": "latencia",
+   "segundos_juez": 0.8
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 12.8,
+   "tokens": 660,
+   "tokens_prompt": 3481,
+   "lineas": 64,
+   "objetivo": "generador_lvds",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_generador/icarus": {
+     "pasan": 0,
+     "fallan": 3,
+     "segundos": 0.4
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "toma"
+    ],
+    "tipo": "latencia",
+    "desfase": -3,
+    "prueba": "test_generador"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_generador.r1 failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_generador.py\", line 49, in r1\n                                                            assert sal == ref, \"el bus no es el de 49a\"\n                                                        AssertionError: el bus no es el de 49a\n                                                        assert [(0, 13, 0, 1), (0, 13, 0, 1), (3, 13, 0, 1), (3, 13, 0, 1), (2, 15, 0, 1), (2, 15, 0, 1), ...] == [(27, 15, 1, 1), (16, 50, 0, 0), (55, 32, 1, 1), (52, 52, 0, 0), (42, 10, 1, 1), (22, 48, 0, 0), ...]\nINFO     cocotb.regression                  running test_generador.r2 (2/3)\nWARNING  cocotb.regression                  test_generador.r2 failed\n                                                          File \"test_generador.py\", line 54, in r2\n                                                        assert [(3, 0, 0, 1), (3, 0, 0, 1), (15, 1, 1, 0), (15, 1, 1, 0), (2, 10, 0, 1), (2, 10, 0, 1), ...] == [(19, 16, 1, 1), (45, 47, 1, 1), (57, 54, 0, 0), (39, 56, 0, 0), (61, 63, 1, 1), (30, 51, 1, 1), ...]\nINFO     cocotb.regression                  running test_generador.aleatoria (3/3)\nWARNING  cocotb.regression                  test_generador.aleatoria failed\n                                                          File \"test_generador.py\", line 60, in aleatoria\n                                                        assert [(6, 4, 0, 0), (6, 4, 0, 0), (11, 6, 1, 0), (11, 6, 1, 0), (15, 14, 1, 0), (15, 14, 1, 0), ...] == [(20, 46, 1, 1), (18, 59, 1, 1), (54, 16, 0, 0), (39, 37, 0, 0), (60, 5, 1, 1), (52, 4, 1, 1), ...]\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_generador.r1              FAIL        2409.00           0.04      53970.45  **\n                                                        ** test_generador.r2              FAIL        4813.00           0.09      56364.93  **\n                                                        ** test_generador.aleatoria       FAIL        4813.00           0.08      57434.09  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.8,
+   "tipo_fallo": "latencia",
+   "segundos_juez": 0.8
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 13.4,
+   "tokens": 670,
+   "tokens_prompt": 4912,
+   "lineas": 65,
+   "objetivo": "generador_lvds",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_generador/icarus": {
+     "pasan": 0,
+     "fallan": 3,
+     "segundos": 0.4
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "toma"
+    ],
+    "tipo": "latencia",
+    "desfase": -3,
+    "prueba": "test_generador"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_generador.r1 failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_generador.py\", line 49, in r1\n                                                            assert sal == ref, \"el bus no es el de 49a\"\n                                                        AssertionError: el bus no es el de 49a\n                                                        assert [(0, 13, 0, 1), (0, 13, 0, 1), (3, 13, 0, 1), (3, 13, 0, 1), (2, 15, 0, 1), (2, 15, 0, 1), ...] == [(27, 15, 1, 1), (16, 50, 0, 0), (55, 32, 1, 1), (52, 52, 0, 0), (42, 10, 1, 1), (22, 48, 0, 0), ...]\nINFO     cocotb.regression                  running test_generador.r2 (2/3)\nWARNING  cocotb.regression                  test_generador.r2 failed\n                                                          File \"test_generador.py\", line 54, in r2\n                                                        assert [(3, 0, 0, 1), (3, 0, 0, 1), (15, 1, 1, 0), (15, 1, 1, 0), (2, 10, 0, 1), (2, 10, 0, 1), ...] == [(19, 16, 1, 1), (45, 47, 1, 1), (57, 54, 0, 0), (39, 56, 0, 0), (61, 63, 1, 1), (30, 51, 1, 1), ...]\nINFO     cocotb.regression                  running test_generador.aleatoria (3/3)\nWARNING  cocotb.regression                  test_generador.aleatoria failed\n                                                          File \"test_generador.py\", line 60, in aleatoria\n                                                        assert [(6, 4, 0, 0), (6, 4, 0, 0), (11, 6, 1, 0), (11, 6, 1, 0), (15, 14, 1, 0), (15, 14, 1, 0), ...] == [(20, 46, 1, 1), (18, 59, 1, 1), (54, 16, 0, 0), (39, 37, 0, 0), (60, 5, 1, 1), (52, 4, 1, 1), ...]\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_generador.r1              FAIL        2409.00           0.04      53846.63  **\n                                                        ** test_generador.r2              FAIL        4813.00           0.08      56710.71  **\n                                                        ** test_generador.aleatoria       FAIL        4813.00           0.08      57282.56  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.8,
+   "tipo_fallo": "latencia",
+   "segundos_juez": 0.8
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

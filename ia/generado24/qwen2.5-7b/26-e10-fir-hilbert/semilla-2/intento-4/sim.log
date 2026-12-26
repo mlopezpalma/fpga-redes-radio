@@ -1,0 +1,41 @@
+                                           AssertionError: salida distinta del modelo
+                                                        assert [0, -552, 0, 0, 0, 0, ...] == [-137, 0, -304, 0, -617, 0, ...]
+                                                         +  where [-137, 0, -304, 0, -617, 0, ...] = <function fir at 0x7254386e17e0>([32767, 0, 0, 0, 0, 0, ...])
+                                                         +    where <function fir at 0x7254386e17e0> = modelo.fir
+   435.00ns INFO     cocotb.regression                  running test_hilbert.cuadratura (2/3)
+                                                            cos(2π·0,2·n) sale como sen(2π·0,2·(n − 15)): desfase de 90° tras el retardo de grupo (N − 1)/2.
+  3460.00ns WARNING  cocotb.regression                  test_hilbert.cuadratura failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/26-e10-fir-hilbert/semilla-2/intento-4/hdl/26-e10-fir-hilbert/tb/test_hilbert.py", line 56, in cuadratura
+                                                            ys = await flujo(dut, xs, random.Random(1))
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/26-e10-fir-hilbert/semilla-2/intento-4/hdl/26-e10-fir-hilbert/tb/test_hilbert.py", line 40, in flujo
+                                                            assert ys == modelo.fir(xs), "salida distinta del modelo"
+                                                        AssertionError: salida distinta del modelo
+                                                        assert [0, -25872, 12256, 32346, 32346, 12256, ...] == [-84, -26, -118, 11, -252, -50, ...]
+                                                         +  where [-84, -26, -118, 11, -252, -50, ...] = <function fir at 0x7254386e17e0>([20000, 6180, -16180, -16180, 6180, 20000, ...])
+                                                         +    where <function fir at 0x7254386e17e0> = modelo.fir
+  3460.00ns INFO     cocotb.regression                  running test_hilbert.aleatoria (3/3)
+                                                            2000 muestras al azar (semilla 2110) con un 25 % de huecos.
+ 30535.00ns WARNING  cocotb.regression                  test_hilbert.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/26-e10-fir-hilbert/semilla-2/intento-4/hdl/26-e10-fir-hilbert/tb/test_hilbert.py", line 66, in aleatoria
+                                                            await flujo(dut, [rng.randrange(-32768, 32768) for _ in range(2000)], rng, hueco=0.25)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/26-e10-fir-hilbert/semilla-2/intento-4/hdl/26-e10-fir-hilbert/tb/test_hilbert.py", line 40, in flujo
+                                                            assert ys == modelo.fir(xs), "salida distinta del modelo"
+                                                        AssertionError: salida distinta del modelo
+                                                        assert [0, 28978, -7026, -1764, -3452, -22924, ...] == [75, 13, 31, -104, 84, -330, ...]
+                                                         +  where [75, 13, 31, -104, 84, -330, ...] = <function fir at 0x7254386e17e0>([-17879, -2988, 32156, 31305, -11004, 22678, ...])
+                                                         +    where <function fir at 0x7254386e17e0> = modelo.fir
+ 30535.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_hilbert.impulso           FAIL         435.00           0.00     114265.75  **
+                                                        ** test_hilbert.cuadratura        FAIL        3025.00           0.02     125016.26  **
+                                                        ** test_hilbert.aleatoria         FAIL       27075.00           0.20     137098.73  **
+                                                        **************************************************************************************
+                                                        ** TESTS=3 PASS=0 FAIL=3 SKIP=0              30535.00           0.23     134735.62  **
+                                                        **************************************************************************************
+WARNING: /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/26-e10-fir-hilbert/semilla-2/intento-4/hdl/26-e10-fir-hilbert/rtl/generado.v:23: $readmemh: Standard inconsistency, following 1364-2005.
+WARNING: /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/26-e10-fir-hilbert/semilla-2/intento-4/hdl/26-e10-fir-hilbert/rtl/generado.v:23: Excess hex digits (1 of '3fdda') while reading 16-bit words.
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/qwen2.5-7b/26-e10-fir-hilbert/s2-k4/26-e10-fir-hilbert/icarus-test_hilbert/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_hilbert/icarus": {"pasan": 0, "fallan": 3, "segundos": 0.4}}}

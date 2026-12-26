@@ -1,0 +1,55 @@
+```yaml
+nombre: sdram_ctrl
+titulo: Controlador SDRAM de 32 bits, 4 bancos y dirección de palabra de 21 bits
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: sdram_ctrl
+  ficheros: [rtl/sdram_ctrl.v]
+  datos: []
+  reloj: clk
+  reset: rst
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: "Habilita el controlador"}
+  - {nombre: INICIADA, acceso: ro, puerto: iniciada, descripcion: "Indica si la inicialización está completa"}
+parametros:
+  N:     {valor: 21, descripcion: "Bits de dirección de palabra"}
+  B:     {valor: 4,   descripcion: "Bancos de SDRAM"}
+  TINIT: {valor: 200, expone: true, descripcion: "Tiempo mínimo de estabilización del reloj antes de la inicialización (ns)"}
+flujos:
+  entrada:
+    - nombre: pet
+      datos: [pet_dato, pet_dir, pet_mas, pet_esc]
+      valido: pet_val
+      listo: pet_listo
+      signo: false
+  salida:
+    - nombre: lec
+      datos: lec_dato
+      valido: lec_val
+interrupciones:
+  - {nombre: irq, fuente: [INICIADA], habilita: CTRL.EN}
+conduits:
+  - {nombre: pet_val, puerto: pet_val, descripcion: "Valido para la solicitud de lectura o escritura"}
+  - {nombre: pet_listo, puerto: pet_listo, descripcion: "Listo para recibir la respuesta de la operación"}
+prueba:
+  parametros: {TINIT: 200}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: escrituras
+      programa: {CTRL.EN: 1, pet_dato: "[65535]*60 + [0]*40", pet_dir: "[0]*60 + [65535]*40", pet_mas: "4'b0000", pet_esc: "1"}
+      salidas: {lec_dato: "0"}
+  interrupcion:
+    - nombre: irq
+      provoca:
+        registros: {CTRL.EN: 1}
+        flujo:
+          pet_val: [1]
+          pet_listo: [0]*30 + [1]
+      ciclos: 300
+      para: {CTRL.EN: 0}
+```

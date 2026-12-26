@@ -1,0 +1,62 @@
+nombre: estereo_sad
+titulo: Estéreo SAD 3x3
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: estereo_sad
+  ficheros: [rtl/estereo_sad.v]
+  datos: []
+  reloj: clk
+  reset: rst
+parametros:
+  ANCHO: {valor: 160, descripcion: Ancho de la imagen}
+  BPP: {valor: 8, descripcion: Bits por píxel}
+  D: {valor: 16, descripcion: Número máximo de desplazamientos a evaluar}
+registros:
+  - nombre: GEOMETRIA
+    desp: 0x04
+    campos:
+      - {nombre: ANCHO, bits: "16", acceso: ro, reset: 0, puerto: ancho, descripcion: Ancho de la imagen}
+      - {nombre: D, bits: "16", acceso: ro, reset: 0, puerto: d, descripcion: Número máximo de desplazamientos a evaluar}
+  - nombre: ESTADO
+    desp: 0x08
+    campos:
+      - {nombre: FIN, bits: "1", acceso: ro, reset: 0, puerto: dentro_s, descripcion: Fin de línea}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+flujos:
+  entrada:
+    - nombre: izq_e
+      datos: izq_e der_e
+      valido: val_e
+      listo: ~llena
+      ultimo: sof_e
+      signo: true
+  salida:
+    - nombre: disp_s
+      datos: disp_s sad_s
+      valido: val_s
+      listo: dentro_s
+      pide: lee
+      latencia: 10
+      fifo: 32
+      credito: izq_e der_e sof_e
+conduits:
+  - {nombre: clk, puerto: clk, descripcion: Reloj principal}
+prueba:
+  parametros: {ANCHO: 160, BPP: 8, D: 16}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {izq_e: "[32767] + [0]*45", der_e: "izq_e"}
+      salidas: {disp_s: "modelo.disparidad_escena()[0][x]", sad_s: "disp_s"}
+    - nombre: secuencia
+      programa:
+        - {escribe: {CTRL.EN: 1}}
+        - {espera: 40}
+        - {lee: {disp_s: "modelo.disparidad_escena()[0][x]", sad_s: "disp_s"}}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {izq_e: [32767], der_e: "izq_e"}}, ciclos: 300, para: {CTRL.EN: 0}}

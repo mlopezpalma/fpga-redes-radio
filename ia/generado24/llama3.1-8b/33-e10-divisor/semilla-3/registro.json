@@ -1,0 +1,118 @@
+{
+ "id": "33-e10-divisor",
+ "capitulo": 33,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 8.9,
+   "tokens": 512,
+   "tokens_prompt": 343,
+   "lineas": 47,
+   "objetivo": "divisor",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:28: error: Unable to bind wire/reg/memory `LATENCIA_EXTRA' in `divisor'\ngenerado.v:28: error: Unable to elaborate (or evaluate) delay expression.\ngenerado.v:28: error: Enable of unknown task ``clk''.\ngenerado.v:39: error: Concatenation operand \"'sd1\" has indefinite width.\n4 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 10.0,
+   "tokens": 565,
+   "tokens_prompt": 988,
+   "lineas": 48,
+   "objetivo": "divisor",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:28: error: Enable of unknown task ``clk''.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 8.8,
+   "tokens": 498,
+   "tokens_prompt": 1623,
+   "lineas": 48,
+   "objetivo": "divisor",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_divisor/icarus": {
+     "pasan": 0,
+     "fallan": 1,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 1,
+    "senales": [
+     "listo"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_divisor"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_divisor.cocientes failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_divisor.py\", line 39, in cocientes\n                                                            assert ciclos == WX, f\"latencia {ciclos}\"\n                                                        AssertionError: latencia 1\n                                                        assert 1 == 24\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_divisor.cocientes         FAIL          30.00           0.00      25685.94  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "latencia",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 9.7,
+   "tokens": 536,
+   "tokens_prompt": 2283,
+   "lineas": 54,
+   "objetivo": "divisor",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_divisor/icarus": {
+     "pasan": 0,
+     "fallan": 1,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 1,
+    "senales": [
+     "listo"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_divisor"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_divisor.cocientes failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_divisor.py\", line 39, in cocientes\n                                                            assert ciclos == WX, f\"latencia {ciclos}\"\n                                                        AssertionError: latencia 1\n                                                        assert 1 == 24\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_divisor.cocientes         FAIL          30.00           0.00      25849.92  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "latencia",
+   "segundos_juez": 0.6
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

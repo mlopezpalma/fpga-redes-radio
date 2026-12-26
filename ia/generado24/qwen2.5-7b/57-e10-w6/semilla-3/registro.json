@@ -1,0 +1,82 @@
+{
+ "id": "57-e10-w6",
+ "capitulo": 57,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 14.1,
+   "tokens": 794,
+   "tokens_prompt": 1240,
+   "lineas": 79,
+   "objetivo": "mlp_hls4ml",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "warning: Some design elements have no explicit time unit and/or\n       : time precision. This may cause confusing timing results.\n       : Affected design elements are:\n       :   -- module mlp_hls4ml declared here: generado.v:1\ngenerado.v:51: error: <<(<) operator may not have REAL operands.\ngenerado.v:54: error: >> operator may not have REAL operands.\ngenerado.v:60: error: <<(<) operator may not have REAL operands.\ngenerado.v:65: error: A reference to a wire or reg (`k') is not allowed in a constant expression.\ngenerado.v:65: error: Part select expressions must be constant.\ngenerado.v:65:      : This lsb expression violates the rule: (k)*(BF)\ngenerado.v:65: error: A reference to a wire or reg (`k') is not allowed in a constant expression.\ngenerado.v:65: error: Part select expressions must be constant.\ngenerado.v:65:      : This msb expression violates the rule: (((k)*(BF))+(BF))-('sd1)\n7 error(s) during elaboration.\n",
+   "segundos_banco": 0.1,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 15.8,
+   "tokens": 888,
+   "tokens_prompt": 2332,
+   "lineas": 79,
+   "objetivo": "mlp_hls4ml",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "warning: Some design elements have no explicit time unit and/or\n       : time precision. This may cause confusing timing results.\n       : Affected design elements are:\n       :   -- module mlp_hls4ml declared here: generado.v:1\ngenerado.v:51: error: <<(<) operator may not have REAL operands.\ngenerado.v:60: error: <<(<) operator may not have REAL operands.\ngenerado.v:65: error: A reference to a wire or reg (`k') is not allowed in a constant expression.\ngenerado.v:65: error: Part select expressions must be constant.\ngenerado.v:65:      : This lsb expression violates the rule: (k)*(BF)\ngenerado.v:65: error: A reference to a wire or reg (`k') is not allowed in a constant expression.\ngenerado.v:65: error: Part select expressions must be constant.\ngenerado.v:65:      : This msb expression violates the rule: (((k)*(BF))+(BF))-('sd1)\n6 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 19.5,
+   "tokens": 1056,
+   "tokens_prompt": 3501,
+   "lineas": 81,
+   "objetivo": "mlp_hls4ml",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:10: syntax error\ngenerado.v:10: error: Invalid module instantiation\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 19.1,
+   "tokens": 1009,
+   "tokens_prompt": 4626,
+   "lineas": 81,
+   "objetivo": "mlp_hls4ml",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:10: syntax error\ngenerado.v:10: error: Invalid module instantiation\n",
+   "segundos_banco": 0.1,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.1
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

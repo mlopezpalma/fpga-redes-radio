@@ -1,0 +1,87 @@
+El error indica que el fichero `hdl/34b-spi/spi_ts.v` no existe o es una carpeta. Verifica que el fichero esté en la ubicación correcta y que sea un archivo de Verilog válido.
+
+Si el problema persiste, intenta cambiar la ruta del fichero para que apunte al directorio raíz de tu proyecto:
+```yaml
+nucleo:
+  modulo: fir_ts
+  ficheros: [spi_ts.v]
+```
+O intenta con la ruta completa:
+```yaml
+nucleo:
+  modulo: fir_ts
+  ficheros: [hdl/34b-spi/spi_ts.v]
+```
+Si el problema sigue siendo el mismo, asegúrate de que el fichero `spi_ts.v` esté en el directorio correcto y sea un archivo de Verilog válido.
+
+Aquí está el fichero completo con la corrección:
+```yaml
+nombre: spi34b
+titulo: SPI maestro 34 bits
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: fir_ts
+  ficheros: [hdl/34b-spi/spi_ts.v]
+  datos: []
+  reloj: clk
+  reset: rst_n
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  N:     {valor: 1, descripcion: palabras a enviar/recepcionar}
+  F_CLK: {valor: 100000000, expone: true}
+  CPOL:  {valor: 1}
+  CPHA:  {valor: 1}
+  DIV:   {valor: 50}
+registros:
+  - nombre: CTRL
+    desp: 0x00
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita el SPI}
+      - {nombre: CPHA, bits: "1", acceso: w1c, reset: 0, puerto: cpha, descripcion: Fase del clock de transferencia}
+      - {nombre: CPOL, bits: "1", acceso: w1c, reset: 0, puerto: cpol, descripcion: Polaria del clock de transferencia}
+      - {nombre: DIV, bits: "8", acceso: w1c, reset: 50, puerto: div, descripcion: Divisor para calcular el medio período de SCK en ciclos}
+  - nombre: ESTADO
+    desp: 0x04
+    descripcion: Estado del SPI
+    campos:
+      - {nombre: LISTO, bits: "0", acceso: ro, reset: 1, puerto: listo, descripcion: Indica si el SPI está listo para enviar/recepcionar}
+      - {nombre: FIFO_OCUPACION, bits: "8", acceso: ro, reset: 0, puerto: fifo_ocupacion, descripcion: Ocupación del FIFO de recepción}
+flujos:
+  entrada: 
+    - nombre: tx
+      datos: tx_dato[7:0]
+      valido: inicio
+      listo: "~llena"
+      ultimo: cs_n
+  salida: 
+    - nombre: rx
+      datos: rx_dato[7:0]
+      valido: y_val
+      listo: listo
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: tx
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: sck, puerto: sck, descripcion: Reloj de transferencia}
+  - {nombre: mosi, puerto: mosi, descripcion: Dato a enviar}
+  - {nombre: miso, puerto: miso, descripcion: Dato recibido}
+  - {nombre: cs_n, puerto: cs_n, descripcion: Control de selección del dispositivo}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {tx: "[32767] + [0]*45"}
+      salidas: {rx: "modelo.spi(x)"}
+conduit:
+  - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+interrupcion:
+  - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

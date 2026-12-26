@@ -1,0 +1,32 @@
+{
+ "intento": 3,
+ "segundos_generacion": 8.2,
+ "tokens": 414,
+ "tokens_prompt": 4728,
+ "lineas": 44,
+ "objetivo": "fir",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_fir/icarus": {
+   "pasan": 0,
+   "fallan": 4,
+   "segundos": 9.9
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 7,
+  "senales": [
+   "x_listo"
+  ],
+  "lsb1": 1.0,
+  "prueba": "test_fir"
+ },
+ "errores_sim": "so\n                                                            assert len(ys) == len(xs), f\"salen {len(ys)} muestras de {len(xs)}\"\n                                                        AssertionError: salen 12 muestras de 21\n                                                        assert 12 == 21\n                                                         +  where 12 = len([32767, 0, 0, 0, 0, 0, ...])\nWARNING  cocotb.regression                  test_fir.saturacion failed\n                                                          File \"test_fir.py\", line 72, in saturacion\n                                                        AssertionError: salen 111 muestras de 120\n                                                        assert 111 == 120\n                                                         +  where 111 = len([32767, 32767, 32767, 32767, 32767, 32767, ...])\nWARNING  cocotb.regression                  test_fir.aleatoria failed\n                                                          File \"test_fir.py\", line 82, in aleatoria\n                                                        AssertionError: salen 2991 muestras de 3000\n                                                        assert 2991 == 3000\n                                                         +  where 2991 = len([26526, 28265, 26454, -7878, -8565, 29591, ...])\nWARNING  cocotb.regression                  test_fir.caudal failed\n                                                          File \"test_fir.py\", line 100, in caudal\n                                                        AssertionError: salen 199 muestras de 208\n                                                        assert 199 == 208\n                                                         +  where 199 = len([32767, 0, 0, 0, 0, 0, ...])\n                                                        ** test_fir.impulso               FAIL       10435.00           0.07     141494.11  **\n                                                        ** test_fir.saturacion            FAIL       50035.00           0.35     143697.35  **\n                                                        ** test_fir.aleatoria             FAIL     1202035.00           8.70     138113.68  **\n                                                        ** test_fir.caudal                FAIL       85235.00           0.60     141601.13  **\n                                                        **************************************************************************************",
+ "segundos_banco": 22.8,
+ "tipo_fallo": "latencia"
+}

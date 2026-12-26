@@ -1,0 +1,14 @@
+{
+ "intento": 1,
+ "segundos_generacion": 11.2,
+ "tokens": 627,
+ "tokens_prompt": 1133,
+ "espera_cerrojo": 0.0,
+ "lineas": 75,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "C que no compila",
+ "errores": "bnn.c: In function ‘bnn_espera’:\nbnn.c:14:21: error: storage size of ‘start’ isn’t known\n   14 |     struct timespec start, now;\n      |                     ^~~~~\nbnn.c:14:28: error: storage size of ‘now’ isn’t known\n   14 |     struct timespec start, now;\n      |                            ^~~\nbnn.c:16:5: error: implicit declaration of function ‘clock_gettime’ [-Werror=implicit-function-declaration]\n   16 |     clock_gettime(CLOCK_REALTIME, &start);\n      |     ^~~~~~~~~~~~~\nbnn.c:16:19: error: ‘CLOCK_REALTIME’ undeclared (first use in this function)\n   16 |     clock_gettime(CLOCK_REALTIME, &start);\n      |                   ^~~~~~~~~~~~~~\nbnn.c:16:19: note: each undeclared identifier is reported only once for each function it appears in\nbnn.c:18:9: error: implicit declaration of function ‘nanosleep’ [-Werror=implicit-function-declaration]\n   18 |         nanosleep(&now, &now); // Sleep for 1ms\n      |         ^~~~~~~~~\nbnn.c:14:28: error: unused variable ‘now’ [-Werror=unused-variable]\n   14 |     struct timespec start, now;\n      |                            ^~~\nbnn.c:14:21: error: unused variable ‘start’ [-Werror=unused-variable]\n   14 |     struct timespec start, now;\n      |                     ^~~~~\nbnn.c: In function ‘main’:\nbnn.c:52:22: error: initialization of ‘uintptr_t’ {aka ‘long unsigned int’} from ‘void *’ makes integer from pointer without a cast [-Werror=int-conversion]\n   52 |     uintptr_t base = mmap(NULL, BNN_TAMANO, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);\n      |                      ^~~~\nbnn.c:53:14: error: comparison between pointer and integer [-Werror]\n   53 |     if (base == MAP_FAILED) {\n      |              ^~\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

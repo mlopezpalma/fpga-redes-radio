@@ -1,0 +1,49 @@
+nombre: 18a_integrador_1
+titulo: Integrador con suma o resta y saturación simétrica
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: integrador
+  ficheros: [rtl/integrador.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {}
+parametros:
+  W: {valor: 16, descripcion: anchos de x}
+  A: {valor: 20, descripcion: anchos de y}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el núcleo}
+      - {nombre: RESTA, bits: "0", acceso: w1c, puerto: resta, descripcion: selección de operación}
+      - {nombre: IRQ_EN, bits: "0", acceso: rw, reset: 0, puerto: irq_en, descripcion: habilita la interrupción}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: valor de y}
+  - {nombre: FIN, acceso: ro, puerto: fin, descripcion: saturación simétrica}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: ~llena
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: ~llena
+interrupciones:
+  - {nombre: irq, fuente: [FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: x_o, puerto: x_o, descripcion: entrada x, reposo: 0}
+prueba:
+  parametros: {}
+  bucle: {}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.fir(x)"}

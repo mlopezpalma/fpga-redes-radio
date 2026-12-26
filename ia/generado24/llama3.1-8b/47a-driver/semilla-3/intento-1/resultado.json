@@ -1,0 +1,14 @@
+{
+ "intento": 1,
+ "segundos_generacion": 5.4,
+ "tokens": 290,
+ "tokens_prompt": 780,
+ "espera_cerrojo": 0.0,
+ "lineas": 19,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": "included from costas_mide.c:1:\ncostas_mide.c:7:39: error: ‘COSTAS_CTRL_EN_POS_POS’ undeclared (first use in this function); did you mean ‘COSTAS_CTRL_EN_POS’?\n    7 |     REG(COSTAS_CTRL_OFS) = COSTAS_PON(COSTAS_CTRL_EN_POS, 0);\n      |                                       ^~~~~~~~~~~~~~~~~~\ncostas.h:31:45: note: in definition of macro ‘COSTAS_PON’\n   31 | #define COSTAS_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                             ^\ncostas_mide.c:7:39: error: ‘COSTAS_CTRL_EN_POS_MSK’ undeclared (first use in this function); did you mean ‘COSTAS_CTRL_EN_POS’?\n    7 |     REG(COSTAS_CTRL_OFS) = COSTAS_PON(COSTAS_CTRL_EN_POS, 0);\n      |                                       ^~~~~~~~~~~~~~~~~~\ncostas.h:31:56: note: in definition of macro ‘COSTAS_PON’\n   31 | #define COSTAS_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                        ^\ncostas_mide.c:8:26: error: lvalue required as left operand of assignment\n    8 |     REG(COSTAS_FCW0_OFS) = fcw0;\n      |                          ^\nIn file included from costas_mide.c:1:\ncostas_mide.c:9:40: error: ‘COSTAS_CTRL_QPSK_POS_POS’ undeclared (first use in this function); did you mean ‘COSTAS_CTRL_QPSK_POS’?\n    9 |     REG(COSTAS_CTRL_OFS) |= COSTAS_PON(COSTAS_CTRL_QPSK_POS, qpsk);\n      |                                        ^~~~~~~~~~~~~~~~~~~~\ncostas.h:31:45: note: in definition of macro ‘COSTAS_PON’\n   31 | #define COSTAS_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                             ^\ncostas_mide.c:9:40: error: ‘COSTAS_CTRL_QPSK_POS_MSK’ undeclared (first use in this function); did you mean ‘COSTAS_CTRL_QPSK_POS’?\n    9 |     REG(COSTAS_CTRL_OFS) |= COSTAS_PON(COSTAS_CTRL_QPSK_POS, qpsk);\n      |                                        ^~~~~~~~~~~~~~~~~~~~\ncostas.h:31:56: note: in definition of macro ‘COSTAS_PON’\n   31 | #define COSTAS_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                        ^\ncostas_mide.c: In function ‘costas_desvio_hz’:\ncostas_mide.c:17:38: error: left shift count >= width of type [-Werror=shift-count-overflow]\n   17 |     return (frec_valor * fs_hz) / (1 << 32);\n      |                                      ^~\ncostas_mide.c:17:33: error: division by zero [-Werror=div-by-zero]\n   17 |     return (frec_valor * fs_hz) / (1 << 32);\n      |                                 ^\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

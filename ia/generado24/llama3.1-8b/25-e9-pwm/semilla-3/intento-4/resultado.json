@@ -1,0 +1,32 @@
+{
+ "intento": 4,
+ "segundos_generacion": 13.0,
+ "tokens": 695,
+ "tokens_prompt": 3448,
+ "lineas": 79,
+ "objetivo": "pwm",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": false,
+ "simulacion": {
+  "test_pwm/icarus": {
+   "pasan": 0,
+   "fallan": 2,
+   "segundos": 0.4
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 1030,
+  "senales": [
+   "y"
+  ],
+  "lsb1": 1.0,
+  "prueba": "test_pwm"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_pwm.niveles failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_pwm.py\", line 35, in niveles\n                                                            assert y == ref, f\"{sum(a != b for a, b in zip(y, ref))} bits distintos\"\n                                                        AssertionError: 255 bits distintos\n                                                        assert [0, 0, 0, 0, 0, 0, ...] == [0, 1, 1, 1, 1, 1, ...]\nINFO     cocotb.regression                  running test_pwm.aleatoria (2/2)\nWARNING  cocotb.regression                  test_pwm.aleatoria failed\n                                                          File \"test_pwm.py\", line 46, in aleatoria\n                                                        AssertionError: 2065 bits distintos\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_pwm.niveles               FAIL       20530.00           0.10     198166.34  **\n                                                        ** test_pwm.aleatoria             FAIL       39185.00           0.17     235092.64  **\n                                                        **************************************************************************************",
+ "segundos_banco": 0.8,
+ "tipo_fallo": "no sintetizable"
+}

@@ -1,0 +1,100 @@
+{
+ "id": "40-e9-complementario-k",
+ "capitulo": 40,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 17.6,
+   "tokens": 991,
+   "tokens_prompt": 559,
+   "lineas": 53,
+   "objetivo": "complementario_k",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:33: error: val_sal is not a valid l-value in complementario_k.\ngenerado.v:9:      : val_sal is declared here as wire.\ngenerado.v:34: error: theta is not a valid l-value in complementario_k.\ngenerado.v:10:      : theta is declared here as wire.\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 10.0,
+   "tokens": 553,
+   "tokens_prompt": 1676,
+   "lineas": 65,
+   "objetivo": "complementario_k",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:50: error: val_sal is not a valid l-value in complementario_k.\ngenerado.v:9:      : val_sal is declared here as wire.\ngenerado.v:53: error: theta is not a valid l-value in complementario_k.\ngenerado.v:10:      : theta is declared here as wire.\nElaboration failed\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 10.4,
+   "tokens": 565,
+   "tokens_prompt": 2351,
+   "lineas": 68,
+   "objetivo": "complementario_k",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:50: error: val_sal is not a valid l-value in complementario_k.\ngenerado.v:9:      : val_sal is declared here as wire.\ngenerado.v:53: error: theta is not a valid l-value in complementario_k.\ngenerado.v:10:      : theta is declared here as wire.\nElaboration failed\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 9.5,
+   "tokens": 510,
+   "tokens_prompt": 3039,
+   "lineas": 57,
+   "objetivo": "complementario_k",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_complementario_k/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 1.1
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "theta"
+    ],
+    "lsb1": 0.0,
+    "prueba": "test_complementario_k"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_complementario_k.aleatoria failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_complementario_k.py\", line 32, in aleatoria\n                                                            assert errores == 0, f\"{errores} muestras distintas del modelo\"\n                                                        AssertionError: 4000 muestras distintas del modelo\n                                                        assert 4000 == 0\nINFO     cocotb.regression                  running test_complementario_k.arranque_rapido (2/2)\nWARNING  cocotb.regression                  test_complementario_k.arranque_rapido failed\n                                                          File \"test_complementario_k.py\", line 54, in arranque_rapido\n                                                            assert n <= max_muestras, f\"k = {k}: {n} muestras para llegar al 99 %\"\n                                                        AssertionError: k = 2: 4999 muestras para llegar al 99 %\n                                                        assert 4999 <= 20\nINFO     cocotb.regression                  ***********************************************************************************************\n                                                        ** test_complementario_k.aleatoria         FAIL       80020.00           0.45     179701.04  **\n                                                        ** test_complementario_k.arranque_rapido   FAIL      100020.00           0.46     218272.41  **\n                                                        ***********************************************************************************************",
+   "segundos_banco": 1.6,
+   "tipo_fallo": "no sintetizable",
+   "segundos_juez": 1.6
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

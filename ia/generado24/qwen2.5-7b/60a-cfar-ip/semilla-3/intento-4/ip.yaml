@@ -1,0 +1,61 @@
+nombre: cfar
+titulo: Detector de Ocupación CFAR #128x35x4x2x8x12x87x63x4x15
+version: "1.0"
+nucleo:
+  modulo: cfar_ip
+  ficheros: [rtl/cfar_ip.v]
+  datos: []
+  reloj: clk
+  reset: rst
+parametros:
+  N:     {valor: 128, descripcion: puntos de la FFT}
+  WP:    {valor: 35, expone: true, descripcion: bits de la potencia acumulada (2·16 + 3 del espectrómetro)}
+  H:     {valor: 4, descripcion: celdas de referencia a cada lado}
+  G:     {valor: 2, descripcion: celdas de guarda a cada lado}
+  FT:    {valor: 8, expone: true, descripcion: bits fraccionarios del umbral}
+  TQ:    {valor: 87, expone: true, descripcion: umbral (t = TQ/2^FT)}
+  KMIN:  {valor: 1, descripcion: bin mínimo para CFAR}
+  KMAX:  {valor: 63, descripcion: bin máximo para CFAR}
+  CB:    {valor: 4, descripcion: bins por canal}
+  C:     {valor: 15, descripcion: canales (1...C)}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita la IP}
+      - {nombre: TQ, bits: "8-12", acceso: ro, puerto: t_q, descripción: umbral (TQ/2^FT)}
+      - {nombre: FT, bits: "4-7", acceso: ro, puerto: f_t, descripción: bits fraccionarios del umbral}
+  - nombre: ESTADO
+    desp: 0x08
+    campos:
+      - {nombre: DESB_DET, bits: "0", acceso: w1c, puerto: desb_det, descripción: desborde de det}
+      - {nombre: DESB_OCU, bits: "1", acceso: w1c, puerto: desb_ocu, descripción: desborde de ocupado}
+      - {nombre: OCUPADO, bits: "2-3", acceso: ro, ligadura: <flujo>.ocupacion, descripción: estado del FIFO de salida}
+  - nombre: MASCARA
+    desp: 0x0C
+    campos:
+      - {nombre: MASK[c], bits: "c-1", acceso: ro, puerto: mascara_c, descripción: canal c (1...C)}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: ent_val, puerto: en_val, descripción: entrada de valor}
+  - {nombre: ent_k, puerto: k, descripción: entrada de k}
+  - {nombre: ent_pot, puerto: pot, descripción: entrada de potencia acumulada}
+prueba:
+  parametros: {FT: 8, TQ: 87, N: 128, WP: 35, H: 4, G: 2, KMIN: 1, KMAX: 63, CB: 4, C: 15}
+  bucle:
+    - nombre: barrido
+      programa: {CTRL.EN: 1}
+      entradas: {x_val: "True", k: "[0]*63 + [1]*200", pot: "[0]*63 + [1]"}
+      salidas: {y_val: "cfar(x)[0][k]", y: "cfar(x)[1][k]"}
+  flujo:
+    - nombre: det
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[spec_ruido[i]]*64", k: "[0]*63 + [1]*200"}
+      salidas: {y_val: "cfar(x)[0][k]", y: "cfar(x)[1][k]"}

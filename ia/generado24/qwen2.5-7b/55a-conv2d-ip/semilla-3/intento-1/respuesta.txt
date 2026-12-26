@@ -1,0 +1,56 @@
+```yaml
+nombre: extractor_cnn
+titulo: Extractor de CNN para la segunda capa
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: extractor_cnn_ts
+  ficheros: [rtl/extractor_cnn.v]
+  datos: []
+  reloj: clk
+  reset: rst
+parametros:
+  N:     {valor: 256, descripcion: Salidas de la segunda capa}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Control del flujo de entrada}
+  - nombre: ESTADO
+    campos:
+      - {nombre: CAR, bits: "15", acceso: ro, puerto: car, descripcion: Estado de la lectura de datos}
+      - {nombre: DESB, bits: "20", acceso: w1c, puerto: desb, reset: 0, descripcion: Desborde del FIFO de salida}
+flujos:
+  entrada:
+    - nombre: s_axis_pix
+      datos: pix_e[7:0]
+      valido: val_e
+      listo: "|~llena"
+      usuario: sof_e
+      signo: false
+  salida:
+    - nombre: m_axis_car
+      datos: pix_s[63:0]
+      valido: val_s
+      listo: sof_s
+      pide: lee
+      latencia: 15
+      fifo: 32
+      credito: s_axis_pix
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.DESB], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: clk, puerto: clk, descripcion: Reloj del sistema}
+prueba:
+  parametros: {}
+  bucle: {}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {val_e: "[256] + [0]*45", sof_e: "0"}
+      salidas: {pix_s: "modelo.extractor_cnn_pix(pix_e)"}
+  conduit:
+    - {nombre: clk, programa: {}, arranque: CTRL.EN, ciclos: 100, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {val_e: [256]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

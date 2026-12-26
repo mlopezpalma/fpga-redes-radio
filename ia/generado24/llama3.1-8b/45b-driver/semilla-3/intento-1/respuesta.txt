@@ -1,0 +1,25 @@
+Aquí te dejo el código en C99 para el fichero `fm_vigila.c`:
+```c
+#include "hdl/45b-fm/ip/sw/fm_discriminador.h"
+
+int fm_inicia(uintptr_t base) {
+    if (fm_discriminador_comprueba(base) == -1) {
+        return -1;
+    }
+    
+    FM_DISCRIMINADOR_REG(base, FM_DISCRIMINADOR_ESTADO_OFS) &= ~FM_DISCRIMINADOR_PON(FM_DISCRIMINADOR_ESTADO_DESB_POS, 0);
+    return 0;
+}
+
+int fm_perdidas(uintptr_t base) {
+    uint32_t estado_desb = fm_discriminador_estado_desb(base);
+    
+    if (estado_desb == 1) {
+        FM_DISCRIMINADOR_REG(base, FM_DISCRIMINADOR_ESTADO_OFS) &= ~FM_DISCRIMINADOR_PON(FM_DISCRIMINADOR_ESTADO_DESB_POS, 0);
+        return 1;
+    } else {
+        return 0;
+    }
+}
+```
+Este código define las funciones `fm_inicia` y `fm_perdidas` según lo solicitado. La función `fm_inicia` comprueba si el discriminador de FM está presente en la base dada, y si no lo está devuelve -1. Si lo está, borra el aviso de desborde y devuelve 0. La función `fm_perdidas` comprueba si el destino del audio ha leído a tiempo, y si no lo ha hecho devuelve 1 y borra el aviso de desborde.

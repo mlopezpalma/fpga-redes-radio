@@ -1,0 +1,14 @@
+{
+ "intento": 1,
+ "segundos_generacion": 4.6,
+ "tokens": 243,
+ "tokens_prompt": 761,
+ "espera_cerrojo": 0.0,
+ "lineas": 20,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "C que no compila",
+ "errores": "sintonia.c: In function ‘mezclador_sintoniza’:\nsintonia.c:6:46: error: implicit declaration of function ‘abs’ [-Werror=implicit-function-declaration]\n    6 |     if (mezclador_iq_comprueba(base) == 0 && abs(f_hz) < fs_hz / 2.0) {\n      |                                              ^~~\nsintonia.c:2:1: note: include ‘<stdlib.h>’ or provide a declaration of ‘abs’\n    1 | #include \"hdlmezclador_iq.h\"\n  +++ |+#include <stdlib.h>\n    2 | \nsintonia.c:6:46: error: using integer absolute value function ‘abs’ when argument is of floating-point type ‘double’ [-Werror=absolute-value]\n    6 |     if (mezclador_iq_comprueba(base) == 0 && abs(f_hz) < fs_hz / 2.0) {\n      |                                              ^~~\nsintonia.c:6:50: error: ‘abs’ argument 1 type is ‘double’ where ‘int’ is expected in a call to built-in function declared without prototype [-Werror=builtin-declaration-mismatch]\n    6 |     if (mezclador_iq_comprueba(base) == 0 && abs(f_hz) < fs_hz / 2.0) {\n      |                                                  ^~~~\n<built-in>: note: built-in ‘abs’ declared here\nsintonia.c:7:24: error: implicit declaration of function ‘round’ [-Werror=implicit-function-declaration]\n    7 |         uint32_t fcw = round(f_hz / fs_hz * (1 << 32));\n      |                        ^~~~~\nsintonia.c:2:1: note: include ‘<math.h>’ or provide a declaration of ‘round’\n    1 | #include \"hdlmezclador_iq.h\"\n  +++ |+#include <math.h>\n    2 | \nsintonia.c:7:24: error: incompatible implicit declaration of built-in function ‘round’ [-Werror=builtin-declaration-mismatch]\n    7 |         uint32_t fcw = round(f_hz / fs_hz * (1 << 32));\n      |                        ^~~~~\nsintonia.c:7:24: note: include ‘<math.h>’ or provide a declaration of ‘round’\nsintonia.c:7:48: error: left shift count >= width of type [-Werror=shift-count-overflow]\n    7 |         uint32_t fcw = round(f_hz / fs_hz * (1 << 32));\n      |                                                ^~\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

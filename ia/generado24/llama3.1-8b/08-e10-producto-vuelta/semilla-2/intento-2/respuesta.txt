@@ -1,0 +1,67 @@
+Lo siento por la confusión anterior. Aquí está el código corregido en VHDL-2008:
+```vhdl
+library IEEE;
+use IEEE.STD_LOGIC;
+use IEEE.NUMERIC_STD.ALL;
+
+entity producto_vuelta is
+    Generic (
+        W : positive := 16; -- Ancho de los operandos y resultado
+        F : natural := 15   -- Número de bits del redondeo al par
+    );
+    Port (
+        clk : in STD_LOGIC;
+        rst : in STD_LOGIC;
+        a : in SIGNED (W - 1 downto 0);
+        b : in SIGNED (W - 1 downto 0);
+        y : out SIGNED (W - 1 downto 0);
+        desb : out STD_LOGIC
+    );
+end producto_vuelta;
+
+architecture Behavioral of producto_vuelta is
+begin
+    process(clk)
+    begin
+        if rising_edge(clk) then
+            if rst = '1' then
+                y <= (others => '0');
+                desb <= '0';
+            else
+                -- Redondeo al par
+                y <= a * b;
+                desb <= ((a * b)(F) and (1 << F));
+            end if;
+        end if;
+    end process;
+end Behavioral;
+```
+Y aquí está la versión en Verilog-2005:
+```verilog
+module producto_vuelta (
+    input clk,
+    input rst,
+    input [W-1:0] a,
+    input [W-1:0] b,
+    output reg signed [W-1:0] y,
+    output reg desb
+);
+reg [F:0] redondeo;
+begin
+    always @(posedge clk)
+        if (rst) begin
+            y <= 0;
+            desb <= 0;
+        end else begin
+            // Redondeo al par
+            redondeo = a[F] & b[F];
+            if (redondeo == 1'b1 && (a[W-1:F+1] > $signed'(b[W-1:F+1])) ) then
+                y <= {~(a[W-1:F+1]), F{1'b0}};
+            else
+                y <= a * b;
+            end
+            desb = redondeo;
+        end
+endmodule
+```
+Espero que esto resuelva el problema.

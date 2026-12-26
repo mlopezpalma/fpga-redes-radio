@@ -1,0 +1,42 @@
+ze' from loaded library '/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/simulator.cpython-310-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.10.19 interpreter at /home/manuel/.venvs/fpga/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798219326
+     0.00ns WARNING  gpi                                vpi_iterate returned NULL for type vpiInstance for object NULL
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 11.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_vad.rafaga (1/2)
+                                                            Silencio, 6 tramas de tono de 1 kHz y silencio: voz en la ráfaga y H tramas más.
+  3245.00ns WARNING  cocotb.regression                  test_vad.rafaga failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/59-e9-vad/semilla-3/intento-1/hdl/59-e9-vad/tb/test_vad.py", line 56, in rafaga
+                                                            sal = await ejecuta(dut, tramas)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/59-e9-vad/semilla-3/intento-1/hdl/59-e9-vad/tb/test_vad.py", line 44, in ejecuta
+                                                            assert sal == modelo.vad(tramas), "distinto del modelo"
+                                                        AssertionError: distinto del modelo
+                                                        assert [] == [(0, 344), (0, 385), (0, 404), (0, 370), (0, 348), (1, 655), ...]
+                                                         +  where [(0, 344), (0, 385), (0, 404), (0, 370), (0, 348), (1, 655), ...] = <function vad at 0x74e56dbcd6c0>([[12, 0, 0, 16, 25, 0, ...], [16, 16, 20, 8, 16, 12, ...], [0, 20, 30, 16, 0, 36, ...], [26, 12, 29, 22, 18, 0, ...], [24, 12, 20, 16, 0, 8, ...], [0, 8, 20, 20, 50, 179, ...], ...])
+                                                         +    where <function vad at 0x74e56dbcd6c0> = modelo.vad
+  3245.00ns INFO     cocotb.regression                  running test_vad.aleatoria (2/2)
+                                                            Cuarenta tramas al azar con un 30 % de ciclos sin dato (semilla 53).
+ 12200.00ns WARNING  cocotb.regression                  test_vad.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/59-e9-vad/semilla-3/intento-1/hdl/59-e9-vad/tb/test_vad.py", line 66, in aleatoria
+                                                            await ejecuta(dut, tramas, rng)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/59-e9-vad/semilla-3/intento-1/hdl/59-e9-vad/tb/test_vad.py", line 44, in ejecuta
+                                                            assert sal == modelo.vad(tramas), "distinto del modelo"
+                                                        AssertionError: distinto del modelo
+                                                        assert [] == [(1, 1402), (1, 1196), (1, 1436), (1, 1100), (1, 854), (1, 2184), ...]
+                                                         +  where [(1, 1402), (1, 1196), (1, 1436), (1, 1100), (1, 854), (1, 2184), ...] = <function vad at 0x74e56dbcd6c0>([[13, 247, 33, 232, 2, 22, ...], [126, 9, 28, 30, 176, 14, ...], [11, 154, 216, 193, 64, 25, ...], [41, 34, 23, 131, 30, 21, ...], [12, 20, 134, 194, 37, 18, ...], [29, 148, 195, 243, 246, 208, ...], ...])
+                                                         +    where <function vad at 0x74e56dbcd6c0> = modelo.vad
+ 12200.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_vad.rafaga                FAIL        3245.00           0.03      96716.96  **
+                                                        ** test_vad.aleatoria             FAIL        8955.00           0.04     214022.46  **
+                                                        **************************************************************************************
+                                                        ** TESTS=2 PASS=0 FAIL=2 SKIP=0              12200.00           0.08     160021.46  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/qwen2.5-7b/59-e9-vad/s3-k1/59-e9-vad/icarus-test_vad/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_vad/icarus": {"pasan": 0, "fallan": 2, "segundos": 0.4}}}

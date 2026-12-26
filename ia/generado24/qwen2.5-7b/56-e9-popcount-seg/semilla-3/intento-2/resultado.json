@@ -1,0 +1,32 @@
+{
+ "intento": 2,
+ "segundos_generacion": 8.2,
+ "tokens": 483,
+ "tokens_prompt": 742,
+ "lineas": 34,
+ "objetivo": "popcount_seg",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": false,
+ "simulacion": {
+  "test_popcount_seg/icarus": {
+   "pasan": 0,
+   "fallan": 2,
+   "segundos": 0.5
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 2,
+  "senales": [
+   "c"
+  ],
+  "tipo": "reset",
+  "prueba": "test_popcount_seg"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_popcount_seg.extremos failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_popcount_seg.py\", line 29, in extremos\n                                                            assert sal[modelo.LATENCIA - 1:modelo.LATENCIA - 1 + len(xs)] == ref\n                                                        AssertionError: assert [None, None, None, None, None] == [0, 64, 1, 1, 32]\nINFO     cocotb.regression                  running test_popcount_seg.aleatoria (2/2)\nWARNING  cocotb.regression                  test_popcount_seg.aleatoria failed\n                                                          File \"test_popcount_seg.py\", line 35, in aleatoria\n                                                        AssertionError: assert [None, None, None, None, None, None, ...] == [34, 37, 27, 30, 31, 35, ...]\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_popcount_seg.extremos     FAIL          70.00           0.00      45841.64  **\n                                                        ** test_popcount_seg.aleatoria    FAIL       20020.00           0.29      68167.54  **\n                                                        **************************************************************************************",
+ "segundos_banco": 0.8,
+ "tipo_fallo": "no sintetizable"
+}

@@ -1,0 +1,43 @@
+```yaml
+nombre: suma_ventana
+titulo: Suma de Ventana
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: suma_ventana
+  ficheros: [rtl/suma_ventana.sv]
+parametros:
+  W:     {valor: 12, descripcion: bits}
+  N:     {valor: 8, descripcion: muestras}
+  ARQ:   {valor: 2, descripcion: arquitectura}
+registros:
+  - nombre: FORMA
+    desp: 0x04
+    campos:
+      - {nombre: W, bits: "7-0", acceso: rw, reset: 12, puerto: W, descripcion: Bits de entrada x}
+      - {nombre: N, bits: "15-8", acceso: rw, reset: 8, puerto: N, descripcion: Muestras de la ventana}
+      - {nombre: ARQ, bits: "17-16", acceso: rw, reset: 2, puerto: ARQ, descripcion: Arquitectura}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: ent_val
+      listo: sal_val
+      signo: true
+      reloj: clk
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: "~llena"
+interrupciones: []
+conduits: []
+prueba:
+  parametros: {W: 12, N: 8, ARQ: 2}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: escalón
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[3000] + [0]*3000"}
+      salidas: {y: "modelo.suma_ventana(x, N=N)"}
+```

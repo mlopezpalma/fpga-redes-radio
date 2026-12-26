@@ -1,0 +1,45 @@
+El problema se debe a que la salida `gnt` no está siendo actualizada correctamente cuando hay más de un usuario pidiendo acceso. Aquí tienes el código corregido:
+```verilog
+module prioridad #(parameter N = 4) (
+    input   clk, 
+    input   rst,
+    input [N-1:0] req,
+    output reg [N-1:0] gnt
+);
+
+reg [N-1:0] peticion_anterior;
+always @(posedge clk)
+begin
+    if (rst)
+        begin
+            gnt <= 0;
+            peticion_anterior <= 0;
+        end
+    else
+    begin
+        // Buscar el índice más bajo que pide y no haya pedido antes
+        for (int i = N-1; i >= 0; i--)
+            if (req[i] && !(peticion_anterior[i]))
+                gnt <= (1 << i);
+        peticion_anterior <= req;
+    end
+end
+
+always @(posedge clk)
+begin
+    if (!rst)
+        begin
+            for (int i = 0; i < N; i++)
+                assert ((gnt & (1 << i)) == 0) || (req[i] != 0);
+            assert ((gnt != 0) == (req != 0));
+        end
+end
+
+endmodule
+```
+El cambio principal es la adición de una segunda regla de combinación lógica que verifica las propiedades P1-P3 del capítulo. Esta regla se activa solo cuando el reset no está activado, y verifica que:
+
+*   Si algún usuario está pidiendo acceso, entonces al menos uno de los bits de `gnt` debe estar activo.
+*   Si algún bit de `gnt` está activo, entonces el correspondiente bit de `req` también debe estar activo.
+
+Este código debería pasar correctamente y cumplir con todos los requisitos del problema.

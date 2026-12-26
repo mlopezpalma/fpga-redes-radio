@@ -1,0 +1,54 @@
+Entiendo, parece que el problema es que el flujo `clk` no tiene el puerto `clk_val`. Corrijo esto y proporciono el archivo `ip.yaml` completo:
+
+```yaml
+nombre: led_respira
+titulo: Controlador de LEDs que respiro y parpadean
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: led_respira
+  ficheros: [rtl/led_respira.v]
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: Contador del estado actual}
+flujos:
+  entrada: 
+    - nombre: clk
+      datos: clk
+      valido: clk_val
+      listo: "~llena"
+  salida: 
+    - nombre: led_parpadeo
+      datos: led_parpadeo
+      valido: led_parpadeo_val
+      listo: "~llena"
+    - nombre: led_respira
+      datos: led_respira
+      valido: led_respira_val
+      listo: "~llena"
+prueba:
+  parametros: {N: 12, W: 4}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {clk: "[8192] + [0]*45"}
+      salidas: {led_respira: "salidas(8192, N=N, W=W)"} 
+conduits:
+  - nombre: led_parpadeo
+    puerto: led_parpadeo
+    descripcion: Salida parpadeo del LED
+    reposo: 0
+  - nombre: led_respira
+    puerto: led_respira
+    descripcion: Salida respiración del LED
+    reposo: 0
+```
+
+Ahora el flujo `clk` tiene correctamente definido el puerto `clk_val`, lo que debería resolver el error.

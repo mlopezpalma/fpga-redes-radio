@@ -1,0 +1,88 @@
+nombre: captura_adc
+titulo: Capturador de ADC serie AD7476A
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: captura_adc
+  ficheros: [rtl/captura_regs.v, rtl/captura_spi.v, rtl/captura_adc.v]
+  datos: []  # Asegurarse de que el archivo hexa esté en la carpeta correcta.
+  reloj: clk
+  reset: rst_n
+parametros:
+  N: {valor: 41, descripcion: tomas}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Estado de operación}
+      - {nombre: PATRON, bits: "1", acceso: rw, reset: 0, puerto: patron, descripcion: Modo de operación}
+      - {nombre: IRQ_EN, bits: "2", acceso: rw, reset: 0, puerto: irq_en, descripcion: Habilitar interrupciones}
+  - nombre: DIVISOR
+    desp: 0x08
+    acceso: rw
+    reset: 4
+    campos:
+      - {nombre: valor, bits: "7:0", acceso: r, reset: 0, puerto: divisor, descripcion: Divisor de reloj}
+  - nombre: PERIODO
+    desp: 0x0C
+    acceso: rw
+    reset: 1000
+    campos:
+      - {nombre: valor, bits: "23:0", acceso: r, reset: 0, puerto: periodo, descripcion: Período de operación}
+  - nombre: LONGITUD
+    desp: 0x10
+    acceso: rw
+    reset: 256
+    campos:
+      - {nombre: valor, bits: "15:0", acceso: r, reset: 0, puerto: longitud, descripcion: Longitud de la secuencia}
+  - nombre: ESTADO
+    desp: 0x14
+    acceso: ro
+    campos:
+      - {nombre: PERDIDA, bits: "0", acceso: w1c, reset: 0, puerto: perdida, descripcion: Perdida de muestra}
+  - nombre: MUESTRAS
+    desp: 0x18
+    acceso: ro
+    campos:
+      - {nombre: valor, bits: "31:0", acceso: r, reset: 0, puerto: muestras, descripcion: Número de muestras capturadas}
+  - nombre: PERDIDAS
+    desp: 0x1C
+    acceso: ro
+    campos:
+      - {nombre: valor, bits: "31:0", acceso: r, reset: 0, puerto: perdidas, descripcion: Número de pérdidas de muestra}
+flujos:
+  entrada:
+    - nombre: x
+      datos: adc_sdo
+      valido: tvalid
+      listo: tready
+      signo: true
+  salida:
+    - nombre: y
+      datos: y_data
+      valido: y_val
+      listo: y_ready
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.PERDIDA], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: adc_cs_n, puerto: adc_cs_n, descripcion: Control de habilitación del ADC}
+  - {nombre: adc_sclk, puerto: adc_sclk, descripcion: Reloj de sincronización del ADC}
+prueba:
+  parametros:
+    F_CLK: 2000000
+  bucle:
+    rxd: txd
+  flujo:
+    - nombre: impulso
+      programa:
+        {CTRL.EN: 1}
+      entradas:
+        x: "[32767] + [0]*45"
+      salidas:
+        y: "modelo.y_data(x)"
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+nativo: {bus: axi4lite, prefijo: s_axi_lite_, latencia_lectura: 1, error: true}

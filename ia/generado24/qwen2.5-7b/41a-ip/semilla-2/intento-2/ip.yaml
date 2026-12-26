@@ -1,0 +1,71 @@
+nombre: estereo_sad
+titulo: Estéreo con SAD 3x3
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: estereo_sad
+  ficheros: [rtl/estereo_sad.v]
+  datos: []
+  reloj: clk
+  reset: rst
+parametros:
+  ANCHO: {valor: 160, descripcion: Ancho de la imagen}
+  BPP: {valor: 8, descripcion: Bits por píxel}
+  D: {valor: 16, descripcion: Máxima disparidad}
+registros:
+  - nombre: GEOMETRIA
+    desp: 0x04
+    campos:
+      - {nombre: ANCHO, bits: "16", acceso: ro, reset: 0, puerto: ANCHO, descripcion: Ancho de la imagen}
+      - {nombre: D, bits: "8", acceso: ro, reset: 0, puerto: D, descripcion: Máxima disparidad}
+  - nombre: ESTADO
+    campos:
+      - {nombre: FIN, bits: "1", acceso: ro, reset: 0, puerto: dentro_s, descripcion: Fin de línea}
+flujos:
+  entrada:
+    - nombre: x
+      datos: [izq_e, der_e]
+      valido: sof_e
+      listo: "~llena"
+      usuario: {val_e: val_e, sof_e: sof_e, izq_e: izq_e, der_e: der_e}
+      signo: true
+  salida:
+    - nombre: y
+      datos: [disp_s, sad_s]
+      valido: disp_s_val
+      listo: "0"
+      pide: lee
+      latencia: 10
+      fifo: 32
+      credito: val_e
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: clk, puerto: clk, descripcion: Reloj del diseño}
+prueba:
+  parametros: {ANCHO: 160, BPP: 8, D: 16}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: 
+        CTRL.EN: 1,
+        izq_e: "[32767] + [0]*45",
+        der_e: "[32767] + [0]*45"
+      entradas: {x: "escena(alto=ANCHO, ancho=BPP, sigma=4)[0]"}
+      salidas: {y: "estereo(izq=x[0], der=x[1], d_max=D)"}
+  conduit:
+    - {nombre: onda
+       programa: 
+         PER: 10,
+         CTRL.EN: 1
+       arranque: 1
+       ciclos: 200
+       salidas: n_izq_e: [32767] * ANCHO, n_der_e: [32767] * ANCHO}
+  interrupcion:
+    - {nombre: irq
+       provoca: 
+         registros: {CTRL.EN: 1},
+         flujo: {tx: [90]}
+       ciclos: 300
+       para: {CTRL.EN: 0}
+       borra: izq_e: [0], der_e: [0]}

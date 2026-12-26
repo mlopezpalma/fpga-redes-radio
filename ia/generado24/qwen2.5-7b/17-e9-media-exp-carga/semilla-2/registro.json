@@ -1,0 +1,155 @@
+{
+ "id": "17-e9-media-exp-carga",
+ "capitulo": 17,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_media_exp_carga.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 4.0,
+   "tokens": 214,
+   "tokens_prompt": 1050,
+   "lineas": 32,
+   "objetivo": "media_exp_carga",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_media_exp_carga/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "y_val"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_media_exp_carga"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_media_exp_carga.carga_inicial failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_media_exp_carga.py\", line 43, in carga_inicial\n                                                        AttributeError: 'Logic' object has no attribute 'to_signed'\nINFO     cocotb.regression                  running test_media_exp_carga.aleatoria (2/2)\nWARNING  cocotb.regression                  test_media_exp_carga.aleatoria failed\n                                                          File \"test_media_exp_carga.py\", line 52, in aleatoria\nINFO     cocotb.regression                  ********************************************************************************************\n                                                        ** test_media_exp_carga.carga_inicial   FAIL          40.00           0.00      59621.41  **\n                                                        ** test_media_exp_carga.aleatoria       FAIL          60.00           0.00      12047.72  **\n                                                        ********************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 10.0,
+   "tokens": 584,
+   "tokens_prompt": 1521,
+   "lineas": 32,
+   "objetivo": "media_exp_carga",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_media_exp_carga/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "y_val"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_media_exp_carga"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_media_exp_carga.carga_inicial failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_media_exp_carga.py\", line 43, in carga_inicial\n                                                        AttributeError: 'Logic' object has no attribute 'to_signed'\nINFO     cocotb.regression                  running test_media_exp_carga.aleatoria (2/2)\nWARNING  cocotb.regression                  test_media_exp_carga.aleatoria failed\n                                                          File \"test_media_exp_carga.py\", line 52, in aleatoria\nINFO     cocotb.regression                  ********************************************************************************************\n                                                        ** test_media_exp_carga.carga_inicial   FAIL          40.00           0.00      63920.64  **\n                                                        ** test_media_exp_carga.aleatoria       FAIL          60.00           0.00      12571.49  **\n                                                        ********************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 15.3,
+   "tokens": 876,
+   "tokens_prompt": 2362,
+   "lineas": 32,
+   "objetivo": "media_exp_carga",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_media_exp_carga/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "y_val"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_media_exp_carga"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_media_exp_carga.carga_inicial failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_media_exp_carga.py\", line 43, in carga_inicial\n                                                        AttributeError: 'Logic' object has no attribute 'to_signed'\nINFO     cocotb.regression                  running test_media_exp_carga.aleatoria (2/2)\nWARNING  cocotb.regression                  test_media_exp_carga.aleatoria failed\n                                                          File \"test_media_exp_carga.py\", line 52, in aleatoria\nINFO     cocotb.regression                  ********************************************************************************************\n                                                        ** test_media_exp_carga.carga_inicial   FAIL          40.00           0.00      61185.19  **\n                                                        ** test_media_exp_carga.aleatoria       FAIL          60.00           0.01      10919.06  **\n                                                        ********************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 15.8,
+   "tokens": 872,
+   "tokens_prompt": 3495,
+   "lineas": 32,
+   "objetivo": "media_exp_carga",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_media_exp_carga/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "y_val"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_media_exp_carga"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_media_exp_carga.carga_inicial failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_media_exp_carga.py\", line 43, in carga_inicial\n                                                        AttributeError: 'Logic' object has no attribute 'to_signed'\nINFO     cocotb.regression                  running test_media_exp_carga.aleatoria (2/2)\nWARNING  cocotb.regression                  test_media_exp_carga.aleatoria failed\n                                                          File \"test_media_exp_carga.py\", line 52, in aleatoria\nINFO     cocotb.regression                  ********************************************************************************************\n                                                        ** test_media_exp_carga.carga_inicial   FAIL          40.00           0.00      70921.74  **\n                                                        ** test_media_exp_carga.aleatoria       FAIL          60.00           0.00      12670.55  **\n                                                        ********************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "otro",
+   "segundos_juez": 0.6
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

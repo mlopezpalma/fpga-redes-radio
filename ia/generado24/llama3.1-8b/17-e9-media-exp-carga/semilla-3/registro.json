@@ -1,0 +1,138 @@
+{
+ "id": "17-e9-media-exp-carga",
+ "capitulo": 17,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_media_exp_carga.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 12.7,
+   "tokens": 700,
+   "tokens_prompt": 1025,
+   "lineas": 73,
+   "objetivo": "media_exp_carga",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:32: error: y Unable to assign to unresolved wires.\ngenerado.v:34: error: y Unable to assign to unresolved wires.\ngenerado.v:69: error: Could not find variable ``y_val'' in ``media_exp_carga''\nElaboration failed\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 8.6,
+   "tokens": 480,
+   "tokens_prompt": 1831,
+   "lineas": 60,
+   "objetivo": "media_exp_carga",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_media_exp_carga/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "y_val"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_media_exp_carga"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_media_exp_carga.carga_inicial failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_media_exp_carga.py\", line 43, in carga_inicial\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_media_exp_carga.aleatoria (2/2)\nWARNING  cocotb.regression                  test_media_exp_carga.aleatoria failed\n                                                          File \"test_media_exp_carga.py\", line 52, in aleatoria\n                                                            if int(dut.y_val.value) != v or (v and dut.y.value.to_signed() != y):\n                                                          File \"_logic.py\", line 255, in __int__\n                                                            raise ValueError(f\"Cannot convert {self!r} to int\")\n                                                        ValueError: Cannot convert Logic('X') to int\nINFO     cocotb.regression                  ********************************************************************************************\n                                                        ** test_media_exp_carga.carga_inicial   FAIL          40.00           0.00      67689.80  **\n                                                        ** test_media_exp_carga.aleatoria       FAIL          50.00           0.00      10472.42  **\n                                                        ********************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "reset",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 8.5,
+   "tokens": 460,
+   "tokens_prompt": 2627,
+   "lineas": 62,
+   "objetivo": "media_exp_carga",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_media_exp_carga/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "y_val"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_media_exp_carga"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_media_exp_carga.carga_inicial failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_media_exp_carga.py\", line 43, in carga_inicial\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_media_exp_carga.aleatoria (2/2)\nWARNING  cocotb.regression                  test_media_exp_carga.aleatoria failed\n                                                          File \"test_media_exp_carga.py\", line 52, in aleatoria\n                                                            if int(dut.y_val.value) != v or (v and dut.y.value.to_signed() != y):\n                                                          File \"_logic.py\", line 255, in __int__\n                                                            raise ValueError(f\"Cannot convert {self!r} to int\")\n                                                        ValueError: Cannot convert Logic('X') to int\nINFO     cocotb.regression                  ********************************************************************************************\n                                                        ** test_media_exp_carga.carga_inicial   FAIL          40.00           0.00      64991.40  **\n                                                        ** test_media_exp_carga.aleatoria       FAIL          50.00           0.00      10243.11  **\n                                                        ********************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "reset",
+   "segundos_juez": 0.6
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 7.9,
+   "tokens": 419,
+   "tokens_prompt": 3403,
+   "lineas": 54,
+   "objetivo": "media_exp_carga",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_media_exp_carga/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "y_val"
+    ],
+    "tipo": "latencia",
+    "desfase": -4,
+    "prueba": "test_media_exp_carga"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_media_exp_carga.carga_inicial failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_media_exp_carga.py\", line 43, in carga_inicial\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_media_exp_carga.aleatoria (2/2)\nWARNING  cocotb.regression                  test_media_exp_carga.aleatoria failed\n                                                          File \"test_media_exp_carga.py\", line 52, in aleatoria\n                                                            if int(dut.y_val.value) != v or (v and dut.y.value.to_signed() != y):\n                                                          File \"_logic.py\", line 255, in __int__\n                                                            raise ValueError(f\"Cannot convert {self!r} to int\")\n                                                        ValueError: Cannot convert Logic('X') to int\nINFO     cocotb.regression                  ********************************************************************************************\n                                                        ** test_media_exp_carga.carga_inicial   FAIL          40.00           0.00      55231.84  **\n                                                        ** test_media_exp_carga.aleatoria       FAIL          40.00           0.00       8584.97  **\n                                                        ********************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "latencia",
+   "segundos_juez": 0.6
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

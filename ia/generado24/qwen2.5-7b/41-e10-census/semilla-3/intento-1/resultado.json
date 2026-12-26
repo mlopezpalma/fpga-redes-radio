@@ -1,0 +1,26 @@
+{
+ "intento": 1,
+ "segundos_generacion": 13.2,
+ "tokens": 750,
+ "tokens_prompt": 999,
+ "lineas": 58,
+ "objetivo": "estereo_census",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": false,
+ "simulacion": {
+  "test_census/icarus": {
+   "pasan": 0,
+   "fallan": 2,
+   "segundos": 0.3
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": false
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_census.brillo_distinto failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_census.py\", line 56, in brillo_distinto\n                                                            await arranca(dut)\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: estereo_census contains no child object named sof_e. Did you mean: 'sof_s'?\nINFO     cocotb.regression                  running test_census.aleatoria (2/2)\nWARNING  cocotb.regression                  test_census.aleatoria failed\n                                                          File \"test_census.py\", line 64, in aleatoria\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_census.brillo_distinto    FAIL           0.00           0.02          0.00  **\n                                                        ** test_census.aleatoria          FAIL           0.00           0.00          0.00  **\n                                                        **************************************************************************************",
+ "segundos_banco": 1.0,
+ "tipo_fallo": "no sintetizable"
+}

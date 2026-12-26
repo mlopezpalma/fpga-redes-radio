@@ -1,0 +1,46 @@
+El problema es que `rdata` está declarado como `wire`, lo que significa que no se puede asignar valor a él directamente. En su lugar, podemos crear otro registro para almacenar el dato leído y luego conectarlo a la salida.
+
+Aquí está el código corregido:
+
+```verilog
+module ram #(parameter AW=10, W=16) (
+  input clk,
+  input rst,
+
+  // escritura
+  input we,
+  input [AW-1:0] waddr,
+  input [W-1:0] wdata,
+
+  // lectura
+  input re,
+  input [AW-1:0] raddr,
+
+  output reg rval,   // valor de la salida actual (X si no se lee nada)
+  output reg [W-1:0] rdata  // dato leído (ahora es un registro)
+);
+
+reg [AW-1:0] addr_reg;
+reg [W-1:0] data_reg;
+
+always @(posedge clk) begin
+  if (rst) begin
+    addr_reg <= 0;
+    data_reg <= 0;
+    rval <= 1'b0; // no válida la lectura al inicio
+  end else begin
+    if (we) begin
+      addr_reg <= waddr;
+      data_reg <= wdata;
+    end
+    if (re && addr_reg == raddr) begin
+      rval <= 1'b1; // válida la lectura
+      rdata <= data_reg; // dato leído es el último escrito en esa dirección
+    end
+  end
+end
+
+endmodule
+```
+
+Ahora, `rdata` está declarado como un registro (`reg`) y se puede asignar valor a él. Además, he agregado una condición para que solo se actualice la lectura cuando la dirección de lectura coincide con la dirección almacenada en el registro `addr_reg`.

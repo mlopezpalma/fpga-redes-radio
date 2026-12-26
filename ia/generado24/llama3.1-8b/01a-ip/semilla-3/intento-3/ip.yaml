@@ -1,0 +1,35 @@
+nombre: led_respira
+titulo: LED que respira
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: led_respira
+  ficheros: [rtl/led_respira.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: en
+  fijos: {}
+parametros:
+  N: {valor: 25, descripcion: tomas}
+  W: {valor: 8, expone: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el núcleo}
+  - {nombre: LED, acceso: ro, puerto: led_parpadeo, descripcion: parpadeo}
+  - {nombre: LED, acceso: ro, puerto: led_respira, descripcion: respira}
+conduits:
+  - {nombre: led_parpadeo, puerto: led_parpadeo, descripcion: parpadeo del LED}
+  - {nombre: led_respira, puerto: led_respira, descripcion: respira del LED}
+prueba:
+  parametros: {}
+  bucle: {}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.salidas(12, 25, 8)"}
+interrupciones: []

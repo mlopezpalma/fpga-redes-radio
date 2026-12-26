@@ -1,0 +1,58 @@
+nombre: registrador_adc
+titulo: Registrador ADC de 12 bits con SPI
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: captura_adc
+  ficheros: [rtl/captura_regs.v, rtl/captura_spi.v, rtl/captura_adc.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: adc_cs_n}
+parametros:
+  N:     {valor: 4, descripcion: divisor de la frecuencia de muestreo}
+  F_CLK: {valor: 100000000, expone: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita la captura}
+      - {nombre: PATRON, bits: "1", acceso: rw, reset: 0, puerto: en, descripcion: patron de muestreo}
+      - {nombre: IRQ_EN, bits: "2", acceso: rw, reset: 0, puerto: en, descripcion: habilita la interrupción}
+  - {nombre: DIVISOR, acceso: ro, puerto: divisor, descripcion: valor del campo DIVISOR en el registro CTRL}
+  - {nombre: PERIODO, acceso: ro, puerto: periodo, descripcion: valor del campo PERIODO en el registro CTRL}
+  - {nombre: LONGITUD, acceso: ro, puerto: longitud, descripcion: valor del campo LONGITUD en el registro CTRL}
+  - {nombre: ESTADO.PERDIDA, acceso: w1c, puerto: perdida, descripcion: pone a 1 si se pierde una muestra}
+  - {nombre: MUESTRAS, acceso: ro, puerto: muestras, descripcion: número de muestras capturadas}
+  - {nombre: PERDIDAS, acceso: ro, puerto: perdidas, descripcion: número de muestras perdidas}
+flujos:
+  entrada:
+    - nombre: x
+      datos: sdo
+      valido: tvalid & tready
+      listo: ~llena
+      ultimo: "@cada 4"
+      signo: false
+salida:
+  - nombre: y
+    datos: tdata
+    valido: tvalid
+    listo: "~llena"
+    fifo: 16
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.PERDIDA], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: adc_cs_n, puerto: adc_cs_n, descripcion: puerta CS_N del ADC}
+  - {nombre: adc_sclk, puerto: adc_sclk, descripcion: puerta SCLK del ADC}
+  - {nombre: adc_sdo, puerto: adc_sdo, descripcion: puerta SDO del ADC}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*40"}
+      salidas: {y: "modelo.fir(x)"}
+nativo: {bus: axi4lite, prefijo: s_axi_lite_, latencia_lectura: 1, error: true, fuera_lee_cero: true}

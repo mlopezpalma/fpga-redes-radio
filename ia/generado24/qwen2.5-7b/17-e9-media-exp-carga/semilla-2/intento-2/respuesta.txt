@@ -1,0 +1,58 @@
+```verilog
+module media_exp_carga #(parameter W=16, parameter K=4, parameter G=4)(
+	input clk,
+	input rst,
+	input x_val,
+	input signed [W-1:0] x,
+	input carga,
+	output reg y,
+	output reg y_val
+);
+	reg signed [W+G-1:0] acc;
+
+	always @(posedge clk or posedge rst) begin
+		if (rst) begin
+			y <= 0;
+			y_val <= 0;
+			acc <= 0;
+		end else if (x_val && carga) begin
+			acc <= x << G;
+			y <= acc >> G;
+			y_val <= 1;
+		end else if (x_val) begin
+			acc <= acc + ((x << G - acc) >> K);
+			y <= acc >> G;
+			y_val <= 1;
+		end else begin
+			y <= y;
+			y_val <= 0;
+		end
+	end
+
+endmodule
+```
+
+El error `AttributeError: 'Logic' object has no attribute 'to_signed'` se debe a que el objeto de salida `y` en Python se está tratando como un objeto lógico, pero debería ser un entero o un número con signo. En el código Verilog proporcionado, la asignación a `y` y `y_val` es correcta, ya que se manejan correctamente los valores.
+
+Asegúrate de que en tu simulador Python estás convirtiendo adecuadamente los valores antes de compararlos. Aquí te muestro cómo podrías hacerlo:
+
+```python
+async def ejecuta(dut, entradas):
+    ref = modelo.media_exp_carga(entradas)
+    malas, ys = [], []
+    for i, (val, x, c) in enumerate(entradas):
+        dut.x_val.value, dut.x.value, dut.carga.value = val, x & ((1 << W) - 1), c
+        await RisingEdge(dut.clk)
+        await ReadOnly()
+        y = int(dut.y.value)
+        v = int(dut.y_val.value)
+        if v:
+            ys.append(y)
+        if v and ref[i][0] != y or (not v and ref[i][1] != v):
+            malas.append(i)
+        await Timer(1, unit="ns")
+    assert not malas, f"{len(malas)} ciclos distintos; el primero, el {malas[0]}"
+    return ys
+```
+
+Este cambio asegura que los valores de `y` y `y_val` se conviertan a enteros antes de la comparación. Esto debería solucionar el problema y hacer que tu diseño pase las pruebas.

@@ -1,0 +1,32 @@
+{
+ "intento": 3,
+ "segundos_generacion": 16.0,
+ "tokens": 842,
+ "tokens_prompt": 4146,
+ "lineas": 102,
+ "objetivo": "pid_tustin",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_tustin/icarus": {
+   "pasan": 0,
+   "fallan": 3,
+   "segundos": 0.7
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 6,
+  "senales": [
+   "u"
+  ],
+  "tipo": "reset",
+  "prueba": "test_tustin"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_tustin.escalones failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_tustin.py\", line 84, in escalones\n                                                            raise ValueError(\n                                                        ValueError: Int value (6144) out of range for assignment of 12-bit signal ('kp')\nINFO     cocotb.regression                  running test_tustin.aleatoria (2/3)\nWARNING  cocotb.regression                  test_tustin.aleatoria failed\n                                                          File \"test_tustin.py\", line 99, in aleatoria\n                                                            assert int(dut.val.value) == 1, \"val no sube a la latencia esperada\"\n                                                          File \"handle.py\", line 461, in __getattr__\n                                                            raise AttributeError(f\"{self._path} contains no child object named {name}\")\n                                                        AttributeError: pid_tustin contains no child object named val\nINFO     cocotb.regression                  running test_tustin.lazo_cerrado (3/3)\nWARNING  cocotb.regression                  test_tustin.lazo_cerrado failed\n                                                          File \"test_tustin.py\", line 110, in lazo_cerrado\n                                                        ValueError: Int value (4096) out of range for assignment of 12-bit signal ('kp')\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_tustin.escalones          FAIL          25.00           0.00      42050.87  **\n                                                        ** test_tustin.aleatoria          FAIL          80.00           0.00     145259.37  **\n                                                        ** test_tustin.lazo_cerrado       FAIL          55.00           0.00      13199.13  **\n                                                        **************************************************************************************",
+ "segundos_banco": 2.6,
+ "tipo_fallo": "reset"
+}

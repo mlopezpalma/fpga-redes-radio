@@ -1,0 +1,65 @@
+```yaml
+nombre: biquad
+titulo: Biquad de 18 bits con signo y control por AXI4-Lite
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: biquad_ts
+  ficheros: [rtl/biquad_ts.v]
+  datos: []
+  reloj: clk
+  reset: rst
+parametros:
+  W: {valor: 16, descripcion: bits de precisión}
+  C: {valor: 18, descripcion: coeficientes con FC = C - 2 fraccionarios}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el filtro}
+      - {nombre: MODE, bits: "1", acceso: rw, reset: 0, puerto: modo, descripcion: 0 = redondeo, 1 = truncado}
+      - {nombre: RE, bits: "2", acceso: rw, reset: 0, puerto: re, descripcion: suma error de redondeo al acumulador}
+      - {nombre: SAT, bits: "3", acceso: rw, reset: 0, puerto: sat, descripcion: satura la salida si desborda}
+  - nombre: ESTADO
+    campos:
+      - {nombre: DESB, bits: "15", acceso: w1c, pone: desborde, descripcion: indica desbordamiento de la salida}
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: salidas de control, reposo: 0}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: "pide"
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.DESB], habilita: CTRL.IRQ_EN}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: paso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.biquad(x, coeficientes, CTRL.MODO, CTRL.SAT, W, C)"}
+  conduit:
+    - nombre: onda
+      programa: {PER: 10}
+      arranque: CTRL.EN
+      ciclos: 200
+      salidas: "<dict puerto: lista>"
+  interrupcion:
+    - nombre: irq
+      provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}
+      ciclos: 300
+      para: {CTRL.EN: 0}
+```

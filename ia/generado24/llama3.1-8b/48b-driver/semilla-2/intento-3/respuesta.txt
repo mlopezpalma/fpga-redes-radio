@@ -1,0 +1,25 @@
+El problema es que estás llamando a `LORA_RX_CAMPO` con los argumentos incorrectos. El primer argumento debe ser el valor de la palabra y el segundo argumento debe ser una estructura con los campos `_MSK` y `_POS`. En este caso, debes llamar a `LORA_RX_CAMPO` con `palabras[i]` como el primer argumento y `{ LORA_RX_SF_VALOR_MSK, LORA_RX_SF_VALOR_POS }` como el segundo argumento.
+
+Aquí te dejo el código corregido:
+```c
+#include "hdl/48b-lora/ip/sw/lora_rx.h"
+
+int lora_inicia(uintptr_t base, uint32_t sf) {
+    if (lora_rx_comprueba(base)) return -1;
+    if (sf != lora_rx_sf_valor(base)) return -1;
+    return 0;
+}
+
+int lora_desempaqueta(const uint64_t *palabras, int n, uint32_t sf, uint16_t *simbolos, uint64_t *picos, uint64_t umbral) {
+    int cuenta = 0;
+    for (int i = 0; i < n; i++) {
+        uint8_t simbolo = LORA_RX_CAMPO(palabras[i], { LORA_RX_SF_VALOR_MSK, LORA_RX_SF_VALOR_POS });
+        uint32_t pico = ((palabras[i] >> LORA_RX_SF_VALOR_POS) & ((1 << 33) - 1));
+        if (pico < umbral) cuenta++;
+        simbolos[i] = simbolo;
+        picos[i] = pico;
+    }
+    return cuenta;
+}
+```
+Espero que esto resuelva el problema. Recuerda compilar con `gcc -std=c99 -Wall -Wextra -Werror -c lora_trama.c -I hdl/48b-lora/ip/sw` para generar el objeto correspondiente.

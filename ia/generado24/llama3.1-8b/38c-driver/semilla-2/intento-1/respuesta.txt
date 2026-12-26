@@ -1,0 +1,43 @@
+Aquí te dejo el archivo `pwm_lazo.c` que implementa las funciones solicitadas:
+```c
+#include "hdl/38c-pwm/ip/sw/pwm_centrado.h"
+
+int pwm_inicia(uintptr_t base, uint32_t per, uint32_t tm) {
+    if (per < 2) return -1;
+
+    int resultado = pwm_centrado_comprueba(base);
+    if (resultado != 0) return -1;
+
+    PWM_CENTRADO_REG(base, PWM_CENTRADO_PER_OFS) =
+        PWM_CENTRADO_PON(PWM_CENTRADO_PER_VALOR_POS, per);
+    PWM_CENTRADO_REG(base, PWM_CENTRADO_TM_OFS) =
+        PWM_CENTRADO_PON(PWM_CENTRADO_TM_VALOR_POS, tm);
+
+    PWM_CENTRADO_REG(base, PWM_CENTRADO_CTRL_OFS) |=
+        PWM_CENTRADO_PON(PWM_CENTRADO_CTRL_EN_POS, 1);
+    PWM_CENTRADO_REG(base, PWM_CENTRADO_CTRL_OFS) |=
+        PWM_CENTRADO_PON(PWM_CENTRADO_CTRL_IRQ_EN_POS, 1);
+
+    return 0;
+}
+
+void pwm_valle(uintptr_t base, int32_t u, int32_t umax) {
+    uint32_t ciclo = (u + umax) * PWM_CENTRADO_REG(base, PWM_CENTRADO_PER_OFS) /
+                     (2 * umax);
+    ciclo = (ciclo < 0) ? 0 : ((ciclo > PWM_CENTRADO_REG(base,
+                                                        PWM_CENTRADO_PER_OFS)) ?
+                                 PWM_CENTRADO_REG(base, PWM_CENTRADO_PER_OFS)
+                                 : ciclo);
+
+    PWM_CENTRADO_REG(base, PWM_CENTRADO_ESTADO_OFS) &=
+        ~PWM_CENTRADO_PON(PWM_CENTRADO_ESTADO_VALLE_POS, 1);
+    PWM_CENTRADO_REG(base, PWM_CENTRADO_CICLO_OFS) =
+        PWM_CENTRADO_PON(PWM_CENTRADO_CICLO_VALOR_POS, ciclo);
+
+    PWM_CENTRADO_REG(base, PWM_CENTRADO_ESTADO_OFS) |=
+        PWM_CENTRADO_PON(PWM_CENTRADO_ESTADO_VALLE_POS, 1);
+}
+```
+Este archivo solo incluye las funciones `pwm_inicia` y `pwm_valle`, que implementan las especificaciones dadas. El código utiliza las macros definidas en el archivo `pwm_centrado.h` para acceder a los registros del periférico PWM centrado.
+
+Recuerda compilar con `gcc -std=c99 -Wall -Wextra -Werror -c pwm_lazo.c -I hdl/38c-pwm/ip/sw`.

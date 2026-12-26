@@ -1,0 +1,80 @@
+```yaml
+nombre: motor_red
+titulo: Motor de Red Densa Programable
+version: "1.0"
+nucleo:
+  modulo: motor_red_ts
+  ficheros: [rtl/motor_red_ts.v]
+  datos: []
+  reloj: clk
+  reset: rst
+parametros:
+  P:     {valor: 8, descripcion: neuronas por palabra}
+  LP:    {valor: 3, descripcion: bits para el descriptor de la capa}
+  WA:    {valor: 32, descripcion: bits de los puntajes}
+  AA:    {valor: 8, descripcion: bits de las activaciones}
+  AB:    {valor: 6, descripcion: bits de los sesgos}
+  AD:    {valor: 3, descripcion: bits del descriptor de la capa}
+  AF:    {valor: 6, descripcion: bits para el FIFO de datos}
+  T:     {valor: 16, descripcion: tamaños de ráfaga de memoria externa}
+  AM:    {valor: 20, descripcion: bits del descriptor de la capa}
+  NZ:    {valor: 16, descripcion: bits para los logits}
+registros:
+  - nombre: CFG_DIR
+    desp: 0x04
+    acceso: rw
+    reset: 0
+    puerto: cfg_dir[11:0]
+    campos:
+      - {nombre: DESCRIPTOR, bits: "11:3", acceso: ro}
+      - {nombre: SILENCE, bits: "2", acceso: w1c}
+      - {nombre: BIAS, bits: "1", acceso: ro}
+  - nombre: CFG_DATO
+    desp: 0x08
+    acceso: rw
+    reset: 0
+    puerto: cfg_dato[31:0]
+    campos:
+      - {nombre: DATA, bits: "31:0", acceso: w1c}
+  - nombre: CTRL
+    desp: 0xC
+    acceso: ro
+    reset: 0
+    campos:
+      - {nombre: IRQ_STATE, bits: "3:0", acceso: ro}
+flujos:
+  entrada:
+    - nombre: IMG
+      datos: ent_dato[7*P-1:0]
+      valido: ent_val
+      listo: listo
+interrupciones:
+  - {nombre: IRQ, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - nombre: mem_pide
+    puerto: mem_pide
+    descripcion: petición de ráfaga válida
+  - nombre: mem_dir[AM-1:0]
+    puerto: mem_dir[19:0]
+    descripcion: descriptor de la capa
+  - nombre: mem_lon[7:0]
+    puerto: mem_lon[7:0]
+    descripcion: longitud de la ráfaga en palabras
+  - nombre: mem_acepta
+    puerto: mem_acepta
+    descripcion: aceptación de la ráfaga
+  - nombre: mem_val
+    puerto: mem_val
+    descripcion: validación del dato
+  - nombre: mem_dato[8*P-1:0]
+    puerto: mem_dato[63:0]
+    descripcion: datos de la ráfaga en orden
+prueba:
+  parametros: {P: 8, LP: 3, WA: 32, AA: 8, AB: 6, AD: 3, AF: 6, T: 16, AM: 20, NZ: 16}
+  bucle: {}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: ent_dato[7*P-1:0]: "[32767] + [0]*45"
+      salidas: val_sal: "modelo.ciclos_formula(forma(red), T, AF, P)", clase: "red([0]*784, modelo.capas)[0]", punt: "red([0]*784, modelo.capas)[1]"
+```

@@ -1,0 +1,78 @@
+{
+ "id": "12a-integracion",
+ "capitulo": 12,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "carga.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 9.2,
+   "tokens": 523,
+   "tokens_prompt": 907,
+   "espera_cerrojo": 0.0,
+   "lineas": 61,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "autoprueba.c: In function ‘main’:\nautoprueba.c:16:16: error: implicit declaration of function ‘CARGA_ESTADO_FIN’; did you mean ‘CARGA_ESTADO_OFS’? [-Werror=implicit-function-declaration]\n   16 |         while (CARGA_ESTADO_FIN(uintptr_t(base)) == 0) {\n      |                ^~~~~~~~~~~~~~~~\n      |                CARGA_ESTADO_OFS\nautoprueba.c:16:33: error: expected expression before ‘uintptr_t’\n   16 |         while (CARGA_ESTADO_FIN(uintptr_t(base)) == 0) {\n      |                                 ^~~~~~~~~\nautoprueba.c:17:13: error: implicit declaration of function ‘usleep’; did you mean ‘sleep’? [-Werror=implicit-function-declaration]\n   17 |             usleep(1000); // Espera un microsegundo\n      |             ^~~~~~\n      |             sleep\nautoprueba.c:38:63: error: ‘errno’ undeclared (first use in this function)\n   38 |         while (read(fd, &esperada, sizeof(uint32_t)) == -1 && errno != EINTR) {\n      |                                                               ^~~~~\nautoprueba.c:7:1: note: ‘errno’ is defined in header ‘<errno.h>’; did you forget to ‘#include <errno.h>’?\n    6 | #include \"carga.h\"\n  +++ |+#include <errno.h>\n    7 | \nautoprueba.c:38:63: note: each undeclared identifier is reported only once for each function it appears in\n   38 |         while (read(fd, &esperada, sizeof(uint32_t)) == -1 && errno != EINTR) {\n      |                                                               ^~~~~\nautoprueba.c:38:72: error: ‘EINTR’ undeclared (first use in this function)\n   38 |         while (read(fd, &esperada, sizeof(uint32_t)) == -1 && errno != EINTR) {\n      |                                                                        ^~~~~\nautoprueba.c:49:13: error: implicit declaration of function ‘CARGA_FIRMA_valor’; did you mean ‘carga_firma_valor’? [-Werror=implicit-function-declaration]\n   49 |         if (CARGA_FIRMA_valor(base) == esperada) {\n      |             ^~~~~~~~~~~~~~~~~\n      |             carga_firma_valor\nautoprueba.c:49:37: error: comparison of integer expressions of different signedness: ‘int’ and ‘uint32_t’ {aka ‘unsigned int’} [-Werror=sign-compare]\n   49 |         if (CARGA_FIRMA_valor(base) == esperada) {\n      |                                     ^~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 9.7,
+   "tokens": 529,
+   "tokens_prompt": 2111,
+   "espera_cerrojo": 0.0,
+   "lineas": 63,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "autoprueba.c: In function ‘main’:\nautoprueba.c:18:16: error: implicit declaration of function ‘CARGA_ESTADO_FIN’; did you mean ‘CARGA_ESTADO_OFS’? [-Werror=implicit-function-declaration]\n   18 |         while (CARGA_ESTADO_FIN(base) == 0) {\n      |                ^~~~~~~~~~~~~~~~\n      |                CARGA_ESTADO_OFS\nautoprueba.c:19:13: error: implicit declaration of function ‘usleep’; did you mean ‘sleep’? [-Werror=implicit-function-declaration]\n   19 |             usleep(1000); // Espera un microsegundo\n      |             ^~~~~~\n      |             sleep\nautoprueba.c:51:13: error: implicit declaration of function ‘CARGA_FIRMA_VALOR’; did you mean ‘CARGA_FIRMA_VALOR_POS’? [-Werror=implicit-function-declaration]\n   51 |         if (CARGA_FIRMA_VALOR(base) == esperada) {\n      |             ^~~~~~~~~~~~~~~~~\n      |             CARGA_FIRMA_VALOR_POS\nautoprueba.c:51:37: error: comparison of integer expressions of different signedness: ‘int’ and ‘uint32_t’ {aka ‘unsigned int’} [-Werror=sign-compare]\n   51 |         if (CARGA_FIRMA_VALOR(base) == esperada) {\n      |                                     ^~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 9.7,
+   "tokens": 529,
+   "tokens_prompt": 3026,
+   "espera_cerrojo": 0.0,
+   "lineas": 63,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "autoprueba.c: In function ‘main’:\nautoprueba.c:18:16: error: implicit declaration of function ‘CARGA_ESTADO_FIN’; did you mean ‘CARGA_ESTADO_OFS’? [-Werror=implicit-function-declaration]\n   18 |         while (CARGA_ESTADO_FIN(base) == 0) {\n      |                ^~~~~~~~~~~~~~~~\n      |                CARGA_ESTADO_OFS\nautoprueba.c:19:13: error: implicit declaration of function ‘usleep’; did you mean ‘sleep’? [-Werror=implicit-function-declaration]\n   19 |             usleep(1000); // Espera un microsegundo\n      |             ^~~~~~\n      |             sleep\nautoprueba.c:51:13: error: implicit declaration of function ‘CARGA_FIRMA_VALOR’; did you mean ‘CARGA_FIRMA_VALOR_POS’? [-Werror=implicit-function-declaration]\n   51 |         if (CARGA_FIRMA_VALOR(base) == esperada) {\n      |             ^~~~~~~~~~~~~~~~~\n      |             CARGA_FIRMA_VALOR_POS\nautoprueba.c:51:37: error: comparison of integer expressions of different signedness: ‘int’ and ‘uint32_t’ {aka ‘unsigned int’} [-Werror=sign-compare]\n   51 |         if (CARGA_FIRMA_VALOR(base) == esperada) {\n      |                                     ^~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 10.1,
+   "tokens": 532,
+   "tokens_prompt": 3941,
+   "espera_cerrojo": 0.0,
+   "lineas": 63,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "autoprueba.c: In function ‘main’:\nautoprueba.c:18:16: error: implicit declaration of function ‘CARGA_ESTADO_FIN’; did you mean ‘CARGA_ESTADO_OFS’? [-Werror=implicit-function-declaration]\n   18 |         while (CARGA_ESTADO_FIN(base) == 0) {\n      |                ^~~~~~~~~~~~~~~~\n      |                CARGA_ESTADO_OFS\nautoprueba.c:19:13: error: implicit declaration of function ‘usleep’; did you mean ‘sleep’? [-Werror=implicit-function-declaration]\n   19 |             usleep(1000); // Espera un microsegundo\n      |             ^~~~~~\n      |             sleep\nautoprueba.c:51:13: error: implicit declaration of function ‘CARGA_FIRMA_VALOR’; did you mean ‘CARGA_FIRMA_VALOR_POS’? [-Werror=implicit-function-declaration]\n   51 |         if (CARGA_FIRMA_VALOR(base) == esperada) {\n      |             ^~~~~~~~~~~~~~~~~\n      |             CARGA_FIRMA_VALOR_POS\nautoprueba.c:51:37: error: comparison of integer expressions of different signedness: ‘int’ and ‘uint32_t’ {aka ‘unsigned int’} [-Werror=sign-compare]\n   51 |         if (CARGA_FIRMA_VALOR(base) == esperada) {\n      |                                     ^~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true
+}

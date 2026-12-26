@@ -1,0 +1,63 @@
+```yaml
+nombre: fft
+titulo: FFT de 256 puntos
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: fft_sdf
+  ficheros: [rtl/fft_sdf.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  N:     {valor: 256, descripcion: puntos}
+  W:     {valor: 16, descripcion: bits con signo}
+  ESCALA: {valor: -1, descripcion: escala}
+  INVERSA: {valor: 0, descripcion: inversa}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el cauce}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: ocupación del FIFO de salida}
+flujos:
+  entrada:
+    - nombre: x
+      datos: [re, im]
+      valido: ent_val
+      listo: ent_re
+      signo: true
+  salida:
+    - nombre: y
+      datos: [sal_re, sal_im]
+      valido: sal_val
+      listo: sal_ini
+      pide: lee
+      latencia: "2N + 3·log2 N + 1"
+      fifo: 64
+      credito: ent_re
+interrupciones:
+  - {nombre: irq, fuente: [CUENTA], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: clk, puerto: clk, descripcion: reloj del diseño}
+prueba:
+  parametros: {F_CLK: 200000000, N: 256, W: 16, ESCALA: -1, INVERSA: 0}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: tonos
+      programa: |
+        from random import randint
+        x = [randint(-32768, 32767) for _ in range(256)]
+        y = modelo.fft(x)
+      entradas: {x: "y"}
+    - nombre: ruido
+      programa: |
+        from random import randrange
+        x = [randrange(-32768, 32767 + 1) for _ in range(256)]
+      entradas: {x: "x"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

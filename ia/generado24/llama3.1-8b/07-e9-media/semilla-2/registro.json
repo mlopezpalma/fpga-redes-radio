@@ -1,0 +1,84 @@
+{
+ "id": "07-e9-media",
+ "capitulo": 7,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_media.py",
+  "tb/test_n16.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 10.2,
+   "tokens": 427,
+   "tokens_prompt": 1667,
+   "lineas": 32,
+   "objetivo": "media_ventana",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.sv:15: warning: implicit definition of wire 'suma'.\ngenerado.sv:10: error: port ``suma'' is not a port of suma.\ngenerado.sv:28: error: y is not a valid l-value in media_ventana.\ngenerado.sv:7:      : y is declared here as wire.\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 6.5,
+   "tokens": 356,
+   "tokens_prompt": 2222,
+   "lineas": 35,
+   "objetivo": "media_ventana",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.sv:15: warning: implicit definition of wire 'suma_out'.\ngenerado.sv:10: error: port ``suma'' is not a port of suma.\ngenerado.sv:31: error: y is not a valid l-value in media_ventana.\ngenerado.sv:7:      : y is declared here as wire.\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 6.9,
+   "tokens": 375,
+   "tokens_prompt": 2707,
+   "lineas": 35,
+   "objetivo": "media_ventana",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.sv:15: warning: implicit definition of wire 'suma_out'.\ngenerado.sv:18: suma_out definition conflicts with definition at generado.sv:15.\ngenerado.sv:24: syntax error\ngenerado.sv:24: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 6.8,
+   "tokens": 367,
+   "tokens_prompt": 3187,
+   "lineas": 37,
+   "objetivo": "media_ventana",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.sv:15: warning: implicit definition of wire 'suma_out'.\ngenerado.sv:22: syntax error\ngenerado.sv:22: error: malformed statement\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

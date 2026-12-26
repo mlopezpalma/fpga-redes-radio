@@ -1,0 +1,14 @@
+{
+ "intento": 1,
+ "segundos_generacion": 5.2,
+ "tokens": 286,
+ "tokens_prompt": 757,
+ "espera_cerrojo": 0.0,
+ "lineas": 33,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": ":32:33: note: in definition of macro ‘CIC_CAMPO’\n   32 | #define CIC_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                 ^\ncic_driver.c:19:39: error: ‘CIC_FORMA_M_MSK_POS’ undeclared (first use in this function); did you mean ‘CIC_FORMA_M_MSK’?\n   19 |     return CIC_CAMPO(CIC_FORMA(base), CIC_FORMA_M_MSK);\n      |                                       ^~~~~~~~~~~~~~~\ncic.h:32:45: note: in definition of macro ‘CIC_CAMPO’\n   32 | #define CIC_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                             ^\ncic_driver.c: In function ‘cic_estado_ocupacion’:\ncic_driver.c:23:40: error: ‘CIC_ESTADO_OCUPACION_MSK_MSK’ undeclared (first use in this function); did you mean ‘CIC_ESTADO_OCUPACION_MSK’?\n   23 |     return CIC_CAMPO(CIC_ESTADO(base), CIC_ESTADO_OCUPACION_MSK);\n      |                                        ^~~~~~~~~~~~~~~~~~~~~~~~\ncic.h:32:33: note: in definition of macro ‘CIC_CAMPO’\n   32 | #define CIC_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                 ^\ncic_driver.c:23:40: error: ‘CIC_ESTADO_OCUPACION_MSK_POS’ undeclared (first use in this function); did you mean ‘CIC_ESTADO_OCUPACION_POS’?\n   23 |     return CIC_CAMPO(CIC_ESTADO(base), CIC_ESTADO_OCUPACION_MSK);\n      |                                        ^~~~~~~~~~~~~~~~~~~~~~~~\ncic.h:32:45: note: in definition of macro ‘CIC_CAMPO’\n   32 | #define CIC_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                             ^\ncic_driver.c: In function ‘cic_ganancia’:\ncic_driver.c:31:19: error: expected ‘;’ before ‘pow’\n   31 |     return (r * m)pow(1.0, n);\n      |                   ^~~\n      |                   ;\ncic_driver.c:28:14: error: unused variable ‘n’ [-Werror=unused-variable]\n   28 |     uint32_t n = cic_forma_n(base);\n      |              ^\ncic_driver.c: In function ‘cic_forma_r’:\ncic_driver.c:12:1: error: control reaches end of non-void function [-Werror=return-type]\n   12 | }\n      | ^\ncic_driver.c: In function ‘cic_forma_n’:\ncic_driver.c:16:1: error: control reaches end of non-void function [-Werror=return-type]\n   16 | }\n      | ^\ncic_driver.c: In function ‘cic_forma_m’:\ncic_driver.c:20:1: error: control reaches end of non-void function [-Werror=return-type]\n   20 | }\n      | ^\ncic_driver.c: In function ‘cic_estado_ocupacion’:\ncic_driver.c:24:1: error: control reaches end of non-void function [-Werror=return-type]\n   24 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

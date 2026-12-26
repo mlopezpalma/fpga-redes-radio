@@ -1,0 +1,79 @@
+{
+ "id": "18a-integrador-integracion",
+ "capitulo": 18,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "integrador.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 8.7,
+   "tokens": 479,
+   "tokens_prompt": 901,
+   "espera_cerrojo": 0.0,
+   "lineas": 36,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "trl_irq_en(base, INTEGRADOR_PON(INTEGRADOR_CTRL_IRQ_EN_POS, 1));\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~\n      |     integrador_pon_ctrl_irq_en\nIn file included from integrador_driver.c:1:\nintegrador_driver.c:21:53: error: ‘INTEGRADOR_CTRL_IRQ_EN_POS_POS’ undeclared (first use in this function); did you mean ‘INTEGRADOR_CTRL_IRQ_EN_POS’?\n   21 |     INTEGRADOR_pon_ctrl_irq_en(base, INTEGRADOR_PON(INTEGRADOR_CTRL_IRQ_EN_POS, 1));\n      |                                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~\nintegrador.h:40:49: note: in definition of macro ‘INTEGRADOR_PON’\n   40 | #define INTEGRADOR_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                 ^\nintegrador_driver.c:21:53: error: ‘INTEGRADOR_CTRL_IRQ_EN_POS_MSK’ undeclared (first use in this function); did you mean ‘INTEGRADOR_CTRL_IRQ_EN_POS’?\n   21 |     INTEGRADOR_pon_ctrl_irq_en(base, INTEGRADOR_PON(INTEGRADOR_CTRL_IRQ_EN_POS, 1));\n      |                                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~\nintegrador.h:40:60: note: in definition of macro ‘INTEGRADOR_PON’\n   40 | #define INTEGRADOR_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                            ^\nintegrador_driver.c: In function ‘integ_saturo’:\nintegrador_driver.c:32:77: error: ‘INTEGRADOR_ESTADO_SATURO_POS_MSK’ undeclared (first use in this function); did you mean ‘INTEGRADOR_ESTADO_SATURO_POS’?\n   32 |     int sat = INTEGRADOR_CAMPO(INTEGRADOR_REG(base, INTEGRADOR_ESTADO_OFS), INTEGRADOR_ESTADO_SATURO_POS);\n      |                                                                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\nintegrador.h:39:40: note: in definition of macro ‘INTEGRADOR_CAMPO’\n   39 | #define INTEGRADOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                        ^\nintegrador_driver.c:32:77: error: ‘INTEGRADOR_ESTADO_SATURO_POS_POS’ undeclared (first use in this function); did you mean ‘INTEGRADOR_ESTADO_SATURO_POS’?\n   32 |     int sat = INTEGRADOR_CAMPO(INTEGRADOR_REG(base, INTEGRADOR_ESTADO_OFS), INTEGRADOR_ESTADO_SATURO_POS);\n      |                                                                             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\nintegrador.h:39:52: note: in definition of macro ‘INTEGRADOR_CAMPO’\n   39 | #define INTEGRADOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                                    ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 21.3,
+   "tokens": 1159,
+   "tokens_prompt": 2068,
+   "espera_cerrojo": 0.0,
+   "lineas": 54,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": true,
+   "a_mano": [],
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "No incluye la cabecera generada (integrador.h). Faltan las funciones pedidas: integ_inicia, integ_lee, integ_saturo.",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 29.3,
+   "tokens": 1583,
+   "tokens_prompt": 3298,
+   "espera_cerrojo": 0.0,
+   "lineas": 85,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "nombre que no está en la cabecera",
+   "errores": "DOR_CAMPO(INTEGRADOR_REG(base, INTEGRADOR_ESTADO_OFS), INTEGRADOR_ESTADO_SATURO_POS);\n      |                                                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\nintegrador.h:39:52: note: in definition of macro ‘INTEGRADOR_CAMPO’\n   39 | #define INTEGRADOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                                    ^\nintegrador_driver.c: In function ‘integrador_estado_sat’:\nintegrador_driver.c:49:74: error: ‘INTEGRADOR_ESTADO_SATURO_POS_MSK’ undeclared (first use in this function); did you mean ‘INTEGRADOR_ESTADO_SATURO_POS’?\n   49 |     return INTEGRADOR_CAMPO(INTEGRADOR_REG(base, INTEGRADOR_ESTADO_OFS), INTEGRADOR_ESTADO_SATURO_POS);\n      |                                                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\nintegrador.h:39:40: note: in definition of macro ‘INTEGRADOR_CAMPO’\n   39 | #define INTEGRADOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                        ^\nintegrador_driver.c:49:74: error: ‘INTEGRADOR_ESTADO_SATURO_POS_POS’ undeclared (first use in this function); did you mean ‘INTEGRADOR_ESTADO_SATURO_POS’?\n   49 |     return INTEGRADOR_CAMPO(INTEGRADOR_REG(base, INTEGRADOR_ESTADO_OFS), INTEGRADOR_ESTADO_SATURO_POS);\n      |                                                                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\nintegrador.h:39:52: note: in definition of macro ‘INTEGRADOR_CAMPO’\n   39 | #define INTEGRADOR_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                                    ^\nintegrador_driver.c: In function ‘integrador_ctrl_en’:\nintegrador_driver.c:18:1: error: control reaches end of non-void function [-Werror=return-type]\n   18 | }\n      | ^\nintegrador_driver.c: In function ‘integrador_ctrl_resta’:\nintegrador_driver.c:26:1: error: control reaches end of non-void function [-Werror=return-type]\n   26 | }\n      | ^\nintegrador_driver.c: In function ‘integrador_ctrl_irq_en’:\nintegrador_driver.c:34:1: error: control reaches end of non-void function [-Werror=return-type]\n   34 | }\n      | ^\nintegrador_driver.c: In function ‘integrador_estado_saturo’:\nintegrador_driver.c:42:1: error: control reaches end of non-void function [-Werror=return-type]\n   42 | }\n      | ^\nintegrador_driver.c: In function ‘integrador_estado_sat’:\nintegrador_driver.c:50:1: error: control reaches end of non-void function [-Werror=return-type]\n   50 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 33.2,
+   "tokens": 1686,
+   "tokens_prompt": 5571,
+   "espera_cerrojo": 0.0,
+   "lineas": 85,
+   "gcc": "gcc -std=c99 -Wall -Werror -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": " INTEGRATOR_ESTADO_SATURO_POS) & INTEGRATOR_ESTADO_SATURO_MSK;\n      |                                  ^~~~~~~~~~~~~~~~~~~~~\n      |                                  INTEGRADOR_ESTADO_OFS\nintegrador_driver.c:49:60: error: ‘INTEGRATOR_ESTADO_SATURO_POS’ undeclared (first use in this function); did you mean ‘INTEGRADOR_ESTADO_SATURO_POS’?\n   49 |     return (INTEGRATOR_REG(base, INTEGRATOR_ESTADO_OFS) >> INTEGRATOR_ESTADO_SATURO_POS) & INTEGRATOR_ESTADO_SATURO_MSK;\n      |                                                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\n      |                                                            INTEGRADOR_ESTADO_SATURO_POS\nintegrador_driver.c:49:92: error: ‘INTEGRATOR_ESTADO_SATURO_MSK’ undeclared (first use in this function); did you mean ‘INTEGRADOR_ESTADO_SATURO_MSK’?\n   49 |     return (INTEGRATOR_REG(base, INTEGRATOR_ESTADO_OFS) >> INTEGRATOR_ESTADO_SATURO_POS) & INTEGRATOR_ESTADO_SATURO_MSK;\n      |                                                                                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\n      |                                                                                            INTEGRADOR_ESTADO_SATURO_MSK\nintegrador_driver.c: In function ‘integ_inicia’:\nintegrador_driver.c:59:26: error: ‘INTEGRATOR_ACUM_OFS’ undeclared (first use in this function); did you mean ‘INTEGRADOR_ACUM_OFS’?\n   59 |     INTEGRATOR_REG(base, INTEGRATOR_ACUM_OFS) = 0;\n      |                          ^~~~~~~~~~~~~~~~~~~\n      |                          INTEGRADOR_ACUM_OFS\nintegrador_driver.c: In function ‘integ_lee’:\nintegrador_driver.c:76:42: error: ‘INTEGRATOR_ACUM_OFS’ undeclared (first use in this function); did you mean ‘INTEGRADOR_ACUM_OFS’?\n   76 |     uint32_t acum = INTEGRATOR_REG(base, INTEGRATOR_ACUM_OFS);\n      |                                          ^~~~~~~~~~~~~~~~~~~\n      |                                          INTEGRADOR_ACUM_OFS\nintegrador_driver.c: In function ‘integrador_ctrl_irq_en’:\nintegrador_driver.c:34:1: error: control reaches end of non-void function [-Werror=return-type]\n   34 | }\n      | ^\nintegrador_driver.c: In function ‘integrador_estado_saturo’:\nintegrador_driver.c:42:1: error: control reaches end of non-void function [-Werror=return-type]\n   42 | }\n      | ^\nintegrador_driver.c: In function ‘integrador_estado_sat’:\nintegrador_driver.c:50:1: error: control reaches end of non-void function [-Werror=return-type]\n   50 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true
+}

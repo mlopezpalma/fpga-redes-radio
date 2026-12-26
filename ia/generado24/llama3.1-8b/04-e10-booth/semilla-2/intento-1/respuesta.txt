@@ -1,0 +1,53 @@
+Aquí está el código en Verilog-2005 sintetizable:
+```verilog
+module booth #(parameter W = 16) (
+    input clk,
+    input rst,
+    input inicio,
+    input signed [W-1:0] a,
+    input signed [W-1:0] b,
+    output reg signed [(2*W)-1:0] p,
+    output reg listo
+);
+
+reg [(W/2)-1:0] acum;
+reg [(W-1):0] am;
+
+always @(posedge clk) begin
+    if (rst == 1) begin
+        acum <= 0;
+        am <= 0;
+    end else if (inicio == 1) begin
+        listo <= 0;
+        p <= 0;
+        acum <= 0;
+        am <= a;
+    end else begin
+        casez ({b[W-3:W-2], b[W-1:W]})
+            4'b000 : acum <= acum + am; // suma al acumulador 0
+            4'b001 : acum <= acum - am; // resta al acumulador 0
+            4'b010 : acum <= acum + 2*am; // suma 2 al acumulador 0
+            4'b011 : acum <= acum - 2*am; // resta 2 al acumulador 0
+            default: begin
+                am <= am >> 2;
+                acum <= acum << 1;
+            end
+        endcase
+        if (acum[W/2-1] != 0) listo <= 1;
+    end
+end
+
+always @(posedge clk) begin
+    if (rst == 1) p <= 0;
+    else if (listo == 1) p <= acum << (W/2);
+end
+
+endmodule
+```
+Este código define un módulo llamado `booth` que toma como entrada los operandos `a` y `b`, el reloj `clk`, el señal de inicio `inicio` y la señal de reset `rst`. La salida del módulo es el producto `p` con signo, que se registra en cada ciclo.
+
+El módulo utiliza un acumulador `acum` para almacenar los resultados intermedios y un multiplicando `am` que se desplaza dos bits a la izquierda en cada paso. El procesamiento de los dígitos de Booth se realiza mediante un caso con valor extendido (casez) sobre los tres bits menos significativos del multiplicador.
+
+El módulo también incluye una salida registrada `listo` que se pone a 1 cuando el producto está disponible.
+
+Espero que esto sea lo que estabas buscando. ¡Si tienes alguna pregunta o necesitas más ayuda, no dudes en preguntar!

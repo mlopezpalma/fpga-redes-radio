@@ -1,0 +1,32 @@
+{
+ "intento": 3,
+ "segundos_generacion": 15.2,
+ "tokens": 821,
+ "tokens_prompt": 3046,
+ "lineas": 49,
+ "objetivo": "integrador_xs",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": false,
+ "simulacion": {
+  "test_integrador_xs/icarus": {
+   "pasan": 0,
+   "fallan": 5,
+   "segundos": 0.2
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 2,
+  "senales": [
+   "y"
+  ],
+  "tipo": "reset",
+  "prueba": "test_integrador_xs"
+ },
+ "errores_sim": "!= ref[k][0] or int(dut.sat.value) != ref[k][1]:\n                                                          File \"_logic_array.py\", line 806, in to_signed\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_integrador_xs.extremos (2/5)\nWARNING  cocotb.regression                  test_integrador_xs.extremos failed\n                                                          File \"test_integrador_xs.py\", line 57, in extremos\nINFO     cocotb.regression                  running test_integrador_xs.huecos_y_reset (3/5)\nWARNING  cocotb.regression                  test_integrador_xs.huecos_y_reset failed\n                                                          File \"test_integrador_xs.py\", line 66, in huecos_y_reset\nINFO     cocotb.regression                  running test_integrador_xs.aleatoria (4/5)\nWARNING  cocotb.regression                  test_integrador_xs.aleatoria failed\n                                                          File \"test_integrador_xs.py\", line 75, in aleatoria\nINFO     cocotb.regression                  running test_integrador_xs.frontera (5/5)\nWARNING  cocotb.regression                  test_integrador_xs.frontera failed\n                                                          File \"test_integrador_xs.py\", line 86, in frontera\nINFO     cocotb.regression                  *******************************************************************************************\n                                                        ** test_integrador_xs.saturacion       FAIL          20.00           0.00      39543.98  **\n                                                        ** test_integrador_xs.extremos         FAIL          30.00           0.00     107217.53  **\n                                                        ** test_integrador_xs.huecos_y_reset   FAIL          30.00           0.00      40385.22  **\n                                                        ** test_integrador_xs.aleatoria        FAIL          30.00           0.01       3698.50  **\n                                                        ** test_integrador_xs.frontera         FAIL          30.00           0.00     118359.52  **\n                                                        *******************************************************************************************",
+ "segundos_banco": 0.6,
+ "tipo_fallo": "no sintetizable"
+}

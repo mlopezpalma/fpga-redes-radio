@@ -1,0 +1,64 @@
+nombre: lora_rx
+titulo: Núcleo de recepción LoRa sin modulación
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: lora_rx
+  ficheros: [rtl/lora_rx.v]
+  datos: [rtl/chirp_sf7.hex, rtl/w8.hex, rtl/w128.hex]
+  reloj: clk
+  reset: rst
+parametros:
+  - {nombre: SF, valor: 7, descripcion: "Número de bits del chirp"}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: "Habilita el núcleo"}
+  - nombre: ESTADO
+    campos:
+      - {nombre: FIN, bits: "0", acceso: ro, puerto: fin, descripcion: "Indica la finalización de un símbolo"}
+flujos:
+  entrada:
+    - nombre: x
+      datos: [ent_re, ent_im]
+      valido: ent_val
+      listo: "~llena"
+      signo: true
+  salida:
+    - nombre: sim
+      datos: [sim, pico]
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - nombre: clk
+    puerto: clk
+    descripcion: "Reloj del núcleo"
+    reposo: 0
+prueba:
+  parametros: {SF: 7, F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: chirps
+      programa:
+        CTRL.EN: 1
+        ent_re: "[32767] + [0]*45"
+        ent_im: "[-32767] + [-0]*45"
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {sim: modelo.chirp([0, 1, 64, 127, 5, 99], SF)}
+    - nombre: ruido
+      programa:
+        ent_re: "modelo.con_ruido([32767] + [0]*112, -5, 0)"
+        ent_im: "[-32767] + [-0]*112"
+      entradas: {x: "[32767] + [0]*112"}
+      salidas: {sim: modelo.demodula(xr="ent_re", xi="ent_im", SF=SF)}
+  conduit:
+    - nombre: fin
+      programa:
+        PER: 10
+        arranque: CTRL.EN
+        ciclos: 200
+        salidas: "{'sim': sim, 'pico': pico}"
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {x: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}

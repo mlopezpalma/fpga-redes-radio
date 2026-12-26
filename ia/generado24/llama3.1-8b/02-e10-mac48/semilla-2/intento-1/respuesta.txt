@@ -1,0 +1,56 @@
+Aquí está el módulo `mac` en Verilog-2005 sintetizable:
+```verilog
+module mac(
+  input clk,
+  input rst,
+  input en,
+  input clr,
+  input signed [WA-1:0] a,
+  input signed [WB-1:0] b,
+  output reg signed [WACC-1:0] acc,
+  output reg val
+);
+
+reg [WA-1:0] r_a, r_b;
+wire [WA+WB-2:0] producto;
+
+assign producto = {a, b};
+
+always @(posedge clk) begin
+  if (rst)
+    r_a <= 0;
+  else if (en && !clr)
+    r_a <= a;
+end
+
+always @(posedge clk) begin
+  if (rst)
+    r_b <= 0;
+  else if (en && !clr)
+    r_b <= b;
+end
+
+always @(posedge clk) begin
+  if (rst || (!en && !clr))
+    acc <= 0;
+  else if (en && clr)
+    acc <= {r_a * r_b, WA+WB-1};
+end
+
+always @(posedge clk) begin
+  if (rst)
+    val <= 0;
+  else if (rst == 0)
+    val <= en;
+end
+
+endmodule
+```
+Este módulo tiene los siguientes componentes:
+
+* Los registros de a y b (`r_a` y `r_b`) se actualizan solo cuando el señal `en` es alta y la señal `clr` es baja.
+* El producto de a y b (`producto`) se calcula mediante una asignación combinada.
+* El acumulador (`acc`) se actualiza solo cuando el señal `en` es alta y la señal `clr` es baja. Si la señal `clr` es baja, se carga con el producto de los registros de a y b.
+* La señal `val` se actualiza solo cuando el señal `rst` es bajo. Si el señal `rst` es bajo, se establece en la misma valor que la señal `en`.
+
+Espero que esto sea lo que estabas buscando.

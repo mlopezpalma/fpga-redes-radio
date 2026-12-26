@@ -1,0 +1,32 @@
+{
+ "intento": 1,
+ "segundos_generacion": 10.7,
+ "tokens": 637,
+ "tokens_prompt": 652,
+ "lineas": 76,
+ "objetivo": "quita_cp",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": false,
+ "simulacion": {
+  "test_quita_cp/icarus": {
+   "pasan": 0,
+   "fallan": 1,
+   "segundos": 0.4
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 3,
+  "senales": [
+   "sal_val"
+  ],
+  "lsb1": 1.0,
+  "prueba": "test_quita_cp"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_quita_cp.desde_48a failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_quita_cp.py\", line 49, in desde_48a\n                                                            assert np.array_equal(Yr[s], r) and np.array_equal(Yi[s], i), f\"símbolo {s} distinto\"\n                                                        AssertionError: símbolo 0 distinto\n                                                        assert (False)\n                                                         +  where False = <function array_equal at 0x79c96378cdb0>(array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\\n       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,\\n       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), array([   0, -256, -256, -256, -256, -256, -256,  362, -256, -256, -256,\\n       -256,  256, -256, -256, -256,  256,  2...56,  256, -256, -256,  256,  256, -256, -256,  256,  256,\\n       -256, -256,  362,  256,  256,  256,  256, -256, -256]))\n                                                        ** test_quita_cp.desde_48a        FAIL        6055.00           0.09      67260.44  **\n                                                        **************************************************************************************",
+ "segundos_banco": 0.8,
+ "tipo_fallo": "no sintetizable"
+}

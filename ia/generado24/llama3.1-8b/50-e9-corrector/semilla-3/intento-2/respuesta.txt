@@ -1,0 +1,75 @@
+El problema es que la variable `tabla` está declarada como `wire`, lo que significa que no se puede asignar a ella dentro de un bloque `initial`. También hay un error en la definición del valor hexadecimal para `G`.
+
+Aquí te dejo el código corregido:
+
+```verilog
+module corrector(
+    input clk,
+    input rst,
+    input [111:0] msg,   // alineado a la izquierda
+    input [1:0] largo,   // 1 para mensaje corto (56 bits)
+    input [23:0] sindrome,
+    output reg [111:0] msg_c,
+    output reg ok,
+    output reg corregido,
+    output reg val_c
+);
+
+// tabla de síndromes precalculados
+reg [112:0] tabla [0:111];
+
+initial begin
+    for (int i = 0; i < 112; i++) begin
+        tabla[i] = {112{1'b0}};
+        // calculo del síndrome en un bit
+        tabla[i][i] = 1'b1;
+        for (int j = 0; j < 24; j++)
+            tabla[i] = (tabla[i] << 1) | tabla[i][25+j];
+        if (tabla[i] >> 24)
+            tabla[i] ^= 24'h1FFF409;
+    end
+end
+
+// calculo del síndrome precalculado para cada posición de bits
+reg [112:0] sindromes [0:111];
+
+always @(posedge clk)
+    if (rst) begin
+        msg_c <= 0;
+        ok <= 1'b0;
+        corregido <= 1'b0;
+        val_c <= 0;
+    end else begin
+        // calculo de la salida del corrector
+        case (largo)
+            2'b01: begin
+                for (int i = 0; i < 56; i++) begin
+                    if (sindromes[i] == sindrome) begin
+                        msg_c[111-i] <= ~msg[msg[111-i]];
+                        ok <= 1'b1;
+                        corregido <= 1'b1;
+                        val_c <= msg[msg[111-i]];
+                    end
+                end
+            end
+            default: begin
+                for (int i = 0; i < 112; i++) begin
+                    if (sindromes[i] == sindrome) begin
+                        msg_c[111-i] <= ~msg[msg[111-i]];
+                        ok <= 1'b1;
+                        corregido <= 1'b1;
+                        val_c <= msg[msg[111-i]];
+                    end
+                end
+            end
+        endcase
+
+        // calculo de los síndromes precalculados para cada posición de bits
+        for (int i = 0; i < 112; i++)
+            sindromes[i] = tabla[i];
+    end
+
+endmodule
+```
+
+En este código, he cambiado la variable `tabla` a un array de registros (`reg`) en lugar de una variable de cable (`wire`). Esto permite asignar valores a ella dentro del bloque `initial`. También he corregido el valor hexadecimal para `G` y eliminado las variables `snd_rom` y todas sus referencias.

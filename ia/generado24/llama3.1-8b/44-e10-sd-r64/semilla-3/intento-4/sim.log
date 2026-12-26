@@ -1,0 +1,43 @@
+b/test_sd_r64.py", line 26, in bucle
+                                                            if dut.y_val.value:
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 970, in __bool__
+                                                            return bool(int(self))
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 924, in __int__
+                                                            return self.to_unsigned()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 792, in to_unsigned
+                                                            return self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+    30.00ns INFO     cocotb.regression                  running test_sd_r64.aleatoria (2/2)
+                                                            Escalones de tensión al azar (semilla 39).
+    70.00ns WARNING  cocotb.regression                  test_sd_r64.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/44-e10-sd-r64/semilla-3/intento-4/hdl/44-e10-sd-r64/tb/test_sd_r64.py", line 49, in aleatoria
+                                                            await bucle(dut, lambda n: niveles[n // 600], 6000)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/44-e10-sd-r64/semilla-3/intento-4/hdl/44-e10-sd-r64/tb/test_sd_r64.py", line 26, in bucle
+                                                            if dut.y_val.value:
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 970, in __bool__
+                                                            return bool(int(self))
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 924, in __int__
+                                                            return self.to_unsigned()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 792, in to_unsigned
+                                                            return self._get_int()
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+    70.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_sd_r64.continua           FAIL          30.00           0.00      55810.22  **
+                                                        ** test_sd_r64.aleatoria          FAIL          40.00           0.00     141061.61  **
+                                                        **************************************************************************************
+                                                        ** TESTS=2 PASS=0 FAIL=2 SKIP=0                 70.00           0.00      43583.64  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/llama3.1-8b/44-e10-sd-r64/s3-k4/44-e10-sd-r64/icarus-test_sd_r64/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_sd_r64/icarus": {"pasan": 0, "fallan": 2, "segundos": 0.2}}}
+/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/44-e10-sd-r64/semilla-3/intento-4/hdl/44-e10-sd-r64/rtl/generado.v:33: warning: Port 3 (comp) of sd_lvds expects 1 bits, got 2.
+/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/44-e10-sd-r64/semilla-3/intento-4/hdl/44-e10-sd-r64/rtl/generado.v:33:        : Pruning 1 high bits of the expression.
+/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/44-e10-sd-r64/semilla-3/intento-4/hdl/44-e10-sd-r64/rtl/generado.v:33: warning: Port 5 (y) of sd_lvds expects 16 bits, got 12.
+/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/44-e10-sd-r64/semilla-3/intento-4/hdl/44-e10-sd-r64/rtl/generado.v:33:        : Padding (signed) 4 high bits of the port.
+/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/llama3.1-8b/44-e10-sd-r64/semilla-3/intento-4/hdl/44-e10-sd-r64/rtl/generado.v:52: warning: @* found no sensitivities so it will never trigger.

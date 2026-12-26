@@ -1,0 +1,60 @@
+```yaml
+nombre: udp_tx
+titulo: Emisor UDP de 64 bytes con CRC
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: udp_ts
+  ficheros: [rtl/udp_ts.v, ../34c-crc/rtl/crc.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.ENVIA
+  fijos: {puerto: 0}
+parametros:
+  LONG: {valor: 64, descripcion: longitud de la trama}
+  AW: {valor: 6, descripcion: ancho del puerto de escritura}
+  REG_RAM: {valor: 1, descripcion: registros RAM para el puerto de escritura}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: ENVIA, bits: "0", acceso: w1c, reset: 0, puerto: envia, descripcion: empieza una trama}
+      - {nombre: OCUPADO, bits: "0", acceso: ro, puerto: ocupado, descripcion: el núcleo está ocupado}
+      - {nombre: TX_EN, bits: "0", acceso: w1c, reset: 0, puerto: tx_en, descripcion: activa la salida en GMII}
+  - nombre: ESTADO
+    desp: 0x08
+    descripcion: Estado del núcleo
+    campos:
+      - {nombre: FIN, bits: "0", acceso: ro, puerto: fin, descripcion: la trama ha terminado}
+flujos:
+  entrada:
+    - nombre: x
+      datos: dato[7:0]
+      valido: x_val
+      listo: "~llena"
+      ultimo: "@cada 1"
+  salida:
+    - nombre: y
+      datos: txd[7:0]
+      valido: y_val
+      listo: ""
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+conduits:
+  - {nombre: txd, puerto: txd, descripcion: salida en GMII}
+  - {nombre: tx_en, puerto: tx_en, descripcion: activa la salida en GMII}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+prueba:
+  parametros: {F_CLK: 125000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: trama
+      programa: {CTRL.ENVIA: 1, ESTADO.OCCUPADO: 0}
+      entradas: {x: "[32767] + [0]*64"}
+      salidas: {y: "modelo.udp(x)"}
+```

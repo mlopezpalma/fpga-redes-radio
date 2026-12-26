@@ -1,0 +1,79 @@
+{
+ "id": "48b-ip",
+ "capitulo": 48,
+ "tipo": "ip",
+ "juez": "ip-yaml",
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "yaml",
+ "adjuntos": [
+  "herramientas/ip.py (cabecera: el formato de ip.yaml)",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 17.3,
+   "tokens": 776,
+   "tokens_prompt": 5096,
+   "espera_cerrojo": 0.0,
+   "lineas": 62,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml ilegible",
+   "errores": "  File \"parser.py\", line 483, in parse_flow_sequence_entry\n    raise ParserError(\"while parsing a flow sequence\", self.marks[-1],\nyaml.parser.ParserError: while parsing a flow sequence\n  in \"<unicode string>\", line 33, column 14:\n          datos: [sim[6:0], pico[32:0]]\n                 ^\nexpected ',' or ']', but got '['\n  in \"<unicode string>\", line 33, column 18:\n          datos: [sim[6:0], pico[32:0]]\n                     ^",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 15.3,
+   "tokens": 776,
+   "tokens_prompt": 6036,
+   "espera_cerrojo": 0.0,
+   "lineas": 62,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "48b-lora: ERROR flujo x: el núcleo no tiene el puerto llena",
+   "segundos_juez": 0.3
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 15.6,
+   "tokens": 776,
+   "tokens_prompt": 6872,
+   "espera_cerrojo": 0.0,
+   "lineas": 62,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "48b-lora: ERROR flujo sim: el núcleo no tiene el puerto sim[6:0], pico[32:0]",
+   "segundos_juez": 0.3
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 15.9,
+   "tokens": 776,
+   "tokens_prompt": 7719,
+   "espera_cerrojo": 0.0,
+   "lineas": 62,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml rechazado",
+   "errores": "48b-lora: ERROR flujo x: el núcleo no tiene el puerto llena",
+   "segundos_juez": 0.3
+  }
+ ],
+ "fin": true
+}

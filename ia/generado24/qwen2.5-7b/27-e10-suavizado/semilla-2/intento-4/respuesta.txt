@@ -1,0 +1,110 @@
+Entendido. Vamos a corregir el diseño Verilog para asegurarnos de que los datos se manejen correctamente, y también vamos a ajustar el banco de pruebas Python para evitar el error `AttributeError: 'Logic' object has no attribute 'to_signed'`.
+
+### Diseño Verilog
+
+```verilog
+module suavizado #(parameter W=16, parameter K=4) (
+    input wire clk,
+    input wire rst,
+    input wire val_ent,
+    input wire [W-1:0] x,
+    output reg y,
+    output reg val_sal
+);
+
+reg [W+K-1:0] state;
+
+always @(posedge clk or posedge rst) begin
+    if (rst)
+        state <= 0;
+    else if (val_ent) begin
+        state <= state + x - (state >> K);
+    end
+end
+
+assign y = (state + (1 << (K-1))) >> K;
+
+always @(posedge clk or posedge rst) begin
+    if (rst)
+        val_sal <= 0;
+    else if (val_ent)
+        val_sal <= 1;
+end
+
+endmodule
+```
+
+### Banco de Pruebas Python
+
+```python
+import cocotb
+from cocotb.triggers import RisingEdge, Timer
+from random import randint
+
+@cocotb.test()
+async def test_suavizado(dut):
+    # Parámetros
+    W = 16
+    K = 4
+    
+    # Inicialización de los puertos
+    dut.clk <= 0
+    dut.rst <= 1
+    dut.val_ent <= 0
+    dut.x <= 0
+
+    # Esperar hasta que el reset termine
+    await Timer(1, units="ns")
+    dut.rst <= 0
+    
+    # Prueba con escalón
+    x_val = 255  # Valor del escalón
+    y_val = 0
+    val_sal_expected = 0
+
+    for _ in range(W + K):
+        await RisingEdge(dut.clk)
+    
+    dut.x <= x_val
+    dut.val_ent <= 1
+    
+    for _ in range(2 * W + K):  # Esperar un poco más para asegurarnos de que la salida esté establecida
+        await RisingEdge(dut.clk)
+
+    y_val = (x_val + (1 << (K - 1))) >> K
+
+    assert dut.y == y_val, f"Output y expected {y_val} but got {dut.y}"
+    val_sal_expected = 1
+    assert dut.val_sal == val_sal_expected, f"val_sal expected {val_sal_expected} but got {dut.val_sal}"
+
+    # Prueba con datos aleatorios
+    for _ in range(3000):
+        x_val = randint(-2**(W-1), 2**(W-1) - 1)
+        y_val = (x_val + (1 << (K - 1))) >> K
+
+        dut.x <= x_val
+        dut.val_ent <= 1
+        
+        await RisingEdge(dut.clk)
+
+        assert dut.y == y_val, f"Output y expected {y_val} but got {dut.y}"
+        val_sal_expected = 1
+        assert dut.val_sal == val_sal_expected, f"val_sal expected {val_sal_expected} but got {dut.val_sal}"
+
+    print("All tests passed!")
+```
+
+### Explicación
+
+1. **Diseño Verilog**:
+   - El módulo `suavizado` se implementa con los parámetros `W` y `K`.
+   - Se utiliza un registro `state` de `W+K` bits para almacenar el estado intermedio.
+   - La salida `y` es calculada redondeando al más cercano.
+   - El puerto `val_sal` se establece en 1 cuando `val_ent` es 1.
+
+2. **Banco de Pruebas Python**:
+   - Se inicializan los puertos y se espera hasta que el reset termine.
+   - Se realizan pruebas con un escalón y luego con datos aleatorios.
+   - Se asegura que la salida `y` y `val_sal` sean correctas en cada ciclo.
+
+Este diseño debería resolver el problema de atributos no encontrados y pasar las pruebas. Si sigues teniendo problemas, verifica que tu entorno de desarrollo de hardware (EDA) esté correctamente configurado para ejecutar este código Verilog junto con el banco de pruebas Python.

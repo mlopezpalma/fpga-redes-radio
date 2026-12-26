@@ -1,0 +1,78 @@
+{
+ "id": "37a-driver",
+ "capitulo": 37,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "hdl/37a-hamming/ip/sw/secded.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 6.5,
+   "tokens": 352,
+   "tokens_prompt": 1067,
+   "espera_cerrojo": 0.0,
+   "lineas": 33,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "MPLE_MSK) {\n      |                  ^~~~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c:9:9: error: implicit declaration of function ‘SECDED_PON’ [-Werror=implicit-function-declaration]\n    9 |         SECDED_PON(SECDED_ESTADO_SIMPLE_MSK, 1)(base, 0);\n      |         ^~~~~~~~~~\nsecded_irq.c:11:18: error: ‘SECDED_ESTADO_DOBLE_MSK’ undeclared (first use in this function)\n   11 |     if (estado & SECDED_ESTADO_DOBLE_MSK) {\n      |                  ^~~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c:14:9: error: ‘secded_ultimo_sindrome’ undeclared (first use in this function)\n   14 |         secded_ultimo_sindrome = SECDED_REG(base, SECDED_SINDROME_OFS);\n      |         ^~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c:14:51: error: ‘SECDED_SINDROME_OFS’ undeclared (first use in this function)\n   14 |         secded_ultimo_sindrome = SECDED_REG(base, SECDED_SINDROME_OFS);\n      |                                                   ^~~~~~~~~~~~~~~~~~~\nsecded_irq.c:16:18: error: ‘SECDED_ESTADO_DESB_PAL_MSK’ undeclared (first use in this function)\n   16 |     if (estado & SECDED_ESTADO_DESB_PAL_MSK) {\n      |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c: In function ‘secded_inicia’:\nsecded_irq.c:23:21: error: implicit declaration of function ‘secded_ctrl_irq_en’ [-Werror=implicit-function-declaration]\n   23 |     uint32_t ctrl = secded_ctrl_irq_en(base);\n      |                     ^~~~~~~~~~~~~~~~~~\nsecded_irq.c:24:9: error: implicit declaration of function ‘secded_comprueba’ [-Werror=implicit-function-declaration]\n   24 |     if (secded_comprueba(base) == -1)\n      |         ^~~~~~~~~~~~~~~~\nsecded_irq.c:27:16: error: ‘SECDED_ESTADO_SIMPLE_MSK’ undeclared (first use in this function)\n   27 |     SECDED_PON(SECDED_ESTADO_SIMPLE_MSK | SECDED_ESTADO_DOBLE_MSK |\n      |                ^~~~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c:27:43: error: ‘SECDED_ESTADO_DOBLE_MSK’ undeclared (first use in this function)\n   27 |     SECDED_PON(SECDED_ESTADO_SIMPLE_MSK | SECDED_ESTADO_DOBLE_MSK |\n      |                                           ^~~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c:28:16: error: ‘SECDED_ESTADO_DESB_PAL_MSK’ undeclared (first use in this function)\n   28 |                SECDED_ESTADO_DESB_PAL_MSK, 1)(base, 0);\n      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c:29:16: error: ‘SECDED_CTRL_IRQ_EN_MSK’ undeclared (first use in this function)\n   29 |     SECDED_PON(SECDED_CTRL_IRQ_EN_MSK, 1)(base, ctrl | 1);\n      |                ^~~~~~~~~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 6.0,
+   "tokens": 318,
+   "tokens_prompt": 2200,
+   "espera_cerrojo": 0.0,
+   "lineas": 34,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "DED_SINDROME_OFS);\n      |                                              ^~~~~~~~~~~~~~~~~~~\nsecded_irq.c:14:9: error: ‘secded_ultimo_sindrome’ undeclared (first use in this function)\n   14 |         secded_ultimo_sindrome = sindrome;\n      |         ^~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c:16:5: error: implicit declaration of function ‘SECDED_BORRA_ESTADO_DOBLE’ [-Werror=implicit-function-declaration]\n   16 |     SECDED_BORRA_ESTADO_DOBLE(base);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c:18:18: error: ‘SECDED_ESTADO_DESB_PAL_MSK’ undeclared (first use in this function)\n   18 |     if (estado & SECDED_ESTADO_DESB_PAL_MSK)\n      |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c:20:5: error: implicit declaration of function ‘SECDED_BORRA_ESTADO_DESB_DEC’ [-Werror=implicit-function-declaration]\n   20 |     SECDED_BORRA_ESTADO_DESB_DEC(base);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c: In function ‘secded_inicia’:\nsecded_irq.c:24:21: error: implicit declaration of function ‘secded_ctrl_irq_en’ [-Werror=implicit-function-declaration]\n   24 |     uint32_t ctrl = secded_ctrl_irq_en(base);\n      |                     ^~~~~~~~~~~~~~~~~~\nsecded_irq.c:25:9: error: implicit declaration of function ‘secded_comprueba’ [-Werror=implicit-function-declaration]\n   25 |     if (secded_comprueba(base) == -1)\n      |         ^~~~~~~~~~~~~~~~\nsecded_irq.c:28:5: error: implicit declaration of function ‘SECDED_PON’ [-Werror=implicit-function-declaration]\n   28 |     SECDED_PON(SECDED_ESTADO_SIMPLE_MSK | SECDED_ESTADO_DOBLE_MSK |\n      |     ^~~~~~~~~~\nsecded_irq.c:28:16: error: ‘SECDED_ESTADO_SIMPLE_MSK’ undeclared (first use in this function)\n   28 |     SECDED_PON(SECDED_ESTADO_SIMPLE_MSK | SECDED_ESTADO_DOBLE_MSK |\n      |                ^~~~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c:28:43: error: ‘SECDED_ESTADO_DOBLE_MSK’ undeclared (first use in this function)\n   28 |     SECDED_PON(SECDED_ESTADO_SIMPLE_MSK | SECDED_ESTADO_DOBLE_MSK |\n      |                                           ^~~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c:29:16: error: ‘SECDED_ESTADO_DESB_PAL_MSK’ undeclared (first use in this function)\n   29 |                SECDED_ESTADO_DESB_PAL_MSK, 1)(base, 0);\n      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c:30:5: error: implicit declaration of function ‘secded_pon_ctrl_irq_en’ [-Werror=implicit-function-declaration]\n   30 |     secded_pon_ctrl_irq_en(base, ctrl | 1);\n      |     ^~~~~~~~~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 6.2,
+   "tokens": 317,
+   "tokens_prompt": 3289,
+   "espera_cerrojo": 0.0,
+   "lineas": 34,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "DED_SINDROME_OFS);\n      |                                              ^~~~~~~~~~~~~~~~~~~\nsecded_irq.c:14:9: error: ‘secded_ultimo_sindrome’ undeclared (first use in this function)\n   14 |         secded_ultimo_sindrome = sindrome;\n      |         ^~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c:16:5: error: implicit declaration of function ‘SECDED_BORRA_ESTADO_DOBLE’ [-Werror=implicit-function-declaration]\n   16 |     SECDED_BORRA_ESTADO_DOBLE(base);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c:18:18: error: ‘SECDED_ESTADO_DESB_PAL_MSK’ undeclared (first use in this function)\n   18 |     if (estado & SECDED_ESTADO_DESB_PAL_MSK)\n      |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c:20:5: error: implicit declaration of function ‘SECDED_BORRA_ESTADO_DESB_DEC’ [-Werror=implicit-function-declaration]\n   20 |     SECDED_BORRA_ESTADO_DESB_DEC(base);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c: In function ‘secded_inicia’:\nsecded_irq.c:24:21: error: implicit declaration of function ‘secded_ctrl_irq_en’ [-Werror=implicit-function-declaration]\n   24 |     uint32_t ctrl = secded_ctrl_irq_en(base);\n      |                     ^~~~~~~~~~~~~~~~~~\nsecded_irq.c:25:9: error: implicit declaration of function ‘secded_comprueba’ [-Werror=implicit-function-declaration]\n   25 |     if (secded_comprueba(base) == -1)\n      |         ^~~~~~~~~~~~~~~~\nsecded_irq.c:28:5: error: implicit declaration of function ‘SECDED_PON’ [-Werror=implicit-function-declaration]\n   28 |     SECDED_PON(SECDED_ESTADO_SIMPLE_MSK | SECDED_ESTADO_DOBLE_MSK |\n      |     ^~~~~~~~~~\nsecded_irq.c:28:16: error: ‘SECDED_ESTADO_SIMPLE_MSK’ undeclared (first use in this function)\n   28 |     SECDED_PON(SECDED_ESTADO_SIMPLE_MSK | SECDED_ESTADO_DOBLE_MSK |\n      |                ^~~~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c:28:43: error: ‘SECDED_ESTADO_DOBLE_MSK’ undeclared (first use in this function)\n   28 |     SECDED_PON(SECDED_ESTADO_SIMPLE_MSK | SECDED_ESTADO_DOBLE_MSK |\n      |                                           ^~~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c:29:16: error: ‘SECDED_ESTADO_DESB_PAL_MSK’ undeclared (first use in this function)\n   29 |                SECDED_ESTADO_DESB_PAL_MSK, 1)(base, 0);\n      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c:30:5: error: implicit declaration of function ‘secded_pon_ctrl_irq_en’ [-Werror=implicit-function-declaration]\n   30 |     secded_pon_ctrl_irq_en(base, ctrl | 1);\n      |     ^~~~~~~~~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 6.4,
+   "tokens": 317,
+   "tokens_prompt": 4378,
+   "espera_cerrojo": 0.0,
+   "lineas": 34,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "DED_SINDROME_OFS);\n      |                                              ^~~~~~~~~~~~~~~~~~~\nsecded_irq.c:14:9: error: ‘secded_ultimo_sindrome’ undeclared (first use in this function)\n   14 |         secded_ultimo_sindrome = sindrome;\n      |         ^~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c:16:5: error: implicit declaration of function ‘SECDED_BORRA_ESTADO_DOBLE’ [-Werror=implicit-function-declaration]\n   16 |     SECDED_BORRA_ESTADO_DOBLE(base);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c:18:18: error: ‘SECDED_ESTADO_DESB_PAL_MSK’ undeclared (first use in this function)\n   18 |     if (estado & SECDED_ESTADO_DESB_PAL_MSK)\n      |                  ^~~~~~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c:20:5: error: implicit declaration of function ‘SECDED_BORRA_ESTADO_DESB_DEC’ [-Werror=implicit-function-declaration]\n   20 |     SECDED_BORRA_ESTADO_DESB_DEC(base);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c: In function ‘secded_inicia’:\nsecded_irq.c:24:21: error: implicit declaration of function ‘secded_ctrl_irq_en’ [-Werror=implicit-function-declaration]\n   24 |     uint32_t ctrl = secded_ctrl_irq_en(base);\n      |                     ^~~~~~~~~~~~~~~~~~\nsecded_irq.c:25:9: error: implicit declaration of function ‘secded_comprueba’ [-Werror=implicit-function-declaration]\n   25 |     if (secded_comprueba(base) == -1)\n      |         ^~~~~~~~~~~~~~~~\nsecded_irq.c:28:5: error: implicit declaration of function ‘SECDED_PON’ [-Werror=implicit-function-declaration]\n   28 |     SECDED_PON(SECDED_ESTADO_SIMPLE_MSK | SECDED_ESTADO_DOBLE_MSK |\n      |     ^~~~~~~~~~\nsecded_irq.c:28:16: error: ‘SECDED_ESTADO_SIMPLE_MSK’ undeclared (first use in this function)\n   28 |     SECDED_PON(SECDED_ESTADO_SIMPLE_MSK | SECDED_ESTADO_DOBLE_MSK |\n      |                ^~~~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c:28:43: error: ‘SECDED_ESTADO_DOBLE_MSK’ undeclared (first use in this function)\n   28 |     SECDED_PON(SECDED_ESTADO_SIMPLE_MSK | SECDED_ESTADO_DOBLE_MSK |\n      |                                           ^~~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c:29:16: error: ‘SECDED_ESTADO_DESB_PAL_MSK’ undeclared (first use in this function)\n   29 |                SECDED_ESTADO_DESB_PAL_MSK, 1)(base, 0);\n      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~\nsecded_irq.c:30:5: error: implicit declaration of function ‘secded_pon_ctrl_irq_en’ [-Werror=implicit-function-declaration]\n   30 |     secded_pon_ctrl_irq_en(base, ctrl | 1);\n      |     ^~~~~~~~~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true
+}

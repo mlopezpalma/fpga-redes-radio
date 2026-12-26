@@ -1,0 +1,32 @@
+{
+ "intento": 2,
+ "segundos_generacion": 10.9,
+ "tokens": 618,
+ "tokens_prompt": 1295,
+ "lineas": 57,
+ "objetivo": "gardner_lineal",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_gardner_lineal/icarus": {
+   "pasan": 0,
+   "fallan": 3,
+   "segundos": 2.6
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 1,
+  "senales": [
+   "paso"
+  ],
+  "lsb1": 0.0,
+  "prueba": "test_gardner_lineal"
+ },
+ "errores_sim": "ssion                  test_gardner_lineal.enganche_300ppm failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_gardner_lineal.py\", line 56, in enganche_300ppm\n                                                            assert errores == 0, f\"{errores} ciclos distintos del modelo; el primero (ciclo, hw, modelo): {primero}\"\n                                                        AssertionError: 6000 ciclos distintos del modelo; el primero (ciclo, hw, modelo): (0, (3938, 3938, 44856, 0), (0, 0, 0, 32768))\n                                                        assert 6000 == 0\nINFO     cocotb.regression                  running test_gardner_lineal.reloj_lento_con_ruido (2/3)\nWARNING  cocotb.regression                  test_gardner_lineal.reloj_lento_con_ruido failed\n                                                          File \"test_gardner_lineal.py\", line 63, in reloj_lento_con_ruido\n                                                        AssertionError: 6000 ciclos distintos del modelo; el primero (ciclo, hw, modelo): (0, (9273, 1081, 39036, 0), (0, 0, 0, 32768))\nINFO     cocotb.regression                  running test_gardner_lineal.aleatoria (3/3)\nWARNING  cocotb.regression                  test_gardner_lineal.aleatoria failed\n                                                          File \"test_gardner_lineal.py\", line 75, in aleatoria\n                                                        AssertionError: 5000 ciclos distintos del modelo; el primero (ciclo, hw, modelo): (0, (-8316, 3972, 9072, 0), (0, 0, 0, 32768))\n                                                        assert 5000 == 0\nINFO     cocotb.regression                  ***************************************************************************************************\n                                                        ** test_gardner_lineal.enganche_300ppm         FAIL       60065.00           0.85      70502.65  **\n                                                        ** test_gardner_lineal.reloj_lento_con_ruido   FAIL       60065.00           0.83      72226.65  **\n                                                        ** test_gardner_lineal.aleatoria               FAIL       50065.00           0.66      75722.36  **\n                                                        ***************************************************************************************************",
+ "segundos_banco": 3.4,
+ "tipo_fallo": "otro"
+}

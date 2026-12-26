@@ -1,0 +1,100 @@
+{
+ "id": "58-e9-mac-sesgo",
+ "capitulo": 58,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 11.2,
+   "tokens": 619,
+   "tokens_prompt": 1648,
+   "lineas": 53,
+   "objetivo": "mac_sesgo",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:5: warning: Port declaration of acc1 inherits dimensions from var/net.\ngenerado.v:5: error: Scalar port ``acc1'' has a vectored net declaration [26:0].\ngenerado.v:5: warning: Port declaration of acc2 inherits dimensions from var/net.\ngenerado.v:5: error: Scalar port ``acc2'' has a vectored net declaration [26:0].\ngenerado.v:6: warning: Port declaration of y1 inherits dimensions from var/net.\ngenerado.v:6: error: Scalar port ``y1'' has a vectored net declaration [7:0].\ngenerado.v:6: warning: Port declaration of y2 inherits dimensions from var/net.\ngenerado.v:6: error: Scalar port ``y2'' has a vectored net declaration [7:0].\ngenerado.v:1: error: no wire/reg y1 in module mac_sesgo.\ngenerado.v:1: error: no wire/reg y2 in module mac_sesgo.\ngenerado.v:1: error: no wire/reg acc1 in module mac_sesgo.\ngenerado.v:1: error: no wire/reg acc2 in module mac_sesgo.\ngenerado.v:14: error: p is not a valid l-value in mac_sesgo.\ngenerado.v:4:      : p is declared here as wire.\ngenerado.v:15: error: Could not find variable ``acc1'' in ``mac_sesgo''\ngenerado.v:16: error: Could not find variable ``acc2'' in ``mac_sesgo''\ngenerado.v:23: error: p is not a valid l-value in mac_sesgo.\ngenerado.v:4:      : p is declared here as wire.\ngenerado.v:24: error: Could not find variable ``acc1'' in ``mac_sesgo''\ngenerado.v:25: error: Could not find variable ``acc2'' in ``mac_sesgo''\ngenerado.v:31: error: Could not find variable ``y1'' in ``mac_sesgo''\ngenerado.v:32: error: Could not find variable ``y2'' in ``mac_sesgo''\ngenerado.v:34: error: Unable to bind wire/reg/memory `acc1[(WA)-('sd1)]' in `mac_sesgo'\ngenerado.v:34: error: Unable to bind wire/reg/memory `acc2[(WA)-('sd1)]' in `mac_sesgo'\ngenerado.v:34: error: Unable to elaborate condition expression.\n19 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 12.0,
+   "tokens": 667,
+   "tokens_prompt": 2879,
+   "lineas": 50,
+   "objetivo": "mac_sesgo",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:20: error: p is not a valid l-value in mac_sesgo.\ngenerado.v:5:      : p is declared here as wire.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 12.1,
+   "tokens": 671,
+   "tokens_prompt": 3637,
+   "lineas": 49,
+   "objetivo": "mac_sesgo",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {
+    "test_mac_sesgo/icarus": {
+     "pasan": 0,
+     "fallan": 2,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 0,
+    "senales": [
+     "val_sal"
+    ],
+    "tipo": "reset",
+    "prueba": "test_mac_sesgo"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_mac_sesgo.dirigida failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_mac_sesgo.py\", line 63, in dirigida\n                                                            raise ValueError(\n                                                        ValueError: 3 is not convertible to Logic\nINFO     cocotb.regression                  running test_mac_sesgo.aleatoria (2/2)\nWARNING  cocotb.regression                  test_mac_sesgo.aleatoria failed\n                                                          File \"test_mac_sesgo.py\", line 74, in aleatoria\n                                                        ValueError: 10 is not convertible to Logic\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_mac_sesgo.dirigida        FAIL          20.00           0.00      36782.69  **\n                                                        ** test_mac_sesgo.aleatoria       FAIL          30.00           0.00     135282.59  **\n                                                        **************************************************************************************",
+   "segundos_banco": 1.9,
+   "tipo_fallo": "no sintetizable",
+   "segundos_juez": 1.9
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 13.8,
+   "tokens": 739,
+   "tokens_prompt": 4576,
+   "lineas": 49,
+   "objetivo": "mac_sesgo",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:18: error: k_reg is not a valid l-value in mac_sesgo.\ngenerado.v:4:      : k_reg is declared here as wire.\ngenerado.v:19: error: p is not a valid l-value in mac_sesgo.\ngenerado.v:4:      : p is declared here as wire.\n2 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

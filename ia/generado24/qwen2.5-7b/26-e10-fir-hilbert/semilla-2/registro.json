@@ -1,0 +1,139 @@
+{
+ "id": "26-e10-fir-hilbert",
+ "capitulo": 26,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 8.4,
+   "tokens": 485,
+   "tokens_prompt": 931,
+   "lineas": 53,
+   "objetivo": "fir_ts",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:23: error: No function named `COEF.exists' found in this context (fir_ts).\ngenerado.v:23: error: Unable to elaborate condition expression.\ngenerado.v:25: error: No function named `COEF.read' found in this context (fir_ts).\n3 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 8.1,
+   "tokens": 479,
+   "tokens_prompt": 1535,
+   "lineas": 50,
+   "objetivo": "fir_ts",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_hilbert/icarus": {
+     "pasan": 0,
+     "fallan": 3,
+     "segundos": 0.4
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "y_val"
+    ],
+    "tipo": "latencia",
+    "desfase": -3,
+    "prueba": "test_hilbert"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_hilbert.impulso failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_hilbert.py\", line 47, in impulso\n                                                            assert ys == modelo.fir(xs), \"salida distinta del modelo\"\n                                                        AssertionError: salida distinta del modelo\n                                                        assert [0, -552, 0, 0, 0, 0, ...] == [-137, 0, -304, 0, -617, 0, ...]\n                                                         +  where [-137, 0, -304, 0, -617, 0, ...] = <function fir at 0x7332883517e0>([32767, 0, 0, 0, 0, 0, ...])\nWARNING  cocotb.regression                  test_hilbert.cuadratura failed\n                                                          File \"test_hilbert.py\", line 56, in cuadratura\n                                                        assert [0, -25872, 12256, 32346, 32346, 12256, ...] == [-84, -26, -118, 11, -252, -50, ...]\n                                                         +  where [-84, -26, -118, 11, -252, -50, ...] = <function fir at 0x7332883517e0>([20000, 6180, -16180, -16180, 6180, 20000, ...])\nWARNING  cocotb.regression                  test_hilbert.aleatoria failed\n                                                          File \"test_hilbert.py\", line 66, in aleatoria\n                                                        assert [0, 28978, -7026, -1764, -3452, -22924, ...] == [75, 13, 31, -104, 84, -330, ...]\n                                                         +  where [75, 13, 31, -104, 84, -330, ...] = <function fir at 0x7332883517e0>([-17879, -2988, 32156, 31305, -11004, 22678, ...])\n                                                        ** test_hilbert.impulso           FAIL         435.00           0.00     114583.38  **\n                                                        ** test_hilbert.cuadratura        FAIL        3025.00           0.02     130262.38  **\n                                                        ** test_hilbert.aleatoria         FAIL       27075.00           0.20     138225.82  **\n                                                        **************************************************************************************",
+   "segundos_banco": 1.6,
+   "tipo_fallo": "latencia",
+   "segundos_juez": 1.6
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 11.7,
+   "tokens": 650,
+   "tokens_prompt": 2781,
+   "lineas": 53,
+   "objetivo": "fir_ts",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_hilbert/icarus": {
+     "pasan": 0,
+     "fallan": 3,
+     "segundos": 0.4
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "y_val"
+    ],
+    "tipo": "latencia",
+    "desfase": -3,
+    "prueba": "test_hilbert"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_hilbert.impulso failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_hilbert.py\", line 47, in impulso\n                                                            assert ys == modelo.fir(xs), \"salida distinta del modelo\"\n                                                        AssertionError: salida distinta del modelo\n                                                        assert [0, -552, 0, 0, 0, 0, ...] == [-137, 0, -304, 0, -617, 0, ...]\n                                                         +  where [-137, 0, -304, 0, -617, 0, ...] = <function fir at 0x7207b8d517e0>([32767, 0, 0, 0, 0, 0, ...])\nWARNING  cocotb.regression                  test_hilbert.cuadratura failed\n                                                          File \"test_hilbert.py\", line 56, in cuadratura\n                                                        assert [0, -25872, 12256, 32346, 32346, 12256, ...] == [-84, -26, -118, 11, -252, -50, ...]\n                                                         +  where [-84, -26, -118, 11, -252, -50, ...] = <function fir at 0x7207b8d517e0>([20000, 6180, -16180, -16180, 6180, 20000, ...])\nWARNING  cocotb.regression                  test_hilbert.aleatoria failed\n                                                          File \"test_hilbert.py\", line 66, in aleatoria\n                                                        assert [0, 28978, -7026, -1764, -3452, -22924, ...] == [75, 13, 31, -104, 84, -330, ...]\n                                                         +  where [75, 13, 31, -104, 84, -330, ...] = <function fir at 0x7207b8d517e0>([-17879, -2988, 32156, 31305, -11004, 22678, ...])\n                                                        ** test_hilbert.impulso           FAIL         435.00           0.00     110174.08  **\n                                                        ** test_hilbert.cuadratura        FAIL        3025.00           0.02     129756.50  **\n                                                        ** test_hilbert.aleatoria         FAIL       27075.00           0.20     135739.71  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.8,
+   "tipo_fallo": "latencia",
+   "segundos_juez": 0.8
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 12.4,
+   "tokens": 651,
+   "tokens_prompt": 4197,
+   "lineas": 53,
+   "objetivo": "fir_ts",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_hilbert/icarus": {
+     "pasan": 0,
+     "fallan": 3,
+     "segundos": 0.4
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "y_val"
+    ],
+    "tipo": "latencia",
+    "desfase": -3,
+    "prueba": "test_hilbert"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_hilbert.impulso failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_hilbert.py\", line 47, in impulso\n                                                            assert ys == modelo.fir(xs), \"salida distinta del modelo\"\n                                                        AssertionError: salida distinta del modelo\n                                                        assert [0, -552, 0, 0, 0, 0, ...] == [-137, 0, -304, 0, -617, 0, ...]\n                                                         +  where [-137, 0, -304, 0, -617, 0, ...] = <function fir at 0x7254386e17e0>([32767, 0, 0, 0, 0, 0, ...])\nWARNING  cocotb.regression                  test_hilbert.cuadratura failed\n                                                          File \"test_hilbert.py\", line 56, in cuadratura\n                                                        assert [0, -25872, 12256, 32346, 32346, 12256, ...] == [-84, -26, -118, 11, -252, -50, ...]\n                                                         +  where [-84, -26, -118, 11, -252, -50, ...] = <function fir at 0x7254386e17e0>([20000, 6180, -16180, -16180, 6180, 20000, ...])\nWARNING  cocotb.regression                  test_hilbert.aleatoria failed\n                                                          File \"test_hilbert.py\", line 66, in aleatoria\n                                                        assert [0, 28978, -7026, -1764, -3452, -22924, ...] == [75, 13, 31, -104, 84, -330, ...]\n                                                         +  where [75, 13, 31, -104, 84, -330, ...] = <function fir at 0x7254386e17e0>([-17879, -2988, 32156, 31305, -11004, 22678, ...])\n                                                        ** test_hilbert.impulso           FAIL         435.00           0.00     114265.75  **\n                                                        ** test_hilbert.cuadratura        FAIL        3025.00           0.02     125016.26  **\n                                                        ** test_hilbert.aleatoria         FAIL       27075.00           0.20     137098.73  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.8,
+   "tipo_fallo": "latencia",
+   "segundos_juez": 0.8
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

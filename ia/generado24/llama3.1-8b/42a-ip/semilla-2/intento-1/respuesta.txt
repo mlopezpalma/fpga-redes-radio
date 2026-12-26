@@ -1,0 +1,58 @@
+```yaml
+nombre: mezclador_iq
+titulo: Mezclador de I y Q
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: mezclador_iq
+  ficheros: [hdl/42a-mezclador-iq/mezclador_iq.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {x_re: 1500}
+parametros:
+  W: {valor: 12, descripcion: bits de la muestra}
+  R: {valor: 16 - 1, descripcion: bits del NCO que se quitan}
+  LATENCIA: {valor: 6, descripcion: ciclos de x[k] a (i[k], q[k])}
+registros:
+- nombre: CTRL
+  desp: 0x04
+  descripcion: Control
+  campos:
+    - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita el mezclador}
+- {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: Cuenta de ciclos}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x_re
+      valido: ~llena
+      listo: "~llena"
+      ultimo: "@cada 1"
+      signo: true
+  salida:
+    - nombre: y
+      datos: i, q
+      valido: ~llena
+      listo: "~llena"
+      pide: lee
+      latencia: LATENCIA
+      fifo: 16
+      credito: x_re
+interrupciones:
+- {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+- {nombre: x_o, puerto: x, descripcion: ..., reposo: 1500}
+prueba:
+  parametros: {}
+  bucle: {}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x_re: "[32767] + [0]*45"}
+      salidas: {"mezcla(x)": "modelo.mezcla(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

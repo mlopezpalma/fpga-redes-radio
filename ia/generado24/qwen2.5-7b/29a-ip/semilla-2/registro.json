@@ -1,0 +1,79 @@
+{
+ "id": "29a-ip",
+ "capitulo": 29,
+ "tipo": "ip",
+ "juez": "ip-yaml",
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "yaml",
+ "adjuntos": [
+  "herramientas/ip.py (cabecera: el formato de ip.yaml)",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 15.0,
+   "tokens": 639,
+   "tokens_prompt": 5480,
+   "espera_cerrojo": 0.0,
+   "lineas": 60,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml ilegible",
+   "errores": "  File \"parser.py\", line 549, in parse_flow_mapping_key\n    raise ParserError(\"while parsing a flow mapping\", self.marks[-1],\nyaml.parser.ParserError: while parsing a flow mapping\n  in \"<unicode string>\", line 53, column 11:\n            - {x: \"math.sin(math.radians(i * 3 ... \n              ^\nexpected ',' or '}', but got '<scalar>'\n  in \"<unicode string>\", line 54, column 7:\n          salidas: {y: \"modelo.cic(x, R, N ... \n          ^",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 12.7,
+   "tokens": 642,
+   "tokens_prompt": 6281,
+   "espera_cerrojo": 0.0,
+   "lineas": 60,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml ilegible",
+   "errores": "  File \"parser.py\", line 392, in parse_block_sequence_entry\n    raise ParserError(\"while parsing a block collection\", self.marks[-1],\nyaml.parser.ParserError: while parsing a block collection\n  in \"<unicode string>\", line 52, column 9:\n            - {CTRL.EN: 1}\n            ^\nexpected <block end>, but found '<scalar>'\n  in \"<unicode string>\", line 53, column 77:\n     ... ) * 8192 for i in range(4000)\"} | \n                                         ^",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 13.0,
+   "tokens": 642,
+   "tokens_prompt": 7082,
+   "espera_cerrojo": 0.0,
+   "lineas": 60,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml ilegible",
+   "errores": "  File \"parser.py\", line 392, in parse_block_sequence_entry\n    raise ParserError(\"while parsing a block collection\", self.marks[-1],\nyaml.parser.ParserError: while parsing a block collection\n  in \"<unicode string>\", line 52, column 9:\n            - {CTRL.EN: 1}\n            ^\nexpected <block end>, but found '<scalar>'\n  in \"<unicode string>\", line 53, column 77:\n     ... ) * 8192 for i in range(4000)\"} | \n                                         ^",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 15.0,
+   "tokens": 728,
+   "tokens_prompt": 7883,
+   "espera_cerrojo": 0.0,
+   "lineas": 61,
+   "ip_py_fecha": "2026-12-24 15:36",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "ip.yaml ilegible",
+   "errores": "  File \"parser.py\", line 392, in parse_block_sequence_entry\n    raise ParserError(\"while parsing a block collection\", self.marks[-1],\nyaml.parser.ParserError: while parsing a block collection\n  in \"<unicode string>\", line 53, column 9:\n            - {CTRL.EN: 1}\n            ^\nexpected <block end>, but found '<block mapping start>'\n  in \"<unicode string>\", line 55, column 11:\n              salidas: {y: \"modelo.cic(x, R, N ... \n              ^",
+   "segundos_juez": 0.1
+  }
+ ],
+ "fin": true
+}

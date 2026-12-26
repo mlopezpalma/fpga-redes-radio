@@ -1,0 +1,57 @@
+El error se debe a que el fichero `sigma_delta.c` no existe en la carpeta `hdl/25a-sigma-delta/hdl/25a-sigma-delta`. Debe ser un archivo VHDL o Verilog, pero parece que es un núcleo de HDL escrito en C.
+
+Suponiendo que el núcleo está en `hdl/25a-sigma-delta/sigma_delta.v`, aquí está el archivo `ip.yaml` corregido:
+
+```yaml
+nombre: sigma_delta
+titulo: Sigma-delta de 16 bits, orden 2
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: sigma_delta
+  ficheros: [hdl/25a-sigma-delta/sigma_delta.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {}
+parametros:
+  W: {valor: 16, descripcion: anchos de los integradores}
+  ORDEN: {valor: 2, expone: true}
+  G: {valor: 5, descripcion: anchos de los integradores}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita}
+      - {nombre: MUESTRA, bits: "16", acceso: rw, puerto: x, descripcion: muestra de entrada}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: ~llena
+      ultimo: tlast
+      signo: true
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: ~llena
+conduits:
+  - {nombre: y, puerto: y}
+prueba:
+  parametros: {}
+  bucle: {}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.sigma_delta(x, W=16, ORDEN=2, G=5)"}
+  conduit:
+    - {nombre: impulso, programa: {CTRL.EN: 1}, arranque: CTRL.EN, ciclos: 600, salidas: {y: "modelo.sigma_delta([32767] + [0]*12000, W=16, ORDEN=2, G=5)"}}
+    - {nombre: impulso, programa: {CTRL.EN: 1}, arranque: CTRL.EN, ciclos: 300, salidas: {y: "modelo.sigma_delta([-32768] + [0]*30000, W=16, ORDEN=2, G=5)"}}
+```

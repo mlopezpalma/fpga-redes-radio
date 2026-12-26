@@ -1,0 +1,33 @@
+{
+ "intento": 3,
+ "segundos_generacion": 13.5,
+ "tokens": 755,
+ "tokens_prompt": 2595,
+ "lineas": 48,
+ "objetivo": "fifo_casi_llena",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_fifo_casi_llena/icarus": {
+   "pasan": 0,
+   "fallan": 4,
+   "segundos": 0.6
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 2,
+  "senales": [
+   "vacia"
+  ],
+  "tipo": "latencia",
+  "desfase": 1,
+  "prueba": "test_fifo_casi_llena"
+ },
+ "errores_sim": "onError: 37 ciclos distintos del modelo, el primero (0, (None, 0, 0, 1, 0, 0), (None, 0, 0, 0, 1, 0))\n                                                        assert not [(0, (None, 0, 0, 1, 0, 0), (None, 0, 0, 0, 1, 0)), (1, (None, 0, 0, 0, 1, 0), (0, 1, 0, 0, 1, 0)), (2, (2, 1, 0, 0, 2...0), (2, 1, 0, 0, 1, 0)), (4, (4, 1, 0, 0, 2, 0), (3, 1, 0, 0, 1, 0)), (5, (5, 1, 0, 0, 2, 0), (4, 1, 0, 0, 1, 0)), ...]\nINFO     cocotb.regression                  running test_fifo_casi_llena.aleatoria (3/4)\nWARNING  cocotb.regression                  test_fifo_casi_llena.aleatoria failed\n                                                          File \"test_fifo_casi_llena.py\", line 60, in aleatoria\n                                                        AssertionError: 5719 ciclos distintos del modelo, el primero (0, (None, 0, 0, 1, 0, 0), (None, 0, 0, 0, 1, 0))\n                                                        assert not [(0, (None, 0, 0, 1, 0, 0), (None, 0, 0, 0, 1, 0)), (3, (57, 1, 0, 0, 1, 0), (183, 1, 0, 1, 0, 0)), (5, (None, 0, 0, 1...one, 0, 0, 0, 2, 0)), (8, (227, 1, 0, 0, 2, 0), (6, 1, 0, 0, 2, 0)), (9, (2, 1, 0, 0, 2, 0), (93, 1, 0, 0, 2, 0)), ...]\nINFO     cocotb.regression                  running test_fifo_casi_llena.umbral (4/4)\nWARNING  cocotb.regression                  test_fifo_casi_llena.umbral failed\n                                                          File \"test_fifo_casi_llena.py\", line 68, in umbral\n                                                        AssertionError: 15 ciclos distintos del modelo, el primero (0, (None, 0, 0, 1, 0, 0), (None, 0, 0, 0, 1, 0))\nINFO     cocotb.regression                  **********************************************************************************************\n                                                        ** test_fifo_casi_llena.llenar_y_vaciar   FAIL         415.00           0.00     115013.82  **\n                                                        ** test_fifo_casi_llena.a_la_vez          FAIL         525.00           0.00     119110.98  **\n                                                        ** test_fifo_casi_llena.aleatoria         FAIL       60015.00           0.44     136069.91  **\n                                                        ** test_fifo_casi_llena.umbral            FAIL         165.00           0.00     121724.59  **\n                                                        **********************************************************************************************",
+ "segundos_banco": 1.1,
+ "tipo_fallo": "latencia"
+}

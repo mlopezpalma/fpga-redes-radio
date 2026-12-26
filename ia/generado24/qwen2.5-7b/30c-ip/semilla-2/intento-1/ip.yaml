@@ -1,0 +1,81 @@
+nombre: sonometro
+titulo: Sonómetro 30c
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: sonometro_ts
+  ficheros: [rtl/sonometro_ts.v]
+  datos: [rtl/log2_tabla.hex]
+  reloj: clk
+  reset: rst
+parametros:
+  W: {valor: 16, descripcion: bits fraccionarios de la constante C}
+  K: {valor: 12, expone: true, descripcion: exponente para log2}
+  T: {valor: 6, descripcion: tamaño de tabla para log2}
+  F: {valor: 8, expone: true, descripcion: bits fraccionarios en log2}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "1", acceso: rw, reset: 0, puerto: en, descripcion: habilita el sonómetro}
+      - {nombre: IRQ_EN, bits: "2", acceso: rw, reset: 0, puerto: irq_en, descripcion: habilita la interrupción}
+  - nombre: ESTADO
+    campos:
+      - {nombre: NUEVO, bits: "3", acceso: w1c, pone: nuevo, reset: 0, puerto: nuevo_val, descripcion: captura un nivel}
+      - {nombre: DESB, bits: "4", acceso: w1c, pone: desborde, reset: 0, puerto: desborde, descripcion: desborde del FIFO de salida}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      signo: true
+  salida:
+    - nombre: nivel
+      datos: nivel
+      valido: nivel_val
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.DESB], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: rst_n, puerto: rst_nucleo, descripcion: reset del núcleo sincronizado con el reloj de la IP}
+prueba:
+  parametros: {F_CLK: 200000000, W: 16, K: 12, T: 6, F: 8}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: tono_0
+      programa: 
+        CTRL.EN: 1
+        x: "[32767] + [0]*45"
+        nivel: "nivel_ventana(sum(x * x for x in xs[i:i + VENTANA]), W, K, T, F)"
+    - nombre: tono_neg20
+      programa:
+        CTRL.EN: 1
+        x: "[32767] * exp(-20 / (20 * log(2))) + [0]*45"
+        nivel: "nivel_ventana(sum(x * x for x in xs[i:i + VENTANA]), W, K, T, F)"
+    - nombre: tono_neg40
+      programa:
+        CTRL.EN: 1
+        x: "[32767] * exp(-40 / (20 * log(2))) + [0]*45"
+        nivel: "nivel_ventana(sum(x * x for x in xs[i:i + VENTANA]), W, K, T, F)"
+    - nombre: ruido
+      programa:
+        CTRL.EN: 1
+        x: "[randint(-32768, 32767)]*50"
+        nivel: "nivel_ventana(sum(x * x for x in xs[i:i + VENTANA]), W, K, T, F)"
+    - nombre: modelo
+      programa:
+        nivel: "niveles([randint(-32768, 32767) for _ in range(50*16)], W, K, T, F)[i:i+1]"
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "{'nivel': nivel_ventana(sum(x * x for x in xs[i:i + VENTANA]), W, K, T, F)}"}
+  interrupcion:
+    - nombre: irq
+      provoca: {registros: {CTRL.EN: 1}, flujo: {x: [90]}}
+      ciclos: 300
+      para: {CTRL.EN: 0}
+nucleo.anchos: 
+  sal_k: "$clog2(N)"
+prueba.secuencia:
+  - nombre: habilitar_y_esperar
+    pasos:
+      - escribe: {CTRL.EN: 1, CTRL.IRQ_EN: 1}
+      - espera: 10
+      - lee: {ESTADO.NUEVO: "nuevo_val", ESTADO.DESB: "desborde"}

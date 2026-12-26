@@ -1,0 +1,83 @@
+{
+ "id": "17-e8-media-exp-k",
+ "capitulo": 17,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_media_exp_k.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 4.4,
+   "tokens": 238,
+   "tokens_prompt": 1015,
+   "lineas": 30,
+   "objetivo": "media_exp_k",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:23: error: Concatenation operand \"((acc)+(('sd1)<<((G)-('sd1))))>>(G)\" has indefinite width.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 4.1,
+   "tokens": 241,
+   "tokens_prompt": 1342,
+   "lineas": 27,
+   "objetivo": "media_exp_k",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:21: error: Concatenation operand \"((acc)+(('sd1)<<((G)-('sd1))))>>(G)\" has indefinite width.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 6.3,
+   "tokens": 372,
+   "tokens_prompt": 1672,
+   "lineas": 28,
+   "objetivo": "media_exp_k",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:22: error: Concatenation operand \"((acc)+(('sd1)<<((G)-('sd1))))>>(G)\" has indefinite width.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 11.6,
+   "tokens": 671,
+   "tokens_prompt": 2133,
+   "lineas": 28,
+   "objetivo": "media_exp_k",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:22: error: Concatenation operand \"((acc)+(('sd1)<<((G)-('sd1))))>>(G)\" has indefinite width.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

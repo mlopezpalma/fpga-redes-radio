@@ -1,0 +1,14 @@
+{
+ "intento": 1,
+ "segundos_generacion": 16.2,
+ "tokens": 741,
+ "tokens_prompt": 4422,
+ "espera_cerrojo": 0.0,
+ "lineas": 80,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "sin la cabecera",
+ "errores": "~~~~~~~~~~~~~~~\nmotor.c: In function ‘motor_estado_listo’:\nmotor.c:60:28: error: ‘MOTOR_ESTADO_OFS’ undeclared (first use in this function)\n   60 |     return MOTOR_REG(base, MOTOR_ESTADO_OFS) & MOTOR_ESTADO_LISTO_MSK;\n      |                            ^~~~~~~~~~~~~~~~\nmotor.c:60:48: error: ‘MOTOR_ESTADO_LISTO_MSK’ undeclared (first use in this function)\n   60 |     return MOTOR_REG(base, MOTOR_ESTADO_OFS) & MOTOR_ESTADO_LISTO_MSK;\n      |                                                ^~~~~~~~~~~~~~~~~~~~~~\nmotor.c: In function ‘motor_carga’:\nmotor.c:67:39: error: implicit declaration of function ‘MOTOR_CAMPO’; did you mean ‘MOTOR_TAMANO’? [-Werror=implicit-function-declaration]\n   67 |         motor_pon_cfg_dir_valor(base, MOTOR_CAMPO(dato[i], MOTOR_CFG_DIR_VALOR_MSK));\n      |                                       ^~~~~~~~~~~\n      |                                       MOTOR_TAMANO\nmotor.c:67:60: error: ‘MOTOR_CFG_DIR_VALOR_MSK’ undeclared (first use in this function)\n   67 |         motor_pon_cfg_dir_valor(base, MOTOR_CAMPO(dato[i], MOTOR_CFG_DIR_VALOR_MSK));\n      |                                                            ^~~~~~~~~~~~~~~~~~~~~~~\nmotor.c:68:61: error: ‘MOTOR_CFG_DATO_MSK’ undeclared (first use in this function)\n   68 |         motor_pon_cfg_dato_valor(base, MOTOR_CAMPO(dato[i], MOTOR_CFG_DATO_MSK));\n      |                                                             ^~~~~~~~~~~~~~~~~~\nmotor.c: In function ‘motor_comprueba’:\nmotor.c:9:1: error: control reaches end of non-void function [-Werror=return-type]\n    9 | }\n      | ^\nmotor.c: In function ‘motor_cfg_dir_valor’:\nmotor.c:13:1: error: control reaches end of non-void function [-Werror=return-type]\n   13 | }\n      | ^\nmotor.c: In function ‘motor_cfg_dato_valor’:\nmotor.c:21:1: error: control reaches end of non-void function [-Werror=return-type]\n   21 | }\n      | ^\nmotor.c: In function ‘motor_ctrl_irq_en’:\nmotor.c:34:1: error: control reaches end of non-void function [-Werror=return-type]\n   34 | }\n      | ^\nmotor.c: In function ‘motor_estado_res’:\nmotor.c:43:1: error: control reaches end of non-void function [-Werror=return-type]\n   43 | }\n      | ^\nmotor.c: In function ‘motor_estado_desb’:\nmotor.c:52:1: error: control reaches end of non-void function [-Werror=return-type]\n   52 | }\n      | ^\nmotor.c: In function ‘motor_estado_listo’:\nmotor.c:61:1: error: control reaches end of non-void function [-Werror=return-type]\n   61 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

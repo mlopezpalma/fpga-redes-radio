@@ -1,0 +1,83 @@
+{
+ "id": "24-e9-dir-bancos",
+ "capitulo": 24,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_e9.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 47.4,
+   "tokens": 2214,
+   "tokens_prompt": 5960,
+   "lineas": 227,
+   "objetivo": "sdram_bancos",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:88: error: 'pet_val' has already been declared in this scope.\ngenerado.v:6:      : It was declared here as a variable.\ngenerado.v:88: error: 'pet_esc' has already been declared in this scope.\ngenerado.v:8:      : It was declared here as a variable.\ngenerado.v:88: error: 'pet_dir' has already been declared in this scope.\ngenerado.v:9:      : It was declared here as a variable.\ngenerado.v:88: error: 'pet_mas' has already been declared in this scope.\ngenerado.v:11:      : It was declared here as a variable.\ngenerado.v:89: error: 'lec_val' has already been declared in this scope.\ngenerado.v:14:      : It was declared here as a variable.\ngenerado.v:89: error: 'lec_dato' has already been declared in this scope.\ngenerado.v:15:      : It was declared here as a variable.\ngenerado.v:226: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 40.9,
+   "tokens": 1953,
+   "tokens_prompt": 8450,
+   "lineas": 224,
+   "objetivo": "sdram_bancos",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:88: error: 'pet_dir' has already been declared in this scope.\ngenerado.v:9:      : It was declared here as a variable.\ngenerado.v:88: error: 'pet_mas' has already been declared in this scope.\ngenerado.v:11:      : It was declared here as a variable.\ngenerado.v:89: error: 'pet_val' has already been declared in this scope.\ngenerado.v:6:      : It was declared here as a variable.\ngenerado.v:89: error: 'pet_esc' has already been declared in this scope.\ngenerado.v:8:      : It was declared here as a variable.\ngenerado.v:223: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 42.9,
+   "tokens": 1966,
+   "tokens_prompt": 10606,
+   "lineas": 226,
+   "objetivo": "sdram_bancos",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:225: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 43.2,
+   "tokens": 1922,
+   "tokens_prompt": 12631,
+   "lineas": 226,
+   "objetivo": "sdram_bancos",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:88: error: 'pet_dir' has already been declared in this scope.\ngenerado.v:9:      : It was declared here as a variable.\ngenerado.v:225: syntax error\nI give up.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

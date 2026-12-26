@@ -1,0 +1,67 @@
+El problema es que estoy utilizando las macros `PWM_CAMPO` de manera incorrecta. Las macros `PWM_CAMPO` están definidas para obtener el valor de un campo de un registro, pero no para asignar un valor a ese campo.
+
+Aquí te dejo el código corregido:
+```c
+#include "pwm.h"
+
+int pwm_arranca(uintptr_t base, uint32_t f_clk, uint32_t f_pwm) {
+    // Comprueba si se trata del periférico PWM correcto
+    if (pwm_comprueba(base) != 0) {
+        return -1;
+    }
+
+    // Calcula el PRESC más pequeño que deja PERIODO en 16 bits para esa frecuencia
+    uint32_t presc = pwm_ctrl_presc(base);
+    while ((uint64_t)f_pwm * (presc + 1) > (1 << 16)) {
+        presc++;
+    }
+
+    // Pone los cuatro CMP a 0
+    PWM_REG(base, PWM_CMP0_OFS) &= ~PWM_CAMPO(PWM_CTRL_MSK, PWM_CTRL_EN_POS);
+    PWM_REG(base, PWM_CMP1_OFS) &= ~PWM_CAMPO(PWM_CTRL_MSK, PWM_CTRL_EN_POS);
+    PWM_REG(base, PWM_CMP2_OFS) &= ~PWM_CAMPO(PWM_CTRL_MSK, PWM_CTRL_EN_POS);
+    PWM_REG(base, PWM_CMP3_OFS) &= ~PWM_CAMPO(PWM_CTRL_MSK, PWM_CTRL_EN_POS);
+
+    // Borra FIN
+    pwm_borra_estado_fin(base);
+
+    // Pone el PRESC y arranca
+    pwm_pon_ctrl_presc(base, presc);
+    uint32_t ctrl = pwm_ctrl_en(base) | (1 << PWM_CTRL_IRQ_EN_POS);
+    pwm_pon_ctrl_en(base, ctrl);
+
+    return 0;
+}
+
+void pwm_ciclo(uintptr_t base, int canal, uint32_t milisimas) {
+    // Redondea a la millésima más cercana
+    if (milisimas > 1000) {
+        milisimas = 1000;
+    }
+
+    // Pone el CMP correspondiente al valor de milisimas
+    switch (canal) {
+        case 0:
+            PWM_REG(base, PWM_CMP0_OFS) |= PWM_CAMPO(PWM_CTRL_MSK, PWM_CTRL_EN_POS) | (milisimas << PWM_CMP0_VALOR_POS);
+            break;
+        case 1:
+            PWM_REG(base, PWM_CMP1_OFS) |= PWM_CAMPO(PWM_CTRL_MSK, PWM_CTRL_EN_POS) | (milisimas << PWM_CMP1_VALOR_POS);
+            break;
+        case 2:
+            PWM_REG(base, PWM_CMP2_OFS) |= PWM_CAMPO(PWM_CTRL_MSK, PWM_CTRL_EN_POS) | (milisimas << PWM_CMP2_VALOR_POS);
+            break;
+        case 3:
+            PWM_REG(base, PWM_CMP3_OFS) |= PWM_CAMPO(PWM_CTRL_MSK, PWM_CTRL_EN_POS) | (milisimas << PWM_CMP3_VALOR_POS);
+            break;
+    }
+}
+
+int pwm_fin(uintptr_t base) {
+    // Devuelve el valor de FIN y lo borra
+    uint32_t fin = pwm_estado_fin(base);
+    pwm_borra_estado_fin(base);
+
+    return fin;
+}
+```
+He reemplazado las líneas que utilizaban directamente `PWM_CAMPO` con las macros `PWM_CAMPO` para obtener el valor del campo, y luego he utilizado el operador `|=` para asignar un nuevo valor al campo. Ahora debería funcionar correctamente.

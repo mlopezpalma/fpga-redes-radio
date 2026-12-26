@@ -1,0 +1,33 @@
+{
+ "intento": 2,
+ "segundos_generacion": 9.6,
+ "tokens": 557,
+ "tokens_prompt": 1508,
+ "lineas": 75,
+ "objetivo": "cuadratura_filtro",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_filtro/icarus": {
+   "pasan": 0,
+   "fallan": 2,
+   "segundos": 0.2
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 1,
+  "senales": [
+   "err",
+   "pos"
+  ],
+  "tipo": "reset",
+  "prueba": "test_filtro"
+ },
+ "errores_sim": "WARNING  cocotb.regression                  test_filtro.ruido failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_filtro.py\", line 48, in ruido\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_filtro.aleatoria (2/2)\nWARNING  cocotb.regression                  test_filtro.aleatoria failed\n                                                          File \"test_filtro.py\", line 60, in aleatoria\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_filtro.ruido              FAIL          10.00           0.01        903.17  **\n                                                        ** test_filtro.aleatoria          FAIL          10.00           0.00       5455.17  **\n                                                        **************************************************************************************",
+ "segundos_banco": 0.6,
+ "tipo_fallo": "reset"
+}

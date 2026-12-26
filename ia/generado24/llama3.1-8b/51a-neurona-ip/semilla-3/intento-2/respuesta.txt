@@ -1,0 +1,53 @@
+```yaml
+nombre: neurona
+titulo: Neurona de 8 bits con ReLU
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: neurona_ts
+  ficheros: [rtl/neurona.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  BX: {valor: 8, descripcion: bits de x}
+  BW: {valor: 8, descripcion: bits de w}
+  NLOG: {valor: 8, descripcion: bits del acumulador}
+  BM: {valor: 16, descripcion: bits de m0}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita la neurona}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: contador de ciclos}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: val
+      listo: "~llena"
+      ultimo: ult
+      usuario: primero
+      signo: false
+  salida:
+    - nombre: y
+      datos: [y]
+      valido: y_val
+      pide: lee
+      latencia: 5
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: pwm_o, puerto: pwm_o, descripcion: salida de la neurona}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.neurona(x)"}
+```

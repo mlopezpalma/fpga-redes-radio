@@ -1,0 +1,68 @@
+Aquí te dejo el código en Verilog-2005 para el NCO con desfase:
+```verilog
+module nco_fase #(parameter N=32, parameter P=12, parameter A=16) (
+    input clk,
+    input rst,
+    input [N-1:0] fcw,
+    input [P-1:0] desfase,
+    output signed [A-1:0] seno,
+    output signed [A-1:0] coseno
+);
+
+reg [P-2:0] fase;
+reg signed [A-1:0] tabla_cuarto [1<<(P-2)-1:0];
+
+initial begin
+    for (int i = 0; i < 1 << (P - 2); i++) begin
+        tabla_cuarto[i] = $signed($random(A))[$signed($random(2**A) + (1 << A/2))];
+    end
+end
+
+always @(posedge clk) begin
+    if (rst) begin
+        fase <= '0;
+    end else begin
+        fase <= (fase + ((fcw[N-1] ? {P{1'b1}} : 1) << P)) >> P;
+    end
+end
+
+always @(posedge clk) begin
+    if (rst) begin
+        seno <= '0;
+        coseno <= '0;
+    end else begin
+        case ({fase[P-2:0]})
+            default: begin
+                seno <= tabla_cuarto[fase[P-1]];
+                coseno <= -tabla_cuarto[fase[P-1]];
+            end
+        endcase
+    end
+end
+
+always @(posedge clk) begin
+    if (rst) begin
+        desfase <= '0;
+    end else begin
+        desfase <= desfase + (fcw[N-1] ? {P{1'b1}} : 1);
+    end
+end
+
+assign seno = signed'(seno >> A/2 << A/2);
+assign coseno = signed'(coseno >> A/2 << A/2);
+
+endmodule
+```
+Este código define el módulo `nco_fase` con los parámetros `N`, `P` y `A`. El módulo tiene cinco entradas: `clk`, `rst`, `fcw`, `desfase` y cuatro salidas: `seno`, `coseno`.
+
+El módulo utiliza una tabla de cuarto de onda precalculada en el bloque `initial` para calcular los valores del seno y coseno. La tabla se calcula con la función `tabla_cuarto` definida en el archivo `model.py`.
+
+Las tres últimas partes del código definen las tres funciones lógicas que se utilizan para calcular el valor de la salida:
+
+*   La primera parte define una función lógica que actualiza el valor de la fase cada ciclo de reloj.
+*   La segunda parte define una función lógica que calcula los valores del seno y coseno a partir de la tabla de cuarto de onda y la fase.
+*   La tercera parte define una función lógica que actualiza el valor del desfase cada ciclo de reloj.
+
+Finalmente, las dos últimas líneas del código definen las asignaciones para los valores de salida `seno` y `coseno`, que se ajustan a la longitud de los bits `A`.
+
+Este módulo puede ser utilizado en un circuito digital como el NCO con desfase.

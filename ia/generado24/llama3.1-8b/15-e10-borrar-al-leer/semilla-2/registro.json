@@ -1,0 +1,119 @@
+{
+ "id": "15-e10-borrar-al-leer",
+ "capitulo": 15,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_histograma.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 15.1,
+   "tokens": 753,
+   "tokens_prompt": 2845,
+   "lineas": 73,
+   "objetivo": "histograma",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "able to bind parameter `B' in `histograma'\ngenerado.v:14: error: Dimensions must be constant.\ngenerado.v:14       : This MSB expression violates the rule: (B)-('sd1)\ngenerado.v:14: error: Unable to bind parameter `B' in `histograma'\ngenerado.v:14: error: Dimensions must be constant.\ngenerado.v:14       : This MSB expression violates the rule: (B)-('sd1)\ngenerado.v:8: error: Unable to bind parameter `W' in `histograma'\ngenerado.v:8: error: Dimensions must be constant.\ngenerado.v:8       : This MSB expression violates the rule: (W)-('sd1)\ngenerado.v:5: error: Unable to bind parameter `B' in `histograma'\ngenerado.v:5: error: Dimensions must be constant.\ngenerado.v:5       : This MSB expression violates the rule: (B)-('sd1)\ngenerado.v:7: error: Unable to bind parameter `B' in `histograma'\ngenerado.v:7: error: Dimensions must be constant.\ngenerado.v:7       : This MSB expression violates the rule: (B)-('sd1)\ngenerado.v:16: error: Unable to bind parameter `B' in `histograma'\ngenerado.v:16: error: Dimensions must be constant.\ngenerado.v:16       : This MSB expression violates the rule: (B)-('sd1)\ngenerado.v:16: error: Unable to bind parameter `B' in `histograma'\ngenerado.v:16: error: Dimensions must be constant.\ngenerado.v:16       : This LSB expression violates the rule: (('sd1)<<(B))-('sd1)\ngenerado.v:13: error: Unable to bind parameter `W' in `histograma'\ngenerado.v:13: error: Dimensions must be constant.\ngenerado.v:13       : This MSB expression violates the rule: (W)-('sd1)\ngenerado.v:14: error: Unable to bind parameter `B' in `histograma'\ngenerado.v:14: error: Dimensions must be constant.\ngenerado.v:14       : This MSB expression violates the rule: (B)-('sd1)\ngenerado.v:13: error: Unable to bind parameter `W' in `histograma'\ngenerado.v:13: error: Dimensions must be constant.\ngenerado.v:13       : This MSB expression violates the rule: (W)-('sd1)\ngenerado.v:20: error: Unable to bind wire/reg/memory `B' in `histograma.$ivl_for_loop0'\ngenerado.v:36: error: Unable to bind wire/reg/memory `B' in `histograma'\ngenerado.v:37: error: Unable to bind wire/reg/memory `B' in `histograma'\ngenerado.v:37: error: Unable to elaborate condition expression.\ngenerado.v:45: error: Unable to bind wire/reg/memory `W' in `histograma'\ngenerado.v:45: error: Unable to elaborate condition expression.\ngenerado.v:53: error: Unable to bind wire/reg/memory `wd' in `histograma'\ngenerado.v:57: error: Cannot assign to array cuenta. Did you forget a word index?\n28 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 13.2,
+   "tokens": 675,
+   "tokens_prompt": 4400,
+   "lineas": 73,
+   "objetivo": "histograma",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:63: warning: implicit definition of wire 'we'.\ngenerado.v:14: error: Unable to bind parameter `B' in `histograma'\ngenerado.v:14: error: Dimensions must be constant.\ngenerado.v:14       : This MSB expression violates the rule: (B)-('sd1)\ngenerado.v:14: error: Unable to bind parameter `B' in `histograma'\ngenerado.v:14: error: Dimensions must be constant.\ngenerado.v:14       : This MSB expression violates the rule: (B)-('sd1)\ngenerado.v:8: error: Unable to bind parameter `W' in `histograma'\ngenerado.v:8: error: Dimensions must be constant.\ngenerado.v:8       : This MSB expression violates the rule: (W)-('sd1)\ngenerado.v:5: error: Unable to bind parameter `B' in `histograma'\ngenerado.v:5: error: Dimensions must be constant.\ngenerado.v:5       : This MSB expression violates the rule: (B)-('sd1)\ngenerado.v:7: error: Unable to bind parameter `B' in `histograma'\ngenerado.v:7: error: Dimensions must be constant.\ngenerado.v:7       : This MSB expression violates the rule: (B)-('sd1)\ngenerado.v:16: error: Unable to bind parameter `B' in `histograma'\ngenerado.v:16: error: Dimensions must be constant.\ngenerado.v:16       : This MSB expression violates the rule: (B)-('sd1)\ngenerado.v:16: error: Unable to bind parameter `B' in `histograma'\ngenerado.v:16: error: Dimensions must be constant.\ngenerado.v:16       : This LSB expression violates the rule: (('sd1)<<(B))-('sd1)\ngenerado.v:13: error: Unable to bind parameter `W' in `histograma'\ngenerado.v:13: error: Dimensions must be constant.\ngenerado.v:13       : This MSB expression violates the rule: (W)-('sd1)\ngenerado.v:14: error: Unable to bind parameter `B' in `histograma'\ngenerado.v:14: error: Dimensions must be constant.\ngenerado.v:14       : This MSB expression violates the rule: (B)-('sd1)\ngenerado.v:13: error: Unable to bind parameter `W' in `histograma'\ngenerado.v:13: error: Dimensions must be constant.\ngenerado.v:13       : This MSB expression violates the rule: (W)-('sd1)\ngenerado.v:20: error: Unable to bind wire/reg/memory `B' in `histograma.$ivl_for_loop0'\ngenerado.v:36: error: Unable to bind wire/reg/memory `B' in `histograma'\ngenerado.v:37: error: Unable to bind wire/reg/memory `B' in `histograma'\ngenerado.v:37: error: Unable to elaborate condition expression.\ngenerado.v:45: error: Unable to bind wire/reg/memory `W' in `histograma'\ngenerado.v:45: error: Unable to elaborate condition expression.\n26 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 13.0,
+   "tokens": 649,
+   "tokens_prompt": 5833,
+   "lineas": 76,
+   "objetivo": "histograma",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_histograma/icarus": {
+     "pasan": 0,
+     "fallan": 6,
+     "segundos": 0.7
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 3,
+    "senales": [
+     "cuenta"
+    ],
+    "tipo": "reset",
+    "prueba": "test_histograma"
+   },
+   "errores_sim": "\n                                                          File \"test_histograma.py\", line 73, in muestra_constante\nINFO     cocotb.regression                  running test_histograma.lectura_y_muestra_a_la_vez (4/6)\nWARNING  cocotb.regression                  test_histograma.lectura_y_muestra_a_la_vez failed\n                                                          File \"test_histograma.py\", line 84, in lectura_y_muestra_a_la_vez\nINFO     cocotb.regression                  running test_histograma.satura (5/6)\nWARNING  cocotb.regression                  test_histograma.satura failed\n                                                          File \"test_histograma.py\", line 92, in satura\n                                                            assert errores == 0, f\"{errores} ciclos distintos del modelo\"\n                                                        AssertionError: 3 ciclos distintos del modelo\n                                                        assert 3 == 0\nINFO     cocotb.regression                  running test_histograma.aleatoria (6/6)\nWARNING  cocotb.regression                  test_histograma.aleatoria failed\n                                                          File \"test_histograma.py\", line 115, in aleatoria\nINFO     cocotb.regression                  ****************************************************************************************************\n                                                        ** test_histograma.borra_al_arrancar            FAIL       10295.00           0.08     132955.57  **\n                                                        ** test_histograma.lee_y_borra                  FAIL       10545.00           0.07     143829.45  **\n                                                        ** test_histograma.muestra_constante            FAIL       13695.00           0.10     143199.91  **\n                                                        ** test_histograma.lectura_y_muestra_a_la_vez   FAIL       10305.00           0.07     143006.67  **\n                                                        ** test_histograma.satura                       FAIL       10276.00           0.07     141298.03  **\n                                                        ** test_histograma.aleatoria                    FAIL       10905.00           0.12      90808.14  **\n                                                        ****************************************************************************************************",
+   "segundos_banco": 5.6,
+   "tipo_fallo": "reset",
+   "segundos_juez": 5.6
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 13.4,
+   "tokens": 659,
+   "tokens_prompt": 6959,
+   "lineas": 77,
+   "objetivo": "histograma",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_histograma/icarus": {
+     "pasan": 0,
+     "fallan": 6,
+     "segundos": 1.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 1025,
+    "senales": [
+     "listo"
+    ],
+    "lsb1": 1.0,
+    "prueba": "test_histograma"
+   },
+   "errores_sim": "tb.regression                  test_histograma.lectura_y_muestra_a_la_vez failed\n                                                          File \"test_histograma.py\", line 84, in lectura_y_muestra_a_la_vez\n                                                        AssertionError: 18 ciclos distintos del modelo\n                                                        assert 18 == 0\nINFO     cocotb.regression                  running test_histograma.satura (5/6)\nWARNING  cocotb.regression                  test_histograma.satura failed\n                                                          File \"test_histograma.py\", line 92, in satura\n                                                        AssertionError: 3 ciclos distintos del modelo\n                                                        assert 3 == 0\nINFO     cocotb.regression                  running test_histograma.aleatoria (6/6)\nWARNING  cocotb.regression                  test_histograma.aleatoria failed\n                                                          File \"test_histograma.py\", line 115, in aleatoria\n                                                        AssertionError: 6193 ciclos distintos del modelo\n                                                        assert 6193 == 0\nINFO     cocotb.regression                  ****************************************************************************************************\n                                                        ** test_histograma.borra_al_arrancar            FAIL       20536.00           0.15     134953.36  **\n                                                        ** test_histograma.lee_y_borra                  FAIL       10696.00           0.07     145588.78  **\n                                                        ** test_histograma.muestra_constante            FAIL       13736.00           0.09     145555.84  **\n                                                        ** test_histograma.lectura_y_muestra_a_la_vez   FAIL       10386.00           0.07     145444.24  **\n                                                        ** test_histograma.satura                       FAIL       10276.00           0.07     141663.53  **\n                                                        ** test_histograma.aleatoria                    FAIL       70516.00           0.53     134265.49  **\n                                                        ****************************************************************************************************",
+   "segundos_banco": 6.2,
+   "tipo_fallo": "otro",
+   "segundos_juez": 6.2
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

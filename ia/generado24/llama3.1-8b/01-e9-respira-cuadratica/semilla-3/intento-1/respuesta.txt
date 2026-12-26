@@ -1,0 +1,39 @@
+Aquí está el código en Verilog-2005 sintetizable para la respira_cuadratica:
+```verilog
+module respira_cuadratica #(
+    parameter N = 25,
+    parameter W = 8
+) (
+    input clk,
+    input rst,
+    output reg led_respira
+);
+
+reg [N-1:0] cuenta;
+reg [(N-2):0] b;
+
+always @(posedge clk)
+begin
+    if (rst)
+        cuenta <= 'b0;
+    else
+        cuenta <= cuenta + 1'b1;
+end
+
+assign b = {cuenta[N-2:N-W], ~cuenta[N-1]} & {(1 << W) - 1};
+
+wire brillo = (b * b >> W);
+
+always @(posedge clk)
+begin
+    if (rst)
+        led_respira <= 'b0;
+    else
+        led_respira <= (cuenta[W-1:0] < brillo);
+end
+
+endmodule
+```
+Este código define el módulo respira_cuadrática con los parámetros N y W. El contador cuenta es un registro que se incrementa en cada ciclo de reloj, excepto cuando la señal de reset está activada. La variable b contiene los bits invertidos de la cuenta, dependiendo del bit más a la derecha (N-1). El brillo es calculado como (b*b) >> W y el led_respira se actualiza en cada ciclo de reloj con el valor de la cuenta inferior a brillo.
+
+Espero que esto sea lo que estabas buscando. ¡Si tienes alguna pregunta o necesitas más ayuda, no dudes en preguntar!

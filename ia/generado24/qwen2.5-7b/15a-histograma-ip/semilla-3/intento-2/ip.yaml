@@ -1,0 +1,43 @@
+nombre: histograma
+titulo: Núcleo histograma (B=10, W=18)
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: histograma_ts
+  ficheros: [rtl/histograma.v]
+  datos: []
+  reloj: clk
+  reset: rst
+parametros:
+  - {nombre: B, valor: 10, descripcion: "Número de bits para el índice"}
+  - {nombre: W, valor: 18, expone: true, descripcion: "Ancho del dato en bits"}
+registros:
+  - {nombre: CTRL, desp: 0x04, campos: [{nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en}]}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta}
+flujos:
+  entrada:
+    - nombre: x
+      datos: dato[9:0]
+      valido: val
+      listo: "~llena"
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.LISTO], habilita: CTRL.IRQ_EN}
+conduits:
+  - nombre: dir
+    puerto: dir[9:0]
+prueba:
+  parametros: {B: 10, W: 18}
+  bucle: {}
+  flujo:
+    - nombre: random_samples
+      programa: |
+        from random import Random
+        r = Random(1)
+        samples = [r.randrange(256) for _ in range(3000)]
+        {x: "samples"}
+    - nombre: sequence
+      programa: |
+        samples = [i for i in range(256)]
+        {x: "samples * 4 + list(range(16)) * 4 + [0] * 800"}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.LISTO], habilita: CTRL.IRQ_EN}

@@ -1,0 +1,46 @@
+nombre: mlp_hls4ml
+titulo: MLP de 64-16-10 con Vitis HLS
+version: "1.0"
+nucleo:
+  modulo: mlp_hls4ml
+  ficheros: [rtl/mlp_hls4ml.v, rtl/rtl/hls/*.v, rtl/rtl/mlp_hls4ml.v]
+  datos: [rtl/rom0.hex, rtl/rom1.hex]
+  reloj: clk
+  reset: rst
+parametros:
+  BZ: {valor: 21, descripcion: "Bloques por transacción"}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: "Habilita la red"}
+  - nombre: ESTADO
+    campos:
+      - {nombre: RES, bits: "1", acceso: w1c, reset: 0, puerto: res, descripcion: "Resultado disponible"}
+      - {nombre: DESB, bits: "1", acceso: pulso, reset: 0, puerto: desb, descripcion: "Desbordamiento"}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_valido
+      listo: x_listo
+      signo: true
+  salida:
+    - nombre: z
+      datos: z
+      valido: z_valido
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: x_listo, puerto: x_ready, reposo: 1}
+prueba:
+  parametros: {BZ: 21, F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {z: "modelo.red(x, p)[0]"}
+conduits:
+  - {nombre: x_listo, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista}"}
+  - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}

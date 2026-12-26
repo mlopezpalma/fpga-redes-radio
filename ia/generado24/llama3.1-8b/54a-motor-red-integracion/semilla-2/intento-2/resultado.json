@@ -1,0 +1,14 @@
+{
+ "intento": 2,
+ "segundos_generacion": 15.3,
+ "tokens": 787,
+ "tokens_prompt": 5061,
+ "espera_cerrojo": 0.0,
+ "lineas": 82,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "sin la cabecera",
+ "errores": "tor_borra_estado_desb’? [-Werror=implicit-function-declaration]\n   41 |     if (motor_estado_desb(base)) {\n      |         ^~~~~~~~~~~~~~~~~\n      |         motor_borra_estado_desb\nmotor.c:45:12: error: implicit declaration of function ‘motor_estado_res’ [-Werror=implicit-function-declaration]\n   45 |     while (motor_estado_res(base) != RES) {}\n      |            ^~~~~~~~~~~~~~~~\nmotor.c:45:38: error: ‘RES’ undeclared (first use in this function)\n   45 |     while (motor_estado_res(base) != RES) {}\n      |                                      ^~~\nmotor.c: In function ‘main’:\nmotor.c:66:18: error: ‘TAMANO’ undeclared (first use in this function)\n   66 |     uint16_t dir[TAMANO];\n      |                  ^~~~~~\nmotor.c:72:22: error: implicit declaration of function ‘mmap’ [-Werror=implicit-function-declaration]\n   72 |     uintptr_t base = mmap(NULL, MOTOR_TAMANO, PROT_READ | PROT_WRITE, MAP_SHARED, 0, \"/dev/uio0\");\n      |                      ^~~~\nmotor.c:72:47: error: ‘PROT_READ’ undeclared (first use in this function)\n   72 |     uintptr_t base = mmap(NULL, MOTOR_TAMANO, PROT_READ | PROT_WRITE, MAP_SHARED, 0, \"/dev/uio0\");\n      |                                               ^~~~~~~~~\nmotor.c:72:59: error: ‘PROT_WRITE’ undeclared (first use in this function)\n   72 |     uintptr_t base = mmap(NULL, MOTOR_TAMANO, PROT_READ | PROT_WRITE, MAP_SHARED, 0, \"/dev/uio0\");\n      |                                                           ^~~~~~~~~~\nmotor.c:72:71: error: ‘MAP_SHARED’ undeclared (first use in this function)\n   72 |     uintptr_t base = mmap(NULL, MOTOR_TAMANO, PROT_READ | PROT_WRITE, MAP_SHARED, 0, \"/dev/uio0\");\n      |                                                                       ^~~~~~~~~~\nmotor.c:73:17: error: ‘MAP_FAILED’ undeclared (first use in this function)\n   73 |     if (base == MAP_FAILED) {\n      |                 ^~~~~~~~~~\nmotor.c:79:5: error: implicit declaration of function ‘munmap’ [-Werror=implicit-function-declaration]\n   79 |     munmap(base, MOTOR_TAMANO);\n      |     ^~~~~~\nmotor.c:67:14: error: unused variable ‘dato’ [-Werror=unused-variable]\n   67 |     uint32_t dato[TAMANO];\n      |              ^~~~\nmotor.c:66:14: error: unused variable ‘dir’ [-Werror=unused-variable]\n   66 |     uint16_t dir[TAMANO];\n      |              ^~~\nmotor.c: In function ‘motor_cfg_dato_valor’:\nmotor.c:18:1: error: control reaches end of non-void function [-Werror=return-type]\n   18 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.1
+}

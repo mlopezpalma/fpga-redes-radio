@@ -1,0 +1,14 @@
+{
+ "intento": 3,
+ "segundos_generacion": 18.3,
+ "tokens": 908,
+ "tokens_prompt": 6558,
+ "espera_cerrojo": 0.0,
+ "lineas": 92,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "sin la cabecera",
+ "errores": "S) {}\n      |                                      ^~~\nmotor.c: At top level:\nmotor.c:72: error: \"MAP_SHARED\" redefined [-Werror]\n   72 | #define MAP_SHARED 1\n      | \nIn file included from mman.h:34,\n                 from mman.h:41,\n                 from motor.c:5:\nmman-linux.h:42: note: this is the location of the previous definition\n   42 | #define MAP_SHARED      0x01            /* Share changes.  */\n      | \nmotor.c: In function ‘main’:\nmotor.c:82:86: error: passing argument 6 of ‘mmap’ makes integer from pointer without a cast [-Werror=int-conversion]\n   82 |     uintptr_t base = mmap(NULL, MOTOR_TAMANO, PROT_READ | PROT_WRITE, MAP_SHARED, 0, \"/dev/uio0\");\n      |                                                                                      ^~~~~~~~~~~\n      |                                                                                      |\n      |                                                                                      char *\nIn file included from motor.c:5:\nmman.h:58:51: note: expected ‘__off_t’ {aka ‘long int’} but argument is of type ‘char *’\n   58 |                    int __flags, int __fd, __off_t __offset) __THROW;\n      |                                           ~~~~~~~~^~~~~~~~\nmotor.c:82:22: error: initialization of ‘uintptr_t’ {aka ‘long unsigned int’} from ‘void *’ makes integer from pointer without a cast [-Werror=int-conversion]\n   82 |     uintptr_t base = mmap(NULL, MOTOR_TAMANO, PROT_READ | PROT_WRITE, MAP_SHARED, 0, \"/dev/uio0\");\n      |                      ^~~~\nmotor.c:83:14: error: comparison between pointer and integer [-Werror]\n   83 |     if (base == MAP_FAILED) {\n      |              ^~\nmotor.c:89:12: error: passing argument 1 of ‘munmap’ makes pointer from integer without a cast [-Werror=int-conversion]\n   89 |     munmap(base, MOTOR_TAMANO);\n      |            ^~~~\n      |            |\n      |            uintptr_t {aka long unsigned int}\nIn file included from motor.c:5:\nmman.h:76:26: note: expected ‘void *’ but argument is of type ‘uintptr_t’ {aka ‘long unsigned int’}\n   76 | extern int munmap (void *__addr, size_t __len) __THROW;\n      |                    ~~~~~~^~~~~~\nmotor.c: In function ‘motor_comprueba’:\nmotor.c:13:1: error: control reaches end of non-void function [-Werror=return-type]\n   13 | }\n      | ^\nmotor.c: In function ‘motor_cfg_dato_valor’:\nmotor.c:21:1: error: control reaches end of non-void function [-Werror=return-type]\n   21 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

@@ -1,0 +1,44 @@
+nombre: fifo_sincrona
+titulo: FIFO Síncrona
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: fifo_sincrona
+  ficheros: [rtl/fifo_sincrona.v]
+parametros:
+  W: {valor: 16, descripcion: anchura de datos}
+  AW: {valor: 9, descripcion: profundidad de la FIFO (log2)}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: VACIA, bits: "0", acceso: ro, reset: 1, puerto: vacia, descripcion: estado vacío}
+      - {nombre: LLENA, bits: "1", acceso: ro, reset: 0, puerto: llena, descripcion: estado lleno}
+      - {nombre: SALIDA, bits: [2,7], acceso: ro, reset: 0, puerto: ocupacion[AW-1:0], descripcion: nivel de ocupación}
+flujos:
+  entrada:
+    - nombre: x
+      datos: din
+      valido: esc
+      listo: "~llena"
+  salida:
+    - nombre: y
+      datos: dout
+      valido: y_val
+      pide: lee
+      latencia: 1
+      fifo: 4
+interrupciones:
+  - {nombre: irq, fuente: [CTRL.LLENA], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: rst_n, puerto: rst_n, descripcion: reset sincrónico, reposo: 1}
+prueba:
+  parametros: {AW: 9}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: escritura
+      programa: 
+        - {CTRL.EN: 1}
+        - {x: azar(6000, -32768, 32767, semilla=5)}
+        - {lee: 0}
+      salidas: {y: "modelo.fifo_sincrona(x)"}

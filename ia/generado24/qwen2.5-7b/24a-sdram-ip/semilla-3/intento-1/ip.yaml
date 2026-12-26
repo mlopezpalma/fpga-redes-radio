@@ -1,0 +1,43 @@
+nombre: sdram_ctrl
+titulo: Controlador de SDRAM SDR 32 bits, 4 bancos, 21 bits de dirección
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: sdram_ctrl
+  ficheros: [rtl/sdram_ctrl.v]
+  datos: []
+  reloj: clk
+  reset: rst_n
+parametros:
+  TINIT: {valor: 200, expone: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: "Habilita el controlador"}
+  - {nombre: INICIADA, acceso: ro, puerto: iniciada, descripcion: "Indica si el controlador está iniciado"}
+flujos:
+  entrada:
+    - nombre: pet
+      datos: [pet_dato, pet_dir, pet_mas, pet_esc]
+      valido: pet_val
+      listo: pet_listo
+interrupciones:
+  - {nombre: irq, fuente: [INICIADA], habilita: CTRL.EN}
+conduits:
+  - {nombre: sd_clk, puerto: clk, descripcion: "Reloj del controlador", reposo: 0}
+  - {nombre: sd_rst_n, puerto: rst_n, descripcion: "Reset del controlador", reposo: 1}
+prueba:
+  parametros: {TINIT: 200}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: pet
+      programa: 
+        - {CTRL.EN: 1}
+        - {pet_dato: "[32767] + [0]*45"}
+      entradas: {pet_dato: "modelo.pet(x)"}
+      salidas: {lec_dato: "modelo.lec(y)"}
+  conduit:
+    - {nombre: pet, programa: {CTRL.EN: 1}, arranque: 1, ciclos: 300, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {pet_dato: [90]}}, ciclos: 500, para: {CTRL.EN: 0}}

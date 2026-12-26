@@ -1,0 +1,65 @@
+nombre: udp_tx
+titulo: Emisor UDP de 64 bytes con CRC-8
+version: "1.0"
+modelo:
+nucleo:
+  modulo: udp_ts
+  ficheros: [rtl/udp_ts.v, ../34c-crc/rtl/crc.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  LONG: {valor: 64, descripcion: longitud de la trama en bytes}
+  AW: {valor: 6, descripcion: ancho del puerto de escritura}
+  REG_RAM: {valor: 1, descripcion: registro RAM para el puerto de escritura}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: ENVIA, bits: "0", acceso: w1c, reset: 0, puerto: en, descripcion: pulso para enviar una trama}
+      - {nombre: OCUPADO, bits: "0", acceso: ro, puerto:ocupado, descripcion: ocupado}
+  - nombre: ESTADO
+    desp: 0x08
+    descripcion: Estado
+    campos:
+      - {nombre: FIN, bits: "0", acceso: w1c, reset: 0, puerto: fin, descripcion: fin de la trama}
+  - nombre: CARGA
+    desp: 0x10
+    descripcion: Carga de datos
+    campos:
+      - {nombre: DATO, bits: "7:0", acceso: w1c, reset: 0, puerto: dato, descripcion: byte a enviar}
+      - {nombre: DIR, bits: "13:8", acceso: w1c, reset: 0, puerto: dir, descripcion: direcciones de los bytes a enviar}
+      - {nombre: ESCRIBE, bits: "16", acceso: w1c, reset: 0, puerto: escribe, descripcion: pulso para escribir en el registro CARGA}
+registros:
+  - nombre: CRC
+    desp: 0x18
+    descripcion: CRC-8
+    campos:
+      - {nombre: VALOR, bits: "7:0", acceso: ro, puerto: valor, descripcion: valor del CRC-8 calculado}
+flujos:
+  entrada: 
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+      ultimo: "@cada 4"
+conduits:
+  - {nombre: txd, puerto: txd, descripcion: trama enviada}
+  - {nombre: tx_en, puerto: tx_en, descripcion: señal de inicio de transmisión}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+prueba:
+  parametros: {}
+  bucle: {}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*64"}
+      salidas: {y: "modelo.udp(x)"}
+conduits:
+  - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+interrupcion:
+  - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}

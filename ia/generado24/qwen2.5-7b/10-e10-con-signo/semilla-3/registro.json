@@ -1,0 +1,83 @@
+{
+ "id": "10-e10-con-signo",
+ "capitulo": 10,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "amaranth",
+ "adjuntos": [
+  "tb/test_ordenacion.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 22.7,
+   "tokens": 1250,
+   "tokens_prompt": 1773,
+   "lineas": 131,
+   "objetivo": "ordenacion",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "ordenacion.v:15: syntax error\nordenacion.v:16: Syntax in assignment statement l-value.\nordenacion.v:17: syntax error\nordenacion.v:18: Syntax in assignment statement l-value.\nordenacion.v:21: syntax error\nordenacion.v:22: Syntax in assignment statement l-value.\nordenacion.v:23: syntax error\nordenacion.v:24: Syntax in assignment statement l-value.\nordenacion.v:27: syntax error\nordenacion.v:28: Syntax in assignment statement l-value.\nordenacion.v:29: syntax error\nordenacion.v:30: Syntax in assignment statement l-value.\n",
+   "segundos_banco": 0.1,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 11.6,
+   "tokens": 634,
+   "tokens_prompt": 3213,
+   "lineas": 51,
+   "objetivo": "ordenacion",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "Traceback (most recent call last):\n  File \"generado_amaranth.py\", line 50, in <module>\n    print(verilog_module())\n  File \"generado_amaranth.py\", line 11, in verilog_module\n    module += f\"reg [{N*W-1}:0] temp[{N-1}:0];\\n\"\nNameError: name 'N' is not defined\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 12.0,
+   "tokens": 647,
+   "tokens_prompt": 3983,
+   "lineas": 54,
+   "objetivo": "ordenacion",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "ordenacion.v:15: syntax error\nordenacion.v:16: Syntax in assignment statement l-value.\nordenacion.v:17: syntax error\nordenacion.v:18: Syntax in assignment statement l-value.\nordenacion.v:21: syntax error\nordenacion.v:22: Syntax in assignment statement l-value.\nordenacion.v:23: syntax error\nordenacion.v:24: Syntax in assignment statement l-value.\nordenacion.v:27: syntax error\nordenacion.v:28: Syntax in assignment statement l-value.\nordenacion.v:29: syntax error\nordenacion.v:30: Syntax in assignment statement l-value.\n",
+   "segundos_banco": 0.1,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 12.4,
+   "tokens": 647,
+   "tokens_prompt": 4820,
+   "lineas": 54,
+   "objetivo": "ordenacion",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "ordenacion.v:15: syntax error\nordenacion.v:16: Syntax in assignment statement l-value.\nordenacion.v:17: syntax error\nordenacion.v:18: Syntax in assignment statement l-value.\nordenacion.v:21: syntax error\nordenacion.v:22: Syntax in assignment statement l-value.\nordenacion.v:23: syntax error\nordenacion.v:24: Syntax in assignment statement l-value.\nordenacion.v:27: syntax error\nordenacion.v:28: Syntax in assignment statement l-value.\nordenacion.v:29: syntax error\nordenacion.v:30: Syntax in assignment statement l-value.\n",
+   "segundos_banco": 0.1,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.1
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

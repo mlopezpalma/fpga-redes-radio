@@ -1,0 +1,84 @@
+nombre: horner
+titulo: Polinomio de Horner de 5 coeficientes
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: horner
+  ficheros: [rtl/horner.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  W:     {valor: 16, descripcion: anchos de los coeficientes y del resultado en bits}
+  F:      {valor: 15, descripcion: desplazamiento entre segmentos en bits}
+  ETAPAS: {valor: 4, descripcion: número de segmentos (registros)}
+registros:
+  - nombre: CTRL
+    desp: 0x00
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en}
+      - {nombre: IRQ_EN, bits: "1", acceso: w1c, reset: 0, puerto: irq_en}
+  - nombre: C0
+    desp: 0x04
+    descripcion: Coeficiente c0
+    campos:
+      - {nombre: VALOR, bits: "16", acceso: rw, reset: 0, puerto: valor}
+  - nombre: ESTADO
+    desp: 0x08
+    descripcion: Estado
+    campos:
+      - {nombre: OCUPACION, bits: "1", acceso: ro, puerto: ocupacion}
+registros:
+  - nombre: C1
+    desp: 0x10
+    descripcion: Coeficiente c1
+    campos:
+      - {nombre: VALOR, bits: "16", acceso: rw, reset: 0, puerto: valor}
+  - nombre: C2
+    desp: 0x14
+    descripcion: Coeficiente c2
+    campos:
+      - {nombre: VALOR, bits: "16", acceso: rw, reset: 0, puerto: valor}
+  - nombre: C3
+    desp: 0x18
+    descripcion: Coeficiente c3
+    campos:
+      - {nombre: VALOR, bits: "16", acesso: rw, reset: 0, puerto: valor}
+  - nombre: C4
+    desp: 0x1c
+    descripcion: Coeficiente c4
+    campos:
+      - {nombre: VALOR, bits: "16", acceso: rw, reset: 0, puerto: valor}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: val_ent
+      listo: "~llena"
+      ultimo: ""
+      signo: true
+      reloj: clk
+  salida:
+    - nombre: y
+      datos: y
+      valido: y_val
+      listo: ""
+      pide: lee
+      latencia: 5
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: clk_o, puerto: clk_o, descripcion: reloj del núcleo}
+prueba:
+  parametros: {}
+  bucle: {}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.horner(x)"}

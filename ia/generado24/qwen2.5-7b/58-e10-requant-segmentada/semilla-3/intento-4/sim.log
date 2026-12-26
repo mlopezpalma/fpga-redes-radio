@@ -1,0 +1,34 @@
+                                    AssertionError: hardware [(0, 0, 32640, 0), (-128, 0, 49024, 0), (-128, 0, 65408, 0), (-128, 0, 81792, 0)]… frente a modelo [(127, 127, 16777216, 16777216), (-128, 127, -16646144, 16777216), (-128, 127, -16646144, 16516096), (127, 127, 114688, 114688)]…
+                                                        assert [(0, 0, 32640, 0), (-128, 0, 49024, 0), (-128, 0, 65408, 0), (-128, 0, 81792, 0), (-128, 0, 98176, 0), (-128, 0, 114560, 0), ...] == [(127, 127, 16777216, 16777216), (-128, 127, -16646144, 16777216), (-128, 127, -16646144, 16516096), (127, 127, 114688, 114688), (127, 127, 131072, 131072)]
+ 31150.00ns INFO     cocotb.regression                  running test_mac_seg.requantizacion (3/4)
+                                                            Todos los desplazamientos de 0 a 31, con y sin ReLU, y medios exactos.
+ 32230.00ns WARNING  cocotb.regression                  test_mac_seg.requantizacion failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/58-e10-requant-segmentada/semilla-3/intento-4/hdl/58-e10-requant-segmentada/tb/test_mac_seg.py", line 111, in requantizacion
+                                                            await compara(dut, esc, d, relu)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/58-e10-requant-segmentada/semilla-3/intento-4/hdl/58-e10-requant-segmentada/tb/test_mac_seg.py", line 52, in compara
+                                                            assert salidas == ref, f"hardware {salidas[:4]}… frente a modelo {ref[:4]}…"
+                                                        AssertionError: hardware [(0, 0, 0, 0), (0, 0, 32640, 0), (-128, 0, 40064, 0), (-128, 0, 44928, 0)]… frente a modelo [(-128, -128, -7252, -7644), (127, 127, 17857, 8191), (-128, -128, -32300, -20798), (-128, 127, -50560, 15005)]…
+                                                        assert [(0, 0, 0, 0), (0, 0, 32640, 0), (-128, 0, 40064, 0), (-128, 0, 44928, 0), (-128, 0, 75264, 0), (0, 0, 93952, 0), ...] == [(-128, -128, -7252, -7644), (127, 127, 17857, 8191), (-128, -128, -32300, -20798), (-128, 127, -50560, 15005)]
+ 32230.00ns INFO     cocotb.regression                  running test_mac_seg.aleatoria (4/4)
+                                                            Productos escalares de 1 a 1024 tríos al azar (semilla 52), con huecos del 20 %.
+104800.00ns WARNING  cocotb.regression                  test_mac_seg.aleatoria failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/58-e10-requant-segmentada/semilla-3/intento-4/hdl/58-e10-requant-segmentada/tb/test_mac_seg.py", line 130, in aleatoria
+                                                            await compara(dut, esc, d, relu, rng, 0.2)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado24/qwen2.5-7b/58-e10-requant-segmentada/semilla-3/intento-4/hdl/58-e10-requant-segmentada/tb/test_mac_seg.py", line 52, in compara
+                                                            assert salidas == ref, f"hardware {salidas[:4]}… frente a modelo {ref[:4]}…"
+                                                        AssertionError: hardware [(0, 0, 0, 0), (0, 0, 768, 0), (48, 0, 15744, 0), (-40, 0, 32512, 0)]… frente a modelo [(127, 127, 142409, 158306), (127, 53, 4386, 855), (127, -12, 17467, -188), (-128, -128, -110247, -156335)]…
+                                                        assert [(0, 0, 0, 0), (0, 0, 768, 0), (48, 0, 15744, 0), (-40, 0, 32512, 0), (-16, 0, 34560, 0), (112, 0, 54400, 0), ...] == [(127, 127, 142409, 158306), (127, 53, 4386, 855), (127, -12, 17467, -188), (-128, -128, -110247, -156335), (127, 127, 21497, 20112), (-128, -128, -48738, -47523), ...]
+104800.00ns INFO     cocotb.regression                  **************************************************************************************
+                                                        ** TEST                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************
+                                                        ** test_mac_seg.latencia          FAIL          50.00           0.00      70477.43  **
+                                                        ** test_mac_seg.extremos          FAIL       31100.00           0.31     101937.57  **
+                                                        ** test_mac_seg.requantizacion    FAIL        1080.00           0.01     111263.34  **
+                                                        ** test_mac_seg.aleatoria         FAIL       72570.00           0.49     147702.30  **
+                                                        **************************************************************************************
+                                                        ** TESTS=4 PASS=0 FAIL=4 SKIP=0             104800.00           0.81     129660.12  **
+                                                        **************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia24/ej/qwen2.5-7b/58-e10-requant-segmentada/s3-k4/58-e10-requant-segmentada/icarus-test_mac_seg/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_mac_seg/icarus": {"pasan": 0, "fallan": 4, "segundos": 1.0}}}

@@ -1,0 +1,42 @@
+nombre: ordenacion
+titulo: Ordenación de 8 números
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: ordenacion_ts
+  ficheros: [rtl/ordenacion.v]
+parametros:
+  N:     {valor: 8, descripcion: cantidades}
+  W:     {valor: 8, descripcion: bits por número, const: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: ent_val, descripcion: Iniciar ordenación}
+flujos:
+  entrada:
+    - nombre: x
+      datos: ent[63:0]
+      valido: ent_val
+      listo: "~llena"
+  salida:
+    - nombre: y
+      datos: sal[63:0]
+      valido: y_val
+      pide: lee
+      latencia: 1
+      fifo: 16
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.EN}
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: vectores
+      programa: |
+        for i in range(256):
+          x = [i] * 8
+        for _ in range(3000):
+          x = random.sample(range((1 << W) - 1), N)
+      entradas: {x: "modelordena(x)"}
+      salidas: {y: "modelordena(x)"}

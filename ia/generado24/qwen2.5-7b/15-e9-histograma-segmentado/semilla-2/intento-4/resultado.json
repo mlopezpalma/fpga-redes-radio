@@ -1,0 +1,32 @@
+{
+ "intento": 4,
+ "segundos_generacion": 17.3,
+ "tokens": 907,
+ "tokens_prompt": 5287,
+ "lineas": 36,
+ "objetivo": "histograma",
+ "compila": true,
+ "avisos_anchura": "",
+ "sintetizable": true,
+ "simulacion": {
+  "test_histograma/icarus": {
+   "pasan": 0,
+   "fallan": 5,
+   "segundos": 0.6
+  }
+ },
+ "tiempo_agotado": false,
+ "pasa": false,
+ "vcd": {
+  "diverge": true,
+  "ciclo": 2,
+  "senales": [
+   "cuenta"
+  ],
+  "tipo": "reset",
+  "prueba": "test_histograma"
+ },
+ "errores_sim": "                                   File \"test_histograma.py\", line 63, in muestra_constante\n                                                            raise ValueError(\n                                                        ValueError: 77 is not convertible to Logic\nINFO     cocotb.regression                  running test_histograma.lectura_y_muestra_a_la_vez (3/5)\nWARNING  cocotb.regression                  test_histograma.lectura_y_muestra_a_la_vez failed\n                                                          File \"test_histograma.py\", line 74, in lectura_y_muestra_a_la_vez\n                                                        ValueError: 9 is not convertible to Logic\nINFO     cocotb.regression                  running test_histograma.satura (4/5)\nWARNING  cocotb.regression                  test_histograma.satura failed\n                                                          File \"test_histograma.py\", line 83, in satura\n                                                        ValueError: 512 is not convertible to Logic\nINFO     cocotb.regression                  running test_histograma.aleatoria (5/5)\nWARNING  cocotb.regression                  test_histograma.aleatoria failed\n                                                          File \"test_histograma.py\", line 105, in aleatoria\n                                                        ValueError: 500 is not convertible to Logic\nINFO     cocotb.regression                  ****************************************************************************************************\n                                                        ** test_histograma.borra_al_arrancar            FAIL       10285.00           0.08     135764.47  **\n                                                        ** test_histograma.muestra_constante            FAIL       10276.00           0.07     143748.41  **\n                                                        ** test_histograma.lectura_y_muestra_a_la_vez   FAIL       10276.00           0.07     147948.34  **\n                                                        ** test_histograma.satura                       FAIL       10276.00           0.07     147729.98  **\n                                                        ** test_histograma.aleatoria                    FAIL       10276.00           0.11      96797.19  **\n                                                        ****************************************************************************************************",
+ "segundos_banco": 2.4,
+ "tipo_fallo": "reset"
+}

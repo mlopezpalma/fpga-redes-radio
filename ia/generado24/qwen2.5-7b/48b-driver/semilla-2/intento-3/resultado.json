@@ -1,0 +1,14 @@
+{
+ "intento": 3,
+ "segundos_generacion": 4.7,
+ "tokens": 247,
+ "tokens_prompt": 2459,
+ "espera_cerrojo": 0.0,
+ "lineas": 24,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "sin la cabecera",
+ "errores": "lora_trama.c: In function ‘lora_inicia’:\nlora_trama.c:4:9: error: implicit declaration of function ‘lora_rx_comprueba’ [-Werror=implicit-function-declaration]\n    4 |     if (lora_rx_comprueba(base) != 0 || (sf & ~0x7u)) {\n      |         ^~~~~~~~~~~~~~~~~\nlora_trama.c:7:5: error: implicit declaration of function ‘LORA_RX_PON’ [-Werror=implicit-function-declaration]\n    7 |     LORA_RX_PON(LORA_RX_SF_OFS, sf);\n      |     ^~~~~~~~~~~\nlora_trama.c:7:17: error: ‘LORA_RX_SF_OFS’ undeclared (first use in this function)\n    7 |     LORA_RX_PON(LORA_RX_SF_OFS, sf);\n      |                 ^~~~~~~~~~~~~~\nlora_trama.c:7:17: note: each undeclared identifier is reported only once for each function it appears in\nlora_trama.c: In function ‘lora_desempaqueta’:\nlora_trama.c:15:28: error: implicit declaration of function ‘LORA_RX_REG’ [-Werror=implicit-function-declaration]\n   15 |         uint32_t palabra = LORA_RX_REG(base, 0x0C + i * 8);\n      |                            ^~~~~~~~~~~\nlora_trama.c:15:40: error: ‘base’ undeclared (first use in this function)\n   15 |         uint32_t palabra = LORA_RX_REG(base, 0x0C + i * 8);\n      |                                        ^~~~\nlora_trama.c:16:22: error: right shift count >= width of type [-Werror=shift-count-overflow]\n   16 |         if ((palabra >> 33u) > umbral) continue;\n      |                      ^~\nlora_trama.c:11:39: error: unused parameter ‘palabras’ [-Werror=unused-parameter]\n   11 | int lora_desempaqueta(const uint64_t *palabras, int n, uint32_t sf, uint16_t *simbolos, uint64_t *picos, uint64_t umbral) {\n      |                       ~~~~~~~~~~~~~~~~^~~~~~~~\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

@@ -1,0 +1,80 @@
+```yaml
+nombre: captura_adc
+titulo: Captura ADC con AXI4-Lite y flujo de salida
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: captura_adc
+  ficheros: [rtl/captura_regs.v, rtl/captura_spi.v, rtl/captura_adc.v]
+  datos: []
+  reloj: clk
+  reset: {puerto: rst_n, activo: bajo}
+parametros:
+  N:     {valor: 41, descripcion: tomas}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Activación del patron}
+      - {nombre: PATRON, bits: "1", acceso: rw, reset: 0, puerto: patron, descripcion: Selección de patron}
+      - {nombre: IRQ_EN, bits: "2", acceso: w1c, reset: 0, puerto: irq_en, descripcion: Habilita la interrupción}
+  - nombre: DIVISOR
+    desp: 0x08
+    acceso: rw
+    reset: 4
+    campos:
+      - {nombre: valor, bits: "7..0", acceso: rw, reset: 4, puerto: divisor, descripcion: Divisor de frecuencia}
+  - nombre: PERIODO
+    desp: 0x0C
+    acceso: rw
+    reset: 1000
+    campos:
+      - {nombre: valor, bits: "23..0", acceso: rw, reset: 1000, puerto: periodo, descripcion: Periodo de tiempo}
+  - nombre: LONGITUD
+    desp: 0x10
+    acceso: rw
+    reset: 256
+    campos:
+      - {nombre: valor, bits: "15..0", acceso: rw, reset: 256, puerto: longitud, descripcion: Longitud de muestras}
+  - nombre: ESTADO
+    desp: 0x14
+    acceso: ro
+    campos:
+      - {nombre: PERDIDA, bits: "0", acceso: w1c, reset: 0, puerto: perdida, descripcion: Perdida de muestra}
+  - nombre: MUESTRAS
+    desp: 0x18
+    acceso: ro
+    campos:
+      - {nombre: valor, bits: "31..0", acceso: ro, puerto: muestras, descripcion: Cantidad de muestras}
+  - nombre: PERDIDAS
+    desp: 0x1C
+    acceso: ro
+    campos:
+      - {nombre: valor, bits: "31..0", acceso: ro, puerto: perdidas, descripcion: Cantidad de pérdidas}
+flujos:
+  entrada:
+    - nombre: x
+      datos: x
+      valido: x_val
+      listo: "~llena"
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.PERDIDA], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: adc_cs_n, puerto: adc_cs_n, descripcion: Control del ADC, reposo: 1}
+  - {nombre: adc_sclk, puerto: adc_sclk, descripcion: SCLK del ADC, reposo: 1}
+  - {nombre: adc_sdo, puerto: adc_sdo, descripcion: Dato del ADC, reposo: 0}
+nativo:
+  bus: axi4lite
+  prefijo: s_axi_lite_
+  latencia_lectura: 1
+  error: true
+prueba:
+  parametros: {F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1, CTRL.PATRON: 1, DIVISOR.valor: 1, PERIODO.valor: 80, LONGITUD.valor: 8}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.captura_adc(x)"}
+```

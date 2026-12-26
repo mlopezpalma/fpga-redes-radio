@@ -1,0 +1,107 @@
+{
+ "id": "03-e10-horner-8",
+ "capitulo": 3,
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_horner8.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 16.3,
+   "tokens": 865,
+   "tokens_prompt": 1957,
+   "lineas": 78,
+   "objetivo": "horner8",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:23: syntax error\ngenerado.v:23: error: I give up on this function definition.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 13.1,
+   "tokens": 720,
+   "tokens_prompt": 2893,
+   "lineas": 73,
+   "objetivo": "horner8",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {},
+   "tiempo_agotado": true,
+   "pasa": false,
+   "errores_sim": "el simulador no termina",
+   "segundos_banco": 120.2,
+   "tipo_fallo": "latencia",
+   "segundos_juez": 120.2
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 14.3,
+   "tokens": 770,
+   "tokens_prompt": 3666,
+   "lineas": 77,
+   "objetivo": "horner8",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {},
+   "tiempo_agotado": true,
+   "pasa": false,
+   "errores_sim": "el simulador no termina",
+   "segundos_banco": 120.2,
+   "tipo_fallo": "latencia",
+   "segundos_juez": 120.2
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 14.3,
+   "tokens": 760,
+   "tokens_prompt": 4489,
+   "lineas": 80,
+   "objetivo": "horner8",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_horner8/icarus": {
+     "pasan": 0,
+     "fallan": 4,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 8,
+    "senales": [
+     "y"
+    ],
+    "tipo": "reset",
+    "prueba": "test_horner8"
+   },
+   "errores_sim": "WARNING  cocotb.regression                  test_horner8.coseno failed\n                                                        Traceback (most recent call last):\n                                                          File \"test_horner8.py\", line 46, in recoge\n                                                            raise ValueError(\n                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values\nINFO     cocotb.regression                  running test_horner8.extremos (2/4)\nWARNING  cocotb.regression                  test_horner8.extremos failed\nINFO     cocotb.regression                  running test_horner8.aleatoria (3/4)\nWARNING  cocotb.regression                  test_horner8.aleatoria failed\nINFO     cocotb.regression                  running test_horner8.latencia (4/4)\nWARNING  cocotb.regression                  test_horner8.latencia failed\n                                                          File \"test_horner8.py\", line 118, in latencia\n                                                            assert lat == modelo.latencia(e), f\"latencia {lat}, se esperaba {modelo.latencia(e)}\"\n                                                        AssertionError: latencia 7, se esperaba 9\n                                                        assert 7 == 9\n                                                         +  where 9 = <function latencia at 0x7a8a9fe25480>(8)\n                                                         +    where <function latencia at 0x7a8a9fe25480> = modelo.latencia\nINFO     cocotb.regression                  **************************************************************************************\n                                                        ** test_horner8.coseno            FAIL         110.00           0.00      81606.55  **\n                                                        ** test_horner8.extremos          FAIL         120.00           0.00     153425.41  **\n                                                        ** test_horner8.aleatoria         FAIL         120.00           0.00     113499.76  **\n                                                        ** test_horner8.latencia          FAIL         270.00           0.00     132640.00  **\n                                                        **************************************************************************************",
+   "segundos_banco": 0.6,
+   "tipo_fallo": "reset",
+   "segundos_juez": 0.6
+  }
+ ],
+ "fin": true,
+ "tipo": "ejercicio",
+ "juez": "banco"
+}

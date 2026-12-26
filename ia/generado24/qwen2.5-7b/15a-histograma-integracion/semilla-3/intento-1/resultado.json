@@ -1,0 +1,14 @@
+{
+ "intento": 1,
+ "segundos_generacion": 7.8,
+ "tokens": 439,
+ "tokens_prompt": 1026,
+ "espera_cerrojo": 0.0,
+ "lineas": 40,
+ "gcc": "gcc -std=c99 -Wall -Werror -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "sin la cabecera",
+ "errores": "S’ undeclared (first use in this function)\n    9 |         uint32_t ctrl = HISTOGRAMA_REG(base, HISTOGRAMA_CTRL_OFS);\n      |                                              ^~~~~~~~~~~~~~~~~~~\nhistograma_driver.c:9:46: note: each undeclared identifier is reported only once for each function it appears in\nhistograma_driver.c:10:21: error: ‘HISTOGRAMA_CTRL_EN_MSK’ undeclared (first use in this function)\n   10 |         if ((ctrl & HISTOGRAMA_CTRL_EN_MSK) == 0) {\n      |                     ^~~~~~~~~~~~~~~~~~~~~~\nhistograma_driver.c:13:48: error: ‘HISTOGRAMA_ESTADO_OFS’ undeclared (first use in this function)\n   13 |         uint32_t estado = HISTOGRAMA_REG(base, HISTOGRAMA_ESTADO_OFS);\n      |                                                ^~~~~~~~~~~~~~~~~~~~~\nhistograma_driver.c:14:22: error: ‘HISTOGRAMA_ESTADO_LISTO_MSK’ undeclared (first use in this function)\n   14 |         if (estado & HISTOGRAMA_ESTADO_LISTO_MSK) {\n      |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~\nhistograma_driver.c:18:5: error: implicit declaration of function ‘histograma_pon_ctrl_en’ [-Werror=implicit-function-declaration]\n   18 |     histograma_pon_ctrl_en(base, 0); // Pone EN a 0\n      |     ^~~~~~~~~~~~~~~~~~~~~~\nhistograma_driver.c: In function ‘hist_lee’:\nhistograma_driver.c:27:30: error: ‘HISTOGRAMA_ID_OFS’ undeclared (first use in this function)\n   27 |     if (HISTOGRAMA_REG(base, HISTOGRAMA_ID_OFS) != HISTOGRAMA_ID_RESET) {\n      |                              ^~~~~~~~~~~~~~~~~\nhistograma_driver.c:27:52: error: ‘HISTOGRAMA_ID_RESET’ undeclared (first use in this function)\n   27 |     if (HISTOGRAMA_REG(base, HISTOGRAMA_ID_OFS) != HISTOGRAMA_ID_RESET) {\n      |                                                    ^~~~~~~~~~~~~~~~~~~\nhistograma_driver.c:34:45: error: ‘HISTOGRAMA_DIR_OFS’ undeclared (first use in this function)\n   34 |         uint32_t dir = HISTOGRAMA_REG(base, HISTOGRAMA_DIR_OFS);\n      |                                             ^~~~~~~~~~~~~~~~~~\nhistograma_driver.c:35:9: error: implicit declaration of function ‘histograma_pon_dir_valor’ [-Werror=implicit-function-declaration]\n   35 |         histograma_pon_dir_valor(base, dir);\n      |         ^~~~~~~~~~~~~~~~~~~~~~~~\nhistograma_driver.c:36:43: error: ‘HISTOGRAMA_CUENTA_OFS’ undeclared (first use in this function)\n   36 |         cuentas[i] = HISTOGRAMA_REG(base, HISTOGRAMA_CUENTA_OFS);\n      |                                           ^~~~~~~~~~~~~~~~~~~~~\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}
