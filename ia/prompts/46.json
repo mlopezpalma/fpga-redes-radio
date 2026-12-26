@@ -35,5 +35,13 @@
   "prompt": "Escribe en C99, solo con las macros y funciones de hdl/46b-demod-qpsk/ip/sw/demod_qpsk.h (adjunto), un fichero ber.c con: int demod_inicia(uintptr_t base, uint32_t l), que devuelve -1 si demod_qpsk_comprueba falla o si MUESTRAS no vale l, y 0 si no; y uint32_t demod_errores(const uint32_t *palabras, const uint8_t *tuser, const uint8_t *enviados, int n, int retardo), que cuenta los bits erróneos entre el símbolo decidido de cada palabra (tuser, 2 bits) y el enviado retardo símbolos antes, saltando los primeros retardo. La base llega como argumento: ninguna dirección a mano. Juez: gcc -std=c99 -Wall -Wextra -Werror -c ber.c -I hdl/46b-demod-qpsk/ip/sw.",
   "banco": "hdl/46b-demod-qpsk",
   "juez": "gcc"
+ },
+ {
+  "capitulo": 46,
+  "id": "46-sistema",
+  "tipo": "sistema",
+  "prompt": "Escribe el Tcl de Vivado 2024.2 que crea el diseño de bloques de la Kria KV260 (parte xck26-sfvc784-2LV-c, placa xilinx.com:kv260_som:part0:1.4) de un sistema de IP del libro unidas por AXI4-Stream. El repositorio de las IP llega como primer argumento ([lindex $argv 0]) y la carpeta del proyecto como segundo. IP: libro-fpga:libro:mod_qpsk_axi:1.0 (aclk, aresetn, s_axi, s_axis_d de 8 bits con el símbolo en los bits 1:0, m_axis_iq de 32 bits con I abajo y Q arriba) y libro-fpga:libro:demod_qpsk_axi:1.0 (aclk, aresetn, s_axi, s_axis_iq de 32 bits, m_axis_z de 32 bits con tuser de 2). Flujo: m_axis_iq del modulador → s_axis_iq del demodulador. Sin interrupciones. El PS zynq_ultra_ps_e con el preset de la placa (apply_bd_automation), M_AXI_HPM0_FPD de 32 bits y pl_clk0 a 100 MHz; un Processor System Reset y un AXI SmartConnect con una salida por IP hacia su s_axi; las IP en pl_clk0 y peripheral_aresetn. Los flujos que no van a otra IP salen a puertos externos (make_bd_intf_pins_external) con la FREQ_HZ de su reloj, y los conduits, a puertos (make_bd_pins_external). assign_bd_address con cada IP en la ventana de M_AXI_HPM0_FPD y validate_bd_design sin errores. Empieza con set_param general.maxThreads 4. Juez: Vivado 2024.2 en modo batch: deben estar todas las IP, cada flujo de la lista unido con connect_bd_intf_net, las interrupciones conectadas, el diseño debe validar y cada IP debe quedar en el mapa de M_AXI_HPM0_FPD.",
+  "banco": "sistemas/S3-radio-qpsk",
+  "juez": "sistema"
  }
 ]

@@ -17,7 +17,7 @@ def main() -> dict[str, str]:
     out = {}
     for f in sorted((REPO / "ia" / "prompts").glob("*.json")):
         for p in json.loads(f.read_text(encoding="utf-8")):
-            if p.get("tipo") in ("ip", "integracion", "ejercicio"):
+            if p.get("tipo") in ("ip", "integracion", "ejercicio", "sistema"):
                 out["fallos_" + p["id"].replace("-", "_")] = medidos.get(p["id"], {}).get("fallos", PENDIENTE)
     return out
 

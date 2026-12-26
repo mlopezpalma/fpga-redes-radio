@@ -66,8 +66,8 @@ VIVADO = Path("/tools/Xilinx2/Vivado/2024.2/bin/vivado")
 EV_EXP = REPO / "evidencia" / "ia24-experimento.json"
 EV_PROMPTS = REPO / "evidencia" / "ia24-prompts.json"
 REGISTRO_ERRORES = CONSTR / "errores-del-experimento.log"
-TIPOS_NUEVOS = ("ejercicio", "ip", "integracion")
-ORDEN_TIPO = {"ejercicio": 0, "ip": 1, "integracion": 2}
+TIPOS_NUEVOS = ("ejercicio", "ip", "integracion", "sistema")
+ORDEN_TIPO = {"ejercicio": 0, "ip": 1, "integracion": 2, "sistema": 3}
 INTENTOS = X.INTENTOS
 TIEMPO_BANCO_IP = 300        # s por variante del banco de la IP: un esclavo AXI que no responde cuelga el banco
 
@@ -92,6 +92,9 @@ TIPOS_INTEGRACION = ["Tcl con error", "IP inexistente", "puerto inexistente", "T
                      "dirección fuera del rango", "C que no compila", "nombre que no está en la cabecera",
                      "sin la cabecera", "función pedida que falta", "máscara o dirección a mano",
                      "memoria agotada al validar", "memoria agotada al compilar"]
+# sistemas de varias IP (sistemas/SN, herramientas/sistema.py; juez_sistema), 2026-12-26
+TIPOS_SISTEMA = ["Tcl con error", "IP inexistente", "puerto inexistente", "flujo sin conectar", "Tcl que no valida",
+                 "dirección fuera del rango", "interrupción sin conectar", "memoria agotada al validar"]
 
 SISTEMA = {
     "yaml": "Eres un ingeniero de FPGA. Responde con el fichero ip.yaml completo en un único bloque ```yaml```, sin "
@@ -120,6 +123,8 @@ def juez_de(e: dict) -> str:
     t, p = e["tipo"], e["prompt"]
     if t == "ejercicio":
         return "parametros" if e["id"] == "32-e10-svga" else "banco"
+    if t == "sistema":
+        return "sistema"
     if t == "ip":
         if e.get("juez") == "vivado":      # IP compuesta (58b, la DPU): la juzga ip_vivado.py
             return "ip-compuesta"
@@ -132,7 +137,7 @@ def juez_de(e: dict) -> str:
 
 
 SALIDA = {"ip-yaml": "yaml", "ip-hls": "hls_ip", "ip-envoltorio": "verilog", "vivado": "tcl", "gcc": "c",
-          "parametros": "parametros", "ip-compuesta": "yaml"}
+          "parametros": "parametros", "ip-compuesta": "yaml", "sistema": "tcl"}
 # la IP de la DPU (licencia de AMD, fuera del repositorio): DPU_IP, como en hdl/58b-dpu-kv260/vivado/construir.py
 DPU_IP = os.environ.get("DPU_IP", str(REPO / ".construccion" / "58b-kv260" / "ip"))
 
@@ -745,6 +750,172 @@ def juez_vivado(e: dict, codigo: str, modelo: str, semilla: int, k: int) -> dict
     return it
 
 
+# ---------------------------------------------------------------- Vivado: el Tcl de un sistema de varias IP
+TCL_JUEZ_SISTEMA = TCL_JUEZ.replace("    set __v [catch {validate_bd_design -force} __mv]", r"""    foreach n [get_bd_intf_nets -quiet] {
+        set __e {}
+        foreach p [get_bd_intf_pins -quiet -of_objects $n] { lappend __e [get_property PATH $p] }
+        foreach p [get_bd_intf_ports -quiet -of_objects $n] { lappend __e "<puerto>" }
+        __apunta red_intf [join $__e ","]
+    }
+    foreach n [get_bd_nets -quiet] {
+        set __e {}
+        foreach p [get_bd_pins -quiet -of_objects $n] { lappend __e [get_property PATH $p] }
+        __apunta red [join $__e ","]
+    }
+    set __v [catch {validate_bd_design -force} __mv]""").replace(
+    "set argv [list {%(ip_dir)s} {%(sal)s}]\nset argc 2", "set argv [list {%(ip_dir)s} {%(sal)s} %(extra)s]\nset argc [llength $argv]")
+
+
+def requisitos_sistema(sdir: Path) -> dict:
+    """Lo que debe tener el diseño de bloques de un sistema (sistemas/SN/sistema.yaml): las IP del libro por su VLNV,
+    los flujos entre ellas (y con los adaptadores que el prompt pide: el axis_data_fifo de dos relojes de «cdc» y el
+    módulo RTL de «rtl»), y sus interrupciones. Los adaptadores «campos» son para el DMA, que el prompt no pide."""
+    import yaml
+    y = yaml.safe_load((sdir / "sistema.yaml").read_text(encoding="utf-8"))
+    tipo = {}
+    for c in y["celdas"]:
+        tipo[c["nombre"]] = _doc_ip(REPO / "hdl" / c["diseno"])["vlnv"]
+    for a in y.get("adaptadores") or []:
+        if a["tipo"] == "cdc":
+            tipo[a["nombre"]] = "xilinx.com:ip:axis_data_fifo"
+        elif a["tipo"] == "rtl":
+            tipo[a["nombre"]] = f"module_ref:{a['modulo']}"
+    flujos = []
+    for a, b in y.get("conexiones") or []:
+        ca, pa = a.split("/")
+        cb, pb = b.split("/")
+        if ca in tipo and cb in tipo:
+            pa = pa.upper() if tipo[ca].endswith("axis_data_fifo") else pa
+            pb = pb.upper() if tipo[cb].endswith("axis_data_fifo") else pb
+            flujos.append(((tipo[ca], pa), (tipo[cb], pb)))
+    irqs = []
+    for c in y["celdas"]:
+        d = _doc_ip(REPO / "hdl" / c["diseno"])
+        irqs += [(tipo[c["nombre"]], i["nombre"]) for i in d.get("interrupciones") or []]
+    extra = [str(sdir / a["fichero"]) for a in y.get("adaptadores") or [] if a["tipo"] == "rtl"]
+    return {"vlnv": [tipo[c["nombre"]] for c in y["celdas"]], "tipo": tipo, "flujos": flujos, "irqs": irqs,
+            "extra": extra}
+
+
+def _coincide(vlnv_celda: str, buscado: str) -> bool:
+    if buscado.startswith("module_ref:"):
+        return vlnv_celda.split(":")[1:3] == ["module_ref", buscado.split(":", 1)[1]]
+    if buscado.count(":") == 2:          # sin versión (las de AMD)
+        return vlnv_celda.rsplit(":", 1)[0] == buscado
+    return vlnv_celda == buscado
+
+
+def juez_sistema(e: dict, codigo: str, modelo: str, semilla: int, k: int) -> dict:
+    """El Tcl de un sistema en Vivado 2024.2 con las IP del libro ya empaquetadas: sin errores, con todas las IP, los
+    flujos entre ellas, las interrupciones conectadas, validate_bd_design y cada IP en la ventana de M_AXI_HPM0_FPD."""
+    sdir = REPO / e["banco"]
+    req = requisitos_sistema(sdir)
+    ip_dir = CONSTR / "ipsistema" / sdir.name
+    ip_dir.mkdir(parents=True, exist_ok=True)
+    import yaml
+    for c in yaml.safe_load((sdir / "sistema.yaml").read_text(encoding="utf-8"))["celdas"]:
+        hecha = REPO / ".construccion" / "ip" / c["diseno"] / "repo"
+        if not (hecha / "component.xml").is_file():
+            return {"compila": False, "pasa": False, "tipo_fallo": None,
+                    "error_juez": f"falta la IP empaquetada: herramientas/ip_vivado.py hdl/{c['diseno']}"}
+        if not (ip_dir / c["diseno"]).exists():
+            (ip_dir / c["diseno"]).symlink_to(hecha.resolve())
+    trabajo = CONSTR / "vivado" / modelo / e["id"] / f"s{semilla}-k{k}"
+    shutil.rmtree(trabajo, ignore_errors=True)
+    (trabajo / "salida").mkdir(parents=True)
+    (trabajo / "generado.tcl").write_text(codigo, encoding="utf-8")
+    res = trabajo / "resultado.tsv"
+    (trabajo / "juez.tcl").write_text(TCL_JUEZ_SISTEMA % {
+        "res": res, "ip_dir": ip_dir, "sal": trabajo / "salida", "gen": trabajo / "generado.tcl",
+        "empaqueta": "/no/hace/falta", "extra": " ".join("{" + x + "}" for x in req["extra"])}, encoding="utf-8")
+    with Cerrojo() as c:
+        p = X._ejecuta([VIVADO, "-mode", "batch", "-nojournal", "-log", "vivado.log", "-source", "juez.tcl"],
+                       trabajo, 1800)
+    it = {"espera_cerrojo_juez": c.espera}
+    r = collections.defaultdict(list)
+    for ln in (res.read_text(encoding="utf-8", errors="replace").splitlines() if res.exists() else []):
+        kk, _, v = ln.partition("\t")
+        r[kk].append(v)
+    log = (trabajo / "vivado.log").read_text(encoding="utf-8", errors="replace") if (trabajo / "vivado.log").exists() else ""
+    errores_log = [l for l in log.splitlines() if l.startswith(("ERROR", "CRITICAL WARNING"))]
+    sin_objeto = [l for l in log.splitlines() if re.match(r"WARNING: \[BD 5-\d+\] No [\w ]*matched", l)]
+    errores_log += sin_objeto
+    it["errores_vivado"] = errores_log[:30]
+    if p.memoria_agotada:
+        it.update(compila=False, pasa=False, tipo_fallo="memoria agotada al validar", errores=X.MEMORIA_AGOTADA)
+        return it
+    celdas = [x.split("|") for x in r.get("celda", [])]
+    de_tipo = {b: [n for n, v in celdas if _coincide(v, b)] for b in set(req["tipo"].values())}
+    faltan = [v for v in req["vlnv"] if not de_tipo.get(v)]
+    redes_i = [x.split(",") for x in r.get("red_intf", [])]
+    redes = [x.split(",") for x in r.get("red", [])]
+
+    def unidas(a, b):
+        ca, pa = a
+        cb, pb = b
+        pa_ = [f"/{n}/{pa}" for n in de_tipo.get(ca, [])]
+        pb_ = [f"/{n}/{pb}" for n in de_tipo.get(cb, [])]
+        return any(any(x in red for x in pa_) and any(x in red for x in pb_) for red in redes_i)
+    sin_flujo = [f"{a[1]} → {b[1]}" for a, b in req["flujos"] if not unidas(a, b)]
+    sin_irq = [f"{n}/{i}" for v, i in req["irqs"] for n in de_tipo.get(v, [])
+               if not any(f"/{n}/{i}" in red and len(red) > 1 for red in redes)]
+    validado = r.get("validado") == ["1"]
+    segs = [x.split("|") for x in r.get("direccion", [])]
+    mias = [n for v in req["vlnv"] for n in de_tipo.get(v, [])]
+    fuera = []
+    for n in mias:
+        s_ = [(pa, int(o, 16) if o.lower().startswith("0x") else int(o or 0)) for pa, o, _ in segs
+              if f"/{n}/" in pa or f"SEG_{n}_" in pa]
+        if not s_ or not any(a <= o < b for _, o in s_ for a, b in VENTANAS_HPM0):
+            fuera.append(n)
+    error_tcl = " ".join(r.get("error_tcl", []))
+    if re.search(r"'validate_bd_design' failed", error_tcl):
+        error_tcl = ""
+    txt_err = error_tcl + "\n" + "\n".join(errores_log)
+    tipo = None
+    if error_tcl or not r.get("bds") or r["bds"] == ["0"]:
+        if faltan and re.search(r"create_bd_cell|VLNV|IP definition|not found in the IP catalog|ip_repo|module",
+                                txt_err, re.I):
+            tipo = "IP inexistente"
+        elif re.search(r"get_bd_(intf_)?pins|get_bd_(intf_)?ports|[Pp]in .*(not found|does not exist)|"
+                       r"No (interface )?pins|could not find|Cannot find|is not a valid|No objects found|"
+                       r"invalid (pin|port)", txt_err, re.I):
+            tipo = "puerto inexistente"
+        else:
+            tipo = "Tcl con error"
+    elif faltan:
+        tipo = "IP inexistente"
+    elif sin_flujo:
+        tipo = "flujo sin conectar"
+    elif sin_objeto:
+        tipo = "puerto inexistente"
+    elif not validado:
+        tipo = "Tcl que no valida"
+    elif fuera:
+        tipo = "dirección fuera del rango"
+    elif sin_irq:
+        tipo = "interrupción sin conectar"
+    it.update(compila=not error_tcl, pasa=tipo is None, tipo_fallo=tipo, validado=validado, faltan=faltan,
+              flujos_sin_conectar=sin_flujo, irq_sin_conectar=sin_irq, fuera_de_rango=fuera, error_tcl=error_tcl[:800])
+    partes = []
+    if error_tcl:
+        partes.append("El script se para con un error: " + error_tcl[:600])
+    if r.get("error_valida"):
+        partes.append("validate_bd_design falla: " + r["error_valida"][0][:600])
+    if errores_log:
+        partes.append("\n".join(errores_log[:12]))
+    if faltan and not error_tcl:
+        partes.append("Faltan en el diseño de bloques las celdas: " + ", ".join(faltan))
+    if sin_flujo and not error_tcl:
+        partes.append("No hay conexión de interfaz (connect_bd_intf_net) para los flujos: " + ", ".join(sin_flujo))
+    if fuera and not error_tcl:
+        partes.append("Sin dirección en la ventana de M_AXI_HPM0_FPD (0xA000_0000 a 0xAFFF_FFFF): " + ", ".join(fuera))
+    if sin_irq and not error_tcl:
+        partes.append("Interrupciones sin conectar: " + ", ".join(sin_irq))
+    it["errores"] = "\n".join(partes)[-X.MAX_ERRORES:]
+    return it
+
+
 # ---------------------------------------------------------------- gcc: el driver C contra la cabecera generada
 _TIPOS_C = r"(?:int|void|bool|unsigned|float|double|size_t|ssize_t|u?int\d+_t|uintptr_t|char\s*\*|const\s+char\s*\*)"
 
@@ -915,6 +1086,8 @@ def ejecuta(e: dict, modelo: str, semilla: int) -> dict:
             it.update(juez_ip(e, codigo, cpp, modelo, semilla, k, juez))
         elif juez == "vivado":
             it.update(juez_vivado(e, codigo, modelo, semilla, k))
+        elif juez == "sistema":
+            it.update(juez_sistema(e, codigo, modelo, semilla, k))
         elif juez == "gcc":
             it.update(juez_gcc(e, codigo, modelo, semilla, k))
         else:
@@ -1012,7 +1185,8 @@ def resumen() -> dict:
            "ip_py_fechas": sorted({f for x in ejec for f in x["ip_py_fecha"]}),
            "nota_ip_py": "Si ip.py cambió durante el experimento (envoltorio Avalon y entrada «pide»), los jueces ip "
                          "medidos antes siguen valiendo para la parte AXI; cada ejecución lleva la fecha de ip.py.",
-           "tipos_ip": TIPOS_IP, "tipos_integracion": TIPOS_INTEGRACION, "tipos_ejercicio": X.TIPOS,
+           "tipos_ip": TIPOS_IP, "tipos_integracion": TIPOS_INTEGRACION, "tipos_sistema": TIPOS_SISTEMA,
+           "tipos_ejercicio": X.TIPOS,
            "pasan_por_tipo": tabla, "cambios": CAMBIOS,
            "horas": {"generacion": round(horas_gen, 2), "jueces": round(horas_juez, 2),
                      "espera_cerrojo": round(horas_espera, 2),

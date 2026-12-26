@@ -1,0 +1,31 @@
+# S5: la UART del capítulo 34 recibe bytes por su línea rxd y los pasa, por AXI4-Stream, al CRC-32 paralelo, que
+# calcula el CRC del mensaje al vuelo. Los bytes que se transmiten salen de la DDR por el DMA hacia s_axis_tx; en la
+# placa, un puente entre txd y rxd en el Pmod (o el otro extremo de la línea) cierra el lazo. El CRC se lee por
+# registros: la cadena no tiene flujo de salida.
+nombre: s5_uart_crc
+titulo: UART y CRC-32 al vuelo
+capitulo: 34
+celdas:
+  - {nombre: uart, diseno: 34a-uart}
+  - {nombre: crc, diseno: 34c-crc}
+conexiones:
+  - [uart/m_axis_rx, crc/s_axis_x]
+entradas:
+  - {a: uart/s_axis_tx}
+patillas: {uart_txd: E12, uart_rxd: D11}   # Pmod J2, patillas 7 y 8 (como en hdl/22a-registrador-adc)
+prueba:
+  # 32 ciclos por bit (F_CLK y BAUD expuestos): el banco dura segundos. txd y rxd, unidos en el banco.
+  parametros: {uart.F_CLK: 2000000, uart.BAUD: 62500}
+  bucle: {uart/rxd: uart/txd}
+  programa: [{crc.CTRL.INICIO: 1}]
+  # el mensaje «123456789», 31 bytes al azar y su propio CRC (cuatro bytes, el menos significativo primero): al
+  # recibirlo entero, el residuo del CRC-32 dice que llegó sin errores (ESTADO.RESIDUO_OK = 1)
+  entradas: {uart/s_axis_tx: "modelo.mensaje(list(b'123456789') + azar(31, 0, 255, 34))"}
+  registros:
+    crc.CRC: "modelo.crc_recibido(entradas['uart/s_axis_tx'], uart_F_CLK, uart_BAUD)"
+    crc.ESTADO.RESIDUO_OK: 1
+    uart.ESTADO.ERR: 0
+    uart.ESTADO.DESB: 0
+  p_valido: 0.5
+  cola: 800
+  ciclos: 60000

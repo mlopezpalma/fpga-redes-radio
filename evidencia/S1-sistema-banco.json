@@ -1,0 +1,69 @@
+{
+ "sistema": "S1-vision",
+ "titulo": "Cámara, mediana, Sobel y centroide",
+ "fecha": 1798292063.472671,
+ "celdas": {
+  "cam": "33c-captura-dvp",
+  "med": "33b-mediana",
+  "sob": "33a-sobel",
+  "cen": "33d-centroide"
+ },
+ "adaptadores": {
+  "cdc": "cdc",
+  "paq": "campos"
+ },
+ "conexiones": [
+  [
+   "cam/m_axis_y",
+   "cdc/s_axis"
+  ],
+  [
+   "cdc/m_axis",
+   "med/s_axis_x"
+  ],
+  [
+   "med/m_axis_y",
+   "sob/s_axis_x"
+  ],
+  [
+   "sob/m_axis_y",
+   "cen/s_axis_x"
+  ],
+  [
+   "cen/m_axis_res",
+   "paq/s_axis"
+  ]
+ ],
+ "pasan": 2,
+ "fallan": 0,
+ "casos": {
+  "registros_id": "pasa",
+  "cadena": "pasa"
+ },
+ "segundos": 297.4,
+ "ciclos": 3751984,
+ "semilla": 24,
+ "p_valido": 0.6,
+ "p_listo": 0.5,
+ "flujos": {
+  "paq/m_axis": {
+   "esperadas": 3,
+   "recibidas": 3,
+   "iguales": 3,
+   "primer_error": null,
+   "tlast": 3
+  }
+ },
+ "registros": {
+  "cen.ESTADO.DESB": {
+   "leido": 0,
+   "esperado": 0
+  }
+ },
+ "entradas": {},
+ "conduits": {
+  "cam/vsync": 1253288
+ },
+ "errores": [],
+ "pasa": true
+}

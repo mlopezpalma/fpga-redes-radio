@@ -1,0 +1,193 @@
+{
+ "sistema": "S2-audio",
+ "titulo": "Micrófono, FIR, eco y sonómetro",
+ "fecha": 1798295224.1668422,
+ "vivado": "2024.2",
+ "parte": "xck26-sfvc784-2LV-c",
+ "placa": "xilinx.com:kv260_som:part0:1.4",
+ "validado": true,
+ "celdas": {
+  "mic": {
+   "diseno": "30b-pdm",
+   "vlnv": "libro-fpga:libro:pdm_pcm_axi:1.0"
+  },
+  "fir": {
+   "diseno": "26a-fir",
+   "vlnv": "libro-fpga:libro:fir_axi:1.0"
+  },
+  "eco": {
+   "diseno": "31a-eco",
+   "vlnv": "libro-fpga:libro:eco_axi:1.0"
+  },
+  "son": {
+   "diseno": "30c-sonometro",
+   "vlnv": "libro-fpga:libro:sonometro_axi:1.0"
+  }
+ },
+ "adaptadores": {
+  "paq": "campos"
+ },
+ "conexiones": [
+  [
+   "mic/m_axis_y",
+   "fir/s_axis_x"
+  ],
+  [
+   "fir/m_axis_y",
+   "eco/s_axis_x"
+  ],
+  [
+   "eco/m_axis_y",
+   "son/s_axis_x"
+  ],
+  [
+   "son/m_axis_nivel",
+   "paq/s_axis"
+  ]
+ ],
+ "direcciones": [
+  {
+   "segmento": "SEG_dma_Reg",
+   "desplazamiento": "0x00A0040000",
+   "rango": "0x0000010000"
+  },
+  {
+   "segmento": "SEG_eco_registros",
+   "desplazamiento": "0x00A0020000",
+   "rango": "0x0000001000"
+  },
+  {
+   "segmento": "SEG_fir_registros",
+   "desplazamiento": "0x00A0010000",
+   "rango": "0x0000001000"
+  },
+  {
+   "segmento": "SEG_mic_registros",
+   "desplazamiento": "0x00A0000000",
+   "rango": "0x0000001000"
+  },
+  {
+   "segmento": "SEG_son_registros",
+   "desplazamiento": "0x00A0030000",
+   "rango": "0x0000001000"
+  }
+ ],
+ "avisos_criticos": 0,
+ "s_bd": 9.969,
+ "s_impl": 594.607,
+ "segundos_con_espera": 636.8,
+ "estado_impl": "write_bitstream Complete!",
+ "patillas_sin_asignar": false,
+ "lut": {
+  "usado": 2837.0,
+  "disponible": 117120.0
+ },
+ "ff": {
+  "usado": 3760.0,
+  "disponible": 234240.0
+ },
+ "bram": {
+  "usado": 3.5,
+  "disponible": 144.0
+ },
+ "dsp": {
+  "usado": 44.0,
+  "disponible": 1248.0
+ },
+ "bloques": {
+  "dma": {
+   "modulo": "s2_audio_dma_0",
+   "lut": 990,
+   "ff": 1494,
+   "bram": 1.5,
+   "dsp": 0
+  },
+  "eco": {
+   "modulo": "s2_audio_eco_0",
+   "lut": 126,
+   "ff": 134,
+   "bram": 2.0,
+   "dsp": 1
+  },
+  "fir": {
+   "modulo": "s2_audio_fir_0",
+   "lut": 77,
+   "ff": 51,
+   "bram": 0.0,
+   "dsp": 41
+  },
+  "irq": {
+   "modulo": "s2_audio_irq_0",
+   "lut": 0,
+   "ff": 0,
+   "bram": 0.0,
+   "dsp": 0
+  },
+  "mic": {
+   "modulo": "s2_audio_mic_0",
+   "lut": 263,
+   "ff": 367,
+   "bram": 0.0,
+   "dsp": 0
+  },
+  "paq": {
+   "modulo": "s2_audio_paq_0",
+   "lut": 4,
+   "ff": 4,
+   "bram": 0.0,
+   "dsp": 0
+  },
+  "ps": {
+   "modulo": "s2_audio_ps_0",
+   "lut": 0,
+   "ff": 0,
+   "bram": 0.0,
+   "dsp": 0
+  },
+  "rst_pl": {
+   "modulo": "s2_audio_rst_pl_0",
+   "lut": 17,
+   "ff": 37,
+   "bram": 0.0,
+   "dsp": 0
+  },
+  "smc": {
+   "modulo": "s2_audio_smc_0",
+   "lut": 741,
+   "ff": 875,
+   "bram": 0.0,
+   "dsp": 0
+  },
+  "smc_hp": {
+   "modulo": "s2_audio_smc_hp_0",
+   "lut": 425,
+   "ff": 631,
+   "bram": 0.0,
+   "dsp": 0
+  },
+  "son": {
+   "modulo": "s2_audio_son_0",
+   "lut": 196,
+   "ff": 167,
+   "bram": 0.0,
+   "dsp": 2
+  }
+ },
+ "wns_ns": 4.349,
+ "whs_ns": 0.01,
+ "por_reloj": {
+  "clk_pl_0": {
+   "wns_ns": 4.349,
+   "whs_ns": 0.01
+  }
+ },
+ "cumple": true,
+ "bitstream_bytes": 7797812,
+ "xsa_bytes": 1359615,
+ "bitstream": true,
+ "c": {
+  "orden": "gcc -std=c99 -Wall -Wextra -Werror -fsyntax-only sw/main.c",
+  "gcc": "compila",
+  "aarch64-linux-gnu-gcc": "no instalado"
+ }
+}

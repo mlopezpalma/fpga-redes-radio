@@ -1,0 +1,39 @@
+# S1: visión del capítulo 33. La cámara OV7670 entra por su puerto DVP (PCLK, VSYNC, HREF y D[7:0]); 33c separa la
+# luminancia en el reloj de la cámara; un axis_data_fifo de dos relojes la pasa al reloj del procesado; 33b quita
+# el ruido impulsivo con la mediana de 3 × 3, 33a saca los bordes con Sobel y 33d umbraliza los bordes y da, por
+# imagen, N, Σx, Σy y la caja de lo que queda, que va a la DDR por el DMA. Todos los flujos son vídeo AXI4-Stream
+# de 8 bits con tuser = primer píxel de la imagen.
+nombre: s1_vision
+titulo: Cámara, mediana, Sobel y centroide
+capitulo: 33
+relojes:
+  - {nombre: pclk, hz: 24000000, banco_ns: 30}
+celdas:
+  - {nombre: cam, diseno: 33c-captura-dvp, relojes: {pclk: pclk}}
+  - {nombre: med, diseno: 33b-mediana}
+  - {nombre: sob, diseno: 33a-sobel}
+  - {nombre: cen, diseno: 33d-centroide}
+adaptadores:
+  - {nombre: cdc, tipo: cdc, de: pclk, ancho: 8, usuario: 1, profundidad: 16}
+  # los 120 bits de resultados (112 útiles) en una palabra de 128, una por imagen, con tlast, para el S2MM
+  - {nombre: paq, tipo: campos, descripcion: "rellena los resultados a 128 bits y pone tlast en cada uno",
+     entrada: {ancho: 120}, salida: {ancho: 128}, datos: "{8'd0, s_axis_tdata}", ultimo: 1}
+conexiones:
+  - [cam/m_axis_y, cdc/s_axis]
+  - [cdc/m_axis, med/s_axis_x]
+  - [med/m_axis_y, sob/s_axis_x]
+  - [sob/m_axis_y, cen/s_axis_x]
+  - [cen/m_axis_res, paq/s_axis]
+salidas:
+  - {de: paq/m_axis}
+prueba:
+  # dos imágenes VGA de un disco claro sobre fondo con ruido y sal y pimienta, y el principio de una tercera (su
+  # primer píxel saca los resultados de la segunda); PCLK de 30 ns en el banco. La cámara no se puede frenar: la
+  # contrapresión al azar está en la salida (0,5 por ciclo)
+  programa: [{cen.UMBRAL: 128}]
+  conduits:
+    - {puertos: [cam/vsync, cam/href, cam/d], reloj: pclk, valores: "modelo.ciclos_camara(modelo.ESCENAS)"}
+  salidas: {paq/m_axis: "modelo.resultados(modelo.ESCENAS, 128)"}
+  registros: {cen.ESTADO.DESB: 0}
+  p_listo: 0.5
+  ciclos: 4200000

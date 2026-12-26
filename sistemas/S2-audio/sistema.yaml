@@ -1,0 +1,36 @@
+# S2: audio del capítulo 31 con las IP de los capítulos 26, 30 y 31: un micrófono PDM entra por dos patillas del
+# Pmod; 30b lo convierte en muestras PCM de 16 bits (CIC de 4 etapas, diezmado por 64); el FIR de 26a las filtra;
+# 31a les añade el eco; 30c mide su nivel en dBFS por ventanas, y los niveles van a la DDR por el DMA. Todos los
+# flujos son de 16 bits con signo y sin tlast; la cadena la marca el micrófono, que no se puede frenar.
+nombre: s2_audio
+titulo: Micrófono, FIR, eco y sonómetro
+capitulo: 31
+celdas:
+  - {nombre: mic, diseno: 30b-pdm}
+  - {nombre: fir, diseno: 26a-fir}
+  - {nombre: eco, diseno: 31a-eco}
+  - {nombre: son, diseno: 30c-sonometro}
+adaptadores:
+  - {nombre: paq, tipo: campos, descripcion: "pone tlast cada 16 niveles para el S2MM del DMA",
+     entrada: {ancho: 16}, salida: {ancho: 16}, datos: "s_axis_tdata", ultimo: 16}
+conexiones:
+  - [mic/m_axis_y, fir/s_axis_x]
+  - [fir/m_axis_y, eco/s_axis_x]
+  - [eco/m_axis_y, son/s_axis_x]
+  - [son/m_axis_nivel, paq/s_axis]
+salidas:
+  - {de: paq/m_axis}
+patillas: {mic_pdm_clk: H12, mic_pdm_dat: E10}   # Pmod J2, patillas 1 y 2
+prueba:
+  # en el banco, pdm_clk = aclk/4 (DIVP = 2) y ventanas de 64 muestras (K = 6): ocho niveles en 131 072 ciclos
+  parametros: {mic.DIVP: 2, son.K: 6}
+  programa:
+    - {eco.RETARDO: 50}
+    - {eco.GANANCIA: 16384}
+    - {mic.CTRL.EN: 1}
+  conduits:
+    - {puerto: mic/pdm_dat, flanco: mic/pdm_clk, valores: "modelo.pdm(8 * (1 << son_K) * modelo.R + 2048)"}
+  salidas: {paq/m_axis: "modelo.niveles(conduits['mic/pdm_dat'], 50, 16384, son_K)[:8]"}
+  registros: {mic.ESTADO.DESB: 0, son.ESTADO.DESB: 0}
+  p_listo: 0.5
+  ciclos: 200000

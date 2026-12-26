@@ -1,0 +1,58 @@
+{
+ "sistema": "S3-radio-qpsk",
+ "titulo": "Radio QPSK en bucle (modulador y demodulador)",
+ "fecha": 1798292119.980833,
+ "celdas": {
+  "modq": "46a-mod-qpsk",
+  "demq": "46b-demod-qpsk"
+ },
+ "adaptadores": {
+  "paq": "campos"
+ },
+ "conexiones": [
+  [
+   "modq/m_axis_iq",
+   "demq/s_axis_iq"
+  ],
+  [
+   "demq/m_axis_z",
+   "paq/s_axis"
+  ]
+ ],
+ "pasan": 2,
+ "fallan": 0,
+ "casos": {
+  "registros_id": "pasa",
+  "cadena": "pasa"
+ },
+ "segundos": 3.5,
+ "ciclos": 4720,
+ "semilla": 24,
+ "p_valido": 0.6,
+ "p_listo": 0.5,
+ "flujos": {
+  "paq/m_axis": {
+   "esperadas": 1100,
+   "recibidas": 1100,
+   "iguales": 1100,
+   "primer_error": null,
+   "tlast": 1
+  }
+ },
+ "registros": {
+  "modq.ESTADO.DESB": {
+   "leido": 0,
+   "esperado": 0
+  },
+  "demq.ESTADO.DESB": {
+   "leido": 0,
+   "esperado": 0
+  }
+ },
+ "entradas": {
+  "modq/s_axis_d": 1100
+ },
+ "conduits": {},
+ "errores": [],
+ "pasa": true
+}

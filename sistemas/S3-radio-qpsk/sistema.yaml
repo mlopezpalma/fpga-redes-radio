@@ -1,0 +1,36 @@
+# S3: modulador y demodulador QPSK del capítulo 46 en bucle, sin canal: los símbolos llegan de la DDR por el DMA,
+# 46a los modula (4 muestras por símbolo, RRC de 25 tomas) y 46b los demodula (filtro adaptado, diezmado por 4 y
+# decisión); las muestras de decisión vuelven a la DDR. I y Q viajan juntos en una palabra de 32 bits (I abajo).
+nombre: s3_qpsk
+titulo: Radio QPSK en bucle (modulador y demodulador)
+capitulo: 46
+celdas:
+  - {nombre: modq, diseno: 46a-mod-qpsk}
+  - {nombre: demq, diseno: 46b-demod-qpsk}
+adaptadores:
+  # el S2MM del DMA necesita tlast y no lleva tuser: el símbolo decidido (tuser) se quita, porque es el signo de
+  # zi y zq, que sí van en tdata; un paquete cada 1024 decisiones (una transferencia del DMA: el modulador no se
+  # puede parar, y entre dos transferencias el S2MM no acepta)
+  - {nombre: paq, tipo: campos, descripcion: "quita tuser y pone tlast cada 1024 palabras para el S2MM del DMA",
+     entrada: {ancho: 32, usuario: 2}, salida: {ancho: 32}, datos: "s_axis_tdata", ultimo: 1024}
+conexiones:
+  - [modq/m_axis_iq, demq/s_axis_iq]
+  - [demq/m_axis_z, paq/s_axis]
+entradas:
+  - {a: modq/s_axis_d}
+salidas:
+  - {de: paq/m_axis}
+prueba:
+  # el modulador no se puede parar: pide un símbolo cada 4 ciclos desde que EN = 1. El banco llena antes su FIFO de
+  # entrada (EN = 0) y pone EN = 1 a los 300 ciclos; la fuente sigue con huecos al azar (0,6 por ciclo, más que el
+  # 0,25 que gasta el modulador). La salida, con tready al azar (0,5 por ciclo): el crédito del demodulador frena al
+  # modulador, cuyo FIFO de 64 lo absorbe (ESTADO.DESB debe seguir a 0).
+  programa: [{modq.CTRL.EN: 0}]
+  despues: [{modq.CTRL.EN: 1}]
+  espera: 300
+  entradas: {modq/s_axis_d: "azar(1100, 0, 3, 46)"}
+  salidas: {paq/m_axis: "modelo.cadena(entradas['modq/s_axis_d'])"}
+  registros: {modq.ESTADO.DESB: 0, demq.ESTADO.DESB: 0}
+  p_valido: 0.6
+  p_listo: 0.5
+  ciclos: 60000

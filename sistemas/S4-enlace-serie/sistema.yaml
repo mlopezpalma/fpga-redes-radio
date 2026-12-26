@@ -1,0 +1,44 @@
+# S4: un enlace serie 8b/10b de punta a punta dentro de la FPGA. Los bytes (y la marca K de cada carácter de
+# control) salen de la DDR por el DMA; el codificador de 36a los convierte en símbolos de 10 bits; «enlace» emula un
+# deserializador que corta el tren de bits DESFASE bits tarde; el alineador de 36b busca la coma y recupera los
+# símbolos; el decodificador de 36a (la otra mitad de la misma IP) devuelve los bytes y sus errores, que vuelven a
+# la DDR. En una placa, entre el codificador y el alineador irían el serializador, la línea y el deserializador.
+nombre: s4_enlace
+titulo: Enlace serie 8b/10b con alineación de comas
+capitulo: 36
+celdas:
+  - {nombre: c8b, diseno: 36a-8b10b}
+  - {nombre: ali, diseno: 36b-alineador}
+adaptadores:
+  # el DMA no lleva tuser: la marca K viaja en el bit 8 de una palabra de 16 y aquí pasa a tuser
+  - {nombre: ent, tipo: campos, descripcion: "pasa el bit 8 de la palabra del DMA a tuser (la marca K)",
+     entrada: {ancho: 16}, salida: {ancho: 8, usuario: 1}, datos: "s_axis_tdata[7:0]", usuario: "s_axis_tdata[8]"}
+  - {nombre: enl, tipo: rtl, fichero: rtl/enlace.v, modulo: enlace, parametros: {DESFASE: 3}}
+  # el byte, la K (bit 8) y los dos errores (bits 9 y 10) en una palabra de 16; tlast cada 64 para el S2MM
+  - {nombre: paq, tipo: campos, descripcion: "junta byte, K y errores en 16 bits y pone tlast cada 64 palabras",
+     entrada: {ancho: 16, usuario: 2}, salida: {ancho: 16}, datos: "{5'd0, s_axis_tuser, s_axis_tdata[8:0]}",
+     ultimo: 64}
+conexiones:
+  - [ent/m_axis, c8b/s_axis_cod_ent]
+  - [c8b/m_axis_cod, enl/s_axis]
+  - [enl/m_axis_al, ali/s_axis_x]
+  - [enl/m_axis, c8b/s_axis_dec_ent]
+  - [c8b/m_axis_dec, paq/s_axis]
+hilos:
+  - [ali/sal, enl/sal]
+  - [ali/coma, enl/coma]
+entradas:
+  - {a: ent/s_axis}
+salidas:
+  - {de: paq/m_axis}
+prueba:
+  # cuatro comas K.28.5 para que el alineador se enganche y 400 bytes al azar con una K.28.5 cada 50; la salida, con
+  # tready al azar: el enlace deja de dar palabras al alineador mientras el decodificador no acepta
+  entradas: {ent/s_axis: "modelo.trama(400, 36)"}
+  salidas: {paq/m_axis: "modelo.cadena(entradas['ent/s_axis'], enl_DESFASE)"}
+  registros:
+    ali.ESTADO.BLOQUEADO: 1
+    ali.ESTADO.DESFASE: "modelo.desfase(entradas['ent/s_axis'], enl_DESFASE)"
+  p_valido: 0.6
+  p_listo: 0.5
+  ciclos: 20000
