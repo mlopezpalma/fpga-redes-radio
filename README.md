@@ -22,6 +22,10 @@ cd repo
 
 El banco simula cada diseño contra su modelo en Python, lo sintetiza en ocho familias de FPGA y deja el resultado en `evidencia/`.
 
+## Placas y herramientas
+
+Dónde encontrar las placas FPGA económicas y de referencia, con precio orientativo, está en [PLACAS.md](PLACAS.md). Las herramientas que cita el libro, con su licencia y su descarga, están en [HERRAMIENTAS.md](HERRAMIENTAS.md). Los enlaces se comprobaron el 2026-12-27.
+
 ## Medidas en placa
 
 Lo que falta comprobar en una placa o con la herramienta del fabricante está en [MEDIDAS.md](MEDIDAS.md). Las erratas y las medidas nuevas se publican aquí.
