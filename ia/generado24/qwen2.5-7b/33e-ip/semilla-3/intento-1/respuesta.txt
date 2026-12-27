@@ -1,0 +1,62 @@
+```yaml
+nombre: convolucion
+titulo: Núcleo de Convolución Programable
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: convolucion_ts
+  ficheros: [rtl/convolucion.v]
+  datos: []
+  reloj: clk
+  reset: rst
+parametros:
+  ANCHO: {valor: 640, descripcion: Ancho de la imagen}
+registros:
+  - nombre: CTRL
+    desp: 0x00
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: val_e, descripcion: Habilita el procesamiento}
+      - {nombre: SOF_E, bits: "1", acceso: w1c, pone: sof_e, reset: 0, descripcion: Marca el inicio de la imagen}
+      - {nombre: DESP, bits: "4-3", acceso: rw, reset: 0, puerto: desp, descripcion: Desplazamiento para redondeo}
+      - {nombre: SESGO, bits: "15-8", acceso: rw, reset: 0, puerto: sesgo, descripcion: Sesgo para saturación}
+  - nombre: K0
+    desp: 0x04
+    campos:
+      - {nombre: k0, bits: "7-0", acceso: rw, reset: 0, puerto: k0, descripcion: Coeficiente de la ventana 3x3 (bit a)}
+      - {nombre: k1, bits: "15-8", acceso: rw, reset: 0, puerto: k1, descripcion: Coeficiente de la ventana 3x3 (bit b)}
+      - {nombre: k2, bits: "23-16", acceso: rw, reset: 0, puerto: k2, descripcion: Coeficiente de la ventana 3x3 (bit c)}
+  - nombre: K1
+    desp: 0x08
+    campos:
+      - {nombre: k3, bits: "7-0", acceso: rw, reset: 0, puerto: k3, descripcion: Coeficiente de la ventana 3x3 (bit d)}
+      - {nombre: k4, bits: "15-8", acceso: rw, reset: 0, puerto: k4, descripcion: Coeficiente de la ventana 3x3 (bit e)}
+      - {nombre: k5, bits: "23-16", acceso: rw, reset: 0, puerto: k5, descripcion: Coeficiente de la ventana 3x3 (bit f)}
+  - nombre: K2
+    desp: 0x0C
+    campos:
+      - {nombre: k6, bits: "7-0", acceso: rw, reset: 1, puerto: k6, descripcion: Coeficiente de la ventana 3x3 (bit g)}
+      - {nombre: k7, bits: "15-8", acceso: rw, reset: 1, puerto: k7, descripcion: Coeficiente de la ventana 3x3 (bit h)}
+      - {nombre: k8, bits: "23-16", acceso: rw, reset: 1, puerto: k8, descripcion: Coeficiente de la ventana 3x3 (bit i)}
+  - nombre: ESTADO
+    acceso: ro
+    campos:
+      - {nombre: OCUPACION, bits: "0", acceso: ro, reset: 0, puerto: @y.ocupacion, descripcion: Último píxel procesado}
+flujos:
+  entrada:
+    - nombre: x
+      datos: pix_e
+      valido: val_e
+      listo: ~llena
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.OCUPACION], habilita: CTRL.EN}
+conduits:
+  - {nombre: k0_o, puerto: k0, descripcion: Salida de coeficiente k0, reposo: 0}
+prueba:
+  parametros: {ANCHO: 640}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: entrada
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[255] + [0]*30"}
+      salidas: {y: "modelo.filtro(x, 'gauss')"}
+```

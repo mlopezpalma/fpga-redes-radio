@@ -1,0 +1,42 @@
+fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/33e-convolucion/semilla-1/intento-4/hdl/33e-convolucion/tb/test_convolucion.py", line 78, in laplaciano
+                                                            await foto(dut, "laplaciano")
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/33e-convolucion/semilla-1/intento-4/hdl/33e-convolucion/tb/test_convolucion.py", line 54, in foto
+                                                            guarda_pgm(f"33e-{nombre}", await compara(dut, img, k, d, s), len(img[0]))
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/33e-convolucion/semilla-1/intento-4/hdl/33e-convolucion/tb/test_convolucion.py", line 45, in compara
+                                                            assert errores == 0, f"{errores} píxeles distintos del modelo"
+                                                        AssertionError: 18355 píxeles distintos del modelo
+                                                        assert 18355 == 0
+1536470.00ns INFO     cocotb.regression                  running test_convolucion.nucleos_al_azar (5/6)
+                                                            Seis núcleos al azar (coeficientes de −128 a 127, desplazamiento y sesgo al azar) sobre imágenes aleatorias de
+1559750.00ns WARNING  cocotb.regression                  test_convolucion.nucleos_al_azar failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/33e-convolucion/semilla-1/intento-4/hdl/33e-convolucion/tb/test_convolucion.py", line 91, in nucleos_al_azar
+                                                            await compara(dut, img, k, d, b, rng, 0.3)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/33e-convolucion/semilla-1/intento-4/hdl/33e-convolucion/tb/test_convolucion.py", line 45, in compara
+                                                            assert errores == 0, f"{errores} píxeles distintos del modelo"
+                                                        AssertionError: 959 píxeles distintos del modelo
+                                                        assert 959 == 0
+1559750.00ns INFO     cocotb.regression                  running test_convolucion.extremos (6/6)
+                                                            Todos los pesos a −128 y a 127 sobre un tablero de 0 y 255: la suma llega a sus dos extremos.
+1582290.00ns WARNING  cocotb.regression                  test_convolucion.extremos failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/33e-convolucion/semilla-1/intento-4/hdl/33e-convolucion/tb/test_convolucion.py", line 101, in extremos
+                                                            await compara(dut, img, k, d, b)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/33e-convolucion/semilla-1/intento-4/hdl/33e-convolucion/tb/test_convolucion.py", line 45, in compara
+                                                            assert errores == 0, f"{errores} píxeles distintos del modelo"
+                                                        AssertionError: 1082 píxeles distintos del modelo
+                                                        assert 1082 == 0
+1582290.00ns INFO     cocotb.regression                  ******************************************************************************************
+                                                        ** TEST                              STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ******************************************************************************************
+                                                        ** test_convolucion.media             FAIL      384110.00           2.25     170670.08  **
+                                                        ** test_convolucion.gauss             FAIL      384120.00           2.22     173319.13  **
+                                                        ** test_convolucion.realce            FAIL      384120.00           2.21     173587.68  **
+                                                        ** test_convolucion.laplaciano        FAIL      384120.00           2.17     176661.39  **
+                                                        ** test_convolucion.nucleos_al_azar   FAIL       23280.00           0.13     181532.14  **
+                                                        ** test_convolucion.extremos          FAIL       22540.00           0.13     177668.86  **
+                                                        ******************************************************************************************
+                                                        ** TESTS=6 PASS=0 FAIL=6 SKIP=0                1582290.00           9.11     173647.36  **
+                                                        ******************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia/qwen2.5-7b/33e-convolucion/s1-k4/33e-convolucion/icarus-test_convolucion/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_convolucion/icarus": {"pasan": 0, "fallan": 6, "segundos": 9.3}}}

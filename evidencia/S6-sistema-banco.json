@@ -1,0 +1,83 @@
+{
+ "sistema": "S6-limpiar",
+ "titulo": "Ecualizar, suavizar, abrir y medir",
+ "fecha": 1798365587.328641,
+ "celdas": {
+  "cam": "33c-captura-dvp",
+  "ecu": "33g-ecualizacion",
+  "gau": "33e-convolucion",
+  "ero": "33f-morfologia",
+  "dil": "33f-morfologia",
+  "cen": "33d-centroide"
+ },
+ "adaptadores": {
+  "cdc": "cdc",
+  "paq": "campos"
+ },
+ "conexiones": [
+  [
+   "cam/m_axis_y",
+   "cdc/s_axis"
+  ],
+  [
+   "cdc/m_axis",
+   "ecu/s_axis_x"
+  ],
+  [
+   "ecu/m_axis_y",
+   "gau/s_axis_x"
+  ],
+  [
+   "gau/m_axis_y",
+   "ero/s_axis_x"
+  ],
+  [
+   "ero/m_axis_y",
+   "dil/s_axis_x"
+  ],
+  [
+   "dil/m_axis_y",
+   "cen/s_axis_x"
+  ],
+  [
+   "cen/m_axis_res",
+   "paq/s_axis"
+  ]
+ ],
+ "pasan": 2,
+ "fallan": 0,
+ "casos": {
+  "registros_id": "pasa",
+  "cadena": "pasa"
+ },
+ "segundos": 399.3,
+ "ciclos": 3752000,
+ "semilla": 24,
+ "p_valido": 0.6,
+ "p_listo": 0.5,
+ "flujos": {
+  "paq/m_axis": {
+   "esperadas": 3,
+   "recibidas": 3,
+   "iguales": 3,
+   "primer_error": null,
+   "tlast": 3
+  }
+ },
+ "registros": {
+  "cen.ESTADO.DESB": {
+   "leido": 0,
+   "esperado": 0
+  },
+  "ecu.ESTADO.IMAGEN": {
+   "leido": 1,
+   "esperado": 1
+  }
+ },
+ "entradas": {},
+ "conduits": {
+  "cam/vsync": 1253288
+ },
+ "errores": [],
+ "pasa": true
+}

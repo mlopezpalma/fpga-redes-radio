@@ -1,0 +1,73 @@
+# 33g-ecualizacion como IP: los píxeles entran por AXI4-Stream de vídeo (tuser = primer píxel) y salen por la tabla;
+# tras cada imagen el núcleo frena el flujo (tready = 0) unos 260 ciclos mientras recorre el histograma y escribe la
+# tabla nueva, y avisa con ESTADO.IMAGEN. En modo 1 la tabla la carga el programa casilla a casilla por TABLA.
+nombre: ecualizacion
+titulo: Ecualización de histograma y tabla gamma
+descripcion: Histograma de cada imagen en BRAM, su CDF y la tabla de ecualización para la imagen siguiente, o una tabla cargada por registros (gamma)
+version: "1.0"
+nucleo:
+  modulo: ecualizacion
+  ficheros: [rtl/ecualizacion.v]
+  reloj: clk
+  reset: rst
+parametros:
+  ANCHO: {valor: 640, expone: true, descripcion: píxeles por línea}
+  ALTO: {valor: 480, expone: true, descripcion: líneas por imagen}
+  S: {valor: 24, descripcion: bits fraccionarios de la escala de la CDF}
+registros:
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: MODO, acceso: rw, puerto: modo, reset: 0, descripcion: "0 ecualiza cada imagen con la tabla de la anterior; 1 tabla cargada"}
+      - {nombre: IRQ_EN, acceso: rw, reset: 0, descripcion: "1 deja salir IMAGEN por irq"}
+  - nombre: ESTADO
+    descripcion: Estado; los w1c se borran escribiendo 1
+    campos:
+      - {nombre: IMAGEN, acceso: w1c, pone: fin, descripcion: "Acabó una imagen y su recorrido del histograma"}
+      - {nombre: LISTO, acceso: ro, puerto: listo_e, descripcion: "0 mientras recorre el histograma (tready = 0)"}
+      - {nombre: OCUPACION, acceso: ro, puerto: "@y.ocupacion", descripcion: "Píxeles en el FIFO de salida"}
+  - nombre: TABLA
+    descripcion: "Escritura de una casilla de la tabla activa (solo en modo 1)"
+    campos:
+      - {nombre: DIR, acceso: rw, puerto: tabla_dir, bits: "7:0", reset: 0, descripcion: "Nivel de entrada"}
+      - {nombre: DATO, acceso: rw, puerto: tabla_dato, bits: "15:8", reset: 0, descripcion: "Nivel de salida"}
+      - {nombre: ESC, acceso: pulso, puerto: tabla_we, bits: "16", descripcion: "Escribir 1 guarda DATO en la casilla DIR"}
+  - nombre: TAMANO
+    descripcion: Tamaño de la imagen
+    campos:
+      - {nombre: ANCHO, acceso: const, valor: ANCHO, ancho: 12, descripcion: "Píxeles por línea"}
+      - {nombre: ALTO, acceso: const, valor: ALTO, bits: "27:16", descripcion: "Líneas por imagen"}
+flujos:
+  entrada:
+    - {nombre: x, datos: pix_e, valido: val_e, usuario: sof_e, listo: listo_e, descripcion: "píxeles en orden de barrido; tuser = primer píxel; tready baja tras cada imagen"}
+  salida:
+    - {nombre: y, datos: pix_s, valido: val_s, usuario: sof_s, fifo: 16, credito: x}
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.IMAGEN], habilita: CTRL.IRQ_EN}
+prueba:
+  parametros: {ANCHO: 32, ALTO: 8}
+  flujo:
+    - nombre: tres_imagenes
+      entradas:
+        x: |
+          imgs = [[[(5 * c + 3 * f + 11 * k) % 64 + 40 * k for c in range(ANCHO)] for f in range(ALTO)] for k in range(3)]
+          resultado = [(p, int(i == 0)) for img in imgs for i, p in enumerate(v for fila in img for v in fila)]
+      salidas:
+        y: |
+          imgs = [[[(5 * c + 3 * f + 11 * k) % 64 + 40 * k for c in range(ANCHO)] for f in range(ALTO)] for k in range(3)]
+          resultado = modelo.ecualizacion(imgs)
+    - nombre: aleatorias
+      entradas:
+        x: |
+          a = azar(2 * ANCHO * ALTO, 0, 255, 33)
+          resultado = [(p, int(i % (ANCHO * ALTO) == 0)) for i, p in enumerate(a)]
+      salidas:
+        y: |
+          a = azar(2 * ANCHO * ALTO, 0, 255, 33)
+          n = ANCHO * ALTO
+          imgs = [[a[k * n + f * ANCHO:k * n + (f + 1) * ANCHO] for f in range(ALTO)] for k in range(2)]
+          resultado = modelo.ecualizacion(imgs)
+  interrupcion:
+    - nombre: irq
+      provoca: {flujo: {x: "[(0, int(i == 0)) for i in range(ANCHO * ALTO)]"}}
+      ciclos: 1500

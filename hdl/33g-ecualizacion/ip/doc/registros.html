@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- GENERADO por herramientas/ip.py desde ip.yaml: no editar a mano. -->
+<html lang="es"><head><meta charset="utf-8"><title>ecualizacion: mapa de registros</title></head><body>
+<h1>ecualizacion: mapa de registros</h1>
+<p>Ecualización de histograma y tabla gamma</p>
+<table border="1"><tr><th>Desp.</th><th>Registro</th><th>Campo</th><th>Bits</th><th>Acceso</th><th>Reset</th><th>Qué hace</th></tr>
+<tr><td>0x00</td><td>ID</td><td>VALOR</td><td>31:0</td><td>constante</td><td>0x33100100</td><td>Identificador: 33G, versión 1.0</td></tr>
+<tr><td>0x04</td><td>CTRL</td><td>MODO</td><td>0</td><td>lectura y escritura</td><td>0x0</td><td>0 ecualiza cada imagen con la tabla de la anterior; 1 tabla cargada</td></tr>
+<tr><td></td><td></td><td>IRQ_EN</td><td>1</td><td>lectura y escritura</td><td>0x0</td><td>1 deja salir IMAGEN por irq</td></tr>
+<tr><td>0x08</td><td>ESTADO</td><td>IMAGEN</td><td>0</td><td>escribir 1 borra</td><td>0x0</td><td>Acabó una imagen y su recorrido del histograma</td></tr>
+<tr><td></td><td></td><td>LISTO</td><td>1</td><td>solo lectura</td><td>0x0</td><td>0 mientras recorre el histograma (tready = 0)</td></tr>
+<tr><td></td><td></td><td>OCUPACION</td><td>6:2</td><td>solo lectura</td><td>0x0</td><td>Píxeles en el FIFO de salida</td></tr>
+<tr><td>0x0C</td><td>TABLA</td><td>DIR</td><td>7:0</td><td>lectura y escritura</td><td>0x0</td><td>Nivel de entrada</td></tr>
+<tr><td></td><td></td><td>DATO</td><td>15:8</td><td>lectura y escritura</td><td>0x0</td><td>Nivel de salida</td></tr>
+<tr><td></td><td></td><td>ESC</td><td>16</td><td>escribir 1 da un pulso</td><td>0x0</td><td>Escribir 1 guarda DATO en la casilla DIR</td></tr>
+<tr><td>0x10</td><td>TAMANO</td><td>ANCHO</td><td>11:0</td><td>constante</td><td>0x280</td><td>Píxeles por línea</td></tr>
+<tr><td></td><td></td><td>ALTO</td><td>27:16</td><td>constante</td><td>0x1E0</td><td>Líneas por imagen</td></tr>
+</table></body></html>

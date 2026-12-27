@@ -1,0 +1,67 @@
+```yaml
+nombre: convolucion
+titulo: Convolución 3x3 programable
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: convolucion_ts
+  ficheros: [rtl/convolucion.v, ../33a-sobel/rtl/ventana3x3.v]
+  datos: []
+  reloj: clk
+  reset: {puerto: rst_n, activo: bajo}
+parametros:
+  ANCHO: {valor: 640, descripcion: ancho de la imagen}
+registros:
+  - nombre: CTRL
+    desp: 0x00
+    campos:
+      - {nombre: EN, bits: "1", acceso: rw, reset: 0, puerto: en, descripcion: habilita la operación}
+      - {nombre: DESP, bits: "4", acceso: rw, reset: 4, puerto: desp, descripcion: desplazamiento para redondeo}
+      - {nombre: SESGO, bits: "8", acceso: rw, reset: 0, puerto: sesgo, descripcion: sesgo para saturación}
+  - nombre: FILA0
+    desp: 0x04
+    campos:
+      - {nombre: K0, bits: "7", acceso: rw, reset: 0, puerto: k0, descripcion: coeficiente 0}
+      - {nombre: K1, bits: "7", acceso: rw, reset: 0, puerto: k1,descripcion: coeficiente 1}
+      - {nombre: K2, bits: "7", acceso: rw, reset: 0, puerto: k2, descripcion: coeficiente 2}
+  - nombre: FILA1
+    desp: 0x0c
+    campos:
+      - {nombre: K3, bits: "7", acceso: rw, reset: 0, puerto: k3, descripcion: coeficiente 3}
+      - {nombre: K4, bits: "7", acceso: rw, reset: 1, puerto: k4, descripcion: coeficiente 4 (identidad)}
+      - {nombre: K5, bits: "7", acceso: rw, reset: 0, puerto: k5, descripcion: coeficiente 5}
+  - nombre: FILA2
+    desp: 0x14
+    campos:
+      - {nombre: K6, bits: "7", acceso: rw, reset: 0, puerto: k6, descripcion: coeficiente 6}
+      - {nombre: K7, bits: "7", acceso: rw, reset: 0, puerto: k7,descripcion: coeficiente 7}
+      - {nombre: K8, bits: "7", acceso: rw, reset: 0, puerto: k8, descripcion: coeficiente 8}
+flujos:
+  entrada:
+    - nombre: x
+      datos: pix_e[7:0]
+      valido: val_e
+      listo: sof_e
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.OCCUPACION], habilita: CTRL.EN}
+conduits:
+  - {nombre: k0, puerto: k0, descripcion: coeficiente K0, reposo: 0}
+  - {nombre: k1, puerto: k1,descripcion: coeficiente K1, reposo: 0}
+  - {nombre: k2, puerto: k2, descripcion: coeficiente K2, reposo: 0}
+  - {nombre: k3, puerto: k3, descripcion: coeficiente K3, reposo: 0}
+  - {nombre: k4, puerto: k4, descripcion: coeficiente K4 (identidad), reposo: 1}
+  - {nombre: k5, puerto: k5,descripcion: coeficiente K5, reposo: 0}
+  - {nombre: k6, puerto: k6, descripcion: coeficiente K6, reposo: 0}
+  - {nombre: k7, puerto: k7,descripcion: coeficiente K7, reposo: 0}
+  - {nombre: k8, puerto: k8, descripcion: coeficiente K8, reposo: 0}
+prueba:
+  parametros: {ANCHO: 640}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[255]*3 + [0]*97"}
+      salidas: {y: "modelo.filtro(x, 'gauss')"}
+  conduit:
+    - {nombre: k0, programa: {ANCHO: 640}, arranque: CTRL.EN, ciclos: 100, salidas: "<dict puerto: lista>"}
+```

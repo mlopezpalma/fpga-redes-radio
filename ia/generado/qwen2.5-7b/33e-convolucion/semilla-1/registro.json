@@ -1,0 +1,97 @@
+{
+ "id": "33e-convolucion",
+ "capitulo": 33,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_convolucion.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 18.8,
+   "tokens": 753,
+   "tokens_prompt": 2666,
+   "lineas": 75,
+   "objetivo": "convolucion",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:32: error: r is not a valid l-value in convolucion.\ngenerado.v:21:      : r is declared here as wire.\ngenerado.v:33: error: c is not a valid l-value in convolucion.\ngenerado.v:21:      : c is declared here as wire.\ngenerado.v:49: error: c is not a valid l-value in convolucion.\ngenerado.v:21:      : c is declared here as wire.\ngenerado.v:51: error: c is not a valid l-value in convolucion.\ngenerado.v:21:      : c is declared here as wire.\ngenerado.v:52: error: r is not a valid l-value in convolucion.\ngenerado.v:21:      : r is declared here as wire.\ngenerado.v:57: error: Enable of unknown task ``within_image''.\n6 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 15.7,
+   "tokens": 865,
+   "tokens_prompt": 3671,
+   "lineas": 77,
+   "objetivo": "convolucion",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:29: error: r is not a valid l-value in convolucion.\ngenerado.v:21:      : r is declared here as wire.\ngenerado.v:30: error: c is not a valid l-value in convolucion.\ngenerado.v:21:      : c is declared here as wire.\ngenerado.v:34: error: r is not a valid l-value in convolucion.\ngenerado.v:21:      : r is declared here as wire.\ngenerado.v:35: error: c is not a valid l-value in convolucion.\ngenerado.v:21:      : c is declared here as wire.\ngenerado.v:51: error: c is not a valid l-value in convolucion.\ngenerado.v:21:      : c is declared here as wire.\ngenerado.v:53: error: c is not a valid l-value in convolucion.\ngenerado.v:21:      : c is declared here as wire.\ngenerado.v:54: error: r is not a valid l-value in convolucion.\ngenerado.v:21:      : r is declared here as wire.\ngenerado.v:59: error: Enable of unknown task ``within_image''.\n8 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 17.0,
+   "tokens": 900,
+   "tokens_prompt": 4860,
+   "lineas": 77,
+   "objetivo": "convolucion",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:59: error: Enable of unknown task ``within_image''.\n1 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 16.6,
+   "tokens": 870,
+   "tokens_prompt": 5832,
+   "lineas": 77,
+   "objetivo": "convolucion",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_convolucion/icarus": {
+     "pasan": 0,
+     "fallan": 6,
+     "segundos": 9.3
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": true,
+    "ciclo": 8,
+    "senales": [
+     "sof_s",
+     "val_s"
+    ],
+    "tipo": "latencia",
+    "desfase": -1,
+    "prueba": "test_convolucion"
+   },
+   "errores_sim": "            running test_convolucion.laplaciano (4/6)\nWARNING  cocotb.regression                  test_convolucion.laplaciano failed\n                                                          File \"test_convolucion.py\", line 78, in laplaciano\n                                                        AssertionError: 18355 píxeles distintos del modelo\n                                                        assert 18355 == 0\nINFO     cocotb.regression                  running test_convolucion.nucleos_al_azar (5/6)\nWARNING  cocotb.regression                  test_convolucion.nucleos_al_azar failed\n                                                          File \"test_convolucion.py\", line 91, in nucleos_al_azar\n                                                        AssertionError: 959 píxeles distintos del modelo\n                                                        assert 959 == 0\nINFO     cocotb.regression                  running test_convolucion.extremos (6/6)\nWARNING  cocotb.regression                  test_convolucion.extremos failed\n                                                          File \"test_convolucion.py\", line 101, in extremos\n                                                        AssertionError: 1082 píxeles distintos del modelo\n                                                        assert 1082 == 0\nINFO     cocotb.regression                  ******************************************************************************************\n                                                        ** test_convolucion.media             FAIL      384110.00           2.25     170670.08  **\n                                                        ** test_convolucion.gauss             FAIL      384120.00           2.22     173319.13  **\n                                                        ** test_convolucion.realce            FAIL      384120.00           2.21     173587.68  **\n                                                        ** test_convolucion.laplaciano        FAIL      384120.00           2.17     176661.39  **\n                                                        ** test_convolucion.nucleos_al_azar   FAIL       23280.00           0.13     181532.14  **\n                                                        ** test_convolucion.extremos          FAIL       22540.00           0.13     177668.86  **\n                                                        ******************************************************************************************",
+   "segundos_banco": 18.9,
+   "tipo_fallo": "latencia"
+  }
+ ],
+ "fin": true
+}

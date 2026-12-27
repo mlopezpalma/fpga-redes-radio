@@ -1,0 +1,113 @@
+{
+ "id": "33e-convolucion",
+ "capitulo": 33,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_convolucion.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 17.0,
+   "tokens": 756,
+   "tokens_prompt": 2666,
+   "lineas": 82,
+   "objetivo": "convolucion",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:18: error: Unknown module type: window3x3\n2 error(s) during elaboration.\n*** These modules were missing:\n        window3x3 referenced 1 times.\n***\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 12.3,
+   "tokens": 662,
+   "tokens_prompt": 3511,
+   "lineas": 70,
+   "objetivo": "convolucion",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_convolucion/icarus": {
+     "pasan": 0,
+     "fallan": 6,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "                                                          File \"test_convolucion.py\", line 72, in realce\n                                                        ValueError: 255 is not convertible to Logic\nINFO     cocotb.regression                  running test_convolucion.laplaciano (4/6)\nWARNING  cocotb.regression                  test_convolucion.laplaciano failed\n                                                          File \"test_convolucion.py\", line 78, in laplaciano\n                                                        ValueError: 252 is not convertible to Logic\nINFO     cocotb.regression                  running test_convolucion.nucleos_al_azar (5/6)\nWARNING  cocotb.regression                  test_convolucion.nucleos_al_azar failed\n                                                          File \"test_convolucion.py\", line 89, in nucleos_al_azar\n                                                        ValueError: 202 is not convertible to Logic\nINFO     cocotb.regression                  running test_convolucion.extremos (6/6)\nWARNING  cocotb.regression                  test_convolucion.extremos failed\n                                                          File \"test_convolucion.py\", line 100, in extremos\n                                                        ValueError: 128 is not convertible to Logic\nINFO     cocotb.regression                  ******************************************************************************************\n                                                        ** test_convolucion.media             FAIL           0.00           0.00          0.00  **\n                                                        ** test_convolucion.gauss             FAIL           0.00           0.00          0.00  **\n                                                        ** test_convolucion.realce            FAIL           0.00           0.00          0.00  **\n                                                        ** test_convolucion.laplaciano        FAIL           0.00           0.00          0.00  **\n                                                        ** test_convolucion.nucleos_al_azar   FAIL          20.00           0.00      28375.23  **\n                                                        ** test_convolucion.extremos          FAIL          30.00           0.00     125632.88  **\n                                                        ******************************************************************************************",
+   "segundos_banco": 1.1,
+   "tipo_fallo": "signo"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 15.4,
+   "tokens": 786,
+   "tokens_prompt": 4681,
+   "lineas": 71,
+   "objetivo": "convolucion",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_convolucion/icarus": {
+     "pasan": 0,
+     "fallan": 6,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "                                                          File \"test_convolucion.py\", line 72, in realce\n                                                        ValueError: 255 is not convertible to Logic\nINFO     cocotb.regression                  running test_convolucion.laplaciano (4/6)\nWARNING  cocotb.regression                  test_convolucion.laplaciano failed\n                                                          File \"test_convolucion.py\", line 78, in laplaciano\n                                                        ValueError: 252 is not convertible to Logic\nINFO     cocotb.regression                  running test_convolucion.nucleos_al_azar (5/6)\nWARNING  cocotb.regression                  test_convolucion.nucleos_al_azar failed\n                                                          File \"test_convolucion.py\", line 89, in nucleos_al_azar\n                                                        ValueError: 202 is not convertible to Logic\nINFO     cocotb.regression                  running test_convolucion.extremos (6/6)\nWARNING  cocotb.regression                  test_convolucion.extremos failed\n                                                          File \"test_convolucion.py\", line 100, in extremos\n                                                        ValueError: 128 is not convertible to Logic\nINFO     cocotb.regression                  ******************************************************************************************\n                                                        ** test_convolucion.media             FAIL           0.00           0.00          0.00  **\n                                                        ** test_convolucion.gauss             FAIL           0.00           0.00          0.00  **\n                                                        ** test_convolucion.realce            FAIL           0.00           0.00          0.00  **\n                                                        ** test_convolucion.laplaciano        FAIL           0.00           0.00          0.00  **\n                                                        ** test_convolucion.nucleos_al_azar   FAIL          20.00           0.00      28751.17  **\n                                                        ** test_convolucion.extremos          FAIL          30.00           0.00     109175.07  **\n                                                        ******************************************************************************************",
+   "segundos_banco": 1.2,
+   "tipo_fallo": "signo"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 15.7,
+   "tokens": 777,
+   "tokens_prompt": 5975,
+   "lineas": 71,
+   "objetivo": "convolucion",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": true,
+   "simulacion": {
+    "test_convolucion/icarus": {
+     "pasan": 0,
+     "fallan": 6,
+     "segundos": 0.2
+    }
+   },
+   "tiempo_agotado": false,
+   "pasa": false,
+   "vcd": {
+    "diverge": false
+   },
+   "errores_sim": "                                                          File \"test_convolucion.py\", line 72, in realce\n                                                        ValueError: 255 is not convertible to Logic\nINFO     cocotb.regression                  running test_convolucion.laplaciano (4/6)\nWARNING  cocotb.regression                  test_convolucion.laplaciano failed\n                                                          File \"test_convolucion.py\", line 78, in laplaciano\n                                                        ValueError: 252 is not convertible to Logic\nINFO     cocotb.regression                  running test_convolucion.nucleos_al_azar (5/6)\nWARNING  cocotb.regression                  test_convolucion.nucleos_al_azar failed\n                                                          File \"test_convolucion.py\", line 89, in nucleos_al_azar\n                                                        ValueError: 202 is not convertible to Logic\nINFO     cocotb.regression                  running test_convolucion.extremos (6/6)\nWARNING  cocotb.regression                  test_convolucion.extremos failed\n                                                          File \"test_convolucion.py\", line 100, in extremos\n                                                        ValueError: 128 is not convertible to Logic\nINFO     cocotb.regression                  ******************************************************************************************\n                                                        ** test_convolucion.media             FAIL           0.00           0.00          0.00  **\n                                                        ** test_convolucion.gauss             FAIL           0.00           0.00          0.00  **\n                                                        ** test_convolucion.realce            FAIL           0.00           0.00          0.00  **\n                                                        ** test_convolucion.laplaciano        FAIL           0.00           0.00          0.00  **\n                                                        ** test_convolucion.nucleos_al_azar   FAIL          20.00           0.00      30584.27  **\n                                                        ** test_convolucion.extremos          FAIL          30.00           0.00     135607.31  **\n                                                        ******************************************************************************************",
+   "segundos_banco": 1.1,
+   "tipo_fallo": "signo"
+  }
+ ],
+ "fin": true
+}

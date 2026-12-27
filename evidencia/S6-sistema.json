@@ -1,0 +1,256 @@
+{
+ "sistema": "S6-limpiar",
+ "titulo": "Ecualizar, suavizar, abrir y medir",
+ "fecha": 1798366411.7431643,
+ "vivado": "2024.2",
+ "parte": "xck26-sfvc784-2LV-c",
+ "placa": "xilinx.com:kv260_som:part0:1.4",
+ "validado": true,
+ "celdas": {
+  "cam": {
+   "diseno": "33c-captura-dvp",
+   "vlnv": "libro-fpga:libro:captura_dvp_axi:1.0"
+  },
+  "ecu": {
+   "diseno": "33g-ecualizacion",
+   "vlnv": "libro-fpga:libro:ecualizacion_axi:1.0"
+  },
+  "gau": {
+   "diseno": "33e-convolucion",
+   "vlnv": "libro-fpga:libro:convolucion_axi:1.0"
+  },
+  "ero": {
+   "diseno": "33f-morfologia",
+   "vlnv": "libro-fpga:libro:morfologia_axi:1.0"
+  },
+  "dil": {
+   "diseno": "33f-morfologia",
+   "vlnv": "libro-fpga:libro:morfologia_axi:1.0"
+  },
+  "cen": {
+   "diseno": "33d-centroide",
+   "vlnv": "libro-fpga:libro:centroide_axi:1.0"
+  }
+ },
+ "adaptadores": {
+  "cdc": "cdc",
+  "paq": "campos"
+ },
+ "conexiones": [
+  [
+   "cam/m_axis_y",
+   "cdc/s_axis"
+  ],
+  [
+   "cdc/m_axis",
+   "ecu/s_axis_x"
+  ],
+  [
+   "ecu/m_axis_y",
+   "gau/s_axis_x"
+  ],
+  [
+   "gau/m_axis_y",
+   "ero/s_axis_x"
+  ],
+  [
+   "ero/m_axis_y",
+   "dil/s_axis_x"
+  ],
+  [
+   "dil/m_axis_y",
+   "cen/s_axis_x"
+  ],
+  [
+   "cen/m_axis_res",
+   "paq/s_axis"
+  ]
+ ],
+ "direcciones": [
+  {
+   "segmento": "SEG_cam_registros",
+   "desplazamiento": "0x00A0000000",
+   "rango": "0x0000001000"
+  },
+  {
+   "segmento": "SEG_cen_registros",
+   "desplazamiento": "0x00A0050000",
+   "rango": "0x0000001000"
+  },
+  {
+   "segmento": "SEG_dil_registros",
+   "desplazamiento": "0x00A0040000",
+   "rango": "0x0000001000"
+  },
+  {
+   "segmento": "SEG_dma_Reg",
+   "desplazamiento": "0x00A0060000",
+   "rango": "0x0000010000"
+  },
+  {
+   "segmento": "SEG_ecu_registros",
+   "desplazamiento": "0x00A0010000",
+   "rango": "0x0000001000"
+  },
+  {
+   "segmento": "SEG_ero_registros",
+   "desplazamiento": "0x00A0030000",
+   "rango": "0x0000001000"
+  },
+  {
+   "segmento": "SEG_gau_registros",
+   "desplazamiento": "0x00A0020000",
+   "rango": "0x0000001000"
+  }
+ ],
+ "avisos_criticos": 0,
+ "s_bd": 10.678,
+ "s_impl": 752.626,
+ "segundos_con_espera": 796.0,
+ "estado_impl": "write_bitstream Complete!",
+ "patillas_sin_asignar": true,
+ "lut": {
+  "usado": 4442.0,
+  "disponible": 117120.0
+ },
+ "ff": {
+  "usado": 5335.0,
+  "disponible": 234240.0
+ },
+ "bram": {
+  "usado": 5.5,
+  "disponible": 144.0
+ },
+ "dsp": {
+  "usado": 1.0,
+  "disponible": 1248.0
+ },
+ "bloques": {
+  "cam": {
+   "modulo": "s6_limpiar_cam_0",
+   "lut": 34,
+   "ff": 55,
+   "bram": 0.0,
+   "dsp": 0
+  },
+  "cdc": {
+   "modulo": "s6_limpiar_cdc_0",
+   "lut": 61,
+   "ff": 108,
+   "bram": 0.0,
+   "dsp": 0
+  },
+  "cen": {
+   "modulo": "s6_limpiar_cen_0",
+   "lut": 234,
+   "ff": 314,
+   "bram": 0.0,
+   "dsp": 0
+  },
+  "dil": {
+   "modulo": "s6_limpiar_dil_0",
+   "lut": 118,
+   "ff": 177,
+   "bram": 0.5,
+   "dsp": 0
+  },
+  "dma": {
+   "modulo": "s6_limpiar_dma_0",
+   "lut": 1435,
+   "ff": 2261,
+   "bram": 2.5,
+   "dsp": 0
+  },
+  "ecu": {
+   "modulo": "s6_limpiar_ecu_0",
+   "lut": 234,
+   "ff": 204,
+   "bram": 1.5,
+   "dsp": 1
+  },
+  "ero": {
+   "modulo": "s6_limpiar_ero_0",
+   "lut": 118,
+   "ff": 177,
+   "bram": 0.5,
+   "dsp": 0
+  },
+  "gau": {
+   "modulo": "s6_limpiar_gau_0",
+   "lut": 950,
+   "ff": 514,
+   "bram": 0.5,
+   "dsp": 0
+  },
+  "irq": {
+   "modulo": "s6_limpiar_irq_0",
+   "lut": 0,
+   "ff": 0,
+   "bram": 0.0,
+   "dsp": 0
+  },
+  "paq": {
+   "modulo": "s6_limpiar_paq_0",
+   "lut": 0,
+   "ff": 0,
+   "bram": 0.0,
+   "dsp": 0
+  },
+  "ps": {
+   "modulo": "s6_limpiar_ps_0",
+   "lut": 0,
+   "ff": 0,
+   "bram": 0.0,
+   "dsp": 0
+  },
+  "rst_pclk": {
+   "modulo": "s6_limpiar_rst_pclk_0",
+   "lut": 14,
+   "ff": 33,
+   "bram": 0.0,
+   "dsp": 0
+  },
+  "rst_pl": {
+   "modulo": "s6_limpiar_rst_pl_0",
+   "lut": 17,
+   "ff": 37,
+   "bram": 0.0,
+   "dsp": 0
+  },
+  "smc": {
+   "modulo": "s6_limpiar_smc_0",
+   "lut": 838,
+   "ff": 987,
+   "bram": 0.0,
+   "dsp": 0
+  },
+  "smc_hp": {
+   "modulo": "s6_limpiar_smc_hp_0",
+   "lut": 392,
+   "ff": 468,
+   "bram": 0.0,
+   "dsp": 0
+  }
+ },
+ "wns_ns": 5.889,
+ "whs_ns": 0.01,
+ "por_reloj": {
+  "clk_pl_0": {
+   "wns_ns": 5.889,
+   "whs_ns": 0.01
+  },
+  "pclk": {
+   "wns_ns": 39.116,
+   "whs_ns": 0.052
+  }
+ },
+ "cumple": true,
+ "bitstream_bytes": 7797814,
+ "xsa_bytes": 1423303,
+ "bitstream": true,
+ "c": {
+  "orden": "gcc -std=c99 -Wall -Wextra -Werror -fsyntax-only sw/main.c",
+  "gcc": "compila",
+  "aarch64-linux-gnu-gcc": "no instalado"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "intento": 4,
+ "segundos_generacion": 18.3,
+ "tokens": 893,
+ "tokens_prompt": 6891,
+ "espera_cerrojo": 0.0,
+ "lineas": 48,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "C que no compila",
+ "errores": "filtros.c:35:61: error: left shift count >= width of type [-Werror=shift-count-overflow]\n   35 | const uint32_t media_s = (CONVOLUCION_ESCALA_SESGO_POS + 8) << CONVOLUCION_ESCALA_SESGO_MSK;\n      |                                                             ^~\nfiltros.c:39:69: error: left shift count >= width of type [-Werror=shift-count-overflow]\n   39 | const uint32_t gaussiano_sesgo = (CONVOLUCION_ESCALA_SESGO_POS + 0) << CONVOLUCION_ESCALA_SESGO_MSK;\n      |                                                                     ^~\nfiltros.c:43:68: error: left shift count >= width of type [-Werror=shift-count-overflow]\n   43 | const uint32_t realce_sesgo = (CONVOLUCION_ESCALA_SESGO_POS - 128) << CONVOLUCION_ESCALA_SESGO_MSK;\n      |                                                                    ^~\nfiltros.c:47:81: error: left shift count >= width of type [-Werror=shift-count-overflow]\n   47 | const uint32_t laplaciano_sesgo = (CONVOLUCION_ESCALA_SESGO_POS + LAPLACIANO_B) << CONVOLUCION_ESCALA_SESGO_MSK;\n      |                                                                                 ^~\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

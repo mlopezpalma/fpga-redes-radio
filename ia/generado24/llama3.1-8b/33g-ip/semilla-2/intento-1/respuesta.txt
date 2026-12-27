@@ -1,0 +1,84 @@
+```yaml
+nombre: ecualizacion
+titulo: Ecualización de histograma y tabla programable
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: ecualizacion
+  ficheros: [rtl/ecualizacion.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  ANCHO: {valor: 640, expone: true}
+  ALTO: {valor: 480, expone: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en}
+      - {nombre: IRQ_EN, bits: "0", acceso: rw, reset: 0, puerto: irq_en}
+  - nombre: ESTADO
+    desp: 0x08
+    descripcion: Estado
+    campos:
+      - {nombre: IMAGEN, bits: "0", acceso: w1c, puerto: imagen}
+      - {nombre: LISTO, bits: "0", acceso: ro, puerto: listo_e}
+      - {nombre: OCUPACION, bits: "0", acceso: ro, @x.ocupacion}
+  - nombre: TABLA
+    desp: 0x10
+    descripcion: Tabla programable
+    campos:
+      - {nombre: DIR, bits: "7:0", acceso: rw, puerto: tabla_dir}
+      - {nombre: DATO, bits: "15:8", acceso: rw, puerto: tabla_dato}
+      - {nombre: ESC, bits: "16", acceso: pulso, puerto: tabla_we}
+  - nombre: TAMANO
+    desp: 0x20
+    descripcion: Tamaño de la imagen
+    campos:
+      - {nombre: ANCHO, bits: "11:0", acceso: const, valor: 640}
+      - {nombre: ALTO, bits: "27:16", acceso: const, valor: 480}
+flujos:
+  entrada:
+    - nombre: x
+      datos: pix_e
+      valido: val_e
+      listo: listo_e
+      ultimo: sof_e
+      signo: true
+  salida:
+    - nombre: y
+      datos: pix_s
+      valido: val_s
+      listo: "~llena"
+      ultimo: sof_s
+      pide: lee
+      latencia: LATENCIA
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.IMAGEN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: tabla_o, puerto: tabla_o}
+prueba:
+  parametros: {}
+  bucle: {}
+  flujo:
+    - nombre: rampa
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.ecualizacion([[[255]*640 for _ in range(480)], [[255]*640 for _ in range(480)]], 0)"}
+    - nombre: azar
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.ecualizacion([[[255]*640 for _ in range(480)], [[255]*640 for _ in range(480)]], 0)"}
+    - nombre: bajo_contraste
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.ecualizacion(modelo.bajo_contraste([[255]*640 for _ in range(480)]), 0)"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

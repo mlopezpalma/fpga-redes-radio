@@ -1,0 +1,14 @@
+{
+ "intento": 1,
+ "segundos_generacion": 8.0,
+ "tokens": 434,
+ "tokens_prompt": 1385,
+ "espera_cerrojo": 0.0,
+ "lineas": 31,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": "                                    ^\necualizacion.h:51:62: note: in definition of macro ‘ECUALIZACION_PON’\n   51 | #define ECUALIZACION_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                              ^\necualizacion.h:51:65: error: expected ‘)’ before ‘_MSK’\n   51 | #define ECUALIZACION_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                ~                                ^~~~\ngamma.c:26:12: note: in expansion of macro ‘ECUALIZACION_PON’\n   26 |     modo = ECUALIZACION_PON(ECUALIZACION_CAMPO(modo, ECUALIZACION_CTRL_MODO_MSK), 0);\n      |            ^~~~~~~~~~~~~~~~\ngamma.c:27:5: error: unknown type name ‘ECUALIZACION_’; did you mean ‘ECUALIZACION_H’?\n   27 |     ECUALIZACION_ Pon_ctrl_modo(base, modo);\n      |     ^~~~~~~~~~~~~\n      |     ECUALIZACION_H\ngamma.c:27:5: error: parameter names (without types) in function declaration [-Werror]\ngamma.c:28:5: error: implicit declaration of function ‘ECUALIZACION_Borra_estado_imagen’; did you mean ‘ecualizacion_borra_estado_imagen’? [-Werror=implicit-function-declaration]\n   28 |     ECUALIZACION_Borra_estado_imagen(base);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n      |     ecualizacion_borra_estado_imagen\nIn file included from gamma.c:1:\ngamma.c:29:79: error: ‘ECUALIZACION_ESTADO_IMAGEN_MSK_MSK’ undeclared (first use in this function); did you mean ‘ECUALIZACION_ESTADO_IMAGEN_MSK’?\n   29 |     ECUALIZACION_Reg(base, ECUALIZACION_ESTADO_OFS) |= ECUALIZACION_CAMPO(1u, ECUALIZACION_ESTADO_IMAGEN_MSK);\n      |                                                                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\necualizacion.h:50:42: note: in definition of macro ‘ECUALIZACION_CAMPO’\n   50 | #define ECUALIZACION_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                          ^\ngamma.c:29:79: error: ‘ECUALIZACION_ESTADO_IMAGEN_MSK_POS’ undeclared (first use in this function); did you mean ‘ECUALIZACION_ESTADO_IMAGEN_MSK’?\n   29 |     ECUALIZACION_Reg(base, ECUALIZACION_ESTADO_OFS) |= ECUALIZACION_CAMPO(1u, ECUALIZACION_ESTADO_IMAGEN_MSK);\n      |                                                                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\necualizacion.h:50:54: note: in definition of macro ‘ECUALIZACION_CAMPO’\n   50 | #define ECUALIZACION_CAMPO(v, c) (((v) & c##_MSK) >> c##_POS)\n      |                                                      ^\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.1
+}

@@ -1,0 +1,43 @@
+```yaml
+nombre: morfologia
+titulo: Morfología Binaria 3x3
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: morfologia_ts
+  ficheros: [rtl/morfologia.v]
+  reloj: clk
+  reset: rst
+parametros:
+  ANCHO: {valor: 640, descripcion: anchura de la imagen}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: modo, bits: "2", acceso: rw, reset: 0, puerto: modo, descripcion: Modo (0: umbral, 1: erosión, 2: dilatación)}
+      - {nombre: umbral, bits: "8", acceso: rw, reset: 128, puerto: umbral, descripcion: Umbral}
+flujos:
+  entrada:
+    - nombre: x
+      datos: pix_e
+      valido: val_e
+      listo: "~llena"
+  salida:
+    - nombre: y
+      datos: pix_s
+      valido: val_s
+interrupciones:
+conduits:
+prueba:
+  parametros: {ANCHO: 640, F_CLK: 2000000}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: erosión
+      programa: {CTRL.modo: 1, CTRL.umbral: 90}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.morfologia(x, 90, 1)"}
+    - nombre: dilatación
+      programa: {CTRL.modo: 2, CTRL.umbral: 230}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.morfologia(x, 230, 1)"}
+```

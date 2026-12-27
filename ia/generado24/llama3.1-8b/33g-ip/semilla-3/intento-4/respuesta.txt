@@ -1,0 +1,78 @@
+El problema es que el campo `llena` del flujo de salida `y` está configurado como `"~llena"`, lo que significa que la IP espera una salida del núcleo con ese nombre, pero en realidad el núcleo tiene un puerto llamado `listo_e`.
+
+Aquí te dejo el archivo `ip.yaml` corregido:
+
+```yaml
+nombre: ecualizacion
+titulo: Ecualización de histograma y tabla programable
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: ecualizacion
+  ficheros: [rtl/ecualizacion.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  ANCHO:     {valor: 640, descripcion: anchura de la imagen}
+  ALTO:      {valor: 480, descripcion: altura de la imagen}
+  S:         {valor: 24, descripcion: bits fraccionarios de K}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita}
+      - {nombre: IRQ_EN, bits: "1", acceso: rw, reset: 0, puerto: irq_en, descripcion: habilita interrupción}
+  - nombre: ESTADO
+    desp: 0x08
+    descripcion: Estado
+    campos:
+      - {nombre: IMAGEN, bits: "0", acceso: w1c, reset: 0, puerto: imagen, descripcion: pone a 1 al acabar la imagen}
+      - {nombre: LISTO, bits: "1", acceso: ro, reset: 0, puerto: listo_e, descripcion: lista de fin de imagen}
+      - {nombre: OCUPACION, bits: "@y.ocupacion", acceso: ro, reset: 0, descripcion: ocupación del FIFO}
+  - nombre: TABLA
+    desp: 0x10
+    descripcion: Tabla programable
+    campos:
+      - {nombre: DIR, bits: "7:0", acceso: rw, reset: 0, puerto: tabla_dir, descripcion: dirección de la palabra a leer/escribir}
+      - {nombre: DATO, bits: "15:8", acceso: rw, reset: 0, puerto: tabla_dato, descripcion: dato de la palabra a leer/escribir}
+      - {nombre: ESC, bits: "16", acceso: pulso, reset: 0, puerto: tabla_we, descripcion: activa el escritor}
+  - nombre: TAMANO
+    desp: 0x18
+    descripcion: Tamaño de imagen
+    campos:
+      - {nombre: ANCHO, bits: "11:0", acceso: const, reset: 640, valor: 640}
+      - {nombre: ALTO, bits: "27:16", acceso: const, reset: 480, valor: 480}
+flujos:
+  entrada:
+    - nombre: x
+      datos: pix_e
+      valido: val_e
+      listo: listo_e
+      ultimo: sof_e
+      signo: true
+  salida:
+    - nombre: y
+      datos: pix_s
+      valido: val_s
+      pide: latencia
+      latencia: 2
+      fifo: 16
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.IMAGEN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: clk_o, puerto: clk_o, descripcion: reloj del núcleo}
+prueba:
+  parametros: {}
+  bucle: {}
+  flujo:
+    - nombre: rampa
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*640*480"}
+      salidas: {y: "modelo.ecualizacion([[[32767]*640]*480], 0)"}
+  interrupcion:
+    - {nombre: irq, provoca: {CTRL.EN: 1}, ciclos: 300, para: {CTRL.EN: 0}}
+```

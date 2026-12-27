@@ -1,0 +1,80 @@
+Lo siento por el error anterior. Aquí tienes la corrección completa del `ip.yaml`:
+
+```yaml
+nombre: ecualizacion
+titulo: ECUALIZACION DE HISTOGRAMA V1.0
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: ecualizacion_ts
+  ficheros: [rtl/ecualizacion.v]
+  reloj: clk
+  reset: rst
+parametros:
+  ANCHO: {valor: 32, descripcion: anchura de la imagen en píxeles}
+  ALTO: {valor: 8, descripcion: altura de la imagen en píxeles}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: MODO, bits: "7-6", acceso: rw, reset: 0, puerto: modo, descripcion: Modo de operación (0: ecualización, 1: tabla fija)}
+      - {nombre: IRQ_EN, bits: "5", acceso: rw, reset: 0, puerto: irq_en, descripcion: Habilita la interrupción}
+  - nombre: ESTADO
+    desp: 0x08
+    campos:
+      - {nombre: IMAGEN, bits: "15-12", acceso: w1c, reset: 0, puerto: imagen, descripcion: Indica que se ha completado la ecualización de una imagen}
+      - {nombre: LISTO, bits: "11", acceso: ro, reset: 0, puerto: listo_e, descripcion: Estado de lista para el siguiente histograma (tready)}
+      - {nombre: OCUPACION, bits: "7-0", acceso: ro, reset: 0, puerto: @y.ocupacion, descripcion: Carga actual en la tabla (bits 15-8), ocupación del FIFO (bits 7-0)}
+  - nombre: TABLA
+    desp: 0x0C
+    campos:
+      - {nombre: DIR, bits: "7-0", acceso: rw, reset: 0, puerto: tabla_dir, descripcion: Dirección de la tabla a leer o escribir}
+      - {nombre: DATO, bits: "15-8", acceso: rw, reset: 0, puerto: tabla_dato, descripcion: Dato en la dirección DIR (bits 15-8)}
+      - {nombre: ESC, bits: "16", acceso: pulso, reset: 0, puerto: tabla_we, descripcion: Escritura de la tabla}
+  - nombre: TAMANO
+    desp: 0x10
+    campos:
+      - {nombre: ANCHO, bits: "15-0", acceso: ro, reset: 0, valor: $clog2(32), descripcion: Ancho de la imagen en píxeles (constante)}
+      - {nombre: ALTO, bits: "31-16", acceso: ro, reset: 0, valor: $clog2(8), descripcion: Alto de la imagen en píxeles (constante)}
+flujos:
+  entrada:
+    - nombre: x
+      datos: pix_e
+      valido: val_e
+      listo: listo_e
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.IMAGEN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: modo_o, puerto: modo_o, descripcion: Salida del modo de operación, reposo: 0}
+prueba:
+  parametros: {ANCHO: 32, ALTO: 8}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: rampa
+      programa: 
+        - {CTRL.MODO: 0}
+        - {val_e: "[0]*10 + [255]*10"}
+        - {espera: 10}
+        - {val_e: "[128]*32*4"}
+    - nombre: azar
+      programa:
+        - {CTRL.MODO: 1}
+        - {tabla_dir: "az(256, 0, 255, 100)", tabla_dato: "az(256, 0, 255, 100)"}
+        - {espera: 10}
+    - nombre: modelo
+      programa:
+        - {CTRL.MODO: 0}
+        - {val_e: "[32767]*4 + [0]*480*32"}
+        - {espera: 10}
+        - {val_e: "[0]*480*32"}
+    - nombre: interrupcion
+      programa:
+        - {CTRL.IRQ_EN: 1, CTRL.MODO: 0}
+        - {val_e: "[32767]*4 + [0]*480*32"}
+        - {espera: 10}
+        - {val_e: "[0]*480*32"}
+        - {espera: 50}
+        - {CTRL.IRQ_EN: 0, CTRL.MODO: 0}
+```
+
+He corregido la indentación y el uso de comas para asegurar que el archivo `ip.yaml` sea válido.

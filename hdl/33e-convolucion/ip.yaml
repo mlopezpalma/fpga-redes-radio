@@ -1,0 +1,58 @@
+# 33e-convolucion como IP: flujo de píxeles al estilo AXI4-Stream de vídeo (tuser = primer píxel de la imagen) y los
+# nueve pesos, el desplazamiento y el sesgo por registros. Tras el reset el núcleo es la identidad (K4 = 1).
+nombre: convolucion
+titulo: Convolución 3 × 3 programable
+descripcion: Convolución 3 × 3 con nueve pesos con signo, desplazamiento con redondeo, sesgo y saturación a 8 bits, sobre una ventana con dos líneas en BRAM
+version: "1.0"
+nucleo:
+  modulo: convolucion
+  ficheros: [../33a-sobel/rtl/ventana3x3.v, rtl/convolucion.v]
+  reloj: clk
+  reset: rst
+parametros:
+  ANCHO: {valor: 640, descripcion: píxeles por línea}
+  BPP: {valor: 8, descripcion: bits por píxel}
+registros:
+  - {nombre: ANCHO, acceso: const, valor: ANCHO, ancho: 12, descripcion: "Píxeles por línea (ANCHO)"}
+  - nombre: FILA0
+    descripcion: "Pesos de la línea más antigua de la ventana, enteros con signo de 8 bits"
+    campos:
+      - {nombre: K0, acceso: rw, puerto: k0, reset: 0, descripcion: "Peso de la columna más antigua"}
+      - {nombre: K1, acceso: rw, puerto: k1, reset: 0, descripcion: "Peso de la columna central"}
+      - {nombre: K2, acceso: rw, puerto: k2, reset: 0, descripcion: "Peso de la columna más reciente"}
+  - nombre: FILA1
+    descripcion: "Pesos de la línea central"
+    campos:
+      - {nombre: K3, acceso: rw, puerto: k3, reset: 0, descripcion: "Peso de la columna más antigua"}
+      - {nombre: K4, acceso: rw, puerto: k4, reset: 1, descripcion: "Peso del centro (1 tras el reset: identidad)"}
+      - {nombre: K5, acceso: rw, puerto: k5, reset: 0, descripcion: "Peso de la columna más reciente"}
+  - nombre: FILA2
+    descripcion: "Pesos de la línea más reciente"
+    campos:
+      - {nombre: K6, acceso: rw, puerto: k6, reset: 0, descripcion: "Peso de la columna más antigua"}
+      - {nombre: K7, acceso: rw, puerto: k7, reset: 0, descripcion: "Peso de la columna central"}
+      - {nombre: K8, acceso: rw, puerto: k8, reset: 0, descripcion: "Peso de la columna más reciente"}
+  - nombre: ESCALA
+    descripcion: "Escala de la suma"
+    campos:
+      - {nombre: DESP, acceso: rw, puerto: desp, reset: 0, descripcion: "Bits que se desplaza la suma, con redondeo"}
+      - {nombre: SESGO, acceso: rw, puerto: sesgo, bits: "15:8", reset: 0, descripcion: "Se suma tras el desplazamiento"}
+  - nombre: ESTADO
+    descripcion: Estado del flujo de salida
+    campos:
+      - {nombre: OCUPACION, acceso: ro, puerto: "@y.ocupacion", descripcion: "Píxeles en el FIFO de salida"}
+flujos:
+  entrada:
+    - {nombre: x, datos: pix_e, valido: val_e, usuario: sof_e, descripcion: "píxeles en orden de barrido; tuser = primer píxel"}
+  salida:
+    - {nombre: y, datos: pix_s, valido: val_s, usuario: sof_s, fifo: 16, credito: x}
+prueba:
+  flujo:
+    - nombre: gauss
+      programa: {FILA0.K0: 1, FILA0.K1: 2, FILA0.K2: 1, FILA1.K3: 2, FILA1.K4: 4, FILA1.K5: 2, FILA2.K6: 1, FILA2.K7: 2, FILA2.K8: 1, ESCALA.DESP: 4}
+      entradas: {x: "[(3 * c + 7 * f) % 256 for f in range(8) for c in range(ANCHO)]"}
+      salidas: {y: "modelo.convolucion([x[f * ANCHO:(f + 1) * ANCHO] for f in range(8)], [1, 2, 1, 2, 4, 2, 1, 2, 1], 4)"}
+    - nombre: laplaciano
+      programa: {FILA0.K0: 0, FILA0.K1: 1, FILA0.K2: 0, FILA1.K3: 1, FILA1.K4: 252, FILA1.K5: 1, FILA2.K6: 0, FILA2.K7: 1, FILA2.K8: 0, ESCALA.DESP: 0, ESCALA.SESGO: 128}
+      entradas: {x: "azar(6 * ANCHO, 0, 255, 33)"}
+      salidas: {y: "modelo.convolucion([x[f * ANCHO:(f + 1) * ANCHO] for f in range(6)], [0, 1, 0, 1, -4, 1, 0, 1, 0], 0, 128)"}

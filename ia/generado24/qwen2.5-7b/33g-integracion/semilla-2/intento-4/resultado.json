@@ -1,0 +1,14 @@
+{
+ "intento": 4,
+ "segundos_generacion": 11.3,
+ "tokens": 580,
+ "tokens_prompt": 4388,
+ "espera_cerrojo": 0.0,
+ "lineas": 38,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": "|     ecualizacion_pon_ctrl_modo(base, ECUALIZACION_PON(ECUALIZACION_CTRL_MODO_MSK, 1)); // CTRL.MODO = 1\n      |                                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~\necualizacion.h:51:51: note: in definition of macro ‘ECUALIZACION_PON’\n   51 | #define ECUALIZACION_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                   ^\ngamma.c:9:55: error: ‘ECUALIZACION_CTRL_MODO_MSK_MSK’ undeclared (first use in this function); did you mean ‘ECUALIZACION_CTRL_MODO_MSK’?\n    9 |     ecualizacion_pon_ctrl_modo(base, ECUALIZACION_PON(ECUALIZACION_CTRL_MODO_MSK, 1)); // CTRL.MODO = 1\n      |                                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~\necualizacion.h:51:62: note: in definition of macro ‘ECUALIZACION_PON’\n   51 | #define ECUALIZACION_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                              ^\ngamma.c:8:14: error: unused variable ‘ctrl’ [-Werror=unused-variable]\n    8 |     uint32_t ctrl = ecualizacion_ctrl_modo(base);\n      |              ^~~~\nIn file included from gamma.c:3:\ngamma.c: In function ‘ecualizacion_automatica’:\ngamma.c:25:55: error: ‘ECUALIZACION_CTRL_MODO_MSK_POS’ undeclared (first use in this function); did you mean ‘ECUALIZACION_CTRL_MODO_POS’?\n   25 |     ecualizacion_pon_ctrl_modo(base, ECUALIZACION_PON(ECUALIZACION_CTRL_MODO_MSK, 0)); // CTRL.MODO = 0\n      |                                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~\necualizacion.h:51:51: note: in definition of macro ‘ECUALIZACION_PON’\n   51 | #define ECUALIZACION_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                   ^\ngamma.c:25:55: error: ‘ECUALIZACION_CTRL_MODO_MSK_MSK’ undeclared (first use in this function); did you mean ‘ECUALIZACION_CTRL_MODO_MSK’?\n   25 |     ecualizacion_pon_ctrl_modo(base, ECUALIZACION_PON(ECUALIZACION_CTRL_MODO_MSK, 0)); // CTRL.MODO = 0\n      |                                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~\necualizacion.h:51:62: note: in definition of macro ‘ECUALIZACION_PON’\n   51 | #define ECUALIZACION_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                              ^\ngamma.c:24:14: error: unused variable ‘ctrl’ [-Werror=unused-variable]\n   24 |     uint32_t ctrl = ecualizacion_ctrl_modo(base);\n      |              ^~~~\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

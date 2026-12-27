@@ -1,0 +1,65 @@
+nombre: morfologia
+titulo: Morfología binaria 3×3
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: morfologia
+  ficheros: [rtl/morfologia.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.MODO
+  fijos: {puerto: 0}
+parametros:
+  ANCHO: {valor: 640, descripcion: ancho de la imagen}
+  BPP: {valor: 8, expone: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el proceso}
+      - {nombre: MODO, bits: "2:1", acceso: rw, reset: 0, puerto: modo, descripcion: modo de procesamiento (umbral, erosión o dilatación)}
+      - {nombre: UMBRAL, bits: "7:0", acceso: rw, reset: 128, puerto: umbral, descripcion: valor del umbral}
+  - nombre: ESTADO
+    desp: 0x08
+    descripcion: Estado
+    campos:
+      - {nombre: OCUPACION, bits: "2:1", acceso: ro, puerto: ocupacion, descripcion: ocupación de la ventana en píxeles}
+flujos:
+  entrada:
+    - nombre: x
+      datos: pix_e
+      valido: val_e
+      listo: "~llena"
+      ultimo: sof_e
+      signo: true
+  salida:
+    - nombre: y
+      datos: pix_s
+      valido: val_s
+      listo: ~lleno
+      pide: lee
+      latencia: 4
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.OCUPACION], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: ventana, puerto: ventana, descripcion: ventana de píxeles}
+prueba:
+  parametros: {ANCHO: 640, BPP: 8}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: umbral
+      programa: {CTRL.MODO: 0}
+      entradas: {x: "umbral"}
+      salidas: {y: "modelo.morfologia(x)"}
+    - nombre: erosion
+      programa: {CTRL.MODO: 1}
+      entradas: {x: "[32767] + [0]*639"}
+      salidas: {y: "modelo.morfologia(x, umbral, EROSION)"}
+    - nombre: dilatacion
+      programa: {CTRL.MODO: 2}
+      entradas: {x: "[255] * 640"}
+      salidas: {y: "modelo.morfologia(x, umbral, DILATACION)"}

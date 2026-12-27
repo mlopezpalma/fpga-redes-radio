@@ -2,7 +2,8 @@
 
 Salen de evidencia/SN-sistema.json (Vivado: validación, direcciones, recursos tras el rutado, holgura y tiempos),
 evidencia/SN-sistema-banco.json (el banco de la cadena) y evidencia/SN-sistema-bd.json (el diseño de bloques que
-exporta Vivado). Claves, con n = 1…5 (S1 visión, S2 audio, S3 radio QPSK, S4 enlace 8b/10b, S5 UART y CRC):
+exporta Vivado). Claves, con n = 1…6 (S1 visión, S2 audio, S3 radio QPSK, S4 enlace 8b/10b, S5 UART y CRC, S6 limpiar
+la imagen y medir):
   sn_lut, sn_ff, sn_bram, sn_dsp        recursos de todo el diseño (con el PS y los bloques de AMD) tras el rutado
   sn_lut_ip, sn_ff_ip, sn_bram_ip, sn_dsp_ip   los de las IP del libro y sus adaptadores (report_utilization -hier)
   sn_lut_pct                            LUT de todo el diseño sobre las del xck26
@@ -12,7 +13,7 @@ exporta Vivado). Claves, con n = 1…5 (S1 visión, S2 audio, S3 radio QPSK, S4 
   sn_base_<celda>, sn_rango_<celda>     dirección y tamaño de cada esclavo en el mapa de M_AXI_HPM0_FPD
   sn_muestras, sn_ciclos, sn_banco      palabras comparadas a la salida, ciclos de aclk y «pasa» o «no pasa»
   sn_entradas                           palabras que el banco mete por la entrada de la cadena
-y las propias de cada sistema (s4_desfase, s5_crc …), comentadas abajo.
+y las propias de cada sistema (s4_desfase, s5_crc, s6_n0 …), comentadas abajo.
 Uso: python calculos/sistemas.py → JSON {clave: texto ya formateado, con coma decimal}.
 """
 import json
@@ -22,7 +23,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 REPO = Path(__file__).resolve().parents[1]
 EVID = REPO / "evidencia"
-CLAVES = {1: "S1", 2: "S2", 3: "S3", 4: "S4", 5: "S5"}
+CLAVES = {1: "S1", 2: "S2", 3: "S3", 4: "S4", 5: "S5", 6: "S6"}
 NO_IP = {"ps", "smc", "smc_hp", "rst_pl", "rst_pclk", "dma", "irq"}   # bloques de AMD que no son de la cadena
 
 
@@ -99,6 +100,31 @@ def cifras() -> dict:
     if b5 and "crc.CRC" in (b5.get("registros") or {}):
         x = b5["registros"]["crc.CRC"]["leido"]
         r["s5_crc"] = f"0x{x >> 16:04X}_{x & 0xFFFF:04X}"
+    r.update(s6())
+    return r
+
+
+def s6() -> dict:
+    """S6: lo que mide 33d en cada imagen, del modelo de la cadena (el banco comprueba que el RTL da lo mismo, bit a
+    bit): N de la primera (tabla identidad) y de la segunda (ecualizada), N sin la apertura, y la distancia del
+    centroide al centro del disco desplazado tres píxeles (una ventana de 3 × 3 en 33e y en cada 33f)."""
+    import importlib.util
+    import math
+    b = ev("S6-sistema-banco")
+    if not b or not b.get("pasa"):
+        return {}
+    spec = importlib.util.spec_from_file_location("modelo_s6", REPO / "sistemas" / "S6-limpiar" / "modelo.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    r = {}
+    n0 = m.momentos(0)[0]
+    n1, sx, sy = m.momentos(1)[:3]
+    cx, cy, rad, _ = m.ESCENAS[1]
+    r["s6_n0"] = coma(n0)
+    r["s6_n1"] = coma(n1)
+    r["s6_n1_sin"] = coma(m.momentos(1, "umbral")[0])
+    r["s6_err"] = coma(math.hypot(sx / n1 - (cx + 3), sy / n1 - (cy + 3)), 2) + " píxeles"
+    r["s6_area_disco"] = coma(round(math.pi * rad * rad))
     return r
 
 

@@ -1,0 +1,52 @@
+```yaml
+nombre: ecualizacion
+titulo: Ecualizador de histograma con tabla programable
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: ecualizacion_ts
+  ficheros: [rtl/ecualizacion.v]
+parametros:
+  ANCHO: {valor: 32, descripcion: Ancho de la imagen}
+  ALTO: {valor: 8, descripcion: Alto de la imagen}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: IRQ_EN, bits: "7", acceso: rw, reset: 0, puerto: irq_en, descripcion: Habilita interrupciones}
+      - {nombre: MODO, bits: "6", acceso: rw, reset: 0, puerto: modo, descripcion: Modo de operación (0: dinámico, 1: estático)}
+flujos:
+  entrada:
+    - nombre: x
+      datos: pix_e[7:0]
+      valido: val_e
+      listo: listo_e
+      signo: true
+  salida:
+    - nombre: y
+      datos: pix_s[7:0]
+      valido: val_s
+      listo: sof_s
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.IMAGEN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: modo, puerto: modo, descripcion: Modo de operación, reposo: 0}
+prueba:
+  parametros: {ANCHO: 32, ALTO: 8}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: rampa
+      programa: 
+        - {CTRL.EN: 1}
+        - {x: "[255]*32*8 + [0]*(32*8-1)"}
+        - {espera: 10}
+        - {x: "[0]*32*8 + [255]*(32*8-1)"}
+      salidas: {y: "modelo.ecualizacion([[[v]*8 for v in range(256)]], modo=CTRL.MODO, tabla=None)"}
+  interrupcion:
+    - nombre: irq
+      provoca: 
+        - {registros: {CTRL.EN: 1}}
+        - {flujo: {x: [90]}}
+      ciclos: 300
+      para: {CTRL.EN: 0}
+```

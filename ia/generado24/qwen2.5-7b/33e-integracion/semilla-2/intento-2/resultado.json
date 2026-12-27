@@ -1,0 +1,14 @@
+{
+ "intento": 2,
+ "segundos_generacion": 16.4,
+ "tokens": 866,
+ "tokens_prompt": 3556,
+ "espera_cerrojo": 0.0,
+ "lineas": 48,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "C que no compila",
+ "errores": "     ^\nfiltros.c:45:32: note: in expansion of macro ‘LAPLACIANO_K’\n   45 | const int8_t laplaciano_k[9] = LAPLACIANO_K[0][0], laplaciano_d = 2, laplaciano_b = LAPLACIANO_B;\n      |                                ^~~~~~~~~~~~\nfiltros.c:6:50: note: (near initialization for ‘laplaciano_k[2]’)\n    6 | #define LAPLACIANO_K {{0, 1, 0}, {1, -4, 1}, {0, 1, 0}}\n      |                                                  ^\nfiltros.c:45:32: note: in expansion of macro ‘LAPLACIANO_K’\n   45 | const int8_t laplaciano_k[9] = LAPLACIANO_K[0][0], laplaciano_d = 2, laplaciano_b = LAPLACIANO_B;\n      |                                ^~~~~~~~~~~~\nfiltros.c:6:53: error: excess elements in scalar initializer [-Werror]\n    6 | #define LAPLACIANO_K {{0, 1, 0}, {1, -4, 1}, {0, 1, 0}}\n      |                                                     ^\nfiltros.c:45:32: note: in expansion of macro ‘LAPLACIANO_K’\n   45 | const int8_t laplaciano_k[9] = LAPLACIANO_K[0][0], laplaciano_d = 2, laplaciano_b = LAPLACIANO_B;\n      |                                ^~~~~~~~~~~~\nfiltros.c:6:53: note: (near initialization for ‘laplaciano_k[2]’)\n    6 | #define LAPLACIANO_K {{0, 1, 0}, {1, -4, 1}, {0, 1, 0}}\n      |                                                     ^\nfiltros.c:45:32: note: in expansion of macro ‘LAPLACIANO_K’\n   45 | const int8_t laplaciano_k[9] = LAPLACIANO_K[0][0], laplaciano_d = 2, laplaciano_b = LAPLACIANO_B;\n      |                                ^~~~~~~~~~~~\nfiltros.c:45:44: error: expected ‘,’ or ‘;’ before ‘[’ token\n   45 | const int8_t laplaciano_k[9] = LAPLACIANO_K[0][0], laplaciano_d = 2, laplaciano_b = LAPLACIANO_B;\n      |                                            ^\nfiltros.c:46:62: error: ‘laplaciano_d’ undeclared here (not in a function); did you mean ‘laplaciano_ds’?\n   46 | const uint32_t laplaciano_ds = CONVOLUCION_ESCALA_DESP_POS + laplaciano_d << CONVOLUCION_ESCALA_DESP_MSK;\n      |                                                              ^~~~~~~~~~~~\n      |                                                              laplaciano_ds\nfiltros.c:47:66: error: ‘laplaciano_b’ undeclared here (not in a function); did you mean ‘laplaciano_k’?\n   47 | const uint32_t laplaciano_sesgo = CONVOLUCION_ESCALA_SESGO_POS + laplaciano_b << CONVOLUCION_ESCALA_SESGO_MSK;\n      |                                                                  ^~~~~~~~~~~~\n      |                                                                  laplaciano_k\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

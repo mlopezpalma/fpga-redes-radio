@@ -1,0 +1,330 @@
+{
+ "formato": "ip-libro-2",
+ "diseno": "33f-morfologia",
+ "nombre": "morfologia",
+ "titulo": "Umbral y morfología 3 × 3",
+ "version": "1.0",
+ "id": "0x33F00100",
+ "vlnv": "libro-fpga:libro:morfologia_axi:1.0",
+ "nucleo": "morfologia",
+ "lenguaje": "verilog",
+ "ancho_direccion": 5,
+ "tamano": 32,
+ "parametros": {
+  "ANCHO": {
+   "valor": 640,
+   "expone": false,
+   "descripcion": "píxeles por línea"
+  },
+  "BPP": {
+   "valor": 8,
+   "expone": false,
+   "descripcion": "bits por píxel"
+  }
+ },
+ "anchos": {},
+ "relojes": [],
+ "nativo": null,
+ "hls": false,
+ "avalon": {
+  "espera": false,
+  "latencia": 1,
+  "datovalido": false
+ },
+ "wb_err": true,
+ "modulos": {
+  "axi": "morfologia_axi",
+  "avalon": "morfologia_avalon",
+  "wb": "morfologia_wb"
+ },
+ "interfaces": {
+  "axi": [
+   {
+    "nombre": "aclk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj del bus y del núcleo"
+   },
+   {
+    "nombre": "aresetn",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reset síncrono, activo a nivel bajo"
+   },
+   {
+    "nombre": "s_axi",
+    "tipo": "AXI4-Lite",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros de control y estado: 32 bytes, 5 bits de dirección"
+   },
+   {
+    "nombre": "s_axis_x",
+    "tipo": "AXI4-Stream",
+    "modo": "esclavo",
+    "ancho": 8,
+    "descripcion": "datos que entran en morfologia.pix_e (8 bits); tuser 1 bits (sof_e)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "m_axis_y",
+    "tipo": "AXI4-Stream",
+    "modo": "maestro",
+    "ancho": 8,
+    "descripcion": "datos de morfologia.pix_s (8 bits); FIFO de 16 palabras y crédito sobre x; tuser 1 bits (sof_s)",
+    "tlast": false,
+    "reloj": null
+   }
+  ],
+  "avalon": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "reset",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "avs",
+    "tipo": "Avalon-MM",
+    "modo": "agente",
+    "ancho": 32,
+    "descripcion": "registros: 8 palabras, readLatency 1"
+   },
+   {
+    "nombre": "asi_x",
+    "tipo": "Avalon-ST",
+    "modo": "esclavo",
+    "ancho": 8,
+    "descripcion": "datos que entran en morfologia.pix_e (8 bits); tuser 1 bits (sof_e)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "aso_y",
+    "tipo": "Avalon-ST",
+    "modo": "maestro",
+    "ancho": 8,
+    "descripcion": "datos de morfologia.pix_s (8 bits); FIFO de 16 palabras y crédito sobre x; tuser 1 bits (sof_s)",
+    "tlast": false,
+    "reloj": null
+   }
+  ],
+  "wb": [
+   {
+    "nombre": "clk",
+    "tipo": "reloj",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "reloj"
+   },
+   {
+    "nombre": "rst",
+    "tipo": "reset",
+    "modo": "entrada",
+    "ancho": 1,
+    "descripcion": "síncrono, alto"
+   },
+   {
+    "nombre": "wb",
+    "tipo": "Wishbone B4",
+    "modo": "esclavo",
+    "ancho": 32,
+    "descripcion": "registros: 8 palabras"
+   },
+   {
+    "nombre": "sink_x",
+    "tipo": "flujo LiteX",
+    "modo": "esclavo",
+    "ancho": 8,
+    "descripcion": "datos que entran en morfologia.pix_e (8 bits); tuser 1 bits (sof_e)",
+    "tlast": false,
+    "reloj": null
+   },
+   {
+    "nombre": "source_y",
+    "tipo": "flujo LiteX",
+    "modo": "maestro",
+    "ancho": 8,
+    "descripcion": "datos de morfologia.pix_s (8 bits); FIFO de 16 palabras y crédito sobre x; tuser 1 bits (sof_s)",
+    "tlast": false,
+    "reloj": null
+   }
+  ]
+ },
+ "registros": [
+  {
+   "nombre": "ID",
+   "desp": 0,
+   "descripcion": "Identificador: 33F, versión 1.0",
+   "reset": 871366912,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 31,
+     "acceso": "const",
+     "reset": 871366912,
+     "descripcion": "Identificador: 33F, versión 1.0",
+     "reloj": null,
+     "liga": "871366912",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ANCHO",
+   "desp": 4,
+   "descripcion": "Píxeles por línea (ANCHO)",
+   "reset": 640,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 11,
+     "acceso": "const",
+     "reset": 640,
+     "descripcion": "Píxeles por línea (ANCHO)",
+     "reloj": null,
+     "liga": "ANCHO",
+     "expr": "ANCHO"
+    }
+   ]
+  },
+  {
+   "nombre": "CTRL",
+   "desp": 8,
+   "descripcion": "Control",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "MODO",
+     "lsb": 0,
+     "msb": 1,
+     "acceso": "rw",
+     "reset": 0,
+     "descripcion": "0 umbral, 1 erosión, 2 dilatación",
+     "reloj": null,
+     "liga": "modo",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "UMBRAL",
+   "desp": 12,
+   "descripcion": "Un píxel es 1 si es mayor que UMBRAL",
+   "reset": 128,
+   "campos": [
+    {
+     "nombre": "VALOR",
+     "lsb": 0,
+     "msb": 7,
+     "acceso": "rw",
+     "reset": 128,
+     "descripcion": "Un píxel es 1 si es mayor que UMBRAL",
+     "reloj": null,
+     "liga": "umbral",
+     "expr": null
+    }
+   ]
+  },
+  {
+   "nombre": "ESTADO",
+   "desp": 16,
+   "descripcion": "Estado del flujo de salida",
+   "reset": 0,
+   "campos": [
+    {
+     "nombre": "OCUPACION",
+     "lsb": 0,
+     "msb": 4,
+     "acceso": "ro",
+     "reset": 0,
+     "descripcion": "Píxeles en el FIFO de salida",
+     "reloj": null,
+     "liga": "@y.ocupacion",
+     "expr": null
+    }
+   ]
+  }
+ ],
+ "habilita": null,
+ "interrupciones": [],
+ "flujos": {
+  "entrada": [
+   {
+    "nombre": "x",
+    "partes": [
+     "pix_e"
+    ],
+    "valido": "val_e",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [
+     "sof_e"
+    ],
+    "signo": null,
+    "ancho": 8,
+    "ancho_e": "8",
+    "dw": 8,
+    "dw_e": "8",
+    "uw_e": "1",
+    "ancho_usuario": 1,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null
+   }
+  ],
+  "salida": [
+   {
+    "nombre": "y",
+    "partes": [
+     "pix_s"
+    ],
+    "valido": "val_s",
+    "listo": null,
+    "ultimo": null,
+    "upartes": [
+     "sof_s"
+    ],
+    "signo": null,
+    "ancho": 8,
+    "ancho_e": "8",
+    "dw": 8,
+    "dw_e": "8",
+    "uw_e": "1",
+    "ancho_usuario": 1,
+    "reloj": null,
+    "tiene_last": false,
+    "carril": null,
+    "pide": null,
+    "intervalo": null,
+    "valido_previo": null,
+    "latencia": null,
+    "fifo": 16,
+    "credito": "x",
+    "rel": [
+     1,
+     1
+    ],
+    "cada": null,
+    "cada_num": null
+   }
+  ]
+ },
+ "conduits": []
+}

@@ -1,0 +1,78 @@
+{
+ "id": "33g-integracion",
+ "capitulo": 33,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "ecualizacion.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 8.5,
+   "tokens": 451,
+   "tokens_prompt": 1299,
+   "espera_cerrojo": 0.0,
+   "lineas": 30,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "a.c:13:67: error: ‘ECUALIZACION_CTRL_OFS’ undeclared (first use in this function)\n   13 |     uint32_t modo = ECUALIZACION_CTRL_MODO(ECUALIZACION_REG(base, ECUALIZACION_CTRL_OFS));\n      |                                                                   ^~~~~~~~~~~~~~~~~~~~~\ngamma.c:14:5: error: implicit declaration of function ‘ecualizacion_pon_ctrl_modo’ [-Werror=implicit-function-declaration]\n   14 |     ecualizacion_pon_ctrl_modo(base, 1);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~\ngamma.c:16:12: error: implicit declaration of function ‘ECUALIZACION_ESTADO_LISTO’ [-Werror=implicit-function-declaration]\n   16 |     while (ECUALIZACION_ESTADO_LISTO(base) == 0);\n      |            ^~~~~~~~~~~~~~~~~~~~~~~~~\ngamma.c:17:27: error: comparison is always true due to limited range of data type [-Werror=type-limits]\n   17 |     for (uint8_t k = 0; k < 256; k++) {\n      |                           ^\ngamma.c:19:9: error: implicit declaration of function ‘ecualizacion_pon_tabla_dato’ [-Werror=implicit-function-declaration]\n   19 |         ecualizacion_pon_tabla_dato(base, tabla_dato);\n      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~\ngamma.c:20:9: error: implicit declaration of function ‘ecualizacion_dispara_tabla_esc’ [-Werror=implicit-function-declaration]\n   20 |         ecualizacion_dispara_tabla_esc(base);\n      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ngamma.c:13:14: error: unused variable ‘modo’ [-Werror=unused-variable]\n   13 |     uint32_t modo = ECUALIZACION_CTRL_MODO(ECUALIZACION_REG(base, ECUALIZACION_CTRL_OFS));\n      |              ^~~~\ngamma.c: In function ‘ecualizacion_automatica’:\ngamma.c:25:67: error: ‘ECUALIZACION_CTRL_OFS’ undeclared (first use in this function)\n   25 |     uint32_t modo = ECUALIZACION_CTRL_MODO(ECUALIZACION_REG(base, ECUALIZACION_CTRL_OFS));\n      |                                                                   ^~~~~~~~~~~~~~~~~~~~~\ngamma.c:28:5: error: implicit declaration of function ‘ecualizacion_borra_estado_imagen’ [-Werror=implicit-function-declaration]\n   28 |     ecualizacion_borra_estado_imagen(base);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ngamma.c:25:14: error: unused variable ‘modo’ [-Werror=unused-variable]\n   25 |     uint32_t modo = ECUALIZACION_CTRL_MODO(ECUALIZACION_REG(base, ECUALIZACION_CTRL_OFS));\n      |              ^~~~\ngamma.c: In function ‘ecualizacion_comprueba’:\ngamma.c:7:1: error: control reaches end of non-void function [-Werror=return-type]\n    7 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 21.8,
+   "tokens": 1103,
+   "tokens_prompt": 2452,
+   "espera_cerrojo": 0.0,
+   "lineas": 96,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "d (first use in this function); did you mean ‘ECUALIZACION_TABLA_DIR’?\n   86 |     return ECUALIZACION_CAMPO(ECUALIZACION_REG(base, ECUALIZACION_TABLA_OFS), ECUALIZACION_TABLA_DATO);\n      |                                                                               ^~~~~~~~~~~~~~~~~~~~~~~\n      |                                                                               ECUALIZACION_TABLA_DIR\ngamma.c: In function ‘ecualizacion_pon_tabla_dato’:\ngamma.c:90:28: error: ‘ECUALIZACION_TABLA_OFS’ undeclared (first use in this function); did you mean ‘ECUALIZACION_TABLA_DIR’?\n   90 |     ECUALIZACION_REG(base, ECUALIZACION_TABLA_OFS) = v;\n      |                            ^~~~~~~~~~~~~~~~~~~~~~\n      |                            ECUALIZACION_TABLA_DIR\ngamma.c: In function ‘ecualizacion_dispara_tabla_esc’:\ngamma.c:94:28: error: ‘ECUALIZACION_TABLA_OFS’ undeclared (first use in this function); did you mean ‘ECUALIZACION_TABLA_DIR’?\n   94 |     ECUALIZACION_REG(base, ECUALIZACION_TABLA_OFS) |= ECUALIZACION_TABLA_ESC_MSK;\n      |                            ^~~~~~~~~~~~~~~~~~~~~~\n      |                            ECUALIZACION_TABLA_DIR\ngamma.c:94:55: error: ‘ECUALIZACION_TABLA_ESC_MSK’ undeclared (first use in this function); did you mean ‘ECUALIZACION_TABLA_DIR’?\n   94 |     ECUALIZACION_REG(base, ECUALIZACION_TABLA_OFS) |= ECUALIZACION_TABLA_ESC_MSK;\n      |                                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~\n      |                                                       ECUALIZACION_TABLA_DIR\ngamma.c: In function ‘ecualizacion_comprueba’:\ngamma.c:28:1: error: control reaches end of non-void function [-Werror=return-type]\n   28 | }\n      | ^\ngamma.c: In function ‘ecualizacion_ctrl_modo’:\ngamma.c:63:1: error: control reaches end of non-void function [-Werror=return-type]\n   63 | }\n      | ^\ngamma.c: In function ‘ecualizacion_estado_imagen’:\ngamma.c:67:1: error: control reaches end of non-void function [-Werror=return-type]\n   67 | }\n      | ^\ngamma.c: In function ‘ecualizacion_estado_listo’:\ngamma.c:75:1: error: control reaches end of non-void function [-Werror=return-type]\n   75 | }\n      | ^\ngamma.c: In function ‘ECUALIZACION_TABLA_DIR’:\ngamma.c:79:1: error: control reaches end of non-void function [-Werror=return-type]\n   79 | }\n      | ^\ngamma.c: In function ‘ecualizacion_tabla_dato’:\ngamma.c:87:1: error: control reaches end of non-void function [-Werror=return-type]\n   87 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 20.2,
+   "tokens": 1069,
+   "tokens_prompt": 4257,
+   "espera_cerrojo": 0.0,
+   "lineas": 96,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": " use in this function); did you mean ‘ECUALIZACION_TABLA_DIR’?\n   86 |     return ECUALIZACION_CAMPO(ECUALIZACION_REG(base, ECUALIZACION_TABLA_OFS), ECUALIZACION_TABLA_DATO_MSK);\n      |                                                                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~\n      |                                                                               ECUALIZACION_TABLA_DIR\ngamma.c: In function ‘ecualizacion_pon_tabla_dato’:\ngamma.c:90:28: error: ‘ECUALIZACION_TABLA_OFS’ undeclared (first use in this function); did you mean ‘ECUALIZACION_TABLA_DIR’?\n   90 |     ECUALIZACION_REG(base, ECUALIZACION_TABLA_OFS) = v;\n      |                            ^~~~~~~~~~~~~~~~~~~~~~\n      |                            ECUALIZACION_TABLA_DIR\ngamma.c: In function ‘ecualizacion_dispara_tabla_esc’:\ngamma.c:94:28: error: ‘ECUALIZACION_TABLA_OFS’ undeclared (first use in this function); did you mean ‘ECUALIZACION_TABLA_DIR’?\n   94 |     ECUALIZACION_REG(base, ECUALIZACION_TABLA_OFS) |= ECUALIZACION_TABLA_ESC_MSK;\n      |                            ^~~~~~~~~~~~~~~~~~~~~~\n      |                            ECUALIZACION_TABLA_DIR\ngamma.c:94:55: error: ‘ECUALIZACION_TABLA_ESC_MSK’ undeclared (first use in this function); did you mean ‘ECUALIZACION_TABLA_DIR’?\n   94 |     ECUALIZACION_REG(base, ECUALIZACION_TABLA_OFS) |= ECUALIZACION_TABLA_ESC_MSK;\n      |                                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~\n      |                                                       ECUALIZACION_TABLA_DIR\ngamma.c: In function ‘ecualizacion_comprueba’:\ngamma.c:28:1: error: control reaches end of non-void function [-Werror=return-type]\n   28 | }\n      | ^\ngamma.c: In function ‘ecualizacion_ctrl_modo’:\ngamma.c:63:1: error: control reaches end of non-void function [-Werror=return-type]\n   63 | }\n      | ^\ngamma.c: In function ‘ecualizacion_estado_imagen’:\ngamma.c:67:1: error: control reaches end of non-void function [-Werror=return-type]\n   67 | }\n      | ^\ngamma.c: In function ‘ecualizacion_estado_listo’:\ngamma.c:75:1: error: control reaches end of non-void function [-Werror=return-type]\n   75 | }\n      | ^\ngamma.c: In function ‘ECUALIZACION_TABLA_DIR’:\ngamma.c:79:1: error: control reaches end of non-void function [-Werror=return-type]\n   79 | }\n      | ^\ngamma.c: In function ‘ecualizacion_tabla_dato’:\ngamma.c:87:1: error: control reaches end of non-void function [-Werror=return-type]\n   87 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 20.8,
+   "tokens": 1063,
+   "tokens_prompt": 6026,
+   "espera_cerrojo": 0.0,
+   "lineas": 96,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": " use in this function); did you mean ‘ECUALIZACION_TABLA_DIR’?\n   86 |     return ECUALIZACION_CAMPO(ECUALIZACION_REG(base, ECUALIZACION_TABLA_OFS), ECUALIZACION_TABLA_DATO_MSK);\n      |                                                                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~\n      |                                                                               ECUALIZACION_TABLA_DIR\ngamma.c: In function ‘ecualizacion_pon_tabla_dato’:\ngamma.c:90:28: error: ‘ECUALIZACION_TABLA_OFS’ undeclared (first use in this function); did you mean ‘ECUALIZACION_TABLA_DIR’?\n   90 |     ECUALIZACION_REG(base, ECUALIZACION_TABLA_OFS) = v;\n      |                            ^~~~~~~~~~~~~~~~~~~~~~\n      |                            ECUALIZACION_TABLA_DIR\ngamma.c: In function ‘ecualizacion_dispara_tabla_esc’:\ngamma.c:94:28: error: ‘ECUALIZACION_TABLA_OFS’ undeclared (first use in this function); did you mean ‘ECUALIZACION_TABLA_DIR’?\n   94 |     ECUALIZACION_REG(base, ECUALIZACION_TABLA_OFS) |= ECUALIZACION_TABLA_ESC_MSK;\n      |                            ^~~~~~~~~~~~~~~~~~~~~~\n      |                            ECUALIZACION_TABLA_DIR\ngamma.c:94:55: error: ‘ECUALIZACION_TABLA_ESC_MSK’ undeclared (first use in this function); did you mean ‘ECUALIZACION_TABLA_DIR’?\n   94 |     ECUALIZACION_REG(base, ECUALIZACION_TABLA_OFS) |= ECUALIZACION_TABLA_ESC_MSK;\n      |                                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~\n      |                                                       ECUALIZACION_TABLA_DIR\ngamma.c: In function ‘ecualizacion_comprueba’:\ngamma.c:28:1: error: control reaches end of non-void function [-Werror=return-type]\n   28 | }\n      | ^\ngamma.c: In function ‘ecualizacion_ctrl_modo’:\ngamma.c:63:1: error: control reaches end of non-void function [-Werror=return-type]\n   63 | }\n      | ^\ngamma.c: In function ‘ecualizacion_estado_imagen’:\ngamma.c:67:1: error: control reaches end of non-void function [-Werror=return-type]\n   67 | }\n      | ^\ngamma.c: In function ‘ecualizacion_estado_listo’:\ngamma.c:75:1: error: control reaches end of non-void function [-Werror=return-type]\n   75 | }\n      | ^\ngamma.c: In function ‘ECUALIZACION_TABLA_DIR’:\ngamma.c:79:1: error: control reaches end of non-void function [-Werror=return-type]\n   79 | }\n      | ^\ngamma.c: In function ‘ecualizacion_tabla_dato’:\ngamma.c:87:1: error: control reaches end of non-void function [-Werror=return-type]\n   87 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  }
+ ],
+ "fin": true
+}

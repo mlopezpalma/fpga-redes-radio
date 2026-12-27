@@ -1,0 +1,86 @@
+{
+ "id": "33g-ecualizacion",
+ "capitulo": 33,
+ "modelo": "qwen2.5-7b",
+ "modelo_ollama": "qwen2.5:7b-instruct",
+ "semilla": 2,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "verilog",
+ "adjuntos": [
+  "tb/test_ecualizacion.py",
+  "modelo.py"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 21.6,
+   "tokens": 1075,
+   "tokens_prompt": 3289,
+   "lineas": 115,
+   "objetivo": "ecualizacion",
+   "compila": false,
+   "avisos_anchura": "",
+   "pasa": false,
+   "errores_sim": "generado.v:108: error: functions cannot have non blocking assignment statements.\ngenerado.v:110: error: functions cannot have non blocking assignment statements.\ngenerado.v:103: error: functions cannot have non blocking assignment statements.\ngenerado.v:102: error: Unable to elaborate statement in function T.\ngenerado.v:42: error: Unable to bind wire/reg/memory `RECORRIDO' in `ecualizacion'\ngenerado.v:42: error: Unable to elaborate condition expression.\ngenerado.v:79: error: Unable to bind wire/reg/memory `RECORRIDO' in `ecualizacion'\ngenerado.v:79: error: Unable to elaborate condition expression.\n8 error(s) during elaboration.\n",
+   "segundos_banco": 0.0,
+   "tipo_fallo": "sintaxis"
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 21.3,
+   "tokens": 1149,
+   "tokens_prompt": 4574,
+   "lineas": 119,
+   "objetivo": "ecualizacion",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {},
+   "tiempo_agotado": true,
+   "pasa": false,
+   "errores_sim": "el simulador no termina",
+   "segundos_banco": 240.2,
+   "tipo_fallo": "no sintetizable"
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 23.5,
+   "tokens": 1197,
+   "tokens_prompt": 5776,
+   "lineas": 118,
+   "objetivo": "ecualizacion",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {},
+   "tiempo_agotado": true,
+   "pasa": false,
+   "errores_sim": "el simulador no termina",
+   "segundos_banco": 240.2,
+   "tipo_fallo": "no sintetizable"
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 25.2,
+   "tokens": 1226,
+   "tokens_prompt": 7026,
+   "lineas": 118,
+   "objetivo": "ecualizacion",
+   "compila": true,
+   "avisos_anchura": "",
+   "sintetizable": false,
+   "simulacion": {},
+   "tiempo_agotado": true,
+   "pasa": false,
+   "errores_sim": "el simulador no termina",
+   "segundos_banco": 240.2,
+   "tipo_fallo": "no sintetizable"
+  }
+ ],
+ "fin": true
+}

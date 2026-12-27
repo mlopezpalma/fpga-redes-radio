@@ -1,0 +1,70 @@
+nombre: ecualizacion
+titulo: Ecualizadora de histograma
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: ecualizacion
+  ficheros: [rtl/ecualizacion.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  ANCHO: {valor: 640, expone: true}
+  ALTO: {valor: 480, expone: true}
+  S: {valor: 24}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: Habilita el procesamiento}
+      - {nombre: IRQ_EN, bits: "1", acceso: rw, reset: 0, puerto: irq_en, descripcion: Habilita las interrupciones}
+  - nombre: ESTADO
+    desp: 0x08
+    descripcion: Estado del procesador
+    campos:
+      - {nombre: IMAGEN, bits: "1", acceso: w1c, reset: 0, puerto: imagen, descripcion: Pone a 1 cuando se termina de leer una imagen}
+      - {nombre: LISTO, bits: "2", acceso: ro, reset: 0, puerto: listo_e, descripcion: Indica si el procesador está listo para recibir la siguiente imagen}
+      - {nombre: OCUPACION, bits: "3", acceso: ro, reset: 0, puerto: ocupacion, descripcion: Indica la cantidad de imágenes que se han leído}
+  - nombre: TABLA
+    desp: 0x10
+    descripcion: Tabla de ecualización
+    campos:
+      - {nombre: DIR, bits: "8", acceso: rw, reset: 0, puerto: tabla_dir, descripcion: Dirección actual en la tabla}
+      - {nombre: DATO, bits: "16", acceso: rw, reset: 0, puerto: tabla_dato, descripcion: Valor actual en la tabla}
+      - {nombre: ESC, bits: "17", acceso: pulso, reset: 0, puerto: tabla_we, descripcion: Pulso para escribir en la tabla}
+  - nombre: TAMANO
+    desp: 0x20
+    descripcion: Tamaño de la imagen
+    campos:
+      - {nombre: ANCHO, bits: "12", acceso: const, reset: 640, puerto: ancho, descripcion: Ancho de la imagen}
+      - {nombre: ALTO, bits: "32", acceso: const, reset: 480, puerto: alto, descripcion: Alto de la imagen}
+flujos:
+  entrada:
+    - nombre: x
+      datos: pix_e
+      valido: val_e
+      listo: "~llena"
+      ultimo: sof_e
+      signo: true
+  salida:
+    - nombre: y
+      datos: pix_s
+      valido: val_s
+      listo: ""
+      pide: lee
+      latencia: LATENCIA
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.IMAGEN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: clk_o, puerto: clk_o, descripcion: Reloj del procesador}
+prueba:
+  parametros: {F_CLK: 2000000}
+  flujo:
+    - nombre: imagen
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.ecualizacion(lista de imágenes)"}

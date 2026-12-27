@@ -1,0 +1,78 @@
+{
+ "id": "33g-integracion",
+ "capitulo": 33,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 1,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "ecualizacion.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 16.0,
+   "tokens": 874,
+   "tokens_prompt": 1299,
+   "espera_cerrojo": 0.0,
+   "lineas": 72,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "~\ngamma.c:13:49: note: ‘uint32_t’ is defined in header ‘<stdint.h>’; did you forget to ‘#include <stdint.h>’?\ngamma.c:17:1: error: unknown type name ‘uint32_t’\n   17 | uint32_t ecualizacion_estado_listo(uintptr_t base) {\n      | ^~~~~~~~\ngamma.c:17:1: note: ‘uint32_t’ is defined in header ‘<stdint.h>’; did you forget to ‘#include <stdint.h>’?\ngamma.c:17:36: error: unknown type name ‘uintptr_t’\n   17 | uint32_t ecualizacion_estado_listo(uintptr_t base) {\n      |                                    ^~~~~~~~~\ngamma.c:17:36: note: ‘uintptr_t’ is defined in header ‘<stdint.h>’; did you forget to ‘#include <stdint.h>’?\ngamma.c:21:33: error: unknown type name ‘uintptr_t’\n   21 | void ecualizacion_pon_tabla_dir(uintptr_t base, uint32_t v) {\n      |                                 ^~~~~~~~~\ngamma.c:21:33: note: ‘uintptr_t’ is defined in header ‘<stdint.h>’; did you forget to ‘#include <stdint.h>’?\ngamma.c:21:49: error: unknown type name ‘uint32_t’\n   21 | void ecualizacion_pon_tabla_dir(uintptr_t base, uint32_t v) {\n      |                                                 ^~~~~~~~\ngamma.c:21:49: note: ‘uint32_t’ is defined in header ‘<stdint.h>’; did you forget to ‘#include <stdint.h>’?\ngamma.c:25:1: error: unknown type name ‘uint32_t’\n   25 | uint32_t ecualizacion_tabla_dato(uintptr_t base) {\n      | ^~~~~~~~\ngamma.c:25:1: note: ‘uint32_t’ is defined in header ‘<stdint.h>’; did you forget to ‘#include <stdint.h>’?\ngamma.c:25:34: error: unknown type name ‘uintptr_t’\n   25 | uint32_t ecualizacion_tabla_dato(uintptr_t base) {\n      |                                  ^~~~~~~~~\ngamma.c:25:34: note: ‘uintptr_t’ is defined in header ‘<stdint.h>’; did you forget to ‘#include <stdint.h>’?\ngamma.c:29:37: error: unknown type name ‘uintptr_t’\n   29 | void ecualizacion_dispara_tabla_esc(uintptr_t base) {\n      |                                     ^~~~~~~~~\ngamma.c:29:37: note: ‘uintptr_t’ is defined in header ‘<stdint.h>’; did you forget to ‘#include <stdint.h>’?\ngamma.c:33:24: error: unknown type name ‘uintptr_t’\n   33 | int ecualizacion_gamma(uintptr_t base, double g) {\n      |                        ^~~~~~~~~\ngamma.c:33:24: note: ‘uintptr_t’ is defined in header ‘<stdint.h>’; did you forget to ‘#include <stdint.h>’?\ngamma.c:61:30: error: unknown type name ‘uintptr_t’\n   61 | void ecualizacion_automatica(uintptr_t base) {\n      |                              ^~~~~~~~~\ngamma.c:61:30: note: ‘uintptr_t’ is defined in header ‘<stdint.h>’; did you forget to ‘#include <stdint.h>’?\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 14.1,
+   "tokens": 749,
+   "tokens_prompt": 2968,
+   "espera_cerrojo": 0.0,
+   "lineas": 73,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "to’? [-Werror=implicit-function-declaration]\n   50 |     uint32_t tamano_alto = ecualizacion_tamano_alto(base);\n      |                            ^~~~~~~~~~~~~~~~~~~~~~~~\n      |                            ecualizacion_tabla_dato\ngamma.c:55:9: error: implicit declaration of function ‘ecualizacion_pon_tabla_dato’; did you mean ‘ecualizacion_pon_tabla_dir’? [-Werror=implicit-function-declaration]\n   55 |         ecualizacion_pon_tabla_dato(base, ECUALIZACION_PON(ECUALIZACION_TABLA_DATO_POS, dato));\n      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~\n      |         ecualizacion_pon_tabla_dir\ngamma.c:55:60: error: ‘ECUALIZACION_TABLA_DATO_POS’ undeclared (first use in this function); did you mean ‘ECUALIZACION_CTRL_MODO_POS’?\n   55 |         ecualizacion_pon_tabla_dato(base, ECUALIZACION_PON(ECUALIZACION_TABLA_DATO_POS, dato));\n      |                                                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~\n      |                                                            ECUALIZACION_CTRL_MODO_POS\ngamma.c:50:14: error: unused variable ‘tamano_alto’ [-Werror=unused-variable]\n   50 |     uint32_t tamano_alto = ecualizacion_tamano_alto(base);\n      |              ^~~~~~~~~~~\ngamma.c:49:14: error: unused variable ‘tamano_ancho’ [-Werror=unused-variable]\n   49 |     uint32_t tamano_ancho = ecualizacion_tamano_ancho(base);\n      |              ^~~~~~~~~~~~\ngamma.c: In function ‘ecualizacion_automatica’:\ngamma.c:69:5: error: implicit declaration of function ‘ecualizacion_borra_estado_imagen’ [-Werror=implicit-function-declaration]\n   69 |     ecualizacion_borra_estado_imagen(base);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ngamma.c:71:5: error: implicit declaration of function ‘ecualizacion_pon_ctrl_irq_en’; did you mean ‘ecualizacion_pon_ctrl_modo’? [-Werror=implicit-function-declaration]\n   71 |     ecualizacion_pon_ctrl_irq_en(base, ECUALIZACION_PON(ECUALIZACION_CTRL_IRQ_EN_POS, 1));\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\n      |     ecualizacion_pon_ctrl_modo\ngamma.c: In function ‘ecualizacion_comprueba’:\ngamma.c:12:1: error: control reaches end of non-void function [-Werror=return-type]\n   12 | }\n      | ^\ngamma.c: In function ‘ecualizacion_estado_listo’:\ngamma.c:20:1: error: control reaches end of non-void function [-Werror=return-type]\n   20 | }\n      | ^\ngamma.c: In function ‘ecualizacion_tabla_dato’:\ngamma.c:28:1: error: control reaches end of non-void function [-Werror=return-type]\n   28 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 19.8,
+   "tokens": 1028,
+   "tokens_prompt": 4435,
+   "espera_cerrojo": 0.0,
+   "lineas": 93,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "mma.c:90:6: error: conflicting types for ‘ecualizacion_pon_ctrl_irq_en’; have ‘void(uintptr_t,  uint32_t)’ {aka ‘void(long unsigned int,  unsigned int)’} [-Werror]\n   90 | void ecualizacion_pon_ctrl_irq_en(uintptr_t base, uint32_t v) {\n      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\ngamma.c:83:5: note: previous implicit declaration of ‘ecualizacion_pon_ctrl_irq_en’ with type ‘void(uintptr_t,  uint32_t)’ {aka ‘void(long unsigned int,  unsigned int)’}\n   83 |     ecualizacion_pon_ctrl_irq_en(base, ECUALIZACION_PON(ECUALIZACION_CTRL_IRQ_EN_POS, 1));\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\ngamma.c: In function ‘ecualizacion_pon_ctrl_irq_en’:\ngamma.c:91:28: error: ‘ECUALIZACION_CTRL_OFS’ undeclared (first use in this function); did you mean ‘ECUALIZACION_CTRL_MODO_POS’?\n   91 |     ECUALIZACION_REG(base, ECUALIZACION_CTRL_OFS) = (ECUALIZACION_REG(base, ECUALIZACION_CTRL_OFS) & ~ECUALIZACION_CTRL_IRQ_EN_MSK) | ECUALIZACION_PON(ECUALIZACION_CTRL_IRQ_EN_POS, v);\n      |                            ^~~~~~~~~~~~~~~~~~~~~\n      |                            ECUALIZACION_CTRL_MODO_POS\ngamma.c:91:103: error: ‘ECUALIZACION_CTRL_IRQ_EN_MSK’ undeclared (first use in this function); did you mean ‘ECUALIZACION_CTRL_IRQ_EN_POS’?\n   91 |     ECUALIZACION_REG(base, ECUALIZACION_CTRL_OFS) = (ECUALIZACION_REG(base, ECUALIZACION_CTRL_OFS) & ~ECUALIZACION_CTRL_IRQ_EN_MSK) | ECUALIZACION_PON(ECUALIZACION_CTRL_IRQ_EN_POS, v);\n      |                                                                                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\n      |                                                                                                       ECUALIZACION_CTRL_IRQ_EN_POS\ngamma.c: In function ‘ecualizacion_comprueba’:\ngamma.c:12:1: error: control reaches end of non-void function [-Werror=return-type]\n   12 | }\n      | ^\ngamma.c: In function ‘ecualizacion_estado_listo’:\ngamma.c:20:1: error: control reaches end of non-void function [-Werror=return-type]\n   20 | }\n      | ^\ngamma.c: In function ‘ecualizacion_tabla_dato’:\ngamma.c:28:1: error: control reaches end of non-void function [-Werror=return-type]\n   28 | }\n      | ^\ngamma.c: In function ‘ecualizacion_tamano_ancho’:\ngamma.c:36:1: error: control reaches end of non-void function [-Werror=return-type]\n   36 | }\n      | ^\ngamma.c: In function ‘ecualizacion_tamano_alto’:\ngamma.c:40:1: error: control reaches end of non-void function [-Werror=return-type]\n   40 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 20.0,
+   "tokens": 999,
+   "tokens_prompt": 6196,
+   "espera_cerrojo": 0.0,
+   "lineas": 93,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "sin la cabecera",
+   "errores": "REG(base, ECUALIZACION_ESTADO_OFS) & ~ECUALIZACION_ESTADO_IMAGEN_MSK);\n      |                            ^~~~~~~~~~~~~~~~~~~~~~~\n      |                            ECUALIZACION_CTRL_MODO_POS\ngamma.c:87:107: error: ‘ECUALIZACION_ESTADO_IMAGEN_MSK’ undeclared (first use in this function)\n   87 |     ECUALIZACION_REG(base, ECUALIZACION_ESTADO_OFS) = (ECUALIZACION_REG(base, ECUALIZACION_ESTADO_OFS) & ~ECUALIZACION_ESTADO_IMAGEN_MSK);\n      |                                                                                                           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ngamma.c: In function ‘ecualizacion_pon_ctrl_irq_en’:\ngamma.c:91:36: error: ‘ECUALIZACION_CTRL_OFS’ undeclared (first use in this function); did you mean ‘ECUALIZACION_CTRL_MODO_POS’?\n   91 |     return (ECUALIZACION_REG(base, ECUALIZACION_CTRL_OFS) & ~ECUALIZACION_CTRL_IRQ_EN_MSK) | ECUALIZACION_PON(ECUALIZACION_CTRL_IRQ_EN_POS, v);\n      |                                    ^~~~~~~~~~~~~~~~~~~~~\n      |                                    ECUALIZACION_CTRL_MODO_POS\ngamma.c:91:62: error: ‘ECUALIZACION_CTRL_IRQ_EN_MSK’ undeclared (first use in this function); did you mean ‘ECUALIZACION_CTRL_IRQ_EN_POS’?\n   91 |     return (ECUALIZACION_REG(base, ECUALIZACION_CTRL_OFS) & ~ECUALIZACION_CTRL_IRQ_EN_MSK) | ECUALIZACION_PON(ECUALIZACION_CTRL_IRQ_EN_POS, v);\n      |                                                              ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\n      |                                                              ECUALIZACION_CTRL_IRQ_EN_POS\ngamma.c: In function ‘ecualizacion_comprueba’:\ngamma.c:12:1: error: control reaches end of non-void function [-Werror=return-type]\n   12 | }\n      | ^\ngamma.c: In function ‘ecualizacion_estado_listo’:\ngamma.c:20:1: error: control reaches end of non-void function [-Werror=return-type]\n   20 | }\n      | ^\ngamma.c: In function ‘ecualizacion_tabla_dato’:\ngamma.c:28:1: error: control reaches end of non-void function [-Werror=return-type]\n   28 | }\n      | ^\ngamma.c: In function ‘ecualizacion_tamano_ancho’:\ngamma.c:36:1: error: control reaches end of non-void function [-Werror=return-type]\n   36 | }\n      | ^\ngamma.c: In function ‘ecualizacion_tamano_alto’:\ngamma.c:40:1: error: control reaches end of non-void function [-Werror=return-type]\n   40 | }\n      | ^\ngamma.c: In function ‘ecualizacion_pon_ctrl_irq_en’:\ngamma.c:92:1: error: control reaches end of non-void function [-Werror=return-type]\n   92 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.1
+  }
+ ],
+ "fin": true
+}

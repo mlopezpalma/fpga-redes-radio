@@ -1,0 +1,57 @@
+```yaml
+nombre: convolucion
+titulo: Convolución 3×3 programable
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: convolucion
+  ficheros: [rtl/convolucion.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {puerto: 0}
+parametros:
+  ANCHO: {valor: 640, descripcion: ancho de la imagen}
+  BPP: {valor: 8, expone: true}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el núcleo}
+  - {nombre: ESTADO, acceso: ro, puerto: estado, descripcion: estado del proceso de convolución}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: número de ciclos de procesamiento}
+flujos:
+  entrada:
+    - nombre: x
+      datos: pix_e
+      valido: val_e
+      listo: "~llena"
+      ultimo: sof_e
+      signo: true
+  salida:
+    - nombre: y
+      datos: pix_s
+      valido: val_s
+      listo: "CTRL.EN"
+      pide: lee
+      latencia: 6
+      fifo: 16
+      credito: x
+interrupciones: []
+conduits:
+  - {nombre: ventana, puerto: ventana, descripcion: ventana de 3×3}
+prueba:
+  parametros: {F_CLK: 100000000}
+  bucle: {}
+  flujo:
+    - nombre: gaussiano
+      programa: {CTRL.EN: 1, k0: 57, k1: 2, k2: 1, k3: 2, k4: 4, k5: 2, k6: 1, k7: 2, k8: 57}
+      entradas: {x: "rampa(8)"}
+      salidas: {y: "convolucion(x, [57, 2, 1, 2, 4, 2, 1, 2, 57], 4, 0)"}
+    - nombre: laplaciano
+      programa: {CTRL.EN: 1, k0: 0, k1: 1, k2: 0, k3: 1, k4: -4, k5: 1, k6: 0, k7: 1, k8: 128}
+      entradas: {x: "azar(6)"}
+      salidas: {y: "convolucion(x, [0, 1, 0, 1, -4, 1, 0, 1, 128], 0, 128)"}
+```

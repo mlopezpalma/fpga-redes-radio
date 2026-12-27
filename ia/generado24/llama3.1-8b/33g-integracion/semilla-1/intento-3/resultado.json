@@ -1,0 +1,14 @@
+{
+ "intento": 3,
+ "segundos_generacion": 19.8,
+ "tokens": 1028,
+ "tokens_prompt": 4435,
+ "espera_cerrojo": 0.0,
+ "lineas": 93,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "sin la cabecera",
+ "errores": "mma.c:90:6: error: conflicting types for ‘ecualizacion_pon_ctrl_irq_en’; have ‘void(uintptr_t,  uint32_t)’ {aka ‘void(long unsigned int,  unsigned int)’} [-Werror]\n   90 | void ecualizacion_pon_ctrl_irq_en(uintptr_t base, uint32_t v) {\n      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\ngamma.c:83:5: note: previous implicit declaration of ‘ecualizacion_pon_ctrl_irq_en’ with type ‘void(uintptr_t,  uint32_t)’ {aka ‘void(long unsigned int,  unsigned int)’}\n   83 |     ecualizacion_pon_ctrl_irq_en(base, ECUALIZACION_PON(ECUALIZACION_CTRL_IRQ_EN_POS, 1));\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\ngamma.c: In function ‘ecualizacion_pon_ctrl_irq_en’:\ngamma.c:91:28: error: ‘ECUALIZACION_CTRL_OFS’ undeclared (first use in this function); did you mean ‘ECUALIZACION_CTRL_MODO_POS’?\n   91 |     ECUALIZACION_REG(base, ECUALIZACION_CTRL_OFS) = (ECUALIZACION_REG(base, ECUALIZACION_CTRL_OFS) & ~ECUALIZACION_CTRL_IRQ_EN_MSK) | ECUALIZACION_PON(ECUALIZACION_CTRL_IRQ_EN_POS, v);\n      |                            ^~~~~~~~~~~~~~~~~~~~~\n      |                            ECUALIZACION_CTRL_MODO_POS\ngamma.c:91:103: error: ‘ECUALIZACION_CTRL_IRQ_EN_MSK’ undeclared (first use in this function); did you mean ‘ECUALIZACION_CTRL_IRQ_EN_POS’?\n   91 |     ECUALIZACION_REG(base, ECUALIZACION_CTRL_OFS) = (ECUALIZACION_REG(base, ECUALIZACION_CTRL_OFS) & ~ECUALIZACION_CTRL_IRQ_EN_MSK) | ECUALIZACION_PON(ECUALIZACION_CTRL_IRQ_EN_POS, v);\n      |                                                                                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\n      |                                                                                                       ECUALIZACION_CTRL_IRQ_EN_POS\ngamma.c: In function ‘ecualizacion_comprueba’:\ngamma.c:12:1: error: control reaches end of non-void function [-Werror=return-type]\n   12 | }\n      | ^\ngamma.c: In function ‘ecualizacion_estado_listo’:\ngamma.c:20:1: error: control reaches end of non-void function [-Werror=return-type]\n   20 | }\n      | ^\ngamma.c: In function ‘ecualizacion_tabla_dato’:\ngamma.c:28:1: error: control reaches end of non-void function [-Werror=return-type]\n   28 | }\n      | ^\ngamma.c: In function ‘ecualizacion_tamano_ancho’:\ngamma.c:36:1: error: control reaches end of non-void function [-Werror=return-type]\n   36 | }\n      | ^\ngamma.c: In function ‘ecualizacion_tamano_alto’:\ngamma.c:40:1: error: control reaches end of non-void function [-Werror=return-type]\n   40 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.1
+}

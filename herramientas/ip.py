@@ -218,12 +218,17 @@ def clave_de(diseno: Path) -> str:
 
 
 def identificador(clave: str, version: str) -> int:
-    """0xNNL0MMmm: el número del capítulo en BCD, la letra en hexadecimal, y la versión mayor.menor."""
-    letra = int(clave[2], 16) if clave[2] in "abcdef" else None
-    if letra is None:
-        raise ErrorIP(f"la letra {clave[2]} no cabe en un dígito hexadecimal del ID")
+    """0xNNL0MMmm: el número del capítulo en BCD, la letra en hexadecimal, y la versión mayor.menor.
+    De la g a la z (2026-12-27, 33g), el byte de la letra es su orden contando desde a = 10 (g = 0x10 … z = 0x23):
+    no choca con ningún 0xA0 … 0xF0."""
+    if clave[2] in "abcdef":
+        letra = int(clave[2], 16) << 4
+    elif "g" <= clave[2] <= "z":
+        letra = ord(clave[2]) - ord("a") + 10
+    else:
+        raise ErrorIP(f"la letra {clave[2]} no cabe en el byte de la letra del ID")
     mayor, menor = (int(x) for x in str(version).split("."))
-    return int(clave[:2], 16) << 24 | letra << 20 | mayor << 8 | menor
+    return int(clave[:2], 16) << 24 | letra << 16 | mayor << 8 | menor
 
 
 def evalua_expr(expr, pars):

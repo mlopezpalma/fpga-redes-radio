@@ -230,6 +230,82 @@ def ondas_captura():
                    ("val", "bit"), ("sof", "bit"), ("pix", "bus")], desde=34, hasta=60)
 
 
+# ---------------------------------------------------------------- 33e, 33f y 33g: salidas del RTL (evidencia/imagenes)
+@figura
+def convolucion_foto():
+    img = C.SOBEL.lee_pgm()
+    fig, ax = plt.subplots(2, 3, figsize=(5.4, 3.0))
+    imagen(ax[0, 0], img, "entrada (CC0)")
+    for a, nom, tit in ((ax[0, 1], "media", "media 3 × 3"), (ax[0, 2], "gauss", "gaussiano 1-2-1"),
+                        (ax[1, 0], "realce", "realce"), (ax[1, 1], "laplaciano", "Laplaciano + 128")):
+        imagen(a, C.lee_pgm(f"33e-{nom}"), tit)
+    b = ax[1, 2]
+    fila, x = 60, np.arange(40, 100)
+    b.plot(x, np.array(img[fila - 1])[x - 1], color=G2, lw=1.4, label="entrada")
+    b.plot(x, np.array(C.lee_pgm("33e-gauss")[fila])[x], "k-", lw=0.8, label="gaussiano")
+    b.plot(x, np.array(C.lee_pgm("33e-realce")[fila])[x], "k:", lw=0.8, label="realce")
+    b.set_xlabel("columna (línea 59)", fontsize=7)
+    b.set_ylabel("nivel", fontsize=7)
+    b.tick_params(labelsize=7)
+    b.set_ylim(-5, 300)
+    b.legend(loc="upper center", fontsize=7, ncol=3, handlelength=1.2, columnspacing=0.6,
+             bbox_to_anchor=(0.5, 1.22))
+    guardar(fig, "convolucion-foto", comas=False)
+
+
+@figura
+def morfologia_foto():
+    fig, ax = plt.subplots(2, 3, figsize=(5.4, 3.6))
+    imagen(ax[0, 0], C.MORF.motas(C.SOBEL.lee_pgm(), 0.06), "entrada con motas (6 %)")
+    for a, nom, tit in ((ax[0, 1], "umbral", "umbral 100"), (ax[0, 2], "erosion", "erosión"),
+                        (ax[1, 0], "dilatacion", "dilatación"), (ax[1, 1], "apertura", "apertura (2 pasadas)"),
+                        (ax[1, 2], "cierre", "cierre (2 pasadas)")):
+        imagen(a, C.lee_pgm(f"33f-{nom}"), tit)
+    guardar(fig, "morfologia-foto", comas=False)
+
+
+@figura
+def ecualizacion_foto():
+    e = C.ecu_foto()
+    fig = plt.figure(figsize=(5.4, 3.3))
+    gs = fig.add_gridspec(2, 3, height_ratios=[1.25, 1])
+    for k, (nom, tit) in enumerate((("entrada", "entrada: niveles 71 a 150"), ("ecualizada", "ecualizada (33g)"),
+                                    ("gamma", "gamma 0,5 (tabla cargada)"))):
+        a = fig.add_subplot(gs[0, k])
+        imagen(a, C.a_filas(e[nom]), tit)
+    for k, nom in enumerate(("entrada", "ecualizada")):
+        a = fig.add_subplot(gs[1, k])
+        h = np.bincount(e[nom], minlength=256)
+        a.bar(np.arange(256), h, width=1.0, color="0.3")
+        a2 = a.twinx()
+        a2.plot(np.arange(256), np.cumsum(h) / len(e[nom]), "k-", lw=0.8)
+        a2.plot([0, 255], [0, 1], color=G1, ls=":", lw=0.7)
+        a2.set_ylim(0, 1.05)
+        a2.yaxis.set_major_formatter(plt.FuncFormatter(coma))
+        a2.tick_params(labelsize=7)
+        a2.spines[["top"]].set_visible(False)
+        a.set_xlim(0, 255)
+        a.set_xlabel("nivel", fontsize=7)
+        a.set_title(f"histograma y CDF: {nom}", fontsize=7)
+        a.tick_params(labelsize=7)
+        a.set_yticks([])
+    a = fig.add_subplot(gs[1, 2])
+    img = C.ECU.bajo_contraste(C.SOBEL.lee_pgm())
+    a.plot(np.arange(256), C.ECU.tabla_ecualiza(img), "k-", lw=0.9)
+    a.plot(np.arange(256), C.ECU.gamma(0.5), "k--", lw=0.8)
+    a.plot([0, 255], [0, 255], color=G2, lw=0.6)
+    a.text(95, 235, "ecualiza", ha="center", va="center", fontsize=7)
+    a.text(58, 178, "gamma 0,5", ha="center", va="center", fontsize=7)
+    a.text(215, 172, "identidad", ha="center", va="center", fontsize=7, color=G1)
+    a.set_xlim(0, 255)
+    a.set_ylim(0, 260)
+    a.set_xlabel("nivel de entrada", fontsize=7)
+    a.set_title("tablas", fontsize=7)
+    a.tick_params(labelsize=7)
+    a.xaxis.set_major_formatter(plt.FuncFormatter(coma))
+    guardar(fig, "ecualizacion-foto", comas=False)
+
+
 if __name__ == "__main__":
     PNG.mkdir(exist_ok=True)
     for nombre in sys.argv[1:] or FIG:

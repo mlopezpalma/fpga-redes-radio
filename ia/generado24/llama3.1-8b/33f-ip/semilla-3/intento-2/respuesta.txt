@@ -1,0 +1,57 @@
+```yaml
+nombre: morfologia
+titulo: Morfología binaria 3×3
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: morfologia_ts
+  ficheros: [rtl/morfologia.v]
+  datos: []
+  reloj: clk
+  reset: rst_n
+  habilita: CTRL.MODO
+  fijos: {puerto: 0}
+parametros:
+  ANCHO: {valor: 640, descripcion: ancho de la imagen}
+  BPP: {valor: 8, descripcion: bits por píxel}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: MODO, bits: "1:2", acceso: rw, reset: 0, puerto: modo, descripcion: modo de la morfología}
+      - {nombre: UMBRAL, bits: "8:0", acceso: rw, reset: 128, puerto: umbral, descripcion: umbral del píxel central}
+  - {nombre: ESTADO, acceso: ro, puerto: estado, descripcion: estado de la morfología}
+flujos:
+  entrada:
+    - nombre: x
+      datos: pix_e
+      valido: val_e
+      listo: "~llena"
+      ultimo: sof_e
+      signo: true
+  salida:
+    - nombre: y
+      datos: pix_s
+      valido: val_s
+      listo: ""
+      pide: lee
+      latencia: 4
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.OCUPACION], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: ventana_o, puerto: ventana_o, descripcion: ..., reposo: 1}
+prueba:
+  parametros: {UMBRAL: 90, MODO: EROSION}
+  flujo:
+    - nombre: apertura
+      programa: {CTRL.MODO: EROSION, CTRL.UMbral: 90}
+      entradas: {x: "[32767] + [0]*640"}
+      salidas: {y: "morfologia_ventana(x, umbral, modo)"}
+  conduit:
+    - {nombre: onda, programa: {CTRL.MODO: 1}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.MODO: EROSION, CTRL.UMbral: 90}}, ciclos: 300, para: {CTRL.MODO: DILATACION}}
+```

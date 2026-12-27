@@ -1,0 +1,14 @@
+{
+ "intento": 3,
+ "segundos_generacion": 45.8,
+ "tokens": 2235,
+ "tokens_prompt": 7105,
+ "espera_cerrojo": 0.0,
+ "lineas": 149,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "nombre que no está en la cabecera",
+ "errores": "~~~~~~~~~~~~~~~~~~~~~~~~~~\nconvolucion.h:64:50: note: in definition of macro ‘CONVOLUCION_PON’\n   64 | #define CONVOLUCION_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                  ^\nfiltros.c:146:69: note: each undeclared identifier is reported only once for each function it appears in\n  146 |     CONVOLUCION_REG(base, CONVOLUCION_ESCALA_OFS) = CONVOLUCION_PON(CONVOLUCION_ESCALA_DESP_POS, desp);\n      |                                                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~\nconvolucion.h:64:50: note: in definition of macro ‘CONVOLUCION_PON’\n   64 | #define CONVOLUCION_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                  ^\nfiltros.c:146:69: error: ‘CONVOLUCION_ESCALA_DESP_POS_MSK’ undeclared (first use in this function); did you mean ‘CONVOLUCION_ESCALA_DESP_POS’?\n  146 |     CONVOLUCION_REG(base, CONVOLUCION_ESCALA_OFS) = CONVOLUCION_PON(CONVOLUCION_ESCALA_DESP_POS, desp);\n      |                                                                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~\nconvolucion.h:64:61: note: in definition of macro ‘CONVOLUCION_PON’\n   64 | #define CONVOLUCION_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                             ^\nfiltros.c:147:71: error: ‘CONVOLUCION_ESCALA_SESGO_POS_POS’ undeclared (first use in this function); did you mean ‘CONVOLUCION_ESCALA_SESGO_POS’?\n  147 |     CONVOLUCION_REG(base, CONVOLUCION_ESCALA_OFS) |= (CONVOLUCION_PON(CONVOLUCION_ESCALA_SESGO_POS, sesgo)) >> 8;\n      |                                                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\nconvolucion.h:64:50: note: in definition of macro ‘CONVOLUCION_PON’\n   64 | #define CONVOLUCION_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                  ^\nfiltros.c:147:71: error: ‘CONVOLUCION_ESCALA_SESGO_POS_MSK’ undeclared (first use in this function); did you mean ‘CONVOLUCION_ESCALA_SESGO_POS’?\n  147 |     CONVOLUCION_REG(base, CONVOLUCION_ESCALA_OFS) |= (CONVOLUCION_PON(CONVOLUCION_ESCALA_SESGO_POS, sesgo)) >> 8;\n      |                                                                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~\nconvolucion.h:64:61: note: in definition of macro ‘CONVOLUCION_PON’\n   64 | #define CONVOLUCION_PON(c, x) (((uint32_t)(x) << c##_POS) & c##_MSK)\n      |                                                             ^\n",
+ "segundos_juez": 0.0
+}

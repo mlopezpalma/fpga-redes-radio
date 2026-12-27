@@ -1,0 +1,83 @@
+A continuación, te presento el módulo `gradiente` en Verilog-2005:
+```verilog
+module gradiente #(
+    parameter ANCHO = 160,
+    parameter BPP = 8
+) (
+    input wire clk,
+    input wire rst,
+    input wire val_e,
+    input wire sof_e,
+    input wire [BPP-1:0] pix_e,
+    output reg val_s,
+    output reg sof_s,
+    output reg [BPP-1:0] pix_s
+);
+
+reg [9*BPP-1:0] ventana;
+reg dentro;
+
+always @(posedge clk) begin
+    if (rst) begin
+        dentro <= 0;
+        ventana <= 0;
+    end else if (val_e) begin
+        dentro <= (ventana >= ANCHO && ventana[ANCHO*BPP-1:BPP] == 0);
+        ventana <= ventana[BPP*9-1:0];
+        ventana[BPP*8+:BPP] <= pix_e;
+        ventana[BPP*7+:BPP] <= pix_e;
+        ventana[BPP*6+:BPP] <= pix_e;
+        ventana[BPP*5+:BPP] <= pix_e;
+        ventana[BPP*4+:BPP] <= pix_e;
+        ventana[BPP*3+:BPP] <= pix_e;
+        ventana[BPP*2+:BPP] <= pix_e;
+        ventana[BPP*1+:BPP] <= pix_e;
+    end
+end
+
+always @(posedge clk) begin
+    if (rst || !val_e) begin
+        val_s <= 0;
+        sof_s <= 0;
+        pix_s <= 0;
+    end else if (dentro) begin
+        reg [BPP-1:0] max, min;
+        for (int i = 0; i < 9; i++) begin
+            reg [BPP-1:0] w;
+            w = ventana[i*BPP+:BPP];
+            if (i == 3) begin
+                max <= w;
+                min <= w;
+            end else if (w > max) begin
+                max <= w;
+            end else if (w < min) begin
+                min <= w;
+            end
+        end
+        val_s <= 1;
+        sof_s <= 0;
+        pix_s <= max - min;
+    end else begin
+        val_s <= 0;
+        sof_s <= 0;
+        pix_s <= 0;
+    end
+end
+
+always @(posedge clk) begin
+    if (sof_e) sof_s <= 1;
+end
+
+endmodule
+```
+Este módulo utiliza un registro `ventana` de 9 bytes para almacenar los valores de los píxeles en la ventana. El bit `dentro` indica si la ventana cae entera en la imagen.
+
+La lógica del gradiente morfológico se implementa en el bloque `always @(posedge clk)` que comienza con `if (dentro)`. En este caso, se calculan los máximos y mínimos de los valores en la ventana utilizando un bucle `for` que itera sobre cada píxel en la ventana.
+
+Finalmente, las salidas del módulo son:
+
+* `val_s`: 1 si la ventana cae entera en la imagen y se ha calculado el gradiente morfológico.
+* `sof_s`: 1 cuando se produce un salto de línea.
+* `pix_s`: el valor del gradiente morfológico, que es igual a la diferencia entre el máximo y el mínimo de los valores en la ventana.
+
+Espero que esto sea lo que estabas buscando. ¡Si tienes alguna pregunta o necesitas más ayuda, no dudes en preguntar!

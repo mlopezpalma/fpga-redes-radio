@@ -1,0 +1,45 @@
+```yaml
+nombre: morfologia
+titulo: Morfología binaria
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: morfologia_ts
+  ficheros: [rtl/morfologia.v]
+  reloj: clk
+  reset: rst
+parametros:
+  ANCHO: {valor: 640, descripcion: ancho de la imagen}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: modo, bits: "2", acceso: rw, reset: 0, puerto: modo, descripcion: Modo (0: umbral, 1: erosión, 2: dilatación)}
+      - {nombre: umbral, bits: "8", acceso: rw, reset: 128, puerto: umbral, descripcion: Umbral}
+flujos:
+  entrada:
+    - nombre: x
+      datos: pix_e
+      valido: val_e
+      listo: "~llena"
+  salida:
+    - nombre: y
+      datos: pix_s
+      valido: val_s
+      pide: lee
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.OCUPACION], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: umbral_entrada, puerto: umbral, descripcion: Umbral de entrada al núcleo}
+prueba:
+  parametros: {ANCHO: 640}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: erosión
+      programa: {CTRL.modo: 1, val_e: [90]*3 + [255]*(ANCHO-3), pix_e: [255]*ANCHO}
+      salidas: {pix_s: "modelo.apertura(img, 90)"}
+    - nombre: dilatación
+      programa: {CTRL.modo: 2, val_e: [230]*3 + [128]*(ANCHO-3), pix_e: [128]*ANCHO}
+      salidas: {pix_s: "modelo.cierre(img, 230)"}
+```

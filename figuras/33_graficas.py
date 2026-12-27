@@ -249,6 +249,126 @@ def bits():
     guardar(fig, "bits")
 
 
+# ---------------------------------------------------------------- 33e, 33f y 33g
+@grafica
+def nucleos():
+    u = np.linspace(0, np.pi, 300)
+    fig, (a, b) = panel(2, sharey=True)
+    est = {"media": ("k", ":"), "gauss": ("k", "-"), "realce": ("0.45", "-"), "laplaciano": ("0.45", "--")}
+    nombres = {"media": "media", "gauss": "gaussiano", "realce": "realce", "laplaciano": "Laplaciano"}
+    for nom, (col, ls) in est.items():
+        a.plot(u, C.respuesta(nom, u, 0), color=col, ls=ls, label=nombres[nom])
+        b.plot(u, C.respuesta(nom, u, u), color=col, ls=ls)
+    a.set_title("|H(u, 0)|: corte horizontal")
+    b.set_title("|H(u, u)|: diagonal")
+    for x in (a, b):
+        x.set_xlabel("u (rad/píxel)")
+        x.set_xticks([0, np.pi / 2, np.pi], ["0", "π/2", "π"])
+        x.categorico = True
+        x.axhline(1, color=G2, lw=0.5)
+    a.set_yscale("symlog", linthresh=1, linscale=1)
+    a.set_yticks([0, 0.5, 1, 2, 5, 9], ["0", "0,5", "1", "2", "5", "9"])
+    a.set_ylim(0, 10)
+    a.legend(loc="upper left", ncol=2, fontsize=7, handlelength=1.6, columnspacing=0.8)
+    guardar(fig, "nucleos")
+
+
+@grafica
+def redondeo():
+    d = 4
+    r = np.arange(2 ** d)
+    fig, (a, b) = panel(2)
+    e_t = (r // 2 ** d) - r / 2 ** d
+    e_r = ((r + 2 ** (d - 1)) // 2 ** d) - r / 2 ** d
+    a.step(r, e_t, where="mid", color=G1, label="truncar")
+    a.step(r, e_r, where="mid", color="k", label="medio bit y truncar")
+    a.axhline(0, color=G2, lw=0.5)
+    a.set_xlabel("resto de la suma (d = 4)")
+    a.set_ylabel("error (bit de salida)")
+    a.set_ylim(-1.1, 0.75)
+    a.legend(loc="lower left", fontsize=7, ncol=2)
+    ds = np.arange(0, 9)
+    b.plot(ds, [C.error_redondeo(int(x), False) for x in ds], "o-", color=G1, ms=3, label="truncar")
+    b.plot(ds, [C.error_redondeo(int(x), True) for x in ds], "s-", color="k", ms=3, label="redondear")
+    b.axhline(-0.5, color=G2, ls=":", lw=0.6)
+    b.set_xticks(range(0, 9, 2))
+    b.set_xlabel("bits desplazados d")
+    b.set_ylabel("error medio")
+    b.set_ylim(-0.6, 0.3)
+    b.legend(loc="center right", fontsize=7)
+    guardar(fig, "redondeo")
+
+
+@grafica
+def morfologia():
+    q = np.linspace(0, 1, 300)
+    fig, (a, b) = panel(2)
+    a.plot(q, C.p_erosion(q), "k-", label="erosión: q⁹")
+    a.plot(q, C.p_dilatacion(q), "k--", label="dilatación")
+    a.plot(q, q, color=G2, lw=0.6, label="entrada: q")
+    qs = [0.1, 0.3, 0.5, 0.7, 0.9]
+    med = [C.morf_medida(x) for x in qs]
+    a.plot(qs, [m[0] for m in med], "o", ms=3.5, mfc="white", color="k", label="medido (33f)")
+    a.plot(qs, [m[1] for m in med], "o", ms=3.5, mfc="white", color="k")
+    a.set_xlabel("densidad de unos q")
+    a.set_ylabel("unos a la salida")
+    a.legend(loc="center right", fontsize=7)
+    q2 = np.linspace(0.3, 0.95, 200)
+    b.semilogy(q2, C.p_erosion(q2), "k-", label="q⁹ (cota inferior)")
+    b.semilogy(q2, np.minimum(1, 9 * C.p_erosion(q2)), "k--", label="9 q⁹ (superior)")
+    qa = [0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
+    b.semilogy(qa, [max(C.morf_medida(x)[2], 1e-5) for x in qa], "o", ms=3.5, mfc="white", color="k",
+               label="apertura medida")
+    b.set_xlabel("densidad de unos q")
+    b.set_ylabel("unos tras la apertura")
+    b.set_ylim(1e-4, 1.5)
+    b.legend(loc="lower right", fontsize=7)
+    guardar(fig, "morfologia")
+
+
+@grafica
+def ecualizacion():
+    r = np.linspace(0, 1, 400)
+    p = np.exp(-0.5 * ((r - 0.42) / 0.09) ** 2) + 0.35 * np.exp(-0.5 * ((r - 0.6) / 0.05) ** 2)
+    p /= np.trapezoid(p, r)
+    F = np.concatenate([[0], np.cumsum((p[1:] + p[:-1]) / 2 * np.diff(r))])
+    fig, (a, b) = panel(2)
+    r0 = 0.5
+    a.plot(r, p, "k-")
+    a.fill_between(r[r <= r0], p[r <= r0], color="0.8")
+    a.text(0.64, 3.0, f"área = F({coma(r0)})\n= {coma(round(float(np.interp(r0, r, F)), 2))}", fontsize=7)
+    a.set_xlabel("r / (L − 1)")
+    a.set_ylabel("p(r)")
+    a.set_xlim(0, 1)
+    b.plot(r, F, "k-", label="s/(L − 1) = F(r)")
+    b.plot([r0, r0, 0], [0, np.interp(r0, r, F), np.interp(r0, r, F)], color=G1, ls=":", lw=0.7)
+    b.plot([0, 1], [0, 1], color=G2, lw=0.6, label="identidad")
+    b.set_xlabel("r / (L − 1)")
+    b.set_ylabel("s / (L − 1)")
+    b.set_xlim(0, 1)
+    b.set_ylim(0, 1.02)
+    b.legend(loc="lower right", fontsize=7)
+    guardar(fig, "ecualizacion")
+
+
+@grafica
+def gamma():
+    r = np.linspace(0, 1, 300)
+    fig, (a, b) = panel(2)
+    for g, ls in ((0.45, "-"), (1, ":"), (2.2, "--")):
+        a.plot(r, r ** g, "k", ls=ls, label=f"γ = {coma(g)}")
+        rr = r[r > 0.02]
+        b.semilogy(rr, g * rr ** (g - 1), "k", ls=ls)
+    a.set_xlabel("r / (L − 1)")
+    a.set_ylabel("s / (L − 1)")
+    a.legend(loc="lower right", fontsize=7)
+    b.axhline(1, color=G2, lw=0.5)
+    b.set_xlabel("r / (L − 1)")
+    b.set_ylabel("ganancia de contraste ds/dr")
+    b.set_ylim(0.02, 20)
+    guardar(fig, "gamma")
+
+
 if __name__ == "__main__":
     for nombre in sys.argv[1:] or GRAFICAS:
         GRAFICAS[nombre]()

@@ -1,0 +1,96 @@
+```yaml
+nombre: convolucion
+titulo: Convolución (3x3) programable
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: convolucion
+  ficheros: [rtl/convolucion.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+  fijos: {}
+parametros:
+  ANCHO: {valor: 640, descripcion: ancho de la imagen}
+  BPP: {valor: 8, descripcion: bits por píxel}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: en, descripcion: habilita el núcleo}
+      - {nombre: IRQ_EN, bits: "1", acceso: rw, reset: 0, puerto: irq_en, descripcion: habilita la interrupción}
+  - nombre: ESTADO
+    desp: 0x08
+    descripcion: Estado
+    campos:
+      - {nombre: OCUPACION, bits: "0", acceso: ro, puerto: ocupacion, descripcion: ocupación de la ventana}
+  - nombre: FILA0
+    desp: 0x10
+    descripcion: Fila 0 (pesos)
+    campos:
+      - {nombre: K0, bits: "0", acceso: rw, reset: 1, puerto: k0, descripcion: peso 0}
+      - {nombre: K1, bits: "1", acceso: rw, reset: 1, puerto: k1, descripcion: peso 1}
+      - {nombre: K2, bits: "2", acceso: rw, reset: 1, puerto: k2, descripcion: peso 2}
+  - nombre: FILA1
+    desp: 0x14
+    descripcion: Fila 1 (pesos)
+    campos:
+      - {nombre: K3, bits: "0", acceso: rw, reset: 1, puerto: k3, descripcion: peso 3}
+      - {nombre: K4, bits: "1", acceso: rw, reset: 1, puerto: k4, descripcion: peso 4}
+      - {nombre: K5, bits: "2", acceso: rw, reset: 1, puerto: k5, descripcion: peso 5}
+  - nombre: FILA2
+    desp: 0x18
+    descripcion: Fila 2 (pesos)
+    campos:
+      - {nombre: K6, bits: "0", acceso: rw, reset: 1, puerto: k6, descripcion: peso 6}
+      - {nombre: K7, bits: "1", acceso: rw, reset: 1, puerto: k7, descripcion: peso 7}
+      - {nombre: K8, bits: "2", acceso: rw, reset: 1, puerto: k8, descripcion: peso 8}
+  - nombre: ESCALA
+    desp: 0x20
+    descripcion: Escala (desplazamiento y sesgo)
+    campos:
+      - {nombre: DESP, bits: "0", acceso: rw, reset: 0, puerto: desp, descripcion: desplazamiento}
+      - {nombre: SESGO, bits: "16..23", acceso: rw, reset: 0, puerto: sesgo, descripcion: sesgo}
+registros:
+  - nombre: ESTADO
+    campos:
+      - {nombre: OCUPACION, bits: "0", acceso: ro, puerto: ocupacion, descripcion: ocupación de la ventana}
+flujos:
+  entrada:
+    - nombre: x
+      datos: pix_e
+      valido: val_e
+      listo: "~llena"
+      ultimo: sof_e
+      signo: true
+  salida:
+    - nombre: y
+      datos: pix_s
+      valido: val_s
+      listo: "~llena"
+      pide: lee
+      latencia: 2
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: ventana_o, puerto: ventana_o, descripcion: ..., reposo: 1}
+prueba:
+  parametros:
+    ANCHO: 640
+    BPP: 8
+  bucle:
+    rxd: txd
+  flujo:
+    - nombre: impulso
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: {y: "modelo.convolucion(x)"}
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.EN: 1}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.EN: 0}}
+```

@@ -1,0 +1,66 @@
+El problema es que en el fichero `ip.yaml` he especificado que el núcleo tiene el puerto `wclk`, pero en realidad el núcleo no lo tiene.
+
+Aquí te dejo el fichero `ip.yaml` completo y corregido:
+
+```yaml
+nombre: morfologia
+titulo: Morfológica binaria 3x3 con umbral y modo
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: morfologia
+  ficheros: [rtl/morfologia.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.MODO
+  fijos: {puerto: 0}
+parametros:
+  ANCHO: {valor: 640, descripcion: ancho de la imagen}
+  BPP: {valor: 8, descripcion: bits por píxel}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: MODO, bits: "1:2", acceso: rw, reset: 0, puerto: modo, descripcion: modo de la morfología (umbral, erosión o dilatación)}
+      - {nombre: UMBRAL, bits: "8:0", acceso: rw, reset: 128, puerto: umbral, descripcion: umbral para la morfología}
+flujos:
+  entrada:
+    - nombre: x
+      datos: pix_e
+      valido: val_e
+      listo: "~llena"
+      ultimo: sof_e
+      signo: true
+  salida:
+    - nombre: y
+      datos: pix_s
+      valido: val_s
+      listo: "~llena"
+      pide: lee
+      latencia: 4
+      fifo: 16
+      credito: x
+interrupciones: []
+conduits:
+  - {nombre: ventana, puerto: ventana, descripcion: ventana de 3x3}
+prueba:
+  parametros: {}
+  bucle: {}
+  flujo:
+    - nombre: umbral
+      programa: {CTRL.MODO: EROSION}
+      entradas: {x: "[90]"}
+    - nombre: dilatacion
+      programa: {CTRL.MODO: DILATACION}
+      entradas: {x: "[230]"}
+  conduit:
+    - {nombre: ventana, programa: {}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}
+  interrupcion:
+    - {nombre: irq, provoca: {registros: {CTRL.MODO: EROSION}, flujo: {tx: [90]}}, ciclos: 300, para: {CTRL.MODO: DILATACION}}
+relojes: []
+nucleo.anchos: {}
+flujos.salida[].relacion: "1:1"
+flujos.salida[].ultimo: "@cada 4"
+```

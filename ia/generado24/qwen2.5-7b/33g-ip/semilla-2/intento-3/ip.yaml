@@ -1,0 +1,62 @@
+nombre: ecualizacion
+titulo: Ecualizador de Histograma con Tabla Programable
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: ecualizacion_ts
+  ficheros: [rtl/ecualizacion.v]
+parametros:
+  ANCHO: {valor: 32, descripcion: ancho de la imagen}
+  ALTO: {valor: 8, descripcion: alto de la imagen}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: IRQ_EN, bits: "0", acceso: rw, reset: 0, puerto: irq_en, descripcion: Habilita interrupciones}
+  - nombre: ESTADO
+    acceso: ro
+    puerto: estado
+    campos:
+      - {nombre: IMAGEN, bits: "1", acceso: w1c, reset: 0, puerto: imagen, descripción: Fin de la imagen actual}
+      - {nombre: LISTO, bits: "1", acceso: ro, reset: 0, puerto: listo_e, descripción: Estado de salida}
+      - {nombre: OCUPACION, bits: "6", acceso: ro, reset: 0, puerto: ocupacion, descripción: Ocurrencias en el histograma}
+  - nombre: TABLA
+    acceso: rw
+    puerto: tabla
+    campos:
+      - {nombre: DIR, bits: "7", acceso: rw, reset: 0, puerto: tabla_dir, descripción: Dirección de la tabla}
+      - {nombre: DATO, bits: "8", acceso: rw, reset: 0, puerto: tabla_dato, descripción: Dato de la tabla}
+      - {nombre: ESC, bits: "16", acceso: pulso, reset: 0, puerto: tabla_we, descripción: Escritura en la tabla}
+flujos:
+  entrada:
+    - nombre: x
+      datos: pix_e
+      valido: val_e
+      listo: ~listo_e
+      signo: true
+  salida:
+    - nombre: y
+      datos: pix_s
+      valido: val_s
+      pide: lee
+      latencia: 1
+      fifo: 16
+      credito: x
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.IMAGEN], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: fin, puerto: fin, descripción: Fin de la imagen actual}
+prueba:
+  parametros: {ANCHO: 32, ALTO: 8}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: rampa
+      programa: {CTRL.EN: 1}
+      entradas: {x: "[255]*64 + [0]*64"}
+      salidas: {y: "modelo.ecualizacion([[[i for i in range(256)]]*8] * 3, modo=0) + \
+                       [modelo.ecualizacion([[[127]*256]]*8, modo=0), \
+                        modelo.ecualizacion([[[255]*256]]*8, modo=0)]"}
+    - nombre: interrupcion
+      provoca: {registros: {CTRL.EN: 1}, flujo: {x: [90]}, ciclos: 300}
+      para: {CTRL.EN: 0}

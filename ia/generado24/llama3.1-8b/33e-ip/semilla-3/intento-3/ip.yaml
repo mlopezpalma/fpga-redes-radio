@@ -1,0 +1,65 @@
+nombre: convolucion
+titulo: Convolución 3×3 programable
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: convolucion
+  ficheros: [rtl/convolucion.v]
+  datos: []
+  reloj: clk
+  reset: rst
+  habilita: CTRL.EN
+parametros:
+  ANCHO: {valor: 640, descripcion: ancho de la imagen}
+  BPP: {valor: 8, descripcion: bits por píxel}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 1, puerto: en, descripcion: habilita el núcleo}
+      - {nombre: K0, bits: "8[0]", acceso: rw, reset: 57, puerto: k0, descripcion: peso del centro}
+      - {nombre: K1, bits: "8[7]", acceso: rw, reset: 57, puerto: k1, descripcion: peso superior izquierdo}
+      - {nombre: K2, bits: "8[15]", acceso: rw, reset: 57, puerto: k2, descripcion: peso inferior derecho}
+      - {nombre: K3, bits: "8[16]", acceso: rw, reset: -1, puerto: k3, descripcion: peso superior izquierdo}
+      - {nombre: K4, bits: "8[17]", acceso: rw, reset: 57, puerto: k4, descripcion: peso del centro}
+      - {nombre: K5, bits: "8[24]", acceso: rw, reset: -1, puerto: k5, descripcion: peso inferior derecho}
+      - {nombre: K6, bits: "8[25]", acceso: rw, reset: 57, puerto: k6, descripcion: peso superior izquierdo}
+      - {nombre: K7, bits: "8[33]", acceso: rw, reset: -1, puerto: k7, descripcion: peso del centro}
+      - {nombre: K8, bits: "8[34]", acceso: rw, reset: 57, puerto: k8, descripcion: peso inferior derecho}
+      - {nombre: DESP, bits: "4", acceso: rw, reset: 0, puerto: desp, descripcion: desplazamiento de la suma}
+      - {nombre: SESGO, bits: "24[15]", acceso: rw, reset: 0, puerto: sesgo, descripcion: sesgo de la suma}
+  - {nombre: CUENTA, acceso: ro, puerto: cuenta, descripcion: conteo de píxeles en el flujo de salida}
+flujos:
+  entrada:
+    - nombre: x
+      datos: pix_e
+      valido: val_e
+      listo: "~llena"
+      ultimo: tlast
+      signo: true
+  salida:
+    - nombre: y
+      datos: pix_s
+      valido: val_s
+      listo: ""
+      pide: lee
+      latencia: 2
+      fifo: 16
+      credito: x
+
+interrupciones: []
+
+conduits:
+  - {nombre: ventana_o, puerto: ventana_o, descripcion: ventana de convolución, reposo: 0}
+
+prueba:
+  parametros: {ANCHO: 640, BPP: 8}
+  bucle: {}
+  flujo:
+    - nombre: gaussiano
+      programa: {CTRL.EN: 1, K0: 2, K4: 1}
+      entradas: {x: "[32767] + [0]*45"}
+      salidas: "modelo.convolution(x, k, desp)"
+  conduit:
+    - {nombre: onda, programa: {PER: 10}, arranque: CTRL.EN, ciclos: 200, salidas: "<dict puerto: lista>"}

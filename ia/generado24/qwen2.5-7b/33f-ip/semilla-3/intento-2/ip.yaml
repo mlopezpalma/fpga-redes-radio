@@ -1,0 +1,43 @@
+nombre: morfologia
+titulo: Morfología binaria 3×3
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: morfologia_ts
+  ficheros: [rtl/morfologia.v]
+  datos: []
+  reloj: clk
+  reset: rst
+parametros:
+  ANCHO: {valor: 640, descripcion: ancho de la imagen}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    descripcion: Control
+    campos:
+      - {nombre: modo, bits: "2", acceso: rw, reset: 0, puerto: modo, descripcion: Modo (0: umbral, 1: erosión, 2: dilatación)}
+      - {nombre: umbral, bits: "8", acceso: rw, reset: 128, puerto: umbral, descripcion: Umbral}
+flujos:
+  entrada:
+    - nombre: x
+      datos: pix_e
+      valido: val_e
+      listo: "~llena"
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.OCCUPACION], habilita: CTRL.IRQ_EN}
+conduits:
+  - {nombre: val_s, puerto: val_s, descripcion: Salida de validación, reposo: 1}
+prueba:
+  parametros: {ANCHO: 640}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: erosión
+      programa: {CTRL.modo: 1, val_e: [90]*23 + [255]*37, val_s: 1, sof_s: 1, pix_e: "[motas(img, 0.1)]*6"}
+    - nombre: dilatación
+      programa: {CTRL.modo: 2, val_e: [230]*23 + [95]*37, val_s: 1, sof_s: 1, pix_e: "[motas(img, 0.1)]*6"}
+nativo:
+  bus: avalon
+  prefijo: avs_
+  latencia_lectura: 1
+  error: false
+  fuera_lee_cero: true

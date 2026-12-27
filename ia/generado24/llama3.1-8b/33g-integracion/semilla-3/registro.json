@@ -1,0 +1,79 @@
+{
+ "id": "33g-integracion",
+ "capitulo": 33,
+ "tipo": "integracion",
+ "juez": "gcc",
+ "modelo": "llama3.1-8b",
+ "modelo_ollama": "llama3.1:latest",
+ "semilla": 3,
+ "opciones": {
+  "temperature": 0.5,
+  "top_p": 0.95,
+  "num_ctx": 16384,
+  "num_predict": 6144
+ },
+ "lenguaje": "c",
+ "adjuntos": [
+  "ecualizacion.h"
+ ],
+ "intentos": [
+  {
+   "intento": 1,
+   "segundos_generacion": 36.0,
+   "tokens": 623,
+   "tokens_prompt": 1299,
+   "espera_cerrojo": 0.0,
+   "lineas": 41,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "gamma.c: In function ‘ecualizacion_gamma’:\ngamma.c:20:27: error: comparison is always true due to limited range of data type [-Werror=type-limits]\n   20 |     for (uint8_t k = 0; k < 256; k++) {\n      |                           ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 2,
+   "segundos_generacion": 30.9,
+   "tokens": 532,
+   "tokens_prompt": 2037,
+   "espera_cerrojo": 0.0,
+   "lineas": 41,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "gamma.c: In function ‘ecualizacion_gamma’:\ngamma.c:20:27: error: comparison is always true due to limited range of data type [-Werror=type-limits]\n   20 |     for (uint8_t k = 0; k < 256u; k++) { // Cambiar a uint16_t\n      |                           ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.1
+  },
+  {
+   "intento": 3,
+   "segundos_generacion": 56.6,
+   "tokens": 941,
+   "tokens_prompt": 2693,
+   "espera_cerrojo": 0.0,
+   "lineas": 41,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": false,
+   "pasa": false,
+   "tipo_fallo": "C que no compila",
+   "errores": "gamma.c: In function ‘ecualizacion_gamma’:\ngamma.c:20:27: error: comparison is always true due to limited range of data type [-Werror=type-limits]\n   20 |     for (uint8_t k = 0; k < 256u; k++) {\n      |                           ^\ncc1: all warnings being treated as errors\n",
+   "segundos_juez": 0.0
+  },
+  {
+   "intento": 4,
+   "segundos_generacion": 33.3,
+   "tokens": 524,
+   "tokens_prompt": 3750,
+   "espera_cerrojo": 0.0,
+   "lineas": 41,
+   "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+   "compila": true,
+   "a_mano": [],
+   "pasa": true,
+   "tipo_fallo": null,
+   "errores": "",
+   "segundos_juez": 0.1
+  }
+ ],
+ "fin": true
+}

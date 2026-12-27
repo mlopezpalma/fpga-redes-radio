@@ -1,0 +1,44 @@
+azar (5/6)
+                                                            Seis núcleos al azar (coeficientes de −128 a 127, desplazamiento y sesgo al azar) sobre imágenes aleatorias de
+    20.00ns WARNING  cocotb.regression                  test_convolucion.nucleos_al_azar failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/33e-convolucion/semilla-3/intento-3/hdl/33e-convolucion/tb/test_convolucion.py", line 89, in nucleos_al_azar
+                                                            programa(dut, k, d, b)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/33e-convolucion/semilla-3/intento-3/hdl/33e-convolucion/tb/test_convolucion.py", line 32, in programa
+                                                            getattr(dut, f"k{i}").value = modelo.a_byte(c)
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 883, in value
+                                                            return self._set_value(value, _GPISetAction.DEPOSIT)
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 1143, in _set_value
+                                                            value_ = str(Logic(value))
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic.py", line 136, in __new__
+                                                            raise ValueError(
+                                                        ValueError: 202 is not convertible to Logic
+    20.00ns INFO     cocotb.regression                  running test_convolucion.extremos (6/6)
+                                                            Todos los pesos a −128 y a 127 sobre un tablero de 0 y 255: la suma llega a sus dos extremos.
+    50.01ns WARNING  cocotb.regression                  test_convolucion.extremos failed
+                                                        Traceback (most recent call last):
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/33e-convolucion/semilla-3/intento-3/hdl/33e-convolucion/tb/test_convolucion.py", line 100, in extremos
+                                                            programa(dut, k, d, b)
+                                                          File "/home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/ia/generado/qwen2.5-7b/33e-convolucion/semilla-3/intento-3/hdl/33e-convolucion/tb/test_convolucion.py", line 32, in programa
+                                                            getattr(dut, f"k{i}").value = modelo.a_byte(c)
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 883, in value
+                                                            return self._set_value(value, _GPISetAction.DEPOSIT)
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/handle.py", line 1143, in _set_value
+                                                            value_ = str(Logic(value))
+                                                          File "/home/manuel/.venvs/fpga/lib/python3.10/site-packages/cocotb/types/_logic.py", line 136, in __new__
+                                                            raise ValueError(
+                                                        ValueError: 128 is not convertible to Logic
+    50.01ns INFO     cocotb.regression                  ******************************************************************************************
+                                                        ** TEST                              STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ******************************************************************************************
+                                                        ** test_convolucion.media             FAIL           0.00           0.00          0.00  **
+                                                        ** test_convolucion.gauss             FAIL           0.00           0.00          0.00  **
+                                                        ** test_convolucion.realce            FAIL           0.00           0.00          0.00  **
+                                                        ** test_convolucion.laplaciano        FAIL           0.00           0.00          0.00  **
+                                                        ** test_convolucion.nucleos_al_azar   FAIL          20.00           0.00      28751.17  **
+                                                        ** test_convolucion.extremos          FAIL          30.00           0.00     109175.07  **
+                                                        ******************************************************************************************
+                                                        ** TESTS=6 PASS=0 FAIL=6 SKIP=0                     50.01           0.00      14619.90  **
+                                                        ******************************************************************************************
+VCD info: dumpfile /home/manuel/proyectos/fabrica-agentes/80-Productos/Libro-024/repo/.construccion/ia/qwen2.5-7b/33e-convolucion/s3-k3/33e-convolucion/icarus-test_convolucion/puertos.vcd opened for output.
+RESULTADO {"simulacion": {"test_convolucion/icarus": {"pasan": 0, "fallan": 6, "segundos": 0.2}}}

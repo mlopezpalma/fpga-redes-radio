@@ -1,0 +1,40 @@
+# 33f-morfologia como IP: flujo de píxeles al estilo AXI4-Stream de vídeo (tuser = primer píxel de la imagen), con el
+# umbral y el modo por registros. Dos IP seguidas dan la apertura (erosión y dilatación) o el cierre.
+nombre: morfologia
+titulo: Umbral y morfología 3 × 3
+descripcion: Umbral y erosión o dilatación binaria 3 × 3 (salida 0 o 255) sobre una ventana con dos líneas en BRAM
+version: "1.0"
+nucleo:
+  modulo: morfologia
+  ficheros: [../33a-sobel/rtl/ventana3x3.v, rtl/morfologia.v]
+  reloj: clk
+  reset: rst
+parametros:
+  ANCHO: {valor: 640, descripcion: píxeles por línea}
+  BPP: {valor: 8, descripcion: bits por píxel}
+registros:
+  - {nombre: ANCHO, acceso: const, valor: ANCHO, ancho: 12, descripcion: "Píxeles por línea (ANCHO)"}
+  - nombre: CTRL
+    descripcion: Control
+    campos:
+      - {nombre: MODO, acceso: rw, puerto: modo, reset: 0, descripcion: "0 umbral, 1 erosión, 2 dilatación"}
+  - {nombre: UMBRAL, acceso: rw, puerto: umbral, reset: 128, descripcion: "Un píxel es 1 si es mayor que UMBRAL"}
+  - nombre: ESTADO
+    descripcion: Estado del flujo de salida
+    campos:
+      - {nombre: OCUPACION, acceso: ro, puerto: "@y.ocupacion", descripcion: "Píxeles en el FIFO de salida"}
+flujos:
+  entrada:
+    - {nombre: x, datos: pix_e, valido: val_e, usuario: sof_e, descripcion: "píxeles en orden de barrido; tuser = primer píxel"}
+  salida:
+    - {nombre: y, datos: pix_s, valido: val_s, usuario: sof_s, fifo: 16, credito: x}
+prueba:
+  flujo:
+    - nombre: erosion
+      programa: {CTRL.MODO: 1, UMBRAL: 90}
+      entradas: {x: "azar(6 * ANCHO, 0, 255, 33)"}
+      salidas: {y: "modelo.morfologia([x[f * ANCHO:(f + 1) * ANCHO] for f in range(6)], 90, 1)"}
+    - nombre: dilatacion
+      programa: {CTRL.MODO: 2, UMBRAL: 230}
+      entradas: {x: "azar(6 * ANCHO, 0, 255, 34)"}
+      salidas: {y: "modelo.morfologia([x[f * ANCHO:(f + 1) * ANCHO] for f in range(6)], 230, 2)"}

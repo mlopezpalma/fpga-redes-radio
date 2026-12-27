@@ -24,10 +24,10 @@
  },
  {
   "capitulo": 33,
-  "id": "33-e9-gauss",
+  "id": "33-e9-gauss5",
   "tipo": "ejercicio",
-  "prompt": "Escribe en Verilog-2005 el módulo gauss #(ANCHO=160, BPP=8) que use ventana3x3 de 33a (val_e, sof_e, pix_e; da val_s, sof_s, dentro y la ventana de 9 píxeles 2 ciclos después) para aplicar el núcleo [1 2 1; 2 4 2; 1 2 1]/16 con redondeo al más cercano, 0 fuera de la imagen. La misma interfaz de flujo que sobel: clk, rst, val_e, sof_e, pix_e[BPP-1:0], val_s, sof_s, pix_s[BPP-1:0]. El banco compara bit a bit con el modelo la foto de prueba y una imagen al azar con huecos. Juez: el banco de soluciones/33-e9-gauss.",
-  "banco": "soluciones/33-e9-gauss"
+  "banco": "soluciones/33-e9-gauss5",
+  "prompt": "Escribe en Verilog-2005 el módulo gauss5 #(ANCHO=160, BPP=8): gaussiano 5x5 separable en flujo, (1,4,6,4,1)^T (1,4,6,4,1) / 256 con redondeo al más cercano ((suma + 128) >> 8). Puertos: clk, rst (síncrono, activo alto), val_e, sof_e (primer píxel de la imagen), pix_e[BPP-1:0], val_s, sof_s, pix_s[BPP-1:0]. Una sola memoria de ANCHO palabras de 4*BPP bits con las cuatro líneas anteriores de cada columna (lectura síncrona en una etapa, escritura en la siguiente), la suma vertical (1,4,6,4,1) de cada columna y cinco registros de sumas verticales para la horizontal. La salida del píxel (y, x) es la de la ventana de las líneas y-4 ... y y las columnas x-4 ... x, y 0 si x < 4 o y < 4 (la fila se cuenta saturada en 4 y se reinicia con sof_e). Latencia exacta de 4 ciclos de val_e a val_s; con val_e = 0 no avanza nada. El banco compara bit a bit con el modelo la foto de prueba, una imagen al azar con huecos y tres imágenes seguidas. Juez: el banco de soluciones/33-e9-gauss5."
  },
  {
   "capitulo": 33,
@@ -43,5 +43,89 @@
   "prompt": "Escribe el Tcl de Vivado 2024.2 que crea el diseño de bloques de la Kria KV260 (parte xck26-sfvc784-2LV-c, placa xilinx.com:kv260_som:part0:1.4) de un sistema de IP del libro unidas por AXI4-Stream. El repositorio de las IP llega como primer argumento ([lindex $argv 0]) y la carpeta del proyecto como segundo. IP: libro-fpga:libro:captura_dvp_axi:1.0 (aclk, aresetn, s_axi, pclk y pclk_aresetn del reloj de la cámara, m_axis_y de 8 bits con tuser de 1 en el dominio de pclk, conduits vsync, href y d[7:0]); libro-fpga:libro:mediana_axi:1.0 y libro-fpga:libro:sobel_axi:1.0 (aclk, aresetn, s_axi, s_axis_x y m_axis_y de 8 bits con tuser de 1); libro-fpga:libro:centroide_axi:1.0 (aclk, aresetn, s_axi, s_axis_x de 8 bits con tuser de 1, m_axis_res de 120 bits, irq). pclk es un puerto de reloj externo de 24 MHz con su propio Processor System Reset. Flujos: m_axis_y de la captura → S_AXIS de un axis_data_fifo de dos relojes (IS_ACLK_ASYNC 1, 16 palabras; s_axis_aclk = pclk, m_axis_aclk = pl_clk0) → s_axis_x de la mediana; m_axis_y de la mediana → s_axis_x del Sobel; m_axis_y del Sobel → s_axis_x del centroide. La irq del centroide, a pl_ps_irq0. El PS zynq_ultra_ps_e con el preset de la placa (apply_bd_automation), M_AXI_HPM0_FPD de 32 bits y pl_clk0 a 100 MHz; un Processor System Reset y un AXI SmartConnect con una salida por IP hacia su s_axi; las IP en pl_clk0 y peripheral_aresetn. Los flujos que no van a otra IP salen a puertos externos (make_bd_intf_pins_external) con la FREQ_HZ de su reloj, y los conduits, a puertos (make_bd_pins_external). assign_bd_address con cada IP en la ventana de M_AXI_HPM0_FPD y validate_bd_design sin errores. Empieza con set_param general.maxThreads 4. Juez: Vivado 2024.2 en modo batch: deben estar todas las IP, cada flujo de la lista unido con connect_bd_intf_net, las interrupciones conectadas, el diseño debe validar y cada IP debe quedar en el mapa de M_AXI_HPM0_FPD.",
   "banco": "sistemas/S1-vision",
   "juez": "sistema"
+ },
+ {
+  "capitulo": 33,
+  "id": "33e-convolucion",
+  "tipo": "nucleo",
+  "banco": "hdl/33e-convolucion",
+  "prompt": "Escribe en Verilog-2005 el módulo convolucion #(ANCHO=160, BPP=8): convolución 3x3 programable en flujo. Usa el módulo ventana3x3 de 33a, que ya existe y no debes escribir: ventana3x3 #(.ANCHO(ANCHO), .BPP(BPP)) con entradas clk, rst, val_e, sof_e, pix_e[BPP-1:0] y salidas val_s, sof_s, dentro y ventana[9*BPP-1:0], 2 ciclos después de val_e; w[i] = ventana[i*BPP +: BPP], con w[3r+c] el píxel de la fila r (r = 0 la línea más antigua) y la columna c (c = 0 la más antigua); dentro = 1 si la ventana cae entera en la imagen. Puertos: clk, rst (síncrono, activo alto), val_e, sof_e, pix_e[BPP-1:0], k0, k1, ..., k8 (8 bits cada uno, enteros con signo en complemento a dos; k[i] pesa w[i]), desp[3:0], sesgo[BPP-1:0], val_s, sof_s y pix_s[BPP-1:0]. suma = Σ k[i]·w[i] con el píxel sin signo; pix_s = ((suma + 2^(desp-1)) >>> desp) + sesgo, con >>> aritmético y sin el término de redondeo si desp = 0, saturado a [0, 2^BPP - 1]; pix_s = 0 si dentro = 0. Latencia exacta de 6 ciclos de val_e a val_s (los 2 de la ventana y 4 etapas de registros), con sof_s alineado con val_s; una salida por entrada, sin frenar. Debe pasar tb/test_convolucion.py, que compara bit a bit con modelo.py (adjuntos) la foto con cuatro núcleos, núcleos al azar con huecos y los pesos extremos."
+ },
+ {
+  "capitulo": 33,
+  "id": "33e-ip",
+  "tipo": "ip",
+  "banco": "hdl/33e-convolucion",
+  "juez": "ip",
+  "prompt": "Escribe hdl/33e-convolucion/ip.yaml con el formato documentado en la cabecera de herramientas/ip.py (adjunta) y sin tocar el RTL del núcleo. Núcleo convolucion #(ANCHO=640, BPP=8) de rtl/convolucion.v, con ../33a-sobel/rtl/ventana3x3.v: clk, rst síncrono activo alto, val_e, sof_e, pix_e[7:0], k0 ... k8 (8 bits con signo), desp[3:0], sesgo[7:0], val_s, sof_s, pix_s[7:0]; latencia 6, una salida por entrada y sin frenar. IP convolucion 1.0. Registros: ANCHO (const, 12 bits, el parámetro ANCHO); FILA0 con K0, K1 y K2, FILA1 con K3, K4 y K5, FILA2 con K6, K7 y K8 (rw, 8 bits cada uno, de los bits bajos a los altos, a los puertos k0 ... k8; reset 0 salvo K4 = 1, la identidad); ESCALA con DESP (rw, puerto desp, reset 0) y SESGO (rw, bits 15:8, puerto sesgo, reset 0); ESTADO.OCUPACION (ro, @y.ocupacion). Flujo de entrada x: tdata = pix_e, tvalid a val_e, tuser = sof_e. Flujo de salida y: pix_s, val_s, tuser = sof_s, FIFO de 16 y crédito sobre x. Sin interrupciones. Prueba: el gaussiano 1-2-1 (desplazamiento 4) sobre una rampa de 8 líneas y el Laplaciano de cruz con sesgo 128 sobre 6 líneas al azar, contra modelo.convolucion(filas, k, desp, sesgo). Juez: herramientas/ip.py hdl/33e-convolucion --banco (AXI4-Lite, Avalon-MM y Wishbone)."
+ },
+ {
+  "capitulo": 33,
+  "id": "33e-integracion",
+  "tipo": "integracion",
+  "banco": "hdl/33e-convolucion",
+  "juez": "gcc",
+  "prompt": "Escribe en C99 filtros.c, que maneja la IP convolucion de 33e desde la cabecera generada convolucion.h (adjunta): una función int convolucion_carga(uintptr_t base, const int8_t k[9], unsigned desp, unsigned sesgo) que comprueba el registro ID con convolucion_comprueba() y escribe los nueve pesos (con signo, en complemento a dos de 8 bits), el desplazamiento y el sesgo con las funciones de la cabecera; y cuatro tablas constantes con los filtros del capítulo: media (57 en cada peso, desplazamiento 9), gaussiano (1 2 1; 2 4 2; 1 2 1, desplazamiento 4), realce (0 -1 0; -1 5 -1; 0 -1 0) y Laplaciano (0 1 0; 1 -4 1; 0 1 0, sesgo 128). La cabecera define <N>_<REG>_OFS, <N>_<REG>_<CAMPO>_POS y _MSK y las funciones de acceso; no inventes nombres ni escribas a mano desplazamientos ni máscaras. Debe compilar sin avisos con gcc -std=c99 -Wall -Wextra -Werror -c junto a la cabecera."
+ },
+ {
+  "capitulo": 33,
+  "id": "33f-morfologia",
+  "tipo": "nucleo",
+  "banco": "hdl/33f-morfologia",
+  "prompt": "Escribe en Verilog-2005 el módulo morfologia #(ANCHO=160, BPP=8): umbral y morfología binaria 3x3 en flujo. Usa el módulo ventana3x3 de 33a, que ya existe y no debes escribir: ventana3x3 #(.ANCHO(ANCHO), .BPP(BPP)) con entradas clk, rst, val_e, sof_e, pix_e[BPP-1:0] y salidas val_s, sof_s, dentro y ventana[9*BPP-1:0], 2 ciclos después de val_e; w[i] = ventana[i*BPP +: BPP], con w[3r+c] el píxel de la fila r (r = 0 la línea más antigua) y la columna c (c = 0 la más antigua); dentro = 1 si la ventana cae entera en la imagen. Puertos: clk, rst (síncrono, activo alto), val_e, sof_e, pix_e[BPP-1:0], umbral[BPP-1:0], modo[1:0], val_s, sof_s y pix_s[BPP-1:0]. b[i] = (w[i] > umbral); con modo = 1, el resultado es el AND de los nueve b[i] (erosión); con modo = 2, el OR (dilatación); con modo = 0 o 3, b[4] (solo el umbral del centro). pix_s = 2^BPP - 1 si el resultado es 1 y dentro = 1, y 0 en otro caso. Latencia exacta de 4 ciclos de val_e a val_s, con sof_s alineado; una salida por entrada, sin frenar. Debe pasar tb/test_morfologia.py, que compara bit a bit con modelo.py (adjuntos) la foto con motas en los tres modos, dos pasadas seguidas (apertura y cierre), las 512 ventanas binarias e imágenes al azar con huecos."
+ },
+ {
+  "capitulo": 33,
+  "id": "33f-ip",
+  "tipo": "ip",
+  "banco": "hdl/33f-morfologia",
+  "juez": "ip",
+  "prompt": "Escribe hdl/33f-morfologia/ip.yaml con el formato documentado en la cabecera de herramientas/ip.py (adjunta) y sin tocar el RTL del núcleo. Núcleo morfologia #(ANCHO=640, BPP=8) de rtl/morfologia.v, con ../33a-sobel/rtl/ventana3x3.v: clk, rst síncrono activo alto, val_e, sof_e, pix_e[7:0], umbral[7:0], modo[1:0], val_s, sof_s, pix_s[7:0]; latencia 4, una salida por entrada y sin frenar. IP morfologia 1.0. Registros: ANCHO (const, 12 bits, el parámetro ANCHO); CTRL.MODO (rw, puerto modo, reset 0: 0 umbral, 1 erosión, 2 dilatación); UMBRAL (rw, puerto umbral, reset 128); ESTADO.OCUPACION (ro, @y.ocupacion). Flujo de entrada x: tdata = pix_e, tvalid a val_e, tuser = sof_e. Flujo de salida y: pix_s, val_s, tuser = sof_s, FIFO de 16 y crédito sobre x. Sin interrupciones. Prueba: erosión con umbral 90 y dilatación con umbral 230, cada una sobre 6 líneas al azar, contra modelo.morfologia(filas, umbral, modo). Juez: herramientas/ip.py hdl/33f-morfologia --banco (AXI4-Lite, Avalon-MM y Wishbone)."
+ },
+ {
+  "capitulo": 33,
+  "id": "33f-bd",
+  "tipo": "integracion",
+  "banco": "hdl/33f-morfologia",
+  "juez": "vivado",
+  "prompt": "Escribe el Tcl que crea el diseño de bloques de la Kria KV260 (parte xck26-sfvc784-2LV-c, placa xilinx.com:kv260_som:part0:1.4) de una apertura morfológica con dos instancias de la IP libro-fpga:libro:morfologia_axi:1.0 (aclk, aresetn, s_axi, s_axis_x y m_axis_y de 8 bits con tuser de 1), cuyo repositorio se pasa como primer argumento: el PS zynq_ultra_ps_e con el preset de la placa, M_AXI_HPM0_FPD de 32 bits y pl_clk0 a 100 MHz; un AXI SmartConnect y un Processor System Reset por apply_bd_automation; un AXI DMA (axi_dma 7.1, sin scatter-gather, flujos de 8 bits) cuyo M_AXIS_MM2S va a s_axis_x de la primera instancia (erosión), su m_axis_y a s_axis_x de la segunda (dilatación) y su m_axis_y a S_AXIS_S2MM del DMA; los maestros del DMA a S_AXI_HP0_FPD por otro SmartConnect; los registros del DMA y de las dos IP en M_AXI_HPM0_FPD; las interrupciones del DMA a pl_ps_irq0 por un xlconcat. Reloj pl_clk0 y peripheral_aresetn. assign_bd_address y validate_bd_design sin errores. Empieza con set_param general.maxThreads 4. Juez: Vivado 2024.2 en modo batch (como herramientas/ip_vivado.py): el diseño debe validar y la IP debe quedar en el mapa de M_AXI_HPM0_FPD."
+ },
+ {
+  "capitulo": 33,
+  "id": "33g-ecualizacion",
+  "tipo": "nucleo",
+  "banco": "hdl/33g-ecualizacion",
+  "prompt": "Escribe en Verilog-2005 el módulo ecualizacion #(ANCHO=160, ALTO=120, S=24): ecualización de histograma en flujo, con N = ANCHO*ALTO. Puertos: clk, rst (síncrono, activo alto), val_e, sof_e, pix_e[7:0], listo_e (salida: el núcleo admite píxel; val_e solo vale 1 con listo_e = 1), modo, tabla_we, tabla_dir[7:0], tabla_dato[7:0], val_s, sof_s, pix_s[7:0] y fin. Hay dos tablas T de 256 niveles de 8 bits (una activa) y un histograma de 256 casillas en BRAM. Cada píxel sale por la tabla activa, pix_s = T[pix_e], 2 ciclos después (val_s y sof_s alineados), y suma 1 a su casilla del histograma (lectura, suma y escritura en flujo, con anticipación si dos píxeles seguidos caen en la misma casilla). Los píxeles se cuentan desde sof_e (que empieza en 0); en el ciclo siguiente a aceptar el píxel N, listo_e baja y el núcleo recorre las 256 casillas: acumula C(k) = Σ_{j<=k} h(j), borra la casilla y, si modo = 0, escribe en la tabla inactiva T(k) = mín(255, (C(k)·K + 2^(S-1)) >> S) con K = (255·2^S + N/2) / N en enteros; al acabar cambia de tabla (solo en modo 0), da fin = 1 un ciclo y sube listo_e: entre 256 y 260 ciclos con listo_e = 0. En modo 1 la tabla no cambia y tabla_we = 1 escribe tabla_dato en la casilla tabla_dir de la tabla activa. Tras el reset, con listo_e = 0, el mismo recorrido borra el histograma y pone T(k) = k en la tabla activa, sin dar fin. Debe pasar tb/test_ecualizacion.py, que compara bit a bit con modelo.py (adjuntos) la foto con poco contraste dos veces, la tabla gamma, imágenes al azar con huecos y una imagen constante."
+ },
+ {
+  "capitulo": 33,
+  "id": "33g-ip",
+  "tipo": "ip",
+  "banco": "hdl/33g-ecualizacion",
+  "juez": "ip",
+  "prompt": "Escribe hdl/33g-ecualizacion/ip.yaml con el formato documentado en la cabecera de herramientas/ip.py (adjunta) y sin tocar el RTL del núcleo. Núcleo ecualizacion #(ANCHO=640, ALTO=480, S=24) de rtl/ecualizacion.v: clk, rst síncrono activo alto, val_e, sof_e, pix_e[7:0], listo_e (salida: 0 mientras recorre el histograma tras cada imagen; es el tready), modo, tabla_we, tabla_dir[7:0], tabla_dato[7:0], val_s, sof_s, pix_s[7:0] (latencia 2) y fin (un ciclo al acabar el recorrido de una imagen). IP ecualizacion 1.0; ANCHO y ALTO se exponen como parámetros. Registros: CTRL con MODO (rw, puerto modo, reset 0) e IRQ_EN (rw, reset 0); ESTADO con IMAGEN (w1c, la pone fin), LISTO (ro, puerto listo_e) y OCUPACION (ro, @y.ocupacion); TABLA con DIR (rw, bits 7:0, puerto tabla_dir), DATO (rw, bits 15:8, puerto tabla_dato) y ESC (pulso, bit 16, puerto tabla_we); TAMANO con ANCHO (const, 12 bits) y ALTO (const, bits 27:16). Flujo de entrada x: tdata = pix_e, tvalid a val_e, tuser = sof_e y tready = listo_e. Flujo de salida y: pix_s, val_s, tuser = sof_s, FIFO de 16 y crédito sobre x. Interrupción irq de ESTADO.IMAGEN habilitada por CTRL.IRQ_EN. Prueba con ANCHO = 32 y ALTO = 8: tres imágenes de una rampa y dos al azar contra modelo.ecualizacion(lista de imágenes), y la interrupción provocada por una imagen entera. Juez: herramientas/ip.py hdl/33g-ecualizacion --banco (AXI4-Lite, Avalon-MM y Wishbone)."
+ },
+ {
+  "capitulo": 33,
+  "id": "33g-integracion",
+  "tipo": "integracion",
+  "banco": "hdl/33g-ecualizacion",
+  "juez": "gcc",
+  "prompt": "Escribe en C99 gamma.c, que maneja la IP ecualizacion de 33g desde la cabecera generada ecualizacion.h (adjunta): una función int ecualizacion_gamma(uintptr_t base, double g) que comprueba el registro ID con ecualizacion_comprueba(), pone CTRL.MODO a 1 (tabla cargada), espera a que ESTADO.LISTO valga 1 y escribe las 256 casillas de la tabla con T(k) = round(255·(k/255)^g), cada una con DIR, DATO y el pulso ESC del registro TABLA; y una función void ecualizacion_automatica(uintptr_t base) que vuelve a CTRL.MODO = 0, borra ESTADO.IMAGEN escribiendo 1 y habilita la interrupción. La cabecera define <N>_<REG>_OFS, <N>_<REG>_<CAMPO>_POS y _MSK y las funciones de acceso; no inventes nombres ni escribas a mano desplazamientos ni máscaras. Debe compilar sin avisos con gcc -std=c99 -Wall -Wextra -Werror -c junto a la cabecera (con math.h)."
+ },
+ {
+  "capitulo": 33,
+  "id": "33-e13-gradiente",
+  "tipo": "ejercicio",
+  "banco": "soluciones/33-e13-gradiente",
+  "prompt": "Escribe en Verilog-2005 el módulo gradiente #(ANCHO=160, BPP=8): gradiente morfológico en grises, máximo menos mínimo de los nueve píxeles de la ventana 3x3. Usa el módulo ventana3x3 de 33a, que ya existe y no debes escribir: ventana3x3 #(.ANCHO(ANCHO), .BPP(BPP)) con entradas clk, rst, val_e, sof_e, pix_e[BPP-1:0] y salidas val_s, sof_s, dentro y ventana[9*BPP-1:0], 2 ciclos después de val_e; w[i] = ventana[i*BPP +: BPP], con w[3r+c] el píxel de la fila r (r = 0 la línea más antigua) y la columna c (c = 0 la más antigua); dentro = 1 si la ventana cae entera en la imagen. Puertos: clk, rst (síncrono, activo alto), val_e, sof_e, pix_e[BPP-1:0], val_s, sof_s, pix_s[BPP-1:0]; pix_s = 0 si dentro = 0. Latencia exacta de 4 ciclos de val_e a val_s (los 2 de la ventana y 2 etapas), sof_s alineado. El banco compara bit a bit con el modelo la foto de prueba, una imagen al azar con huecos y un tablero. Juez: el banco de soluciones/33-e13-gradiente."
+ },
+ {
+  "capitulo": 33,
+  "id": "33-sistema-s6",
+  "tipo": "sistema",
+  "banco": "sistemas/S6-limpiar",
+  "juez": "sistema",
+  "prompt": "Escribe el Tcl de Vivado 2024.2 que crea el diseño de bloques de la Kria KV260 (parte xck26-sfvc784-2LV-c, placa xilinx.com:kv260_som:part0:1.4) de un sistema de IP del libro unidas por AXI4-Stream. El repositorio de las IP llega como primer argumento ([lindex $argv 0]) y la carpeta del proyecto como segundo. IP: libro-fpga:libro:captura_dvp_axi:1.0 (aclk, aresetn, s_axi, pclk y pclk_aresetn del reloj de la cámara, m_axis_y de 8 bits con tuser de 1 en el dominio de pclk, conduits vsync, href y d[7:0]); libro-fpga:libro:ecualizacion_axi:1.0 (aclk, aresetn, s_axi, s_axis_x y m_axis_y de 8 bits con tuser de 1, irq); libro-fpga:libro:convolucion_axi:1.0 y dos instancias de libro-fpga:libro:morfologia_axi:1.0 (aclk, aresetn, s_axi, s_axis_x y m_axis_y de 8 bits con tuser de 1); libro-fpga:libro:centroide_axi:1.0 (aclk, aresetn, s_axi, s_axis_x de 8 bits con tuser de 1, m_axis_res de 120 bits, irq). pclk es un puerto de reloj externo de 24 MHz con su propio Processor System Reset. Flujos: m_axis_y de la captura → S_AXIS de un axis_data_fifo de dos relojes (IS_ACLK_ASYNC 1, 16 palabras; s_axis_aclk = pclk, m_axis_aclk = pl_clk0) → s_axis_x de la ecualización; m_axis_y de la ecualización → s_axis_x de la convolución; m_axis_y de la convolución → s_axis_x de la primera morfología; su m_axis_y → s_axis_x de la segunda; su m_axis_y → s_axis_x del centroide. Las dos irq, a pl_ps_irq0 por un xlconcat. El PS zynq_ultra_ps_e con el preset de la placa (apply_bd_automation), M_AXI_HPM0_FPD de 32 bits y pl_clk0 a 100 MHz; un Processor System Reset y un AXI SmartConnect con una salida por IP hacia su s_axi; las IP en pl_clk0 y peripheral_aresetn. Los flujos que no van a otra IP salen a puertos externos (make_bd_intf_pins_external) con la FREQ_HZ de su reloj, y los conduits, a puertos (make_bd_pins_external). assign_bd_address con cada IP en la ventana de M_AXI_HPM0_FPD y validate_bd_design sin errores. Empieza con set_param general.maxThreads 4. Juez: Vivado 2024.2 en modo batch: deben estar todas las IP, cada flujo de la lista unido con connect_bd_intf_net, las interrupciones conectadas, el diseño debe validar y cada IP debe quedar en el mapa de M_AXI_HPM0_FPD."
  }
 ]

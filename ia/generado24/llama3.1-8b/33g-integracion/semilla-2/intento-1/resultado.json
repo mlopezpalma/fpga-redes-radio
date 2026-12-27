@@ -1,0 +1,14 @@
+{
+ "intento": 1,
+ "segundos_generacion": 8.5,
+ "tokens": 451,
+ "tokens_prompt": 1299,
+ "espera_cerrojo": 0.0,
+ "lineas": 30,
+ "gcc": "gcc -std=c99 -Wall -Werror -Wextra -c",
+ "compila": false,
+ "pasa": false,
+ "tipo_fallo": "sin la cabecera",
+ "errores": "a.c:13:67: error: ‘ECUALIZACION_CTRL_OFS’ undeclared (first use in this function)\n   13 |     uint32_t modo = ECUALIZACION_CTRL_MODO(ECUALIZACION_REG(base, ECUALIZACION_CTRL_OFS));\n      |                                                                   ^~~~~~~~~~~~~~~~~~~~~\ngamma.c:14:5: error: implicit declaration of function ‘ecualizacion_pon_ctrl_modo’ [-Werror=implicit-function-declaration]\n   14 |     ecualizacion_pon_ctrl_modo(base, 1);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~\ngamma.c:16:12: error: implicit declaration of function ‘ECUALIZACION_ESTADO_LISTO’ [-Werror=implicit-function-declaration]\n   16 |     while (ECUALIZACION_ESTADO_LISTO(base) == 0);\n      |            ^~~~~~~~~~~~~~~~~~~~~~~~~\ngamma.c:17:27: error: comparison is always true due to limited range of data type [-Werror=type-limits]\n   17 |     for (uint8_t k = 0; k < 256; k++) {\n      |                           ^\ngamma.c:19:9: error: implicit declaration of function ‘ecualizacion_pon_tabla_dato’ [-Werror=implicit-function-declaration]\n   19 |         ecualizacion_pon_tabla_dato(base, tabla_dato);\n      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~\ngamma.c:20:9: error: implicit declaration of function ‘ecualizacion_dispara_tabla_esc’ [-Werror=implicit-function-declaration]\n   20 |         ecualizacion_dispara_tabla_esc(base);\n      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ngamma.c:13:14: error: unused variable ‘modo’ [-Werror=unused-variable]\n   13 |     uint32_t modo = ECUALIZACION_CTRL_MODO(ECUALIZACION_REG(base, ECUALIZACION_CTRL_OFS));\n      |              ^~~~\ngamma.c: In function ‘ecualizacion_automatica’:\ngamma.c:25:67: error: ‘ECUALIZACION_CTRL_OFS’ undeclared (first use in this function)\n   25 |     uint32_t modo = ECUALIZACION_CTRL_MODO(ECUALIZACION_REG(base, ECUALIZACION_CTRL_OFS));\n      |                                                                   ^~~~~~~~~~~~~~~~~~~~~\ngamma.c:28:5: error: implicit declaration of function ‘ecualizacion_borra_estado_imagen’ [-Werror=implicit-function-declaration]\n   28 |     ecualizacion_borra_estado_imagen(base);\n      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\ngamma.c:25:14: error: unused variable ‘modo’ [-Werror=unused-variable]\n   25 |     uint32_t modo = ECUALIZACION_CTRL_MODO(ECUALIZACION_REG(base, ECUALIZACION_CTRL_OFS));\n      |              ^~~~\ngamma.c: In function ‘ecualizacion_comprueba’:\ngamma.c:7:1: error: control reaches end of non-void function [-Werror=return-type]\n    7 | }\n      | ^\ncc1: all warnings being treated as errors\n",
+ "segundos_juez": 0.0
+}

@@ -1,0 +1,59 @@
+nombre: convolucion
+titulo: Núcleo de Convolución 3×3 Programable
+version: "1.0"
+modelo: modelo.py
+nucleo:
+  modulo: convolucion_ts
+  ficheros: [rtl/convolucion.v]
+  datos: []
+  reloj: clk
+  reset: rst
+parametros:
+  ANCHO: {valor: 640, descripcion: Ancho de la imagen}
+registros:
+  - nombre: CTRL
+    desp: 0x04
+    campos:
+      - {nombre: EN, bits: "0", acceso: rw, reset: 0, puerto: val_e, descripcion: Habilita el procesamiento}
+  - nombre: FILA0
+    acceso: rw
+    campos:
+      - {nombre: K0, bits: "7:0", acceso: r, reset: 0, puerto: k0, descripcion: Coeficiente de la fila 0 columna 0}
+      - {nombre: K1, bits: "7:0", acceso: r, reset: 0, puerto: k1, descripcion: Coeficiente de la fila 0 columna 1}
+      - {nombre: K2, bits: "7:0", acceso: r, reset: 0, puerto: k2, descripcion: Coeficiente de la fila 0 columna 2}
+  - nombre: FILA1
+    campos:
+      - {nombre: K3, bits: "7:0", acceso: r, reset: 0, puerto: k3, descripcion: Coeficiente de la fila 1 columna 0}
+      - {nombre: K4, bits: "7:0", acceso: r, reset: 1, puerto: k4, descripcion: Coeficiente de la fila 1 columna 1 (identidad)}
+      - {nombre: K5, bits: "7:0", acceso: r, reset: 0, puerto: k5, descripcion: Coeficiente de la fila 1 columna 2}
+  - nombre: FILA2
+    campos:
+      - {nombre: K6, bits: "7:0", acceso: r, reset: 0, puerto: k6, descripcion: Coeficiente de la fila 2 columna 0}
+      - {nombre: K7, bits: "7:0", acceso: r, reset: 0, puerto: k7, descripcion: Coeficiente de la fila 2 columna 1}
+      - {nombre: K8, bits: "7:0", acceso: r, reset: 0, puerto: k8, descripcion: Coeficiente de la fila 2 columna 2}
+  - nombre: ESCALA
+    campos:
+      - {nombre: DESP, bits: "3:0", acceso: rw, reset: 0, puerto: desp, descripcion: Desplazamiento para el redondeo aritmético}
+      - {nombre: SESGO, bits: "7:0", acceso: rw, reset: 0, puerto: sesgo[8:15], descripcion: Sesgo para la saturación}
+flujos:
+  entrada:
+    - nombre: x
+      datos: pix_e
+      valido: val_e
+      listo: "~llena"
+interrupciones:
+  - {nombre: irq, fuente: [ESTADO.FIN], habilita: CTRL.EN}
+conduits:
+  - {nombre: desp, puerto: desp_o, descripcion: Salida del desplazamiento utilizado en la convolución}
+prueba:
+  parametros: {ANCHO: 640}
+  bucle: {rxd: txd}
+  flujo:
+    - nombre: gaussiano
+      programa: 
+        - {CTRL.EN: 1, desp_o: 4, sesgo[7:8]: [128]*320 + [0]*320}
+        - {x: "az(8, 640)", y: "modelo.gaussiano(x, [1, 2, 1], 4, 0)"}
+    - nombre: laplaciano
+      programa:
+        - {CTRL.EN: 1, desp_o: 0, sesgo[7:8]: [128]*6 + [0]*(ANCHO-6)}
+        - {x: "az(8, 640)", y: "modelo.filtro(x, 'laplaciano')"}
